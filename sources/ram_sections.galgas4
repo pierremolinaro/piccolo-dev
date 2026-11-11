@@ -1,0 +1,109 @@
+//----------------------------------------------------------------------------*
+//                                                                            *
+//           R A M    D E C L A R A T I O N    A N A L Y S I S                *
+//                                                                            *
+//----------------------------------------------------------------------------*
+
+abstract proc @declarationInRam.handleDeclaration
+  (let @constantMap inConstantMap,
+  ?!@stringset ioUsedRegisters,
+  ?!@ramBankTable ioRamBank,
+  ?!@registerTable ioRegisterTable,
+  let @lstring inCurrentRamBank,
+  ?!@declaredByteMap ioDeclaredByteMap)
+
+//----------------------------------------------------------------------------*
+
+override proc @byteDeclarationInRam.handleDeclaration
+  (let @constantMap inConstantMap,
+  ?!@stringset ioUsedRegisters,
+  ?!@ramBankTable ioRamBank,
+  ?!@registerTable ioRegisterTable,
+  let @lstring inCurrentRamBank,
+  ?!@declaredByteMap ioDeclaredByteMap
+) {
+  let @uint lastAddressPlusOne
+  var @uint firstFreeAddress
+  let [@uint] mirrorOffsetList
+  ioRamBank.searchKey (inCurrentRamBank, ?*, ?firstFreeAddress, ?lastAddressPlusOne, ?mirrorOffsetList)
+  self.mSizeExpression.eval (ioRegisterTable, inConstantMap, ?let @sint64 size, !?ioUsedRegisters)
+  if size <= 0 then
+    error (self.mName: "size expression should be > 0")
+  elsif size > 4096 then
+    error (self.mName: "size expression should be < 4096")
+  else
+    var [@uint] addressList = [firstFreeAddress]
+    for mo in mirrorOffsetList do
+      addressList ++= firstFreeAddress + mo
+    end
+    if not ioDeclaredByteMap.contains (self.mName.string) then
+      !?ioDeclaredByteMap.insertKey (self.mName)
+    end
+    !?ioRegisterTable.insertKey
+      (self.mName,
+      addressList,
+      size.uint,
+      self.mBitSliceTable,
+      self.mBitDefinitionString,
+      self.mProtection
+    )
+    if inConstantMap.contains (self.mName) then
+      error (self.mName : "this symbol is already declared as a constant")
+    end
+    firstFreeAddress = firstFreeAddress + size.uint
+    !?ioRamBank.setMFirstFreeAddressForKey (firstFreeAddress, inCurrentRamBank.string)
+    if firstFreeAddress > lastAddressPlusOne then
+      error (self.mName: "overflow in '" + inCurrentRamBank + "' ram bank for '" + self.mName + "' declaration")
+    end
+  end
+}
+
+//----------------------------------------------------------------------------*
+//                                                                            *
+//               S E M A N T I C    A N A L Y S I S                           *
+//                                                                            *
+//----------------------------------------------------------------------------*
+
+proc analyze_ram_sections (let @string inListingTitle,
+                           let @ramDefinitionList inRamDefinitionList,
+                           let @constantMap inConstantMap,
+                           ?!@stringset ioUsedRegisters,
+                           ?!@ramBankTable ioRamBankTable,
+                           let @registerTable inSpecialRegisterTable,
+                           ?!@string ioListFileContents,
+                           ?!@registerTable ioAllRegisters,
+                           !@declaredByteMap outDeclaredByteMap) {
+  outDeclaredByteMap = @()
+  for r in inRamDefinitionList do
+    for d in r.mDeclaration do
+      d.mDeclarationInRAM.handleDeclaration
+        (inConstantMap,
+        !?ioUsedRegisters,
+        !?ioRamBankTable,
+        !?ioAllRegisters,
+        r.mBankName,
+        !?outDeclaredByteMap
+      )
+    end
+  end
+  if option piccoloOptions [ouputListingFile.value] then
+    ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
+    ioListFileContents += "*" + inListingTitle.leftAndRightPadding (117, ' ') + "*\n"
+    ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
+    ioListFileContents += "Variable".leftPadding (40, ' ') + " Address\n"
+    for r in ioAllRegisters do
+      if not inSpecialRegisterTable.contains (r.lkey.string) then
+        ioListFileContents += r.lkey.string.leftPadding (40, ' ') + " "
+        for addr in r.mRegisterAddressList
+        do ioListFileContents += addr.hexString
+        between ioListFileContents += ", "
+        end
+        ioListFileContents += r.mBitDefinitionString + "\n"
+      end
+    end
+    ioListFileContents += "\n"
+  end
+}
+
+//----------------------------------------------------*
+

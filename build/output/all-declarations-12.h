@@ -10,54 +10,6 @@
 
 //--------------------------------------------------------------------------------------------------
 //
-//Routine 'actualBuildConfig??&!'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_actualBuildConfig_3F__3F__26__21_ (const class GGS_configRegisterMap constinArgument0,
-                                                const class GGS_configDefinitionList constinArgument1,
-                                                class GGS_string & ioArgument2,
-                                                class GGS_actualConfigurationMap & outArgument3,
-                                                class Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'buildConfig??&!'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_buildConfig_3F__3F__26__21_ (const class GGS_configRegisterMap constinArgument0,
-                                          const class GGS_configDefinitionList constinArgument1,
-                                          class GGS_string & ioArgument2,
-                                          class GGS_actualConfigurationMap & outArgument3,
-                                          class Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'handleMidrangeInstructionList????&&&?&?!?&'
-//
-//--------------------------------------------------------------------------------------------------
-
-void routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (const class GGS_midrange_5F_instructionList constinArgument0,
-                                                                                                const class GGS_routineMap constinArgument1,
-                                                                                                const class GGS_registerTable constinArgument2,
-                                                                                                const class GGS_constantMap constinArgument3,
-                                                                                                class GGS_uint & ioArgument4,
-                                                                                                class GGS_midrange_5F_intermediate_5F_instructionList & ioArgument5,
-                                                                                                class GGS_string & ioArgument6,
-                                                                                                const class GGS_uint constinArgument7,
-                                                                                                class GGS_uint & ioArgument8,
-                                                                                                const class GGS_bool constinArgument9,
-                                                                                                class GGS_bool & outArgument10,
-                                                                                                const class GGS_routineKind constinArgument11,
-                                                                                                class GGS_stringset & ioArgument12,
-                                                                                                class Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
 //Routine 'build_midrange_assembly_instruction_list???????!&&'
 //
 //--------------------------------------------------------------------------------------------------
@@ -156,20 +108,6 @@ void routine_generateInterruptRoutineForControllerWithoutSharedRAM_3F__3F__3F__3
 
 //--------------------------------------------------------------------------------------------------
 //
-//Function 'pic18_computeUsedRoutines'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_stringset function_pic_31__38__5F_computeUsedRoutines (const class GGS_pic_31__38_InterruptDefinitionList & constinArgument0,
-                                                                 const class GGS_pic_31__38_RoutineDefinitionList & constinArgument1,
-                                                                 const class GGS_pic_31__38_MacroMap & constinArgument2,
-                                                                 const class GGS_routineDeclarationList & constinArgument3,
-                                                                 const class GGS_routineDeclarationList & constinArgument4,
-                                                                 class Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
 //Routine 'buildOrderedGraph&?&'
 //
 //--------------------------------------------------------------------------------------------------
@@ -224,6 +162,20 @@ void routine_ipic_31__38_OptimizeBlockOrdering_3F__26__26_ (const class GGS_stri
                                                             class GGS_ipic_31__38_BlockList & ioArgument2,
                                                             class Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Function 'pic18_computeUsedRoutines'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_stringset function_pic_31__38__5F_computeUsedRoutines (const class GGS_pic_31__38_InterruptDefinitionList & constinArgument0,
+                                                                 const class GGS_pic_31__38_RoutineDefinitionList & constinArgument1,
+                                                                 const class GGS_pic_31__38_MacroMap & constinArgument2,
+                                                                 const class GGS_routineDeclarationList & constinArgument3,
+                                                                 const class GGS_routineDeclarationList & constinArgument4,
+                                                                 class Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //
@@ -419,7 +371,7 @@ void routine_build_5F_ipic_31__38__5F_block_5F_representation_5F_list_3F__3F__3F
                                                                                                                                                                                const class GGS_stringset constinArgument14,
                                                                                                                                                                                const class GGS_dataList constinArgument15,
                                                                                                                                                                                const class GGS_pic_31__38_InterruptDefinitionList constinArgument16,
-                                                                                                                                                                               const class GGS_lstringlist constinArgument17,
+                                                                                                                                                                               const class GGS__5B_lstring_5D_ constinArgument17,
                                                                                                                                                                                const class GGS_ramBankTable constinArgument18,
                                                                                                                                                                                const class GGS_bool constinArgument19,
                                                                                                                                                                                const class GGS_bool constinArgument20,
@@ -443,4 +395,28 @@ void routine_pic_31__38_PerformRoutineInline_3F__3F__26__26_ (const class GGS_st
                                                               class GGS_pic_31__38_RoutineDefinitionList & ioArgument3,
                                                               class Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Routine 'enterGoto2block??&'
+//
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterGoto_32_block_3F__3F__26_ (const class GGS_symbolTableForBlockOptimization constinArgument0,
+                                             const class GGS_ipic_31__38_BlockList constinArgument1,
+                                             class GGS_stringset & ioArgument2,
+                                             class Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Routine 'enterGoto4block??&'
+//
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterGoto_34_block_3F__3F__26_ (const class GGS_symbolTableForBlockOptimization constinArgument0,
+                                             const class GGS_ipic_31__38_BlockList constinArgument1,
+                                             class GGS_stringset & ioArgument2,
+                                             class Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
 

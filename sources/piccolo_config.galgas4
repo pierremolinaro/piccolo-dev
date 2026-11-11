@@ -1,0 +1,120 @@
+//----------------------------------------------------------------------------*
+
+map @configFieldMap {
+  public let @lstring mRegisterName
+  public let @luint mMaskValue
+  public let @lstring mDescription
+  public let @fieldSettingMap mFieldSettingMap
+  #insertSetter insertKey #errorMessage "the '%K' configuration field is already declared in %L"
+  #searchMethod searchKey #errorMessage "the '%K' configuration field is not declared"
+}
+
+//----------------------------------------------------*
+
+proc actualBuildConfig
+ (let @configRegisterMap inConfigRegisterMap,
+ let @configDefinitionList inConfigDefinitionList,
+ ?!@string ioListFileContents,
+ !@actualConfigurationMap outActualConfigurationMap ) {
+//--- From config description of device, build dictionary of all settings
+// This should succeed, since absence of potentiel setting name conflict has been
+// checked when parsing device definition string.
+  outActualConfigurationMap = @actualConfigurationMap ()
+  var configFieldMap =@configFieldMap ()
+  for c in inConfigRegisterMap do
+    let @uint defaultValue = (1 << c.mRegisterWidth.uint) - 1
+    !? outActualConfigurationMap.insertKey (c.lkey, c.mRegisterAddress.uint, defaultValue)
+    let @lstring registerName = c.lkey
+    for other in c.mConfigRegisterMaskMap do
+      !?configFieldMap.insertKey (other.lkey, registerName, other.mMaskValue, other.mDescription, other.mFieldSettingMap)
+    end
+  end
+//--- Analyze config parts
+  var actualSettingNameSet =@stringset ()
+  for c in inConfigDefinitionList do
+    for s in c.mSettingList do
+      if actualSettingNameSet.contains (s.mSettingName.string) then
+        error (s.mSettingName: "the '" + s.mSettingName + "' setting is already defined")
+      end
+      actualSettingNameSet ++= s.mSettingName.string
+      configFieldMap.searchKey (s.mSettingName, ?let registerName, ?2*, ?let fieldSettingMap)
+      if fieldSettingMap.contains (s.mSettingValue.string) then
+        fieldSettingMap.searchKey (s.mSettingValue, ?let settingValue, ?let settingMask)
+        var @uint registerValue
+        outActualConfigurationMap.searchKey (registerName, ?*, ?registerValue)
+        registerValue = (registerValue & ~ settingMask) | settingValue
+        !?outActualConfigurationMap.setMRegisterValueForKey (registerValue, registerName.string)
+      elsif fieldSettingMap.count > 0 then
+        let errorMessage = "the '" + s.mSettingValue + "' value is not defined for configuration setting '"
+        + s.mSettingName + "'"
+        var [@string] replacementSuggestions = @()
+        for field in  fieldSettingMap do
+          replacementSuggestions ++= "\"" + field.lkey + "\""
+        end
+        error (s.mSettingValue: errorMessage fixit #replaceBy replacementSuggestions)
+      end
+    end
+  end
+//--- Check if all settings are actually defined
+  let @stringset notDefinedSetting = configFieldMap.keySet - actualSettingNameSet
+  if notDefinedSetting.count > 0 then
+    var @string errorMessage = "the following configuration settings are not defined:"
+    for key in notDefinedSetting do
+      errorMessage += "\n-  " + key
+    end
+    error (@location.here : errorMessage)
+  end
+//--- Display conguration information in log file
+  for c in outActualConfigurationMap do
+    ioListFileContents += "Register '" + c.lkey + "' at " + c.mRegisterAddress.hexString + " set to " + c.mRegisterValue.hexString + "\n"
+    inConfigRegisterMap.searchKey (c.lkey, ?*, ?*, ?let configRegisterMaskMap, ?*)
+    for others in configRegisterMaskMap do
+      let @lstring settingName = others.lkey
+      for second in others.mFieldSettingMap do
+        if (c.mRegisterValue & others.mMaskValue.uint) == second.mValue then
+          ioListFileContents += "  setting '" + settingName + "' set to " + second.mValue.hexString + " (\"" + second.lkey + "\")\n"
+        end
+      end
+    end
+    ioListFileContents += "\n"
+  end
+//--- Detect illegal configurations
+  for c in outActualConfigurationMap do
+    inConfigRegisterMap.searchKey (c.lkey, ?*, ?*, ?*, ?let illegalMaskList)
+     for m in illegalMaskList do
+      if (c.mRegisterValue & m.mIllegalMask.uint) == m.mIllegalValue.uint then
+        error (@location.here:"illegal setting for '" + c.lkey + "' register: " + m.mDescription)
+        ioListFileContents += "*** ILLEGAL SETTING for register '" + c.lkey + "' ***\n"
+        ioListFileContents += "  message: " + m.mDescription + "\n\n"
+      end
+    end
+  end
+}
+
+//----------------------------------------------------*
+
+proc buildConfig
+ (let @configRegisterMap inConfigRegisterMap,
+ let @configDefinitionList inConfigDefinitionList,
+ ?!@string ioListFileContents,
+ !@actualConfigurationMap outActualConfigurationMap ) {
+//--- Log
+  ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
+  ioListFileContents += "*" + "MICROCONTROLLER CONFIGURATION".leftAndRightPadding (117, ' ') + "*\n"
+  ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
+//---
+  if inConfigDefinitionList.count > 0 then
+    actualBuildConfig (
+      inConfigRegisterMap,
+      inConfigDefinitionList,
+      !?ioListFileContents,
+      ?outActualConfigurationMap
+    )
+  else
+    outActualConfigurationMap = @actualConfigurationMap ()
+    ioListFileContents += "No configuration.\n\n"
+  end
+}
+
+//----------------------------------------------------*
+

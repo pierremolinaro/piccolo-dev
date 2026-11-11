@@ -10,217 +10,231 @@
 
 //--------------------------------------------------------------------------------------------------
 //
-//Parser class 'baseline_program' declaration
+//Extension proc '@midrange_intermediate_instruction setCurrentAddress'
 //
 //--------------------------------------------------------------------------------------------------
 
-class cParser_baseline_5F_program {
+void callExtensionMethod_setCurrentAddress (class cPtr_midrange_5F_intermediate_5F_instruction * inObject,
+                                            class GGS_uint & io_ioCurrentAddress,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@ipic18AbstractBlockTerminator exploreAccessibleBlocksForStackComputations'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_exploreAccessibleBlocksForStackComputations (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
+                                                                      class GGS_stringset & io__5F_ioBlockToExploreSet,
+                                                                      class GGS_stringset & io__5F_ioExploredBlockSet,
+                                                                      class GGS_uint & out_outStackNeeds,
+                                                                      class Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@ipic18SequentialInstruction buildCalledRoutineSetForStackComputations'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_buildCalledRoutineSetForStackComputations (class cPtr_ipic_31__38_SequentialInstruction * inObject,
+                                                                    class GGS_stringset & io__5F_ioRoutineCalledSet,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension func '@baseline_assembly_instruction length'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_uint callExtensionGetter_length (const class cPtr_baseline_5F_assembly_5F_instruction * inObject,
+                                           class Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@ipic18SingleInstructionTerminator duration'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_duration (class cPtr_ipic_31__38_SingleInstructionTerminator * inObject,
+                                   const class GGS_blockDurationMap constin__5F_inExploredBlockMap,
+                                   const class GGS_string constin__5F_inNextLabel,
+                                   class GGS_uint & out_outMin,
+                                   class GGS_uint & out_outMax,
+                                   class Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@ipic18Block computeDuration'
+//
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_computeDuration (const class GGS_ipic_31__38_Block inObject,
+                                      class GGS_blockDurationMap & io_ioExploredBlockMap,
+                                      const class GGS_string constin_inNextLabel,
+                                      class GGS_ipic_31__38_Block & out_outNewBlock,
+                                      class GGS_bool & io_ioContinue,
+                                      class Compiler * inCompiler
+                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@bitNumberExpression getBitNumber'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_getBitNumber (class cPtr_bitNumberExpression * inObject,
+                                       const class GGS_registerTable constin_inRegisterTable,
+                                       const class GGS_constantMap constin_inConstantMap,
+                                       class GGS_stringset & io_ioUsedRegisters,
+                                       const class GGS_bitSliceTable constin_inBitSliceTable,
+                                       class GGS_uint & out_outBitNumber,
+                                       class Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@midrange_instruction addUsedRoutines'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_addUsedRoutines (class cPtr_midrange_5F_instruction * inObject,
+                                          class GGS_stringset & io_ioUsedRoutines,
+                                          class Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Parser class 'piccoloDevice_syntax' declaration
+//
+//--------------------------------------------------------------------------------------------------
+
+class cParser_piccoloDevice_5F_syntax {
 //--- Virtual destructor
-  public: virtual ~ cParser_baseline_5F_program (void) { }
+  public: virtual ~ cParser_piccoloDevice_5F_syntax (void) { }
 
 //--- Non terminal declarations
-  protected: virtual void nt_section_5F_list_ (class GGS_baseline_5F_routineDefinitionList & ioArgument0,
-                                               class GGS_lstringlist & ioArgument1,
-                                               class GGS_ramDefinitionList & ioArgument2,
-                                               class GGS_lstringlist & ioArgument3,
-                                               class GGS_configDefinitionList & ioArgument4,
-                                               class GGS_constantDefinitionList & ioArgument5,
-                                               class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_start_5F_symbol_ (class GGS_piccoloDeviceModel & outArgument0,
+                                               class Lexique_piccoloDevice_5F_lexique * inLexique) = 0 ;
 
-  protected: virtual void nt_section_5F_list_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
-
-  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
-
-  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
-                                                                            class GGS_string & outArgument1,
-                                                                            class GGS_uint & outArgument2,
-                                                                            class GGS_ramBankTable & outArgument3,
-                                                                            class GGS_registerTable & outArgument4,
-                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
-                                                                            class GGS_routineDeclarationList & outArgument6,
-                                                                            class GGS_routineDeclarationList & outArgument7,
-                                                                            class GGS_luint & outArgument8,
-                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
-
-  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccoloDevice_5F_lexique * inLexique) = 0 ;
 
 
 //--- Rule declarations
-  protected: void rule_baseline_5F_program_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inLexique) ;
+  protected: void rule_piccoloDevice_5F_syntax_start_5F_symbol_i0_ (GGS_piccoloDeviceModel & outArgument0,
+                                                                    Lexique_piccoloDevice_5F_lexique * inLexique) ;
 
-  protected: void rule_baseline_5F_program_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
-                                                                                             GGS_string & outArgument1,
-                                                                                             GGS_uint & outArgument2,
-                                                                                             GGS_ramBankTable & outArgument3,
-                                                                                             GGS_registerTable & outArgument4,
-                                                                                             GGS_bootloaderReservedRAMmap & outArgument5,
-                                                                                             GGS_routineDeclarationList & outArgument6,
-                                                                                             GGS_routineDeclarationList & outArgument7,
-                                                                                             GGS_luint & outArgument8,
-                                                                                             Lexique_piccolo_5F_lexique * inLexique) ;
+/*  protected: void rule_piccoloDevice_5F_syntax_start_5F_symbol_i0_parse (Lexique_piccoloDevice_5F_lexique * inLexique) ; */
 
-/*  protected: void rule_baseline_5F_program_start_5F_symbol_i0_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
-
-  protected: void rule_baseline_5F_program_start_5F_symbol_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+  protected: void rule_piccoloDevice_5F_syntax_start_5F_symbol_i0_indexing (Lexique_piccoloDevice_5F_lexique * inLexique) ;
 
 
 
 //--- Select methods
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_0 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_1 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_2 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_3 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_4 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_5 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_6 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_7 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_8 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_9 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_10 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_11 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_12 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_13 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_14 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_piccoloDevice_5F_syntax_15 (Lexique_piccoloDevice_5F_lexique *) = 0 ;
+
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Routine 'baseline_analysis??'
+//Extension func '@midrange_instruction_FD_base_code basecode' (as function)
 //
 //--------------------------------------------------------------------------------------------------
 
-void routine_baseline_5F_analysis_3F__3F_ (const class GGS_baseline_5F_model constinArgument0,
-                                           const class GGS_string constinArgument1,
-                                           class Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
+class GGS_uint extensionGetter_basecode (const class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inObject,
+                                         class Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_model struct
+//
+//Extension func '@midrange_F_instruction_base_code baseCode' (as function)
+//
 //--------------------------------------------------------------------------------------------------
 
-class GGS_baseline_5F_model : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_mProgramName ;
-  public: inline GGS_lstring readProperty_mProgramName (void) const {
-    return mProperty_mProgramName ;
-  }
+class GGS_uint extensionGetter_baseCode (const class GGS_midrange_5F_F_5F_instruction_5F_base_5F_code & inObject,
+                                         class Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
 
-  public: GGS_lstring mProperty_mDeviceName ;
-  public: inline GGS_lstring readProperty_mDeviceName (void) const {
-    return mProperty_mDeviceName ;
-  }
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@midrange_bit_oriented_op baseCode' (as function)
+//
+//--------------------------------------------------------------------------------------------------
 
-  public: GGS_configDefinitionList mProperty_mConfigDefinitionList ;
-  public: inline GGS_configDefinitionList readProperty_mConfigDefinitionList (void) const {
-    return mProperty_mConfigDefinitionList ;
-  }
+class GGS_uint extensionGetter_baseCode (const class GGS_midrange_5F_bit_5F_oriented_5F_op & inObject,
+                                         class Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
 
-  public: GGS_ramDefinitionList mProperty_mRamDefinitionList ;
-  public: inline GGS_ramDefinitionList readProperty_mRamDefinitionList (void) const {
-    return mProperty_mRamDefinitionList ;
-  }
+//--------------------------------------------------------------------------------------------------
+//
+//Extension func '@midrange_literal_instruction_opcode baseCode' (as function)
+//
+//--------------------------------------------------------------------------------------------------
 
-  public: GGS_lstringlist mProperty_mUnusedRegisterList ;
-  public: inline GGS_lstringlist readProperty_mUnusedRegisterList (void) const {
-    return mProperty_mUnusedRegisterList ;
-  }
+class GGS_uint extensionGetter_baseCode (const class GGS_midrange_5F_literal_5F_instruction_5F_opcode & inObject,
+                                         class Compiler * inCompiler
+                                         COMMA_LOCATION_ARGS) ;
 
-  public: GGS_constantDefinitionList mProperty_mConstantDefinitionList ;
-  public: inline GGS_constantDefinitionList readProperty_mConstantDefinitionList (void) const {
-    return mProperty_mConstantDefinitionList ;
-  }
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @pic_31__38_SimpleConstantCaseItem reference class
+//--------------------------------------------------------------------------------------------------
 
-  public: GGS_baseline_5F_routineDefinitionList mProperty_mRoutineDefinitionList ;
-  public: inline GGS_baseline_5F_routineDefinitionList readProperty_mRoutineDefinitionList (void) const {
-    return mProperty_mRoutineDefinitionList ;
-  }
-
-  public: GGS_lstringlist mProperty_mUnusedRoutineList ;
-  public: inline GGS_lstringlist readProperty_mUnusedRoutineList (void) const {
-    return mProperty_mUnusedRoutineList ;
-  }
-
-  public: GGS_location mProperty_mEndOfProgram ;
-  public: inline GGS_location readProperty_mEndOfProgram (void) const {
-    return mProperty_mEndOfProgram ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
+class GGS_pic_31__38_SimpleConstantCaseItem : public GGS_pic_31__38_AbstractCaseItem {
 //--------------------------------- Default constructor
-  public: GGS_baseline_5F_model (void) ;
+  public: GGS_pic_31__38_SimpleConstantCaseItem (void) ;
 
-//--------------------------------- Property setters
-  public: inline void setter_setMProgramName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mProgramName = inValue ;
-  }
+//--------------------------------- Constructor from pointer
+  public: GGS_pic_31__38_SimpleConstantCaseItem (const class cPtr_pic_31__38_SimpleConstantCaseItem * inSourcePtr) ;
 
-  public: inline void setter_setMDeviceName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mDeviceName = inValue ;
-  }
+//--------------------------------- Property access
+  public: class GGS_immediatExpression readProperty_mCaseExpression (void) const ;
 
-  public: inline void setter_setMConfigDefinitionList (const GGS_configDefinitionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mConfigDefinitionList = inValue ;
-  }
-
-  public: inline void setter_setMRamDefinitionList (const GGS_ramDefinitionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mRamDefinitionList = inValue ;
-  }
-
-  public: inline void setter_setMUnusedRegisterList (const GGS_lstringlist & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mUnusedRegisterList = inValue ;
-  }
-
-  public: inline void setter_setMConstantDefinitionList (const GGS_constantDefinitionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mConstantDefinitionList = inValue ;
-  }
-
-  public: inline void setter_setMRoutineDefinitionList (const GGS_baseline_5F_routineDefinitionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mRoutineDefinitionList = inValue ;
-  }
-
-  public: inline void setter_setMUnusedRoutineList (const GGS_lstringlist & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mUnusedRoutineList = inValue ;
-  }
-
-  public: inline void setter_setMEndOfProgram (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEndOfProgram = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_baseline_5F_model (const GGS_lstring & in_mProgramName,
-                                 const GGS_lstring & in_mDeviceName,
-                                 const GGS_configDefinitionList & in_mConfigDefinitionList,
-                                 const GGS_ramDefinitionList & in_mRamDefinitionList,
-                                 const GGS_lstringlist & in_mUnusedRegisterList,
-                                 const GGS_constantDefinitionList & in_mConstantDefinitionList,
-                                 const GGS_baseline_5F_routineDefinitionList & in_mRoutineDefinitionList,
-                                 const GGS_lstringlist & in_mUnusedRoutineList,
-                                 const GGS_location & in_mEndOfProgram) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_baseline_5F_model (const GGS_baseline_5F_model & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_baseline_5F_model & operator = (const GGS_baseline_5F_model & inSource) ;
+  public: class GGS_location readProperty_mCaseExpressionLocation (void) const ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_baseline_5F_model init_21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                 const class GGS_lstring & inOperand1,
-                                                                                 const class GGS_configDefinitionList & inOperand2,
-                                                                                 const class GGS_ramDefinitionList & inOperand3,
-                                                                                 const class GGS_lstringlist & inOperand4,
-                                                                                 const class GGS_constantDefinitionList & inOperand5,
-                                                                                 const class GGS_baseline_5F_routineDefinitionList & inOperand6,
-                                                                                 const class GGS_lstringlist & inOperand7,
-                                                                                 const class GGS_location & inOperand8,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_model extractObject (const GGS_object & inObject,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+  public: static GGS_pic_31__38_SimpleConstantCaseItem init_21__21_ (const class GGS_immediatExpression & inOperand0,
+                                                                     const class GGS_location & inOperand1,
+                                                                     Compiler * inCompiler
+                                                                     COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_pic_31__38_SimpleConstantCaseItem & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -234,513 +248,1016 @@ class GGS_baseline_5F_model : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_model ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_SimpleConstantCaseItem ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @pic18SimpleConstantCaseItem class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_pic_31__38_SimpleConstantCaseItem : public cPtr_pic_31__38_AbstractCaseItem {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void pic_31__38_SimpleConstantCaseItem_init_21__21_ (const class GGS_immediatExpression & inOperand0,
+                                                               const class GGS_location & inOperand1,
+                                                               Compiler * inCompiler) ;
+
+
+//--- Extension proc analyzeCaseItem
+  public: virtual void method_analyzeCaseItem (const class GGS_registerTable arg_inRegisterTable,
+           const class GGS_constantMap arg_inConstantMap,
+           const class GGS_lstring arg_inConditionTrueLabel,
+           const class GGS_string arg_inIndexForLabels,
+           class GGS_stringset & arg_ioUsedRegisters,
+           class GGS_caseConstantMap & arg_ioCaseConstantMap,
+           class GGS_ipic_31__38_SequentialInstructionList & arg_ioGeneratedInstructionList,
+           class GGS_ipic_31__38_BlockList & arg_ioGeneratedBlockList,
+           class GGS_lstring & arg_ioBlockLabel,
+           class GGS_sint_36__34_ & arg_ioLastComparisonValue,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_immediatExpression mProperty_mCaseExpression ;
+  public: GGS_location mProperty_mCaseExpressionLocation ;
+
+
+//--- Default constructor
+  public: cPtr_pic_31__38_SimpleConstantCaseItem (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_pic_31__38_SimpleConstantCaseItem (const GGS_immediatExpression & in_mCaseExpression,
+                                                  const GGS_location & in_mCaseExpressionLocation,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @pic_31__38_SimpleConstantCaseItem_2E_weak weak reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_pic_31__38_SimpleConstantCaseItem_2E_weak : public GGS_pic_31__38_AbstractCaseItem_2E_weak {
+//--------------------------------- Default constructor
+  public: GGS_pic_31__38_SimpleConstantCaseItem_2E_weak (void) ;
+
+//--------------------------------- Constructor and assignment from strong reference
+  public: GGS_pic_31__38_SimpleConstantCaseItem_2E_weak (const class GGS_pic_31__38_SimpleConstantCaseItem & inSource) ;
+
+  public: GGS_pic_31__38_SimpleConstantCaseItem_2E_weak & operator = (const class GGS_pic_31__38_SimpleConstantCaseItem & inSource) ;
+
+//--------------------------------- Constructor and assignment from optional reference
+
+//--------------------------------- nil initializer
+  public: inline static GGS_pic_31__38_SimpleConstantCaseItem_2E_weak init_nil (void) {
+    GGS_pic_31__38_SimpleConstantCaseItem_2E_weak result ;
+    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
+    return result ;
+  }
+
+//--------------------------------- Bang operator
+  public: GGS_pic_31__38_SimpleConstantCaseItem bang_pic_31__38_SimpleConstantCaseItem_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- isValuated
+  public: inline bool isValuated (void) const {
+    return isValid () && (ptr () != nullptr) ;
+  }
+
+//--------------------------------- Unwrapped value
+  public: GGS_pic_31__38_SimpleConstantCaseItem unwrappedValue (void) const ;
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (isValid (), ptr () == nullptr) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (isValid (), ptr () != nullptr) ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_pic_31__38_SimpleConstantCaseItem_2E_weak class_func_nil (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_pic_31__38_SimpleConstantCaseItem_2E_weak & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_SimpleConstantCaseItem_2E_weak ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @pic_31__38_Instruction_5F_switch reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_pic_31__38_Instruction_5F_switch : public GGS_pic_31__38_PiccoloInstruction {
+//--------------------------------- Default constructor
+  public: GGS_pic_31__38_Instruction_5F_switch (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_pic_31__38_Instruction_5F_switch (const class cPtr_pic_31__38_Instruction_5F_switch * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_pic_31__38_SwitchInstructionCaseList readProperty_mCaseList (void) const ;
+
+  public: class GGS_location readProperty_mElseBranchStartLocation (void) const ;
+
+  public: class GGS_pic_31__38_InstructionList readProperty_mElseInstructionList (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_pic_31__38_Instruction_5F_switch init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                            const class GGS_pic_31__38_SwitchInstructionCaseList & inOperand1,
+                                                                            const class GGS_location & inOperand2,
+                                                                            const class GGS_pic_31__38_InstructionList & inOperand3,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_pic_31__38_Instruction_5F_switch & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_Instruction_5F_switch ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @pic18Instruction_switch class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_pic_31__38_Instruction_5F_switch : public cPtr_pic_31__38_PiccoloInstruction {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void pic_31__38_Instruction_5F_switch_init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                      const class GGS_pic_31__38_SwitchInstructionCaseList & inOperand1,
+                                                                      const class GGS_location & inOperand2,
+                                                                      const class GGS_pic_31__38_InstructionList & inOperand3,
+                                                                      Compiler * inCompiler) ;
+
+
+//--- Extension proc addUsedRoutines
+  public: virtual void method_addUsedRoutines (const class GGS_pic_31__38_MacroMap arg_inMacroMap,
+           class GGS_stringset & arg_ioUsedRoutines,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc analyze
+  public: virtual void method_analyze (const class GGS_uint arg_inAccessBankSplitOffset,
+           class GGS_ipic_31__38_BlockList & arg_ioGeneratedBlockList,
+           const class GGS_routineMap arg_inRoutineMap,
+           const class GGS_registerTable arg_inRegisterTable,
+           const class GGS_pic_31__38__5F_dataMap arg_inDataMap,
+           const class GGS_constantMap arg_inConstantMap,
+           const class GGS_pic_31__38_MacroMap arg_inMacroMap,
+           class GGS_uint & arg_ioLocalLabelIndex,
+           class GGS_ipic_31__38_SequentialInstructionList & arg_ioGeneratedInstructionList,
+           class GGS_lstring & arg_ioBlockLabel,
+           class GGS_string & arg_ioListFileContents,
+           class GGS_uint & arg_ioCurrentBank,
+           const class GGS_bool arg_inShouldPreserveBSR,
+           const class GGS_routineKind arg_inRoutineKind,
+           class GGS_stringset & arg_ioUsedRegisters,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_pic_31__38_SwitchInstructionCaseList mProperty_mCaseList ;
+  public: GGS_location mProperty_mElseBranchStartLocation ;
+  public: GGS_pic_31__38_InstructionList mProperty_mElseInstructionList ;
+
+
+//--- Default constructor
+  public: cPtr_pic_31__38_Instruction_5F_switch (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_pic_31__38_Instruction_5F_switch (const GGS_location & in_mInstructionLocation,
+                                                 const GGS_pic_31__38_SwitchInstructionCaseList & in_mCaseList,
+                                                 const GGS_location & in_mElseBranchStartLocation,
+                                                 const GGS_pic_31__38_InstructionList & in_mElseInstructionList,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @pic_31__38_Instruction_5F_switch_2E_weak weak reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_pic_31__38_Instruction_5F_switch_2E_weak : public GGS_pic_31__38_PiccoloInstruction_2E_weak {
+//--------------------------------- Default constructor
+  public: GGS_pic_31__38_Instruction_5F_switch_2E_weak (void) ;
+
+//--------------------------------- Constructor and assignment from strong reference
+  public: GGS_pic_31__38_Instruction_5F_switch_2E_weak (const class GGS_pic_31__38_Instruction_5F_switch & inSource) ;
+
+  public: GGS_pic_31__38_Instruction_5F_switch_2E_weak & operator = (const class GGS_pic_31__38_Instruction_5F_switch & inSource) ;
+
+//--------------------------------- Constructor and assignment from optional reference
+
+//--------------------------------- nil initializer
+  public: inline static GGS_pic_31__38_Instruction_5F_switch_2E_weak init_nil (void) {
+    GGS_pic_31__38_Instruction_5F_switch_2E_weak result ;
+    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
+    return result ;
+  }
+
+//--------------------------------- Bang operator
+  public: GGS_pic_31__38_Instruction_5F_switch bang_pic_31__38_Instruction_5F_switch_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- isValuated
+  public: inline bool isValuated (void) const {
+    return isValid () && (ptr () != nullptr) ;
+  }
+
+//--------------------------------- Unwrapped value
+  public: GGS_pic_31__38_Instruction_5F_switch unwrappedValue (void) const ;
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (isValid (), ptr () == nullptr) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (isValid (), ptr () != nullptr) ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_pic_31__38_Instruction_5F_switch_2E_weak class_func_nil (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_pic_31__38_Instruction_5F_switch_2E_weak & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_Instruction_5F_switch_2E_weak ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Parser class 'pic18_bootloader_syntax' declaration
+//Extension proc '@baseline_intermediate_instruction setCurrentAddress'
 //
 //--------------------------------------------------------------------------------------------------
 
-class cParser_pic_31__38__5F_bootloader_5F_syntax {
+void callExtensionMethod_setCurrentAddress (class cPtr_baseline_5F_intermediate_5F_instruction * inObject,
+                                            class GGS_uint & io_ioCurrentWordAdress,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@ipic18Block display'
+//
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_display (const class GGS_ipic_31__38_Block inObject,
+                              const class GGS_string constin_inNextBlockLabel,
+                              class GGS_string & io_ioListFileContents,
+                              class Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Parser class 'pic18_syntax' declaration
+//
+//--------------------------------------------------------------------------------------------------
+
+class cParser_pic_31__38__5F_syntax {
 //--- Virtual destructor
-  public: virtual ~ cParser_pic_31__38__5F_bootloader_5F_syntax (void) { }
+  public: virtual ~ cParser_pic_31__38__5F_syntax (void) { }
 
 //--- Non terminal declarations
-  protected: virtual void nt_parse_5F_bootloader_ (class GGS_lstring & outArgument0,
-                                                   class GGS_lstring & outArgument1,
-                                                   class GGS_routineDeclarationList & outArgument2,
-                                                   class GGS_bootloaderReservedRAMmap & outArgument3,
-                                                   class GGS_luint & outArgument4,
-                                                   class GGS_routineDeclarationList & outArgument5,
-                                                   class GGS_ramDefinitionList & outArgument6,
-                                                   class GGS_string & outArgument7,
-                                                   class GGS_piccoloDeviceModel & outArgument8,
-                                                   class GGS_uint & outArgument9,
-                                                   class GGS_ramBankTable & outArgument10,
-                                                   class GGS_registerTable & outArgument11,
+  protected: virtual void nt_bit_5F_number_5F_parsing_ (class GGS_bitNumberExpression & outArgument0,
+                                                        class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_bit_5F_number_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_block_5F_termination_ (class GGS_abstractBlockTerminationForBlockInstruction & outArgument0,
+                                                    class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_block_5F_termination_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_body_ (class GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                    class GGS_pic_31__38_RoutineDefinitionList & ioArgument1,
+                                    class GGS_pic_31__38_MacroDefinitionList & ioArgument2,
+                                    class GGS__5B_lstring_5D_ & ioArgument3,
+                                    class GGS__5B_lstring_5D_ & ioArgument4,
+                                    class GGS_ramDefinitionList & ioArgument5,
+                                    class GGS__5B_lstring_5D_ & ioArgument6,
+                                    class GGS_configDefinitionList & ioArgument7,
+                                    class GGS_constantDefinitionList & ioArgument8,
+                                    class GGS_checkpicList & ioArgument9,
+                                    class GGS_dataList & ioArgument10,
+                                    class GGS_bool & ioArgument11,
+                                    class GGS_bool & ioArgument12,
+                                    class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_body_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_checkpic_5F_definition_ (class GGS_checkpicList & ioArgument0,
+                                                      class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_checkpic_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_condition_5F_expression_ (class GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                       class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_condition_5F_expression_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_condition_5F_factor_ (class GGS_pic_31__38_ConditionExpression & outArgument0,
                                                    class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-  protected: virtual void nt_parse_5F_bootloader_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_condition_5F_factor_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_condition_5F_term_ (class GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_condition_5F_term_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_configuration_5F_definition_ (class GGS_configDefinitionList & ioArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_configuration_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_constant_5F_definition_ (class GGS_constantDefinitionList & ioArgument0,
+                                                      class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_constant_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_data_5F_definition_ (class GGS_dataList & ioArgument0,
+                                                  class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_data_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_immediate_5F_expression_ (class GGS_immediatExpression & outArgument0,
+                                                       class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_immediate_5F_expression_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_instruction_5F_list_ (class GGS_pic_31__38_InstructionList & outArgument0,
+                                                   class GGS_bool & ioArgument1,
+                                                   class GGS_bool & ioArgument2,
+                                                   class GGS_labelMap & ioArgument3,
+                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_instruction_5F_list_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_interrupt_5F_definition_ (class GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                                       class GGS_bool & ioArgument1,
+                                                       class GGS_bool & ioArgument2,
+                                                       class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_interrupt_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_ (class GGS_bool & outArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
   protected: virtual void nt_ram_5F_definition_ (class GGS_ramDefinitionList & ioArgument0,
                                                  class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
   protected: virtual void nt_ram_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-  protected: virtual void nt_routine_5F_declaration_ (class GGS_routineDeclarationList & ioArgument0,
-                                                      class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_register_5F_parsing_ (class GGS_registerExpression & outArgument0,
+                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-  protected: virtual void nt_routine_5F_declaration_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_register_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_routine_5F_definition_ (class GGS_pic_31__38_RoutineDefinitionList & ioArgument0,
+                                                     class GGS_bool & ioArgument1,
+                                                     class GGS_bool & ioArgument2,
+                                                     class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
-                                                                            class GGS_string & outArgument1,
-                                                                            class GGS_uint & outArgument2,
-                                                                            class GGS_ramBankTable & outArgument3,
-                                                                            class GGS_registerTable & outArgument4,
-                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
-                                                                            class GGS_routineDeclarationList & outArgument6,
-                                                                            class GGS_routineDeclarationList & outArgument7,
-                                                                            class GGS_luint & outArgument8,
-                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_routine_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+  protected: virtual void nt_simple_5F_instruction_ (class GGS_pic_31__38_PiccoloSimpleInstruction & outArgument0,
+                                                     class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_simple_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_structured_5F_if_5F_instruction_ (const class GGS_lstring constinArgument0,
+                                                               class GGS_pic_31__38_PiccoloInstruction & outArgument1,
+                                                               class GGS_bool & ioArgument2,
+                                                               class GGS_bool & ioArgument3,
+                                                               class GGS_labelMap & ioArgument4,
+                                                               class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_structured_5F_if_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_structured_5F_instruction_ (class GGS_pic_31__38_PiccoloInstruction & outArgument0,
+                                                         class GGS_bool & ioArgument1,
+                                                         class GGS_bool & ioArgument2,
+                                                         class GGS_labelMap & ioArgument3,
+                                                         class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_structured_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
 
 //--- Rule declarations
-  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_ (GGS_lstring & outArgument0,
-                                                                                    GGS_lstring & outArgument1,
-                                                                                    GGS_routineDeclarationList & outArgument2,
-                                                                                    GGS_bootloaderReservedRAMmap & outArgument3,
-                                                                                    GGS_luint & outArgument4,
-                                                                                    GGS_routineDeclarationList & outArgument5,
-                                                                                    GGS_ramDefinitionList & outArgument6,
-                                                                                    GGS_string & outArgument7,
-                                                                                    GGS_piccoloDeviceModel & outArgument8,
-                                                                                    GGS_uint & outArgument9,
-                                                                                    GGS_ramBankTable & outArgument10,
-                                                                                    GGS_registerTable & outArgument11,
-                                                                                    Lexique_piccolo_5F_lexique * inLexique) ;
+  protected: void rule_pic_31__38__5F_syntax_body_i0_ (GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                                       GGS_pic_31__38_RoutineDefinitionList & ioArgument1,
+                                                       GGS_pic_31__38_MacroDefinitionList & ioArgument2,
+                                                       GGS__5B_lstring_5D_ & ioArgument3,
+                                                       GGS__5B_lstring_5D_ & ioArgument4,
+                                                       GGS_ramDefinitionList & ioArgument5,
+                                                       GGS__5B_lstring_5D_ & ioArgument6,
+                                                       GGS_configDefinitionList & ioArgument7,
+                                                       GGS_constantDefinitionList & ioArgument8,
+                                                       GGS_checkpicList & ioArgument9,
+                                                       GGS_dataList & ioArgument10,
+                                                       GGS_bool & ioArgument11,
+                                                       GGS_bool & ioArgument12,
+                                                       Lexique_piccolo_5F_lexique * inLexique) ;
 
-/*  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+/*  protected: void rule_pic_31__38__5F_syntax_body_i0_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
 
-  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+  protected: void rule_pic_31__38__5F_syntax_body_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
 
-  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_ (Lexique_piccolo_5F_lexique * inLexique) ;
+  protected: void rule_pic_31__38__5F_syntax_checkpic_5F_definition_i1_ (GGS_checkpicList & ioArgument0,
+                                                                         Lexique_piccolo_5F_lexique * inLexique) ;
 
-  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
-                                                                                                             GGS_string & outArgument1,
-                                                                                                             GGS_uint & outArgument2,
-                                                                                                             GGS_ramBankTable & outArgument3,
-                                                                                                             GGS_registerTable & outArgument4,
-                                                                                                             GGS_bootloaderReservedRAMmap & outArgument5,
-                                                                                                             GGS_routineDeclarationList & outArgument6,
-                                                                                                             GGS_routineDeclarationList & outArgument7,
-                                                                                                             GGS_luint & outArgument8,
-                                                                                                             Lexique_piccolo_5F_lexique * inLexique) ;
+/*  protected: void rule_pic_31__38__5F_syntax_checkpic_5F_definition_i1_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
 
-/*  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+  protected: void rule_pic_31__38__5F_syntax_checkpic_5F_definition_i1_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
 
-  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+  protected: void rule_pic_31__38__5F_syntax_data_5F_definition_i2_ (GGS_dataList & ioArgument0,
+                                                                     Lexique_piccolo_5F_lexique * inLexique) ;
 
-  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_routine_5F_declaration_i2_ (GGS_routineDeclarationList & ioArgument0,
-                                                                                       Lexique_piccolo_5F_lexique * inLexique) ;
+/*  protected: void rule_pic_31__38__5F_syntax_data_5F_definition_i2_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
 
-/*  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_routine_5F_declaration_i2_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+  protected: void rule_pic_31__38__5F_syntax_data_5F_definition_i2_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
 
-  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_routine_5F_declaration_i2_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+  protected: void rule_pic_31__38__5F_syntax_data_5F_definition_i3_ (GGS_dataList & ioArgument0,
+                                                                     Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_data_5F_definition_i3_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_data_5F_definition_i3_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_instruction_5F_list_i4_ (GGS_pic_31__38_InstructionList & outArgument0,
+                                                                      GGS_bool & ioArgument1,
+                                                                      GGS_bool & ioArgument2,
+                                                                      GGS_labelMap & ioArgument3,
+                                                                      Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_instruction_5F_list_i4_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_instruction_5F_list_i4_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_interrupt_5F_definition_i5_ (GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                                                          GGS_bool & ioArgument1,
+                                                                          GGS_bool & ioArgument2,
+                                                                          Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_interrupt_5F_definition_i5_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_interrupt_5F_definition_i5_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_routine_5F_definition_i6_ (GGS_pic_31__38_RoutineDefinitionList & ioArgument0,
+                                                                        GGS_bool & ioArgument1,
+                                                                        GGS_bool & ioArgument2,
+                                                                        Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_routine_5F_definition_i6_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_routine_5F_definition_i6_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i7_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                                      Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i7_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i7_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i8_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                                      Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i8_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i8_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i9_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                                      Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i9_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_factor_i9_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_expression_i10_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                                           Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_condition_5F_expression_i10_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_expression_i10_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_term_i11_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                                     Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_condition_5F_term_i11_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_condition_5F_term_i11_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i12_ (GGS_abstractBlockTerminationForBlockInstruction & outArgument0,
+                                                                        Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i12_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i12_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i13_ (GGS_abstractBlockTerminationForBlockInstruction & outArgument0,
+                                                                        Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i13_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i13_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i14_ (GGS_abstractBlockTerminationForBlockInstruction & outArgument0,
+                                                                        Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i14_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_block_5F_termination_i14_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_structured_5F_instruction_i15_ (GGS_pic_31__38_PiccoloInstruction & outArgument0,
+                                                                             GGS_bool & ioArgument1,
+                                                                             GGS_bool & ioArgument2,
+                                                                             GGS_labelMap & ioArgument3,
+                                                                             Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_structured_5F_instruction_i15_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_structured_5F_instruction_i15_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_structured_5F_if_5F_instruction_i16_ (const GGS_lstring constinArgument0,
+                                                                                   GGS_pic_31__38_PiccoloInstruction & outArgument1,
+                                                                                   GGS_bool & ioArgument2,
+                                                                                   GGS_bool & ioArgument3,
+                                                                                   GGS_labelMap & ioArgument4,
+                                                                                   Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_structured_5F_if_5F_instruction_i16_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_structured_5F_if_5F_instruction_i16_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_syntax_simple_5F_instruction_i17_ (GGS_pic_31__38_PiccoloSimpleInstruction & outArgument0,
+                                                                         Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_syntax_simple_5F_instruction_i17_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_syntax_simple_5F_instruction_i17_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
 
 
 
 //--- Select methods
-  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_0 (Lexique_piccolo_5F_lexique *) = 0 ;
+  protected: virtual int32_t select_pic_31__38__5F_syntax_0 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_1 (Lexique_piccolo_5F_lexique *) = 0 ;
+  protected: virtual int32_t select_pic_31__38__5F_syntax_1 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_2 (Lexique_piccolo_5F_lexique *) = 0 ;
+  protected: virtual int32_t select_pic_31__38__5F_syntax_2 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_3 (Lexique_piccolo_5F_lexique *) = 0 ;
+  protected: virtual int32_t select_pic_31__38__5F_syntax_3 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_4 (Lexique_piccolo_5F_lexique *) = 0 ;
+  protected: virtual int32_t select_pic_31__38__5F_syntax_4 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_5 (Lexique_piccolo_5F_lexique *) = 0 ;
+  protected: virtual int32_t select_pic_31__38__5F_syntax_5 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_6 (Lexique_piccolo_5F_lexique *) = 0 ;
+  protected: virtual int32_t select_pic_31__38__5F_syntax_6 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_7 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_8 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_9 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_10 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_11 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_12 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_13 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_14 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_15 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_16 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_17 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_18 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_19 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_20 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_21 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_22 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_23 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_24 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_25 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_26 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_27 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_28 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_29 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_30 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_31 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_32 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_33 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_34 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_35 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_36 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_37 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_38 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_39 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_40 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_41 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_42 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_43 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_44 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_45 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_46 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_47 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_48 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_49 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_50 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_51 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_52 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_53 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_54 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_55 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_56 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_57 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_58 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_59 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_60 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_61 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_62 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_63 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_syntax_64 (Lexique_piccolo_5F_lexique *) = 0 ;
 
 
 } ;
 
-
 //--------------------------------------------------------------------------------------------------
 //
-//                               Bool options                                                    
-//
-//--------------------------------------------------------------------------------------------------
-
-extern BoolCommandLineOption gOption_piccoloOptions_doNotReorderCluster ;
-
-extern BoolCommandLineOption gOption_piccoloOptions_doNotWarnRecursive ;
-
-extern BoolCommandLineOption gOption_piccoloOptions_generateGraphvizFiles ;
-
-extern BoolCommandLineOption gOption_piccoloOptions_generateAssembly ;
-
-extern BoolCommandLineOption gOption_piccoloOptions_output_5F_C_5F_Array ;
-
-extern BoolCommandLineOption gOption_piccoloOptions_ouputListingFile ;
-
-extern BoolCommandLineOption gOption_piccoloOptions_performOptimizations ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//                               UInt options                                                    
+//Parser class 'communs' declaration
 //
 //--------------------------------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------------------------------
-//
-//                              String options                                                   
-//
-//--------------------------------------------------------------------------------------------------
+class cParser_communs {
+//--- Virtual destructor
+  public: virtual ~ cParser_communs (void) { }
 
-extern StringCommandLineOption gOption_piccoloOptions_optimizationFlags ;
+//--- Non terminal declarations
+  protected: virtual void nt_bit_5F_number_5F_parsing_ (class GGS_bitNumberExpression & outArgument0,
+                                                        class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//                              String List options                                              
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_bit_5F_number_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_configuration_5F_definition_ (class GGS_configDefinitionList & ioArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Routine 'pic18BootloaderSpecificationAnalysis????????!!!!!'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_configuration_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void routine_pic_31__38_BootloaderSpecificationAnalysis_3F__3F__3F__3F__3F__3F__3F__3F__21__21__21__21__21_ (const class GGS_string constinArgument0,
-                                                                                                             const class GGS_lstring constinArgument1,
-                                                                                                             const class GGS_lstring constinArgument2,
-                                                                                                             const class GGS_routineDeclarationList constinArgument3,
-                                                                                                             const class GGS_bootloaderReservedRAMmap constinArgument4,
-                                                                                                             const class GGS_luint constinArgument5,
-                                                                                                             const class GGS_routineDeclarationList constinArgument6,
-                                                                                                             const class GGS_ramDefinitionList constinArgument7,
-                                                                                                             class GGS_string & outArgument8,
-                                                                                                             class GGS_piccoloDeviceModel & outArgument9,
-                                                                                                             class GGS_uint & outArgument10,
-                                                                                                             class GGS_ramBankTable & outArgument11,
-                                                                                                             class GGS_registerTable & outArgument12,
-                                                                                                             class Compiler * inCompiler
-                                                                                                             COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_constant_5F_definition_ (class GGS_constantDefinitionList & ioArgument0,
+                                                      class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension mutating proc '@branchOverflowMap insertKey'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_constant_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void extensionSetter_insertKey (class GGS_branchOverflowMap & ioObject,
-                                const class GGS_string constin_inKey,
-                                const class GGS_string constin_inValue,
-                                class Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_declaration_5F_in_5F_ram_ (class GGS_declarationInRam & outArgument0,
+                                                        class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@ipic18SequentialInstruction instructionRelativeBranchOverflow'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_declaration_5F_in_5F_ram_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_instructionRelativeBranchOverflow (class cPtr_ipic_31__38_SequentialInstruction * inObject,
-                                                            const class GGS_uint constin_inAddress,
-                                                            const class GGS_string constin_inBlockLabel,
-                                                            const class GGS_symbolTableForRelativesResolution constin_inSymbolTable,
-                                                            class GGS_branchOverflowMap & io_ioOverflowMap,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_immediate_5F_bitwise_5F_factor_ (class GGS_immediatExpression & outArgument0,
+                                                              class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@ipic18AbstractBlockTerminator terminatorRelativeBranchOverflow'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_immediate_5F_bitwise_5F_factor_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_terminatorRelativeBranchOverflow (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                           const class GGS_uint constin_inAddress,
-                                                           const class GGS_string constin_inBlockLabel,
-                                                           const class GGS_symbolTableForRelativesResolution constin_inSymbolTable,
-                                                           const class GGS_string constin_inNextBlockLabel,
-                                                           class GGS_branchOverflowMap & io_ioOverflowMap,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_immediate_5F_bitwise_5F_term_ (class GGS_immediatExpression & outArgument0,
+                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@ipic18AbstractBlockTerminator performTerminatorRelativeBranchResolution'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_immediate_5F_bitwise_5F_term_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_performTerminatorRelativeBranchResolution (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                                    const class GGS_uint constin_inAddress,
-                                                                    const class GGS_string constin_inBlockLabel,
-                                                                    const class GGS_symbolTableForRelativesResolution constin_inSymbolTable,
-                                                                    const class GGS_string constin_inNextBlockLabel,
-                                                                    class GGS_uint & io_ioConversionCount,
-                                                                    class GGS_string & io_ioListFileContents,
-                                                                    class GGS_ipic_31__38_AbstractBlockTerminator & out_outModifiedTerminator,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_immediate_5F_expression_ (class GGS_immediatExpression & outArgument0,
+                                                       class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@ipic18SequentialInstruction generateCode'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_immediate_5F_expression_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_generateCode (class cPtr_ipic_31__38_SequentialInstruction * inObject,
-                                       const class GGS_uint constin_inAddress,
-                                       const class GGS_symbolTableForRelativesResolution constin_inSymbolTable,
-                                       const class GGS_pic_31__38__5F_dataAddressMap constin_inDataMap,
-                                       class GGS_codeList & out_outCode,
-                                       class Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_immediate_5F_factor_ (class GGS_immediatExpression & outArgument0,
+                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@ipic18AbstractBlockTerminator generateTerminatorCode'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_immediate_5F_factor_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_generateTerminatorCode (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                 const class GGS_uint constin_inAddress,
-                                                 const class GGS_symbolTableForRelativesResolution constin_inSymbolTable,
-                                                 const class GGS_string constin_inNextBlockLabel,
-                                                 class GGS_codeList & out_outCode,
-                                                 class Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_immediate_5F_primary_ (class GGS_immediatExpression & outArgument0,
+                                                    class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension func '@ipic18AbstractBlockTerminator isEqualToTerminator'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_immediate_5F_primary_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-class GGS_bool callExtensionGetter_isEqualToTerminator (const class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                        const class GGS_ipic_31__38_AbstractBlockTerminator constin_inTerminator,
-                                                        class Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_immediate_5F_term_ (class GGS_immediatExpression & outArgument0,
+                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@baseline_instruction_IF_BitTest getBaseCode'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_immediate_5F_term_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_getBaseCode (class cPtr_baseline_5F_instruction_5F_IF_5F_BitTest * inObject,
-                                      class GGS_uint & out_outBaseCode,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_ (class GGS_bool & outArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@baseline_instruction_IF_BitTest getMnemonic'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_getMnemonic (class cPtr_baseline_5F_instruction_5F_IF_5F_BitTest * inObject,
-                                      class GGS_string & out_outMnemonic,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_ram_5F_definition_ (class GGS_ramDefinitionList & ioArgument0,
+                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@midrange_instruction instructionUsesGOTOorCALL'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_ram_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_instructionUsesGOTOorCALL (class cPtr_midrange_5F_instruction * inObject,
-                                                    class GGS_bool & io_ioUsesGOTOorCALL,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_register_5F_parsing_ (class GGS_registerExpression & outArgument0,
+                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@midrange_instruction build_midrange_ipic_instructionList'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: virtual void nt_register_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-void callExtensionMethod_build_5F_midrange_5F_ipic_5F_instructionList (class cPtr_midrange_5F_instruction * inObject,
-                                                                       const class GGS_routineMap constin_inRoutineMap,
-                                                                       const class GGS_registerTable constin_inRegisterTable,
-                                                                       const class GGS_constantMap constin_inConstantMap,
-                                                                       class GGS_uint & io_ioLocalLabelIndex,
-                                                                       class GGS_midrange_5F_intermediate_5F_instructionList & io_ioGeneratedInstructionList,
-                                                                       class GGS_string & io_ioListFileContents,
-                                                                       const class GGS_uint constin_inTotalBankCount,
-                                                                       class GGS_uint & io_ioCurrentBank,
-                                                                       const class GGS_bool constin_inShouldPreserveBank,
-                                                                       class GGS_bool & io_ioContinuesInSequence,
-                                                                       const class GGS_routineKind constin_inRoutineKind,
-                                                                       class GGS_stringset & io_ioUsedRegisters,
-                                                                       class Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@midrange_conditionExpression buildIPICinstructionForCondition'
-//
-//--------------------------------------------------------------------------------------------------
+//--- Rule declarations
+  protected: void rule_communs_configuration_5F_definition_i0_ (GGS_configDefinitionList & ioArgument0,
+                                                                Lexique_piccolo_5F_lexique * inLexique) ;
 
-void callExtensionMethod_buildIPICinstructionForCondition (class cPtr_midrange_5F_conditionExpression * inObject,
-                                                           const class GGS_uint constin_inTotalBankCount,
-                                                           const class GGS_uint constin_inCurrentBank,
-                                                           const class GGS_registerTable constin_inRegisterTable,
-                                                           const class GGS_constantMap constin_inConstantMap,
-                                                           class GGS_uint & io_ioLocalLabelIndex,
-                                                           const class GGS_bool constin_inComplementaryBranch,
-                                                           const class GGS_location constin_inInstructionLocation,
-                                                           const class GGS_string constin_inTargetLabel,
-                                                           class GGS_midrange_5F_intermediate_5F_instructionList & io_ioGeneratedInstructionList,
-                                                           class GGS_string & io_ioListFileContents,
-                                                           class GGS_stringset & io_ioUsedRegisters,
-                                                           class Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
+/*  protected: void rule_communs_configuration_5F_definition_i0_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@ipic18SequentialInstruction buildInstructionInvocationGraph'
-//
-//--------------------------------------------------------------------------------------------------
+  protected: void rule_communs_configuration_5F_definition_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
 
-void callExtensionMethod_buildInstructionInvocationGraph (class cPtr_ipic_31__38_SequentialInstruction * inObject,
-                                                          const class GGS_lstring constin_inBlockLabel,
-                                                          class GGS_string & io_ioGraphVizString,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
+  protected: void rule_communs_declaration_5F_in_5F_ram_i1_ (GGS_declarationInRam & outArgument0,
+                                                             Lexique_piccolo_5F_lexique * inLexique) ;
 
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@ipic18AbstractBlockTerminator buildTerminatorInvocationGraph'
-//
-//--------------------------------------------------------------------------------------------------
+/*  protected: void rule_communs_declaration_5F_in_5F_ram_i1_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
 
-void callExtensionMethod_buildTerminatorInvocationGraph (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                         const class GGS_lstring constin_inBlockLabel,
-                                                         class GGS_string & io_ioGraphVizString,
-                                                         const class GGS_bool constin_inDottedArrow,
-                                                         class Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
+  protected: void rule_communs_declaration_5F_in_5F_ram_i1_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_ram_5F_definition_i2_ (GGS_ramDefinitionList & ioArgument0,
+                                                      Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_ram_5F_definition_i2_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_ram_5F_definition_i2_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_constant_5F_definition_i3_ (GGS_constantDefinitionList & ioArgument0,
+                                                           Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_constant_5F_definition_i3_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_constant_5F_definition_i3_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_immediate_5F_expression_i4_ (GGS_immediatExpression & outArgument0,
+                                                            Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_immediate_5F_expression_i4_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_immediate_5F_expression_i4_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_immediate_5F_bitwise_5F_term_i5_ (GGS_immediatExpression & outArgument0,
+                                                                 Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_immediate_5F_bitwise_5F_term_i5_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_immediate_5F_bitwise_5F_term_i5_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_immediate_5F_bitwise_5F_factor_i6_ (GGS_immediatExpression & outArgument0,
+                                                                   Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_immediate_5F_bitwise_5F_factor_i6_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_immediate_5F_bitwise_5F_factor_i6_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_immediate_5F_term_i7_ (GGS_immediatExpression & outArgument0,
+                                                      Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_immediate_5F_term_i7_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_immediate_5F_term_i7_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_immediate_5F_factor_i8_ (GGS_immediatExpression & outArgument0,
+                                                        Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_immediate_5F_factor_i8_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_immediate_5F_factor_i8_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_immediate_5F_primary_i9_ (GGS_immediatExpression & outArgument0,
+                                                         Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_immediate_5F_primary_i9_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_immediate_5F_primary_i9_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_register_5F_parsing_i10_ (GGS_registerExpression & outArgument0,
+                                                         Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_register_5F_parsing_i10_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_register_5F_parsing_i10_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_bit_5F_number_5F_parsing_i11_ (GGS_bitNumberExpression & outArgument0,
+                                                              Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_bit_5F_number_5F_parsing_i11_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_bit_5F_number_5F_parsing_i11_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_bit_5F_number_5F_parsing_i12_ (GGS_bitNumberExpression & outArgument0,
+                                                              Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_bit_5F_number_5F_parsing_i12_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_bit_5F_number_5F_parsing_i12_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_bit_5F_number_5F_parsing_i13_ (GGS_bitNumberExpression & outArgument0,
+                                                              Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_bit_5F_number_5F_parsing_i13_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_bit_5F_number_5F_parsing_i13_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_communs_optional_5F_w_5F_as_5F_dest_i14_ (GGS_bool & outArgument0,
+                                                                 Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_communs_optional_5F_w_5F_as_5F_dest_i14_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_communs_optional_5F_w_5F_as_5F_dest_i14_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+
+
+//--- Select methods
+  protected: virtual int32_t select_communs_0 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_1 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_2 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_3 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_4 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_5 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_6 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_7 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_8 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_9 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_10 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_11 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_12 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_13 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_14 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_15 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_16 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_17 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_18 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_19 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_communs_20 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+
+} ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Abstract extension func '@ipic18AbstractBlockTerminator needToInsertJumpInstruction'
-//
+//  GRAMMAR pic18_include_grammar
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool callExtensionGetter_needToInsertJumpInstruction (const class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                                const class GGS_string constin_inNextBlockLabel,
-                                                                class Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@ipic18AbstractBlockTerminator buildTerminatorOrderedGraph'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_buildTerminatorOrderedGraph (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                      const class GGS_lstring constin_inBlockLabel,
-                                                      class GGS_blockInvocationGraph & io_ioGraph,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  GRAMMAR baseline_include_grammar
-//--------------------------------------------------------------------------------------------------
-
-class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_syntax,
-                                                public cParser_communs {
-//------------------------------------- 'baseline_condition_expression' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_condition_5F_expression_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_condition_5F_expression_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_condition_5F_expression_ (GGS_baseline_5F_conditionExpression & outArgument0,
-                                                                Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//------------------------------------- 'baseline_condition_factor' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_condition_5F_factor_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_condition_5F_factor_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_condition_5F_factor_ (GGS_baseline_5F_conditionExpression & outArgument0,
-                                                            Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//------------------------------------- 'baseline_condition_term' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_condition_5F_term_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_condition_5F_term_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_condition_5F_term_ (GGS_baseline_5F_conditionExpression & outArgument0,
-                                                          Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//------------------------------------- 'baseline_instruction_list' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_instruction_5F_list_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_instruction_5F_list_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_instruction_5F_list_ (GGS_baseline_5F_instructionList & outArgument0,
-                                                            GGS_labelMap & ioArgument1,
-                                                            Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//------------------------------------- 'baseline_routine_definition' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_routine_5F_definition_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_routine_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_routine_5F_definition_ (GGS_baseline_5F_routineDefinitionList & ioArgument0,
-                                                              Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//------------------------------------- 'baseline_simple_instruction' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_simple_5F_instruction_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_simple_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_simple_5F_instruction_ (GGS_baseline_5F_instruction & outArgument0,
-                                                              Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//------------------------------------- 'baseline_structured_if_instruction' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_ (const GGS_lstring inArgument0,
-                                                                        GGS_baseline_5F_instruction & outArgument1,
-                                                                        GGS_labelMap & ioArgument2,
-                                                                        Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//------------------------------------- 'baseline_structured_instruction' non terminal
-//--- 'parse' label
- /*  public: virtual void nt_baseline_5F_structured_5F_instruction_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
-
-//--- indexing
-  public: virtual void nt_baseline_5F_structured_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
-
-//----------- '' label
-  public: virtual void nt_baseline_5F_structured_5F_instruction_ (GGS_baseline_5F_instruction & outArgument0,
-                                                                  GGS_labelMap & ioArgument1,
-                                                                  Lexique_piccolo_5F_lexique * inCompiler) ;
-
+class cGrammar_pic_31__38__5F_include_5F_grammar : public cParser_pic_31__38__5F_syntax,
+                                                   public cParser_communs {
 //------------------------------------- 'bit_number_parsing' non terminal
 //--- 'parse' label
  /*  public: virtual void nt_bit_5F_number_5F_parsing_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
@@ -751,6 +1268,132 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
 //----------- '' label
   public: virtual void nt_bit_5F_number_5F_parsing_ (GGS_bitNumberExpression & outArgument0,
                                                      Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//------------------------------------- 'block_termination' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_block_5F_termination_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_block_5F_termination_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_block_5F_termination_ (GGS_abstractBlockTerminationForBlockInstruction & outArgument0,
+                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//------------------------------------- 'body' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_body_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_body_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_body_ (GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                 GGS_pic_31__38_RoutineDefinitionList & ioArgument1,
+                                 GGS_pic_31__38_MacroDefinitionList & ioArgument2,
+                                 GGS__5B_lstring_5D_ & ioArgument3,
+                                 GGS__5B_lstring_5D_ & ioArgument4,
+                                 GGS_ramDefinitionList & ioArgument5,
+                                 GGS__5B_lstring_5D_ & ioArgument6,
+                                 GGS_configDefinitionList & ioArgument7,
+                                 GGS_constantDefinitionList & ioArgument8,
+                                 GGS_checkpicList & ioArgument9,
+                                 GGS_dataList & ioArgument10,
+                                 GGS_bool & ioArgument11,
+                                 GGS_bool & ioArgument12,
+                                 Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//--- Start symbol
+  public: static void _performSourceFileParsing_ (Compiler * inCompiler,
+                                                  GGS_lstring inFileName,
+                                                  GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                                  GGS_pic_31__38_RoutineDefinitionList & ioArgument1,
+                                                  GGS_pic_31__38_MacroDefinitionList & ioArgument2,
+                                                  GGS__5B_lstring_5D_ & ioArgument3,
+                                                  GGS__5B_lstring_5D_ & ioArgument4,
+                                                  GGS_ramDefinitionList & ioArgument5,
+                                                  GGS__5B_lstring_5D_ & ioArgument6,
+                                                  GGS_configDefinitionList & ioArgument7,
+                                                  GGS_constantDefinitionList & ioArgument8,
+                                                  GGS_checkpicList & ioArgument9,
+                                                  GGS_dataList & ioArgument10,
+                                                  GGS_bool & ioArgument11,
+                                                  GGS_bool & ioArgument12
+                                                  COMMA_LOCATION_ARGS) ;
+
+  public: static void _performSourceStringParsing_ (Compiler * inCompiler,
+                                                    GGS_string inSourceString,
+                                                    GGS_string inNameString,
+                                                    GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                                    GGS_pic_31__38_RoutineDefinitionList & ioArgument1,
+                                                    GGS_pic_31__38_MacroDefinitionList & ioArgument2,
+                                                    GGS__5B_lstring_5D_ & ioArgument3,
+                                                    GGS__5B_lstring_5D_ & ioArgument4,
+                                                    GGS_ramDefinitionList & ioArgument5,
+                                                    GGS__5B_lstring_5D_ & ioArgument6,
+                                                    GGS_configDefinitionList & ioArgument7,
+                                                    GGS_constantDefinitionList & ioArgument8,
+                                                    GGS_checkpicList & ioArgument9,
+                                                    GGS_dataList & ioArgument10,
+                                                    GGS_bool & ioArgument11,
+                                                    GGS_bool & ioArgument12
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--- Indexing
+  public: static void performIndexing (Compiler * inCompiler,
+                                       const String & inSourceFilePath) ;
+
+//--- Only lexical analysis
+  public: static void performOnlyLexicalAnalysis (Compiler * inCompiler,
+                                                  const String & inSourceFilePath) ;
+
+//--- Only syntax analysis
+  public: static void performOnlySyntaxAnalysis (Compiler * inCompiler,
+                                                 const String & inSourceFilePath) ;
+
+//------------------------------------- 'checkpic_definition' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_checkpic_5F_definition_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_checkpic_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_checkpic_5F_definition_ (GGS_checkpicList & ioArgument0,
+                                                   Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//------------------------------------- 'condition_expression' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_condition_5F_expression_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_condition_5F_expression_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_condition_5F_expression_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                    Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//------------------------------------- 'condition_factor' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_condition_5F_factor_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_condition_5F_factor_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_condition_5F_factor_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                                Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//------------------------------------- 'condition_term' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_condition_5F_term_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_condition_5F_term_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_condition_5F_term_ (GGS_pic_31__38_ConditionExpression & outArgument0,
+                                              Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'configuration_definition' non terminal
 //--- 'parse' label
@@ -773,6 +1416,17 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
 //----------- '' label
   public: virtual void nt_constant_5F_definition_ (GGS_constantDefinitionList & ioArgument0,
                                                    Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//------------------------------------- 'data_definition' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_data_5F_definition_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_data_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_data_5F_definition_ (GGS_dataList & ioArgument0,
+                                               Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'declaration_in_ram' non terminal
 //--- 'parse' label
@@ -851,6 +1505,33 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_immediate_5F_term_ (GGS_immediatExpression & outArgument0,
                                               Lexique_piccolo_5F_lexique * inCompiler) ;
 
+//------------------------------------- 'instruction_list' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_instruction_5F_list_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_instruction_5F_list_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_instruction_5F_list_ (GGS_pic_31__38_InstructionList & outArgument0,
+                                                GGS_bool & ioArgument1,
+                                                GGS_bool & ioArgument2,
+                                                GGS_labelMap & ioArgument3,
+                                                Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//------------------------------------- 'interrupt_definition' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_interrupt_5F_definition_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+
+//--- indexing
+  public: virtual void nt_interrupt_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_interrupt_5F_definition_ (GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                                    GGS_bool & ioArgument1,
+                                                    GGS_bool & ioArgument2,
+                                                    Lexique_piccolo_5F_lexique * inCompiler) ;
+
 //------------------------------------- 'optional_w_as_dest' non terminal
 //--- 'parse' label
  /*  public: virtual void nt_optional_5F_w_5F_as_5F_dest_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
@@ -884,121 +1565,188 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_register_5F_parsing_ (GGS_registerExpression & outArgument0,
                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
 
-//------------------------------------- 'section_list' non terminal
+//------------------------------------- 'routine_definition' non terminal
 //--- 'parse' label
- /*  public: virtual void nt_section_5F_list_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
+ /*  public: virtual void nt_routine_5F_definition_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
 
 //--- indexing
-  public: virtual void nt_section_5F_list_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
+  public: virtual void nt_routine_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_section_5F_list_ (GGS_baseline_5F_routineDefinitionList & ioArgument0,
-                                            GGS_lstringlist & ioArgument1,
-                                            GGS_ramDefinitionList & ioArgument2,
-                                            GGS_lstringlist & ioArgument3,
-                                            GGS_configDefinitionList & ioArgument4,
-                                            GGS_constantDefinitionList & ioArgument5,
-                                            Lexique_piccolo_5F_lexique * inCompiler) ;
+  public: virtual void nt_routine_5F_definition_ (GGS_pic_31__38_RoutineDefinitionList & ioArgument0,
+                                                  GGS_bool & ioArgument1,
+                                                  GGS_bool & ioArgument2,
+                                                  Lexique_piccolo_5F_lexique * inCompiler) ;
 
-//--- Start symbol
-  public: static void _performSourceFileParsing_ (Compiler * inCompiler,
-                                                  GGS_lstring inFileName,
-                                                  GGS_baseline_5F_routineDefinitionList & ioArgument0,
-                                                  GGS_lstringlist & ioArgument1,
-                                                  GGS_ramDefinitionList & ioArgument2,
-                                                  GGS_lstringlist & ioArgument3,
-                                                  GGS_configDefinitionList & ioArgument4,
-                                                  GGS_constantDefinitionList & ioArgument5
-                                                  COMMA_LOCATION_ARGS) ;
+//------------------------------------- 'simple_instruction' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_simple_5F_instruction_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
 
-  public: static void _performSourceStringParsing_ (Compiler * inCompiler,
-                                                    GGS_string inSourceString,
-                                                    GGS_string inNameString,
-                                                    GGS_baseline_5F_routineDefinitionList & ioArgument0,
-                                                    GGS_lstringlist & ioArgument1,
-                                                    GGS_ramDefinitionList & ioArgument2,
-                                                    GGS_lstringlist & ioArgument3,
-                                                    GGS_configDefinitionList & ioArgument4,
-                                                    GGS_constantDefinitionList & ioArgument5
-                                                    COMMA_LOCATION_ARGS) ;
+//--- indexing
+  public: virtual void nt_simple_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
-//--- Indexing
-  public: static void performIndexing (Compiler * inCompiler,
-                                       const String & inSourceFilePath) ;
+//----------- '' label
+  public: virtual void nt_simple_5F_instruction_ (GGS_pic_31__38_PiccoloSimpleInstruction & outArgument0,
+                                                  Lexique_piccolo_5F_lexique * inCompiler) ;
 
-//--- Only lexical analysis
-  public: static void performOnlyLexicalAnalysis (Compiler * inCompiler,
-                                                  const String & inSourceFilePath) ;
+//------------------------------------- 'structured_if_instruction' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_structured_5F_if_5F_instruction_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
 
-//--- Only syntax analysis
-  public: static void performOnlySyntaxAnalysis (Compiler * inCompiler,
-                                                 const String & inSourceFilePath) ;
+//--- indexing
+  public: virtual void nt_structured_5F_if_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_0 (Lexique_piccolo_5F_lexique *) ;
+//----------- '' label
+  public: virtual void nt_structured_5F_if_5F_instruction_ (const GGS_lstring inArgument0,
+                                                            GGS_pic_31__38_PiccoloInstruction & outArgument1,
+                                                            GGS_bool & ioArgument2,
+                                                            GGS_bool & ioArgument3,
+                                                            GGS_labelMap & ioArgument4,
+                                                            Lexique_piccolo_5F_lexique * inCompiler) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_1 (Lexique_piccolo_5F_lexique *) ;
+//------------------------------------- 'structured_instruction' non terminal
+//--- 'parse' label
+ /*  public: virtual void nt_structured_5F_instruction_parse (Lexique_piccolo_5F_lexique * inCompiler) ; */
 
-  public: virtual int32_t select_baseline_5F_syntax_2 (Lexique_piccolo_5F_lexique *) ;
+//--- indexing
+  public: virtual void nt_structured_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_3 (Lexique_piccolo_5F_lexique *) ;
+//----------- '' label
+  public: virtual void nt_structured_5F_instruction_ (GGS_pic_31__38_PiccoloInstruction & outArgument0,
+                                                      GGS_bool & ioArgument1,
+                                                      GGS_bool & ioArgument2,
+                                                      GGS_labelMap & ioArgument3,
+                                                      Lexique_piccolo_5F_lexique * inCompiler) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_4 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_0 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_5 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_1 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_6 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_2 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_7 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_3 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_8 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_4 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_9 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_5 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_10 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_6 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_11 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_7 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_12 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_8 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_13 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_9 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_14 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_10 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_15 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_11 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_16 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_12 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_17 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_13 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_18 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_14 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_19 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_15 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_20 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_16 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_21 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_17 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_22 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_18 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_23 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_19 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_24 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_20 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_25 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_21 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_26 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_22 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_27 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_23 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_28 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_24 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_29 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_25 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_30 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_26 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_31 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_27 (Lexique_piccolo_5F_lexique *) ;
 
-  public: virtual int32_t select_baseline_5F_syntax_32 (Lexique_piccolo_5F_lexique *) ;
+  public: virtual int32_t select_pic_31__38__5F_syntax_28 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_29 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_30 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_31 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_32 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_33 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_34 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_35 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_36 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_37 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_38 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_39 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_40 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_41 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_42 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_43 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_44 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_45 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_46 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_47 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_48 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_49 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_50 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_51 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_52 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_53 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_54 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_55 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_56 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_57 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_58 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_59 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_60 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_61 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_62 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_63 (Lexique_piccolo_5F_lexique *) ;
+
+  public: virtual int32_t select_pic_31__38__5F_syntax_64 (Lexique_piccolo_5F_lexique *) ;
 
   public: virtual int32_t select_communs_0 (Lexique_piccolo_5F_lexique *) ;
 
@@ -1044,3 +1792,412 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
 } ;
 
 //--------------------------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------------------------
+//
+//Parser class 'pic18_start_symbol' declaration
+//
+//--------------------------------------------------------------------------------------------------
+
+class cParser_pic_31__38__5F_start_5F_symbol {
+//--- Virtual destructor
+  public: virtual ~ cParser_pic_31__38__5F_start_5F_symbol (void) { }
+
+//--- Non terminal declarations
+  protected: virtual void nt_body_ (class GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
+                                    class GGS_pic_31__38_RoutineDefinitionList & ioArgument1,
+                                    class GGS_pic_31__38_MacroDefinitionList & ioArgument2,
+                                    class GGS__5B_lstring_5D_ & ioArgument3,
+                                    class GGS__5B_lstring_5D_ & ioArgument4,
+                                    class GGS_ramDefinitionList & ioArgument5,
+                                    class GGS__5B_lstring_5D_ & ioArgument6,
+                                    class GGS_configDefinitionList & ioArgument7,
+                                    class GGS_constantDefinitionList & ioArgument8,
+                                    class GGS_checkpicList & ioArgument9,
+                                    class GGS_dataList & ioArgument10,
+                                    class GGS_bool & ioArgument11,
+                                    class GGS_bool & ioArgument12,
+                                    class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_body_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
+                                                                            class GGS_string & outArgument1,
+                                                                            class GGS_uint & outArgument2,
+                                                                            class GGS_ramBankTable & outArgument3,
+                                                                            class GGS_registerTable & outArgument4,
+                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                            class GGS_routineDeclarationList & outArgument6,
+                                                                            class GGS_routineDeclarationList & outArgument7,
+                                                                            class GGS_luint & outArgument8,
+                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+
+//--- Rule declarations
+  protected: void rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
+                                                                                                        GGS_string & outArgument1,
+                                                                                                        GGS_uint & outArgument2,
+                                                                                                        GGS_ramBankTable & outArgument3,
+                                                                                                        GGS_registerTable & outArgument4,
+                                                                                                        GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                                                        GGS_routineDeclarationList & outArgument6,
+                                                                                                        GGS_routineDeclarationList & outArgument7,
+                                                                                                        GGS_luint & outArgument8,
+                                                                                                        Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+
+
+//--- Select methods
+  protected: virtual int32_t select_pic_31__38__5F_start_5F_symbol_0 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Routine 'pic18_analyze??'
+//
+//--------------------------------------------------------------------------------------------------
+
+void routine_pic_31__38__5F_analyze_3F__3F_ (const class GGS_pic_31__38_AST constinArgument0,
+                                             const class GGS_string constinArgument1,
+                                             class Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Parser class 'midrange_syntax' declaration
+//
+//--------------------------------------------------------------------------------------------------
+
+class cParser_midrange_5F_syntax {
+//--- Virtual destructor
+  public: virtual ~ cParser_midrange_5F_syntax (void) { }
+
+//--- Non terminal declarations
+  protected: virtual void nt_bit_5F_number_5F_parsing_ (class GGS_bitNumberExpression & outArgument0,
+                                                        class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_bit_5F_number_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_configuration_5F_definition_ (class GGS_configDefinitionList & ioArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_configuration_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_constant_5F_definition_ (class GGS_constantDefinitionList & ioArgument0,
+                                                      class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_constant_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_declaration_5F_in_5F_ram_ (class GGS_declarationInRam & outArgument0,
+                                                        class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_declaration_5F_in_5F_ram_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_immediate_5F_expression_ (class GGS_immediatExpression & outArgument0,
+                                                       class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_immediate_5F_expression_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_expression_ (class GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_expression_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_factor_ (class GGS_midrange_5F_conditionExpression & outArgument0,
+                                                               class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_factor_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_term_ (class GGS_midrange_5F_conditionExpression & outArgument0,
+                                                             class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_term_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_instruction_5F_list_ (class GGS_midrange_5F_instructionList & outArgument0,
+                                                               class GGS_bool & ioArgument1,
+                                                               class GGS_bool & ioArgument2,
+                                                               class GGS_labelMap & ioArgument3,
+                                                               class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_instruction_5F_list_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_interrupt_5F_definition_ (class GGS_midrange_5F_interruptDefinitionList & ioArgument0,
+                                                                   class GGS_bool & ioArgument1,
+                                                                   class GGS_bool & ioArgument2,
+                                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_interrupt_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_routine_5F_definition_ (class GGS_midrange_5F_routineDefinitionList & ioArgument0,
+                                                                 class GGS_bool & ioArgument1,
+                                                                 class GGS_bool & ioArgument2,
+                                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_routine_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_simple_5F_instruction_ (class GGS_midrange_5F_instruction & outArgument0,
+                                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_simple_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_if_5F_instruction_ (const class GGS_lstring constinArgument0,
+                                                                           class GGS_midrange_5F_instruction & outArgument1,
+                                                                           class GGS_bool & ioArgument2,
+                                                                           class GGS_bool & ioArgument3,
+                                                                           class GGS_labelMap & ioArgument4,
+                                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_if_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_instruction_ (class GGS_midrange_5F_instruction & outArgument0,
+                                                                     class GGS_bool & ioArgument1,
+                                                                     class GGS_bool & ioArgument2,
+                                                                     class GGS_labelMap & ioArgument3,
+                                                                     class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_ (class GGS_bool & outArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_ram_5F_definition_ (class GGS_ramDefinitionList & ioArgument0,
+                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_ram_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_register_5F_parsing_ (class GGS_registerExpression & outArgument0,
+                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_register_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
+                                                                            class GGS_string & outArgument1,
+                                                                            class GGS_uint & outArgument2,
+                                                                            class GGS_ramBankTable & outArgument3,
+                                                                            class GGS_registerTable & outArgument4,
+                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                            class GGS_routineDeclarationList & outArgument6,
+                                                                            class GGS_routineDeclarationList & outArgument7,
+                                                                            class GGS_luint & outArgument8,
+                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+
+//--- Rule declarations
+  protected: void rule_midrange_5F_syntax_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
+                                                                                            GGS_string & outArgument1,
+                                                                                            GGS_uint & outArgument2,
+                                                                                            GGS_ramBankTable & outArgument3,
+                                                                                            GGS_registerTable & outArgument4,
+                                                                                            GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                                            GGS_routineDeclarationList & outArgument6,
+                                                                                            GGS_routineDeclarationList & outArgument7,
+                                                                                            GGS_luint & outArgument8,
+                                                                                            Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_start_5F_symbol_i0_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_start_5F_symbol_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_instruction_5F_list_i1_ (GGS_midrange_5F_instructionList & outArgument0,
+                                                                               GGS_bool & ioArgument1,
+                                                                               GGS_bool & ioArgument2,
+                                                                               GGS_labelMap & ioArgument3,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_instruction_5F_list_i1_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_instruction_5F_list_i1_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_interrupt_5F_definition_i2_ (GGS_midrange_5F_interruptDefinitionList & ioArgument0,
+                                                                                   GGS_bool & ioArgument1,
+                                                                                   GGS_bool & ioArgument2,
+                                                                                   Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_interrupt_5F_definition_i2_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_interrupt_5F_definition_i2_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_routine_5F_definition_i3_ (GGS_midrange_5F_routineDefinitionList & ioArgument0,
+                                                                                 GGS_bool & ioArgument1,
+                                                                                 GGS_bool & ioArgument2,
+                                                                                 Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_routine_5F_definition_i3_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_routine_5F_definition_i3_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_instruction_i4_ (GGS_midrange_5F_instruction & outArgument0,
+                                                                                     GGS_bool & ioArgument1,
+                                                                                     GGS_bool & ioArgument2,
+                                                                                     GGS_labelMap & ioArgument3,
+                                                                                     Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_instruction_i4_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_instruction_i4_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_ (const GGS_lstring constinArgument0,
+                                                                                           GGS_midrange_5F_instruction & outArgument1,
+                                                                                           GGS_bool & ioArgument2,
+                                                                                           GGS_bool & ioArgument3,
+                                                                                           GGS_labelMap & ioArgument4,
+                                                                                           Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_simple_5F_instruction_i6_ (GGS_midrange_5F_instruction & outArgument0,
+                                                                                 Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_simple_5F_instruction_i6_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_simple_5F_instruction_i6_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i7_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i7_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i7_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i8_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i8_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i8_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i9_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i9_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i9_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_expression_i10_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                                    Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_expression_i10_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_expression_i10_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_term_i11_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                              Lexique_piccolo_5F_lexique * inLexique) ;
+
+/*  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_term_i11_parse (Lexique_piccolo_5F_lexique * inLexique) ; */
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_term_i11_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+
+
+//--- Select methods
+  protected: virtual int32_t select_midrange_5F_syntax_0 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_1 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_2 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_3 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_4 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_5 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_6 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_7 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_8 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_9 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_10 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_11 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_12 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_13 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_14 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_15 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_16 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_17 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_18 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_19 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_20 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_21 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_22 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_23 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_24 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_25 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_26 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_27 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_28 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_29 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_30 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_31 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_32 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_33 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_34 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_35 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_36 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_37 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Routine 'midrange_analyze??'
+//
+//--------------------------------------------------------------------------------------------------
+
+void routine_midrange_5F_analyze_3F__3F_ (const class GGS_midrange_5F_model constinArgument0,
+                                          const class GGS_string constinArgument1,
+                                          class Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
+

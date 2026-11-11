@@ -10,66 +10,108 @@
 
 //--------------------------------------------------------------------------------------------------
 //
-//Abstract extension proc '@ipic18AbstractBlockTerminator exploreAccessibleBlocksForStackComputations'
+//Extension func '@pic18RegisterComparison mnemonic' (as function)
 //
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_exploreAccessibleBlocksForStackComputations (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
-                                                                      class GGS_stringset & io_ioBlockToExploreSet,
-                                                                      class GGS_stringset & io_ioExploredBlockSet,
-                                                                      class GGS_uint & out_outStackNeeds,
-                                                                      class Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
+class GGS_string extensionGetter_mnemonic (const class GGS_pic_31__38_RegisterComparison & inObject,
+                                           class Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Extension proc '@ipic18SequentialInstruction buildCalledRoutineSetForStackComputations'
+//Extension func '@FA_instruction_base_code mnemonic' (as function)
 //
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_buildCalledRoutineSetForStackComputations (class cPtr_ipic_31__38_SequentialInstruction * inObject,
-                                                                    class GGS_stringset & io_ioRoutineCalledSet,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
+class GGS_string extensionGetter_mnemonic (const class GGS_FA_5F_instruction_5F_base_5F_code & inObject,
+                                           class Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Abstract extension proc '@ipic18SingleInstructionTerminator duration'
+//Extension proc '@ipic18Block enterReferencedLabels'
 //
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_duration (class cPtr_ipic_31__38_SingleInstructionTerminator * inObject,
-                                   const class GGS_blockDurationMap constin_inExploredBlockMap,
-                                   const class GGS_string constin_inNextLabel,
-                                   class GGS_uint & out_outMin,
-                                   class GGS_uint & out_outMax,
-                                   class Compiler * inCompiler
-                                   COMMA_LOCATION_ARGS) ;
+void extensionMethod_enterReferencedLabels (const class GGS_ipic_31__38_Block inObject,
+                                            const class GGS_symbolTableForBlockOptimization constin_inSymbolTable,
+                                            const class GGS_ipic_31__38_BlockList constin_inBlockList,
+                                            class GGS_stringset & io_ioReferencedBlockSet,
+                                            class Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Extension proc '@ipic18Block computeDuration'
+//Extension proc '@ipic18Block optimize'
 //
 //--------------------------------------------------------------------------------------------------
 
-void extensionMethod_computeDuration (const class GGS_ipic_31__38_Block inObject,
-                                      class GGS_blockDurationMap & io_ioExploredBlockMap,
-                                      const class GGS_string constin_inNextLabel,
-                                      class GGS_ipic_31__38_Block & out_outNewBlock,
-                                      class GGS_bool & io_ioContinue,
-                                      class Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
+void extensionMethod_optimize (const class GGS_ipic_31__38_Block inObject,
+                               const class GGS_symbolTableForBlockOptimization constin_inSymbolTable,
+                               const class GGS_optimizeFlagStruct constin_inOptimizeFlagStruct,
+                               const class GGS_ipic_31__38_BlockList constin_inBlockList,
+                               class GGS_bool & io_ioOptimizationDone,
+                               class GGS_string & io_ioListFileContents,
+                               class GGS_ipic_31__38_Block & out_outOptimizedBlock,
+                               class Compiler * inCompiler
+                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Abstract extension proc '@midrange_instruction addUsedRoutines'
+//Routine 'instructionListOptimization?????!&!'
 //
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_addUsedRoutines (class cPtr_midrange_5F_instruction * inObject,
-                                          class GGS_stringset & io_ioUsedRoutines,
-                                          class Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
+void routine_instructionListOptimization_3F__3F__3F__3F__3F__21__26__21_ (const class GGS_symbolTableForBlockOptimization constinArgument0,
+                                                                          const class GGS_optimizeFlagStruct constinArgument1,
+                                                                          const class GGS_ipic_31__38_BlockList constinArgument2,
+                                                                          const class GGS_ipic_31__38_SequentialInstructionList constinArgument3,
+                                                                          const class GGS_lstring constinArgument4,
+                                                                          class GGS_bool & outArgument5,
+                                                                          class GGS_string & ioArgument6,
+                                                                          class GGS_ipic_31__38_SequentialInstructionList & outArgument7,
+                                                                          class Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@pic18PiccoloSimpleInstruction analyzeSimpleInstruction'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_analyzeSimpleInstruction (class cPtr_pic_31__38_PiccoloSimpleInstruction * inObject,
+                                                   const class GGS_uint constin__5F_inAccessBankSplitOffset,
+                                                   const class GGS_routineMap constin__5F_inRoutineMap,
+                                                   const class GGS_registerTable constin__5F_inRegisterTable,
+                                                   const class GGS_pic_31__38__5F_dataMap constin__5F_inDataMap,
+                                                   const class GGS_constantMap constin__5F_inConstantMap,
+                                                   class GGS_uint & io__5F_ioCurrentBank,
+                                                   const class GGS_bool constin__5F_inShouldPreserveBSR,
+                                                   class GGS_stringset & io_ioUsedRegisters,
+                                                   class GGS_ipic_31__38_SequentialInstruction & out_outInstruction,
+                                                   class Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@pic18ConditionExpression analyzeCondition'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_analyzeCondition (class cPtr_pic_31__38_ConditionExpression * inObject,
+                                           const class GGS_uint constin_inAccessBankSplitOffset,
+                                           const class GGS_uint constin_inCurrentBank,
+                                           const class GGS_registerTable constin_inRegisterTable,
+                                           const class GGS_constantMap constin_inConstantMap,
+                                           class GGS_uint & io_ioLocalLabelIndex,
+                                           class GGS_ipic_31__38_BlockList & io_ioGeneratedBlockList,
+                                           const class GGS_lstring constin_inConditionTrueLabel,
+                                           const class GGS_lstring constin_inConditionFalseLabel,
+                                           class GGS_stringset & io_ioUsedRegisters,
+                                           class GGS_ipic_31__38_AbstractBlockTerminator & out_outCurrentBlockTerminator,
+                                           class Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //  GRAMMAR piccoloDevice_grammar
@@ -395,10 +437,10 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
   public: virtual void nt_body_ (GGS_pic_31__38_InterruptDefinitionList & ioArgument0,
                                  GGS_pic_31__38_RoutineDefinitionList & ioArgument1,
                                  GGS_pic_31__38_MacroDefinitionList & ioArgument2,
-                                 GGS_lstringlist & ioArgument3,
-                                 GGS_lstringlist & ioArgument4,
+                                 GGS__5B_lstring_5D_ & ioArgument3,
+                                 GGS__5B_lstring_5D_ & ioArgument4,
                                  GGS_ramDefinitionList & ioArgument5,
-                                 GGS_lstringlist & ioArgument6,
+                                 GGS__5B_lstring_5D_ & ioArgument6,
                                  GGS_configDefinitionList & ioArgument7,
                                  GGS_constantDefinitionList & ioArgument8,
                                  GGS_checkpicList & ioArgument9,
@@ -789,9 +831,9 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_section_5F_list_ (GGS_baseline_5F_routineDefinitionList & ioArgument0,
-                                            GGS_lstringlist & ioArgument1,
+                                            GGS__5B_lstring_5D_ & ioArgument1,
                                             GGS_ramDefinitionList & ioArgument2,
-                                            GGS_lstringlist & ioArgument3,
+                                            GGS__5B_lstring_5D_ & ioArgument3,
                                             GGS_configDefinitionList & ioArgument4,
                                             GGS_constantDefinitionList & ioArgument5,
                                             Lexique_piccolo_5F_lexique * inCompiler) ;

@@ -9,6 +9,1065 @@
 #include "all-declarations-1.h"
 
 //--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_ReturnTerminator_2E_weak weak reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_ReturnTerminator_2E_weak : public GGS_ipic_31__38_SingleInstructionTerminator_2E_weak {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_ReturnTerminator_2E_weak (void) ;
+
+//--------------------------------- Constructor and assignment from strong reference
+  public: GGS_ipic_31__38_ReturnTerminator_2E_weak (const class GGS_ipic_31__38_ReturnTerminator & inSource) ;
+
+  public: GGS_ipic_31__38_ReturnTerminator_2E_weak & operator = (const class GGS_ipic_31__38_ReturnTerminator & inSource) ;
+
+//--------------------------------- Constructor and assignment from optional reference
+
+//--------------------------------- nil initializer
+  public: inline static GGS_ipic_31__38_ReturnTerminator_2E_weak init_nil (void) {
+    GGS_ipic_31__38_ReturnTerminator_2E_weak result ;
+    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
+    return result ;
+  }
+
+//--------------------------------- Bang operator
+  public: GGS_ipic_31__38_ReturnTerminator bang_ipic_31__38_ReturnTerminator_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- isValuated
+  public: inline bool isValuated (void) const {
+    return isValid () && (ptr () != nullptr) ;
+  }
+
+//--------------------------------- Unwrapped value
+  public: GGS_ipic_31__38_ReturnTerminator unwrappedValue (void) const ;
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (isValid (), ptr () == nullptr) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (isValid (), ptr () != nullptr) ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_ipic_31__38_ReturnTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_ReturnTerminator_2E_weak & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_ReturnTerminator_2E_weak ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_RetlwTerminator reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_RetlwTerminator : public GGS_ipic_31__38_SingleInstructionTerminator {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_RetlwTerminator (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_ipic_31__38_RetlwTerminator (const class cPtr_ipic_31__38_RetlwTerminator * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_uint readProperty_mLiteralValue (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_ipic_31__38_RetlwTerminator init_21__21_ (const class GGS_location & inOperand0,
+                                                               const class GGS_uint & inOperand1,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_RetlwTerminator & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_RetlwTerminator ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @ipic18RetlwTerminator class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_ipic_31__38_RetlwTerminator : public cPtr_ipic_31__38_SingleInstructionTerminator {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void ipic_31__38_RetlwTerminator_init_21__21_ (const class GGS_location & inOperand0,
+                                                         const class GGS_uint & inOperand1,
+                                                         Compiler * inCompiler) ;
+
+
+//--- Extension func isEqualToTerminator
+  public: virtual class GGS_bool getter_isEqualToTerminator (const class GGS_ipic_31__38_AbstractBlockTerminator inTerminator,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func needToInsertJumpInstruction
+  public: virtual class GGS_bool getter_needToInsertJumpInstruction (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorDisplay
+  public: virtual class GGS_string getter_terminatorDisplay (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorSize
+  public: virtual class GGS_uint getter_terminatorSize (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc buildTerminatorInvocationGraph
+  public: virtual void method_buildTerminatorInvocationGraph (const class GGS_lstring arg_inBlockLabel,
+           class GGS_string & arg_ioGraphVizString,
+           const class GGS_bool arg_inDottedArrow,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc duration
+  public: virtual void method_duration (const class GGS_blockDurationMap arg__inExploredBlockMap,
+           const class GGS_string arg__inNextLabel,
+           class GGS_uint & arg_outMin,
+           class GGS_uint & arg_outMax,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc exploreAccessibleBlocksForStackComputations
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
+           class GGS_uint & arg_outStackNeeds,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc generateTerminatorCode
+  public: virtual void method_generateTerminatorCode (const class GGS_uint arg_inAddress,
+           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
+           const class GGS_string arg_inNextBlockLabel,
+           class GGS_codeList & arg_outCode,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc optimizeTerminator
+  public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
+           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg_inBlockList,
+           const class GGS_string arg__inBlockLabel,
+           class GGS_bool & arg_ioOptimizationDone,
+           class GGS_string & arg_ioListFileContents,
+           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc terminatorMinMaxDuration
+  public: virtual void method_terminatorMinMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+           const class GGS_string arg_inNextLabel,
+           class GGS_uint & arg_outMin,
+           class GGS_uint & arg_outMax,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_uint mProperty_mLiteralValue ;
+
+
+//--- Default constructor
+  public: cPtr_ipic_31__38_RetlwTerminator (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_ipic_31__38_RetlwTerminator (const GGS_location & in_mInstructionLocation,
+                                            const GGS_uint & in_mLiteralValue,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_RetlwTerminator_2E_weak weak reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_RetlwTerminator_2E_weak : public GGS_ipic_31__38_SingleInstructionTerminator_2E_weak {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_RetlwTerminator_2E_weak (void) ;
+
+//--------------------------------- Constructor and assignment from strong reference
+  public: GGS_ipic_31__38_RetlwTerminator_2E_weak (const class GGS_ipic_31__38_RetlwTerminator & inSource) ;
+
+  public: GGS_ipic_31__38_RetlwTerminator_2E_weak & operator = (const class GGS_ipic_31__38_RetlwTerminator & inSource) ;
+
+//--------------------------------- Constructor and assignment from optional reference
+
+//--------------------------------- nil initializer
+  public: inline static GGS_ipic_31__38_RetlwTerminator_2E_weak init_nil (void) {
+    GGS_ipic_31__38_RetlwTerminator_2E_weak result ;
+    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
+    return result ;
+  }
+
+//--------------------------------- Bang operator
+  public: GGS_ipic_31__38_RetlwTerminator bang_ipic_31__38_RetlwTerminator_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- isValuated
+  public: inline bool isValuated (void) const {
+    return isValid () && (ptr () != nullptr) ;
+  }
+
+//--------------------------------- Unwrapped value
+  public: GGS_ipic_31__38_RetlwTerminator unwrappedValue (void) const ;
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (isValid (), ptr () == nullptr) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (isValid (), ptr () != nullptr) ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_ipic_31__38_RetlwTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_RetlwTerminator_2E_weak & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_RetlwTerminator_2E_weak ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_RetfieTerminator reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_RetfieTerminator : public GGS_ipic_31__38_SingleInstructionTerminator {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_RetfieTerminator (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_ipic_31__38_RetfieTerminator (const class cPtr_ipic_31__38_RetfieTerminator * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_bool readProperty_mFastReturn (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_ipic_31__38_RetfieTerminator init_21__21_ (const class GGS_location & inOperand0,
+                                                                const class GGS_bool & inOperand1,
+                                                                Compiler * inCompiler
+                                                                COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_RetfieTerminator & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_RetfieTerminator ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @ipic18RetfieTerminator class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_ipic_31__38_RetfieTerminator : public cPtr_ipic_31__38_SingleInstructionTerminator {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void ipic_31__38_RetfieTerminator_init_21__21_ (const class GGS_location & inOperand0,
+                                                          const class GGS_bool & inOperand1,
+                                                          Compiler * inCompiler) ;
+
+
+//--- Extension func isEqualToTerminator
+  public: virtual class GGS_bool getter_isEqualToTerminator (const class GGS_ipic_31__38_AbstractBlockTerminator inTerminator,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func needToInsertJumpInstruction
+  public: virtual class GGS_bool getter_needToInsertJumpInstruction (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorDisplay
+  public: virtual class GGS_string getter_terminatorDisplay (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorSize
+  public: virtual class GGS_uint getter_terminatorSize (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc buildTerminatorInvocationGraph
+  public: virtual void method_buildTerminatorInvocationGraph (const class GGS_lstring arg_inBlockLabel,
+           class GGS_string & arg_ioGraphVizString,
+           const class GGS_bool arg_inDottedArrow,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc duration
+  public: virtual void method_duration (const class GGS_blockDurationMap arg__inExploredBlockMap,
+           const class GGS_string arg__inNextLabel,
+           class GGS_uint & arg_outMin,
+           class GGS_uint & arg_outMax,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc exploreAccessibleBlocksForStackComputations
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
+           class GGS_uint & arg_outStackNeeds,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc generateTerminatorCode
+  public: virtual void method_generateTerminatorCode (const class GGS_uint arg_inAddress,
+           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
+           const class GGS_string arg_inNextBlockLabel,
+           class GGS_codeList & arg_outCode,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc optimizeTerminator
+  public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
+           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg_inBlockList,
+           const class GGS_string arg__inBlockLabel,
+           class GGS_bool & arg_ioOptimizationDone,
+           class GGS_string & arg_ioListFileContents,
+           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc terminatorMinMaxDuration
+  public: virtual void method_terminatorMinMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+           const class GGS_string arg_inNextLabel,
+           class GGS_uint & arg_outMin,
+           class GGS_uint & arg_outMax,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_bool mProperty_mFastReturn ;
+
+
+//--- Default constructor
+  public: cPtr_ipic_31__38_RetfieTerminator (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_ipic_31__38_RetfieTerminator (const GGS_location & in_mInstructionLocation,
+                                             const GGS_bool & in_mFastReturn,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_RetfieTerminator_2E_weak weak reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_RetfieTerminator_2E_weak : public GGS_ipic_31__38_SingleInstructionTerminator_2E_weak {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_RetfieTerminator_2E_weak (void) ;
+
+//--------------------------------- Constructor and assignment from strong reference
+  public: GGS_ipic_31__38_RetfieTerminator_2E_weak (const class GGS_ipic_31__38_RetfieTerminator & inSource) ;
+
+  public: GGS_ipic_31__38_RetfieTerminator_2E_weak & operator = (const class GGS_ipic_31__38_RetfieTerminator & inSource) ;
+
+//--------------------------------- Constructor and assignment from optional reference
+
+//--------------------------------- nil initializer
+  public: inline static GGS_ipic_31__38_RetfieTerminator_2E_weak init_nil (void) {
+    GGS_ipic_31__38_RetfieTerminator_2E_weak result ;
+    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
+    return result ;
+  }
+
+//--------------------------------- Bang operator
+  public: GGS_ipic_31__38_RetfieTerminator bang_ipic_31__38_RetfieTerminator_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- isValuated
+  public: inline bool isValuated (void) const {
+    return isValid () && (ptr () != nullptr) ;
+  }
+
+//--------------------------------- Unwrapped value
+  public: GGS_ipic_31__38_RetfieTerminator unwrappedValue (void) const ;
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (isValid (), ptr () == nullptr) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (isValid (), ptr () != nullptr) ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_ipic_31__38_RetfieTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_RetfieTerminator_2E_weak & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_RetfieTerminator_2E_weak ;
+
+//--------------------------------------------------------------------------------------------------
+//   enum jumpInstructionKind
+//--------------------------------------------------------------------------------------------------
+
+class GGS_jumpInstructionKind : public AC_GALGAS_root {
+//--------------------------------- Default constructor
+  public: GGS_jumpInstructionKind (void) ;
+
+//--------------------------------- Enumeration
+  public: enum class Enumeration {
+    invalid,
+    enum_ipicRelative,
+    enum_relative,
+    enum_absolute
+  } ;
+  
+//--------------------------------- Private properties
+  private: Enumeration mEnum ;
+
+//--------------------------------- Associated value extraction
+
+//--------------------------------- Accessors
+  public: VIRTUAL_IN_DEBUG inline bool isValid (void) const override {
+    return Enumeration::invalid != mEnum ;
+  }
+
+  public: VIRTUAL_IN_DEBUG inline void drop (void) override {
+    mEnum = Enumeration::invalid ;
+  }
+
+  public: inline Enumeration enumValue (void) const {
+    return mEnum ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_jumpInstructionKind class_func_absolute (LOCATION_ARGS) ;
+
+  public: static class GGS_jumpInstructionKind class_func_ipicRelative (LOCATION_ARGS) ;
+
+  public: static class GGS_jumpInstructionKind class_func_relative (LOCATION_ARGS) ;
+
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_jumpInstructionKind & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+  public: class GGS_bool getter_isAbsolute (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_isIpicRelative (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_isRelative (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_jumpInstructionKind ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_JumpTerminator reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_JumpTerminator : public GGS_ipic_31__38_SingleInstructionTerminator {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_JumpTerminator (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_ipic_31__38_JumpTerminator (const class cPtr_ipic_31__38_JumpTerminator * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_lstring readProperty_mLabel (void) const ;
+
+  public: class GGS_jumpInstructionKind readProperty_mKind (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_ipic_31__38_JumpTerminator init_21__21__21_ (const class GGS_location & inOperand0,
+                                                                  const class GGS_lstring & inOperand1,
+                                                                  const class GGS_jumpInstructionKind & inOperand2,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_JumpTerminator & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_JumpTerminator ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @ipic18JumpTerminator class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_ipic_31__38_JumpTerminator : public cPtr_ipic_31__38_SingleInstructionTerminator {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void ipic_31__38_JumpTerminator_init_21__21__21_ (const class GGS_location & inOperand0,
+                                                            const class GGS_lstring & inOperand1,
+                                                            const class GGS_jumpInstructionKind & inOperand2,
+                                                            Compiler * inCompiler) ;
+
+
+//--- Extension func isEqualToTerminator
+  public: virtual class GGS_bool getter_isEqualToTerminator (const class GGS_ipic_31__38_AbstractBlockTerminator inTerminator,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func needToInsertJumpInstruction
+  public: virtual class GGS_bool getter_needToInsertJumpInstruction (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorDisplay
+  public: virtual class GGS_string getter_terminatorDisplay (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorSize
+  public: virtual class GGS_uint getter_terminatorSize (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc buildTerminatorInvocationGraph
+  public: virtual void method_buildTerminatorInvocationGraph (const class GGS_lstring arg_inBlockLabel,
+           class GGS_string & arg_ioGraphVizString,
+           const class GGS_bool arg_inDottedArrow,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc buildTerminatorOrderedGraph
+  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_blockInvocationGraph & arg__ioGraph,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc duration
+  public: virtual void method_duration (const class GGS_blockDurationMap arg__inExploredBlockMap,
+           const class GGS_string arg__inNextLabel,
+           class GGS_uint & arg_outMin,
+           class GGS_uint & arg_outMax,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterTerminatorReferencedLabels
+  public: virtual void method_enterTerminatorReferencedLabels (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
+           const class GGS_ipic_31__38_BlockList arg_inBlockList,
+           class GGS_stringset & arg_ioReferencedBlockSet,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc exploreAccessibleBlocksForStackComputations
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
+           class GGS_uint & arg_outStackNeeds,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc generateTerminatorCode
+  public: virtual void method_generateTerminatorCode (const class GGS_uint arg_inAddress,
+           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
+           const class GGS_string arg_inNextBlockLabel,
+           class GGS_codeList & arg_outCode,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc optimizeTerminator
+  public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
+           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg_inBlockList,
+           const class GGS_string arg__inBlockLabel,
+           class GGS_bool & arg_ioOptimizationDone,
+           class GGS_string & arg_ioListFileContents,
+           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc performTerminatorRelativeBranchResolution
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
+           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc terminatorMinMaxDuration
+  public: virtual void method_terminatorMinMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+           const class GGS_string arg_inNextLabel,
+           class GGS_uint & arg_outMin,
+           class GGS_uint & arg_outMax,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc terminatorRelativeBranchOverflow
+  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS_lstring mProperty_mLabel ;
+  public: GGS_jumpInstructionKind mProperty_mKind ;
+
+
+//--- Default constructor
+  public: cPtr_ipic_31__38_JumpTerminator (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_ipic_31__38_JumpTerminator (const GGS_location & in_mInstructionLocation,
+                                           const GGS_lstring & in_mLabel,
+                                           const GGS_jumpInstructionKind & in_mKind,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_JumpTerminator_2E_weak weak reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_JumpTerminator_2E_weak : public GGS_ipic_31__38_SingleInstructionTerminator_2E_weak {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_JumpTerminator_2E_weak (void) ;
+
+//--------------------------------- Constructor and assignment from strong reference
+  public: GGS_ipic_31__38_JumpTerminator_2E_weak (const class GGS_ipic_31__38_JumpTerminator & inSource) ;
+
+  public: GGS_ipic_31__38_JumpTerminator_2E_weak & operator = (const class GGS_ipic_31__38_JumpTerminator & inSource) ;
+
+//--------------------------------- Constructor and assignment from optional reference
+
+//--------------------------------- nil initializer
+  public: inline static GGS_ipic_31__38_JumpTerminator_2E_weak init_nil (void) {
+    GGS_ipic_31__38_JumpTerminator_2E_weak result ;
+    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
+    return result ;
+  }
+
+//--------------------------------- Bang operator
+  public: GGS_ipic_31__38_JumpTerminator bang_ipic_31__38_JumpTerminator_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- isValuated
+  public: inline bool isValuated (void) const {
+    return isValid () && (ptr () != nullptr) ;
+  }
+
+//--------------------------------- Unwrapped value
+  public: GGS_ipic_31__38_JumpTerminator unwrappedValue (void) const ;
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (isValid (), ptr () == nullptr) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (isValid (), ptr () != nullptr) ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_ipic_31__38_JumpTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_JumpTerminator_2E_weak & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_JumpTerminator_2E_weak ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_ComputedGotoTerminator reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_ComputedGotoTerminator : public GGS_ipic_31__38_AbstractBlockTerminator {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_ComputedGotoTerminator (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_ipic_31__38_ComputedGotoTerminator (const class cPtr_ipic_31__38_ComputedGotoTerminator * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS__5B_lstring_5D_ readProperty_mTargetLabels (void) const ;
+
+  public: class GGS_bool readProperty_mUsesRCALL (void) const ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_ipic_31__38_ComputedGotoTerminator init_21__21__21_ (const class GGS_location & inOperand0,
+                                                                          const class GGS__5B_lstring_5D_ & inOperand1,
+                                                                          const class GGS_bool & inOperand2,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_ComputedGotoTerminator & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_ComputedGotoTerminator ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @ipic18ComputedGotoTerminator class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_ipic_31__38_ComputedGotoTerminator : public cPtr_ipic_31__38_AbstractBlockTerminator {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void ipic_31__38_ComputedGotoTerminator_init_21__21__21_ (const class GGS_location & inOperand0,
+                                                                    const class GGS__5B_lstring_5D_ & inOperand1,
+                                                                    const class GGS_bool & inOperand2,
+                                                                    Compiler * inCompiler) ;
+
+
+//--- Extension func isEqualToTerminator
+  public: virtual class GGS_bool getter_isEqualToTerminator (const class GGS_ipic_31__38_AbstractBlockTerminator inTerminator,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func needToInsertJumpInstruction
+  public: virtual class GGS_bool getter_needToInsertJumpInstruction (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorDisplay
+  public: virtual class GGS_string getter_terminatorDisplay (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension func terminatorSize
+  public: virtual class GGS_uint getter_terminatorSize (const class GGS_string inNextBlockLabel,
+           Compiler * COMMA_LOCATION_ARGS) const override ;
+
+//--- Extension proc buildTerminatorInvocationGraph
+  public: virtual void method_buildTerminatorInvocationGraph (const class GGS_lstring arg_inBlockLabel,
+           class GGS_string & arg_ioGraphVizString,
+           const class GGS_bool arg_inDottedArrow,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc enterTerminatorReferencedLabels
+  public: virtual void method_enterTerminatorReferencedLabels (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
+           const class GGS_ipic_31__38_BlockList arg_inBlockList,
+           class GGS_stringset & arg_ioReferencedBlockSet,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc exploreAccessibleBlocksForStackComputations
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
+           class GGS_uint & arg_outStackNeeds,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc generateTerminatorCode
+  public: virtual void method_generateTerminatorCode (const class GGS_uint arg_inAddress,
+           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
+           const class GGS_string arg_inNextBlockLabel,
+           class GGS_codeList & arg_outCode,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc optimizeTerminator
+  public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
+           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg_inBlockList,
+           const class GGS_string arg__inBlockLabel,
+           class GGS_bool & arg_ioOptimizationDone,
+           class GGS_string & arg_ioListFileContents,
+           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc performTerminatorRelativeBranchResolution
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
+           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc terminatorMinMaxDuration
+  public: virtual void method_terminatorMinMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+           const class GGS_string arg_inNextLabel,
+           class GGS_uint & arg_outMin,
+           class GGS_uint & arg_outMax,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc terminatorRelativeBranchOverflow
+  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Properties
+  public: GGS__5B_lstring_5D_ mProperty_mTargetLabels ;
+  public: GGS_bool mProperty_mUsesRCALL ;
+
+
+//--- Default constructor
+  public: cPtr_ipic_31__38_ComputedGotoTerminator (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_ipic_31__38_ComputedGotoTerminator (const GGS_location & in_mInstructionLocation,
+                                                   const GGS__5B_lstring_5D_ & in_mTargetLabels,
+                                                   const GGS_bool & in_mUsesRCALL,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @ipic_31__38_ComputedGotoTerminator_2E_weak weak reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_ipic_31__38_ComputedGotoTerminator_2E_weak : public GGS_ipic_31__38_AbstractBlockTerminator_2E_weak {
+//--------------------------------- Default constructor
+  public: GGS_ipic_31__38_ComputedGotoTerminator_2E_weak (void) ;
+
+//--------------------------------- Constructor and assignment from strong reference
+  public: GGS_ipic_31__38_ComputedGotoTerminator_2E_weak (const class GGS_ipic_31__38_ComputedGotoTerminator & inSource) ;
+
+  public: GGS_ipic_31__38_ComputedGotoTerminator_2E_weak & operator = (const class GGS_ipic_31__38_ComputedGotoTerminator & inSource) ;
+
+//--------------------------------- Constructor and assignment from optional reference
+
+//--------------------------------- nil initializer
+  public: inline static GGS_ipic_31__38_ComputedGotoTerminator_2E_weak init_nil (void) {
+    GGS_ipic_31__38_ComputedGotoTerminator_2E_weak result ;
+    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
+    return result ;
+  }
+
+//--------------------------------- Bang operator
+  public: GGS_ipic_31__38_ComputedGotoTerminator bang_ipic_31__38_ComputedGotoTerminator_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- isValuated
+  public: inline bool isValuated (void) const {
+    return isValid () && (ptr () != nullptr) ;
+  }
+
+//--------------------------------- Unwrapped value
+  public: GGS_ipic_31__38_ComputedGotoTerminator unwrappedValue (void) const ;
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (isValid (), ptr () == nullptr) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (isValid (), ptr () != nullptr) ;
+  }
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+//--------------------------------- GALGAS class functions
+  public: static class GGS_ipic_31__38_ComputedGotoTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
+
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_ipic_31__38_ComputedGotoTerminator_2E_weak & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subscripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_ComputedGotoTerminator_2E_weak ;
+
+//--------------------------------------------------------------------------------------------------
 // Phase 1: @ipic_31__38_ComputedRETLWTerminator reference class
 //--------------------------------------------------------------------------------------------------
 
@@ -20,7 +1079,7 @@ class GGS_ipic_31__38_ComputedRETLWTerminator : public GGS_ipic_31__38_AbstractB
   public: GGS_ipic_31__38_ComputedRETLWTerminator (const class cPtr_ipic_31__38_ComputedRETLWTerminator * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_uintlist readProperty_mLiteralValues (void) const ;
+  public: class GGS__5B_uint_5D_ readProperty_mLiteralValues (void) const ;
 
   public: class GGS_bool readProperty_mUsesRCALL (void) const ;
 
@@ -28,19 +1087,10 @@ class GGS_ipic_31__38_ComputedRETLWTerminator : public GGS_ipic_31__38_AbstractB
 
 //--------------------------------- Initializers
   public: static GGS_ipic_31__38_ComputedRETLWTerminator init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                           const class GGS_uintlist & inOperand1,
+                                                                           const class GGS__5B_uint_5D_ & inOperand1,
                                                                            const class GGS_bool & inOperand2,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_ComputedRETLWTerminator extractObject (const GGS_object & inObject,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38_ComputedRETLWTerminator & inOperand) const ;
 
@@ -56,7 +1106,7 @@ class GGS_ipic_31__38_ComputedRETLWTerminator : public GGS_ipic_31__38_AbstractB
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -75,7 +1125,7 @@ class cPtr_ipic_31__38_ComputedRETLWTerminator : public cPtr_ipic_31__38_Abstrac
 
 //--------------------------------- Initializers
   public: void ipic_31__38_ComputedRETLWTerminator_init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                     const class GGS_uintlist & inOperand1,
+                                                                     const class GGS__5B_uint_5D_ & inOperand1,
                                                                      const class GGS_bool & inOperand2,
                                                                      Compiler * inCompiler) ;
 
@@ -109,8 +1159,8 @@ class cPtr_ipic_31__38_ComputedRETLWTerminator : public cPtr_ipic_31__38_Abstrac
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc exploreAccessibleBlocksForStackComputations
-  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg_ioBlockToExploreSet,
-           class GGS_stringset & arg_ioExploredBlockSet,
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
            class GGS_uint & arg_outStackNeeds,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -125,19 +1175,19 @@ class cPtr_ipic_31__38_ComputedRETLWTerminator : public cPtr_ipic_31__38_Abstrac
   public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
            const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
            const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_string arg_inBlockLabel,
+           const class GGS_string arg__inBlockLabel,
            class GGS_bool & arg_ioOptimizationDone,
            class GGS_string & arg_ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performTerminatorRelativeBranchResolution
-  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -149,15 +1199,15 @@ class cPtr_ipic_31__38_ComputedRETLWTerminator : public cPtr_ipic_31__38_Abstrac
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc terminatorRelativeBranchOverflow
-  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_branchOverflowMap & arg_ioOverflowMap,
+  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Properties
-  public: GGS_uintlist mProperty_mLiteralValues ;
+  public: GGS__5B_uint_5D_ mProperty_mLiteralValues ;
   public: GGS_bool mProperty_mUsesRCALL ;
 
 
@@ -166,7 +1216,7 @@ class cPtr_ipic_31__38_ComputedRETLWTerminator : public cPtr_ipic_31__38_Abstrac
 
 //--- Constructor
   public: cPtr_ipic_31__38_ComputedRETLWTerminator (const GGS_location & in_mInstructionLocation,
-                                                    const GGS_uintlist & in_mLiteralValues,
+                                                    const GGS__5B_uint_5D_ & in_mLiteralValues,
                                                     const GGS_bool & in_mUsesRCALL,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
@@ -229,15 +1279,6 @@ class GGS_ipic_31__38_ComputedRETLWTerminator_2E_weak : public GGS_ipic_31__38_A
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_ComputedRETLWTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38_ComputedRETLWTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -256,7 +1297,7 @@ class GGS_ipic_31__38_ComputedRETLWTerminator_2E_weak : public GGS_ipic_31__38_A
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -300,15 +1341,6 @@ class GGS_conditionalBranchMode : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_conditionalBranchMode extractObject (const GGS_object & inObject,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_conditionalBranchMode class_func_ipicBRA (LOCATION_ARGS) ;
 
@@ -340,7 +1372,7 @@ class GGS_conditionalBranchMode : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -389,15 +1421,6 @@ class GGS_conditional_5F_branch : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_conditional_5F_branch extractObject (const GGS_object & inObject,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_conditional_5F_branch class_func_bc (LOCATION_ARGS) ;
 
@@ -449,7 +1472,7 @@ class GGS_conditional_5F_branch : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -489,15 +1512,6 @@ class GGS_ipic_31__38_ConditionalJumpTerminator : public GGS_ipic_31__38_Abstrac
                                                                                          const class GGS_conditionalBranchMode & inOperand5,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_ConditionalJumpTerminator extractObject (const GGS_object & inObject,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38_ConditionalJumpTerminator & inOperand) const ;
 
@@ -513,7 +1527,7 @@ class GGS_ipic_31__38_ConditionalJumpTerminator : public GGS_ipic_31__38_Abstrac
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -563,8 +1577,8 @@ class cPtr_ipic_31__38_ConditionalJumpTerminator : public cPtr_ipic_31__38_Abstr
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc buildTerminatorOrderedGraph
-  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_blockInvocationGraph & arg_ioGraph,
+  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_blockInvocationGraph & arg__ioGraph,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterTerminatorReferencedLabels
@@ -574,8 +1588,8 @@ class cPtr_ipic_31__38_ConditionalJumpTerminator : public cPtr_ipic_31__38_Abstr
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc exploreAccessibleBlocksForStackComputations
-  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg_ioBlockToExploreSet,
-           class GGS_stringset & arg_ioExploredBlockSet,
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
            class GGS_uint & arg_outStackNeeds,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -590,19 +1604,19 @@ class cPtr_ipic_31__38_ConditionalJumpTerminator : public cPtr_ipic_31__38_Abstr
   public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
            const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
            const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_string arg_inBlockLabel,
+           const class GGS_string arg__inBlockLabel,
            class GGS_bool & arg_ioOptimizationDone,
            class GGS_string & arg_ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performTerminatorRelativeBranchResolution
-  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -614,11 +1628,11 @@ class cPtr_ipic_31__38_ConditionalJumpTerminator : public cPtr_ipic_31__38_Abstr
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc terminatorRelativeBranchOverflow
-  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_branchOverflowMap & arg_ioOverflowMap,
+  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Properties
@@ -700,15 +1714,6 @@ class GGS_ipic_31__38_ConditionalJumpTerminator_2E_weak : public GGS_ipic_31__38
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_ConditionalJumpTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38_ConditionalJumpTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -727,7 +1732,7 @@ class GGS_ipic_31__38_ConditionalJumpTerminator_2E_weak : public GGS_ipic_31__38
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -746,7 +1751,7 @@ class GGS_ipic_31__38_ComputedBraTerminator : public GGS_ipic_31__38_AbstractBlo
   public: GGS_ipic_31__38_ComputedBraTerminator (const class cPtr_ipic_31__38_ComputedBraTerminator * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstringlist readProperty_mTargetLabels (void) const ;
+  public: class GGS__5B_lstring_5D_ readProperty_mTargetLabels (void) const ;
 
   public: class GGS_bool readProperty_mUsesRCALL (void) const ;
 
@@ -754,19 +1759,10 @@ class GGS_ipic_31__38_ComputedBraTerminator : public GGS_ipic_31__38_AbstractBlo
 
 //--------------------------------- Initializers
   public: static GGS_ipic_31__38_ComputedBraTerminator init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                         const class GGS_lstringlist & inOperand1,
+                                                                         const class GGS__5B_lstring_5D_ & inOperand1,
                                                                          const class GGS_bool & inOperand2,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_ComputedBraTerminator extractObject (const GGS_object & inObject,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38_ComputedBraTerminator & inOperand) const ;
 
@@ -782,7 +1778,7 @@ class GGS_ipic_31__38_ComputedBraTerminator : public GGS_ipic_31__38_AbstractBlo
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -801,7 +1797,7 @@ class cPtr_ipic_31__38_ComputedBraTerminator : public cPtr_ipic_31__38_AbstractB
 
 //--------------------------------- Initializers
   public: void ipic_31__38_ComputedBraTerminator_init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                   const class GGS_lstringlist & inOperand1,
+                                                                   const class GGS__5B_lstring_5D_ & inOperand1,
                                                                    const class GGS_bool & inOperand2,
                                                                    Compiler * inCompiler) ;
 
@@ -835,8 +1831,8 @@ class cPtr_ipic_31__38_ComputedBraTerminator : public cPtr_ipic_31__38_AbstractB
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc exploreAccessibleBlocksForStackComputations
-  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg_ioBlockToExploreSet,
-           class GGS_stringset & arg_ioExploredBlockSet,
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
            class GGS_uint & arg_outStackNeeds,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -851,19 +1847,19 @@ class cPtr_ipic_31__38_ComputedBraTerminator : public cPtr_ipic_31__38_AbstractB
   public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
            const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
            const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_string arg_inBlockLabel,
+           const class GGS_string arg__inBlockLabel,
            class GGS_bool & arg_ioOptimizationDone,
            class GGS_string & arg_ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performTerminatorRelativeBranchResolution
-  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -875,15 +1871,15 @@ class cPtr_ipic_31__38_ComputedBraTerminator : public cPtr_ipic_31__38_AbstractB
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc terminatorRelativeBranchOverflow
-  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_branchOverflowMap & arg_ioOverflowMap,
+  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Properties
-  public: GGS_lstringlist mProperty_mTargetLabels ;
+  public: GGS__5B_lstring_5D_ mProperty_mTargetLabels ;
   public: GGS_bool mProperty_mUsesRCALL ;
 
 
@@ -892,7 +1888,7 @@ class cPtr_ipic_31__38_ComputedBraTerminator : public cPtr_ipic_31__38_AbstractB
 
 //--- Constructor
   public: cPtr_ipic_31__38_ComputedBraTerminator (const GGS_location & in_mInstructionLocation,
-                                                  const GGS_lstringlist & in_mTargetLabels,
+                                                  const GGS__5B_lstring_5D_ & in_mTargetLabels,
                                                   const GGS_bool & in_mUsesRCALL,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
@@ -955,15 +1951,6 @@ class GGS_ipic_31__38_ComputedBraTerminator_2E_weak : public GGS_ipic_31__38_Abs
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_ComputedBraTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38_ComputedBraTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -982,7 +1969,7 @@ class GGS_ipic_31__38_ComputedBraTerminator_2E_weak : public GGS_ipic_31__38_Abs
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1026,15 +2013,6 @@ class GGS_ipic_31__38_RegisterComparison : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_RegisterComparison extractObject (const GGS_object & inObject,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38_RegisterComparison class_func_registerEqualsToW (LOCATION_ARGS) ;
 
@@ -1066,7 +2044,7 @@ class GGS_ipic_31__38_RegisterComparison : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1097,15 +2075,6 @@ class GGS_ipic_31__38_AbstractConditionTerminator : public GGS_ipic_31__38_Abstr
                                                                                const class GGS_ipic_31__38_SingleInstructionTerminator & inOperand2,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_AbstractConditionTerminator extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38_AbstractConditionTerminator & inOperand) const ;
 
@@ -1121,7 +2090,7 @@ class GGS_ipic_31__38_AbstractConditionTerminator : public GGS_ipic_31__38_Abstr
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1166,8 +2135,8 @@ class cPtr_ipic_31__38_AbstractConditionTerminator : public cPtr_ipic_31__38_Abs
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc exploreAccessibleBlocksForStackComputations
-  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg_ioBlockToExploreSet,
-           class GGS_stringset & arg_ioExploredBlockSet,
+  public: virtual void method_exploreAccessibleBlocksForStackComputations (class GGS_stringset & arg__ioBlockToExploreSet,
+           class GGS_stringset & arg__ioExploredBlockSet,
            class GGS_uint & arg_outStackNeeds,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1184,11 +2153,11 @@ class cPtr_ipic_31__38_AbstractConditionTerminator : public cPtr_ipic_31__38_Abs
            Compiler * COMMA_LOCATION_ARGS) ;
 
 //--- Extension proc terminatorRelativeBranchOverflow
-  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_branchOverflowMap & arg_ioOverflowMap,
+  public: virtual void method_terminatorRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Properties
@@ -1261,15 +2230,6 @@ class GGS_ipic_31__38_AbstractConditionTerminator_2E_weak : public GGS_ipic_31__
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_AbstractConditionTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38_AbstractConditionTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -1288,7 +2248,7 @@ class GGS_ipic_31__38_AbstractConditionTerminator_2E_weak : public GGS_ipic_31__
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1358,15 +2318,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_registerExpression : public AC_GALGAS_
                                                                                           const class GGS_bool & inOperand2,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_registerExpression extractObject (const GGS_object & inObject,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -1383,7 +2334,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_registerExpression : public AC_GALGAS_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1416,15 +2367,6 @@ class GGS_pic_31__38_RegisterComparisonTerminator : public GGS_ipic_31__38_Abstr
                                                                                        const class GGS_ipic_31__38_RegisterComparison & inOperand4,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_RegisterComparisonTerminator extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_pic_31__38_RegisterComparisonTerminator & inOperand) const ;
 
@@ -1440,7 +2382,7 @@ class GGS_pic_31__38_RegisterComparisonTerminator : public GGS_ipic_31__38_Abstr
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1489,8 +2431,8 @@ class cPtr_pic_31__38_RegisterComparisonTerminator : public cPtr_ipic_31__38_Abs
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc buildTerminatorOrderedGraph
-  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_blockInvocationGraph & arg_ioGraph,
+  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_blockInvocationGraph & arg__ioGraph,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generateTerminatorCode
@@ -1504,19 +2446,19 @@ class cPtr_pic_31__38_RegisterComparisonTerminator : public cPtr_ipic_31__38_Abs
   public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
            const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
            const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_string arg_inBlockLabel,
+           const class GGS_string arg__inBlockLabel,
            class GGS_bool & arg_ioOptimizationDone,
            class GGS_string & arg_ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performTerminatorRelativeBranchResolution
-  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1602,15 +2544,6 @@ class GGS_pic_31__38_RegisterComparisonTerminator_2E_weak : public GGS_ipic_31__
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_RegisterComparisonTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_pic_31__38_RegisterComparisonTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -1629,7 +2562,7 @@ class GGS_pic_31__38_RegisterComparisonTerminator_2E_weak : public GGS_ipic_31__
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1665,15 +2598,6 @@ class GGS_ipic_31__38_IncDecRegisterTerminator : public GGS_ipic_31__38_Abstract
                                                                                         const class GGS_bool & inOperand5,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_IncDecRegisterTerminator extractObject (const GGS_object & inObject,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38_IncDecRegisterTerminator & inOperand) const ;
 
@@ -1689,7 +2613,7 @@ class GGS_ipic_31__38_IncDecRegisterTerminator : public GGS_ipic_31__38_Abstract
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1725,8 +2649,8 @@ class cPtr_ipic_31__38_IncDecRegisterTerminator : public cPtr_ipic_31__38_Abstra
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc buildTerminatorOrderedGraph
-  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_blockInvocationGraph & arg_ioGraph,
+  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_blockInvocationGraph & arg__ioGraph,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generateTerminatorCode
@@ -1740,19 +2664,19 @@ class cPtr_ipic_31__38_IncDecRegisterTerminator : public cPtr_ipic_31__38_Abstra
   public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
            const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
            const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_string arg_inBlockLabel,
+           const class GGS_string arg__inBlockLabel,
            class GGS_bool & arg_ioOptimizationDone,
            class GGS_string & arg_ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performTerminatorRelativeBranchResolution
-  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -1840,15 +2764,6 @@ class GGS_ipic_31__38_IncDecRegisterTerminator_2E_weak : public GGS_ipic_31__38_
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_IncDecRegisterTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38_IncDecRegisterTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -1867,7 +2782,7 @@ class GGS_ipic_31__38_IncDecRegisterTerminator_2E_weak : public GGS_ipic_31__38_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1897,15 +2812,6 @@ class GGS_pic_31__38_TestRegisterTerminator : public GGS_ipic_31__38_AbstractCon
                                                                              const class GGS_ipic_31__38__5F_intermediate_5F_registerExpression & inOperand3,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_TestRegisterTerminator extractObject (const GGS_object & inObject,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_pic_31__38_TestRegisterTerminator & inOperand) const ;
 
@@ -1921,7 +2827,7 @@ class GGS_pic_31__38_TestRegisterTerminator : public GGS_ipic_31__38_AbstractCon
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -1969,8 +2875,8 @@ class cPtr_pic_31__38_TestRegisterTerminator : public cPtr_ipic_31__38_AbstractC
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc buildTerminatorOrderedGraph
-  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_blockInvocationGraph & arg_ioGraph,
+  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_blockInvocationGraph & arg__ioGraph,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generateTerminatorCode
@@ -1984,19 +2890,19 @@ class cPtr_pic_31__38_TestRegisterTerminator : public cPtr_ipic_31__38_AbstractC
   public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
            const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
            const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_string arg_inBlockLabel,
+           const class GGS_string arg__inBlockLabel,
            class GGS_bool & arg_ioOptimizationDone,
            class GGS_string & arg_ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performTerminatorRelativeBranchResolution
-  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -2080,15 +2986,6 @@ class GGS_pic_31__38_TestRegisterTerminator_2E_weak : public GGS_ipic_31__38_Abs
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_TestRegisterTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_pic_31__38_TestRegisterTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -2107,7 +3004,7 @@ class GGS_pic_31__38_TestRegisterTerminator_2E_weak : public GGS_ipic_31__38_Abs
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2140,15 +3037,6 @@ class GGS_pic_31__38_BitTestTerminator : public GGS_ipic_31__38_AbstractConditio
                                                                             const class GGS_uint & inOperand4,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_BitTestTerminator extractObject (const GGS_object & inObject,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_pic_31__38_BitTestTerminator & inOperand) const ;
 
@@ -2164,7 +3052,7 @@ class GGS_pic_31__38_BitTestTerminator : public GGS_ipic_31__38_AbstractConditio
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2199,8 +3087,8 @@ class cPtr_pic_31__38_BitTestTerminator : public cPtr_ipic_31__38_AbstractCondit
            Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc buildTerminatorOrderedGraph
-  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_blockInvocationGraph & arg_ioGraph,
+  public: virtual void method_buildTerminatorOrderedGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_blockInvocationGraph & arg__ioGraph,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generateTerminatorCode
@@ -2214,19 +3102,19 @@ class cPtr_pic_31__38_BitTestTerminator : public cPtr_ipic_31__38_AbstractCondit
   public: virtual void method_optimizeTerminator (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
            const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
            const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_string arg_inBlockLabel,
+           const class GGS_string arg__inBlockLabel,
            class GGS_bool & arg_ioOptimizationDone,
            class GGS_string & arg_ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outOptimizedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performTerminatorRelativeBranchResolution
-  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           const class GGS_string arg_inNextBlockLabel,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performTerminatorRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           const class GGS_string arg__inNextBlockLabel,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_AbstractBlockTerminator & arg_outModifiedTerminator,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -2312,15 +3200,6 @@ class GGS_pic_31__38_BitTestTerminator_2E_weak : public GGS_ipic_31__38_Abstract
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_BitTestTerminator_2E_weak extractObject (const GGS_object & inObject,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_pic_31__38_BitTestTerminator_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -2339,7 +3218,7 @@ class GGS_pic_31__38_BitTestTerminator_2E_weak : public GGS_ipic_31__38_Abstract
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2387,15 +3266,6 @@ class GGS_pic_31__38_InstructionWithNoOperandKind : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_InstructionWithNoOperandKind extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_pic_31__38_InstructionWithNoOperandKind class_func_CLRWDT (LOCATION_ARGS) ;
 
@@ -2441,7 +3311,7 @@ class GGS_pic_31__38_InstructionWithNoOperandKind : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2469,15 +3339,6 @@ class GGS_ipic_31__38_InstructionWithNoOperand : public GGS_ipic_31__38_Sequenti
                                                                         const class GGS_pic_31__38_InstructionWithNoOperandKind & inOperand1,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_InstructionWithNoOperand extractObject (const GGS_object & inObject,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38_InstructionWithNoOperand & inOperand) const ;
 
@@ -2493,7 +3354,7 @@ class GGS_ipic_31__38_InstructionWithNoOperand : public GGS_ipic_31__38_Sequenti
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2517,7 +3378,7 @@ class cPtr_ipic_31__38_InstructionWithNoOperand : public cPtr_ipic_31__38_Sequen
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -2597,15 +3458,6 @@ class GGS_ipic_31__38_InstructionWithNoOperand_2E_weak : public GGS_ipic_31__38_
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38_InstructionWithNoOperand_2E_weak extractObject (const GGS_object & inObject,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38_InstructionWithNoOperand_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -2624,7 +3476,7 @@ class GGS_ipic_31__38_InstructionWithNoOperand_2E_weak : public GGS_ipic_31__38_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2693,15 +3545,6 @@ class GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST : public AC_GALGA
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST extractObject (const GGS_object & inObject,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST class_func_ADDWF (LOCATION_ARGS) ;
 
@@ -2789,7 +3632,7 @@ class GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST : public AC_GALGA
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2823,15 +3666,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA : public GGS_ipic_3
                                                                                               const class GGS_bool & inOperand3,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA extractObject (const GGS_object & inObject,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA & inOperand) const ;
 
@@ -2847,7 +3681,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA : public GGS_ipic_3
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -2873,7 +3707,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA : public cPtr_ipic
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -2957,15 +3791,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA_2E_weak : public GG
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA_2E_weak extractObject (const GGS_object & inObject,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -2984,7 +3809,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA_2E_weak : public GG
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3030,15 +3855,6 @@ class GGS_FA_5F_sequential_5F_instruction_5F_base_5F_code : public AC_GALGAS_roo
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_FA_5F_sequential_5F_instruction_5F_base_5F_code extractObject (const GGS_object & inObject,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_FA_5F_sequential_5F_instruction_5F_base_5F_code class_func_CLRF (LOCATION_ARGS) ;
 
@@ -3076,7 +3892,7 @@ class GGS_FA_5F_sequential_5F_instruction_5F_base_5F_code : public AC_GALGAS_roo
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3107,15 +3923,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA : public GGS_ipic_31
                                                                                          const class GGS_ipic_31__38__5F_intermediate_5F_registerExpression & inOperand2,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA extractObject (const GGS_object & inObject,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA & inOperand) const ;
 
@@ -3131,7 +3938,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA : public GGS_ipic_31
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3156,7 +3963,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FA : public cPtr_ipic_
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -3238,15 +4045,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA_2E_weak : public GGS
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA_2E_weak extractObject (const GGS_object & inObject,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -3265,7 +4063,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FA_2E_weak : public GGS
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3324,15 +4122,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication
                                                                                                           const class GGS_uint & inOperand1,
                                                                                                           Compiler * inCompiler
                                                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication extractObject (const GGS_object & inObject,
-                                                                                                           Compiler * inCompiler
-                                                                                                           COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -3349,7 +4138,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3380,15 +4169,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF : public GGS_ipic
                                                                                             const class GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication & inOperand2,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF extractObject (const GGS_object & inObject,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF & inOperand) const ;
 
@@ -3404,7 +4184,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF : public GGS_ipic
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3429,7 +4209,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF : public cPtr_ip
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func instructionSize
   public: virtual class GGS_uint getter_instructionSize (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -3442,7 +4222,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF : public cPtr_ip
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -3520,15 +4300,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF_2E_weak : public 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -3547,7 +4318,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVFF_2E_weak : public 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3595,15 +4366,6 @@ class GGS_literal_5F_instruction_5F_opcode : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_literal_5F_instruction_5F_opcode extractObject (const GGS_object & inObject,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_literal_5F_instruction_5F_opcode class_func_ADDLW (LOCATION_ARGS) ;
 
@@ -3651,7 +4413,7 @@ class GGS_literal_5F_instruction_5F_opcode : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3682,15 +4444,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation : publ
                                                                                                        const class GGS_uint & inOperand2,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation extractObject (const GGS_object & inObject,
-                                                                                                    Compiler * inCompiler
-                                                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation & inOperand) const ;
 
@@ -3706,7 +4459,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation : publ
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3731,7 +4484,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation : pub
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -3813,15 +4566,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation_2E_wea
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                            Compiler * inCompiler
-                                                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -3840,7 +4584,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation_2E_wea
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3871,15 +4615,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR : public GGS_ipic_
                                                                                            const class GGS_uint & inOperand2,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR extractObject (const GGS_object & inObject,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR & inOperand) const ;
 
@@ -3895,7 +4630,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR : public GGS_ipic_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -3920,7 +4655,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR : public cPtr_ipi
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func instructionSize
   public: virtual class GGS_uint getter_instructionSize (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -3933,7 +4668,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR : public cPtr_ipi
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -4011,15 +4746,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR_2E_weak : public G
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -4038,7 +4764,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_LFSR_2E_weak : public G
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4082,15 +4808,6 @@ class GGS_bit_5F_oriented_5F_op : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_bit_5F_oriented_5F_op extractObject (const GGS_object & inObject,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_bit_5F_oriented_5F_op class_func_BCF (LOCATION_ARGS) ;
 
@@ -4120,7 +4837,7 @@ class GGS_bit_5F_oriented_5F_op : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4154,15 +4871,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA : public GGS_ipic_3
                                                                                               const class GGS_uint & inOperand3,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA extractObject (const GGS_object & inObject,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA & inOperand) const ;
 
@@ -4178,7 +4886,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA : public GGS_ipic_3
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4204,7 +4912,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA : public cPtr_ipic
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -4288,15 +4996,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA_2E_weak : public GG
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA_2E_weak extractObject (const GGS_object & inObject,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -4315,7 +5014,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA_2E_weak : public GG
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4346,15 +5045,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_JSR : public GGS_ipic_31__38_Sequentia
                                                                            const class GGS_jumpInstructionKind & inOperand2,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_JSR extractObject (const GGS_object & inObject,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_JSR & inOperand) const ;
 
@@ -4370,7 +5060,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_JSR : public GGS_ipic_31__38_Sequentia
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4395,24 +5085,24 @@ class cPtr_ipic_31__38__5F_intermediate_5F_JSR : public cPtr_ipic_31__38_Sequent
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func instructionSize
   public: virtual class GGS_uint getter_instructionSize (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc buildCalledRoutineSetForStackComputations
-  public: virtual void method_buildCalledRoutineSetForStackComputations (class GGS_stringset & arg_ioRoutineCalledSet,
+  public: virtual void method_buildCalledRoutineSetForStackComputations (class GGS_stringset & arg__ioRoutineCalledSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc buildInstructionInvocationGraph
-  public: virtual void method_buildInstructionInvocationGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_string & arg_ioGraphVizString,
+  public: virtual void method_buildInstructionInvocationGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_string & arg__ioGraphVizString,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInstructionReferencedLabels
-  public: virtual void method_enterInstructionReferencedLabels (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           class GGS_stringset & arg_ioReferencedBlockSet,
+  public: virtual void method_enterInstructionReferencedLabels (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           class GGS_stringset & arg__ioReferencedBlockSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generateCode
@@ -4423,35 +5113,35 @@ class cPtr_ipic_31__38__5F_intermediate_5F_JSR : public cPtr_ipic_31__38_Sequent
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc instructionRelativeBranchOverflow
-  public: virtual void method_instructionRelativeBranchOverflow (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_branchOverflowMap & arg_ioOverflowMap,
+  public: virtual void method_instructionRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc optimizeInstruction
-  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_lstring arg_inBlockLabel,
+  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_optimizeFlagStruct arg__inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           const class GGS_lstring arg__inBlockLabel,
            class GGS_bool & arg_outOptimizationDone,
-           class GGS_string & arg_ioListFileContents,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outOptimizedInstruction,
            class GGS_bool & arg_outNOPsubstitution,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performInstructionRelativeBranchResolution
-  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outModifiedInstruction,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -4528,15 +5218,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_JSR_2E_weak : public GGS_ipic_31__38_S
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_JSR_2E_weak extractObject (const GGS_object & inObject,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_JSR_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -4555,7 +5236,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_JSR_2E_weak : public GGS_ipic_31__38_S
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4583,15 +5264,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB : public GGS_ipic
                                                                                         const class GGS_luint & inOperand1,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB extractObject (const GGS_object & inObject,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB & inOperand) const ;
 
@@ -4607,7 +5279,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB : public GGS_ipic
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4631,7 +5303,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB : public cPtr_ip
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -4711,15 +5383,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB_2E_weak : public 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -4738,7 +5401,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MOVLB_2E_weak : public 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4766,15 +5429,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP : public GGS_ipic_
                                                                                        const class GGS_uint & inOperand1,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP extractObject (const GGS_object & inObject,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP & inOperand) const ;
 
@@ -4790,7 +5444,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP : public GGS_ipic_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4814,7 +5468,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP : public cPtr_ipi
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -4894,15 +5548,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP_2E_weak : public G
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -4921,7 +5566,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FNOP_2E_weak : public G
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4949,15 +5594,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK : public GGS_ipic
                                                                                         const class GGS_uint & inOperand1,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK extractObject (const GGS_object & inObject,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK & inOperand) const ;
 
@@ -4973,7 +5609,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK : public GGS_ipic
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -4997,7 +5633,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK : public cPtr_ip
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -5077,15 +5713,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK_2E_weak : public 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -5104,7 +5731,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_BLANK_2E_weak : public 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5149,15 +5776,6 @@ class GGS_tableAccessOption : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_tableAccessOption extractObject (const GGS_object & inObject,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_tableAccessOption class_func_postDecrement (LOCATION_ARGS) ;
 
@@ -5191,7 +5809,7 @@ class GGS_tableAccessOption : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5219,15 +5837,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD : public GGS_ipic
                                                                                         const class GGS_tableAccessOption & inOperand1,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD extractObject (const GGS_object & inObject,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD & inOperand) const ;
 
@@ -5243,7 +5852,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD : public GGS_ipic
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5267,7 +5876,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD : public cPtr_ip
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -5277,7 +5886,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD : public cPtr_ip
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -5353,15 +5962,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD_2E_weak : public 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -5380,7 +5980,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD_2E_weak : public 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5408,15 +6008,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT : public GGS_ipic
                                                                                         const class GGS_tableAccessOption & inOperand1,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT extractObject (const GGS_object & inObject,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT & inOperand) const ;
 
@@ -5432,7 +6023,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT : public GGS_ipic
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5456,7 +6047,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT : public cPtr_ip
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -5466,7 +6057,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT : public cPtr_ip
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -5542,15 +6133,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT_2E_weak : public 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -5569,7 +6151,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLWT_2E_weak : public 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5597,15 +6179,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP : public GGS_ipic_
                                                                                        const class GGS_luint & inOperand1,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP extractObject (const GGS_object & inObject,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP & inOperand) const ;
 
@@ -5621,7 +6194,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP : public GGS_ipic_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5645,7 +6218,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP : public cPtr_ipi
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func instructionSize
   public: virtual class GGS_uint getter_instructionSize (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -5658,7 +6231,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP : public cPtr_ipi
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -5734,15 +6307,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP_2E_weak : public G
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                Compiler * inCompiler
-                                                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -5761,7 +6325,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_MNOP_2E_weak : public G
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5789,15 +6353,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA : public GGS_ipi
                                                                                          const class GGS_luint & inOperand1,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA extractObject (const GGS_object & inObject,
-                                                                                          Compiler * inCompiler
-                                                                                          COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA & inOperand) const ;
 
@@ -5813,7 +6368,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA : public GGS_ipi
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5837,7 +6392,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA : public cPtr_i
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func instructionSize
   public: virtual class GGS_uint getter_instructionSize (Compiler * COMMA_LOCATION_ARGS) const override ;
@@ -5850,7 +6405,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA : public cPtr_i
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -5926,15 +6481,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA_2E_weak : public
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                  Compiler * inCompiler
-                                                                                                  COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -5953,7 +6499,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_NOPBRA_2E_weak : public
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -5987,15 +6533,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W : public GGS_ipic_31
                                                                                              const class GGS_uint & inOperand3,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W extractObject (const GGS_object & inObject,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W & inOperand) const ;
 
@@ -6011,7 +6548,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W : public GGS_ipic_31
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6037,7 +6574,7 @@ class cPtr_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W : public cPtr_ipic_
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -6121,15 +6658,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W_2E_weak : public GGS
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W_2E_weak extractObject (const GGS_object & inObject,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -6148,7 +6676,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_MOV_5F_LABEL_5F_W_2E_weak : public GGS
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6179,15 +6707,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall : pub
                                                                                                         const class GGS_bool & inOperand2,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall extractObject (const GGS_object & inObject,
-                                                                                                     Compiler * inCompiler
-                                                                                                     COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall & inOperand) const ;
 
@@ -6203,7 +6722,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall : pub
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6228,24 +6747,24 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall : pu
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension func instructionSize
   public: virtual class GGS_uint getter_instructionSize (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc buildCalledRoutineSetForStackComputations
-  public: virtual void method_buildCalledRoutineSetForStackComputations (class GGS_stringset & arg_ioRoutineCalledSet,
+  public: virtual void method_buildCalledRoutineSetForStackComputations (class GGS_stringset & arg__ioRoutineCalledSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc buildInstructionInvocationGraph
-  public: virtual void method_buildInstructionInvocationGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_string & arg_ioGraphVizString,
+  public: virtual void method_buildInstructionInvocationGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_string & arg__ioGraphVizString,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInstructionReferencedLabels
-  public: virtual void method_enterInstructionReferencedLabels (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           class GGS_stringset & arg_ioReferencedBlockSet,
+  public: virtual void method_enterInstructionReferencedLabels (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           class GGS_stringset & arg__ioReferencedBlockSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc generateCode
@@ -6256,35 +6775,35 @@ class cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall : pu
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc instructionRelativeBranchOverflow
-  public: virtual void method_instructionRelativeBranchOverflow (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_branchOverflowMap & arg_ioOverflowMap,
+  public: virtual void method_instructionRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc optimizeInstruction
-  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_lstring arg_inBlockLabel,
+  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_optimizeFlagStruct arg__inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           const class GGS_lstring arg__inBlockLabel,
            class GGS_bool & arg_outOptimizationDone,
-           class GGS_string & arg_ioListFileContents,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outOptimizedInstruction,
            class GGS_bool & arg_outNOPsubstitution,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performInstructionRelativeBranchResolution
-  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outModifiedInstruction,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -6361,15 +6880,6 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall_2E_we
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                             Compiler * inCompiler
-                                                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -6388,7 +6898,7 @@ class GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_computed_5F_rcall_2E_we
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6416,15 +6926,6 @@ class GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction : public GGS_ipic_31_
                                                                                     const class GGS_ipic_31__38_SequentialInstruction & inOperand1,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction extractObject (const GGS_object & inObject,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction & inOperand) const ;
 
@@ -6440,7 +6941,7 @@ class GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction : public GGS_ipic_31_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6467,29 +6968,29 @@ class cPtr_ipic_31__38__5F_condition_5F_skip_5F_instruction : public cPtr_ipic_3
   public: virtual class GGS_uint getter_instructionSize (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc buildCalledRoutineSetForStackComputations
-  public: virtual void method_buildCalledRoutineSetForStackComputations (class GGS_stringset & arg_ioRoutineCalledSet,
+  public: virtual void method_buildCalledRoutineSetForStackComputations (class GGS_stringset & arg__ioRoutineCalledSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc buildInstructionInvocationGraph
-  public: virtual void method_buildInstructionInvocationGraph (const class GGS_lstring arg_inBlockLabel,
-           class GGS_string & arg_ioGraphVizString,
+  public: virtual void method_buildInstructionInvocationGraph (const class GGS_lstring arg__inBlockLabel,
+           class GGS_string & arg__ioGraphVizString,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc enterInstructionReferencedLabels
-  public: virtual void method_enterInstructionReferencedLabels (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           class GGS_stringset & arg_ioReferencedBlockSet,
+  public: virtual void method_enterInstructionReferencedLabels (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           class GGS_stringset & arg__ioReferencedBlockSet,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc instructionRelativeBranchOverflow
-  public: virtual void method_instructionRelativeBranchOverflow (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_branchOverflowMap & arg_ioOverflowMap,
+  public: virtual void method_instructionRelativeBranchOverflow (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_branchOverflowMap & arg__ioOverflowMap,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc minMaxDuration
-  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg_inExploredBlockMap,
+  public: virtual void method_minMaxDuration (const class GGS_blockDurationMap arg__inExploredBlockMap,
            class GGS_uint & arg_outMin,
            class GGS_uint & arg_outMax,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -6562,15 +7063,6 @@ class GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction_2E_weak : public GGS_
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction_2E_weak extractObject (const GGS_object & inObject,
-                                                                                             Compiler * inCompiler
-                                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -6589,7 +7081,7 @@ class GGS_ipic_31__38__5F_condition_5F_skip_5F_instruction_2E_weak : public GGS_
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6624,15 +7116,6 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip : public GGS_ipic_3
                                                                                                   const class GGS_uint & inOperand4,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip extractObject (const GGS_object & inObject,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip & inOperand) const ;
 
@@ -6648,7 +7131,7 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip : public GGS_ipic_3
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6675,7 +7158,7 @@ class cPtr_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip : public cPtr_ipic
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -6685,22 +7168,22 @@ class cPtr_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip : public cPtr_ipic
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc optimizeInstruction
-  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_lstring arg_inBlockLabel,
+  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_optimizeFlagStruct arg__inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           const class GGS_lstring arg__inBlockLabel,
            class GGS_bool & arg_outOptimizationDone,
-           class GGS_string & arg_ioListFileContents,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outOptimizedInstruction,
            class GGS_bool & arg_outNOPsubstitution,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performInstructionRelativeBranchResolution
-  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outModifiedInstruction,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -6780,15 +7263,6 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip_2E_weak : public GG
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip_2E_weak extractObject (const GGS_object & inObject,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -6807,7 +7281,7 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_BitTestSkip_2E_weak : public GG
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6852,15 +7326,6 @@ class GGS_ipic_31__38__5F_compare_5F_register_5F_instruction_5F_base_5F_code : p
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_compare_5F_register_5F_instruction_5F_base_5F_code extractObject (const GGS_object & inObject,
-                                                                                                       Compiler * inCompiler
-                                                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_compare_5F_register_5F_instruction_5F_base_5F_code class_func_CPFSEQ (LOCATION_ARGS) ;
 
@@ -6894,7 +7359,7 @@ class GGS_ipic_31__38__5F_compare_5F_register_5F_instruction_5F_base_5F_code : p
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6926,15 +7391,6 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register : public GG
                                                                                                       const class GGS_ipic_31__38__5F_intermediate_5F_registerExpression & inOperand3,
                                                                                                       Compiler * inCompiler
                                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register extractObject (const GGS_object & inObject,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register & inOperand) const ;
 
@@ -6950,7 +7406,7 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register : public GG
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -6976,7 +7432,7 @@ class cPtr_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register : public c
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -6986,22 +7442,22 @@ class cPtr_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register : public c
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc optimizeInstruction
-  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_lstring arg_inBlockLabel,
+  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_optimizeFlagStruct arg__inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           const class GGS_lstring arg__inBlockLabel,
            class GGS_bool & arg_outOptimizationDone,
-           class GGS_string & arg_ioListFileContents,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outOptimizedInstruction,
            class GGS_bool & arg_outNOPsubstitution,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performInstructionRelativeBranchResolution
-  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outModifiedInstruction,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7079,15 +7535,6 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register_2E_weak : p
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                       Compiler * inCompiler
-                                                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -7106,7 +7553,7 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_compare_5F_register_2E_weak : p
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7151,15 +7598,6 @@ class GGS_skip_5F_instruction_5F_FDA_5F_base_5F_code : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_skip_5F_instruction_5F_FDA_5F_base_5F_code extractObject (const GGS_object & inObject,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_skip_5F_instruction_5F_FDA_5F_base_5F_code class_func_DCFSNZ (LOCATION_ARGS) ;
 
@@ -7193,7 +7631,7 @@ class GGS_skip_5F_instruction_5F_FDA_5F_base_5F_code : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7228,15 +7666,6 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA : public GGS_ipic_31__38__5
                                                                                           const class GGS_bool & inOperand4,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA extractObject (const GGS_object & inObject,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA & inOperand) const ;
 
@@ -7252,7 +7681,7 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA : public GGS_ipic_31__38__5
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7279,7 +7708,7 @@ class cPtr_ipic_31__38__5F_skip_5F_instruction_5F_FDA : public cPtr_ipic_31__38_
 
 
 //--- Extension func instructionDisplay
-  public: virtual class GGS_stringlist getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
+  public: virtual class GGS__5B_string_5D_ getter_instructionDisplay (Compiler * COMMA_LOCATION_ARGS) const override ;
 
 //--- Extension proc generateCode
   public: virtual void method_generateCode (const class GGS_uint arg_inAddress,
@@ -7289,22 +7718,22 @@ class cPtr_ipic_31__38__5F_skip_5F_instruction_5F_FDA : public cPtr_ipic_31__38_
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc optimizeInstruction
-  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg_inSymbolTable,
-           const class GGS_optimizeFlagStruct arg_inOptimizeFlagStruct,
-           const class GGS_ipic_31__38_BlockList arg_inBlockList,
-           const class GGS_lstring arg_inBlockLabel,
+  public: virtual void method_optimizeInstruction (const class GGS_symbolTableForBlockOptimization arg__inSymbolTable,
+           const class GGS_optimizeFlagStruct arg__inOptimizeFlagStruct,
+           const class GGS_ipic_31__38_BlockList arg__inBlockList,
+           const class GGS_lstring arg__inBlockLabel,
            class GGS_bool & arg_outOptimizationDone,
-           class GGS_string & arg_ioListFileContents,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outOptimizedInstruction,
            class GGS_bool & arg_outNOPsubstitution,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc performInstructionRelativeBranchResolution
-  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg_inAddress,
-           const class GGS_string arg_inBlockLabel,
-           const class GGS_symbolTableForRelativesResolution arg_inSymbolTable,
-           class GGS_uint & arg_ioConversionCount,
-           class GGS_string & arg_ioListFileContents,
+  public: virtual void method_performInstructionRelativeBranchResolution (const class GGS_uint arg__inAddress,
+           const class GGS_string arg__inBlockLabel,
+           const class GGS_symbolTableForRelativesResolution arg__inSymbolTable,
+           class GGS_uint & arg__ioConversionCount,
+           class GGS_string & arg__ioListFileContents,
            class GGS_ipic_31__38_SequentialInstruction & arg_outModifiedInstruction,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
@@ -7384,15 +7813,6 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA_2E_weak : public GGS_ipic_3
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA_2E_weak extractObject (const GGS_object & inObject,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -7411,7 +7831,7 @@ class GGS_ipic_31__38__5F_skip_5F_instruction_5F_FDA_2E_weak : public GGS_ipic_3
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7532,15 +7952,6 @@ class GGS_symbolTableForBlockOptimization : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_symbolTableForBlockOptimization init (Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForBlockOptimization extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_symbolTableForBlockOptimization class_func_mapWithMapToOverride (const class GGS_symbolTableForBlockOptimization & inOperand0
                                                                                             COMMA_LOCATION_ARGS) ;
@@ -7567,17 +7978,17 @@ class GGS_symbolTableForBlockOptimization : public AC_GALGAS_root {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKey (const class GGS_string & constinOperand0
-                                        COMMA_LOCATION_ARGS) const ;
+  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
                                                const class GGS_uint & constinOperand1
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lstringlist getter_keyList (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
@@ -7608,7 +8019,7 @@ class GGS_symbolTableForBlockOptimization : public AC_GALGAS_root {
 //--------------------------------- Friend
   friend class UpEnumerator_symbolTableForBlockOptimization ;
   friend class DownEnumerator_symbolTableForBlockOptimization ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7667,15 +8078,6 @@ class GGS_symbolTableForBlockOptimization_2E_element : public AC_GALGAS_root {
                                                                               const class GGS_uint & inOperand1,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForBlockOptimization_2E_element extractObject (const GGS_object & inObject,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -7692,7 +8094,7 @@ class GGS_symbolTableForBlockOptimization_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7748,15 +8150,6 @@ class GGS_symbolTableForBlockOptimization_2E_element_3F_ : public AC_GALGAS_root
 
 //--------------------------------- Initializers
 
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForBlockOptimization_2E_element_3F_ extractObject (const GGS_object & inObject,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
@@ -7769,7 +8162,7 @@ class GGS_symbolTableForBlockOptimization_2E_element_3F_ : public AC_GALGAS_root
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -7890,15 +8283,6 @@ class GGS_symbolTableForClusterOrdering : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_symbolTableForClusterOrdering init (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForClusterOrdering extractObject (const GGS_object & inObject,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_symbolTableForClusterOrdering class_func_mapWithMapToOverride (const class GGS_symbolTableForClusterOrdering & inOperand0
                                                                                           COMMA_LOCATION_ARGS) ;
@@ -7925,17 +8309,17 @@ class GGS_symbolTableForClusterOrdering : public AC_GALGAS_root {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKey (const class GGS_string & constinOperand0
-                                        COMMA_LOCATION_ARGS) const ;
+  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
                                                const class GGS_uint & constinOperand1
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lstringlist getter_keyList (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
@@ -7966,7 +8350,7 @@ class GGS_symbolTableForClusterOrdering : public AC_GALGAS_root {
 //--------------------------------- Friend
   friend class UpEnumerator_symbolTableForClusterOrdering ;
   friend class DownEnumerator_symbolTableForClusterOrdering ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8025,15 +8409,6 @@ class GGS_symbolTableForClusterOrdering_2E_element : public AC_GALGAS_root {
                                                                             const class GGS_uint & inOperand1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForClusterOrdering_2E_element extractObject (const GGS_object & inObject,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8050,7 +8425,7 @@ class GGS_symbolTableForClusterOrdering_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8106,15 +8481,6 @@ class GGS_symbolTableForClusterOrdering_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Initializers
 
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForClusterOrdering_2E_element_3F_ extractObject (const GGS_object & inObject,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
@@ -8127,7 +8493,7 @@ class GGS_symbolTableForClusterOrdering_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8145,8 +8511,8 @@ class GGS_branchOverflowMapDictionary_2E_element : public AC_GALGAS_root {
     return mProperty_key ;
   }
 
-  public: GGS_stringlist mProperty_mList ;
-  public: inline GGS_stringlist readProperty_mList (void) const {
+  public: GGS__5B_string_5D_ mProperty_mList ;
+  public: inline GGS__5B_string_5D_ readProperty_mList (void) const {
     return mProperty_mList ;
   }
 
@@ -8162,7 +8528,7 @@ class GGS_branchOverflowMapDictionary_2E_element : public AC_GALGAS_root {
     mProperty_key = inValue ;
   }
 
-  public: inline void setter_setMList (const GGS_stringlist & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMList (const GGS__5B_string_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mList = inValue ;
   }
 
@@ -8171,7 +8537,7 @@ class GGS_branchOverflowMapDictionary_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_branchOverflowMapDictionary_2E_element (const GGS_string & in_key,
-                                                      const GGS_stringlist & in_mList) ;
+                                                      const GGS__5B_string_5D_ & in_mList) ;
 
 //--------------------------------- Copy constructor
   public: GGS_branchOverflowMapDictionary_2E_element (const GGS_branchOverflowMapDictionary_2E_element & inSource) ;
@@ -8183,18 +8549,9 @@ class GGS_branchOverflowMapDictionary_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Initializers
   public: static GGS_branchOverflowMapDictionary_2E_element init_21__21_ (const class GGS_string & inOperand0,
-                                                                          const class GGS_stringlist & inOperand1,
+                                                                          const class GGS__5B_string_5D_ & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_branchOverflowMapDictionary_2E_element extractObject (const GGS_object & inObject,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8211,7 +8568,7 @@ class GGS_branchOverflowMapDictionary_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8267,15 +8624,6 @@ class GGS_branchOverflowMapDictionary_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Initializers
 
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_branchOverflowMapDictionary_2E_element_3F_ extractObject (const GGS_object & inObject,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-
-
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
@@ -8288,7 +8636,7 @@ class GGS_branchOverflowMapDictionary_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8312,7 +8660,7 @@ class DownEnumerator_branchOverflowMapDictionary final {
 
   public: class GGS_string current_key (UNUSED_LOCATION_ARGS) const ;
 
-  public: class GGS_stringlist current_mList (UNUSED_LOCATION_ARGS) const ;
+  public: class GGS__5B_string_5D_ current_mList (UNUSED_LOCATION_ARGS) const ;
 
 
 //--- Current element access
@@ -8337,7 +8685,7 @@ class UpEnumerator_branchOverflowMapDictionary final {
   public: inline void gotoNextObject (void) { mIndex += 1 ; }
 
   public: class GGS_string current_key (UNUSED_LOCATION_ARGS) const ;
-  public: class GGS_stringlist current_mList (UNUSED_LOCATION_ARGS) const ;
+  public: class GGS__5B_string_5D_ current_mList (UNUSED_LOCATION_ARGS) const ;
 //--- Current element access
   public: class GGS_branchOverflowMapDictionary_2E_element current (UNUSED_LOCATION_ARGS) const ;
 
@@ -8371,18 +8719,9 @@ class GGS_branchOverflowMapDictionary final : public GenericDictionary <GGS_stri
 //--------------------------------- Initializers
   public: static GGS_branchOverflowMapDictionary init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_branchOverflowMapDictionary extractObject (const GGS_object & inObject,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- += operator (with list of field expressions)
   public: void addAssignOperation (const class GGS_string & inOperand0,
-                                   const class GGS_stringlist & inOperand1,
+                                   const class GGS__5B_string_5D_ & inOperand1,
                                    Compiler * inCompiler
                                    COMMA_LOCATION_ARGS) ;
 
@@ -8392,16 +8731,16 @@ class GGS_branchOverflowMapDictionary final : public GenericDictionary <GGS_stri
 
 //--------------------------------- Setters
   public: void setter_insert (class GGS_string constinArgument0,
-                              class GGS_stringlist constinArgument1,
+                              class GGS__5B_string_5D_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_removeKey (class GGS_string constinArgument0,
-                                 class GGS_stringlist & outArgument1,
+                                 class GGS__5B_string_5D_ & outArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMListForKey (class GGS_stringlist constinArgument0,
+  public: void setter_setMListForKey (class GGS__5B_string_5D_ constinArgument0,
                                       class GGS_string constinArgument1,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
@@ -8409,21 +8748,21 @@ class GGS_branchOverflowMapDictionary final : public GenericDictionary <GGS_stri
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_string constinArgument0,
-                                 class GGS_stringlist & outArgument1,
+                                 class GGS__5B_string_5D_ & outArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
+
   public: class GGS_uint getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKey (const class GGS_string & constinOperand0
-                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_stringlist getter_mListForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_string_5D_ getter_mListForKey (const class GGS_string & constinOperand0,
+                                                       Compiler * inCompiler
+                                                       COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subscripts
@@ -8438,7 +8777,7 @@ class GGS_branchOverflowMapDictionary final : public GenericDictionary <GGS_stri
 //--------------------------------- Friend
   friend class UpEnumerator_branchOverflowMapDictionary ;
   friend class DownEnumerator_branchOverflowMapDictionary ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8485,15 +8824,6 @@ class GGS_branchOverflowMap : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_branchOverflowMap init (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_branchOverflowMap extractObject (const GGS_object & inObject,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8510,7 +8840,7 @@ class GGS_branchOverflowMap : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8523,10 +8853,24 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_branchOverflowMap ;
 //
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringlist extensionGetter_listForKey (const class GGS_branchOverflowMap & inObject,
-                                                 const class GGS_string & constinArgument0,
-                                                 class Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
+class GGS__5B_string_5D_ extensionGetter_listForKey (const class GGS_branchOverflowMap & inObject,
+                                                     const class GGS_string & constinArgument0,
+                                                     class Compiler * inCompiler
+                                                     COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@ipic18SequentialInstruction instructionRelativeBranchOverflow'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_instructionRelativeBranchOverflow (class cPtr_ipic_31__38_SequentialInstruction * inObject,
+                                                            const class GGS_uint constin__5F_inAddress,
+                                                            const class GGS_string constin__5F_inBlockLabel,
+                                                            const class GGS_symbolTableForRelativesResolution constin__5F_inSymbolTable,
+                                                            class GGS_branchOverflowMap & io__5F_ioOverflowMap,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @symbolTableForRelativesResolution map
@@ -8642,15 +8986,6 @@ class GGS_symbolTableForRelativesResolution : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_symbolTableForRelativesResolution init (Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForRelativesResolution extractObject (const GGS_object & inObject,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_symbolTableForRelativesResolution class_func_mapWithMapToOverride (const class GGS_symbolTableForRelativesResolution & inOperand0
                                                                                               COMMA_LOCATION_ARGS) ;
@@ -8677,17 +9012,17 @@ class GGS_symbolTableForRelativesResolution : public AC_GALGAS_root {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKey (const class GGS_string & constinOperand0
-                                        COMMA_LOCATION_ARGS) const ;
+  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
                                                const class GGS_uint & constinOperand1
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lstringlist getter_keyList (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
@@ -8718,12 +9053,44 @@ class GGS_symbolTableForRelativesResolution : public AC_GALGAS_root {
 //--------------------------------- Friend
   friend class UpEnumerator_symbolTableForRelativesResolution ;
   friend class DownEnumerator_symbolTableForRelativesResolution ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForRelativesResolution ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@ipic18AbstractBlockTerminator terminatorRelativeBranchOverflow'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_terminatorRelativeBranchOverflow (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
+                                                           const class GGS_uint constin__5F_inAddress,
+                                                           const class GGS_string constin__5F_inBlockLabel,
+                                                           const class GGS_symbolTableForRelativesResolution constin__5F_inSymbolTable,
+                                                           const class GGS_string constin__5F_inNextBlockLabel,
+                                                           class GGS_branchOverflowMap & io__5F_ioOverflowMap,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Extension proc '@ipic18AbstractBlockTerminator performTerminatorRelativeBranchResolution'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_performTerminatorRelativeBranchResolution (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
+                                                                    const class GGS_uint constin__5F_inAddress,
+                                                                    const class GGS_string constin__5F_inBlockLabel,
+                                                                    const class GGS_symbolTableForRelativesResolution constin__5F_inSymbolTable,
+                                                                    const class GGS_string constin__5F_inNextBlockLabel,
+                                                                    class GGS_uint & io__5F_ioConversionCount,
+                                                                    class GGS_string & io__5F_ioListFileContents,
+                                                                    class GGS_ipic_31__38_AbstractBlockTerminator & out_outModifiedTerminator,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @symbolTableForRelativesResolution_2E_element struct
@@ -8777,15 +9144,6 @@ class GGS_symbolTableForRelativesResolution_2E_element : public AC_GALGAS_root {
                                                                                 const class GGS_uint & inOperand1,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForRelativesResolution_2E_element extractObject (const GGS_object & inObject,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8802,7 +9160,7 @@ class GGS_symbolTableForRelativesResolution_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8858,15 +9216,6 @@ class GGS_symbolTableForRelativesResolution_2E_element_3F_ : public AC_GALGAS_ro
 
 //--------------------------------- Initializers
 
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_symbolTableForRelativesResolution_2E_element_3F_ extractObject (const GGS_object & inObject,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
-
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
@@ -8879,7 +9228,7 @@ class GGS_symbolTableForRelativesResolution_2E_element_3F_ : public AC_GALGAS_ro
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -8904,7 +9253,7 @@ class DownEnumerator_codeList final {
   public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
 
   public: class GGS_string current_mAssemblyCode (LOCATION_ARGS) const ;
-  public: class GGS_uintlist current_mBinaryCode (LOCATION_ARGS) const ;
+  public: class GGS__5B_uint_5D_ current_mBinaryCode (LOCATION_ARGS) const ;
 //--- Current element access
   public: class GGS_codeList_2E_element current (LOCATION_ARGS) const ;
 
@@ -8931,7 +9280,7 @@ class UpEnumerator_codeList final {
   public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
 
   public: class GGS_string current_mAssemblyCode (LOCATION_ARGS) const ;
-  public: class GGS_uintlist current_mBinaryCode (LOCATION_ARGS) const ;
+  public: class GGS__5B_uint_5D_ current_mBinaryCode (LOCATION_ARGS) const ;
 //--- Current element access
   public: class GGS_codeList_2E_element current (LOCATION_ARGS) const ;
 
@@ -8991,7 +9340,7 @@ class GGS_codeList : public AC_GALGAS_root {
 //--- Element constructor
   public: static void makeAttributesFromObjects (CollectionElement & outAttributes,
                                                  const class GGS_string & in_mAssemblyCode,
-                                                 const class GGS_uintlist & in_mBinaryCode
+                                                 const class GGS__5B_uint_5D_ & in_mBinaryCode
                                                  COMMA_LOCATION_ARGS) ;
 
 //-- Start of type generic part
@@ -8999,18 +9348,9 @@ class GGS_codeList : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_codeList init (Compiler * inCompiler
                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_codeList extractObject (const GGS_object & inObject,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_codeList class_func_listWithValue (const class GGS_string & inOperand0,
-                                                              const class GGS_uintlist & inOperand1
+                                                              const class GGS__5B_uint_5D_ & inOperand1
                                                               COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- += operator (with expression)
@@ -9020,7 +9360,7 @@ class GGS_codeList : public AC_GALGAS_root {
 
 //--------------------------------- += operator (with list of field expressions)
   public: void addAssignOperation (const class GGS_string & inOperand0,
-                                   const class GGS_uintlist & inOperand1
+                                   const class GGS__5B_uint_5D_ & inOperand1
                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- ++= operator, collection value
@@ -9034,28 +9374,28 @@ class GGS_codeList : public AC_GALGAS_root {
 
 //--------------------------------- Setters
   public: void setter_append (class GGS_string constinArgument0,
-                              class GGS_uintlist constinArgument1,
+                              class GGS__5B_uint_5D_ constinArgument1,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) ;
 
   public: void setter_insertAtIndex (class GGS_string constinArgument0,
-                                     class GGS_uintlist constinArgument1,
+                                     class GGS__5B_uint_5D_ constinArgument1,
                                      class GGS_uint constinArgument2,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
   public: void setter_popFirst (class GGS_string & outArgument0,
-                                class GGS_uintlist & outArgument1,
+                                class GGS__5B_uint_5D_ & outArgument1,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) ;
 
   public: void setter_popLast (class GGS_string & outArgument0,
-                               class GGS_uintlist & outArgument1,
+                               class GGS__5B_uint_5D_ & outArgument1,
                                Compiler * inCompiler
                                COMMA_LOCATION_ARGS) ;
 
   public: void setter_removeAtIndex (class GGS_string & outArgument0,
-                                     class GGS_uintlist & outArgument1,
+                                     class GGS__5B_uint_5D_ & outArgument1,
                                      class GGS_uint constinArgument2,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
@@ -9065,7 +9405,7 @@ class GGS_codeList : public AC_GALGAS_root {
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMBinaryCodeAtIndex (class GGS_uintlist constinArgument0,
+  public: void setter_setMBinaryCodeAtIndex (class GGS__5B_uint_5D_ constinArgument0,
                                              class GGS_uint constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
@@ -9073,12 +9413,12 @@ class GGS_codeList : public AC_GALGAS_root {
 
 //--------------------------------- Instance Methods
   public: void method_first (class GGS_string & outArgument0,
-                             class GGS_uintlist & outArgument1,
+                             class GGS__5B_uint_5D_ & outArgument1,
                              Compiler * inCompiler
                              COMMA_LOCATION_ARGS) const ;
 
   public: void method_last (class GGS_string & outArgument0,
-                            class GGS_uintlist & outArgument1,
+                            class GGS__5B_uint_5D_ & outArgument1,
                             Compiler * inCompiler
                             COMMA_LOCATION_ARGS) const ;
 
@@ -9091,9 +9431,9 @@ class GGS_codeList : public AC_GALGAS_root {
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_uintlist getter_mBinaryCodeAtIndex (const class GGS_uint & constinOperand0,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_uint_5D_ getter_mBinaryCodeAtIndex (const class GGS_uint & constinOperand0,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_range getter_range (LOCATION_ARGS) const ;
 
@@ -9118,7 +9458,7 @@ class GGS_codeList : public AC_GALGAS_root {
 //--------------------------------- Friend
   friend class UpEnumerator_codeList ;
   friend class DownEnumerator_codeList ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -9136,8 +9476,8 @@ class GGS_codeList_2E_element : public AC_GALGAS_root {
     return mProperty_mAssemblyCode ;
   }
 
-  public: GGS_uintlist mProperty_mBinaryCode ;
-  public: inline GGS_uintlist readProperty_mBinaryCode (void) const {
+  public: GGS__5B_uint_5D_ mProperty_mBinaryCode ;
+  public: inline GGS__5B_uint_5D_ readProperty_mBinaryCode (void) const {
     return mProperty_mBinaryCode ;
   }
 
@@ -9153,7 +9493,7 @@ class GGS_codeList_2E_element : public AC_GALGAS_root {
     mProperty_mAssemblyCode = inValue ;
   }
 
-  public: inline void setter_setMBinaryCode (const GGS_uintlist & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMBinaryCode (const GGS__5B_uint_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mBinaryCode = inValue ;
   }
 
@@ -9162,7 +9502,7 @@ class GGS_codeList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Native constructor
   public: GGS_codeList_2E_element (const GGS_string & in_mAssemblyCode,
-                                   const GGS_uintlist & in_mBinaryCode) ;
+                                   const GGS__5B_uint_5D_ & in_mBinaryCode) ;
 
 //--------------------------------- Copy constructor
   public: GGS_codeList_2E_element (const GGS_codeList_2E_element & inSource) ;
@@ -9174,18 +9514,9 @@ class GGS_codeList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Initializers
   public: static GGS_codeList_2E_element init_21__21_ (const class GGS_string & inOperand0,
-                                                       const class GGS_uintlist & inOperand1,
+                                                       const class GGS__5B_uint_5D_ & inOperand1,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_codeList_2E_element extractObject (const GGS_object & inObject,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -9202,7 +9533,7 @@ class GGS_codeList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -9323,15 +9654,6 @@ class GGS_pic_31__38__5F_dataAddressMap : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_pic_31__38__5F_dataAddressMap init (Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38__5F_dataAddressMap extractObject (const GGS_object & inObject,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_pic_31__38__5F_dataAddressMap class_func_mapWithMapToOverride (const class GGS_pic_31__38__5F_dataAddressMap & inOperand0
                                                                                           COMMA_LOCATION_ARGS) ;
@@ -9358,17 +9680,17 @@ class GGS_pic_31__38__5F_dataAddressMap : public AC_GALGAS_root {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKey (const class GGS_string & constinOperand0
-                                        COMMA_LOCATION_ARGS) const ;
+  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
                                                const class GGS_uint & constinOperand1
                                                COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lstringlist getter_keyList (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
@@ -9399,7 +9721,7 @@ class GGS_pic_31__38__5F_dataAddressMap : public AC_GALGAS_root {
 //--------------------------------- Friend
   friend class UpEnumerator_pic_31__38__5F_dataAddressMap ;
   friend class DownEnumerator_pic_31__38__5F_dataAddressMap ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -9458,15 +9780,6 @@ class GGS_pic_31__38__5F_dataAddressMap_2E_element : public AC_GALGAS_root {
                                                                             const class GGS_uint & inOperand1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38__5F_dataAddressMap_2E_element extractObject (const GGS_object & inObject,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -9483,7 +9796,7 @@ class GGS_pic_31__38__5F_dataAddressMap_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -9539,15 +9852,6 @@ class GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Initializers
 
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_ extractObject (const GGS_object & inObject,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-
 //--------------------------------- Setters
 
 //--------------------------------- Instance Methods
@@ -9560,12 +9864,51 @@ class GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
 extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38__5F_dataAddressMap_2E_element_3F_ ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@ipic18SequentialInstruction generateCode'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_generateCode (class cPtr_ipic_31__38_SequentialInstruction * inObject,
+                                       const class GGS_uint constin_inAddress,
+                                       const class GGS_symbolTableForRelativesResolution constin_inSymbolTable,
+                                       const class GGS_pic_31__38__5F_dataAddressMap constin_inDataMap,
+                                       class GGS_codeList & out_outCode,
+                                       class Compiler * inCompiler
+                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension proc '@ipic18AbstractBlockTerminator generateTerminatorCode'
+//
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_generateTerminatorCode (class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
+                                                 const class GGS_uint constin_inAddress,
+                                                 const class GGS_symbolTableForRelativesResolution constin_inSymbolTable,
+                                                 const class GGS_string constin_inNextBlockLabel,
+                                                 class GGS_codeList & out_outCode,
+                                                 class Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Abstract extension func '@ipic18AbstractBlockTerminator isEqualToTerminator'
+//
+//--------------------------------------------------------------------------------------------------
+
+class GGS_bool callExtensionGetter_isEqualToTerminator (const class cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
+                                                        const class GGS_ipic_31__38_AbstractBlockTerminator constin_inTerminator,
+                                                        class Compiler * inCompiler
+                                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @baseline_5F_instruction reference class
@@ -9587,15 +9930,6 @@ class GGS_baseline_5F_instruction : public AC_GALGAS_reference_class {
   public: static GGS_baseline_5F_instruction init_21_ (const class GGS_location & inOperand0,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction extractObject (const GGS_object & inObject,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction & inOperand) const ;
 
@@ -9611,7 +9945,7 @@ class GGS_baseline_5F_instruction : public AC_GALGAS_reference_class {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -9638,15 +9972,15 @@ class cPtr_baseline_5F_instruction : public AbstractStrongPtrClass {
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) = 0 ;
@@ -9726,15 +10060,6 @@ class GGS_baseline_5F_instruction_2E_weak : public AC_GALGAS_weak_reference {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_2E_weak extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -9753,7 +10078,7 @@ class GGS_baseline_5F_instruction_2E_weak : public AC_GALGAS_weak_reference {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -9870,15 +10195,6 @@ class GGS_baseline_5F_instructionList : public AC_GALGAS_root {
 //--------------------------------- Initializers
   public: static GGS_baseline_5F_instructionList init (Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instructionList extractObject (const GGS_object & inObject,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instructionList class_func_listWithValue (const class GGS_baseline_5F_instruction & inOperand0
                                                                                  COMMA_LOCATION_ARGS) ;
@@ -9971,7 +10287,7 @@ class GGS_baseline_5F_instructionList : public AC_GALGAS_root {
 //--------------------------------- Friend
   friend class UpEnumerator_baseline_5F_instructionList ;
   friend class DownEnumerator_baseline_5F_instructionList ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10019,15 +10335,6 @@ class GGS_baseline_5F_instructionList_2E_element : public AC_GALGAS_root {
   public: static GGS_baseline_5F_instructionList_2E_element init_21_ (const class GGS_baseline_5F_instruction & inOperand0,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instructionList_2E_element extractObject (const GGS_object & inObject,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -10044,7 +10351,7 @@ class GGS_baseline_5F_instructionList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10078,15 +10385,6 @@ class GGS_baseline_5F_instruction_5F_FD : public GGS_baseline_5F_instruction {
                                                                          const class GGS_bool & inOperand3,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_FD extractObject (const GGS_object & inObject,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_FD & inOperand) const ;
 
@@ -10102,7 +10400,7 @@ class GGS_baseline_5F_instruction_5F_FD : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10132,15 +10430,15 @@ class cPtr_baseline_5F_instruction_5F_FD : public cPtr_baseline_5F_instruction {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -10220,15 +10518,6 @@ class GGS_baseline_5F_instruction_5F_FD_2E_weak : public GGS_baseline_5F_instruc
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_FD_2E_weak extractObject (const GGS_object & inObject,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_FD_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -10247,7 +10536,7 @@ class GGS_baseline_5F_instruction_5F_FD_2E_weak : public GGS_baseline_5F_instruc
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10278,15 +10567,6 @@ class GGS_baseline_5F_instruction_5F_F : public GGS_baseline_5F_instruction {
                                                                     const class GGS_registerExpression & inOperand2,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_F extractObject (const GGS_object & inObject,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_F & inOperand) const ;
 
@@ -10302,7 +10582,7 @@ class GGS_baseline_5F_instruction_5F_F : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10331,15 +10611,15 @@ class cPtr_baseline_5F_instruction_5F_F : public cPtr_baseline_5F_instruction {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -10417,15 +10697,6 @@ class GGS_baseline_5F_instruction_5F_F_2E_weak : public GGS_baseline_5F_instruct
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_F_2E_weak extractObject (const GGS_object & inObject,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_F_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -10444,7 +10715,7 @@ class GGS_baseline_5F_instruction_5F_F_2E_weak : public GGS_baseline_5F_instruct
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10478,15 +10749,6 @@ class GGS_baseline_5F_instruction_5F_FB : public GGS_baseline_5F_instruction {
                                                                          const class GGS_bitNumberExpression & inOperand3,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_FB extractObject (const GGS_object & inObject,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_FB & inOperand) const ;
 
@@ -10502,7 +10764,7 @@ class GGS_baseline_5F_instruction_5F_FB : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10532,15 +10794,15 @@ class cPtr_baseline_5F_instruction_5F_FB : public cPtr_baseline_5F_instruction {
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -10620,15 +10882,6 @@ class GGS_baseline_5F_instruction_5F_FB_2E_weak : public GGS_baseline_5F_instruc
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_FB_2E_weak extractObject (const GGS_object & inObject,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_FB_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -10647,7 +10900,7 @@ class GGS_baseline_5F_instruction_5F_FB_2E_weak : public GGS_baseline_5F_instruc
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10675,15 +10928,6 @@ class GGS_baseline_5F_instruction_5F_CALL : public GGS_baseline_5F_instruction {
                                                                    const class GGS_lstring & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_CALL extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_CALL & inOperand) const ;
 
@@ -10699,7 +10943,7 @@ class GGS_baseline_5F_instruction_5F_CALL : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10727,15 +10971,15 @@ class cPtr_baseline_5F_instruction_5F_CALL : public cPtr_baseline_5F_instruction
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -10815,15 +11059,6 @@ class GGS_baseline_5F_instruction_5F_CALL_2E_weak : public GGS_baseline_5F_instr
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_CALL_2E_weak extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_CALL_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -10842,7 +11077,7 @@ class GGS_baseline_5F_instruction_5F_CALL_2E_weak : public GGS_baseline_5F_instr
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10870,15 +11105,6 @@ class GGS_baseline_5F_instruction_5F_JSR : public GGS_baseline_5F_instruction {
                                                                   const class GGS_lstring & inOperand1,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_JSR extractObject (const GGS_object & inObject,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_JSR & inOperand) const ;
 
@@ -10894,7 +11120,7 @@ class GGS_baseline_5F_instruction_5F_JSR : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -10922,15 +11148,15 @@ class cPtr_baseline_5F_instruction_5F_JSR : public cPtr_baseline_5F_instruction 
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -11006,15 +11232,6 @@ class GGS_baseline_5F_instruction_5F_JSR_2E_weak : public GGS_baseline_5F_instru
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_JSR_2E_weak extractObject (const GGS_object & inObject,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_JSR_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -11033,7 +11250,7 @@ class GGS_baseline_5F_instruction_5F_JSR_2E_weak : public GGS_baseline_5F_instru
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11061,15 +11278,6 @@ class GGS_baseline_5F_instruction_5F_GOTO : public GGS_baseline_5F_instruction {
                                                                    const class GGS_lstring & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_GOTO extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_GOTO & inOperand) const ;
 
@@ -11085,7 +11293,7 @@ class GGS_baseline_5F_instruction_5F_GOTO : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11113,15 +11321,15 @@ class cPtr_baseline_5F_instruction_5F_GOTO : public cPtr_baseline_5F_instruction
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -11201,15 +11409,6 @@ class GGS_baseline_5F_instruction_5F_GOTO_2E_weak : public GGS_baseline_5F_instr
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_GOTO_2E_weak extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_GOTO_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -11228,7 +11427,7 @@ class GGS_baseline_5F_instruction_5F_GOTO_2E_weak : public GGS_baseline_5F_instr
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11256,15 +11455,6 @@ class GGS_baseline_5F_instruction_5F_JUMP : public GGS_baseline_5F_instruction {
                                                                    const class GGS_lstring & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_JUMP extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_JUMP & inOperand) const ;
 
@@ -11280,7 +11470,7 @@ class GGS_baseline_5F_instruction_5F_JUMP : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11308,15 +11498,15 @@ class cPtr_baseline_5F_instruction_5F_JUMP : public cPtr_baseline_5F_instruction
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -11396,15 +11586,6 @@ class GGS_baseline_5F_instruction_5F_JUMP_2E_weak : public GGS_baseline_5F_instr
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_JUMP_2E_weak extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_JUMP_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -11423,7 +11604,7 @@ class GGS_baseline_5F_instruction_5F_JUMP_2E_weak : public GGS_baseline_5F_instr
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11451,15 +11632,6 @@ class GGS_baseline_5F_instruction_5F_WO_5F_OPERAND : public GGS_baseline_5F_inst
                                                                             const class GGS_baseline_5F_WO_5F_OPERAND_5F_group & inOperand1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_WO_5F_OPERAND extractObject (const GGS_object & inObject,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_WO_5F_OPERAND & inOperand) const ;
 
@@ -11475,7 +11647,7 @@ class GGS_baseline_5F_instruction_5F_WO_5F_OPERAND : public GGS_baseline_5F_inst
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11503,15 +11675,15 @@ class cPtr_baseline_5F_instruction_5F_WO_5F_OPERAND : public cPtr_baseline_5F_in
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -11587,15 +11759,6 @@ class GGS_baseline_5F_instruction_5F_WO_5F_OPERAND_2E_weak : public GGS_baseline
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_WO_5F_OPERAND_2E_weak extractObject (const GGS_object & inObject,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_WO_5F_OPERAND_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -11614,7 +11777,7 @@ class GGS_baseline_5F_instruction_5F_WO_5F_OPERAND_2E_weak : public GGS_baseline
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11642,15 +11805,6 @@ class GGS_baseline_5F_instruction_5F_TRIS : public GGS_baseline_5F_instruction {
                                                                    const class GGS_lstring & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_TRIS extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_TRIS & inOperand) const ;
 
@@ -11666,7 +11820,7 @@ class GGS_baseline_5F_instruction_5F_TRIS : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11694,15 +11848,15 @@ class cPtr_baseline_5F_instruction_5F_TRIS : public cPtr_baseline_5F_instruction
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -11778,15 +11932,6 @@ class GGS_baseline_5F_instruction_5F_TRIS_2E_weak : public GGS_baseline_5F_instr
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_TRIS_2E_weak extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_TRIS_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -11805,7 +11950,7 @@ class GGS_baseline_5F_instruction_5F_TRIS_2E_weak : public GGS_baseline_5F_instr
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11836,15 +11981,6 @@ class GGS_baseline_5F_instruction_5F_literalOperation : public GGS_baseline_5F_i
                                                                                    const class GGS_immediatExpression & inOperand2,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_literalOperation extractObject (const GGS_object & inObject,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_literalOperation & inOperand) const ;
 
@@ -11860,7 +11996,7 @@ class GGS_baseline_5F_instruction_5F_literalOperation : public GGS_baseline_5F_i
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -11889,15 +12025,15 @@ class cPtr_baseline_5F_instruction_5F_literalOperation : public cPtr_baseline_5F
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -11979,15 +12115,6 @@ class GGS_baseline_5F_instruction_5F_literalOperation_2E_weak : public GGS_basel
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_literalOperation_2E_weak extractObject (const GGS_object & inObject,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_literalOperation_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -12006,7 +12133,7 @@ class GGS_baseline_5F_instruction_5F_literalOperation_2E_weak : public GGS_basel
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12034,15 +12161,6 @@ class GGS_baseline_5F_instruction_5F_MNOP : public GGS_baseline_5F_instruction {
                                                                    const class GGS_luint & inOperand1,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_MNOP extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_MNOP & inOperand) const ;
 
@@ -12058,7 +12176,7 @@ class GGS_baseline_5F_instruction_5F_MNOP : public GGS_baseline_5F_instruction {
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12086,15 +12204,15 @@ class cPtr_baseline_5F_instruction_5F_MNOP : public cPtr_baseline_5F_instruction
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -12170,15 +12288,6 @@ class GGS_baseline_5F_instruction_5F_MNOP_2E_weak : public GGS_baseline_5F_instr
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_MNOP_2E_weak extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_MNOP_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -12197,7 +12306,7 @@ class GGS_baseline_5F_instruction_5F_MNOP_2E_weak : public GGS_baseline_5F_instr
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12228,15 +12337,6 @@ class GGS_baseline_5F_instruction_5F_FOREVER : public GGS_baseline_5F_instructio
                                                                           const class GGS_location & inOperand2,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_FOREVER extractObject (const GGS_object & inObject,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_FOREVER & inOperand) const ;
 
@@ -12252,7 +12352,7 @@ class GGS_baseline_5F_instruction_5F_FOREVER : public GGS_baseline_5F_instructio
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12281,15 +12381,15 @@ class cPtr_baseline_5F_instruction_5F_FOREVER : public cPtr_baseline_5F_instruct
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -12371,15 +12471,6 @@ class GGS_baseline_5F_instruction_5F_FOREVER_2E_weak : public GGS_baseline_5F_in
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_FOREVER_2E_weak extractObject (const GGS_object & inObject,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- GALGAS class functions
   public: static class GGS_baseline_5F_instruction_5F_FOREVER_2E_weak class_func_nil (LOCATION_ARGS) ;
 
@@ -12398,7 +12489,7 @@ class GGS_baseline_5F_instruction_5F_FOREVER_2E_weak : public GGS_baseline_5F_in
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12438,15 +12529,6 @@ class GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT : public GGS_baseline_5F_i
                                                                                                const class GGS_location & inOperand5,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT extractObject (const GGS_object & inObject,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT & inOperand) const ;
 
@@ -12462,7 +12544,7 @@ class GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT : public GGS_baseline_5F_i
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
+
 } ;
 
 //--------------------------------------------------------------------------------------------------
@@ -12494,15 +12576,15 @@ class cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT : public cPtr_baseline_5F
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
+  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg__inCurrentPage,
+           const class GGS_baselineRoutineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
+           const class GGS_constantMap arg__inConstantMap,
+           class GGS_uint & arg__ioLocalLabelIndex,
            class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
            class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           const class GGS_routineKind arg__inRoutineKind,
            const class GGS_bool arg_inLastInstructionShouldReturn,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
@@ -12540,3660 +12622,4 @@ class cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT : public cPtr_baseline_5F
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak : public GGS_baseline_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak (const class GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT & inSource) ;
-
-  public: GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak & operator = (const class GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak init_nil (void) {
-    GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT bang_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak extractObject (const GGS_object & inObject,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON : public GGS_baseline_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const class cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_baseline_5F_instruction readProperty_mInstruction (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON init_21__21_ (const class GGS_location & inOperand0,
-                                                                                  const class GGS_baseline_5F_instruction & inOperand1,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON extractObject (const GGS_object & inObject,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_instruction_IF_SEMI_COLON class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON : public cPtr_baseline_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const class GGS_location & inOperand0,
-                                                                            const class GGS_baseline_5F_instruction & inOperand1,
-                                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_baseline_5F_instruction mProperty_mInstruction ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_location & in_mInstructionLocation,
-                                                               const GGS_baseline_5F_instruction & in_mInstruction,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak : public GGS_baseline_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak (const class GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON & inSource) ;
-
-  public: GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak & operator = (const class GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak init_nil (void) {
-    GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON bang_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak extractObject (const GGS_object & inObject,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_IF_5F_BitTest reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_IF_5F_BitTest : public GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_IF_5F_BitTest (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_instruction_5F_IF_5F_BitTest (const class cPtr_baseline_5F_instruction_5F_IF_5F_BitTest * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_bool readProperty_mSkipIfSet (void) const ;
-
-  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
-
-  public: class GGS_bitNumberExpression readProperty_mBitNumber (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_BitTest init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                        const class GGS_baseline_5F_instruction & inOperand1,
-                                                                                        const class GGS_bool & inOperand2,
-                                                                                        const class GGS_registerExpression & inOperand3,
-                                                                                        const class GGS_bitNumberExpression & inOperand4,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_BitTest extractObject (const GGS_object & inObject,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_IF_5F_BitTest & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_BitTest ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_instruction_IF_BitTest class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_instruction_5F_IF_5F_BitTest : public cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_instruction_5F_IF_5F_BitTest_init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                  const class GGS_baseline_5F_instruction & inOperand1,
-                                                                                  const class GGS_bool & inOperand2,
-                                                                                  const class GGS_registerExpression & inOperand3,
-                                                                                  const class GGS_bitNumberExpression & inOperand4,
-                                                                                  Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           const class GGS_bool arg_inLastInstructionShouldReturn,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc getBaseCode
-  public: virtual void method_getBaseCode (class GGS_uint & arg_outBaseCode,
-           Compiler * COMMA_LOCATION_ARGS) ;
-
-//--- Extension proc getMnemonic
-  public: virtual void method_getMnemonic (class GGS_string & arg_outMnemonic,
-           Compiler * COMMA_LOCATION_ARGS) ;
-
-//--- Properties
-  public: GGS_bool mProperty_mSkipIfSet ;
-  public: GGS_registerExpression mProperty_mRegisterExpression ;
-  public: GGS_bitNumberExpression mProperty_mBitNumber ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_instruction_5F_IF_5F_BitTest (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_instruction_5F_IF_5F_BitTest (const GGS_location & in_mInstructionLocation,
-                                                         const GGS_baseline_5F_instruction & in_mInstruction,
-                                                         const GGS_bool & in_mSkipIfSet,
-                                                         const GGS_registerExpression & in_mRegisterExpression,
-                                                         const GGS_bitNumberExpression & in_mBitNumber,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak : public GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak (const class GGS_baseline_5F_instruction_5F_IF_5F_BitTest & inSource) ;
-
-  public: GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak & operator = (const class GGS_baseline_5F_instruction_5F_IF_5F_BitTest & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak init_nil (void) {
-    GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_instruction_5F_IF_5F_BitTest bang_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_instruction_5F_IF_5F_BitTest unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak extractObject (const GGS_object & inObject,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_BitTest_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_IF_5F_IncDec reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_IF_5F_IncDec : public GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_IF_5F_IncDec (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_instruction_5F_IF_5F_IncDec (const class cPtr_baseline_5F_instruction_5F_IF_5F_IncDec * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_bool readProperty_mIncrement (void) const ;
-
-  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
-
-  public: class GGS_bool readProperty_m_5F_W_5F_isDestination (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_IncDec init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                       const class GGS_baseline_5F_instruction & inOperand1,
-                                                                                       const class GGS_bool & inOperand2,
-                                                                                       const class GGS_registerExpression & inOperand3,
-                                                                                       const class GGS_bool & inOperand4,
-                                                                                       Compiler * inCompiler
-                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_IncDec extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_IF_5F_IncDec & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_IncDec ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_instruction_IF_IncDec class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_instruction_5F_IF_5F_IncDec : public cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_instruction_5F_IF_5F_IncDec_init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                 const class GGS_baseline_5F_instruction & inOperand1,
-                                                                                 const class GGS_bool & inOperand2,
-                                                                                 const class GGS_registerExpression & inOperand3,
-                                                                                 const class GGS_bool & inOperand4,
-                                                                                 Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           const class GGS_bool arg_inLastInstructionShouldReturn,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_bool mProperty_mIncrement ;
-  public: GGS_registerExpression mProperty_mRegisterExpression ;
-  public: GGS_bool mProperty_m_5F_W_5F_isDestination ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_instruction_5F_IF_5F_IncDec (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_instruction_5F_IF_5F_IncDec (const GGS_location & in_mInstructionLocation,
-                                                        const GGS_baseline_5F_instruction & in_mInstruction,
-                                                        const GGS_bool & in_mIncrement,
-                                                        const GGS_registerExpression & in_mRegisterExpression,
-                                                        const GGS_bool & in_m_5F_W_5F_isDestination,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak : public GGS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak (const class GGS_baseline_5F_instruction_5F_IF_5F_IncDec & inSource) ;
-
-  public: GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak & operator = (const class GGS_baseline_5F_instruction_5F_IF_5F_IncDec & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak init_nil (void) {
-    GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_instruction_5F_IF_5F_IncDec bang_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_instruction_5F_IF_5F_IncDec unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak extractObject (const GGS_object & inObject,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_IncDec_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_conditionExpression reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_conditionExpression : public AC_GALGAS_reference_class {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_conditionExpression (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_conditionExpression (const class cPtr_baseline_5F_conditionExpression * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_conditionExpression init (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_conditionExpression extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_conditionExpression & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_conditionExpression ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_conditionExpression class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_conditionExpression : public AbstractStrongPtrClass {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_conditionExpression_init (Compiler * inCompiler) ;
-
-
-//--- Extension proc build_intermediate_condition_instructions
-  public: virtual void method_build_5F_intermediate_5F_condition_5F_instructions (const class GGS_uint arg_inCurrentPage,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) = 0 ;
-
-//--- Properties
-
-
-
-//--- Constructor
-  public: cPtr_baseline_5F_conditionExpression (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_conditionExpression_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_conditionExpression_2E_weak : public AC_GALGAS_weak_reference {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_conditionExpression_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_conditionExpression_2E_weak (const class GGS_baseline_5F_conditionExpression & inSource) ;
-
-  public: GGS_baseline_5F_conditionExpression_2E_weak & operator = (const class GGS_baseline_5F_conditionExpression & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_conditionExpression_2E_weak init_nil (void) {
-    GGS_baseline_5F_conditionExpression_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_conditionExpression bang_baseline_5F_conditionExpression_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_conditionExpression unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_conditionExpression_2E_weak extractObject (const GGS_object & inObject,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_conditionExpression_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_conditionExpression_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_conditionExpression_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_incDecRegisterInCondition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_incDecRegisterInCondition : public GGS_baseline_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_incDecRegisterInCondition (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_incDecRegisterInCondition (const class cPtr_baseline_5F_incDecRegisterInCondition * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
-
-  public: class GGS_bool readProperty_mIncrement (void) const ;
-
-  public: class GGS_bool readProperty_m_5F_W_5F_isDestination (void) const ;
-
-  public: class GGS_bool readProperty_mBranchIfZero (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_incDecRegisterInCondition init_21__21__21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                                 const class GGS_bool & inOperand1,
-                                                                                 const class GGS_bool & inOperand2,
-                                                                                 const class GGS_bool & inOperand3,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_incDecRegisterInCondition extractObject (const GGS_object & inObject,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_incDecRegisterInCondition & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_incDecRegisterInCondition ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_incDecRegisterInCondition class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_incDecRegisterInCondition : public cPtr_baseline_5F_conditionExpression {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_incDecRegisterInCondition_init_21__21__21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                           const class GGS_bool & inOperand1,
-                                                                           const class GGS_bool & inOperand2,
-                                                                           const class GGS_bool & inOperand3,
-                                                                           Compiler * inCompiler) ;
-
-
-//--- Extension proc build_intermediate_condition_instructions
-  public: virtual void method_build_5F_intermediate_5F_condition_5F_instructions (const class GGS_uint arg_inCurrentPage,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_registerExpression mProperty_mRegisterExpression ;
-  public: GGS_bool mProperty_mIncrement ;
-  public: GGS_bool mProperty_m_5F_W_5F_isDestination ;
-  public: GGS_bool mProperty_mBranchIfZero ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_incDecRegisterInCondition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_incDecRegisterInCondition (const GGS_registerExpression & in_mRegisterExpression,
-                                                      const GGS_bool & in_mIncrement,
-                                                      const GGS_bool & in_m_5F_W_5F_isDestination,
-                                                      const GGS_bool & in_mBranchIfZero,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_incDecRegisterInCondition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_incDecRegisterInCondition_2E_weak : public GGS_baseline_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_incDecRegisterInCondition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_incDecRegisterInCondition_2E_weak (const class GGS_baseline_5F_incDecRegisterInCondition & inSource) ;
-
-  public: GGS_baseline_5F_incDecRegisterInCondition_2E_weak & operator = (const class GGS_baseline_5F_incDecRegisterInCondition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_incDecRegisterInCondition_2E_weak init_nil (void) {
-    GGS_baseline_5F_incDecRegisterInCondition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_incDecRegisterInCondition bang_baseline_5F_incDecRegisterInCondition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_incDecRegisterInCondition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_incDecRegisterInCondition_2E_weak extractObject (const GGS_object & inObject,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_incDecRegisterInCondition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_incDecRegisterInCondition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_incDecRegisterInCondition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_negateCondition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_negateCondition : public GGS_baseline_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_negateCondition (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_negateCondition (const class cPtr_baseline_5F_negateCondition * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_baseline_5F_conditionExpression readProperty_mCondition (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_negateCondition init_21_ (const class GGS_baseline_5F_conditionExpression & inOperand0,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_negateCondition extractObject (const GGS_object & inObject,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_negateCondition & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_negateCondition ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_negateCondition class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_negateCondition : public cPtr_baseline_5F_conditionExpression {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_negateCondition_init_21_ (const class GGS_baseline_5F_conditionExpression & inOperand0,
-                                                     Compiler * inCompiler) ;
-
-
-//--- Extension proc build_intermediate_condition_instructions
-  public: virtual void method_build_5F_intermediate_5F_condition_5F_instructions (const class GGS_uint arg_inCurrentPage,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_baseline_5F_conditionExpression mProperty_mCondition ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_negateCondition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_negateCondition (const GGS_baseline_5F_conditionExpression & in_mCondition,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_negateCondition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_negateCondition_2E_weak : public GGS_baseline_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_negateCondition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_negateCondition_2E_weak (const class GGS_baseline_5F_negateCondition & inSource) ;
-
-  public: GGS_baseline_5F_negateCondition_2E_weak & operator = (const class GGS_baseline_5F_negateCondition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_negateCondition_2E_weak init_nil (void) {
-    GGS_baseline_5F_negateCondition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_negateCondition bang_baseline_5F_negateCondition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_negateCondition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_negateCondition_2E_weak extractObject (const GGS_object & inObject,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_negateCondition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_negateCondition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_negateCondition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_andCondition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_andCondition : public GGS_baseline_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_andCondition (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_andCondition (const class cPtr_baseline_5F_andCondition * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_baseline_5F_conditionExpression readProperty_mLeftExpression (void) const ;
-
-  public: class GGS_baseline_5F_conditionExpression readProperty_mRightExpression (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_andCondition init_21__21_ (const class GGS_baseline_5F_conditionExpression & inOperand0,
-                                                            const class GGS_baseline_5F_conditionExpression & inOperand1,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_andCondition extractObject (const GGS_object & inObject,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_andCondition & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_andCondition ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_andCondition class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_andCondition : public cPtr_baseline_5F_conditionExpression {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_andCondition_init_21__21_ (const class GGS_baseline_5F_conditionExpression & inOperand0,
-                                                      const class GGS_baseline_5F_conditionExpression & inOperand1,
-                                                      Compiler * inCompiler) ;
-
-
-//--- Extension proc build_intermediate_condition_instructions
-  public: virtual void method_build_5F_intermediate_5F_condition_5F_instructions (const class GGS_uint arg_inCurrentPage,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_baseline_5F_conditionExpression mProperty_mLeftExpression ;
-  public: GGS_baseline_5F_conditionExpression mProperty_mRightExpression ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_andCondition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_andCondition (const GGS_baseline_5F_conditionExpression & in_mLeftExpression,
-                                         const GGS_baseline_5F_conditionExpression & in_mRightExpression,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_andCondition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_andCondition_2E_weak : public GGS_baseline_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_andCondition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_andCondition_2E_weak (const class GGS_baseline_5F_andCondition & inSource) ;
-
-  public: GGS_baseline_5F_andCondition_2E_weak & operator = (const class GGS_baseline_5F_andCondition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_andCondition_2E_weak init_nil (void) {
-    GGS_baseline_5F_andCondition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_andCondition bang_baseline_5F_andCondition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_andCondition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_andCondition_2E_weak extractObject (const GGS_object & inObject,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_andCondition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_andCondition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_andCondition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition : public GGS_baseline_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (const class cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
-
-  public: class GGS_bitNumberExpression readProperty_mBitNumber (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition init_21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                                              const class GGS_bitNumberExpression & inOperand1,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition extractObject (const GGS_object & inObject,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_bitTest_in_structured_if_condition class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition : public cPtr_baseline_5F_conditionExpression {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_init_21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                                        const class GGS_bitNumberExpression & inOperand1,
-                                                                                        Compiler * inCompiler) ;
-
-
-//--- Extension proc build_intermediate_condition_instructions
-  public: virtual void method_build_5F_intermediate_5F_condition_5F_instructions (const class GGS_uint arg_inCurrentPage,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_registerExpression mProperty_mRegisterExpression ;
-  public: GGS_bitNumberExpression mProperty_mBitNumber ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (const GGS_registerExpression & in_mRegisterExpression,
-                                                                           const GGS_bitNumberExpression & in_mBitNumber,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak : public GGS_baseline_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak (const class GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition & inSource) ;
-
-  public: GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak & operator = (const class GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak init_nil (void) {
-    GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition bang_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak extractObject (const GGS_object & inObject,
-                                                                                                       Compiler * inCompiler
-                                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_structured_5F_if reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_structured_5F_if : public GGS_baseline_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_structured_5F_if (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_instruction_5F_structured_5F_if (const class cPtr_baseline_5F_instruction_5F_structured_5F_if * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_baseline_5F_conditionExpression readProperty_mIfCondition (void) const ;
-
-  public: class GGS_baseline_5F_instructionList readProperty_mThenInstructionList (void) const ;
-
-  public: class GGS_baseline_5F_instructionList readProperty_mElseInstructionList (void) const ;
-
-  public: class GGS_location readProperty_mEndOfElsePartLocation (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_instruction_5F_structured_5F_if init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                           const class GGS_baseline_5F_conditionExpression & inOperand1,
-                                                                                           const class GGS_baseline_5F_instructionList & inOperand2,
-                                                                                           const class GGS_baseline_5F_instructionList & inOperand3,
-                                                                                           const class GGS_location & inOperand4,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_structured_5F_if extractObject (const GGS_object & inObject,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_structured_5F_if & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_structured_5F_if ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_instruction_structured_if class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_instruction_5F_structured_5F_if : public cPtr_baseline_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                     const class GGS_baseline_5F_conditionExpression & inOperand1,
-                                                                                     const class GGS_baseline_5F_instructionList & inOperand2,
-                                                                                     const class GGS_baseline_5F_instructionList & inOperand3,
-                                                                                     const class GGS_location & inOperand4,
-                                                                                     Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           const class GGS_bool arg_inLastInstructionShouldReturn,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc shouldTerminateWithMOVLW
-  public: virtual void method_shouldTerminateWithMOVLW (const class GGS_string arg_inErrorMessage,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_baseline_5F_conditionExpression mProperty_mIfCondition ;
-  public: GGS_baseline_5F_instructionList mProperty_mThenInstructionList ;
-  public: GGS_baseline_5F_instructionList mProperty_mElseInstructionList ;
-  public: GGS_location mProperty_mEndOfElsePartLocation ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_instruction_5F_structured_5F_if (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_instruction_5F_structured_5F_if (const GGS_location & in_mInstructionLocation,
-                                                            const GGS_baseline_5F_conditionExpression & in_mIfCondition,
-                                                            const GGS_baseline_5F_instructionList & in_mThenInstructionList,
-                                                            const GGS_baseline_5F_instructionList & in_mElseInstructionList,
-                                                            const GGS_location & in_mEndOfElsePartLocation,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_structured_5F_if_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak : public GGS_baseline_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak (const class GGS_baseline_5F_instruction_5F_structured_5F_if & inSource) ;
-
-  public: GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak & operator = (const class GGS_baseline_5F_instruction_5F_structured_5F_if & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak init_nil (void) {
-    GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_instruction_5F_structured_5F_if bang_baseline_5F_instruction_5F_structured_5F_if_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_instruction_5F_structured_5F_if unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak extractObject (const GGS_object & inObject,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_structured_5F_if_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_structured_5F_if_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_partList list enumerator
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_baseline_5F_partList final {
-  public: DownEnumerator_baseline_5F_partList (const class GGS_baseline_5F_partList & inList) ;
-
-  public: ~ DownEnumerator_baseline_5F_partList (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_baseline_5F_conditionExpression current_mCondition (LOCATION_ARGS) const ;
-  public: class GGS_baseline_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfPartLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_baseline_5F_partList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_baseline_5F_partList_2E_element> mArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_baseline_5F_partList (const DownEnumerator_baseline_5F_partList &) = delete ;
-  private: DownEnumerator_baseline_5F_partList & operator = (const DownEnumerator_baseline_5F_partList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_baseline_5F_partList final {
-  public: UpEnumerator_baseline_5F_partList (const class GGS_baseline_5F_partList & inList)  ;
-
-  public: ~ UpEnumerator_baseline_5F_partList (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_baseline_5F_conditionExpression current_mCondition (LOCATION_ARGS) const ;
-  public: class GGS_baseline_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfPartLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_baseline_5F_partList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_baseline_5F_partList_2E_element> mArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_baseline_5F_partList (const UpEnumerator_baseline_5F_partList &) = delete ;
-  private: UpEnumerator_baseline_5F_partList & operator = (const UpEnumerator_baseline_5F_partList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// @baseline_partList list
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_partList : public AC_GALGAS_root {
-//--- Private property
-  private: GenericArray <GGS_baseline_5F_partList_2E_element> mArray ;
-
-//--- Default constructor
-  public: GGS_baseline_5F_partList (void) ;
-
-//--- Destructor
-  public: virtual ~ GGS_baseline_5F_partList (void) = default ;
-
-//--- Copy
-  public: GGS_baseline_5F_partList (const GGS_baseline_5F_partList &) = default ;
-  public: GGS_baseline_5F_partList & operator = (const GGS_baseline_5F_partList &) = default ;
-
-//--- Is valid
-  public: inline bool isValid (void) const override { return mArray.isAllocated () ; }
-
-//--- Drop
-  public: inline virtual void drop (void) override { mArray.removeAll () ; }
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Count
-  public: inline uint32_t count (void) const { return uint32_t (mArray.count ()) ; }
- 
-//--- sortedElementArray
-  public : inline GenericArray <GGS_baseline_5F_partList_2E_element> sortedElementArray (void) const {
-    return mArray ;
-  }
-
-//--- subList
-  private: GGS_baseline_5F_partList subList (const int32_t inStart,
-                                             const int32_t inLength,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const ;
-
-
-//--- List constructor for graph
-  public: GGS_baseline_5F_partList (const CollectionElementArray & inSharedArray) ;
-
-//--- Element constructor
-  public: static void makeAttributesFromObjects (CollectionElement & outAttributes,
-                                                 const class GGS_baseline_5F_conditionExpression & in_mCondition,
-                                                 const class GGS_baseline_5F_instructionList & in_mInstructionList,
-                                                 const class GGS_location & in_mEndOfPartLocation
-                                                 COMMA_LOCATION_ARGS) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_partList init (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_partList extractObject (const GGS_object & inObject,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_partList class_func_listWithValue (const class GGS_baseline_5F_conditionExpression & inOperand0,
-                                                                          const class GGS_baseline_5F_instructionList & inOperand1,
-                                                                          const class GGS_location & inOperand2
-                                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with expression)
-  public: void plusAssignOperation (const GGS_baseline_5F_partList inOperand,
-                                    class Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with list of field expressions)
-  public: void addAssignOperation (const class GGS_baseline_5F_conditionExpression & inOperand0,
-                                   const class GGS_baseline_5F_instructionList & inOperand1,
-                                   const class GGS_location & inOperand2
-                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator, collection value
-  public: void plusPlusAssignOperation (const GGS_baseline_5F_partList_2E_element & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS_baseline_5F_partList add_operation (const GGS_baseline_5F_partList & inOperand,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_baseline_5F_conditionExpression constinArgument0,
-                              class GGS_baseline_5F_instructionList constinArgument1,
-                              class GGS_location constinArgument2,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insertAtIndex (class GGS_baseline_5F_conditionExpression constinArgument0,
-                                     class GGS_baseline_5F_instructionList constinArgument1,
-                                     class GGS_location constinArgument2,
-                                     class GGS_uint constinArgument3,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popFirst (class GGS_baseline_5F_conditionExpression & outArgument0,
-                                class GGS_baseline_5F_instructionList & outArgument1,
-                                class GGS_location & outArgument2,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popLast (class GGS_baseline_5F_conditionExpression & outArgument0,
-                               class GGS_baseline_5F_instructionList & outArgument1,
-                               class GGS_location & outArgument2,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAtIndex (class GGS_baseline_5F_conditionExpression & outArgument0,
-                                     class GGS_baseline_5F_instructionList & outArgument1,
-                                     class GGS_location & outArgument2,
-                                     class GGS_uint constinArgument3,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMConditionAtIndex (class GGS_baseline_5F_conditionExpression constinArgument0,
-                                            class GGS_uint constinArgument1,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMEndOfPartLocationAtIndex (class GGS_location constinArgument0,
-                                                    class GGS_uint constinArgument1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionListAtIndex (class GGS_baseline_5F_instructionList constinArgument0,
-                                                  class GGS_uint constinArgument1,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-  public: void method_first (class GGS_baseline_5F_conditionExpression & outArgument0,
-                             class GGS_baseline_5F_instructionList & outArgument1,
-                             class GGS_location & outArgument2,
-                             Compiler * inCompiler
-                             COMMA_LOCATION_ARGS) const ;
-
-  public: void method_last (class GGS_baseline_5F_conditionExpression & outArgument0,
-                            class GGS_baseline_5F_instructionList & outArgument1,
-                            class GGS_location & outArgument2,
-                            Compiler * inCompiler
-                            COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_conditionExpression getter_mConditionAtIndex (const class GGS_uint & constinOperand0,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_location getter_mEndOfPartLocationAtIndex (const class GGS_uint & constinOperand0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_instructionList getter_mInstructionListAtIndex (const class GGS_uint & constinOperand0,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_range getter_range (LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_partList getter_subListFromIndex (const class GGS_uint & constinOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_partList getter_subListToIndex (const class GGS_uint & constinOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_partList getter_subListWithRange (const class GGS_range & constinOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_baseline_5F_partList ;
-  friend class DownEnumerator_baseline_5F_partList ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_partList ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_partList_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_partList_2E_element : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_baseline_5F_conditionExpression mProperty_mCondition ;
-  public: inline GGS_baseline_5F_conditionExpression readProperty_mCondition (void) const {
-    return mProperty_mCondition ;
-  }
-
-  public: GGS_baseline_5F_instructionList mProperty_mInstructionList ;
-  public: inline GGS_baseline_5F_instructionList readProperty_mInstructionList (void) const {
-    return mProperty_mInstructionList ;
-  }
-
-  public: GGS_location mProperty_mEndOfPartLocation ;
-  public: inline GGS_location readProperty_mEndOfPartLocation (void) const {
-    return mProperty_mEndOfPartLocation ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_partList_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMCondition (const GGS_baseline_5F_conditionExpression & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mCondition = inValue ;
-  }
-
-  public: inline void setter_setMInstructionList (const GGS_baseline_5F_instructionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mInstructionList = inValue ;
-  }
-
-  public: inline void setter_setMEndOfPartLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEndOfPartLocation = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_baseline_5F_partList_2E_element (const GGS_baseline_5F_conditionExpression & in_mCondition,
-                                               const GGS_baseline_5F_instructionList & in_mInstructionList,
-                                               const GGS_location & in_mEndOfPartLocation) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_baseline_5F_partList_2E_element (const GGS_baseline_5F_partList_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_baseline_5F_partList_2E_element & operator = (const GGS_baseline_5F_partList_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_partList_2E_element init_21__21__21_ (const class GGS_baseline_5F_conditionExpression & inOperand0,
-                                                                       const class GGS_baseline_5F_instructionList & inOperand1,
-                                                                       const class GGS_location & inOperand2,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_partList_2E_element extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_partList_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_do_5F_while reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_do_5F_while : public GGS_baseline_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_do_5F_while (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_baseline_5F_instruction_5F_do_5F_while (const class cPtr_baseline_5F_instruction_5F_do_5F_while * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_baseline_5F_instructionList readProperty_mRepeatedInstructionList (void) const ;
-
-  public: class GGS_location readProperty_mEndOfRepeatedInstructionList (void) const ;
-
-  public: class GGS_baseline_5F_partList readProperty_mWhilePartList (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_instruction_5F_do_5F_while init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                  const class GGS_baseline_5F_instructionList & inOperand1,
-                                                                                  const class GGS_location & inOperand2,
-                                                                                  const class GGS_baseline_5F_partList & inOperand3,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_do_5F_while extractObject (const GGS_object & inObject,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_do_5F_while & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_do_5F_while ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @baseline_instruction_do_while class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_baseline_5F_instruction_5F_do_5F_while : public cPtr_baseline_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void baseline_5F_instruction_5F_do_5F_while_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                            const class GGS_baseline_5F_instructionList & inOperand1,
-                                                                            const class GGS_location & inOperand2,
-                                                                            const class GGS_baseline_5F_partList & inOperand3,
-                                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_baseline_intermediate_instructionList
-  public: virtual void method_build_5F_baseline_5F_intermediate_5F_instructionList (const class GGS_uint arg_inCurrentPage,
-           const class GGS_baselineRoutineMap arg_inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_baseline_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           const class GGS_bool arg_inLastInstructionShouldReturn,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_baseline_5F_instructionList mProperty_mRepeatedInstructionList ;
-  public: GGS_location mProperty_mEndOfRepeatedInstructionList ;
-  public: GGS_baseline_5F_partList mProperty_mWhilePartList ;
-
-
-//--- Default constructor
-  public: cPtr_baseline_5F_instruction_5F_do_5F_while (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_baseline_5F_instruction_5F_do_5F_while (const GGS_location & in_mInstructionLocation,
-                                                       const GGS_baseline_5F_instructionList & in_mRepeatedInstructionList,
-                                                       const GGS_location & in_mEndOfRepeatedInstructionList,
-                                                       const GGS_baseline_5F_partList & in_mWhilePartList,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_instruction_5F_do_5F_while_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak : public GGS_baseline_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak (const class GGS_baseline_5F_instruction_5F_do_5F_while & inSource) ;
-
-  public: GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak & operator = (const class GGS_baseline_5F_instruction_5F_do_5F_while & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak init_nil (void) {
-    GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_baseline_5F_instruction_5F_do_5F_while bang_baseline_5F_instruction_5F_do_5F_while_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_baseline_5F_instruction_5F_do_5F_while unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak extractObject (const GGS_object & inObject,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_baseline_5F_instruction_5F_do_5F_while_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_do_5F_while_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_routineDefinitionList list enumerator
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_baseline_5F_routineDefinitionList final {
-  public: DownEnumerator_baseline_5F_routineDefinitionList (const class GGS_baseline_5F_routineDefinitionList & inList) ;
-
-  public: ~ DownEnumerator_baseline_5F_routineDefinitionList (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_lstring current_mRoutineName (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mPage (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mIsNoReturn (LOCATION_ARGS) const ;
-  public: class GGS_baseline_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfRoutineLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_baseline_5F_routineDefinitionList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_baseline_5F_routineDefinitionList_2E_element> mArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_baseline_5F_routineDefinitionList (const DownEnumerator_baseline_5F_routineDefinitionList &) = delete ;
-  private: DownEnumerator_baseline_5F_routineDefinitionList & operator = (const DownEnumerator_baseline_5F_routineDefinitionList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_baseline_5F_routineDefinitionList final {
-  public: UpEnumerator_baseline_5F_routineDefinitionList (const class GGS_baseline_5F_routineDefinitionList & inList)  ;
-
-  public: ~ UpEnumerator_baseline_5F_routineDefinitionList (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_lstring current_mRoutineName (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mPage (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mIsNoReturn (LOCATION_ARGS) const ;
-  public: class GGS_baseline_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfRoutineLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_baseline_5F_routineDefinitionList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_baseline_5F_routineDefinitionList_2E_element> mArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_baseline_5F_routineDefinitionList (const UpEnumerator_baseline_5F_routineDefinitionList &) = delete ;
-  private: UpEnumerator_baseline_5F_routineDefinitionList & operator = (const UpEnumerator_baseline_5F_routineDefinitionList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// @baseline_routineDefinitionList list
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_routineDefinitionList : public AC_GALGAS_root {
-//--- Private property
-  private: GenericArray <GGS_baseline_5F_routineDefinitionList_2E_element> mArray ;
-
-//--- Default constructor
-  public: GGS_baseline_5F_routineDefinitionList (void) ;
-
-//--- Destructor
-  public: virtual ~ GGS_baseline_5F_routineDefinitionList (void) = default ;
-
-//--- Copy
-  public: GGS_baseline_5F_routineDefinitionList (const GGS_baseline_5F_routineDefinitionList &) = default ;
-  public: GGS_baseline_5F_routineDefinitionList & operator = (const GGS_baseline_5F_routineDefinitionList &) = default ;
-
-//--- Is valid
-  public: inline bool isValid (void) const override { return mArray.isAllocated () ; }
-
-//--- Drop
-  public: inline virtual void drop (void) override { mArray.removeAll () ; }
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Count
-  public: inline uint32_t count (void) const { return uint32_t (mArray.count ()) ; }
- 
-//--- sortedElementArray
-  public : inline GenericArray <GGS_baseline_5F_routineDefinitionList_2E_element> sortedElementArray (void) const {
-    return mArray ;
-  }
-
-//--- subList
-  private: GGS_baseline_5F_routineDefinitionList subList (const int32_t inStart,
-                                                          const int32_t inLength,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const ;
-
-
-//--- List constructor for graph
-  public: GGS_baseline_5F_routineDefinitionList (const CollectionElementArray & inSharedArray) ;
-
-//--- Element constructor
-  public: static void makeAttributesFromObjects (CollectionElement & outAttributes,
-                                                 const class GGS_lstring & in_mRoutineName,
-                                                 const class GGS_luint & in_mPage,
-                                                 const class GGS_bool & in_mIsNoReturn,
-                                                 const class GGS_baseline_5F_instructionList & in_mInstructionList,
-                                                 const class GGS_location & in_mEndOfRoutineLocation
-                                                 COMMA_LOCATION_ARGS) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_routineDefinitionList init (Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_routineDefinitionList extractObject (const GGS_object & inObject,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_routineDefinitionList class_func_listWithValue (const class GGS_lstring & inOperand0,
-                                                                                       const class GGS_luint & inOperand1,
-                                                                                       const class GGS_bool & inOperand2,
-                                                                                       const class GGS_baseline_5F_instructionList & inOperand3,
-                                                                                       const class GGS_location & inOperand4
-                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with expression)
-  public: void plusAssignOperation (const GGS_baseline_5F_routineDefinitionList inOperand,
-                                    class Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with list of field expressions)
-  public: void addAssignOperation (const class GGS_lstring & inOperand0,
-                                   const class GGS_luint & inOperand1,
-                                   const class GGS_bool & inOperand2,
-                                   const class GGS_baseline_5F_instructionList & inOperand3,
-                                   const class GGS_location & inOperand4
-                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator, collection value
-  public: void plusPlusAssignOperation (const GGS_baseline_5F_routineDefinitionList_2E_element & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS_baseline_5F_routineDefinitionList add_operation (const GGS_baseline_5F_routineDefinitionList & inOperand,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_lstring constinArgument0,
-                              class GGS_luint constinArgument1,
-                              class GGS_bool constinArgument2,
-                              class GGS_baseline_5F_instructionList constinArgument3,
-                              class GGS_location constinArgument4,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insertAtIndex (class GGS_lstring constinArgument0,
-                                     class GGS_luint constinArgument1,
-                                     class GGS_bool constinArgument2,
-                                     class GGS_baseline_5F_instructionList constinArgument3,
-                                     class GGS_location constinArgument4,
-                                     class GGS_uint constinArgument5,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popFirst (class GGS_lstring & outArgument0,
-                                class GGS_luint & outArgument1,
-                                class GGS_bool & outArgument2,
-                                class GGS_baseline_5F_instructionList & outArgument3,
-                                class GGS_location & outArgument4,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popLast (class GGS_lstring & outArgument0,
-                               class GGS_luint & outArgument1,
-                               class GGS_bool & outArgument2,
-                               class GGS_baseline_5F_instructionList & outArgument3,
-                               class GGS_location & outArgument4,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAtIndex (class GGS_lstring & outArgument0,
-                                     class GGS_luint & outArgument1,
-                                     class GGS_bool & outArgument2,
-                                     class GGS_baseline_5F_instructionList & outArgument3,
-                                     class GGS_location & outArgument4,
-                                     class GGS_uint constinArgument5,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMEndOfRoutineLocationAtIndex (class GGS_location constinArgument0,
-                                                       class GGS_uint constinArgument1,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionListAtIndex (class GGS_baseline_5F_instructionList constinArgument0,
-                                                  class GGS_uint constinArgument1,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMIsNoReturnAtIndex (class GGS_bool constinArgument0,
-                                             class GGS_uint constinArgument1,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMPageAtIndex (class GGS_luint constinArgument0,
-                                       class GGS_uint constinArgument1,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMRoutineNameAtIndex (class GGS_lstring constinArgument0,
-                                              class GGS_uint constinArgument1,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-  public: void method_first (class GGS_lstring & outArgument0,
-                             class GGS_luint & outArgument1,
-                             class GGS_bool & outArgument2,
-                             class GGS_baseline_5F_instructionList & outArgument3,
-                             class GGS_location & outArgument4,
-                             Compiler * inCompiler
-                             COMMA_LOCATION_ARGS) const ;
-
-  public: void method_last (class GGS_lstring & outArgument0,
-                            class GGS_luint & outArgument1,
-                            class GGS_bool & outArgument2,
-                            class GGS_baseline_5F_instructionList & outArgument3,
-                            class GGS_location & outArgument4,
-                            Compiler * inCompiler
-                            COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_location getter_mEndOfRoutineLocationAtIndex (const class GGS_uint & constinOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_instructionList getter_mInstructionListAtIndex (const class GGS_uint & constinOperand0,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_mIsNoReturnAtIndex (const class GGS_uint & constinOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_luint getter_mPageAtIndex (const class GGS_uint & constinOperand0,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lstring getter_mRoutineNameAtIndex (const class GGS_uint & constinOperand0,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_range getter_range (LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_routineDefinitionList getter_subListFromIndex (const class GGS_uint & constinOperand0,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_routineDefinitionList getter_subListToIndex (const class GGS_uint & constinOperand0,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_routineDefinitionList getter_subListWithRange (const class GGS_range & constinOperand0,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_baseline_5F_routineDefinitionList ;
-  friend class DownEnumerator_baseline_5F_routineDefinitionList ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_routineDefinitionList ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_routineDefinitionList_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_routineDefinitionList_2E_element : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_mRoutineName ;
-  public: inline GGS_lstring readProperty_mRoutineName (void) const {
-    return mProperty_mRoutineName ;
-  }
-
-  public: GGS_luint mProperty_mPage ;
-  public: inline GGS_luint readProperty_mPage (void) const {
-    return mProperty_mPage ;
-  }
-
-  public: GGS_bool mProperty_mIsNoReturn ;
-  public: inline GGS_bool readProperty_mIsNoReturn (void) const {
-    return mProperty_mIsNoReturn ;
-  }
-
-  public: GGS_baseline_5F_instructionList mProperty_mInstructionList ;
-  public: inline GGS_baseline_5F_instructionList readProperty_mInstructionList (void) const {
-    return mProperty_mInstructionList ;
-  }
-
-  public: GGS_location mProperty_mEndOfRoutineLocation ;
-  public: inline GGS_location readProperty_mEndOfRoutineLocation (void) const {
-    return mProperty_mEndOfRoutineLocation ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_routineDefinitionList_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMRoutineName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mRoutineName = inValue ;
-  }
-
-  public: inline void setter_setMPage (const GGS_luint & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mPage = inValue ;
-  }
-
-  public: inline void setter_setMIsNoReturn (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mIsNoReturn = inValue ;
-  }
-
-  public: inline void setter_setMInstructionList (const GGS_baseline_5F_instructionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mInstructionList = inValue ;
-  }
-
-  public: inline void setter_setMEndOfRoutineLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEndOfRoutineLocation = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_baseline_5F_routineDefinitionList_2E_element (const GGS_lstring & in_mRoutineName,
-                                                            const GGS_luint & in_mPage,
-                                                            const GGS_bool & in_mIsNoReturn,
-                                                            const GGS_baseline_5F_instructionList & in_mInstructionList,
-                                                            const GGS_location & in_mEndOfRoutineLocation) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_baseline_5F_routineDefinitionList_2E_element (const GGS_baseline_5F_routineDefinitionList_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_baseline_5F_routineDefinitionList_2E_element & operator = (const GGS_baseline_5F_routineDefinitionList_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_routineDefinitionList_2E_element init_21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                            const class GGS_luint & inOperand1,
-                                                                                            const class GGS_bool & inOperand2,
-                                                                                            const class GGS_baseline_5F_instructionList & inOperand3,
-                                                                                            const class GGS_location & inOperand4,
-                                                                                            Compiler * inCompiler
-                                                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_baseline_5F_routineDefinitionList_2E_element extractObject (const GGS_object & inObject,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_routineDefinitionList_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension func '@midrange_intermediate_instruction instructionLength'
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_uint callExtensionGetter_instructionLength (const class cPtr_midrange_5F_intermediate_5F_instruction * inObject,
-                                                      class Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @configFieldMap map
-//--------------------------------------------------------------------------------------------------
-
-#include "SharedGenericPtrWithValueSemantics.h"
-
-template <typename INFO> class GenericMapRoot ;
-
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_configFieldMap final {
-
-  public: DownEnumerator_configFieldMap (const class GGS_configFieldMap & inMap) ;
-
-  public: ~ DownEnumerator_configFieldMap (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-
-  public: class GGS_lstring current_mRegisterName (LOCATION_ARGS) const ;
-
-  public: class GGS_luint current_mMaskValue (LOCATION_ARGS) const ;
-
-  public: class GGS_lstring current_mDescription (LOCATION_ARGS) const ;
-
-  public: class GGS_fieldSettingMap current_mFieldSettingMap (LOCATION_ARGS) const ;
-
-  public: class GGS_configFieldMap_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_configFieldMap_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_configFieldMap (const DownEnumerator_configFieldMap &) = delete ;
-  private: DownEnumerator_configFieldMap & operator = (const DownEnumerator_configFieldMap &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_configFieldMap final {
-  public: UpEnumerator_configFieldMap (const class GGS_configFieldMap & inMap)  ;
-
-  public: ~ UpEnumerator_configFieldMap (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_mRegisterName (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mMaskValue (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_mDescription (LOCATION_ARGS) const ;
-  public: class GGS_fieldSettingMap current_mFieldSettingMap (LOCATION_ARGS) const ;
-  public: class GGS_configFieldMap_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_configFieldMap_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_configFieldMap (const UpEnumerator_configFieldMap &) = delete ;
-  private: UpEnumerator_configFieldMap & operator = (const UpEnumerator_configFieldMap &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_configFieldMap : public AC_GALGAS_root {
-
-//--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_configFieldMap_2E_element>> mSharedRoot ;
-
-//--- Default constructor
-  public: GGS_configFieldMap (void) ;
-
-//--- Virtual destructor
-  public: virtual ~ GGS_configFieldMap (void) ;
-
-//--- Handle copy
-  public: GGS_configFieldMap (const GGS_configFieldMap & inSource) ;
-  public: GGS_configFieldMap & operator = (const GGS_configFieldMap & inSource) ;
-
-//--- Build
-  protected: void build (LOCATION_ARGS) ;
-
-//--- isValid
-  public: bool isValid (void) const override ;
-
-//--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-
-//--- performInsert
-  protected: void performInsert (const class GGS_configFieldMap_2E_element & inElement,
-                                 const char * inInsertErrorMessage,
-                                 const char * inShadowErrorMessage,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
- 
-//--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_configFieldMap_2E_element> infoForKey (const String & inKey) const ;
- 
-//--- Count
-  public: int32_t count (void) const ;
- 
-//--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_configFieldMap_2E_element>> sortedInfoArray (void) const ;
-
-//--- findNearestKey
-  protected: void findNearestKey (const String & inKey,
-                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_configFieldMap init (Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_configFieldMap extractObject (const GGS_object & inObject,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_configFieldMap class_func_mapWithMapToOverride (const class GGS_configFieldMap & inOperand0
-                                                                           COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_lstring constinArgument1,
-                                 class GGS_luint constinArgument2,
-                                 class GGS_lstring constinArgument3,
-                                 class GGS_fieldSettingMap constinArgument4,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMDescriptionForKey (class GGS_lstring constinArgument0,
-                                             class GGS_string constinArgument1,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMFieldSettingMapForKey (class GGS_fieldSettingMap constinArgument0,
-                                                 class GGS_string constinArgument1,
-                                                 Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMMaskValueForKey (class GGS_luint constinArgument0,
-                                           class GGS_string constinArgument1,
-                                           Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMRegisterNameForKey (class GGS_lstring constinArgument0,
-                                              class GGS_string constinArgument1,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_lstring & outArgument1,
-                                 class GGS_luint & outArgument2,
-                                 class GGS_lstring & outArgument3,
-                                 class GGS_fieldSettingMap & outArgument4,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_hasKey (const class GGS_string & constinOperand0
-                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_uint & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lstringlist getter_keyList (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_uint getter_levels (LOCATION_ARGS) const ;
-
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lstring getter_mDescriptionForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_fieldSettingMap getter_mFieldSettingMapForKey (const class GGS_string & constinOperand0,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_luint getter_mMaskValueForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lstring getter_mRegisterNameForKey (const class GGS_string & constinOperand0,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_configFieldMap getter_overriddenMap (Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subscripts
-  public: class GGS_configFieldMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_configFieldMap ;
-  friend class DownEnumerator_configFieldMap ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configFieldMap ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @configFieldMap_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_configFieldMap_2E_element : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
-    return mProperty_lkey ;
-  }
-
-  public: GGS_lstring mProperty_mRegisterName ;
-  public: inline GGS_lstring readProperty_mRegisterName (void) const {
-    return mProperty_mRegisterName ;
-  }
-
-  public: GGS_luint mProperty_mMaskValue ;
-  public: inline GGS_luint readProperty_mMaskValue (void) const {
-    return mProperty_mMaskValue ;
-  }
-
-  public: GGS_lstring mProperty_mDescription ;
-  public: inline GGS_lstring readProperty_mDescription (void) const {
-    return mProperty_mDescription ;
-  }
-
-  public: GGS_fieldSettingMap mProperty_mFieldSettingMap ;
-  public: inline GGS_fieldSettingMap readProperty_mFieldSettingMap (void) const {
-    return mProperty_mFieldSettingMap ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_configFieldMap_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_lkey = inValue ;
-  }
-
-  public: inline void setter_setMRegisterName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mRegisterName = inValue ;
-  }
-
-  public: inline void setter_setMMaskValue (const GGS_luint & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mMaskValue = inValue ;
-  }
-
-  public: inline void setter_setMDescription (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mDescription = inValue ;
-  }
-
-  public: inline void setter_setMFieldSettingMap (const GGS_fieldSettingMap & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mFieldSettingMap = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_configFieldMap_2E_element (const GGS_lstring & in_lkey,
-                                         const GGS_lstring & in_mRegisterName,
-                                         const GGS_luint & in_mMaskValue,
-                                         const GGS_lstring & in_mDescription,
-                                         const GGS_fieldSettingMap & in_mFieldSettingMap) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_configFieldMap_2E_element (const GGS_configFieldMap_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_configFieldMap_2E_element & operator = (const GGS_configFieldMap_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_configFieldMap_2E_element init_21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                         const class GGS_lstring & inOperand1,
-                                                                         const class GGS_luint & inOperand2,
-                                                                         const class GGS_lstring & inOperand3,
-                                                                         const class GGS_fieldSettingMap & inOperand4,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_configFieldMap_2E_element extractObject (const GGS_object & inObject,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configFieldMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: configFieldMap.element? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_configFieldMap_2E_element_3F_ : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GGS_configFieldMap_2E_element mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_configFieldMap_2E_element_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_configFieldMap_2E_element_3F_ (const GGS_configFieldMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
-
-//--------------------------------- nil initializer
-  public: static GGS_configFieldMap_2E_element_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_configFieldMap_2E_element unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
-  
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_configFieldMap_2E_element_3F_ extractObject (const GGS_object & inObject,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configFieldMap_2E_element_3F_ ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_conditionExpression reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_conditionExpression : public AC_GALGAS_reference_class {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_conditionExpression (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_conditionExpression (const class cPtr_midrange_5F_conditionExpression * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_conditionExpression init (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_midrange_5F_conditionExpression extractObject (const GGS_object & inObject,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_conditionExpression & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_conditionExpression ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_conditionExpression class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_conditionExpression : public AbstractStrongPtrClass {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_conditionExpression_init (Compiler * inCompiler) ;
-
-
-//--- Extension proc buildIPICinstructionForCondition
-  public: virtual void method_buildIPICinstructionForCondition (const class GGS_uint arg_inTotalBankCount,
-           const class GGS_uint arg_inCurrentBank,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) = 0 ;
-
-//--- Extension proc computeInstructionCountForCondition
-  public: virtual void method_computeInstructionCountForCondition (const class GGS_bool arg_inComplementaryBranch,
-           class GGS_uint & arg_outInstructionCount,
-           Compiler * COMMA_LOCATION_ARGS) = 0 ;
-
-//--- Properties
-
-
-
-//--- Constructor
-  public: cPtr_midrange_5F_conditionExpression (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@midrange_conditionExpression computeInstructionCountForCondition'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_computeInstructionCountForCondition (class cPtr_midrange_5F_conditionExpression * inObject,
-                                                              const class GGS_bool constin_inComplementaryBranch,
-                                                              class GGS_uint & out_outInstructionCount,
-                                                              class Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@pic18PiccoloInstruction addUsedRoutines'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_addUsedRoutines (class cPtr_pic_31__38_PiccoloInstruction * inObject,
-                                          const class GGS_pic_31__38_MacroMap constin_inMacroMap,
-                                          class GGS_stringset & io_ioUsedRoutines,
-                                          class Compiler * inCompiler
-                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @pic_31__38_MacroMap map
-//--------------------------------------------------------------------------------------------------
-
-#include "SharedGenericPtrWithValueSemantics.h"
-
-template <typename INFO> class GenericMapRoot ;
-
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_pic_31__38_MacroMap final {
-
-  public: DownEnumerator_pic_31__38_MacroMap (const class GGS_pic_31__38_MacroMap & inMap) ;
-
-  public: ~ DownEnumerator_pic_31__38_MacroMap (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-
-  public: class GGS_lstringlist current_mConstantNameList (LOCATION_ARGS) const ;
-
-  public: class GGS_pic_31__38_InstructionList current_mInstructionList (LOCATION_ARGS) const ;
-
-  public: class GGS_pic_31__38_MacroMap_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_pic_31__38_MacroMap (const DownEnumerator_pic_31__38_MacroMap &) = delete ;
-  private: DownEnumerator_pic_31__38_MacroMap & operator = (const DownEnumerator_pic_31__38_MacroMap &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_pic_31__38_MacroMap final {
-  public: UpEnumerator_pic_31__38_MacroMap (const class GGS_pic_31__38_MacroMap & inMap)  ;
-
-  public: ~ UpEnumerator_pic_31__38_MacroMap (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_lstringlist current_mConstantNameList (LOCATION_ARGS) const ;
-  public: class GGS_pic_31__38_InstructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_pic_31__38_MacroMap_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_pic_31__38_MacroMap (const UpEnumerator_pic_31__38_MacroMap &) = delete ;
-  private: UpEnumerator_pic_31__38_MacroMap & operator = (const UpEnumerator_pic_31__38_MacroMap &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_pic_31__38_MacroMap : public AC_GALGAS_root {
-
-//--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_pic_31__38_MacroMap_2E_element>> mSharedRoot ;
-
-//--- Default constructor
-  public: GGS_pic_31__38_MacroMap (void) ;
-
-//--- Virtual destructor
-  public: virtual ~ GGS_pic_31__38_MacroMap (void) ;
-
-//--- Handle copy
-  public: GGS_pic_31__38_MacroMap (const GGS_pic_31__38_MacroMap & inSource) ;
-  public: GGS_pic_31__38_MacroMap & operator = (const GGS_pic_31__38_MacroMap & inSource) ;
-
-//--- Build
-  protected: void build (LOCATION_ARGS) ;
-
-//--- isValid
-  public: bool isValid (void) const override ;
-
-//--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-
-//--- performInsert
-  protected: void performInsert (const class GGS_pic_31__38_MacroMap_2E_element & inElement,
-                                 const char * inInsertErrorMessage,
-                                 const char * inShadowErrorMessage,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
- 
-//--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element> infoForKey (const String & inKey) const ;
- 
-//--- Count
-  public: int32_t count (void) const ;
- 
-//--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element>> sortedInfoArray (void) const ;
-
-//--- findNearestKey
-  protected: void findNearestKey (const String & inKey,
-                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_pic_31__38_MacroMap init (Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_pic_31__38_MacroMap extractObject (const GGS_object & inObject,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- GALGAS class functions
-  public: static class GGS_pic_31__38_MacroMap class_func_mapWithMapToOverride (const class GGS_pic_31__38_MacroMap & inOperand0
-                                                                                COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_lstringlist constinArgument1,
-                                 class GGS_pic_31__38_InstructionList constinArgument2,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMConstantNameListForKey (class GGS_lstringlist constinArgument0,
-                                                  class GGS_string constinArgument1,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionListForKey (class GGS_pic_31__38_InstructionList constinArgument0,
-                                                 class GGS_string constinArgument1,
-                                                 Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_lstringlist & outArgument1,
-                                 class GGS_pic_31__38_InstructionList & outArgument2,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_hasKey (const class GGS_string & constinOperand0
-                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_uint & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lstringlist getter_keyList (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_uint getter_levels (LOCATION_ARGS) const ;
-
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lstringlist getter_mConstantNameListForKey (const class GGS_string & constinOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_pic_31__38_InstructionList getter_mInstructionListForKey (const class GGS_string & constinOperand0,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_pic_31__38_MacroMap getter_overriddenMap (Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subscripts
-  public: class GGS_pic_31__38_MacroMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_pic_31__38_MacroMap ;
-  friend class DownEnumerator_pic_31__38_MacroMap ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_MacroMap ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @blockInvocationGraph graph
-//--------------------------------------------------------------------------------------------------
-
-class GGS_blockInvocationGraph : public AC_GALGAS_graph {
-//--------------------------------- Default constructor
-  public: GGS_blockInvocationGraph (void) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_blockInvocationGraph init (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- Object cloning
-  protected: virtual AC_GALGAS_root * clonedObject (void) const override ;
-
-//--------------------------------- Object extraction
-  public: static GGS_blockInvocationGraph extractObject (const GGS_object & inObject,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Setters
-  public: void setter_addNode (class GGS_lstring inArgument0,
-                               class GGS_string inArgument1,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-  public: void method_circularities (class GGS_stringlist & outArgument0,
-                                     class GGS_lstringlist & outArgument1
-                                     COMMA_LOCATION_ARGS) const ;
-
-  public: void method_depthFirstTopologicalSort (class GGS_stringlist & outArgument0,
-                                                 class GGS_lstringlist & outArgument1,
-                                                 class GGS_stringlist & outArgument2,
-                                                 class GGS_lstringlist & outArgument3,
-                                                 Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) const ;
-
-  public: void method_nodesWithNoPredecessor (class GGS_stringlist & outArgument0,
-                                              class GGS_lstringlist & outArgument1
-                                              COMMA_LOCATION_ARGS) const ;
-
-  public: void method_nodesWithNoSuccessor (class GGS_stringlist & outArgument0,
-                                            class GGS_lstringlist & outArgument1
-                                            COMMA_LOCATION_ARGS) const ;
-
-  public: void method_topologicalSort (class GGS_stringlist & outArgument0,
-                                       class GGS_lstringlist & outArgument1,
-                                       class GGS_stringlist & outArgument2,
-                                       class GGS_lstringlist & outArgument3,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_lstringlist getter_accessibleNodesFrom (const class GGS_lstringlist & constinOperand0,
-                                                            const class GGS_stringset & constinOperand1,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_stringlist getter_nodeList (LOCATION_ARGS) const ;
-
-  public: class GGS_blockInvocationGraph getter_reversedGraph (LOCATION_ARGS) const ;
-
-  public: class GGS_blockInvocationGraph getter_subgraphFromNodes (const class GGS_lstringlist & constinOperand0,
-                                                                   const class GGS_stringset & constinOperand1,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
- 
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInvocationGraph ;
 
