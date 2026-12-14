@@ -1,0 +1,20 @@
+indexing grammar pic18_include_grammar "SLR" {
+syntax pic18_syntax
+syntax communs
+
+ <body> (
+  ?![@pic18InterruptDefinition] interruptDefinitionList,
+  ?![@pic18RoutineDefinition] routineDefinitionList,
+  ?![@pic18MacroDefinition] ioMacroDefinitionList,
+  ?![@lstring] unusedRoutineList,
+  ?![@lstring] inlinedRoutineList,
+  ?![@ramDefinition] ramDefinitionList,
+  ?![@lstring] unusedRegisterList,
+  ?![@configDefinition] configDefinitionList,
+  ?![@constantDefinition] constantDefinitionList,
+  ?![@checkpic] ioCheckpicList,
+  ?![@dataElement] dataList,
+  ?!@bool needsComputedGoto2,
+  ?!@bool needsComputedGoto4)
+
+}

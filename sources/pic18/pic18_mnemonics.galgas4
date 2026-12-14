@@ -1,0 +1,113 @@
+
+
+//----------------------------------------------------*
+
+func @pic18RegisterComparison.mnemonic () -> @string {
+  switch self
+    case notEqual : result = "!="
+    case equal    : result = "=="
+    case greaterOrEqual : result = ">="
+    case greater : result = ">"
+    case lowerOrEqual : result = "<="
+    case lower : result = "<"
+  end
+}
+
+//----------------------------------------------------*
+
+func @conditional_branch.condition () -> @string {
+  switch self
+    case bz   : result = "Z"
+    case bnz  : result = "NZ"
+    case bn   : result = "N"
+    case bnn  : result = "NN"
+    case bc   : result = "C"
+    case bnc  : result = "NC"
+    case bov  : result = "OV"
+    case bnov : result = "NOV"
+  end
+}
+
+//----------------------------------------------------*
+
+func @pic18InstructionWithNoOperandKind.assemblyCode
+  () -> @string {
+  switch self
+  case CLRWDT : result = "CLRWDT"
+  case DAW : result = "DAW"
+  case NOP : result = "NOP"
+  case POP : result = "POP"
+  case PUSH : result = "PUSH"
+  case RESET : result = "RESET"
+  case SLEEP : result = "SLEEP"
+  end
+}
+
+//----------------------------------------------------*
+
+func @FA_instruction_base_code.mnemonic () -> @string {
+  switch self
+    case CLRF   : result = "CLRF"
+    case CPFSEQ : result = "CPFSEQ"
+    case CPFSGT : result = "CPFSGT"
+    case CPFSLT : result = "CPFSLT"
+    case MOVWF  : result = "MOVWF"
+    case MULWF  : result = "MULWF"
+    case NEGF   : result = "NEGF"
+    case SETF   : result = "SETF"
+    case TSTFSZ : result = "TSTFSZ"
+  end
+}
+
+//----------------------------------------------------*
+
+func @bit_oriented_op.mnemonic  () -> @string {
+  switch self
+    case BCF : result = "BCF"
+    case BSF : result = "BSF"
+    case BTG : result = "BTG"
+  end
+}
+
+//----------------------------------------------------*
+
+func @conditional_branch.mnemonic  () -> @string {
+  switch self
+    case bz   : result = "BZ"
+    case bnz  : result = "BNZ"
+    case bn   : result = "BN"
+    case bnn  : result = "BNN"
+    case bc   : result = "BC"
+    case bnc  : result = "BNC"
+    case bov  : result = "BOV"
+    case bnov : result = "BNOV"
+  end
+}
+
+//----------------------------------------------------*
+
+func @literal_instruction_opcode.mnemonic () -> @string {
+  switch self
+    case ADDLW : result = "ADDLW"
+    case ANDLW : result = "ANDLW"
+    case IORLW : result = "IORLW"
+    case MOVLW : result = "MOVLW"
+    case MULLW : result = "MULLW"
+    case SUBLW : result = "SUBLW"
+    case XORLW : result = "XORLW"
+  end
+}
+
+//----------------------------------------------------*
+
+func @tableAccessOption.mnemonic  () -> @string {
+  switch self
+    case simpleAccess  : result = "*"
+    case postIncrement : result = "*+"
+    case postDecrement : result = "*-"
+    case preIncrement  : result = "+*"
+  end
+}
+
+//----------------------------------------------------*
+

@@ -8,84 +8,124 @@
 
 #include "all-declarations-3.h"
 
-//--------------------------------------------------------------------------------------------------
-//
-//Extension func '@bool flagValue' (as function)
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string extensionGetter_flagValue (const class GGS_bool & inObject,
-                                            class Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Extension proc '@registerExpression analyzeRegisterExpression'
+//Parser class 'pic18_start_symbol' declaration
 //
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_analyzeRegisterExpression (class cPtr_registerExpression * inObject,
-                                                    const class GGS_uint constin_inAccessBankSplitOffset,
-                                                    const class GGS_uint constin_inCurrentBank,
-                                                    const class GGS_registerTable constin_inRegisterTable,
-                                                    const class GGS_constantMap constin_inConstantMap,
-                                                    const class GGS_bool constin_inWriteAccess,
-                                                    class GGS_ipic_31__38__5F_intermediate_5F_registerExpression & out_outIPICregisterDescription,
-                                                    class GGS_bitSliceTable & out_outBitSliceTable,
-                                                    class GGS_stringset & io_ioUsedRegisters,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
+class cParser_pic_31__38__5F_start_5F_symbol {
+//--- Virtual destructor
+  public: virtual ~ cParser_pic_31__38__5F_start_5F_symbol (void) { }
+
+//--- Non terminal declarations
+  protected: virtual void nt_body_ (class GGS__5B_pic_31__38_InterruptDefinition_5D_ & ioArgument0,
+                                    class GGS__5B_pic_31__38_RoutineDefinition_5D_ & ioArgument1,
+                                    class GGS__5B_pic_31__38_MacroDefinition_5D_ & ioArgument2,
+                                    class GGS__5B_lstring_5D_ & ioArgument3,
+                                    class GGS__5B_lstring_5D_ & ioArgument4,
+                                    class GGS__5B_ramDefinition_5D_ & ioArgument5,
+                                    class GGS__5B_lstring_5D_ & ioArgument6,
+                                    class GGS__5B_configDefinition_5D_ & ioArgument7,
+                                    class GGS__5B_constantDefinition_5D_ & ioArgument8,
+                                    class GGS__5B_checkpic_5D_ & ioArgument9,
+                                    class GGS__5B_dataElement_5D_ & ioArgument10,
+                                    class GGS_bool & ioArgument11,
+                                    class GGS_bool & ioArgument12,
+                                    class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_body_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
+                                                                            class GGS_string & outArgument1,
+                                                                            class GGS_u_33__32_ & outArgument2,
+                                                                            class GGS_ramBankTable & outArgument3,
+                                                                            class GGS_registerTable & outArgument4,
+                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                            class GGS_lu_33__32_ & outArgument8,
+                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+
+//--- Rule declarations
+  protected: void rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
+                                                                                                        GGS_string & outArgument1,
+                                                                                                        GGS_u_33__32_ & outArgument2,
+                                                                                                        GGS_ramBankTable & outArgument3,
+                                                                                                        GGS_registerTable & outArgument4,
+                                                                                                        GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                                                        GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                                                        GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                                                        GGS_lu_33__32_ & outArgument8,
+                                                                                                        Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+
+
+//--- Select methods
+  protected: virtual int32_t select_pic_31__38__5F_start_5F_symbol_0 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+
+} ;
 
 //--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@registerExpression analyzeRegisterExpressionWithoutCheckingBank'
-//
+//   enum programKind
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_analyzeRegisterExpressionWithoutCheckingBank (class cPtr_registerExpression * inObject,
-                                                                       const class GGS_registerTable constin_inRegisterTable,
-                                                                       const class GGS_constantMap constin_inConstantMap,
-                                                                       const class GGS_bool constin_inWriteAccess,
-                                                                       class GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication & out_outIPICregisterDescription,
-                                                                       class GGS_stringset & io_ioUsedRegisters,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@registerExpression getRegisterAddress'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getRegisterAddress (class cPtr_registerExpression * inObject,
-                                             const class GGS_registerTable constin_inRegisterTable,
-                                             const class GGS_constantMap constin_inConstantMap,
-                                             const class GGS_bool constin_inWriteAccess,
-                                             class GGS_stringset & io_ioUsedRegisters,
-                                             class GGS_uint & out_outRegisterAddress,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @pic_31__38_PiccoloSimpleInstruction reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_pic_31__38_PiccoloSimpleInstruction : public GGS_pic_31__38_PiccoloInstruction {
+class GGS_programKind final : public AC_GALGAS_root {
 //--------------------------------- Default constructor
-  public: GGS_pic_31__38_PiccoloSimpleInstruction (void) ;
+  public: GGS_programKind (void) ;
 
-//--------------------------------- Constructor from pointer
-  public: GGS_pic_31__38_PiccoloSimpleInstruction (const class cPtr_pic_31__38_PiccoloSimpleInstruction * inSourcePtr) ;
+//--------------------------------- Enumeration
+  public: enum class Enumeration {
+    invalid,
+    enum_regularProgram,
+    enum_bootloaderProgram,
+    enum_userProgram
+  } ;
+  
+//--------------------------------- Private properties
+  private: Enumeration mEnum ;
 
-//--------------------------------- Property access
+//--------------------------------- Associated value extraction
+
+//--------------------------------- Accessors
+  public: inline bool isValid (void) const override {
+    return Enumeration::invalid != mEnum ;
+  }
+
+  public: inline void drop (void) override {
+    mEnum = Enumeration::invalid ;
+  }
+
+  public: inline Enumeration enumValue (void) const {
+    return mEnum ;
+  }
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_pic_31__38_PiccoloSimpleInstruction init_21_ (const class GGS_location & inOperand0,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
+//--------------------------------- GALGAS class functions
+  public: static class GGS_programKind class_func_bootloaderProgram (LOCATION_ARGS) ;
+
+  public: static class GGS_programKind class_func_regularProgram (LOCATION_ARGS) ;
+
+  public: static class GGS_programKind class_func_userProgram (LOCATION_ARGS) ;
+
+//--------------------------------- Implementation of func 'description'
+  public: void description (String & ioString,
+                            const int32_t inIndentation) const override ;
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_pic_31__38_PiccoloSimpleInstruction & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_programKind & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -93,8 +133,17 @@ class GGS_pic_31__38_PiccoloSimpleInstruction : public GGS_pic_31__38_PiccoloIns
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
+  public: class GGS_bool getter_isBootloaderProgram (LOCATION_ARGS) const ;
 
-//--------------------------------- Read subscripts
+  public: class GGS_bool getter_isRegularProgram (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_isUserProgram (LOCATION_ARGS) const ;
+
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -104,114 +153,21 @@ class GGS_pic_31__38_PiccoloSimpleInstruction : public GGS_pic_31__38_PiccoloIns
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_PiccoloSimpleInstruction ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_programKind ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @pic18PiccoloSimpleInstruction class
+// Phase 1: @bootloaderReservedRAMmap map
 //--------------------------------------------------------------------------------------------------
-
-class cPtr_pic_31__38_PiccoloSimpleInstruction : public cPtr_pic_31__38_PiccoloInstruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void pic_31__38_PiccoloSimpleInstruction_init_21_ (const class GGS_location & inOperand0,
-                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc analyze
-  public: virtual void method_analyze (const class GGS_uint arg_inAccessBankSplitOffset,
-           class GGS_ipic_31__38_BlockList & arg_ioGeneratedBlockList,
-           const class GGS_routineMap arg_inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_pic_31__38__5F_dataMap arg_inDataMap,
-           const class GGS_constantMap arg_inConstantMap,
-           const class GGS_pic_31__38_MacroMap arg_inMacroMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_ipic_31__38_SequentialInstructionList & arg_ioGeneratedInstructionList,
-           class GGS_lstring & arg_ioBlockLabel,
-           class GGS_string & arg_ioListFileContents,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBSR,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc analyzeSimpleInstruction
-  public: virtual void method_analyzeSimpleInstruction (const class GGS_uint arg__inAccessBankSplitOffset,
-           const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg__inRegisterTable,
-           const class GGS_pic_31__38__5F_dataMap arg__inDataMap,
-           const class GGS_constantMap arg__inConstantMap,
-           class GGS_uint & arg__ioCurrentBank,
-           const class GGS_bool arg__inShouldPreserveBSR,
-           class GGS_stringset & arg_ioUsedRegisters,
-           class GGS_ipic_31__38_SequentialInstruction & arg_outInstruction,
-           Compiler * COMMA_LOCATION_ARGS) = 0 ;
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_pic_31__38_PiccoloSimpleInstruction (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_pic_31__38_PiccoloSimpleInstruction (const GGS_location & in_mInstructionLocation,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@pic18PiccoloInstruction analyze'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_analyze (class cPtr_pic_31__38_PiccoloInstruction * inObject,
-                                  const class GGS_uint constin_inAccessBankSplitOffset,
-                                  class GGS_ipic_31__38_BlockList & io_ioGeneratedBlockList,
-                                  const class GGS_routineMap constin_inRoutineMap,
-                                  const class GGS_registerTable constin_inRegisterTable,
-                                  const class GGS_pic_31__38__5F_dataMap constin_inDataMap,
-                                  const class GGS_constantMap constin_inConstantMap,
-                                  const class GGS_pic_31__38_MacroMap constin_inMacroMap,
-                                  class GGS_uint & io_ioLocalLabelIndex,
-                                  class GGS_ipic_31__38_SequentialInstructionList & io_ioGeneratedInstructionList,
-                                  class GGS_lstring & io_ioBlockLabel,
-                                  class GGS_string & io_ioListFileContents,
-                                  class GGS_uint & io_ioCurrentBank,
-                                  const class GGS_bool constin_inShouldPreserveBSR,
-                                  const class GGS_routineKind constin_inRoutineKind,
-                                  class GGS_stringset & io_ioUsedRegisters,
-                                  class Compiler * inCompiler
-                                  COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @blockInstructionBlockMap map
-//--------------------------------------------------------------------------------------------------
-
-#include "SharedGenericPtrWithValueSemantics.h"
 
 template <typename INFO> class GenericMapRoot ;
 
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_blockInstructionBlockMap final {
+class DownEnumerator_bootloaderReservedRAMmap final {
 
-  public: DownEnumerator_blockInstructionBlockMap (const class GGS_blockInstructionBlockMap & inMap) ;
+  public: DownEnumerator_bootloaderReservedRAMmap (const class GGS_bootloaderReservedRAMmap & inMap) ;
 
-  public: ~ DownEnumerator_blockInstructionBlockMap (void) = default ;
+  public: ~ DownEnumerator_bootloaderReservedRAMmap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
@@ -219,27 +175,23 @@ class DownEnumerator_blockInstructionBlockMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_pic_31__38_InstructionList current_mInstructionList (LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ current_mReservedSize (LOCATION_ARGS) const ;
 
-  public: class GGS_abstractBlockTerminationForBlockInstruction current_mBlockTerminaisonForBlockInstruction (LOCATION_ARGS) const ;
+  public: class GGS_bootloaderReservedRAMmap_2E_element current (LOCATION_ARGS) const ;
 
-  public: class GGS_location current_mEndOfBlock (LOCATION_ARGS) const ;
-
-  public: class GGS_blockInstructionBlockMap_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_blockInstructionBlockMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_bootloaderReservedRAMmap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_blockInstructionBlockMap (const DownEnumerator_blockInstructionBlockMap &) = delete ;
-  private: DownEnumerator_blockInstructionBlockMap & operator = (const DownEnumerator_blockInstructionBlockMap &) = delete ;
+  private: DownEnumerator_bootloaderReservedRAMmap (const DownEnumerator_bootloaderReservedRAMmap &) = delete ;
+  private: DownEnumerator_bootloaderReservedRAMmap & operator = (const DownEnumerator_bootloaderReservedRAMmap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_blockInstructionBlockMap final {
-  public: UpEnumerator_blockInstructionBlockMap (const class GGS_blockInstructionBlockMap & inMap)  ;
+class UpEnumerator_bootloaderReservedRAMmap final {
+  public: UpEnumerator_bootloaderReservedRAMmap (const class GGS_bootloaderReservedRAMmap & inMap)  ;
 
-  public: ~ UpEnumerator_blockInstructionBlockMap (void) = default ;
+  public: ~ UpEnumerator_bootloaderReservedRAMmap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
@@ -248,34 +200,32 @@ class UpEnumerator_blockInstructionBlockMap final {
   public: inline void rewind (void) { mIndex = 0 ; }
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_pic_31__38_InstructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_abstractBlockTerminationForBlockInstruction current_mBlockTerminaisonForBlockInstruction (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfBlock (LOCATION_ARGS) const ;
-  public: class GGS_blockInstructionBlockMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ current_mReservedSize (LOCATION_ARGS) const ;
+  public: class GGS_bootloaderReservedRAMmap_2E_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_blockInstructionBlockMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_bootloaderReservedRAMmap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_blockInstructionBlockMap (const UpEnumerator_blockInstructionBlockMap &) = delete ;
-  private: UpEnumerator_blockInstructionBlockMap & operator = (const UpEnumerator_blockInstructionBlockMap &) = delete ;
+  private: UpEnumerator_bootloaderReservedRAMmap (const UpEnumerator_bootloaderReservedRAMmap &) = delete ;
+  private: UpEnumerator_bootloaderReservedRAMmap & operator = (const UpEnumerator_bootloaderReservedRAMmap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_blockInstructionBlockMap : public AC_GALGAS_root {
+class GGS_bootloaderReservedRAMmap final : public AC_GALGAS_root {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_blockInstructionBlockMap_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_bootloaderReservedRAMmap_2E_element>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_blockInstructionBlockMap (void) ;
+  public: GGS_bootloaderReservedRAMmap (void) ;
 
 //--- Virtual destructor
-  public: virtual ~ GGS_blockInstructionBlockMap (void) ;
+  public: virtual ~ GGS_bootloaderReservedRAMmap (void) ;
 
 //--- Handle copy
-  public: GGS_blockInstructionBlockMap (const GGS_blockInstructionBlockMap & inSource) ;
-  public: GGS_blockInstructionBlockMap & operator = (const GGS_blockInstructionBlockMap & inSource) ;
+  public: GGS_bootloaderReservedRAMmap (const GGS_bootloaderReservedRAMmap & inSource) ;
+  public: GGS_bootloaderReservedRAMmap & operator = (const GGS_bootloaderReservedRAMmap & inSource) ;
 
 //--- Build
   protected: void build (LOCATION_ARGS) ;
@@ -293,20 +243,20 @@ class GGS_blockInstructionBlockMap : public AC_GALGAS_root {
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_blockInstructionBlockMap_2E_element & inElement,
+  protected: void performInsert (const class GGS_bootloaderReservedRAMmap_2E_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
- 
+
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_blockInstructionBlockMap_2E_element> infoForKey (const String & inKey) const ;
- 
+  protected: const SharedGenericPtrWithValueSemantics <GGS_bootloaderReservedRAMmap_2E_element> infoForKey (const String & inKey) const ;
+
 //--- Count
   public: int32_t count (void) const ;
- 
+
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_blockInstructionBlockMap_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_bootloaderReservedRAMmap_2E_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -315,42 +265,28 @@ class GGS_blockInstructionBlockMap : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_blockInstructionBlockMap init (Compiler * inCompiler
+  public: static GGS_bootloaderReservedRAMmap init (Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
 //--------------------------------- GALGAS class functions
-  public: static class GGS_blockInstructionBlockMap class_func_mapWithMapToOverride (const class GGS_blockInstructionBlockMap & inOperand0
+  public: static class GGS_bootloaderReservedRAMmap class_func_mapWithMapToOverride (const class GGS_bootloaderReservedRAMmap & inOperand0
                                                                                      COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Setters
   public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_pic_31__38_InstructionList constinArgument1,
-                                 class GGS_abstractBlockTerminationForBlockInstruction constinArgument2,
-                                 class GGS_location constinArgument3,
+                                 class GGS_lu_33__32_ constinArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMBlockTerminaisonForBlockInstructionForKey (class GGS_abstractBlockTerminationForBlockInstruction constinArgument0,
-                                                                     class GGS_string constinArgument1,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMEndOfBlockForKey (class GGS_location constinArgument0,
-                                            class GGS_string constinArgument1,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionListForKey (class GGS_pic_31__38_InstructionList constinArgument0,
-                                                 class GGS_string constinArgument1,
-                                                 Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
+  public: void setter_setMReservedSizeForKey (class GGS_lu_33__32_ constinArgument0,
+                                              class GGS_string constinArgument1,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
   public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_pic_31__38_InstructionList & outArgument1,
-                                 class GGS_abstractBlockTerminationForBlockInstruction & outArgument2,
-                                 class GGS_location & outArgument3,
+                                 class GGS_lu_33__32_ & outArgument1,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
 
@@ -360,10 +296,10 @@ class GGS_blockInstructionBlockMap : public AC_GALGAS_root {
   public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
   public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_uint & constinOperand1
+                                               const class GGS_u_33__32_ & constinOperand1
                                                COMMA_LOCATION_ARGS) const ;
 
   public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
@@ -372,526 +308,140 @@ class GGS_blockInstructionBlockMap : public AC_GALGAS_root {
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_uint getter_levels (LOCATION_ARGS) const ;
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_abstractBlockTerminationForBlockInstruction getter_mBlockTerminaisonForBlockInstructionForKey (const class GGS_string & constinOperand0,
-                                                                                                                   Compiler * inCompiler
-                                                                                                                   COMMA_LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ getter_mReservedSizeForKey (const class GGS_string & constinOperand0,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_mEndOfBlockForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_pic_31__38_InstructionList getter_mInstructionListForKey (const class GGS_string & constinOperand0,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_blockInstructionBlockMap getter_overriddenMap (Compiler * inCompiler
+  public: class GGS_bootloaderReservedRAMmap getter_overriddenMap (Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
 
 
-//--------------------------------- Read subscripts
-  public: class GGS_blockInstructionBlockMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+//--------------------------------- Read subcripts
+  public: class GGS_bootloaderReservedRAMmap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) const ;
 
 
 
+//--------------------------------- Write subcripts
+
+
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
-  friend class UpEnumerator_blockInstructionBlockMap ;
-  friend class DownEnumerator_blockInstructionBlockMap ;
+  friend class UpEnumerator_bootloaderReservedRAMmap ;
+  friend class DownEnumerator_bootloaderReservedRAMmap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInstructionBlockMap ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bootloaderReservedRAMmap ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @abstractBlockTerminationForBlockInstruction reference class
+//   Routine pic18_analyze??
 //--------------------------------------------------------------------------------------------------
 
-class GGS_abstractBlockTerminationForBlockInstruction : public AC_GALGAS_reference_class {
-//--------------------------------- Default constructor
-  public: GGS_abstractBlockTerminationForBlockInstruction (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_abstractBlockTerminationForBlockInstruction (const class cPtr_abstractBlockTerminationForBlockInstruction * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_abstractBlockTerminationForBlockInstruction init (Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_abstractBlockTerminationForBlockInstruction & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_abstractBlockTerminationForBlockInstruction ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @blockInstructionBlockMap_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_blockInstructionBlockMap_2E_element : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
-    return mProperty_lkey ;
-  }
-
-  public: GGS_pic_31__38_InstructionList mProperty_mInstructionList ;
-  public: inline GGS_pic_31__38_InstructionList readProperty_mInstructionList (void) const {
-    return mProperty_mInstructionList ;
-  }
-
-  public: GGS_abstractBlockTerminationForBlockInstruction mProperty_mBlockTerminaisonForBlockInstruction ;
-  public: inline GGS_abstractBlockTerminationForBlockInstruction readProperty_mBlockTerminaisonForBlockInstruction (void) const {
-    return mProperty_mBlockTerminaisonForBlockInstruction ;
-  }
-
-  public: GGS_location mProperty_mEndOfBlock ;
-  public: inline GGS_location readProperty_mEndOfBlock (void) const {
-    return mProperty_mEndOfBlock ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_blockInstructionBlockMap_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_lkey = inValue ;
-  }
-
-  public: inline void setter_setMInstructionList (const GGS_pic_31__38_InstructionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mInstructionList = inValue ;
-  }
-
-  public: inline void setter_setMBlockTerminaisonForBlockInstruction (const GGS_abstractBlockTerminationForBlockInstruction & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mBlockTerminaisonForBlockInstruction = inValue ;
-  }
-
-  public: inline void setter_setMEndOfBlock (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEndOfBlock = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_blockInstructionBlockMap_2E_element (const GGS_lstring & in_lkey,
-                                                   const GGS_pic_31__38_InstructionList & in_mInstructionList,
-                                                   const GGS_abstractBlockTerminationForBlockInstruction & in_mBlockTerminaisonForBlockInstruction,
-                                                   const GGS_location & in_mEndOfBlock) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_blockInstructionBlockMap_2E_element (const GGS_blockInstructionBlockMap_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_blockInstructionBlockMap_2E_element & operator = (const GGS_blockInstructionBlockMap_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_blockInstructionBlockMap_2E_element init_21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                               const class GGS_pic_31__38_InstructionList & inOperand1,
-                                                                               const class GGS_abstractBlockTerminationForBlockInstruction & inOperand2,
-                                                                               const class GGS_location & inOperand3,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInstructionBlockMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: blockInstructionBlockMap.element? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_blockInstructionBlockMap_2E_element_3F_ : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GGS_blockInstructionBlockMap_2E_element mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_blockInstructionBlockMap_2E_element_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_blockInstructionBlockMap_2E_element_3F_ (const GGS_blockInstructionBlockMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
-
-//--------------------------------- nil initializer
-  public: static GGS_blockInstructionBlockMap_2E_element_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_blockInstructionBlockMap_2E_element unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
-  
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInstructionBlockMap_2E_element_3F_ ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @abstractBlockTerminationForBlockInstruction class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_abstractBlockTerminationForBlockInstruction : public AbstractStrongPtrClass {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void abstractBlockTerminationForBlockInstruction_init (Compiler * inCompiler) ;
-
-
-//--- Extension proc addVisitedBlocks
-  public: virtual void method_addVisitedBlocks (class GGS_stringset & arg_ioVisitedBlockSet,
-           const class GGS_blockInstructionBlockMap arg_inBlockMap,
-           const class GGS_string arg_inCurrentBlockName,
-           const class GGS_uint arg_inInitialBlockSetting,
-           class GGS_blockInitialBankSelectionMap & arg_ioBlockInitialBankSelectionMap,
-           class GGS_bool & arg_ioContinuesInSequence,
-           class GGS_bool & arg_ioContinueAccessibilityExploration,
-           Compiler * COMMA_LOCATION_ARGS) = 0 ;
-
-//--- Extension proc generateBlock
-  public: virtual void method_generateBlock (const class GGS_uint arg_inAccessBankSplitOffset,
-           const class GGS_uint arg_inCurrentBank,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_ipic_31__38_BlockList & arg_ioGeneratedBlockList,
-           class GGS_stringset & arg_ioUsedRegisters,
-           const class GGS_string arg_inLabelForBlock,
-           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outTerminator,
-           Compiler * COMMA_LOCATION_ARGS) = 0 ;
-
-//--- Properties
-
-
-
-//--- Constructor
-  public: cPtr_abstractBlockTerminationForBlockInstruction (Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @blockInitialBankSelectionMap map
-//--------------------------------------------------------------------------------------------------
-
-#include "SharedGenericPtrWithValueSemantics.h"
-
-template <typename INFO> class GenericMapRoot ;
-
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_blockInitialBankSelectionMap final {
-
-  public: DownEnumerator_blockInitialBankSelectionMap (const class GGS_blockInitialBankSelectionMap & inMap) ;
-
-  public: ~ DownEnumerator_blockInitialBankSelectionMap (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-
-  public: class GGS_uint current_mInitialBankSelection (LOCATION_ARGS) const ;
-
-  public: class GGS_string current_mSourceBlock (LOCATION_ARGS) const ;
-
-  public: class GGS_blockInitialBankSelectionMap_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_blockInitialBankSelectionMap_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_blockInitialBankSelectionMap (const DownEnumerator_blockInitialBankSelectionMap &) = delete ;
-  private: DownEnumerator_blockInitialBankSelectionMap & operator = (const DownEnumerator_blockInitialBankSelectionMap &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_blockInitialBankSelectionMap final {
-  public: UpEnumerator_blockInitialBankSelectionMap (const class GGS_blockInitialBankSelectionMap & inMap)  ;
-
-  public: ~ UpEnumerator_blockInitialBankSelectionMap (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_uint current_mInitialBankSelection (LOCATION_ARGS) const ;
-  public: class GGS_string current_mSourceBlock (LOCATION_ARGS) const ;
-  public: class GGS_blockInitialBankSelectionMap_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_blockInitialBankSelectionMap_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_blockInitialBankSelectionMap (const UpEnumerator_blockInitialBankSelectionMap &) = delete ;
-  private: UpEnumerator_blockInitialBankSelectionMap & operator = (const UpEnumerator_blockInitialBankSelectionMap &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_blockInitialBankSelectionMap : public AC_GALGAS_root {
-
-//--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_blockInitialBankSelectionMap_2E_element>> mSharedRoot ;
-
-//--- Default constructor
-  public: GGS_blockInitialBankSelectionMap (void) ;
-
-//--- Virtual destructor
-  public: virtual ~ GGS_blockInitialBankSelectionMap (void) ;
-
-//--- Handle copy
-  public: GGS_blockInitialBankSelectionMap (const GGS_blockInitialBankSelectionMap & inSource) ;
-  public: GGS_blockInitialBankSelectionMap & operator = (const GGS_blockInitialBankSelectionMap & inSource) ;
-
-//--- Build
-  protected: void build (LOCATION_ARGS) ;
-
-//--- isValid
-  public: bool isValid (void) const override ;
-
-//--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-
-
-//--- performInsert
-  protected: void performInsert (const class GGS_blockInitialBankSelectionMap_2E_element & inElement,
-                                 const char * inInsertErrorMessage,
-                                 const char * inShadowErrorMessage,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
- 
-//--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_blockInitialBankSelectionMap_2E_element> infoForKey (const String & inKey) const ;
- 
-//--- Count
-  public: int32_t count (void) const ;
- 
-//--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_blockInitialBankSelectionMap_2E_element>> sortedInfoArray (void) const ;
-
-//--- findNearestKey
-  protected: void findNearestKey (const String & inKey,
-                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_blockInitialBankSelectionMap init (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_blockInitialBankSelectionMap class_func_mapWithMapToOverride (const class GGS_blockInitialBankSelectionMap & inOperand0
-                                                                                         COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_uint constinArgument1,
-                                 class GGS_string constinArgument2,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInitialBankSelectionForKey (class GGS_uint constinArgument0,
-                                                      class GGS_string constinArgument1,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMSourceBlockForKey (class GGS_string constinArgument0,
-                                             class GGS_string constinArgument1,
+void routine_pic_31__38__5F_analyze_3F__3F_ (const class GGS_pic_31__38_AST constinArgument0,
+                                             const class GGS_string constinArgument1,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
-
-//--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_uint & outArgument1,
-                                 class GGS_string & outArgument2,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
-                                          COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_uint & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_uint getter_levels (LOCATION_ARGS) const ;
-
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_uint getter_mInitialBankSelectionForKey (const class GGS_string & constinOperand0,
-                                                             Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_string getter_mSourceBlockForKey (const class GGS_string & constinOperand0,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_blockInitialBankSelectionMap getter_overriddenMap (Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subscripts
-  public: class GGS_blockInitialBankSelectionMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_LOCATION_ARGS) const ;
-
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_blockInitialBankSelectionMap ;
-  friend class DownEnumerator_blockInitialBankSelectionMap ;
-
-} ;
-
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @pic18AST struct
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInitialBankSelectionMap ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @blockInitialBankSelectionMap_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_blockInitialBankSelectionMap_2E_element : public AC_GALGAS_root {
+class GGS_pic_31__38_AST final : public AC_GALGAS_root {
 //--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
-    return mProperty_lkey ;
+  public: GGS_lstring mProperty_mProgramName ;
+  public: inline GGS_lstring readProperty_mProgramName (void) const {
+    return mProperty_mProgramName ;
   }
 
-  public: GGS_uint mProperty_mInitialBankSelection ;
-  public: inline GGS_uint readProperty_mInitialBankSelection (void) const {
-    return mProperty_mInitialBankSelection ;
+  public: GGS_programKind mProperty_mProgramKind ;
+  public: inline GGS_programKind readProperty_mProgramKind (void) const {
+    return mProperty_mProgramKind ;
   }
 
-  public: GGS_string mProperty_mSourceBlock ;
-  public: inline GGS_string readProperty_mSourceBlock (void) const {
-    return mProperty_mSourceBlock ;
+  public: GGS_lstring mProperty_mDeviceNameOrBootLoaderReference ;
+  public: inline GGS_lstring readProperty_mDeviceNameOrBootLoaderReference (void) const {
+    return mProperty_mDeviceNameOrBootLoaderReference ;
+  }
+
+  public: GGS__5B_configDefinition_5D_ mProperty_mConfigDefinitionList ;
+  public: inline GGS__5B_configDefinition_5D_ readProperty_mConfigDefinitionList (void) const {
+    return mProperty_mConfigDefinitionList ;
+  }
+
+  public: GGS__5B_ramDefinition_5D_ mProperty_mRamDefinitionList ;
+  public: inline GGS__5B_ramDefinition_5D_ readProperty_mRamDefinitionList (void) const {
+    return mProperty_mRamDefinitionList ;
+  }
+
+  public: GGS__5B_lstring_5D_ mProperty_mUnusedRegisterList ;
+  public: inline GGS__5B_lstring_5D_ readProperty_mUnusedRegisterList (void) const {
+    return mProperty_mUnusedRegisterList ;
+  }
+
+  public: GGS__5B_checkpic_5D_ mProperty_mCheckpicList ;
+  public: inline GGS__5B_checkpic_5D_ readProperty_mCheckpicList (void) const {
+    return mProperty_mCheckpicList ;
+  }
+
+  public: GGS__5B_dataElement_5D_ mProperty_mDataList ;
+  public: inline GGS__5B_dataElement_5D_ readProperty_mDataList (void) const {
+    return mProperty_mDataList ;
+  }
+
+  public: GGS__5B_pic_31__38_InterruptDefinition_5D_ mProperty_mInterruptDefinitionList ;
+  public: inline GGS__5B_pic_31__38_InterruptDefinition_5D_ readProperty_mInterruptDefinitionList (void) const {
+    return mProperty_mInterruptDefinitionList ;
+  }
+
+  public: GGS__5B_constantDefinition_5D_ mProperty_mConstantDefinitionList ;
+  public: inline GGS__5B_constantDefinition_5D_ readProperty_mConstantDefinitionList (void) const {
+    return mProperty_mConstantDefinitionList ;
+  }
+
+  public: GGS__5B_pic_31__38_RoutineDefinition_5D_ mProperty_mRoutineDefinitionList ;
+  public: inline GGS__5B_pic_31__38_RoutineDefinition_5D_ readProperty_mRoutineDefinitionList (void) const {
+    return mProperty_mRoutineDefinitionList ;
+  }
+
+  public: GGS__5B_pic_31__38_MacroDefinition_5D_ mProperty_mMacroDefinitionList ;
+  public: inline GGS__5B_pic_31__38_MacroDefinition_5D_ readProperty_mMacroDefinitionList (void) const {
+    return mProperty_mMacroDefinitionList ;
+  }
+
+  public: GGS__5B_lstring_5D_ mProperty_mUnusedRoutineList ;
+  public: inline GGS__5B_lstring_5D_ readProperty_mUnusedRoutineList (void) const {
+    return mProperty_mUnusedRoutineList ;
+  }
+
+  public: GGS__5B_lstring_5D_ mProperty_mInlinedRoutineList ;
+  public: inline GGS__5B_lstring_5D_ readProperty_mInlinedRoutineList (void) const {
+    return mProperty_mInlinedRoutineList ;
+  }
+
+  public: GGS_bool mProperty_mNeedsComputedGoto_32_ ;
+  public: inline GGS_bool readProperty_mNeedsComputedGoto_32_ (void) const {
+    return mProperty_mNeedsComputedGoto_32_ ;
+  }
+
+  public: GGS_bool mProperty_mNeedsComputedGoto_34_ ;
+  public: inline GGS_bool readProperty_mNeedsComputedGoto_34_ (void) const {
+    return mProperty_mNeedsComputedGoto_34_ ;
+  }
+
+  public: GGS_location mProperty_mEndOfProgram ;
+  public: inline GGS_location readProperty_mEndOfProgram (void) const {
+    return mProperty_mEndOfProgram ;
   }
 
 //--------------------------------- Accessors
@@ -899,43 +449,127 @@ class GGS_blockInitialBankSelectionMap_2E_element : public AC_GALGAS_root {
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
 
 //--------------------------------- Default constructor
-  public: GGS_blockInitialBankSelectionMap_2E_element (void) ;
+  public: GGS_pic_31__38_AST (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_lkey = inValue ;
+  public: inline void setter_setMProgramName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mProgramName = inValue ;
   }
 
-  public: inline void setter_setMInitialBankSelection (const GGS_uint & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mInitialBankSelection = inValue ;
+  public: inline void setter_setMProgramKind (const GGS_programKind & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mProgramKind = inValue ;
   }
 
-  public: inline void setter_setMSourceBlock (const GGS_string & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mSourceBlock = inValue ;
+  public: inline void setter_setMDeviceNameOrBootLoaderReference (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mDeviceNameOrBootLoaderReference = inValue ;
+  }
+
+  public: inline void setter_setMConfigDefinitionList (const GGS__5B_configDefinition_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mConfigDefinitionList = inValue ;
+  }
+
+  public: inline void setter_setMRamDefinitionList (const GGS__5B_ramDefinition_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mRamDefinitionList = inValue ;
+  }
+
+  public: inline void setter_setMUnusedRegisterList (const GGS__5B_lstring_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mUnusedRegisterList = inValue ;
+  }
+
+  public: inline void setter_setMCheckpicList (const GGS__5B_checkpic_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mCheckpicList = inValue ;
+  }
+
+  public: inline void setter_setMDataList (const GGS__5B_dataElement_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mDataList = inValue ;
+  }
+
+  public: inline void setter_setMInterruptDefinitionList (const GGS__5B_pic_31__38_InterruptDefinition_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mInterruptDefinitionList = inValue ;
+  }
+
+  public: inline void setter_setMConstantDefinitionList (const GGS__5B_constantDefinition_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mConstantDefinitionList = inValue ;
+  }
+
+  public: inline void setter_setMRoutineDefinitionList (const GGS__5B_pic_31__38_RoutineDefinition_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mRoutineDefinitionList = inValue ;
+  }
+
+  public: inline void setter_setMMacroDefinitionList (const GGS__5B_pic_31__38_MacroDefinition_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mMacroDefinitionList = inValue ;
+  }
+
+  public: inline void setter_setMUnusedRoutineList (const GGS__5B_lstring_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mUnusedRoutineList = inValue ;
+  }
+
+  public: inline void setter_setMInlinedRoutineList (const GGS__5B_lstring_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mInlinedRoutineList = inValue ;
+  }
+
+  public: inline void setter_setMNeedsComputedGoto_32_ (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mNeedsComputedGoto_32_ = inValue ;
+  }
+
+  public: inline void setter_setMNeedsComputedGoto_34_ (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mNeedsComputedGoto_34_ = inValue ;
+  }
+
+  public: inline void setter_setMEndOfProgram (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mEndOfProgram = inValue ;
   }
 
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_blockInitialBankSelectionMap_2E_element (const GGS_lstring & in_lkey,
-                                                       const GGS_uint & in_mInitialBankSelection,
-                                                       const GGS_string & in_mSourceBlock) ;
+  public: GGS_pic_31__38_AST (const GGS_lstring & in_mProgramName,
+                              const GGS_programKind & in_mProgramKind,
+                              const GGS_lstring & in_mDeviceNameOrBootLoaderReference,
+                              const GGS__5B_configDefinition_5D_ & in_mConfigDefinitionList,
+                              const GGS__5B_ramDefinition_5D_ & in_mRamDefinitionList,
+                              const GGS__5B_lstring_5D_ & in_mUnusedRegisterList,
+                              const GGS__5B_checkpic_5D_ & in_mCheckpicList,
+                              const GGS__5B_dataElement_5D_ & in_mDataList,
+                              const GGS__5B_pic_31__38_InterruptDefinition_5D_ & in_mInterruptDefinitionList,
+                              const GGS__5B_constantDefinition_5D_ & in_mConstantDefinitionList,
+                              const GGS__5B_pic_31__38_RoutineDefinition_5D_ & in_mRoutineDefinitionList,
+                              const GGS__5B_pic_31__38_MacroDefinition_5D_ & in_mMacroDefinitionList,
+                              const GGS__5B_lstring_5D_ & in_mUnusedRoutineList,
+                              const GGS__5B_lstring_5D_ & in_mInlinedRoutineList,
+                              const GGS_bool & in_mNeedsComputedGoto_32_,
+                              const GGS_bool & in_mNeedsComputedGoto_34_,
+                              const GGS_location & in_mEndOfProgram) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_blockInitialBankSelectionMap_2E_element (const GGS_blockInitialBankSelectionMap_2E_element & inSource) ;
+  public: GGS_pic_31__38_AST (const GGS_pic_31__38_AST & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_blockInitialBankSelectionMap_2E_element & operator = (const GGS_blockInitialBankSelectionMap_2E_element & inSource) ;
+  public: GGS_pic_31__38_AST & operator = (const GGS_pic_31__38_AST & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_blockInitialBankSelectionMap_2E_element init_21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                               const class GGS_uint & inOperand1,
-                                                                               const class GGS_string & inOperand2,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
+  public: static GGS_pic_31__38_AST init_21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                                                              const class GGS_programKind & inOperand1,
+                                                                                                              const class GGS_lstring & inOperand2,
+                                                                                                              const class GGS__5B_configDefinition_5D_ & inOperand3,
+                                                                                                              const class GGS__5B_ramDefinition_5D_ & inOperand4,
+                                                                                                              const class GGS__5B_lstring_5D_ & inOperand5,
+                                                                                                              const class GGS__5B_checkpic_5D_ & inOperand6,
+                                                                                                              const class GGS__5B_dataElement_5D_ & inOperand7,
+                                                                                                              const class GGS__5B_pic_31__38_InterruptDefinition_5D_ & inOperand8,
+                                                                                                              const class GGS__5B_constantDefinition_5D_ & inOperand9,
+                                                                                                              const class GGS__5B_pic_31__38_RoutineDefinition_5D_ & inOperand10,
+                                                                                                              const class GGS__5B_pic_31__38_MacroDefinition_5D_ & inOperand11,
+                                                                                                              const class GGS__5B_lstring_5D_ & inOperand12,
+                                                                                                              const class GGS__5B_lstring_5D_ & inOperand13,
+                                                                                                              const class GGS_bool & inOperand14,
+                                                                                                              const class GGS_bool & inOperand15,
+                                                                                                              const class GGS_location & inOperand16,
+                                                                                                              Compiler * inCompiler
+                                                                                                              COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -947,7 +581,10 @@ class GGS_blockInitialBankSelectionMap_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -957,2470 +594,448 @@ class GGS_blockInitialBankSelectionMap_2E_element : public AC_GALGAS_root {
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInitialBankSelectionMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: blockInitialBankSelectionMap.element? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_blockInitialBankSelectionMap_2E_element_3F_ : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GGS_blockInitialBankSelectionMap_2E_element mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_blockInitialBankSelectionMap_2E_element_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_blockInitialBankSelectionMap_2E_element_3F_ (const GGS_blockInitialBankSelectionMap_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
-
-//--------------------------------- nil initializer
-  public: static GGS_blockInitialBankSelectionMap_2E_element_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_blockInitialBankSelectionMap_2E_element unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
-  
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInitialBankSelectionMap_2E_element_3F_ ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_AST ;
 
 //--------------------------------------------------------------------------------------------------
 //
-//Abstract extension proc '@abstractBlockTerminationForBlockInstruction addVisitedBlocks'
+//Parser class 'midrange_syntax' declaration
 //
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_addVisitedBlocks (class cPtr_abstractBlockTerminationForBlockInstruction * inObject,
-                                           class GGS_stringset & io_ioVisitedBlockSet,
-                                           const class GGS_blockInstructionBlockMap constin_inBlockMap,
-                                           const class GGS_string constin_inCurrentBlockName,
-                                           const class GGS_uint constin_inInitialBlockSetting,
-                                           class GGS_blockInitialBankSelectionMap & io_ioBlockInitialBankSelectionMap,
-                                           class GGS_bool & io_ioContinuesInSequence,
-                                           class GGS_bool & io_ioContinueAccessibilityExploration,
-                                           class Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@abstractBlockTerminationForBlockInstruction generateBlock'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_generateBlock (class cPtr_abstractBlockTerminationForBlockInstruction * inObject,
-                                        const class GGS_uint constin_inAccessBankSplitOffset,
-                                        const class GGS_uint constin_inCurrentBank,
-                                        const class GGS_registerTable constin_inRegisterTable,
-                                        const class GGS_constantMap constin_inConstantMap,
-                                        class GGS_uint & io_ioLocalLabelIndex,
-                                        class GGS_ipic_31__38_BlockList & io_ioGeneratedBlockList,
-                                        class GGS_stringset & io_ioUsedRegisters,
-                                        const class GGS_string constin_inLabelForBlock,
-                                        class GGS_ipic_31__38_AbstractBlockTerminator & out_outTerminator,
-                                        class Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @pic_31__38_ConditionExpression reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_pic_31__38_ConditionExpression : public AC_GALGAS_reference_class {
-//--------------------------------- Default constructor
-  public: GGS_pic_31__38_ConditionExpression (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_pic_31__38_ConditionExpression (const class cPtr_pic_31__38_ConditionExpression * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_pic_31__38_ConditionExpression init (Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_pic_31__38_ConditionExpression & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_ConditionExpression ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @pic18ConditionExpression class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_pic_31__38_ConditionExpression : public AbstractStrongPtrClass {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void pic_31__38_ConditionExpression_init (Compiler * inCompiler) ;
-
-
-//--- Extension proc analyzeCondition
-  public: virtual void method_analyzeCondition (const class GGS_uint arg_inAccessBankSplitOffset,
-           const class GGS_uint arg_inCurrentBank,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_ipic_31__38_BlockList & arg_ioGeneratedBlockList,
-           const class GGS_lstring arg_inConditionTrueLabel,
-           const class GGS_lstring arg_inConditionFalseLabel,
-           class GGS_stringset & arg_ioUsedRegisters,
-           class GGS_ipic_31__38_AbstractBlockTerminator & arg_outCurrentBlockTerminator,
-           Compiler * COMMA_LOCATION_ARGS) = 0 ;
-
-//--- Properties
-
-
-
-//--- Constructor
-  public: cPtr_pic_31__38_ConditionExpression (Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@midrange_intermediate_instruction buildAssemblyCode'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_buildAssemblyCode (class cPtr_midrange_5F_intermediate_5F_instruction * inObject,
-                                            class GGS_string & io__5F_ioString,
-                                            class GGS_uint & io__5F_ioLocalLabelIndex,
-                                            class Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_symbolTable map
-//--------------------------------------------------------------------------------------------------
-
-#include "SharedGenericPtrWithValueSemantics.h"
-
-template <typename INFO> class GenericMapRoot ;
-
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_baseline_5F_symbolTable final {
-
-  public: DownEnumerator_baseline_5F_symbolTable (const class GGS_baseline_5F_symbolTable & inMap) ;
-
-  public: ~ DownEnumerator_baseline_5F_symbolTable (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-
-  public: class GGS_uint current_mRoutineAddress (LOCATION_ARGS) const ;
-
-  public: class GGS_baseline_5F_symbolTable_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_baseline_5F_symbolTable_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_baseline_5F_symbolTable (const DownEnumerator_baseline_5F_symbolTable &) = delete ;
-  private: DownEnumerator_baseline_5F_symbolTable & operator = (const DownEnumerator_baseline_5F_symbolTable &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_baseline_5F_symbolTable final {
-  public: UpEnumerator_baseline_5F_symbolTable (const class GGS_baseline_5F_symbolTable & inMap)  ;
-
-  public: ~ UpEnumerator_baseline_5F_symbolTable (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_uint current_mRoutineAddress (LOCATION_ARGS) const ;
-  public: class GGS_baseline_5F_symbolTable_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_baseline_5F_symbolTable_2E_element>> mInfoArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_baseline_5F_symbolTable (const UpEnumerator_baseline_5F_symbolTable &) = delete ;
-  private: UpEnumerator_baseline_5F_symbolTable & operator = (const UpEnumerator_baseline_5F_symbolTable &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_symbolTable : public AC_GALGAS_root {
-
-//--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_baseline_5F_symbolTable_2E_element>> mSharedRoot ;
-
-//--- Default constructor
-  public: GGS_baseline_5F_symbolTable (void) ;
-
+class cParser_midrange_5F_syntax {
 //--- Virtual destructor
-  public: virtual ~ GGS_baseline_5F_symbolTable (void) ;
+  public: virtual ~ cParser_midrange_5F_syntax (void) { }
 
-//--- Handle copy
-  public: GGS_baseline_5F_symbolTable (const GGS_baseline_5F_symbolTable & inSource) ;
-  public: GGS_baseline_5F_symbolTable & operator = (const GGS_baseline_5F_symbolTable & inSource) ;
+//--- Non terminal declarations
+  protected: virtual void nt_bit_5F_number_5F_parsing_ (class GGS_bitNumberExpression & outArgument0,
+                                                        class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--- Build
-  protected: void build (LOCATION_ARGS) ;
+  protected: virtual void nt_bit_5F_number_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--- isValid
-  public: bool isValid (void) const override ;
+  protected: virtual void nt_configuration_5F_definition_ (class GGS__5B_configDefinition_5D_ & ioArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--- Drop
-  public: void drop (void) override ;
+  protected: virtual void nt_configuration_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  protected: virtual void nt_constant_5F_definition_ (class GGS__5B_constantDefinition_5D_ & ioArgument0,
+                                                      class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_constant_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_declaration_5F_in_5F_ram_ (class GGS_declarationInRam & outArgument0,
+                                                        class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_declaration_5F_in_5F_ram_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_immediate_5F_expression_ (class GGS_immediatExpression & outArgument0,
+                                                       class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_immediate_5F_expression_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_expression_ (class GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_expression_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_factor_ (class GGS_midrange_5F_conditionExpression & outArgument0,
+                                                               class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_factor_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_term_ (class GGS_midrange_5F_conditionExpression & outArgument0,
+                                                             class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_condition_5F_term_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_instruction_5F_list_ (class GGS__5B_midrange_5F_instruction_5D_ & outArgument0,
+                                                               class GGS_bool & ioArgument1,
+                                                               class GGS_bool & ioArgument2,
+                                                               class GGS_labelMap & ioArgument3,
+                                                               class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_instruction_5F_list_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_interrupt_5F_definition_ (class GGS__5B_midrange_5F_interruptDefinition_5D_ & ioArgument0,
+                                                                   class GGS_bool & ioArgument1,
+                                                                   class GGS_bool & ioArgument2,
+                                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_interrupt_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_routine_5F_definition_ (class GGS__5B_midrange_5F_routineDefinition_5D_ & ioArgument0,
+                                                                 class GGS_bool & ioArgument1,
+                                                                 class GGS_bool & ioArgument2,
+                                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_routine_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_simple_5F_instruction_ (class GGS_midrange_5F_instruction & outArgument0,
+                                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_simple_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_if_5F_instruction_ (const class GGS_lstring constinArgument0,
+                                                                           class GGS_midrange_5F_instruction & outArgument1,
+                                                                           class GGS_bool & ioArgument2,
+                                                                           class GGS_bool & ioArgument3,
+                                                                           class GGS_labelMap & ioArgument4,
+                                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_if_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_instruction_ (class GGS_midrange_5F_instruction & outArgument0,
+                                                                     class GGS_bool & ioArgument1,
+                                                                     class GGS_bool & ioArgument2,
+                                                                     class GGS_labelMap & ioArgument3,
+                                                                     class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_midrange_5F_structured_5F_instruction_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_ (class GGS_bool & outArgument0,
+                                                           class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_optional_5F_w_5F_as_5F_dest_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_ram_5F_definition_ (class GGS__5B_ramDefinition_5D_ & ioArgument0,
+                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_ram_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_register_5F_parsing_ (class GGS_registerExpression & outArgument0,
+                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_register_5F_parsing_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
+                                                                            class GGS_string & outArgument1,
+                                                                            class GGS_u_33__32_ & outArgument2,
+                                                                            class GGS_ramBankTable & outArgument3,
+                                                                            class GGS_registerTable & outArgument4,
+                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                            class GGS_lu_33__32_ & outArgument8,
+                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+
+//--- Rule declarations
+  protected: void rule_midrange_5F_syntax_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
+                                                                                            GGS_string & outArgument1,
+                                                                                            GGS_u_33__32_ & outArgument2,
+                                                                                            GGS_ramBankTable & outArgument3,
+                                                                                            GGS_registerTable & outArgument4,
+                                                                                            GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                                            GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                                            GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                                            GGS_lu_33__32_ & outArgument8,
+                                                                                            Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_start_5F_symbol_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_instruction_5F_list_i1_ (GGS__5B_midrange_5F_instruction_5D_ & outArgument0,
+                                                                               GGS_bool & ioArgument1,
+                                                                               GGS_bool & ioArgument2,
+                                                                               GGS_labelMap & ioArgument3,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_instruction_5F_list_i1_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_interrupt_5F_definition_i2_ (GGS__5B_midrange_5F_interruptDefinition_5D_ & ioArgument0,
+                                                                                   GGS_bool & ioArgument1,
+                                                                                   GGS_bool & ioArgument2,
+                                                                                   Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_interrupt_5F_definition_i2_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_routine_5F_definition_i3_ (GGS__5B_midrange_5F_routineDefinition_5D_ & ioArgument0,
+                                                                                 GGS_bool & ioArgument1,
+                                                                                 GGS_bool & ioArgument2,
+                                                                                 Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_routine_5F_definition_i3_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_instruction_i4_ (GGS_midrange_5F_instruction & outArgument0,
+                                                                                     GGS_bool & ioArgument1,
+                                                                                     GGS_bool & ioArgument2,
+                                                                                     GGS_labelMap & ioArgument3,
+                                                                                     Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_instruction_i4_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_ (const GGS_lstring constinArgument0,
+                                                                                           GGS_midrange_5F_instruction & outArgument1,
+                                                                                           GGS_bool & ioArgument2,
+                                                                                           GGS_bool & ioArgument3,
+                                                                                           GGS_labelMap & ioArgument4,
+                                                                                           Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_simple_5F_instruction_i6_ (GGS_midrange_5F_instruction & outArgument0,
+                                                                                 Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_simple_5F_instruction_i6_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i7_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i7_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i8_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i8_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i9_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                               Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_factor_i9_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_expression_i10_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                                    Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_expression_i10_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_term_i11_ (GGS_midrange_5F_conditionExpression & outArgument0,
+                                                                              Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_midrange_5F_syntax_midrange_5F_condition_5F_term_i11_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
 
 
 
-//--- performInsert
-  protected: void performInsert (const class GGS_baseline_5F_symbolTable_2E_element & inElement,
-                                 const char * inInsertErrorMessage,
-                                 const char * inShadowErrorMessage,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
- 
-//--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_baseline_5F_symbolTable_2E_element> infoForKey (const String & inKey) const ;
- 
-//--- Count
-  public: int32_t count (void) const ;
- 
-//--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_baseline_5F_symbolTable_2E_element>> sortedInfoArray (void) const ;
+//--- Select methods
+  protected: virtual int32_t select_midrange_5F_syntax_0 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--- findNearestKey
-  protected: void findNearestKey (const String & inKey,
-                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_1 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//-- Start of type generic part
+  protected: virtual int32_t select_midrange_5F_syntax_2 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_symbolTable init (Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_baseline_5F_symbolTable class_func_mapWithMapToOverride (const class GGS_baseline_5F_symbolTable & inOperand0
-                                                                                    COMMA_LOCATION_ARGS) ;
+  protected: virtual int32_t select_midrange_5F_syntax_3 (Lexique_piccolo_5F_lexique *) = 0 ;
 
+  protected: virtual int32_t select_midrange_5F_syntax_4 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_uint constinArgument1,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) ;
+  protected: virtual int32_t select_midrange_5F_syntax_5 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: void setter_setMRoutineAddressForKey (class GGS_uint constinArgument0,
-                                                class GGS_string constinArgument1,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
+  protected: virtual int32_t select_midrange_5F_syntax_6 (Lexique_piccolo_5F_lexique *) = 0 ;
 
+  protected: virtual int32_t select_midrange_5F_syntax_7 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_uint & outArgument1,
-                                 Compiler * inCompiler
-                                 COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_8 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--------------------------------- Class Methods
+  protected: virtual int32_t select_midrange_5F_syntax_9 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
-                                          COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_10 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_11 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_uint & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_12 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_13 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_14 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS_uint getter_levels (LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_15 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_16 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS_uint getter_mRoutineAddressForKey (const class GGS_string & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_17 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-  public: class GGS_baseline_5F_symbolTable getter_overriddenMap (Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_18 (Lexique_piccolo_5F_lexique *) = 0 ;
 
+  protected: virtual int32_t select_midrange_5F_syntax_19 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--------------------------------- Read subscripts
-  public: class GGS_baseline_5F_symbolTable_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const ;
+  protected: virtual int32_t select_midrange_5F_syntax_20 (Lexique_piccolo_5F_lexique *) = 0 ;
 
+  protected: virtual int32_t select_midrange_5F_syntax_21 (Lexique_piccolo_5F_lexique *) = 0 ;
 
+  protected: virtual int32_t select_midrange_5F_syntax_22 (Lexique_piccolo_5F_lexique *) = 0 ;
 
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_baseline_5F_symbolTable ;
-  friend class DownEnumerator_baseline_5F_symbolTable ;
+  protected: virtual int32_t select_midrange_5F_syntax_23 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_24 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_25 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_26 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_27 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_28 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_29 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_30 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_31 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_32 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_33 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_34 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_35 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_36 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_midrange_5F_syntax_37 (Lexique_piccolo_5F_lexique *) = 0 ;
+
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_symbolTable ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @baseline_5F_symbolTable_2E_element struct
+// Phase 1: @midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_baseline_5F_symbolTable_2E_element : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
-    return mProperty_lkey ;
-  }
-
-  public: GGS_uint mProperty_mRoutineAddress ;
-  public: inline GGS_uint readProperty_mRoutineAddress (void) const {
-    return mProperty_mRoutineAddress ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
+class GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition : public GGS_midrange_5F_conditionExpression {
 //--------------------------------- Default constructor
-  public: GGS_baseline_5F_symbolTable_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_lkey = inValue ;
-  }
-
-  public: inline void setter_setMRoutineAddress (const GGS_uint & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mRoutineAddress = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_baseline_5F_symbolTable_2E_element (const GGS_lstring & in_lkey,
-                                                  const GGS_uint & in_mRoutineAddress) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_baseline_5F_symbolTable_2E_element (const GGS_baseline_5F_symbolTable_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_baseline_5F_symbolTable_2E_element & operator = (const GGS_baseline_5F_symbolTable_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_baseline_5F_symbolTable_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
-                                                                      const class GGS_uint & inOperand1,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_symbolTable_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: baseline_symbolTable.element? optional
-//--------------------------------------------------------------------------------------------------
-
-class GGS_baseline_5F_symbolTable_2E_element_3F_ : public AC_GALGAS_root {
-//--------------------------------- Private property
-  private: GGS_baseline_5F_symbolTable_2E_element mValue ;
-  private: OptionalState mState ;
-
-//--------------------------------- Default constructor
-  public: GGS_baseline_5F_symbolTable_2E_element_3F_ (void) ;
-
-//--------------------------------- Constructor from unwrapped type
-  public: GGS_baseline_5F_symbolTable_2E_element_3F_ (const GGS_baseline_5F_symbolTable_2E_element & inSource) ;
-
-//--------------------------------- Constructor from weak type
-
-//--------------------------------- nil initializer
-  public: static GGS_baseline_5F_symbolTable_2E_element_3F_ init_nil (void) ;
-
-  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
-
-  public: bool isValuated (void) const ;
-  public: inline GGS_baseline_5F_symbolTable_2E_element unwrappedValue (void) const {
-    return mValue ;
-  }
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
-  }
-
-  
-//--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
-  
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_symbolTable_2E_element_3F_ ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@baseline_assembly_instruction enterLabelAtAddress'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_enterLabelAtAddress (class cPtr_baseline_5F_assembly_5F_instruction * inObject,
-                                              class GGS_baseline_5F_symbolTable & io__5F_ioRoutineSymbolTable,
-                                              class GGS_uint & io__5F_ioWordAddress,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Abstract extension proc '@baseline_assembly_instruction generateBinaryCodeAtAddress'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_generateBinaryCodeAtAddress (class cPtr_baseline_5F_assembly_5F_instruction * inObject,
-                                                      const class GGS_baseline_5F_symbolTable constin__5F_inRoutineSymbolTable,
-                                                      class GGS_string & io_ioListFileContents,
-                                                      class GGS_uint & io_ioWordAddress,
-                                                      class Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//LEXIQUE piccolo_5F_lexique
-//
-//--------------------------------------------------------------------------------------------------
-
-#include "Lexique.h"
-
-//--------------------------------------------------------------------------------------------------
-//                    E X T E R N    R O U T I N E S
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-//                    E X T E R N    F U N C T I O N S
-//--------------------------------------------------------------------------------------------------
-
-//--------------------------------------------------------------------------------------------------
-//                       T O K E N    C L A S S
-//--------------------------------------------------------------------------------------------------
-
-class cTokenFor_piccolo_5F_lexique : public cToken {
-  public: utf32 mLexicalAttribute_charValue ;
-  public: String mLexicalAttribute_identifierString ;
-  public: String mLexicalAttribute_tokenString ;
-  public: uint32_t mLexicalAttribute_uint_33__32_value ;
-
-  public: cTokenFor_piccolo_5F_lexique (void) ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-//                     S C A N N E R    C L A S S
-//--------------------------------------------------------------------------------------------------
-
-class Lexique_piccolo_5F_lexique : public Lexique {
-//--- Constructors
-  public: Lexique_piccolo_5F_lexique (Compiler * inCallerCompiler,
-                       const String & inSourceFileName
-                       COMMA_LOCATION_ARGS) ;
-
-  public: Lexique_piccolo_5F_lexique (Compiler * inCallerCompiler,
-                       const String & inSourceString,
-                       const String & inStringForError
-                       COMMA_LOCATION_ARGS) ;
-
-//--- Instrospection
-  public: static GGS__5B_string_5D_ symbols (LOCATION_ARGS) ;
-
-//--- Declaring a protected virtual destructor enables the compiler to raise
-//    an error if a direct delete is performed; only the static proc
-//    SharedObject::detachPointer may invoke delete.
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    protected: virtual ~ Lexique_piccolo_5F_lexique (void) { }
-  #endif
-
-
-
-//--- Terminal symbols enumeration
-  public: const static int32_t kToken_ = 0 ;
-  public: static const int32_t kToken_identifier = 1 ;
-  public: static const int32_t kToken_label = 2 ;
-  public: static const int32_t kToken_integer = 3 ;
-  public: static const int32_t kToken_literal_5F_char = 4 ;
-  public: static const int32_t kToken_literal_5F_string = 5 ;
-  public: static const int32_t kToken_comment = 6 ;
-  public: static const int32_t kToken_commentMark = 7 ;
-  public: static const int32_t kToken_bank = 8 ;
-  public: static const int32_t kToken_banksave = 9 ;
-  public: static const int32_t kToken_banksel = 10 ;
-  public: static const int32_t kToken_baseline = 11 ;
-  public: static const int32_t kToken_block = 12 ;
-  public: static const int32_t kToken_bootloader = 13 ;
-  public: static const int32_t kToken_byte = 14 ;
-  public: static const int32_t kToken_case = 15 ;
-  public: static const int32_t kToken_checkbank = 16 ;
-  public: static const int32_t kToken_checknobank = 17 ;
-  public: static const int32_t kToken_checkpic = 18 ;
-  public: static const int32_t kToken_computed = 19 ;
-  public: static const int32_t kToken_configuration = 20 ;
-  public: static const int32_t kToken_const = 21 ;
-  public: static const int32_t kToken_contextsave = 22 ;
-  public: static const int32_t kToken_data = 23 ;
-  public: static const int32_t kToken_data_31__36_ = 24 ;
-  public: static const int32_t kToken_data_38_ = 25 ;
-  public: static const int32_t kToken_do = 26 ;
-  public: static const int32_t kToken_end = 27 ;
-  public: static const int32_t kToken_else = 28 ;
-  public: static const int32_t kToken_elsif = 29 ;
-  public: static const int32_t kToken_ensures = 30 ;
-  public: static const int32_t kToken_fast = 31 ;
-  public: static const int32_t kToken_forever = 32 ;
-  public: static const int32_t kToken_if = 33 ;
-  public: static const int32_t kToken_implements = 34 ;
-  public: static const int32_t kToken_include = 35 ;
-  public: static const int32_t kToken_inline = 36 ;
-  public: static const int32_t kToken_interrupt = 37 ;
-  public: static const int32_t kToken_macro = 38 ;
-  public: static const int32_t kToken_midrange = 39 ;
-  public: static const int32_t kToken_nobank = 40 ;
-  public: static const int32_t kToken_noreturn = 41 ;
-  public: static const int32_t kToken_page = 42 ;
-  public: static const int32_t kToken_pic_31__38_ = 43 ;
-  public: static const int32_t kToken_preserved = 44 ;
-  public: static const int32_t kToken_protected = 45 ;
-  public: static const int32_t kToken_private = 46 ;
-  public: static const int32_t kToken_ram = 47 ;
-  public: static const int32_t kToken_requires = 48 ;
-  public: static const int32_t kToken_rom = 49 ;
-  public: static const int32_t kToken_routine = 50 ;
-  public: static const int32_t kToken_switch = 51 ;
-  public: static const int32_t kToken_unused = 52 ;
-  public: static const int32_t kToken_uses = 53 ;
-  public: static const int32_t kToken_w = 54 ;
-  public: static const int32_t kToken_while = 55 ;
-  public: static const int32_t kToken_addlw = 56 ;
-  public: static const int32_t kToken_addwf = 57 ;
-  public: static const int32_t kToken_addwfc = 58 ;
-  public: static const int32_t kToken_andlw = 59 ;
-  public: static const int32_t kToken_andwf = 60 ;
-  public: static const int32_t kToken_bc = 61 ;
-  public: static const int32_t kToken_bcf = 62 ;
-  public: static const int32_t kToken_bn = 63 ;
-  public: static const int32_t kToken_bnc = 64 ;
-  public: static const int32_t kToken_bnn = 65 ;
-  public: static const int32_t kToken_bov = 66 ;
-  public: static const int32_t kToken_bnov = 67 ;
-  public: static const int32_t kToken_bnz = 68 ;
-  public: static const int32_t kToken_bsf = 69 ;
-  public: static const int32_t kToken_bra = 70 ;
-  public: static const int32_t kToken_btg = 71 ;
-  public: static const int32_t kToken_bz = 72 ;
-  public: static const int32_t kToken_call = 73 ;
-  public: static const int32_t kToken_clrf = 74 ;
-  public: static const int32_t kToken_clrw = 75 ;
-  public: static const int32_t kToken_clrwdt = 76 ;
-  public: static const int32_t kToken_comf = 77 ;
-  public: static const int32_t kToken_daw = 78 ;
-  public: static const int32_t kToken_decf = 79 ;
-  public: static const int32_t kToken_incf = 80 ;
-  public: static const int32_t kToken_iorlw = 81 ;
-  public: static const int32_t kToken_iorwf = 82 ;
-  public: static const int32_t kToken_fnop = 83 ;
-  public: static const int32_t kToken_goto = 84 ;
-  public: static const int32_t kToken_jsr = 85 ;
-  public: static const int32_t kToken_jump = 86 ;
-  public: static const int32_t kToken_lfsr = 87 ;
-  public: static const int32_t kToken_ldataptr = 88 ;
-  public: static const int32_t kToken_ldata_38_ptr = 89 ;
-  public: static const int32_t kToken_ldata_31__36_ptr = 90 ;
-  public: static const int32_t kToken_ltblptr = 91 ;
-  public: static const int32_t kToken_mnop = 92 ;
-  public: static const int32_t kToken_movf = 93 ;
-  public: static const int32_t kToken_movff = 94 ;
-  public: static const int32_t kToken_movlw = 95 ;
-  public: static const int32_t kToken_movwf = 96 ;
-  public: static const int32_t kToken_mullw = 97 ;
-  public: static const int32_t kToken_mulwf = 98 ;
-  public: static const int32_t kToken_negf = 99 ;
-  public: static const int32_t kToken_nop = 100 ;
-  public: static const int32_t kToken_nopbra = 101 ;
-  public: static const int32_t kToken_pop = 102 ;
-  public: static const int32_t kToken_option = 103 ;
-  public: static const int32_t kToken_push = 104 ;
-  public: static const int32_t kToken_rcall = 105 ;
-  public: static const int32_t kToken_reset = 106 ;
-  public: static const int32_t kToken_retlw = 107 ;
-  public: static const int32_t kToken_rlcf = 108 ;
-  public: static const int32_t kToken_rlf = 109 ;
-  public: static const int32_t kToken_rlncf = 110 ;
-  public: static const int32_t kToken_rrcf = 111 ;
-  public: static const int32_t kToken_rrf = 112 ;
-  public: static const int32_t kToken_rrncf = 113 ;
-  public: static const int32_t kToken_setf = 114 ;
-  public: static const int32_t kToken_sleep = 115 ;
-  public: static const int32_t kToken_subfwb = 116 ;
-  public: static const int32_t kToken_sublw = 117 ;
-  public: static const int32_t kToken_subwf = 118 ;
-  public: static const int32_t kToken_subwfb = 119 ;
-  public: static const int32_t kToken_swapf = 120 ;
-  public: static const int32_t kToken_tblrd = 121 ;
-  public: static const int32_t kToken_tblwt = 122 ;
-  public: static const int32_t kToken_tris = 123 ;
-  public: static const int32_t kToken_xorlw = 124 ;
-  public: static const int32_t kToken_xorwf = 125 ;
-  public: static const int32_t kToken__2A_ = 126 ;
-  public: static const int32_t kToken__2A__2B_ = 127 ;
-  public: static const int32_t kToken__2C_ = 128 ;
-  public: static const int32_t kToken__21__3D_ = 129 ;
-  public: static const int32_t kToken__3C__3D_ = 130 ;
-  public: static const int32_t kToken__3E__3D_ = 131 ;
-  public: static const int32_t kToken__2A__2D_ = 132 ;
-  public: static const int32_t kToken__2B__2A_ = 133 ;
-  public: static const int32_t kToken__3B_ = 134 ;
-  public: static const int32_t kToken__3A_ = 135 ;
-  public: static const int32_t kToken__3D__3D_ = 136 ;
-  public: static const int32_t kToken__3C_ = 137 ;
-  public: static const int32_t kToken__3E_ = 138 ;
-  public: static const int32_t kToken__5B_ = 139 ;
-  public: static const int32_t kToken__5D_ = 140 ;
-  public: static const int32_t kToken__2E_ = 141 ;
-  public: static const int32_t kToken__21_ = 142 ;
-  public: static const int32_t kToken__26_ = 143 ;
-  public: static const int32_t kToken__7C_ = 144 ;
-  public: static const int32_t kToken__3D_ = 145 ;
-  public: static const int32_t kToken__7B_ = 146 ;
-  public: static const int32_t kToken__7D_ = 147 ;
-  public: static const int32_t kToken__28_ = 148 ;
-  public: static const int32_t kToken__29_ = 149 ;
-  public: static const int32_t kToken__2F_ = 150 ;
-  public: static const int32_t kToken__2D_ = 151 ;
-  public: static const int32_t kToken__2B_ = 152 ;
-  public: static const int32_t kToken__3F_ = 153 ;
-  public: static const int32_t kToken__5E_ = 154 ;
-  public: static const int32_t kToken__3C__3C_ = 155 ;
-  public: static const int32_t kToken__3E__3E_ = 156 ;
-  public: static const int32_t kToken__7E_ = 157 ;
-  public: static const int32_t kToken__25_ = 158 ;
-  public: static const int32_t kToken__2E__2E__2E_ = 159 ;
-
-//--- Key words table 'controlKeyWordList'
-  public: static int32_t search_into_controlKeyWordList (const String & inSearchedString) ;
-
-//--- Key words table 'instructionKeyWordList'
-  public: static int32_t search_into_instructionKeyWordList (const String & inSearchedString) ;
-
-//--- Key words table 'delimitorsList'
-  public: static int32_t search_into_delimitorsList (const String & inSearchedString) ;
-
-
-//--- Assign from attribute
-  public: GGS_lchar synthetizedAttribute_charValue (void) const ;
-  public: GGS_lstring synthetizedAttribute_identifierString (void) const ;
-  public: GGS_lstring synthetizedAttribute_tokenString (void) const ;
-  public: GGS_luint synthetizedAttribute_uint_33__32_value (void) const ;
-
-
-//--- Attribute access
-  public: utf32 attributeValue_charValue (void) const ;
-  public: String attributeValue_identifierString (void) const ;
-  public: String attributeValue_tokenString (void) const ;
-  public: uint32_t attributeValue_uint_33__32_value (void) const ;
-
-
-//--- indexing keys
-public: static const uint32_t kIndexing_routineDefinition = 0 ;
-public: static const uint32_t kIndexing_routineCall = 1 ;
-public: static const uint32_t kIndexing_variableDeclaration = 2 ;
-public: static const uint32_t kIndexing_variableUse = 3 ;
-public: static const uint32_t kIndexing_constantDeclaration = 4 ;
-
-//--- Parse lexical token
-  protected: void internalParseLexicalToken (cTokenFor_piccolo_5F_lexique & token) ;
-  protected: virtual bool parseLexicalToken (void) override ;
-
-//--- Get terminal message
-  protected: virtual String getMessageForTerminal (const int32_t inTerminalSymbol) const override ;
-
-//--- Get terminal count
-  public: virtual int32_t terminalVocabularyCount (void) const override { return 159 ; }
-
-//--- Get Token String
-  public: virtual String getCurrentTokenString (const cToken * inTokenPtr) const override ;
-
-//--- Enter Token
-  protected: void enterToken (cTokenFor_piccolo_5F_lexique & ioToken) ;
-
-//--- Style name for Latex
-  protected: virtual String styleNameForIndex (const uint32_t inStyleIndex) const override ;
-  protected: virtual uint32_t styleIndexForTerminal (const int32_t inTerminalIndex) const override ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_2E_weak : public AC_GALGAS_weak_reference {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_2E_weak (const class GGS_midrange_5F_instruction & inSource) ;
-
-  public: GGS_midrange_5F_instruction_2E_weak & operator = (const class GGS_midrange_5F_instruction & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction bang_midrange_5F_instruction_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instructionList list enumerator
-//--------------------------------------------------------------------------------------------------
-
-class DownEnumerator_midrange_5F_instructionList final {
-  public: DownEnumerator_midrange_5F_instructionList (const class GGS_midrange_5F_instructionList & inList) ;
-
-  public: ~ DownEnumerator_midrange_5F_instructionList (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
-
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_midrange_5F_instruction current_mInstruction (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_instructionList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_midrange_5F_instructionList_2E_element> mArray ;
-  private: int32_t mIndex ;
-
-  private: DownEnumerator_midrange_5F_instructionList (const DownEnumerator_midrange_5F_instructionList &) = delete ;
-  private: DownEnumerator_midrange_5F_instructionList & operator = (const DownEnumerator_midrange_5F_instructionList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_midrange_5F_instructionList final {
-  public: UpEnumerator_midrange_5F_instructionList (const class GGS_midrange_5F_instructionList & inList)  ;
-
-  public: ~ UpEnumerator_midrange_5F_instructionList (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_midrange_5F_instruction current_mInstruction (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_instructionList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_midrange_5F_instructionList_2E_element> mArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_midrange_5F_instructionList (const UpEnumerator_midrange_5F_instructionList &) = delete ;
-  private: UpEnumerator_midrange_5F_instructionList & operator = (const UpEnumerator_midrange_5F_instructionList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// @midrange_instructionList list
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instructionList : public AC_GALGAS_root {
-//--- Private property
-  private: GenericArray <GGS_midrange_5F_instructionList_2E_element> mArray ;
-
-//--- Default constructor
-  public: GGS_midrange_5F_instructionList (void) ;
-
-//--- Destructor
-  public: virtual ~ GGS_midrange_5F_instructionList (void) = default ;
-
-//--- Copy
-  public: GGS_midrange_5F_instructionList (const GGS_midrange_5F_instructionList &) = default ;
-  public: GGS_midrange_5F_instructionList & operator = (const GGS_midrange_5F_instructionList &) = default ;
-
-//--- Is valid
-  public: inline bool isValid (void) const override { return mArray.isAllocated () ; }
-
-//--- Drop
-  public: inline virtual void drop (void) override { mArray.removeAll () ; }
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Count
-  public: inline uint32_t count (void) const { return uint32_t (mArray.count ()) ; }
- 
-//--- sortedElementArray
-  public : inline GenericArray <GGS_midrange_5F_instructionList_2E_element> sortedElementArray (void) const {
-    return mArray ;
-  }
-
-//--- subList
-  private: GGS_midrange_5F_instructionList subList (const int32_t inStart,
-                                                    const int32_t inLength,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
-
-
-//--- List constructor for graph
-  public: GGS_midrange_5F_instructionList (const CollectionElementArray & inSharedArray) ;
-
-//--- Element constructor
-  public: static void makeAttributesFromObjects (CollectionElement & outAttributes,
-                                                 const class GGS_midrange_5F_instruction & in_mInstruction
-                                                 COMMA_LOCATION_ARGS) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instructionList init (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instructionList class_func_listWithValue (const class GGS_midrange_5F_instruction & inOperand0
-                                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with expression)
-  public: void plusAssignOperation (const GGS_midrange_5F_instructionList inOperand,
-                                    class Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with list of field expressions)
-  public: void addAssignOperation (const class GGS_midrange_5F_instruction & inOperand0
-                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator, collection value
-  public: void plusPlusAssignOperation (const GGS_midrange_5F_instructionList_2E_element & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS_midrange_5F_instructionList add_operation (const GGS_midrange_5F_instructionList & inOperand,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Setters
-  public: void setter_append (class GGS_midrange_5F_instruction constinArgument0,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insertAtIndex (class GGS_midrange_5F_instruction constinArgument0,
-                                     class GGS_uint constinArgument1,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popFirst (class GGS_midrange_5F_instruction & outArgument0,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popLast (class GGS_midrange_5F_instruction & outArgument0,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAtIndex (class GGS_midrange_5F_instruction & outArgument0,
-                                     class GGS_uint constinArgument1,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionAtIndex (class GGS_midrange_5F_instruction constinArgument0,
-                                              class GGS_uint constinArgument1,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
-
-
-//--------------------------------- Instance Methods
-  public: void method_first (class GGS_midrange_5F_instruction & outArgument0,
-                             Compiler * inCompiler
-                             COMMA_LOCATION_ARGS) const ;
-
-  public: void method_last (class GGS_midrange_5F_instruction & outArgument0,
-                            Compiler * inCompiler
-                            COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_instruction getter_mInstructionAtIndex (const class GGS_uint & constinOperand0,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_range getter_range (LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_instructionList getter_subListFromIndex (const class GGS_uint & constinOperand0,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_instructionList getter_subListToIndex (const class GGS_uint & constinOperand0,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_instructionList getter_subListWithRange (const class GGS_range & constinOperand0,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) const ;
-
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_midrange_5F_instructionList ;
-  friend class DownEnumerator_midrange_5F_instructionList ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instructionList ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instructionList_2E_element struct
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instructionList_2E_element : public AC_GALGAS_root {
-//--------------------------------- Properties
-  public: GGS_midrange_5F_instruction mProperty_mInstruction ;
-  public: inline GGS_midrange_5F_instruction readProperty_mInstruction (void) const {
-    return mProperty_mInstruction ;
-  }
-
-//--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
-
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instructionList_2E_element (void) ;
-
-//--------------------------------- Property setters
-  public: inline void setter_setMInstruction (const GGS_midrange_5F_instruction & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mInstruction = inValue ;
-  }
-
-//--------------------------------- Set initialized properties
-  private: void setInitializedProperties (Compiler * inCompiler) ;
-
-//--------------------------------- Native constructor
-  public: GGS_midrange_5F_instructionList_2E_element (const GGS_midrange_5F_instruction & in_mInstruction) ;
-
-//--------------------------------- Copy constructor
-  public: GGS_midrange_5F_instructionList_2E_element (const GGS_midrange_5F_instructionList_2E_element & inSource) ;
-
-//--------------------------------- Assignment operator
-  public: GGS_midrange_5F_instructionList_2E_element & operator = (const GGS_midrange_5F_instructionList_2E_element & inSource) ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instructionList_2E_element init_21_ (const class GGS_midrange_5F_instruction & inOperand0,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instructionList_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_nobanksel reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_nobanksel : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_nobanksel (void) ;
+  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_nobanksel (const class cPtr_midrange_5F_instruction_5F_nobanksel * inSourcePtr) ;
+  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (const class cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition * inSourcePtr) ;
 
 //--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_nobanksel init_21_ (const class GGS_location & inOperand0,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_nobanksel & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_nobanksel ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_nobanksel class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_nobanksel : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_nobanksel_init_21_ (const class GGS_location & inOperand0,
-                                                              Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_nobanksel (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_nobanksel (const GGS_location & in_mInstructionLocation,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_nobanksel_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_nobanksel_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_nobanksel_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_nobanksel_2E_weak (const class GGS_midrange_5F_instruction_5F_nobanksel & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_nobanksel_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_nobanksel & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_nobanksel_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_nobanksel_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_nobanksel bang_midrange_5F_instruction_5F_nobanksel_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_nobanksel unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_nobanksel_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_nobanksel_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_nobanksel_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_banksel reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_banksel : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_banksel (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_banksel (const class cPtr_midrange_5F_instruction_5F_banksel * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_luint readProperty_mBankIndex (void) const ;
-
-  public: class GGS_bool readProperty_mWarningOnUselessBanksel (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_banksel init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                          const class GGS_luint & inOperand1,
-                                                                          const class GGS_bool & inOperand2,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_banksel & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_banksel class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_banksel : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_banksel_init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                    const class GGS_luint & inOperand1,
-                                                                    const class GGS_bool & inOperand2,
-                                                                    Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_luint mProperty_mBankIndex ;
-  public: GGS_bool mProperty_mWarningOnUselessBanksel ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_banksel (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_banksel (const GGS_location & in_mInstructionLocation,
-                                                   const GGS_luint & in_mBankIndex,
-                                                   const GGS_bool & in_mWarningOnUselessBanksel,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_banksel_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_banksel_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_banksel_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_banksel_2E_weak (const class GGS_midrange_5F_instruction_5F_banksel & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_banksel_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_banksel & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_banksel_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_banksel_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_banksel bang_midrange_5F_instruction_5F_banksel_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_banksel unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_banksel_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_banksel_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrangeInstruction_5F_checkbank reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrangeInstruction_5F_checkbank : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrangeInstruction_5F_checkbank (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrangeInstruction_5F_checkbank (const class cPtr_midrangeInstruction_5F_checkbank * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_uint readProperty_mBankIndex (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrangeInstruction_5F_checkbank init_21__21_ (const class GGS_location & inOperand0,
-                                                                    const class GGS_uint & inOperand1,
-                                                                    Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrangeInstruction_5F_checkbank & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrangeInstruction_5F_checkbank ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrangeInstruction_checkbank class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrangeInstruction_5F_checkbank : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrangeInstruction_5F_checkbank_init_21__21_ (const class GGS_location & inOperand0,
-                                                              const class GGS_uint & inOperand1,
-                                                              Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_uint mProperty_mBankIndex ;
-
-
-//--- Default constructor
-  public: cPtr_midrangeInstruction_5F_checkbank (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrangeInstruction_5F_checkbank (const GGS_location & in_mInstructionLocation,
-                                                 const GGS_uint & in_mBankIndex,
-                                                 Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrangeInstruction_5F_checkbank_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrangeInstruction_5F_checkbank_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrangeInstruction_5F_checkbank_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrangeInstruction_5F_checkbank_2E_weak (const class GGS_midrangeInstruction_5F_checkbank & inSource) ;
-
-  public: GGS_midrangeInstruction_5F_checkbank_2E_weak & operator = (const class GGS_midrangeInstruction_5F_checkbank & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrangeInstruction_5F_checkbank_2E_weak init_nil (void) {
-    GGS_midrangeInstruction_5F_checkbank_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrangeInstruction_5F_checkbank bang_midrangeInstruction_5F_checkbank_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrangeInstruction_5F_checkbank unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrangeInstruction_5F_checkbank_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrangeInstruction_5F_checkbank_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrangeInstruction_5F_checkbank_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrangeInstruction_5F_checknobank reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrangeInstruction_5F_checknobank : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrangeInstruction_5F_checknobank (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrangeInstruction_5F_checknobank (const class cPtr_midrangeInstruction_5F_checknobank * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrangeInstruction_5F_checknobank init_21_ (const class GGS_location & inOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrangeInstruction_5F_checknobank & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrangeInstruction_5F_checknobank ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrangeInstruction_checknobank class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrangeInstruction_5F_checknobank : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrangeInstruction_5F_checknobank_init_21_ (const class GGS_location & inOperand0,
-                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_midrangeInstruction_5F_checknobank (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrangeInstruction_5F_checknobank (const GGS_location & in_mInstructionLocation,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrangeInstruction_5F_checknobank_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrangeInstruction_5F_checknobank_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrangeInstruction_5F_checknobank_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrangeInstruction_5F_checknobank_2E_weak (const class GGS_midrangeInstruction_5F_checknobank & inSource) ;
-
-  public: GGS_midrangeInstruction_5F_checknobank_2E_weak & operator = (const class GGS_midrangeInstruction_5F_checknobank & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrangeInstruction_5F_checknobank_2E_weak init_nil (void) {
-    GGS_midrangeInstruction_5F_checknobank_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrangeInstruction_5F_checknobank bang_midrangeInstruction_5F_checknobank_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrangeInstruction_5F_checknobank unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrangeInstruction_5F_checknobank_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrangeInstruction_5F_checknobank_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrangeInstruction_5F_checknobank_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_banksel_5F_register reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_banksel_5F_register : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_banksel_5F_register (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_banksel_5F_register (const class cPtr_midrange_5F_instruction_5F_banksel_5F_register * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_registerExpression readProperty_mRegister (void) const ;
-
-  public: class GGS_bool readProperty_mWarningOnUselessBanksel (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_banksel_5F_register init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                                      const class GGS_registerExpression & inOperand1,
-                                                                                      const class GGS_bool & inOperand2,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_banksel_5F_register & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel_5F_register ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_banksel_register class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_banksel_5F_register : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_banksel_5F_register_init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                                const class GGS_registerExpression & inOperand1,
-                                                                                const class GGS_bool & inOperand2,
-                                                                                Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_registerExpression mProperty_mRegister ;
-  public: GGS_bool mProperty_mWarningOnUselessBanksel ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_banksel_5F_register (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_banksel_5F_register (const GGS_location & in_mInstructionLocation,
-                                                               const GGS_registerExpression & in_mRegister,
-                                                               const GGS_bool & in_mWarningOnUselessBanksel,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_banksel_5F_register_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak (const class GGS_midrange_5F_instruction_5F_banksel_5F_register & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_banksel_5F_register & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_banksel_5F_register bang_midrange_5F_instruction_5F_banksel_5F_register_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_banksel_5F_register unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel_5F_register_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_savebank reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_savebank : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_savebank (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_savebank (const class cPtr_midrange_5F_instruction_5F_savebank * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_registerExpression readProperty_mRegister (void) const ;
-
-  public: class GGS_midrange_5F_instructionList readProperty_mInstructionList (void) const ;
-
-  public: class GGS_location readProperty_mEndOfSaveBankInstruction (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_savebank init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                               const class GGS_registerExpression & inOperand1,
-                                                                               const class GGS_midrange_5F_instructionList & inOperand2,
-                                                                               const class GGS_location & inOperand3,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_savebank & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_savebank ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_savebank class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_savebank : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_savebank_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                         const class GGS_registerExpression & inOperand1,
-                                                                         const class GGS_midrange_5F_instructionList & inOperand2,
-                                                                         const class GGS_location & inOperand3,
-                                                                         Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_registerExpression mProperty_mRegister ;
-  public: GGS_midrange_5F_instructionList mProperty_mInstructionList ;
-  public: GGS_location mProperty_mEndOfSaveBankInstruction ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_savebank (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_savebank (const GGS_location & in_mInstructionLocation,
-                                                    const GGS_registerExpression & in_mRegister,
-                                                    const GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                    const GGS_location & in_mEndOfSaveBankInstruction,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_savebank_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_savebank_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_savebank_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_savebank_2E_weak (const class GGS_midrange_5F_instruction_5F_savebank & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_savebank_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_savebank & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_savebank_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_savebank_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_savebank bang_midrange_5F_instruction_5F_savebank_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_savebank unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_savebank_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_savebank_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_savebank_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_STATIC_5F_REPEAT reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT (const class cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_lstring readProperty_mConstantName (void) const ;
-
-  public: class GGS_immediatExpression readProperty_mLowerBoundExpression (void) const ;
-
-  public: class GGS_immediatExpression readProperty_mUpperBoundExpression (void) const ;
-
-  public: class GGS_midrange_5F_instructionList readProperty_mInstructionList (void) const ;
-
-  public: class GGS_location readProperty_mEndOfInstruction (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT init_21__21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                               const class GGS_lstring & inOperand1,
-                                                                                               const class GGS_immediatExpression & inOperand2,
-                                                                                               const class GGS_immediatExpression & inOperand3,
-                                                                                               const class GGS_midrange_5F_instructionList & inOperand4,
-                                                                                               const class GGS_location & inOperand5,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_STATIC_5F_REPEAT ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_STATIC_REPEAT class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_STATIC_5F_REPEAT_init_21__21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                         const class GGS_lstring & inOperand1,
-                                                                                         const class GGS_immediatExpression & inOperand2,
-                                                                                         const class GGS_immediatExpression & inOperand3,
-                                                                                         const class GGS_midrange_5F_instructionList & inOperand4,
-                                                                                         const class GGS_location & inOperand5,
-                                                                                         Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_lstring mProperty_mConstantName ;
-  public: GGS_immediatExpression mProperty_mLowerBoundExpression ;
-  public: GGS_immediatExpression mProperty_mUpperBoundExpression ;
-  public: GGS_midrange_5F_instructionList mProperty_mInstructionList ;
-  public: GGS_location mProperty_mEndOfInstruction ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT (const GGS_location & in_mInstructionLocation,
-                                                            const GGS_lstring & in_mConstantName,
-                                                            const GGS_immediatExpression & in_mLowerBoundExpression,
-                                                            const GGS_immediatExpression & in_mUpperBoundExpression,
-                                                            const GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                            const GGS_location & in_mEndOfInstruction,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak (const class GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT bang_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_STATIC_5F_REPEAT_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension func '@midrange_instruction_FD_base_code mnemonic' (as function)
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string extensionGetter_mnemonic (const class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inObject,
-                                           class Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_FD reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_FD : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_FD (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_FD (const class cPtr_midrange_5F_instruction_5F_FD * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code readProperty_mInstruction_5F_FD_5F_base_5F_code (void) const ;
-
   public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
+
+  public: class GGS_bitNumberExpression readProperty_mBitNumber (void) const ;
+
+
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+  public: static GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition init_21__21_ (const class GGS_registerExpression & inOperand0,
+                                                                                              const class GGS_bitNumberExpression & inOperand1,
+                                                                                              Compiler * inCompiler
+                                                                                              COMMA_LOCATION_ARGS) ;
+//--------------------------------- Comparison
+  public: ComparisonResult objectCompare (const GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition & inOperand) const ;
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 2: pointer class for @midrange_bitTest_in_structured_if_condition class
+//--------------------------------------------------------------------------------------------------
+
+class cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition : public cPtr_midrange_5F_conditionExpression {
+
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
+
+//--------------------------------- Initializers
+  public: void midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_init_21__21_ (const class GGS_registerExpression & inOperand0,
+                                                                                        const class GGS_bitNumberExpression & inOperand1,
+                                                                                        Compiler * inCompiler) ;
+
+
+//--- Extension proc buildIPICinstructionForCondition
+  public: virtual void method_buildIPICinstructionForCondition (const class GGS_u_33__32_ arg_inTotalBankCount,
+           const class GGS_u_33__32_ arg_inCurrentBank,
+           const class GGS_registerTable arg_inRegisterTable,
+           const class GGS_constantMap arg_inConstantMap,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           const class GGS_bool arg_inComplementaryBranch,
+           const class GGS_location arg_inInstructionLocation,
+           const class GGS_string arg_inTargetLabel,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
+           class GGS_string & arg__ioListFileContents,
+           class GGS_stringset & arg_ioUsedRegisters,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+//--- Extension proc computeInstructionCountForCondition
+  public: virtual void method_computeInstructionCountForCondition (const class GGS_bool arg_inComplementaryBranch,
+           class GGS_u_33__32_ & arg_outInstructionCount,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
+//--- Properties
+  public: GGS_registerExpression mProperty_mRegisterExpression ;
+  public: GGS_bitNumberExpression mProperty_mBitNumber ;
+
+
+//--- Default constructor
+  public: cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+
+//--- Constructor
+  public: cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (const GGS_registerExpression & in_mRegisterExpression,
+                                                                           const GGS_bitNumberExpression & in_mBitNumber,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) ;
+
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+
+//--- Attribute accessors
+//--- Description
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
+} ;
+
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @midrange_5F_incDecRegisterInCondition reference class
+//--------------------------------------------------------------------------------------------------
+
+class GGS_midrange_5F_incDecRegisterInCondition : public GGS_midrange_5F_conditionExpression {
+//--------------------------------- Default constructor
+  public: GGS_midrange_5F_incDecRegisterInCondition (void) ;
+
+//--------------------------------- Constructor from pointer
+  public: GGS_midrange_5F_incDecRegisterInCondition (const class cPtr_midrange_5F_incDecRegisterInCondition * inSourcePtr) ;
+
+//--------------------------------- Property access
+  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
+
+  public: class GGS_bool readProperty_mIncrement (void) const ;
 
   public: class GGS_bool readProperty_m_5F_W_5F_isDestination (void) const ;
 
+  public: class GGS_bool readProperty_mBranchIfZero (void) const ;
+
+
+
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_FD init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                         const class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inOperand1,
-                                                                         const class GGS_registerExpression & inOperand2,
-                                                                         const class GGS_bool & inOperand3,
-                                                                         Compiler * inCompiler
-                                                                         COMMA_LOCATION_ARGS) ;
+  public: static GGS_midrange_5F_incDecRegisterInCondition init_21__21__21__21_ (const class GGS_registerExpression & inOperand0,
+                                                                                 const class GGS_bool & inOperand1,
+                                                                                 const class GGS_bool & inOperand2,
+                                                                                 const class GGS_bool & inOperand3,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_FD & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_midrange_5F_incDecRegisterInCondition & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -3429,7 +1044,10 @@ class GGS_midrange_5F_instruction_5F_FD : public GGS_midrange_5F_instruction {
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -3439,61 +1057,63 @@ class GGS_midrange_5F_instruction_5F_FD : public GGS_midrange_5F_instruction {
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FD ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_incDecRegisterInCondition ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_FD class
+// Phase 2: pointer class for @midrange_incDecRegisterInCondition class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_midrange_5F_instruction_5F_FD : public cPtr_midrange_5F_instruction {
+class cPtr_midrange_5F_incDecRegisterInCondition : public cPtr_midrange_5F_conditionExpression {
 
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: virtual void printNonNullClassInstanceProperties (void) const override ;
   #endif
 
 //--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_FD_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                   const class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inOperand1,
-                                                                   const class GGS_registerExpression & inOperand2,
-                                                                   const class GGS_bool & inOperand3,
-                                                                   Compiler * inCompiler) ;
+  public: void midrange_5F_incDecRegisterInCondition_init_21__21__21__21_ (const class GGS_registerExpression & inOperand0,
+                                                                           const class GGS_bool & inOperand1,
+                                                                           const class GGS_bool & inOperand2,
+                                                                           const class GGS_bool & inOperand3,
+                                                                           Compiler * inCompiler) ;
 
 
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
+//--- Extension proc buildIPICinstructionForCondition
+  public: virtual void method_buildIPICinstructionForCondition (const class GGS_u_33__32_ arg_inTotalBankCount,
+           const class GGS_u_33__32_ arg_inCurrentBank,
            const class GGS_registerTable arg_inRegisterTable,
            const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           const class GGS_bool arg_inComplementaryBranch,
+           const class GGS_location arg_inInstructionLocation,
+           const class GGS_string arg_inTargetLabel,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
+           class GGS_string & arg__ioListFileContents,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
+//--- Extension proc computeInstructionCountForCondition
+  public: virtual void method_computeInstructionCountForCondition (const class GGS_bool arg_inComplementaryBranch,
+           class GGS_u_33__32_ & arg_outInstructionCount,
+           Compiler * COMMA_LOCATION_ARGS) override ;
+
+
 //--- Properties
-  public: GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code mProperty_mInstruction_5F_FD_5F_base_5F_code ;
   public: GGS_registerExpression mProperty_mRegisterExpression ;
+  public: GGS_bool mProperty_mIncrement ;
   public: GGS_bool mProperty_m_5F_W_5F_isDestination ;
+  public: GGS_bool mProperty_mBranchIfZero ;
 
 
 //--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_FD (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_midrange_5F_incDecRegisterInCondition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_FD (const GGS_location & in_mInstructionLocation,
-                                              const GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & in_mInstruction_5F_FD_5F_base_5F_code,
-                                              const GGS_registerExpression & in_mRegisterExpression,
-                                              const GGS_bool & in_m_5F_W_5F_isDestination,
-                                              Compiler * inCompiler
-                                              COMMA_LOCATION_ARGS) ;
+  public: cPtr_midrange_5F_incDecRegisterInCondition (const GGS_registerExpression & in_mRegisterExpression,
+                                                      const GGS_bool & in_mIncrement,
+                                                      const GGS_bool & in_m_5F_W_5F_isDestination,
+                                                      const GGS_bool & in_mBranchIfZero,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
@@ -3508,85 +1128,6 @@ class cPtr_midrange_5F_instruction_5F_FD : public cPtr_midrange_5F_instruction {
 
 } ;
 
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_FD_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_FD_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_FD_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_FD_2E_weak (const class GGS_midrange_5F_instruction_5F_FD & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_FD_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_FD & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_FD_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_FD_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_FD bang_midrange_5F_instruction_5F_FD_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_FD unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_FD_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_FD_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FD_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension func '@midrange_F_instruction_base_code mnemonic' (as function)
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string extensionGetter_mnemonic (const class GGS_midrange_5F_F_5F_instruction_5F_base_5F_code & inObject,
-                                           class Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @midrange_5F_instruction_5F_F reference class
@@ -3603,6 +1144,8 @@ class GGS_midrange_5F_instruction_5F_F : public GGS_midrange_5F_instruction {
   public: class GGS_midrange_5F_F_5F_instruction_5F_base_5F_code readProperty_mFAinstruction (void) const ;
 
   public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -3622,7 +1165,10 @@ class GGS_midrange_5F_instruction_5F_F : public GGS_midrange_5F_instruction {
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -3659,16 +1205,17 @@ class cPtr_midrange_5F_instruction_5F_F : public cPtr_midrange_5F_instruction {
   public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
            const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
+           const class GGS_u_33__32_ arg_inTotalBankCount,
+           class GGS_u_33__32_ & arg_ioCurrentBank,
            const class GGS_bool arg_inShouldPreserveBank,
            class GGS_bool & arg_ioContinuesInSequence,
            const class GGS_routineKind arg_inRoutineKind,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
 
 //--- Properties
   public: GGS_midrange_5F_F_5F_instruction_5F_base_5F_code mProperty_mFAinstruction ;
@@ -3698,85 +1245,6 @@ class cPtr_midrange_5F_instruction_5F_F : public cPtr_midrange_5F_instruction {
 
 } ;
 
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_F_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_F_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_F_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_F_2E_weak (const class GGS_midrange_5F_instruction_5F_F & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_F_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_F & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_F_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_F_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_F bang_midrange_5F_instruction_5F_F_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_F unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_F_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_F_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_F_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension func '@midrange_bit_oriented_op mnemonic' (as function)
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string extensionGetter_mnemonic (const class GGS_midrange_5F_bit_5F_oriented_5F_op & inObject,
-                                           class Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @midrange_5F_instruction_5F_FB reference class
@@ -3795,6 +1263,8 @@ class GGS_midrange_5F_instruction_5F_FB : public GGS_midrange_5F_instruction {
   public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
 
   public: class GGS_bitNumberExpression readProperty_mBitNumber (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -3815,7 +1285,10 @@ class GGS_midrange_5F_instruction_5F_FB : public GGS_midrange_5F_instruction {
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -3853,16 +1326,17 @@ class cPtr_midrange_5F_instruction_5F_FB : public cPtr_midrange_5F_instruction {
   public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
            const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
+           const class GGS_u_33__32_ arg_inTotalBankCount,
+           class GGS_u_33__32_ & arg_ioCurrentBank,
            const class GGS_bool arg_inShouldPreserveBank,
            class GGS_bool & arg_ioContinuesInSequence,
            const class GGS_routineKind arg_inRoutineKind,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
 
 //--- Properties
   public: GGS_midrange_5F_bit_5F_oriented_5F_op mProperty_mBitOrientedOp ;
@@ -3894,99 +1368,38 @@ class cPtr_midrange_5F_instruction_5F_FB : public cPtr_midrange_5F_instruction {
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_FB_2E_weak weak reference class
+// Phase 1: @midrange_5F_instruction_5F_FD reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_instruction_5F_FB_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
+class GGS_midrange_5F_instruction_5F_FD : public GGS_midrange_5F_instruction {
 //--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_FB_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_FB_2E_weak (const class GGS_midrange_5F_instruction_5F_FB & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_FB_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_FB & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_FB_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_FB_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_FB bang_midrange_5F_instruction_5F_FB_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_FB unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_FB_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_FB_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FB_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_CALL reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_CALL : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_CALL (void) ;
+  public: GGS_midrange_5F_instruction_5F_FD (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_CALL (const class cPtr_midrange_5F_instruction_5F_CALL * inSourcePtr) ;
+  public: GGS_midrange_5F_instruction_5F_FD (const class cPtr_midrange_5F_instruction_5F_FD * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_lstring readProperty_mTargetLabel (void) const ;
+  public: class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code readProperty_mInstruction_5F_FD_5F_base_5F_code (void) const ;
+
+  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
+
+  public: class GGS_bool readProperty_m_5F_W_5F_isDestination (void) const ;
+
+
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_CALL init_21__21_ (const class GGS_location & inOperand0,
-                                                                   const class GGS_lstring & inOperand1,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
+  public: static GGS_midrange_5F_instruction_5F_FD init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                         const class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inOperand1,
+                                                                         const class GGS_registerExpression & inOperand2,
+                                                                         const class GGS_bool & inOperand3,
+                                                                         Compiler * inCompiler
+                                                                         COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_CALL & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_FD & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -3995,7 +1408,10 @@ class GGS_midrange_5F_instruction_5F_CALL : public GGS_midrange_5F_instruction {
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -4005,22 +1421,24 @@ class GGS_midrange_5F_instruction_5F_CALL : public GGS_midrange_5F_instruction {
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_CALL ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FD ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_CALL class
+// Phase 2: pointer class for @midrange_instruction_FD class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_midrange_5F_instruction_5F_CALL : public cPtr_midrange_5F_instruction {
+class cPtr_midrange_5F_instruction_5F_FD : public cPtr_midrange_5F_instruction {
 
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: virtual void printNonNullClassInstanceProperties (void) const override ;
   #endif
 
 //--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_CALL_init_21__21_ (const class GGS_location & inOperand0,
-                                                             const class GGS_lstring & inOperand1,
-                                                             Compiler * inCompiler) ;
+  public: void midrange_5F_instruction_5F_FD_init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                   const class GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inOperand1,
+                                                                   const class GGS_registerExpression & inOperand2,
+                                                                   const class GGS_bool & inOperand3,
+                                                                   Compiler * inCompiler) ;
 
 
 //--- Extension proc addUsedRoutines
@@ -4031,33 +1449,34 @@ class cPtr_midrange_5F_instruction_5F_CALL : public cPtr_midrange_5F_instruction
   public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
            const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
+           const class GGS_u_33__32_ arg_inTotalBankCount,
+           class GGS_u_33__32_ & arg_ioCurrentBank,
            const class GGS_bool arg_inShouldPreserveBank,
            class GGS_bool & arg_ioContinuesInSequence,
            const class GGS_routineKind arg_inRoutineKind,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc instructionUsesGOTOorCALL
-  public: virtual void method_instructionUsesGOTOorCALL (class GGS_bool & arg__ioUsesGOTOorCALL,
-           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Properties
-  public: GGS_lstring mProperty_mTargetLabel ;
+  public: GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code mProperty_mInstruction_5F_FD_5F_base_5F_code ;
+  public: GGS_registerExpression mProperty_mRegisterExpression ;
+  public: GGS_bool mProperty_m_5F_W_5F_isDestination ;
 
 
 //--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_CALL (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_midrange_5F_instruction_5F_FD (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_CALL (const GGS_location & in_mInstructionLocation,
-                                                const GGS_lstring & in_mTargetLabel,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
+  public: cPtr_midrange_5F_instruction_5F_FD (const GGS_location & in_mInstructionLocation,
+                                              const GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & in_mInstruction_5F_FD_5F_base_5F_code,
+                                              const GGS_registerExpression & in_mRegisterExpression,
+                                              const GGS_bool & in_m_5F_W_5F_isDestination,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
@@ -4072,1985 +1491,6 @@ class cPtr_midrange_5F_instruction_5F_CALL : public cPtr_midrange_5F_instruction
 
 } ;
 
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_CALL_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_CALL_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_CALL_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_CALL_2E_weak (const class GGS_midrange_5F_instruction_5F_CALL & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_CALL_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_CALL & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_CALL_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_CALL_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_CALL bang_midrange_5F_instruction_5F_CALL_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_CALL unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_CALL_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_CALL_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_CALL_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_JSR reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_JSR : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_JSR (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_JSR (const class cPtr_midrange_5F_instruction_5F_JSR * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_lstring readProperty_mTargetLabel (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_JSR init_21__21_ (const class GGS_location & inOperand0,
-                                                                  const class GGS_lstring & inOperand1,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_JSR & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_JSR ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_JSR class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_JSR : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_JSR_init_21__21_ (const class GGS_location & inOperand0,
-                                                            const class GGS_lstring & inOperand1,
-                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc instructionUsesGOTOorCALL
-  public: virtual void method_instructionUsesGOTOorCALL (class GGS_bool & arg__ioUsesGOTOorCALL,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_lstring mProperty_mTargetLabel ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_JSR (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_JSR (const GGS_location & in_mInstructionLocation,
-                                               const GGS_lstring & in_mTargetLabel,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_JSR_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_JSR_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_JSR_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_JSR_2E_weak (const class GGS_midrange_5F_instruction_5F_JSR & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_JSR_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_JSR & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_JSR_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_JSR_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_JSR bang_midrange_5F_instruction_5F_JSR_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_JSR unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_JSR_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_JSR_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_JSR_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_JUMP reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_JUMP : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_JUMP (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_JUMP (const class cPtr_midrange_5F_instruction_5F_JUMP * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_lstring readProperty_mTargetLabel (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_JUMP init_21__21_ (const class GGS_location & inOperand0,
-                                                                   const class GGS_lstring & inOperand1,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_JUMP & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_JUMP ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_JUMP class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_JUMP : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_JUMP_init_21__21_ (const class GGS_location & inOperand0,
-                                                             const class GGS_lstring & inOperand1,
-                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc instructionUsesGOTOorCALL
-  public: virtual void method_instructionUsesGOTOorCALL (class GGS_bool & arg__ioUsesGOTOorCALL,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_lstring mProperty_mTargetLabel ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_JUMP (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_JUMP (const GGS_location & in_mInstructionLocation,
-                                                const GGS_lstring & in_mTargetLabel,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_JUMP_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_JUMP_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_JUMP_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_JUMP_2E_weak (const class GGS_midrange_5F_instruction_5F_JUMP & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_JUMP_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_JUMP & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_JUMP_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_JUMP_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_JUMP bang_midrange_5F_instruction_5F_JUMP_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_JUMP unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_JUMP_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_JUMP_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_JUMP_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_GOTO reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_GOTO : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_GOTO (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_GOTO (const class cPtr_midrange_5F_instruction_5F_GOTO * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_lstring readProperty_mTargetLabel (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_GOTO init_21__21_ (const class GGS_location & inOperand0,
-                                                                   const class GGS_lstring & inOperand1,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_GOTO & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_GOTO ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_GOTO class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_GOTO : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_GOTO_init_21__21_ (const class GGS_location & inOperand0,
-                                                             const class GGS_lstring & inOperand1,
-                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc instructionUsesGOTOorCALL
-  public: virtual void method_instructionUsesGOTOorCALL (class GGS_bool & arg__ioUsesGOTOorCALL,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_lstring mProperty_mTargetLabel ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_GOTO (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_GOTO (const GGS_location & in_mInstructionLocation,
-                                                const GGS_lstring & in_mTargetLabel,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_GOTO_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_GOTO_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_GOTO_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_GOTO_2E_weak (const class GGS_midrange_5F_instruction_5F_GOTO & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_GOTO_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_GOTO & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_GOTO_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_GOTO_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_GOTO bang_midrange_5F_instruction_5F_GOTO_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_GOTO unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_GOTO_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_GOTO_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_GOTO_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_CLRWDT reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_CLRWDT : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_CLRWDT (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_CLRWDT (const class cPtr_midrange_5F_instruction_5F_CLRWDT * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_CLRWDT init_21_ (const class GGS_location & inOperand0,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_CLRWDT & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_CLRWDT ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_CLRWDT class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_CLRWDT : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_CLRWDT_init_21_ (const class GGS_location & inOperand0,
-                                                           Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_CLRWDT (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_CLRWDT (const GGS_location & in_mInstructionLocation,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_CLRWDT_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak (const class GGS_midrange_5F_instruction_5F_CLRWDT & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_CLRWDT & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_CLRWDT bang_midrange_5F_instruction_5F_CLRWDT_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_CLRWDT unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_CLRWDT_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_CLRWDT_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_CLRW reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_CLRW : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_CLRW (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_CLRW (const class cPtr_midrange_5F_instruction_5F_CLRW * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_CLRW init_21_ (const class GGS_location & inOperand0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_CLRW & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_CLRW ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_CLRW class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_CLRW : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_CLRW_init_21_ (const class GGS_location & inOperand0,
-                                                         Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_CLRW (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_CLRW (const GGS_location & in_mInstructionLocation,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_CLRW_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_CLRW_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_CLRW_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_CLRW_2E_weak (const class GGS_midrange_5F_instruction_5F_CLRW & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_CLRW_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_CLRW & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_CLRW_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_CLRW_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_CLRW bang_midrange_5F_instruction_5F_CLRW_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_CLRW unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_CLRW_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_CLRW_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_CLRW_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_NOP reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_NOP : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_NOP (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_NOP (const class cPtr_midrange_5F_instruction_5F_NOP * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_NOP init_21_ (const class GGS_location & inOperand0,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_NOP & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_NOP ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_NOP class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_NOP : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_NOP_init_21_ (const class GGS_location & inOperand0,
-                                                        Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_NOP (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_NOP (const GGS_location & in_mInstructionLocation,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_NOP_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_NOP_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_NOP_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_NOP_2E_weak (const class GGS_midrange_5F_instruction_5F_NOP & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_NOP_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_NOP & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_NOP_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_NOP_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_NOP bang_midrange_5F_instruction_5F_NOP_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_NOP unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_NOP_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_NOP_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_NOP_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_SLEEP reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_SLEEP : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_SLEEP (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_SLEEP (const class cPtr_midrange_5F_instruction_5F_SLEEP * inSourcePtr) ;
-
-//--------------------------------- Property access
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_SLEEP init_21_ (const class GGS_location & inOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_SLEEP & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_SLEEP ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_SLEEP class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_SLEEP : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_SLEEP_init_21_ (const class GGS_location & inOperand0,
-                                                          Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_SLEEP (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_SLEEP (const GGS_location & in_mInstructionLocation,
-                                                 Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_SLEEP_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_SLEEP_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_SLEEP_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_SLEEP_2E_weak (const class GGS_midrange_5F_instruction_5F_SLEEP & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_SLEEP_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_SLEEP & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_SLEEP_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_SLEEP_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_SLEEP bang_midrange_5F_instruction_5F_SLEEP_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_SLEEP unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_SLEEP_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_SLEEP_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_SLEEP_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension func '@midrange_literal_instruction_opcode mnemonic' (as function)
-//
-//--------------------------------------------------------------------------------------------------
-
-class GGS_string extensionGetter_mnemonic (const class GGS_midrange_5F_literal_5F_instruction_5F_opcode & inObject,
-                                           class Compiler * inCompiler
-                                           COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_literalOperation reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_literalOperation : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_literalOperation (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_literalOperation (const class cPtr_midrange_5F_instruction_5F_literalOperation * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_literal_5F_instruction_5F_opcode readProperty_mLiteralInstruction (void) const ;
-
-  public: class GGS_immediatExpression readProperty_mImmediatExpression (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_literalOperation init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                                   const class GGS_midrange_5F_literal_5F_instruction_5F_opcode & inOperand1,
-                                                                                   const class GGS_immediatExpression & inOperand2,
-                                                                                   Compiler * inCompiler
-                                                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_literalOperation & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_literalOperation ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_literalOperation class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_literalOperation : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_literalOperation_init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                             const class GGS_midrange_5F_literal_5F_instruction_5F_opcode & inOperand1,
-                                                                             const class GGS_immediatExpression & inOperand2,
-                                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_midrange_5F_literal_5F_instruction_5F_opcode mProperty_mLiteralInstruction ;
-  public: GGS_immediatExpression mProperty_mImmediatExpression ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_literalOperation (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_literalOperation (const GGS_location & in_mInstructionLocation,
-                                                            const GGS_midrange_5F_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
-                                                            const GGS_immediatExpression & in_mImmediatExpression,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_literalOperation_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_literalOperation_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_literalOperation_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_literalOperation_2E_weak (const class GGS_midrange_5F_instruction_5F_literalOperation & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_literalOperation_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_literalOperation & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_literalOperation_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_literalOperation_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_literalOperation bang_midrange_5F_instruction_5F_literalOperation_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_literalOperation unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_literalOperation_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_literalOperation_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_literalOperation_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_MNOP reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_MNOP : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_MNOP (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_MNOP (const class cPtr_midrange_5F_instruction_5F_MNOP * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_luint readProperty_mOccurrenceFactor (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_MNOP init_21__21_ (const class GGS_location & inOperand0,
-                                                                   const class GGS_luint & inOperand1,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_MNOP & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_MNOP ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_MNOP class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_MNOP : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_MNOP_init_21__21_ (const class GGS_location & inOperand0,
-                                                             const class GGS_luint & inOperand1,
-                                                             Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_luint mProperty_mOccurrenceFactor ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_MNOP (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_MNOP (const GGS_location & in_mInstructionLocation,
-                                                const GGS_luint & in_mOccurrenceFactor,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_MNOP_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_MNOP_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_MNOP_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_MNOP_2E_weak (const class GGS_midrange_5F_instruction_5F_MNOP & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_MNOP_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_MNOP & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_MNOP_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_MNOP_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_MNOP bang_midrange_5F_instruction_5F_MNOP_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_MNOP unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_MNOP_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_MNOP_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_MNOP_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_FOREVER reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_FOREVER : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_FOREVER (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_FOREVER (const class cPtr_midrange_5F_instruction_5F_FOREVER * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_instructionList readProperty_mInstructionList (void) const ;
-
-  public: class GGS_location readProperty_mEndOfInstructionList (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_FOREVER init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                          const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                          const class GGS_location & inOperand2,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_FOREVER & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FOREVER ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_FOREVER class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_FOREVER : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_FOREVER_init_21__21__21_ (const class GGS_location & inOperand0,
-                                                                    const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                    const class GGS_location & inOperand2,
-                                                                    Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc instructionUsesGOTOorCALL
-  public: virtual void method_instructionUsesGOTOorCALL (class GGS_bool & arg__ioUsesGOTOorCALL,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_midrange_5F_instructionList mProperty_mInstructionList ;
-  public: GGS_location mProperty_mEndOfInstructionList ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_FOREVER (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_FOREVER (const GGS_location & in_mInstructionLocation,
-                                                   const GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                   const GGS_location & in_mEndOfInstructionList,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_FOREVER_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_FOREVER_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_FOREVER_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_FOREVER_2E_weak (const class GGS_midrange_5F_instruction_5F_FOREVER & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_FOREVER_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_FOREVER & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_FOREVER_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_FOREVER_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_FOREVER bang_midrange_5F_instruction_5F_FOREVER_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_FOREVER unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_FOREVER_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_FOREVER_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FOREVER_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const class cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_instruction readProperty_mInstruction (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON init_21__21_ (const class GGS_location & inOperand0,
-                                                                                  const class GGS_midrange_5F_instruction & inOperand1,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_IF_SEMI_COLON class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const class GGS_location & inOperand0,
-                                                                            const class GGS_midrange_5F_instruction & inOperand1,
-                                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_midrange_5F_instruction mProperty_mInstruction ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_location & in_mInstructionLocation,
-                                                               const GGS_midrange_5F_instruction & in_mInstruction,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override = 0 ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak (const class GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON bang_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @midrange_5F_instruction_5F_IF_5F_BitTest reference class
@@ -6069,6 +1509,8 @@ class GGS_midrange_5F_instruction_5F_IF_5F_BitTest : public GGS_midrange_5F_inst
   public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
 
   public: class GGS_bitNumberExpression readProperty_mBitNumber (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -6090,7 +1532,10 @@ class GGS_midrange_5F_instruction_5F_IF_5F_BitTest : public GGS_midrange_5F_inst
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -6129,11 +1574,11 @@ class cPtr_midrange_5F_instruction_5F_IF_5F_BitTest : public cPtr_midrange_5F_in
   public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
            const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
+           const class GGS_u_33__32_ arg_inTotalBankCount,
+           class GGS_u_33__32_ & arg_ioCurrentBank,
            const class GGS_bool arg_inShouldPreserveBank,
            class GGS_bool & arg_ioContinuesInSequence,
            const class GGS_routineKind arg_inRoutineKind,
@@ -6141,12 +1586,13 @@ class cPtr_midrange_5F_instruction_5F_IF_5F_BitTest : public cPtr_midrange_5F_in
            Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Extension proc getBaseCode
-  public: virtual void method_getBaseCode (class GGS_uint & arg_outBaseCode,
+  public: virtual void method_getBaseCode (class GGS_u_33__32_ & arg_outBaseCode,
            Compiler * COMMA_LOCATION_ARGS) ;
 
 //--- Extension proc getMnemonic
   public: virtual void method_getMnemonic (class GGS_string & arg_outMnemonic,
            Compiler * COMMA_LOCATION_ARGS) ;
+
 
 //--- Properties
   public: GGS_bool mProperty_mSkipIfSet ;
@@ -6179,97 +1625,6 @@ class cPtr_midrange_5F_instruction_5F_IF_5F_BitTest : public cPtr_midrange_5F_in
 
 } ;
 
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak : public GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak (const class GGS_midrange_5F_instruction_5F_IF_5F_BitTest & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_IF_5F_BitTest & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_IF_5F_BitTest bang_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_IF_5F_BitTest unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_BitTest_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@midrange_instruction_IF_BitTest getBaseCode'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getBaseCode (class cPtr_midrange_5F_instruction_5F_IF_5F_BitTest * inObject,
-                                      class GGS_uint & out_outBaseCode,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//
-//Extension proc '@midrange_instruction_IF_BitTest getMnemonic'
-//
-//--------------------------------------------------------------------------------------------------
-
-void callExtensionMethod_getMnemonic (class cPtr_midrange_5F_instruction_5F_IF_5F_BitTest * inObject,
-                                      class GGS_string & out_outMnemonic,
-                                      Compiler * inCompiler
-                                      COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @midrange_5F_instruction_5F_IF_5F_IncDec reference class
@@ -6288,6 +1643,8 @@ class GGS_midrange_5F_instruction_5F_IF_5F_IncDec : public GGS_midrange_5F_instr
   public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
 
   public: class GGS_bool readProperty_m_5F_W_5F_isDestination (void) const ;
+
+
 
 //-- Start of type generic part
 
@@ -6309,7 +1666,10 @@ class GGS_midrange_5F_instruction_5F_IF_5F_IncDec : public GGS_midrange_5F_instr
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -6348,16 +1708,17 @@ class cPtr_midrange_5F_instruction_5F_IF_5F_IncDec : public cPtr_midrange_5F_ins
   public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
            const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
+           const class GGS_u_33__32_ arg_inTotalBankCount,
+           class GGS_u_33__32_ & arg_ioCurrentBank,
            const class GGS_bool arg_inShouldPreserveBank,
            class GGS_bool & arg_ioContinuesInSequence,
            const class GGS_routineKind arg_inRoutineKind,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
+
 
 //--- Properties
   public: GGS_bool mProperty_mIncrement ;
@@ -6390,177 +1751,35 @@ class cPtr_midrange_5F_instruction_5F_IF_5F_IncDec : public cPtr_midrange_5F_ins
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak weak reference class
+// Phase 1: @midrange_5F_instruction_5F_banksel_5F_register reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak : public GGS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_2E_weak {
+class GGS_midrange_5F_instruction_5F_banksel_5F_register : public GGS_midrange_5F_instruction {
 //--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak (const class GGS_midrange_5F_instruction_5F_IF_5F_IncDec & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_IF_5F_IncDec & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_IF_5F_IncDec bang_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_IF_5F_IncDec unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_IncDec_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_conditionExpression_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_conditionExpression_2E_weak : public AC_GALGAS_weak_reference {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_conditionExpression_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_conditionExpression_2E_weak (const class GGS_midrange_5F_conditionExpression & inSource) ;
-
-  public: GGS_midrange_5F_conditionExpression_2E_weak & operator = (const class GGS_midrange_5F_conditionExpression & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_conditionExpression_2E_weak init_nil (void) {
-    GGS_midrange_5F_conditionExpression_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_conditionExpression bang_midrange_5F_conditionExpression_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_conditionExpression unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_conditionExpression_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_conditionExpression_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_conditionExpression_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_incDecRegisterInCondition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_incDecRegisterInCondition : public GGS_midrange_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_incDecRegisterInCondition (void) ;
+  public: GGS_midrange_5F_instruction_5F_banksel_5F_register (void) ;
 
 //--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_incDecRegisterInCondition (const class cPtr_midrange_5F_incDecRegisterInCondition * inSourcePtr) ;
+  public: GGS_midrange_5F_instruction_5F_banksel_5F_register (const class cPtr_midrange_5F_instruction_5F_banksel_5F_register * inSourcePtr) ;
 
 //--------------------------------- Property access
-  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
+  public: class GGS_registerExpression readProperty_mRegister (void) const ;
 
-  public: class GGS_bool readProperty_mIncrement (void) const ;
+  public: class GGS_bool readProperty_mWarningOnUselessBanksel (void) const ;
 
-  public: class GGS_bool readProperty_m_5F_W_5F_isDestination (void) const ;
 
-  public: class GGS_bool readProperty_mBranchIfZero (void) const ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_incDecRegisterInCondition init_21__21__21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                                 const class GGS_bool & inOperand1,
-                                                                                 const class GGS_bool & inOperand2,
-                                                                                 const class GGS_bool & inOperand3,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) ;
+  public: static GGS_midrange_5F_instruction_5F_banksel_5F_register init_21__21__21_ (const class GGS_location & inOperand0,
+                                                                                      const class GGS_registerExpression & inOperand1,
+                                                                                      const class GGS_bool & inOperand2,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_incDecRegisterInCondition & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_banksel_5F_register & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -6569,7 +1788,10 @@ class GGS_midrange_5F_incDecRegisterInCondition : public GGS_midrange_5F_conditi
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -6579,740 +1801,23 @@ class GGS_midrange_5F_incDecRegisterInCondition : public GGS_midrange_5F_conditi
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_incDecRegisterInCondition ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel_5F_register ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_incDecRegisterInCondition class
+// Phase 2: pointer class for @midrange_instruction_banksel_register class
 //--------------------------------------------------------------------------------------------------
 
-class cPtr_midrange_5F_incDecRegisterInCondition : public cPtr_midrange_5F_conditionExpression {
+class cPtr_midrange_5F_instruction_5F_banksel_5F_register : public cPtr_midrange_5F_instruction {
 
   #ifndef DO_NOT_GENERATE_CHECKINGS
     public: virtual void printNonNullClassInstanceProperties (void) const override ;
   #endif
 
 //--------------------------------- Initializers
-  public: void midrange_5F_incDecRegisterInCondition_init_21__21__21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                           const class GGS_bool & inOperand1,
-                                                                           const class GGS_bool & inOperand2,
-                                                                           const class GGS_bool & inOperand3,
-                                                                           Compiler * inCompiler) ;
-
-
-//--- Extension proc buildIPICinstructionForCondition
-  public: virtual void method_buildIPICinstructionForCondition (const class GGS_uint arg_inTotalBankCount,
-           const class GGS_uint arg_inCurrentBank,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg__ioListFileContents,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc computeInstructionCountForCondition
-  public: virtual void method_computeInstructionCountForCondition (const class GGS_bool arg_inComplementaryBranch,
-           class GGS_uint & arg_outInstructionCount,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_registerExpression mProperty_mRegisterExpression ;
-  public: GGS_bool mProperty_mIncrement ;
-  public: GGS_bool mProperty_m_5F_W_5F_isDestination ;
-  public: GGS_bool mProperty_mBranchIfZero ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_incDecRegisterInCondition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_incDecRegisterInCondition (const GGS_registerExpression & in_mRegisterExpression,
-                                                      const GGS_bool & in_mIncrement,
-                                                      const GGS_bool & in_m_5F_W_5F_isDestination,
-                                                      const GGS_bool & in_mBranchIfZero,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_incDecRegisterInCondition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_incDecRegisterInCondition_2E_weak : public GGS_midrange_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_incDecRegisterInCondition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_incDecRegisterInCondition_2E_weak (const class GGS_midrange_5F_incDecRegisterInCondition & inSource) ;
-
-  public: GGS_midrange_5F_incDecRegisterInCondition_2E_weak & operator = (const class GGS_midrange_5F_incDecRegisterInCondition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_incDecRegisterInCondition_2E_weak init_nil (void) {
-    GGS_midrange_5F_incDecRegisterInCondition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_incDecRegisterInCondition bang_midrange_5F_incDecRegisterInCondition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_incDecRegisterInCondition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_incDecRegisterInCondition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_incDecRegisterInCondition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_incDecRegisterInCondition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_negateCondition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_negateCondition : public GGS_midrange_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_negateCondition (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_negateCondition (const class cPtr_midrange_5F_negateCondition * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_conditionExpression readProperty_mCondition (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_negateCondition init_21_ (const class GGS_midrange_5F_conditionExpression & inOperand0,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_negateCondition & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_negateCondition ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_negateCondition class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_negateCondition : public cPtr_midrange_5F_conditionExpression {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_negateCondition_init_21_ (const class GGS_midrange_5F_conditionExpression & inOperand0,
-                                                     Compiler * inCompiler) ;
-
-
-//--- Extension proc buildIPICinstructionForCondition
-  public: virtual void method_buildIPICinstructionForCondition (const class GGS_uint arg_inTotalBankCount,
-           const class GGS_uint arg_inCurrentBank,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg__ioListFileContents,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc computeInstructionCountForCondition
-  public: virtual void method_computeInstructionCountForCondition (const class GGS_bool arg_inComplementaryBranch,
-           class GGS_uint & arg_outInstructionCount,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_midrange_5F_conditionExpression mProperty_mCondition ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_negateCondition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_negateCondition (const GGS_midrange_5F_conditionExpression & in_mCondition,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_negateCondition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_negateCondition_2E_weak : public GGS_midrange_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_negateCondition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_negateCondition_2E_weak (const class GGS_midrange_5F_negateCondition & inSource) ;
-
-  public: GGS_midrange_5F_negateCondition_2E_weak & operator = (const class GGS_midrange_5F_negateCondition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_negateCondition_2E_weak init_nil (void) {
-    GGS_midrange_5F_negateCondition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_negateCondition bang_midrange_5F_negateCondition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_negateCondition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_negateCondition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_negateCondition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_negateCondition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_andCondition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_andCondition : public GGS_midrange_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_andCondition (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_andCondition (const class cPtr_midrange_5F_andCondition * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_conditionExpression readProperty_mLeftExpression (void) const ;
-
-  public: class GGS_midrange_5F_conditionExpression readProperty_mRightExpression (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_andCondition init_21__21_ (const class GGS_midrange_5F_conditionExpression & inOperand0,
-                                                            const class GGS_midrange_5F_conditionExpression & inOperand1,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_andCondition & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_andCondition ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_andCondition class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_andCondition : public cPtr_midrange_5F_conditionExpression {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_andCondition_init_21__21_ (const class GGS_midrange_5F_conditionExpression & inOperand0,
-                                                      const class GGS_midrange_5F_conditionExpression & inOperand1,
-                                                      Compiler * inCompiler) ;
-
-
-//--- Extension proc buildIPICinstructionForCondition
-  public: virtual void method_buildIPICinstructionForCondition (const class GGS_uint arg_inTotalBankCount,
-           const class GGS_uint arg_inCurrentBank,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg__ioListFileContents,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc computeInstructionCountForCondition
-  public: virtual void method_computeInstructionCountForCondition (const class GGS_bool arg_inComplementaryBranch,
-           class GGS_uint & arg_outInstructionCount,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_midrange_5F_conditionExpression mProperty_mLeftExpression ;
-  public: GGS_midrange_5F_conditionExpression mProperty_mRightExpression ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_andCondition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_andCondition (const GGS_midrange_5F_conditionExpression & in_mLeftExpression,
-                                         const GGS_midrange_5F_conditionExpression & in_mRightExpression,
-                                         Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_andCondition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_andCondition_2E_weak : public GGS_midrange_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_andCondition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_andCondition_2E_weak (const class GGS_midrange_5F_andCondition & inSource) ;
-
-  public: GGS_midrange_5F_andCondition_2E_weak & operator = (const class GGS_midrange_5F_andCondition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_andCondition_2E_weak init_nil (void) {
-    GGS_midrange_5F_andCondition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_andCondition bang_midrange_5F_andCondition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_andCondition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_andCondition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_andCondition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_andCondition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition : public GGS_midrange_5F_conditionExpression {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (const class cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_registerExpression readProperty_mRegisterExpression (void) const ;
-
-  public: class GGS_bitNumberExpression readProperty_mBitNumber (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition init_21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                                              const class GGS_bitNumberExpression & inOperand1,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_bitTest_in_structured_if_condition class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition : public cPtr_midrange_5F_conditionExpression {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_init_21__21_ (const class GGS_registerExpression & inOperand0,
-                                                                                        const class GGS_bitNumberExpression & inOperand1,
-                                                                                        Compiler * inCompiler) ;
-
-
-//--- Extension proc buildIPICinstructionForCondition
-  public: virtual void method_buildIPICinstructionForCondition (const class GGS_uint arg_inTotalBankCount,
-           const class GGS_uint arg_inCurrentBank,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           const class GGS_bool arg_inComplementaryBranch,
-           const class GGS_location arg_inInstructionLocation,
-           const class GGS_string arg_inTargetLabel,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg__ioListFileContents,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc computeInstructionCountForCondition
-  public: virtual void method_computeInstructionCountForCondition (const class GGS_bool arg_inComplementaryBranch,
-           class GGS_uint & arg_outInstructionCount,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_registerExpression mProperty_mRegisterExpression ;
-  public: GGS_bitNumberExpression mProperty_mBitNumber ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (const GGS_registerExpression & in_mRegisterExpression,
-                                                                           const GGS_bitNumberExpression & in_mBitNumber,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak : public GGS_midrange_5F_conditionExpression_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak (const class GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition & inSource) ;
-
-  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak & operator = (const class GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
-
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak init_nil (void) {
-    GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition bang_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition_2E_weak ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_structured_5F_if reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_structured_5F_if : public GGS_midrange_5F_instruction {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_structured_5F_if (void) ;
-
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_structured_5F_if (const class cPtr_midrange_5F_instruction_5F_structured_5F_if * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_conditionExpression readProperty_mIfCondition (void) const ;
-
-  public: class GGS_midrange_5F_instructionList readProperty_mThenInstructionList (void) const ;
-
-  public: class GGS_midrange_5F_instructionList readProperty_mElseInstructionList (void) const ;
-
-  public: class GGS_location readProperty_mEndOfElsePartLocation (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_structured_5F_if init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                           const class GGS_midrange_5F_conditionExpression & inOperand1,
-                                                                                           const class GGS_midrange_5F_instructionList & inOperand2,
-                                                                                           const class GGS_midrange_5F_instructionList & inOperand3,
-                                                                                           const class GGS_location & inOperand4,
-                                                                                           Compiler * inCompiler
-                                                                                           COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_structured_5F_if & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_structured_5F_if ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_structured_if class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_structured_5F_if : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                     const class GGS_midrange_5F_conditionExpression & inOperand1,
-                                                                                     const class GGS_midrange_5F_instructionList & inOperand2,
-                                                                                     const class GGS_midrange_5F_instructionList & inOperand3,
-                                                                                     const class GGS_location & inOperand4,
-                                                                                     Compiler * inCompiler) ;
+  public: void midrange_5F_instruction_5F_banksel_5F_register_init_21__21__21_ (const class GGS_location & inOperand0,
+                                                                                const class GGS_registerExpression & inOperand1,
+                                                                                const class GGS_bool & inOperand2,
+                                                                                Compiler * inCompiler) ;
 
 
 //--- Extension proc addUsedRoutines
@@ -7323,39 +1828,32 @@ class cPtr_midrange_5F_instruction_5F_structured_5F_if : public cPtr_midrange_5F
   public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
            const class GGS_registerTable arg_inRegisterTable,
            const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
            class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
+           const class GGS_u_33__32_ arg_inTotalBankCount,
+           class GGS_u_33__32_ & arg_ioCurrentBank,
            const class GGS_bool arg_inShouldPreserveBank,
            class GGS_bool & arg_ioContinuesInSequence,
            const class GGS_routineKind arg_inRoutineKind,
            class GGS_stringset & arg_ioUsedRegisters,
            Compiler * COMMA_LOCATION_ARGS) override ;
 
-//--- Extension proc instructionUsesGOTOorCALL
-  public: virtual void method_instructionUsesGOTOorCALL (class GGS_bool & arg__ioUsesGOTOorCALL,
-           Compiler * COMMA_LOCATION_ARGS) override ;
 
 //--- Properties
-  public: GGS_midrange_5F_conditionExpression mProperty_mIfCondition ;
-  public: GGS_midrange_5F_instructionList mProperty_mThenInstructionList ;
-  public: GGS_midrange_5F_instructionList mProperty_mElseInstructionList ;
-  public: GGS_location mProperty_mEndOfElsePartLocation ;
+  public: GGS_registerExpression mProperty_mRegister ;
+  public: GGS_bool mProperty_mWarningOnUselessBanksel ;
 
 
 //--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_structured_5F_if (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
+  public: cPtr_midrange_5F_instruction_5F_banksel_5F_register (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_structured_5F_if (const GGS_location & in_mInstructionLocation,
-                                                            const GGS_midrange_5F_conditionExpression & in_mIfCondition,
-                                                            const GGS_midrange_5F_instructionList & in_mThenInstructionList,
-                                                            const GGS_midrange_5F_instructionList & in_mElseInstructionList,
-                                                            const GGS_location & in_mEndOfElsePartLocation,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
+  public: cPtr_midrange_5F_instruction_5F_banksel_5F_register (const GGS_location & in_mInstructionLocation,
+                                                               const GGS_registerExpression & in_mRegister,
+                                                               const GGS_bool & in_mWarningOnUselessBanksel,
+                                                               Compiler * inCompiler
+                                                               COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
   public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
@@ -7370,56 +1868,38 @@ class cPtr_midrange_5F_instruction_5F_structured_5F_if : public cPtr_midrange_5F
 
 } ;
 
+
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_structured_5F_if_2E_weak weak reference class
+// Phase 1: @midrange_5F_instruction_5F_savebank reference class
 //--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
+class GGS_midrange_5F_instruction_5F_savebank : public GGS_midrange_5F_instruction {
 //--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak (void) ;
+  public: GGS_midrange_5F_instruction_5F_savebank (void) ;
 
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak (const class GGS_midrange_5F_instruction_5F_structured_5F_if & inSource) ;
+//--------------------------------- Constructor from pointer
+  public: GGS_midrange_5F_instruction_5F_savebank (const class cPtr_midrange_5F_instruction_5F_savebank * inSourcePtr) ;
 
-  public: GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_structured_5F_if & inSource) ;
+//--------------------------------- Property access
+  public: class GGS_registerExpression readProperty_mRegister (void) const ;
 
-//--------------------------------- Constructor and assignment from optional reference
+  public: class GGS__5B_midrange_5F_instruction_5D_ readProperty_mInstructionList (void) const ;
 
-//--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
-  }
+  public: class GGS_location readProperty_mEndOfSaveBankInstruction (void) const ;
 
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_structured_5F_if bang_midrange_5F_instruction_5F_structured_5F_if_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
 
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_structured_5F_if unwrappedValue (void) const ;
-
-//--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
-  }
-
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
-  }
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak class_func_nil (LOCATION_ARGS) ;
-
+  public: static GGS_midrange_5F_instruction_5F_savebank init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                               const class GGS_registerExpression & inOperand1,
+                                                                               const class GGS__5B_midrange_5F_instruction_5D_ & inOperand2,
+                                                                               const class GGS_location & inOperand3,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_LOCATION_ARGS) ;
 //--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak & inOperand) const ;
+  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_savebank & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -7428,7 +1908,10 @@ class GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak : public GGS_midra
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -7438,278 +1921,346 @@ class GGS_midrange_5F_instruction_5F_structured_5F_if_2E_weak : public GGS_midra
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_structured_5F_if_2E_weak ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_savebank ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_partList list enumerator
+// Phase 2: pointer class for @midrange_instruction_savebank class
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_midrange_5F_partList final {
-  public: DownEnumerator_midrange_5F_partList (const class GGS_midrange_5F_partList & inList) ;
+class cPtr_midrange_5F_instruction_5F_savebank : public cPtr_midrange_5F_instruction {
 
-  public: ~ DownEnumerator_midrange_5F_partList (void) = default ;
+  #ifndef DO_NOT_GENERATE_CHECKINGS
+    public: virtual void printNonNullClassInstanceProperties (void) const override ;
+  #endif
 
-  public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
+//--------------------------------- Initializers
+  public: void midrange_5F_instruction_5F_savebank_init_21__21__21__21_ (const class GGS_location & inOperand0,
+                                                                         const class GGS_registerExpression & inOperand1,
+                                                                         const class GGS__5B_midrange_5F_instruction_5D_ & inOperand2,
+                                                                         const class GGS_location & inOperand3,
+                                                                         Compiler * inCompiler) ;
 
-  public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: inline void rewind (void) { mIndex = 0 ; }
+//--- Extension proc addUsedRoutines
+  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
+//--- Extension proc build_midrange_ipic_instructionList
+  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
+           const class GGS_registerTable arg_inRegisterTable,
+           const class GGS_constantMap arg_inConstantMap,
+           class GGS_u_33__32_ & arg_ioLocalLabelIndex,
+           class GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & arg_ioGeneratedInstructionList,
+           class GGS_string & arg_ioListFileContents,
+           const class GGS_u_33__32_ arg_inTotalBankCount,
+           class GGS_u_33__32_ & arg_ioCurrentBank,
+           const class GGS_bool arg_inShouldPreserveBank,
+           class GGS_bool & arg_ioContinuesInSequence,
+           const class GGS_routineKind arg_inRoutineKind,
+           class GGS_stringset & arg_ioUsedRegisters,
+           Compiler * COMMA_LOCATION_ARGS) override ;
 
-  public: class GGS_midrange_5F_conditionExpression current_mCondition (LOCATION_ARGS) const ;
-  public: class GGS_midrange_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfPartLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_partList_2E_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <GGS_midrange_5F_partList_2E_element> mArray ;
-  private: int32_t mIndex ;
+//--- Properties
+  public: GGS_registerExpression mProperty_mRegister ;
+  public: GGS__5B_midrange_5F_instruction_5D_ mProperty_mInstructionList ;
+  public: GGS_location mProperty_mEndOfSaveBankInstruction ;
 
-  private: DownEnumerator_midrange_5F_partList (const DownEnumerator_midrange_5F_partList &) = delete ;
-  private: DownEnumerator_midrange_5F_partList & operator = (const DownEnumerator_midrange_5F_partList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-class UpEnumerator_midrange_5F_partList final {
-  public: UpEnumerator_midrange_5F_partList (const class GGS_midrange_5F_partList & inList)  ;
-
-  public: ~ UpEnumerator_midrange_5F_partList (void) = default ;
-
-  public: inline bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }
-
-  public: inline void gotoNextObject (void) { mIndex += 1 ; }
-
-  public: inline void rewind (void) { mIndex = 0 ; }
-
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_midrange_5F_conditionExpression current_mCondition (LOCATION_ARGS) const ;
-  public: class GGS_midrange_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfPartLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_partList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_midrange_5F_partList_2E_element> mArray ;
-  private: int32_t mIndex ;
-
-  private: UpEnumerator_midrange_5F_partList (const UpEnumerator_midrange_5F_partList &) = delete ;
-  private: UpEnumerator_midrange_5F_partList & operator = (const UpEnumerator_midrange_5F_partList &) = delete ;
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// @midrange_partList list
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_partList : public AC_GALGAS_root {
-//--- Private property
-  private: GenericArray <GGS_midrange_5F_partList_2E_element> mArray ;
 
 //--- Default constructor
-  public: GGS_midrange_5F_partList (void) ;
+  public: cPtr_midrange_5F_instruction_5F_savebank (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
-//--- Destructor
-  public: virtual ~ GGS_midrange_5F_partList (void) = default ;
+//--- Constructor
+  public: cPtr_midrange_5F_instruction_5F_savebank (const GGS_location & in_mInstructionLocation,
+                                                    const GGS_registerExpression & in_mRegister,
+                                                    const GGS__5B_midrange_5F_instruction_5D_ & in_mInstructionList,
+                                                    const GGS_location & in_mEndOfSaveBankInstruction,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) ;
 
-//--- Copy
-  public: GGS_midrange_5F_partList (const GGS_midrange_5F_partList &) = default ;
-  public: GGS_midrange_5F_partList & operator = (const GGS_midrange_5F_partList &) = default ;
+//--- Duplication
+  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
-//--- Is valid
-  public: inline bool isValid (void) const override { return mArray.isAllocated () ; }
-
-//--- Drop
-  public: inline virtual void drop (void) override { mArray.removeAll () ; }
-
+//--- Attribute accessors
 //--- Description
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
-//--- Count
-  public: inline uint32_t count (void) const { return uint32_t (mArray.count ()) ; }
- 
-//--- sortedElementArray
-  public : inline GenericArray <GGS_midrange_5F_partList_2E_element> sortedElementArray (void) const {
-    return mArray ;
-  }
+//--- Class descriptor
+  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
-//--- subList
-  private: GGS_midrange_5F_partList subList (const int32_t inStart,
-                                             const int32_t inLength,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) const ;
+} ;
 
 
-//--- List constructor for graph
-  public: GGS_midrange_5F_partList (const CollectionElementArray & inSharedArray) ;
+//--------------------------------------------------------------------------------------------------
+//   Routine midrange_analyze??
+//--------------------------------------------------------------------------------------------------
 
-//--- Element constructor
-  public: static void makeAttributesFromObjects (CollectionElement & outAttributes,
-                                                 const class GGS_midrange_5F_conditionExpression & in_mCondition,
-                                                 const class GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                 const class GGS_location & in_mEndOfPartLocation
-                                                 COMMA_LOCATION_ARGS) ;
+void routine_midrange_5F_analyze_3F__3F_ (const class GGS_midrange_5F_model constinArgument0,
+                                          const class GGS_string constinArgument1,
+                                          Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
 
-//-- Start of type generic part
+//--------------------------------------------------------------------------------------------------
+//
+//Parser class 'baseline_program' declaration
+//
+//--------------------------------------------------------------------------------------------------
 
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_partList init (Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_partList class_func_listWithValue (const class GGS_midrange_5F_conditionExpression & inOperand0,
-                                                                          const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                          const class GGS_location & inOperand2
-                                                                          COMMA_LOCATION_ARGS) ;
+class cParser_baseline_5F_program {
+//--- Virtual destructor
+  public: virtual ~ cParser_baseline_5F_program (void) { }
 
-//--------------------------------- += operator (with expression)
-  public: void plusAssignOperation (const GGS_midrange_5F_partList inOperand,
-                                    class Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
+//--- Non terminal declarations
+  protected: virtual void nt_section_5F_list_ (class GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
+                                               class GGS__5B_lstring_5D_ & ioArgument1,
+                                               class GGS__5B_ramDefinition_5D_ & ioArgument2,
+                                               class GGS__5B_lstring_5D_ & ioArgument3,
+                                               class GGS__5B_configDefinition_5D_ & ioArgument4,
+                                               class GGS__5B_constantDefinition_5D_ & ioArgument5,
+                                               class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------- += operator (with list of field expressions)
-  public: void addAssignOperation (const class GGS_midrange_5F_conditionExpression & inOperand0,
-                                   const class GGS_midrange_5F_instructionList & inOperand1,
-                                   const class GGS_location & inOperand2
-                                   COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_section_5F_list_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------- ++= operator, collection value
-  public: void plusPlusAssignOperation (const GGS_midrange_5F_partList_2E_element & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS_midrange_5F_partList add_operation (const GGS_midrange_5F_partList & inOperand,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) const ;
+  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
+  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
+                                                                            class GGS_string & outArgument1,
+                                                                            class GGS_u_33__32_ & outArgument2,
+                                                                            class GGS_ramBankTable & outArgument3,
+                                                                            class GGS_registerTable & outArgument4,
+                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                            class GGS_lu_33__32_ & outArgument8,
+                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
-//--------------------------------- Setters
-  public: void setter_append (class GGS_midrange_5F_conditionExpression constinArgument0,
-                              class GGS_midrange_5F_instructionList constinArgument1,
-                              class GGS_location constinArgument2,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
-
-  public: void setter_insertAtIndex (class GGS_midrange_5F_conditionExpression constinArgument0,
-                                     class GGS_midrange_5F_instructionList constinArgument1,
-                                     class GGS_location constinArgument2,
-                                     class GGS_uint constinArgument3,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popFirst (class GGS_midrange_5F_conditionExpression & outArgument0,
-                                class GGS_midrange_5F_instructionList & outArgument1,
-                                class GGS_location & outArgument2,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popLast (class GGS_midrange_5F_conditionExpression & outArgument0,
-                               class GGS_midrange_5F_instructionList & outArgument1,
-                               class GGS_location & outArgument2,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAtIndex (class GGS_midrange_5F_conditionExpression & outArgument0,
-                                     class GGS_midrange_5F_instructionList & outArgument1,
-                                     class GGS_location & outArgument2,
-                                     class GGS_uint constinArgument3,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMConditionAtIndex (class GGS_midrange_5F_conditionExpression constinArgument0,
-                                            class GGS_uint constinArgument1,
-                                            Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMEndOfPartLocationAtIndex (class GGS_location constinArgument0,
-                                                    class GGS_uint constinArgument1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionListAtIndex (class GGS_midrange_5F_instructionList constinArgument0,
-                                                  class GGS_uint constinArgument1,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
+  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
 
 
-//--------------------------------- Instance Methods
-  public: void method_first (class GGS_midrange_5F_conditionExpression & outArgument0,
-                             class GGS_midrange_5F_instructionList & outArgument1,
-                             class GGS_location & outArgument2,
-                             Compiler * inCompiler
-                             COMMA_LOCATION_ARGS) const ;
+//--- Rule declarations
+  protected: void rule_baseline_5F_program_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inLexique) ;
 
-  public: void method_last (class GGS_midrange_5F_conditionExpression & outArgument0,
-                            class GGS_midrange_5F_instructionList & outArgument1,
-                            class GGS_location & outArgument2,
-                            Compiler * inCompiler
-                            COMMA_LOCATION_ARGS) const ;
+  protected: void rule_baseline_5F_program_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
+                                                                                             GGS_string & outArgument1,
+                                                                                             GGS_u_33__32_ & outArgument2,
+                                                                                             GGS_ramBankTable & outArgument3,
+                                                                                             GGS_registerTable & outArgument4,
+                                                                                             GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                                             GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                                             GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                                             GGS_lu_33__32_ & outArgument8,
+                                                                                             Lexique_piccolo_5F_lexique * inLexique) ;
 
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_conditionExpression getter_mConditionAtIndex (const class GGS_uint & constinOperand0,
-                                                                              Compiler * inCompiler
-                                                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_location getter_mEndOfPartLocationAtIndex (const class GGS_uint & constinOperand0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_instructionList getter_mInstructionListAtIndex (const class GGS_uint & constinOperand0,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_range getter_range (LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_partList getter_subListFromIndex (const class GGS_uint & constinOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_partList getter_subListToIndex (const class GGS_uint & constinOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_partList getter_subListWithRange (const class GGS_range & constinOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
+  protected: void rule_baseline_5F_program_start_5F_symbol_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
 
 
-//--------------------------------- Read subscripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator_midrange_5F_partList ;
-  friend class DownEnumerator_midrange_5F_partList ;
+//--- Select methods
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_partList ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_partList_2E_element struct
+//   Routine baseline_analysis??
 //--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_partList_2E_element : public AC_GALGAS_root {
+void routine_baseline_5F_analysis_3F__3F_ (const class GGS_baseline_5F_model constinArgument0,
+                                           const class GGS_string constinArgument1,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//Parser class 'pic18_bootloader_syntax' declaration
+//
+//--------------------------------------------------------------------------------------------------
+
+class cParser_pic_31__38__5F_bootloader_5F_syntax {
+//--- Virtual destructor
+  public: virtual ~ cParser_pic_31__38__5F_bootloader_5F_syntax (void) { }
+
+//--- Non terminal declarations
+  protected: virtual void nt_parse_5F_bootloader_ (class GGS_lstring & outArgument0,
+                                                   class GGS_lstring & outArgument1,
+                                                   class GGS__5B_routineDeclaration_5D_ & outArgument2,
+                                                   class GGS_bootloaderReservedRAMmap & outArgument3,
+                                                   class GGS_lu_33__32_ & outArgument4,
+                                                   class GGS__5B_routineDeclaration_5D_ & outArgument5,
+                                                   class GGS__5B_ramDefinition_5D_ & outArgument6,
+                                                   class GGS_string & outArgument7,
+                                                   class GGS_piccoloDeviceModel & outArgument8,
+                                                   class GGS_u_33__32_ & outArgument9,
+                                                   class GGS_ramBankTable & outArgument10,
+                                                   class GGS_registerTable & outArgument11,
+                                                   class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_parse_5F_bootloader_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_ram_5F_definition_ (class GGS__5B_ramDefinition_5D_ & ioArgument0,
+                                                 class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_ram_5F_definition_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_routine_5F_declaration_ (class GGS__5B_routineDeclaration_5D_ & ioArgument0,
+                                                      class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_routine_5F_declaration_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_ (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_importBootloaderSpecification (class GGS_piccoloDeviceModel & outArgument0,
+                                                                            class GGS_string & outArgument1,
+                                                                            class GGS_u_33__32_ & outArgument2,
+                                                                            class GGS_ramBankTable & outArgument3,
+                                                                            class GGS_registerTable & outArgument4,
+                                                                            class GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                            class GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                            class GGS_lu_33__32_ & outArgument8,
+                                                                            class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+  protected: virtual void nt_start_5F_symbol_indexing (class Lexique_piccolo_5F_lexique * inLexique) = 0 ;
+
+
+//--- Rule declarations
+  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_ (GGS_lstring & outArgument0,
+                                                                                    GGS_lstring & outArgument1,
+                                                                                    GGS__5B_routineDeclaration_5D_ & outArgument2,
+                                                                                    GGS_bootloaderReservedRAMmap & outArgument3,
+                                                                                    GGS_lu_33__32_ & outArgument4,
+                                                                                    GGS__5B_routineDeclaration_5D_ & outArgument5,
+                                                                                    GGS__5B_ramDefinition_5D_ & outArgument6,
+                                                                                    GGS_string & outArgument7,
+                                                                                    GGS_piccoloDeviceModel & outArgument8,
+                                                                                    GGS_u_33__32_ & outArgument9,
+                                                                                    GGS_ramBankTable & outArgument10,
+                                                                                    GGS_registerTable & outArgument11,
+                                                                                    Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_ (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
+                                                                                                             GGS_string & outArgument1,
+                                                                                                             GGS_u_33__32_ & outArgument2,
+                                                                                                             GGS_ramBankTable & outArgument3,
+                                                                                                             GGS_registerTable & outArgument4,
+                                                                                                             GGS_bootloaderReservedRAMmap & outArgument5,
+                                                                                                             GGS__5B_routineDeclaration_5D_ & outArgument6,
+                                                                                                             GGS__5B_routineDeclaration_5D_ & outArgument7,
+                                                                                                             GGS_lu_33__32_ & outArgument8,
+                                                                                                             Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_routine_5F_declaration_i2_ (GGS__5B_routineDeclaration_5D_ & ioArgument0,
+                                                                                       Lexique_piccolo_5F_lexique * inLexique) ;
+
+  protected: void rule_pic_31__38__5F_bootloader_5F_syntax_routine_5F_declaration_i2_indexing (Lexique_piccolo_5F_lexique * inLexique) ;
+
+
+
+//--- Select methods
+  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_0 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_1 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_2 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_3 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_4 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_5 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+  protected: virtual int32_t select_pic_31__38__5F_bootloader_5F_syntax_6 (Lexique_piccolo_5F_lexique *) = 0 ;
+
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine pic18BootloaderSpecificationAnalysis????????!!!!!
+//--------------------------------------------------------------------------------------------------
+
+void routine_pic_31__38_BootloaderSpecificationAnalysis_3F__3F__3F__3F__3F__3F__3F__3F__21__21__21__21__21_ (const class GGS_string constinArgument0,
+                                                                                                             const class GGS_lstring constinArgument1,
+                                                                                                             const class GGS_lstring constinArgument2,
+                                                                                                             const class GGS__5B_routineDeclaration_5D_ constinArgument3,
+                                                                                                             const class GGS_bootloaderReservedRAMmap constinArgument4,
+                                                                                                             const class GGS_lu_33__32_ constinArgument5,
+                                                                                                             const class GGS__5B_routineDeclaration_5D_ constinArgument6,
+                                                                                                             const class GGS__5B_ramDefinition_5D_ constinArgument7,
+                                                                                                             class GGS_string & outArgument8,
+                                                                                                             class GGS_piccoloDeviceModel & outArgument9,
+                                                                                                             class GGS_u_33__32_ & outArgument10,
+                                                                                                             class GGS_ramBankTable & outArgument11,
+                                                                                                             class GGS_registerTable & outArgument12,
+                                                                                                             Compiler * inCompiler
+                                                                                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Extension func @conditional_branch.condition (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_condition (const class GGS_conditional_5F_branch & inObject,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Extension func @pic18InstructionWithNoOperandKind.assemblyCode (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_assemblyCode (const class GGS_pic_31__38_InstructionWithNoOperandKind & inObject,
+                                               Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Extension func @bit_oriented_op.mnemonic (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_mnemonic (const class GGS_bit_5F_oriented_5F_op & inObject,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Extension func @conditional_branch.mnemonic (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_mnemonic (const class GGS_conditional_5F_branch & inObject,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Extension func @literal_instruction_opcode.mnemonic (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_mnemonic (const class GGS_literal_5F_instruction_5F_opcode & inObject,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Extension func @tableAccessOption.mnemonic (as function)
+//--------------------------------------------------------------------------------------------------
+
+class GGS_string extensionGetter_mnemonic (const class GGS_tableAccessOption & inObject,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @bootloaderReservedRAMmap.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_bootloaderReservedRAMmap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Properties
-  public: GGS_midrange_5F_conditionExpression mProperty_mCondition ;
-  public: inline GGS_midrange_5F_conditionExpression readProperty_mCondition (void) const {
-    return mProperty_mCondition ;
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
   }
 
-  public: GGS_midrange_5F_instructionList mProperty_mInstructionList ;
-  public: inline GGS_midrange_5F_instructionList readProperty_mInstructionList (void) const {
-    return mProperty_mInstructionList ;
-  }
-
-  public: GGS_location mProperty_mEndOfPartLocation ;
-  public: inline GGS_location readProperty_mEndOfPartLocation (void) const {
-    return mProperty_mEndOfPartLocation ;
+  public: GGS_lu_33__32_ mProperty_mReservedSize ;
+  public: inline GGS_lu_33__32_ readProperty_mReservedSize (void) const {
+    return mProperty_mReservedSize ;
   }
 
 //--------------------------------- Accessors
@@ -7717,41 +2268,35 @@ class GGS_midrange_5F_partList_2E_element : public AC_GALGAS_root {
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
 
 //--------------------------------- Default constructor
-  public: GGS_midrange_5F_partList_2E_element (void) ;
+  public: GGS_bootloaderReservedRAMmap_2E_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setMCondition (const GGS_midrange_5F_conditionExpression & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mCondition = inValue ;
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMInstructionList (const GGS_midrange_5F_instructionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mInstructionList = inValue ;
-  }
-
-  public: inline void setter_setMEndOfPartLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEndOfPartLocation = inValue ;
+  public: inline void setter_setMReservedSize (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mReservedSize = inValue ;
   }
 
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_midrange_5F_partList_2E_element (const GGS_midrange_5F_conditionExpression & in_mCondition,
-                                               const GGS_midrange_5F_instructionList & in_mInstructionList,
-                                               const GGS_location & in_mEndOfPartLocation) ;
+  public: GGS_bootloaderReservedRAMmap_2E_element (const GGS_lstring & in_lkey,
+                                                   const GGS_lu_33__32_ & in_mReservedSize) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_midrange_5F_partList_2E_element (const GGS_midrange_5F_partList_2E_element & inSource) ;
+  public: GGS_bootloaderReservedRAMmap_2E_element (const GGS_bootloaderReservedRAMmap_2E_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_midrange_5F_partList_2E_element & operator = (const GGS_midrange_5F_partList_2E_element & inSource) ;
+  public: GGS_bootloaderReservedRAMmap_2E_element & operator = (const GGS_bootloaderReservedRAMmap_2E_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_partList_2E_element init_21__21__21_ (const class GGS_midrange_5F_conditionExpression & inOperand0,
-                                                                       const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                       const class GGS_location & inOperand2,
+  public: static GGS_bootloaderReservedRAMmap_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
+                                                                       const class GGS_lu_33__32_ & inOperand1,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
@@ -7765,7 +2310,10 @@ class GGS_midrange_5F_partList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -7775,174 +2323,54 @@ class GGS_midrange_5F_partList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_partList_2E_element ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bootloaderReservedRAMmap_2E_element ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_do_5F_while reference class
+// Phase 1: bootloaderReservedRAMmap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_instruction_5F_do_5F_while : public GGS_midrange_5F_instruction {
+class GGS_bootloaderReservedRAMmap_2E_element_3F_ : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_bootloaderReservedRAMmap_2E_element mValue ;
+  private: OptionalState mState ;
+
 //--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_do_5F_while (void) ;
+  public: GGS_bootloaderReservedRAMmap_2E_element_3F_ (void) ;
 
-//--------------------------------- Constructor from pointer
-  public: GGS_midrange_5F_instruction_5F_do_5F_while (const class cPtr_midrange_5F_instruction_5F_do_5F_while * inSourcePtr) ;
-
-//--------------------------------- Property access
-  public: class GGS_midrange_5F_instructionList readProperty_mRepeatedInstructionList (void) const ;
-
-  public: class GGS_location readProperty_mEndOfRepeatedInstructionList (void) const ;
-
-  public: class GGS_midrange_5F_partList readProperty_mWhilePartList (void) const ;
-
-//-- Start of type generic part
-
-//--------------------------------- Initializers
-  public: static GGS_midrange_5F_instruction_5F_do_5F_while init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                  const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                                  const class GGS_location & inOperand2,
-                                                                                  const class GGS_midrange_5F_partList & inOperand3,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_do_5F_while & inOperand) const ;
-
-//--------------------------------- Setters
-
-//--------------------------------- Instance Methods
-//--------------------------------- Class Methods
-
-//--------------------------------- Getters
-
-//--------------------------------- Read subscripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_do_5F_while ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 2: pointer class for @midrange_instruction_do_while class
-//--------------------------------------------------------------------------------------------------
-
-class cPtr_midrange_5F_instruction_5F_do_5F_while : public cPtr_midrange_5F_instruction {
-
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
-//--------------------------------- Initializers
-  public: void midrange_5F_instruction_5F_do_5F_while_init_21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                            const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                            const class GGS_location & inOperand2,
-                                                                            const class GGS_midrange_5F_partList & inOperand3,
-                                                                            Compiler * inCompiler) ;
-
-
-//--- Extension proc addUsedRoutines
-  public: virtual void method_addUsedRoutines (class GGS_stringset & arg_ioUsedRoutines,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Extension proc build_midrange_ipic_instructionList
-  public: virtual void method_build_5F_midrange_5F_ipic_5F_instructionList (const class GGS_routineMap arg__inRoutineMap,
-           const class GGS_registerTable arg_inRegisterTable,
-           const class GGS_constantMap arg_inConstantMap,
-           class GGS_uint & arg_ioLocalLabelIndex,
-           class GGS_midrange_5F_intermediate_5F_instructionList & arg_ioGeneratedInstructionList,
-           class GGS_string & arg_ioListFileContents,
-           const class GGS_uint arg_inTotalBankCount,
-           class GGS_uint & arg_ioCurrentBank,
-           const class GGS_bool arg_inShouldPreserveBank,
-           class GGS_bool & arg_ioContinuesInSequence,
-           const class GGS_routineKind arg_inRoutineKind,
-           class GGS_stringset & arg_ioUsedRegisters,
-           Compiler * COMMA_LOCATION_ARGS) override ;
-
-//--- Properties
-  public: GGS_midrange_5F_instructionList mProperty_mRepeatedInstructionList ;
-  public: GGS_location mProperty_mEndOfRepeatedInstructionList ;
-  public: GGS_midrange_5F_partList mProperty_mWhilePartList ;
-
-
-//--- Default constructor
-  public: cPtr_midrange_5F_instruction_5F_do_5F_while (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
-
-//--- Constructor
-  public: cPtr_midrange_5F_instruction_5F_do_5F_while (const GGS_location & in_mInstructionLocation,
-                                                       const GGS_midrange_5F_instructionList & in_mRepeatedInstructionList,
-                                                       const GGS_location & in_mEndOfRepeatedInstructionList,
-                                                       const GGS_midrange_5F_partList & in_mWhilePartList,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) ;
-
-//--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
-
-//--- Attribute accessors
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
-
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
-
-} ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_instruction_5F_do_5F_while_2E_weak weak reference class
-//--------------------------------------------------------------------------------------------------
-
-class GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak : public GGS_midrange_5F_instruction_2E_weak {
-//--------------------------------- Default constructor
-  public: GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak (void) ;
-
-//--------------------------------- Constructor and assignment from strong reference
-  public: GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak (const class GGS_midrange_5F_instruction_5F_do_5F_while & inSource) ;
-
-  public: GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak & operator = (const class GGS_midrange_5F_instruction_5F_do_5F_while & inSource) ;
-
-//--------------------------------- Constructor and assignment from optional reference
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_bootloaderReservedRAMmap_2E_element_3F_ (const GGS_bootloaderReservedRAMmap_2E_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: inline static GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak init_nil (void) {
-    GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak result ;
-    macroMyNew (result.mProxyPtr, PtrWeakReferenceProxy (HERE)) ;
-    return result ;
+  public: static GGS_bootloaderReservedRAMmap_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_bootloaderReservedRAMmap_2E_element unwrappedValue (void) const {
+    return mValue ;
   }
-
-//--------------------------------- Bang operator
-  public: GGS_midrange_5F_instruction_5F_do_5F_while bang_midrange_5F_instruction_5F_do_5F_while_2E_weak (Compiler * inCompiler COMMA_LOCATION_ARGS) const ;
-
-//--------------------------------- isValuated
-  public: inline bool isValuated (void) const {
-    return isValid () && (ptr () != nullptr) ;
-  }
-
-//--------------------------------- Unwrapped value
-  public: GGS_midrange_5F_instruction_5F_do_5F_while unwrappedValue (void) const ;
 
 //--------------------------------- GALGAS read only properties
   public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (isValid (), ptr () == nullptr) ;
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
   public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (isValid (), ptr () != nullptr) ;
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-//--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak class_func_nil (LOCATION_ARGS) ;
-
-//--------------------------------- Comparison
-  public: ComparisonResult objectCompare (const GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak & inOperand) const ;
 
 //--------------------------------- Setters
 
@@ -7951,7 +2379,10 @@ class GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak : public GGS_midrange_5
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -7961,330 +2392,331 @@ class GGS_midrange_5F_instruction_5F_do_5F_while_2E_weak : public GGS_midrange_5
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_do_5F_while_2E_weak ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bootloaderReservedRAMmap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_interruptDefinitionList list enumerator
+//   Abstract extension proc @pic18PiccoloInstruction.analyze
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_midrange_5F_interruptDefinitionList final {
-  public: DownEnumerator_midrange_5F_interruptDefinitionList (const class GGS_midrange_5F_interruptDefinitionList & inList) ;
+void callExtensionMethod_analyze (class cPtr_pic_31__38_PiccoloInstruction * inObject,
+                                  const class GGS_u_33__32_ constin_inAccessBankSplitOffset,
+                                  class GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
+                                  const class GGS_routineMap constin_inRoutineMap,
+                                  const class GGS_registerTable constin_inRegisterTable,
+                                  const class GGS_pic_31__38__5F_dataMap constin_inDataMap,
+                                  const class GGS_constantMap constin_inConstantMap,
+                                  const class GGS_pic_31__38_MacroMap constin_inMacroMap,
+                                  class GGS_u_33__32_ & io_ioLocalLabelIndex,
+                                  class GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ & io_ioGeneratedInstructionList,
+                                  class GGS_lstring & io_ioBlockLabel,
+                                  class GGS_string & io_ioListFileContents,
+                                  class GGS_u_33__32_ & io_ioCurrentBank,
+                                  const class GGS_bool constin_inShouldPreserveBSR,
+                                  const class GGS_routineKind constin_inRoutineKind,
+                                  class GGS_stringset & io_ioUsedRegisters,
+                                  Compiler * inCompiler
+                                  COMMA_LOCATION_ARGS) ;
 
-  public: ~ DownEnumerator_midrange_5F_interruptDefinitionList (void) = default ;
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @pic_31__38_MacroMap map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_pic_31__38_MacroMap final {
+
+  public: DownEnumerator_pic_31__38_MacroMap (const class GGS_pic_31__38_MacroMap & inMap) ;
+
+  public: ~ DownEnumerator_pic_31__38_MacroMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: inline void rewind (void) { mIndex = 0 ; }
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
 
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
+  public: class GGS__5B_lstring_5D_ current_mConstantNameList (LOCATION_ARGS) const ;
 
-  public: class GGS_location current_mInterruptLocation (LOCATION_ARGS) const ;
-  public: class GGS_midrange_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_mFirstSaveRegister (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_mSecondSaveRegister (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfInterruptLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_interruptDefinitionList_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ current_mInstructionList (LOCATION_ARGS) const ;
 
-  private: GenericArray <GGS_midrange_5F_interruptDefinitionList_2E_element> mArray ;
+  public: class GGS_pic_31__38_MacroMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_midrange_5F_interruptDefinitionList (const DownEnumerator_midrange_5F_interruptDefinitionList &) = delete ;
-  private: DownEnumerator_midrange_5F_interruptDefinitionList & operator = (const DownEnumerator_midrange_5F_interruptDefinitionList &) = delete ;
+  private: DownEnumerator_pic_31__38_MacroMap (const DownEnumerator_pic_31__38_MacroMap &) = delete ;
+  private: DownEnumerator_pic_31__38_MacroMap & operator = (const DownEnumerator_pic_31__38_MacroMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_midrange_5F_interruptDefinitionList final {
-  public: UpEnumerator_midrange_5F_interruptDefinitionList (const class GGS_midrange_5F_interruptDefinitionList & inList)  ;
+class UpEnumerator_pic_31__38_MacroMap final {
+  public: UpEnumerator_pic_31__38_MacroMap (const class GGS_pic_31__38_MacroMap & inMap)  ;
 
-  public: ~ UpEnumerator_midrange_5F_interruptDefinitionList (void) = default ;
+  public: ~ UpEnumerator_pic_31__38_MacroMap (void) = default ;
 
-  public: inline bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
   public: inline void gotoNextObject (void) { mIndex += 1 ; }
 
   public: inline void rewind (void) { mIndex = 0 ; }
 
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ current_mConstantNameList (LOCATION_ARGS) const ;
+  public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ current_mInstructionList (LOCATION_ARGS) const ;
+  public: class GGS_pic_31__38_MacroMap_2E_element current (LOCATION_ARGS) const ;
 
-  public: class GGS_location current_mInterruptLocation (LOCATION_ARGS) const ;
-  public: class GGS_midrange_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_mFirstSaveRegister (LOCATION_ARGS) const ;
-  public: class GGS_lstring current_mSecondSaveRegister (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfInterruptLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_interruptDefinitionList_2E_element current (LOCATION_ARGS) const ;
-
-  private: GenericArray <GGS_midrange_5F_interruptDefinitionList_2E_element> mArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_midrange_5F_interruptDefinitionList (const UpEnumerator_midrange_5F_interruptDefinitionList &) = delete ;
-  private: UpEnumerator_midrange_5F_interruptDefinitionList & operator = (const UpEnumerator_midrange_5F_interruptDefinitionList &) = delete ;
+  private: UpEnumerator_pic_31__38_MacroMap (const UpEnumerator_pic_31__38_MacroMap &) = delete ;
+  private: UpEnumerator_pic_31__38_MacroMap & operator = (const UpEnumerator_pic_31__38_MacroMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// @midrange_interruptDefinitionList list
-//--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_interruptDefinitionList : public AC_GALGAS_root {
+class GGS_pic_31__38_MacroMap final : public AC_GALGAS_root {
+
 //--- Private property
-  private: GenericArray <GGS_midrange_5F_interruptDefinitionList_2E_element> mArray ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_pic_31__38_MacroMap_2E_element>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_midrange_5F_interruptDefinitionList (void) ;
+  public: GGS_pic_31__38_MacroMap (void) ;
 
-//--- Destructor
-  public: virtual ~ GGS_midrange_5F_interruptDefinitionList (void) = default ;
+//--- Virtual destructor
+  public: virtual ~ GGS_pic_31__38_MacroMap (void) ;
 
-//--- Copy
-  public: GGS_midrange_5F_interruptDefinitionList (const GGS_midrange_5F_interruptDefinitionList &) = default ;
-  public: GGS_midrange_5F_interruptDefinitionList & operator = (const GGS_midrange_5F_interruptDefinitionList &) = default ;
+//--- Handle copy
+  public: GGS_pic_31__38_MacroMap (const GGS_pic_31__38_MacroMap & inSource) ;
+  public: GGS_pic_31__38_MacroMap & operator = (const GGS_pic_31__38_MacroMap & inSource) ;
 
-//--- Is valid
-  public: inline bool isValid (void) const override { return mArray.isAllocated () ; }
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const override ;
 
 //--- Drop
-  public: inline virtual void drop (void) override { mArray.removeAll () ; }
+  public: void drop (void) override ;
 
 //--- Description
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_pic_31__38_MacroMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element> infoForKey (const String & inKey) const ;
+
 //--- Count
-  public: inline uint32_t count (void) const { return uint32_t (mArray.count ()) ; }
- 
-//--- sortedElementArray
-  public : inline GenericArray <GGS_midrange_5F_interruptDefinitionList_2E_element> sortedElementArray (void) const {
-    return mArray ;
-  }
+  public: int32_t count (void) const ;
 
-//--- subList
-  private: GGS_midrange_5F_interruptDefinitionList subList (const int32_t inStart,
-                                                            const int32_t inLength,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) const ;
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2E_element>> sortedInfoArray (void) const ;
 
-
-//--- List constructor for graph
-  public: GGS_midrange_5F_interruptDefinitionList (const CollectionElementArray & inSharedArray) ;
-
-//--- Element constructor
-  public: static void makeAttributesFromObjects (CollectionElement & outAttributes,
-                                                 const class GGS_location & in_mInterruptLocation,
-                                                 const class GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                 const class GGS_lstring & in_mFirstSaveRegister,
-                                                 const class GGS_lstring & in_mSecondSaveRegister,
-                                                 const class GGS_location & in_mEndOfInterruptLocation
-                                                 COMMA_LOCATION_ARGS) ;
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_interruptDefinitionList init (Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
+  public: static GGS_pic_31__38_MacroMap init (Compiler * inCompiler
+                                               COMMA_LOCATION_ARGS) ;
 //--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_interruptDefinitionList class_func_listWithValue (const class GGS_location & inOperand0,
-                                                                                         const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                                         const class GGS_lstring & inOperand2,
-                                                                                         const class GGS_lstring & inOperand3,
-                                                                                         const class GGS_location & inOperand4
-                                                                                         COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with expression)
-  public: void plusAssignOperation (const GGS_midrange_5F_interruptDefinitionList inOperand,
-                                    class Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with list of field expressions)
-  public: void addAssignOperation (const class GGS_location & inOperand0,
-                                   const class GGS_midrange_5F_instructionList & inOperand1,
-                                   const class GGS_lstring & inOperand2,
-                                   const class GGS_lstring & inOperand3,
-                                   const class GGS_location & inOperand4
-                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator, collection value
-  public: void plusPlusAssignOperation (const GGS_midrange_5F_interruptDefinitionList_2E_element & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS_midrange_5F_interruptDefinitionList add_operation (const GGS_midrange_5F_interruptDefinitionList & inOperand,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) const ;
+  public: static class GGS_pic_31__38_MacroMap class_func_mapWithMapToOverride (const class GGS_pic_31__38_MacroMap & inOperand0
+                                                                                COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_location constinArgument0,
-                              class GGS_midrange_5F_instructionList constinArgument1,
-                              class GGS_lstring constinArgument2,
-                              class GGS_lstring constinArgument3,
-                              class GGS_location constinArgument4,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 class GGS__5B_lstring_5D_ constinArgument1,
+                                 class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument2,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insertAtIndex (class GGS_location constinArgument0,
-                                     class GGS_midrange_5F_instructionList constinArgument1,
-                                     class GGS_lstring constinArgument2,
-                                     class GGS_lstring constinArgument3,
-                                     class GGS_location constinArgument4,
-                                     class GGS_uint constinArgument5,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popFirst (class GGS_location & outArgument0,
-                                class GGS_midrange_5F_instructionList & outArgument1,
-                                class GGS_lstring & outArgument2,
-                                class GGS_lstring & outArgument3,
-                                class GGS_location & outArgument4,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
-
-  public: void setter_popLast (class GGS_location & outArgument0,
-                               class GGS_midrange_5F_instructionList & outArgument1,
-                               class GGS_lstring & outArgument2,
-                               class GGS_lstring & outArgument3,
-                               class GGS_location & outArgument4,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAtIndex (class GGS_location & outArgument0,
-                                     class GGS_midrange_5F_instructionList & outArgument1,
-                                     class GGS_lstring & outArgument2,
-                                     class GGS_lstring & outArgument3,
-                                     class GGS_location & outArgument4,
-                                     class GGS_uint constinArgument5,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMEndOfInterruptLocationAtIndex (class GGS_location constinArgument0,
-                                                         class GGS_uint constinArgument1,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMFirstSaveRegisterAtIndex (class GGS_lstring constinArgument0,
-                                                    class GGS_uint constinArgument1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionListAtIndex (class GGS_midrange_5F_instructionList constinArgument0,
-                                                  class GGS_uint constinArgument1,
+  public: void setter_setMConstantNameListForKey (class GGS__5B_lstring_5D_ constinArgument0,
+                                                  class GGS_string constinArgument1,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMInterruptLocationAtIndex (class GGS_location constinArgument0,
-                                                    class GGS_uint constinArgument1,
-                                                    Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMSecondSaveRegisterAtIndex (class GGS_lstring constinArgument0,
-                                                     class GGS_uint constinArgument1,
-                                                     Compiler * inCompiler
-                                                     COMMA_LOCATION_ARGS) ;
+  public: void setter_setMInstructionListForKey (class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument0,
+                                                 class GGS_string constinArgument1,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
-  public: void method_first (class GGS_location & outArgument0,
-                             class GGS_midrange_5F_instructionList & outArgument1,
-                             class GGS_lstring & outArgument2,
-                             class GGS_lstring & outArgument3,
-                             class GGS_location & outArgument4,
-                             Compiler * inCompiler
-                             COMMA_LOCATION_ARGS) const ;
-
-  public: void method_last (class GGS_location & outArgument0,
-                            class GGS_midrange_5F_instructionList & outArgument1,
-                            class GGS_lstring & outArgument2,
-                            class GGS_lstring & outArgument3,
-                            class GGS_location & outArgument4,
-                            Compiler * inCompiler
-                            COMMA_LOCATION_ARGS) const ;
+  public: void method_searchKey (class GGS_lstring constinArgument0,
+                                 class GGS__5B_lstring_5D_ & outArgument1,
+                                 class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument2,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_mEndOfInterruptLocationAtIndex (const class GGS_uint & constinOperand0,
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS__5B_lstring_5D_ getter_mConstantNameListForKey (const class GGS_string & constinOperand0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lstring getter_mFirstSaveRegisterAtIndex (const class GGS_uint & constinOperand0,
-                                                              Compiler * inCompiler
+  public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ getter_mInstructionListForKey (const class GGS_string & constinOperand0,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_pic_31__38_MacroMap getter_overriddenMap (Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_midrange_5F_instructionList getter_mInstructionListAtIndex (const class GGS_uint & constinOperand0,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_mInterruptLocationAtIndex (const class GGS_uint & constinOperand0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_lstring getter_mSecondSaveRegisterAtIndex (const class GGS_uint & constinOperand0,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_range getter_range (LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_interruptDefinitionList getter_subListFromIndex (const class GGS_uint & constinOperand0,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_interruptDefinitionList getter_subListToIndex (const class GGS_uint & constinOperand0,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_interruptDefinitionList getter_subListWithRange (const class GGS_range & constinOperand0,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) const ;
+//--------------------------------- Read subcripts
+  public: class GGS_pic_31__38_MacroMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_LOCATION_ARGS) const ;
 
 
-//--------------------------------- Read subscripts
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
-  friend class UpEnumerator_midrange_5F_interruptDefinitionList ;
-  friend class DownEnumerator_midrange_5F_interruptDefinitionList ;
+  friend class UpEnumerator_pic_31__38_MacroMap ;
+  friend class DownEnumerator_pic_31__38_MacroMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_interruptDefinitionList ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_MacroMap ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_interruptDefinitionList_2E_element struct
+//   Abstract extension proc @pic18PiccoloInstruction.addUsedRoutines
 //--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_interruptDefinitionList_2E_element : public AC_GALGAS_root {
+void callExtensionMethod_addUsedRoutines (class cPtr_pic_31__38_PiccoloInstruction * inObject,
+                                          const class GGS_pic_31__38_MacroMap constin_inMacroMap,
+                                          class GGS_stringset & io_ioUsedRoutines,
+                                          Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension proc @abstractBlockTerminationForBlockInstruction.generateBlock
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_generateBlock (class cPtr_abstractBlockTerminationForBlockInstruction * inObject,
+                                        const class GGS_u_33__32_ constin_inAccessBankSplitOffset,
+                                        const class GGS_u_33__32_ constin_inCurrentBank,
+                                        const class GGS_registerTable constin_inRegisterTable,
+                                        const class GGS_constantMap constin_inConstantMap,
+                                        class GGS_u_33__32_ & io_ioLocalLabelIndex,
+                                        class GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
+                                        class GGS_stringset & io_ioUsedRegisters,
+                                        const class GGS_string constin_inLabelForBlock,
+                                        class GGS_ipic_31__38_AbstractBlockTerminator & out_outTerminator,
+                                        Compiler * inCompiler
+                                        COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension proc @abstractBlockTerminationForBlockInstruction.addVisitedBlocks
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_addVisitedBlocks (class cPtr_abstractBlockTerminationForBlockInstruction * inObject,
+                                           class GGS_stringset & io_ioVisitedBlockSet,
+                                           const class GGS_blockInstructionBlockMap constin_inBlockMap,
+                                           const class GGS_string constin_inCurrentBlockName,
+                                           const class GGS_u_33__32_ constin_inInitialBlockSetting,
+                                           class GGS_blockInitialBankSelectionMap & io_ioBlockInitialBankSelectionMap,
+                                           class GGS_bool & io_ioContinuesInSequence,
+                                           class GGS_bool & io_ioContinueAccessibilityExploration,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension proc @pic18AbstractCaseItem.analyzeCaseItem
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_analyzeCaseItem (class cPtr_pic_31__38_AbstractCaseItem * inObject,
+                                          const class GGS_registerTable constin_inRegisterTable,
+                                          const class GGS_constantMap constin_inConstantMap,
+                                          const class GGS_lstring constin_inConditionTrueLabel,
+                                          const class GGS_string constin_inIndexForLabels,
+                                          class GGS_stringset & io_ioUsedRegisters,
+                                          class GGS_caseConstantMap & io_ioCaseConstantMap,
+                                          class GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ & io_ioGeneratedInstructionList,
+                                          class GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
+                                          class GGS_lstring & io_ioBlockLabel,
+                                          class GGS_s_36__34_ & io_ioLastComparisonValue,
+                                          Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Abstract extension proc @pic18ConditionExpression.analyzeCondition
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_analyzeCondition (class cPtr_pic_31__38_ConditionExpression * inObject,
+                                           const class GGS_u_33__32_ constin_inAccessBankSplitOffset,
+                                           const class GGS_u_33__32_ constin_inCurrentBank,
+                                           const class GGS_registerTable constin_inRegisterTable,
+                                           const class GGS_constantMap constin_inConstantMap,
+                                           class GGS_u_33__32_ & io_ioLocalLabelIndex,
+                                           class GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
+                                           const class GGS_lstring constin_inConditionTrueLabel,
+                                           const class GGS_lstring constin_inConditionFalseLabel,
+                                           class GGS_stringset & io_ioUsedRegisters,
+                                           class GGS_ipic_31__38_AbstractBlockTerminator & out_outCurrentBlockTerminator,
+                                           Compiler * inCompiler
+                                           COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @pic18MacroMap.element struct
+//--------------------------------------------------------------------------------------------------
+
+class GGS_pic_31__38_MacroMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Properties
-  public: GGS_location mProperty_mInterruptLocation ;
-  public: inline GGS_location readProperty_mInterruptLocation (void) const {
-    return mProperty_mInterruptLocation ;
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
   }
 
-  public: GGS_midrange_5F_instructionList mProperty_mInstructionList ;
-  public: inline GGS_midrange_5F_instructionList readProperty_mInstructionList (void) const {
+  public: GGS__5B_lstring_5D_ mProperty_mConstantNameList ;
+  public: inline GGS__5B_lstring_5D_ readProperty_mConstantNameList (void) const {
+    return mProperty_mConstantNameList ;
+  }
+
+  public: GGS__5B_pic_31__38_PiccoloInstruction_5D_ mProperty_mInstructionList ;
+  public: inline GGS__5B_pic_31__38_PiccoloInstruction_5D_ readProperty_mInstructionList (void) const {
     return mProperty_mInstructionList ;
-  }
-
-  public: GGS_lstring mProperty_mFirstSaveRegister ;
-  public: inline GGS_lstring readProperty_mFirstSaveRegister (void) const {
-    return mProperty_mFirstSaveRegister ;
-  }
-
-  public: GGS_lstring mProperty_mSecondSaveRegister ;
-  public: inline GGS_lstring readProperty_mSecondSaveRegister (void) const {
-    return mProperty_mSecondSaveRegister ;
-  }
-
-  public: GGS_location mProperty_mEndOfInterruptLocation ;
-  public: inline GGS_location readProperty_mEndOfInterruptLocation (void) const {
-    return mProperty_mEndOfInterruptLocation ;
   }
 
 //--------------------------------- Accessors
@@ -8292,55 +2724,43 @@ class GGS_midrange_5F_interruptDefinitionList_2E_element : public AC_GALGAS_root
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
 
 //--------------------------------- Default constructor
-  public: GGS_midrange_5F_interruptDefinitionList_2E_element (void) ;
+  public: GGS_pic_31__38_MacroMap_2E_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setMInterruptLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mInterruptLocation = inValue ;
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMInstructionList (const GGS_midrange_5F_instructionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMConstantNameList (const GGS__5B_lstring_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_mConstantNameList = inValue ;
+  }
+
+  public: inline void setter_setMInstructionList (const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mInstructionList = inValue ;
-  }
-
-  public: inline void setter_setMFirstSaveRegister (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mFirstSaveRegister = inValue ;
-  }
-
-  public: inline void setter_setMSecondSaveRegister (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mSecondSaveRegister = inValue ;
-  }
-
-  public: inline void setter_setMEndOfInterruptLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEndOfInterruptLocation = inValue ;
   }
 
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_midrange_5F_interruptDefinitionList_2E_element (const GGS_location & in_mInterruptLocation,
-                                                              const GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                              const GGS_lstring & in_mFirstSaveRegister,
-                                                              const GGS_lstring & in_mSecondSaveRegister,
-                                                              const GGS_location & in_mEndOfInterruptLocation) ;
+  public: GGS_pic_31__38_MacroMap_2E_element (const GGS_lstring & in_lkey,
+                                              const GGS__5B_lstring_5D_ & in_mConstantNameList,
+                                              const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_midrange_5F_interruptDefinitionList_2E_element (const GGS_midrange_5F_interruptDefinitionList_2E_element & inSource) ;
+  public: GGS_pic_31__38_MacroMap_2E_element (const GGS_pic_31__38_MacroMap_2E_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_midrange_5F_interruptDefinitionList_2E_element & operator = (const GGS_midrange_5F_interruptDefinitionList_2E_element & inSource) ;
+  public: GGS_pic_31__38_MacroMap_2E_element & operator = (const GGS_pic_31__38_MacroMap_2E_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_interruptDefinitionList_2E_element init_21__21__21__21__21_ (const class GGS_location & inOperand0,
-                                                                                              const class GGS_midrange_5F_instructionList & inOperand1,
-                                                                                              const class GGS_lstring & inOperand2,
-                                                                                              const class GGS_lstring & inOperand3,
-                                                                                              const class GGS_location & inOperand4,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_LOCATION_ARGS) ;
+  public: static GGS_pic_31__38_MacroMap_2E_element init_21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                      const class GGS__5B_lstring_5D_ & inOperand1,
+                                                                      const class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inOperand2,
+                                                                      Compiler * inCompiler
+                                                                      COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8352,7 +2772,10 @@ class GGS_midrange_5F_interruptDefinitionList_2E_element : public AC_GALGAS_root
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -8362,387 +2785,340 @@ class GGS_midrange_5F_interruptDefinitionList_2E_element : public AC_GALGAS_root
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_interruptDefinitionList_2E_element ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_MacroMap_2E_element ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_routineDefinitionList list enumerator
+// Phase 1: pic18MacroMap.element? optional
 //--------------------------------------------------------------------------------------------------
 
-class DownEnumerator_midrange_5F_routineDefinitionList final {
-  public: DownEnumerator_midrange_5F_routineDefinitionList (const class GGS_midrange_5F_routineDefinitionList & inList) ;
+class GGS_pic_31__38_MacroMap_2E_element_3F_ : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_pic_31__38_MacroMap_2E_element mValue ;
+  private: OptionalState mState ;
 
-  public: ~ DownEnumerator_midrange_5F_routineDefinitionList (void) = default ;
+//--------------------------------- Default constructor
+  public: GGS_pic_31__38_MacroMap_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_pic_31__38_MacroMap_2E_element_3F_ (const GGS_pic_31__38_MacroMap_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_pic_31__38_MacroMap_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_pic_31__38_MacroMap_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_MacroMap_2E_element_3F_ ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: @declaredRoutineMap map
+//--------------------------------------------------------------------------------------------------
+
+template <typename INFO> class GenericMapRoot ;
+
+//--------------------------------------------------------------------------------------------------
+
+class DownEnumerator_declaredRoutineMap final {
+
+  public: DownEnumerator_declaredRoutineMap (const class GGS_declaredRoutineMap & inMap) ;
+
+  public: ~ DownEnumerator_declaredRoutineMap (void) = default ;
 
   public: inline bool hasCurrentObject (void) const { return mIndex >= 0 ; }
 
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: inline void rewind (void) { mIndex = 0 ; }
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
 
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
+  public: class GGS_lu_33__32_ current_mRequiredBank (LOCATION_ARGS) const ;
 
-  public: class GGS_lstring current_mRoutineName (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mPage (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mRequiredBank (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mReturnedBank (LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ current_mReturnedBank (LOCATION_ARGS) const ;
+
   public: class GGS_bool current_mPreservesBank (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mIsNoReturn (LOCATION_ARGS) const ;
-  public: class GGS_midrange_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfRoutineLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_routineDefinitionList_2E_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <GGS_midrange_5F_routineDefinitionList_2E_element> mArray ;
+  public: class GGS_bool current_mIsNoReturn (LOCATION_ARGS) const ;
+
+  public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ current_mInstructionList (LOCATION_ARGS) const ;
+
+  public: class GGS_declaredRoutineMap_2E_element current (LOCATION_ARGS) const ;
+
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: DownEnumerator_midrange_5F_routineDefinitionList (const DownEnumerator_midrange_5F_routineDefinitionList &) = delete ;
-  private: DownEnumerator_midrange_5F_routineDefinitionList & operator = (const DownEnumerator_midrange_5F_routineDefinitionList &) = delete ;
+  private: DownEnumerator_declaredRoutineMap (const DownEnumerator_declaredRoutineMap &) = delete ;
+  private: DownEnumerator_declaredRoutineMap & operator = (const DownEnumerator_declaredRoutineMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-class UpEnumerator_midrange_5F_routineDefinitionList final {
-  public: UpEnumerator_midrange_5F_routineDefinitionList (const class GGS_midrange_5F_routineDefinitionList & inList)  ;
+class UpEnumerator_declaredRoutineMap final {
+  public: UpEnumerator_declaredRoutineMap (const class GGS_declaredRoutineMap & inMap)  ;
 
-  public: ~ UpEnumerator_midrange_5F_routineDefinitionList (void) = default ;
+  public: ~ UpEnumerator_declaredRoutineMap (void) = default ;
 
-  public: inline bool hasCurrentObject (void) const { return mIndex < mArray.count () ; }
+  public: inline bool hasCurrentObject (void) const { return mIndex < mInfoArray.count () ; }
 
   public: inline void gotoNextObject (void) { mIndex += 1 ; }
 
   public: inline void rewind (void) { mIndex = 0 ; }
 
-  public: inline uint32_t index (void) { return uint32_t (mIndex) ; }
-
-  public: class GGS_lstring current_mRoutineName (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mPage (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mRequiredBank (LOCATION_ARGS) const ;
-  public: class GGS_luint current_mReturnedBank (LOCATION_ARGS) const ;
+  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ current_mRequiredBank (LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ current_mReturnedBank (LOCATION_ARGS) const ;
   public: class GGS_bool current_mPreservesBank (LOCATION_ARGS) const ;
   public: class GGS_bool current_mIsNoReturn (LOCATION_ARGS) const ;
-  public: class GGS_midrange_5F_instructionList current_mInstructionList (LOCATION_ARGS) const ;
-  public: class GGS_location current_mEndOfRoutineLocation (LOCATION_ARGS) const ;
-//--- Current element access
-  public: class GGS_midrange_5F_routineDefinitionList_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ current_mInstructionList (LOCATION_ARGS) const ;
+  public: class GGS_declaredRoutineMap_2E_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <GGS_midrange_5F_routineDefinitionList_2E_element> mArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2E_element>> mInfoArray ;
   private: int32_t mIndex ;
 
-  private: UpEnumerator_midrange_5F_routineDefinitionList (const UpEnumerator_midrange_5F_routineDefinitionList &) = delete ;
-  private: UpEnumerator_midrange_5F_routineDefinitionList & operator = (const UpEnumerator_midrange_5F_routineDefinitionList &) = delete ;
+  private: UpEnumerator_declaredRoutineMap (const UpEnumerator_declaredRoutineMap &) = delete ;
+  private: UpEnumerator_declaredRoutineMap & operator = (const UpEnumerator_declaredRoutineMap &) = delete ;
 } ;
 
 //--------------------------------------------------------------------------------------------------
-// @midrange_routineDefinitionList list
-//--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_routineDefinitionList : public AC_GALGAS_root {
+class GGS_declaredRoutineMap final : public AC_GALGAS_root {
+
 //--- Private property
-  private: GenericArray <GGS_midrange_5F_routineDefinitionList_2E_element> mArray ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_declaredRoutineMap_2E_element>> mSharedRoot ;
 
 //--- Default constructor
-  public: GGS_midrange_5F_routineDefinitionList (void) ;
+  public: GGS_declaredRoutineMap (void) ;
 
-//--- Destructor
-  public: virtual ~ GGS_midrange_5F_routineDefinitionList (void) = default ;
+//--- Virtual destructor
+  public: virtual ~ GGS_declaredRoutineMap (void) ;
 
-//--- Copy
-  public: GGS_midrange_5F_routineDefinitionList (const GGS_midrange_5F_routineDefinitionList &) = default ;
-  public: GGS_midrange_5F_routineDefinitionList & operator = (const GGS_midrange_5F_routineDefinitionList &) = default ;
+//--- Handle copy
+  public: GGS_declaredRoutineMap (const GGS_declaredRoutineMap & inSource) ;
+  public: GGS_declaredRoutineMap & operator = (const GGS_declaredRoutineMap & inSource) ;
 
-//--- Is valid
-  public: inline bool isValid (void) const override { return mArray.isAllocated () ; }
+//--- Build
+  protected: void build (LOCATION_ARGS) ;
+
+//--- isValid
+  public: bool isValid (void) const override ;
 
 //--- Drop
-  public: inline virtual void drop (void) override { mArray.removeAll () ; }
+  public: void drop (void) override ;
 
 //--- Description
   public: virtual void description (String & ioString,
                                     const int32_t inIndentation) const override ;
 
+
+
+//--- performInsert
+  protected: void performInsert (const class GGS_declaredRoutineMap_2E_element & inElement,
+                                 const char * inInsertErrorMessage,
+                                 const char * inShadowErrorMessage,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
+
+//--- infoForKey
+  protected: const SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2E_element> infoForKey (const String & inKey) const ;
+
 //--- Count
-  public: inline uint32_t count (void) const { return uint32_t (mArray.count ()) ; }
- 
-//--- sortedElementArray
-  public : inline GenericArray <GGS_midrange_5F_routineDefinitionList_2E_element> sortedElementArray (void) const {
-    return mArray ;
-  }
+  public: int32_t count (void) const ;
 
-//--- subList
-  private: GGS_midrange_5F_routineDefinitionList subList (const int32_t inStart,
-                                                          const int32_t inLength,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const ;
+//--- sortedInfoArray
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2E_element>> sortedInfoArray (void) const ;
 
-
-//--- List constructor for graph
-  public: GGS_midrange_5F_routineDefinitionList (const CollectionElementArray & inSharedArray) ;
-
-//--- Element constructor
-  public: static void makeAttributesFromObjects (CollectionElement & outAttributes,
-                                                 const class GGS_lstring & in_mRoutineName,
-                                                 const class GGS_luint & in_mPage,
-                                                 const class GGS_luint & in_mRequiredBank,
-                                                 const class GGS_luint & in_mReturnedBank,
-                                                 const class GGS_bool & in_mPreservesBank,
-                                                 const class GGS_bool & in_mIsNoReturn,
-                                                 const class GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                 const class GGS_location & in_mEndOfRoutineLocation
-                                                 COMMA_LOCATION_ARGS) ;
+//--- findNearestKey
+  protected: void findNearestKey (const String & inKey,
+                                  GenericUniqueArray <String> & outNearestKeyArray) const ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_routineDefinitionList init (Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS_declaredRoutineMap init (Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
 //--------------------------------- GALGAS class functions
-  public: static class GGS_midrange_5F_routineDefinitionList class_func_listWithValue (const class GGS_lstring & inOperand0,
-                                                                                       const class GGS_luint & inOperand1,
-                                                                                       const class GGS_luint & inOperand2,
-                                                                                       const class GGS_luint & inOperand3,
-                                                                                       const class GGS_bool & inOperand4,
-                                                                                       const class GGS_bool & inOperand5,
-                                                                                       const class GGS_midrange_5F_instructionList & inOperand6,
-                                                                                       const class GGS_location & inOperand7
-                                                                                       COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with expression)
-  public: void plusAssignOperation (const GGS_midrange_5F_routineDefinitionList inOperand,
-                                    class Compiler * inCompiler
-                                    COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- += operator (with list of field expressions)
-  public: void addAssignOperation (const class GGS_lstring & inOperand0,
-                                   const class GGS_luint & inOperand1,
-                                   const class GGS_luint & inOperand2,
-                                   const class GGS_luint & inOperand3,
-                                   const class GGS_bool & inOperand4,
-                                   const class GGS_bool & inOperand5,
-                                   const class GGS_midrange_5F_instructionList & inOperand6,
-                                   const class GGS_location & inOperand7
-                                   COMMA_LOCATION_ARGS) ;
-
-//--------------------------------- ++= operator, collection value
-  public: void plusPlusAssignOperation (const GGS_midrange_5F_routineDefinitionList_2E_element & inOperand
-                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- + operator
-  public: GGS_midrange_5F_routineDefinitionList add_operation (const GGS_midrange_5F_routineDefinitionList & inOperand,
-                                                               Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) const ;
+  public: static class GGS_declaredRoutineMap class_func_mapWithMapToOverride (const class GGS_declaredRoutineMap & inOperand0
+                                                                               COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Setters
-  public: void setter_append (class GGS_lstring constinArgument0,
-                              class GGS_luint constinArgument1,
-                              class GGS_luint constinArgument2,
-                              class GGS_luint constinArgument3,
-                              class GGS_bool constinArgument4,
-                              class GGS_bool constinArgument5,
-                              class GGS_midrange_5F_instructionList constinArgument6,
-                              class GGS_location constinArgument7,
-                              Compiler * inCompiler
-                              COMMA_LOCATION_ARGS) ;
+  public: void setter_insertKey (class GGS_lstring constinArgument0,
+                                 class GGS_lu_33__32_ constinArgument1,
+                                 class GGS_lu_33__32_ constinArgument2,
+                                 class GGS_bool constinArgument3,
+                                 class GGS_bool constinArgument4,
+                                 class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument5,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) ;
 
-  public: void setter_insertAtIndex (class GGS_lstring constinArgument0,
-                                     class GGS_luint constinArgument1,
-                                     class GGS_luint constinArgument2,
-                                     class GGS_luint constinArgument3,
-                                     class GGS_bool constinArgument4,
-                                     class GGS_bool constinArgument5,
-                                     class GGS_midrange_5F_instructionList constinArgument6,
-                                     class GGS_location constinArgument7,
-                                     class GGS_uint constinArgument8,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
+  public: void setter_setMInstructionListForKey (class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument0,
+                                                 class GGS_string constinArgument1,
+                                                 Compiler * inCompiler
+                                                 COMMA_LOCATION_ARGS) ;
 
-  public: void setter_popFirst (class GGS_lstring & outArgument0,
-                                class GGS_luint & outArgument1,
-                                class GGS_luint & outArgument2,
-                                class GGS_luint & outArgument3,
-                                class GGS_bool & outArgument4,
-                                class GGS_bool & outArgument5,
-                                class GGS_midrange_5F_instructionList & outArgument6,
-                                class GGS_location & outArgument7,
-                                Compiler * inCompiler
-                                COMMA_LOCATION_ARGS) ;
+  public: void setter_setMIsNoReturnForKey (class GGS_bool constinArgument0,
+                                            class GGS_string constinArgument1,
+                                            Compiler * inCompiler
+                                            COMMA_LOCATION_ARGS) ;
 
-  public: void setter_popLast (class GGS_lstring & outArgument0,
-                               class GGS_luint & outArgument1,
-                               class GGS_luint & outArgument2,
-                               class GGS_luint & outArgument3,
-                               class GGS_bool & outArgument4,
-                               class GGS_bool & outArgument5,
-                               class GGS_midrange_5F_instructionList & outArgument6,
-                               class GGS_location & outArgument7,
-                               Compiler * inCompiler
-                               COMMA_LOCATION_ARGS) ;
-
-  public: void setter_removeAtIndex (class GGS_lstring & outArgument0,
-                                     class GGS_luint & outArgument1,
-                                     class GGS_luint & outArgument2,
-                                     class GGS_luint & outArgument3,
-                                     class GGS_bool & outArgument4,
-                                     class GGS_bool & outArgument5,
-                                     class GGS_midrange_5F_instructionList & outArgument6,
-                                     class GGS_location & outArgument7,
-                                     class GGS_uint constinArgument8,
-                                     Compiler * inCompiler
-                                     COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMEndOfRoutineLocationAtIndex (class GGS_location constinArgument0,
-                                                       class GGS_uint constinArgument1,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMInstructionListAtIndex (class GGS_midrange_5F_instructionList constinArgument0,
-                                                  class GGS_uint constinArgument1,
-                                                  Compiler * inCompiler
-                                                  COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMIsNoReturnAtIndex (class GGS_bool constinArgument0,
-                                             class GGS_uint constinArgument1,
-                                             Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMPageAtIndex (class GGS_luint constinArgument0,
-                                       class GGS_uint constinArgument1,
-                                       Compiler * inCompiler
-                                       COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMPreservesBankAtIndex (class GGS_bool constinArgument0,
-                                                class GGS_uint constinArgument1,
-                                                Compiler * inCompiler
-                                                COMMA_LOCATION_ARGS) ;
-
-  public: void setter_setMRequiredBankAtIndex (class GGS_luint constinArgument0,
-                                               class GGS_uint constinArgument1,
+  public: void setter_setMPreservesBankForKey (class GGS_bool constinArgument0,
+                                               class GGS_string constinArgument1,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMReturnedBankAtIndex (class GGS_luint constinArgument0,
-                                               class GGS_uint constinArgument1,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) ;
+  public: void setter_setMRequiredBankForKey (class GGS_lu_33__32_ constinArgument0,
+                                              class GGS_string constinArgument1,
+                                              Compiler * inCompiler
+                                              COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMRoutineNameAtIndex (class GGS_lstring constinArgument0,
-                                              class GGS_uint constinArgument1,
+  public: void setter_setMReturnedBankForKey (class GGS_lu_33__32_ constinArgument0,
+                                              class GGS_string constinArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
-  public: void method_first (class GGS_lstring & outArgument0,
-                             class GGS_luint & outArgument1,
-                             class GGS_luint & outArgument2,
-                             class GGS_luint & outArgument3,
-                             class GGS_bool & outArgument4,
-                             class GGS_bool & outArgument5,
-                             class GGS_midrange_5F_instructionList & outArgument6,
-                             class GGS_location & outArgument7,
-                             Compiler * inCompiler
-                             COMMA_LOCATION_ARGS) const ;
-
-  public: void method_last (class GGS_lstring & outArgument0,
-                            class GGS_luint & outArgument1,
-                            class GGS_luint & outArgument2,
-                            class GGS_luint & outArgument3,
-                            class GGS_bool & outArgument4,
-                            class GGS_bool & outArgument5,
-                            class GGS_midrange_5F_instructionList & outArgument6,
-                            class GGS_location & outArgument7,
-                            Compiler * inCompiler
-                            COMMA_LOCATION_ARGS) const ;
+  public: void method_searchKey (class GGS_lstring constinArgument0,
+                                 class GGS_lu_33__32_ & outArgument1,
+                                 class GGS_lu_33__32_ & outArgument2,
+                                 class GGS_bool & outArgument3,
+                                 class GGS_bool & outArgument4,
+                                 class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument5,
+                                 Compiler * inCompiler
+                                 COMMA_LOCATION_ARGS) const ;
 
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_uint getter_count (LOCATION_ARGS) const ;
+  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+                                          COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_mEndOfRoutineLocationAtIndex (const class GGS_uint & constinOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
+  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_midrange_5F_instructionList getter_mInstructionListAtIndex (const class GGS_uint & constinOperand0,
-                                                                                Compiler * inCompiler
-                                                                                COMMA_LOCATION_ARGS) const ;
+  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
+                                               const class GGS_u_33__32_ & constinOperand1
+                                               COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_mIsNoReturnAtIndex (const class GGS_uint & constinOperand0,
+  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) const ;
+
+  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
+
+  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_luint getter_mPageAtIndex (const class GGS_uint & constinOperand0,
-                                               Compiler * inCompiler
-                                               COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ getter_mInstructionListForKey (const class GGS_string & constinOperand0,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_mPreservesBankAtIndex (const class GGS_uint & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
+  public: class GGS_bool getter_mIsNoReturnForKey (const class GGS_string & constinOperand0,
+                                                   Compiler * inCompiler
+                                                   COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_luint getter_mRequiredBankAtIndex (const class GGS_uint & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
+  public: class GGS_bool getter_mPreservesBankForKey (const class GGS_string & constinOperand0,
+                                                      Compiler * inCompiler
+                                                      COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_luint getter_mReturnedBankAtIndex (const class GGS_uint & constinOperand0,
-                                                       Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ getter_mRequiredBankForKey (const class GGS_string & constinOperand0,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_lstring getter_mRoutineNameAtIndex (const class GGS_uint & constinOperand0,
-                                                        Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
+  public: class GGS_lu_33__32_ getter_mReturnedBankForKey (const class GGS_string & constinOperand0,
+                                                           Compiler * inCompiler
+                                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_range getter_range (LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_routineDefinitionList getter_subListFromIndex (const class GGS_uint & constinOperand0,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_routineDefinitionList getter_subListToIndex (const class GGS_uint & constinOperand0,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_midrange_5F_routineDefinitionList getter_subListWithRange (const class GGS_range & constinOperand0,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_LOCATION_ARGS) const ;
+  public: class GGS_declaredRoutineMap getter_overriddenMap (Compiler * inCompiler
+                                                             COMMA_LOCATION_ARGS) const ;
 
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+  public: class GGS_declaredRoutineMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+                                                                          Compiler * inCompiler
+                                                                          COMMA_LOCATION_ARGS) const ;
+
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
   public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
-  friend class UpEnumerator_midrange_5F_routineDefinitionList ;
-  friend class DownEnumerator_midrange_5F_routineDefinitionList ;
+  friend class UpEnumerator_declaredRoutineMap ;
+  friend class DownEnumerator_declaredRoutineMap ;
 
 } ;
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_routineDefinitionList ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_declaredRoutineMap ;
 
 //--------------------------------------------------------------------------------------------------
-// Phase 1: @midrange_5F_routineDefinitionList_2E_element struct
+// Phase 1: @declaredRoutineMap.element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_midrange_5F_routineDefinitionList_2E_element : public AC_GALGAS_root {
+class GGS_declaredRoutineMap_2E_element final : public AC_GALGAS_root {
 //--------------------------------- Properties
-  public: GGS_lstring mProperty_mRoutineName ;
-  public: inline GGS_lstring readProperty_mRoutineName (void) const {
-    return mProperty_mRoutineName ;
+  public: GGS_lstring mProperty_lkey ;
+  public: inline GGS_lstring readProperty_lkey (void) const {
+    return mProperty_lkey ;
   }
 
-  public: GGS_luint mProperty_mPage ;
-  public: inline GGS_luint readProperty_mPage (void) const {
-    return mProperty_mPage ;
-  }
-
-  public: GGS_luint mProperty_mRequiredBank ;
-  public: inline GGS_luint readProperty_mRequiredBank (void) const {
+  public: GGS_lu_33__32_ mProperty_mRequiredBank ;
+  public: inline GGS_lu_33__32_ readProperty_mRequiredBank (void) const {
     return mProperty_mRequiredBank ;
   }
 
-  public: GGS_luint mProperty_mReturnedBank ;
-  public: inline GGS_luint readProperty_mReturnedBank (void) const {
+  public: GGS_lu_33__32_ mProperty_mReturnedBank ;
+  public: inline GGS_lu_33__32_ readProperty_mReturnedBank (void) const {
     return mProperty_mReturnedBank ;
   }
 
@@ -8756,14 +3132,9 @@ class GGS_midrange_5F_routineDefinitionList_2E_element : public AC_GALGAS_root {
     return mProperty_mIsNoReturn ;
   }
 
-  public: GGS_midrange_5F_instructionList mProperty_mInstructionList ;
-  public: inline GGS_midrange_5F_instructionList readProperty_mInstructionList (void) const {
+  public: GGS__5B_pic_31__38_PiccoloInstruction_5D_ mProperty_mInstructionList ;
+  public: inline GGS__5B_pic_31__38_PiccoloInstruction_5D_ readProperty_mInstructionList (void) const {
     return mProperty_mInstructionList ;
-  }
-
-  public: GGS_location mProperty_mEndOfRoutineLocation ;
-  public: inline GGS_location readProperty_mEndOfRoutineLocation (void) const {
-    return mProperty_mEndOfRoutineLocation ;
   }
 
 //--------------------------------- Accessors
@@ -8771,22 +3142,18 @@ class GGS_midrange_5F_routineDefinitionList_2E_element : public AC_GALGAS_root {
   public: VIRTUAL_IN_DEBUG void drop (void) override ;
 
 //--------------------------------- Default constructor
-  public: GGS_midrange_5F_routineDefinitionList_2E_element (void) ;
+  public: GGS_declaredRoutineMap_2E_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setMRoutineName (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mRoutineName = inValue ;
+  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+    mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMPage (const GGS_luint & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mPage = inValue ;
-  }
-
-  public: inline void setter_setMRequiredBank (const GGS_luint & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMRequiredBank (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mRequiredBank = inValue ;
   }
 
-  public: inline void setter_setMReturnedBank (const GGS_luint & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMReturnedBank (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mReturnedBank = inValue ;
   }
 
@@ -8798,46 +3165,38 @@ class GGS_midrange_5F_routineDefinitionList_2E_element : public AC_GALGAS_root {
     mProperty_mIsNoReturn = inValue ;
   }
 
-  public: inline void setter_setMInstructionList (const GGS_midrange_5F_instructionList & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMInstructionList (const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mInstructionList = inValue ;
-  }
-
-  public: inline void setter_setMEndOfRoutineLocation (const GGS_location & inValue COMMA_UNUSED_LOCATION_ARGS) {
-    mProperty_mEndOfRoutineLocation = inValue ;
   }
 
 //--------------------------------- Set initialized properties
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_midrange_5F_routineDefinitionList_2E_element (const GGS_lstring & in_mRoutineName,
-                                                            const GGS_luint & in_mPage,
-                                                            const GGS_luint & in_mRequiredBank,
-                                                            const GGS_luint & in_mReturnedBank,
-                                                            const GGS_bool & in_mPreservesBank,
-                                                            const GGS_bool & in_mIsNoReturn,
-                                                            const GGS_midrange_5F_instructionList & in_mInstructionList,
-                                                            const GGS_location & in_mEndOfRoutineLocation) ;
+  public: GGS_declaredRoutineMap_2E_element (const GGS_lstring & in_lkey,
+                                             const GGS_lu_33__32_ & in_mRequiredBank,
+                                             const GGS_lu_33__32_ & in_mReturnedBank,
+                                             const GGS_bool & in_mPreservesBank,
+                                             const GGS_bool & in_mIsNoReturn,
+                                             const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_midrange_5F_routineDefinitionList_2E_element (const GGS_midrange_5F_routineDefinitionList_2E_element & inSource) ;
+  public: GGS_declaredRoutineMap_2E_element (const GGS_declaredRoutineMap_2E_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_midrange_5F_routineDefinitionList_2E_element & operator = (const GGS_midrange_5F_routineDefinitionList_2E_element & inSource) ;
+  public: GGS_declaredRoutineMap_2E_element & operator = (const GGS_declaredRoutineMap_2E_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_midrange_5F_routineDefinitionList_2E_element init_21__21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                                        const class GGS_luint & inOperand1,
-                                                                                                        const class GGS_luint & inOperand2,
-                                                                                                        const class GGS_luint & inOperand3,
-                                                                                                        const class GGS_bool & inOperand4,
-                                                                                                        const class GGS_bool & inOperand5,
-                                                                                                        const class GGS_midrange_5F_instructionList & inOperand6,
-                                                                                                        const class GGS_location & inOperand7,
-                                                                                                        Compiler * inCompiler
-                                                                                                        COMMA_LOCATION_ARGS) ;
+  public: static GGS_declaredRoutineMap_2E_element init_21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
+                                                                                 const class GGS_lu_33__32_ & inOperand1,
+                                                                                 const class GGS_lu_33__32_ & inOperand2,
+                                                                                 const class GGS_bool & inOperand3,
+                                                                                 const class GGS_bool & inOperand4,
+                                                                                 const class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inOperand5,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_LOCATION_ARGS) ;
 //--------------------------------- Implementation of func 'description'
   public: void description (String & ioString,
                             const int32_t inIndentation) const override ;
@@ -8849,7 +3208,10 @@ class GGS_midrange_5F_routineDefinitionList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------- Getters
 
-//--------------------------------- Read subscripts
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
 
 
 //--------------------------------- Introspection
@@ -8859,5 +3221,1067 @@ class GGS_midrange_5F_routineDefinitionList_2E_element : public AC_GALGAS_root {
 
 //--------------------------------------------------------------------------------------------------
 
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_routineDefinitionList_2E_element ;
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_declaredRoutineMap_2E_element ;
+
+//--------------------------------------------------------------------------------------------------
+// Phase 1: declaredRoutineMap.element? optional
+//--------------------------------------------------------------------------------------------------
+
+class GGS_declaredRoutineMap_2E_element_3F_ : public AC_GALGAS_root {
+//--------------------------------- Private property
+  private: GGS_declaredRoutineMap_2E_element mValue ;
+  private: OptionalState mState ;
+
+//--------------------------------- Default constructor
+  public: GGS_declaredRoutineMap_2E_element_3F_ (void) ;
+
+//--------------------------------- Constructor from unwrapped type
+  public: GGS_declaredRoutineMap_2E_element_3F_ (const GGS_declaredRoutineMap_2E_element & inSource) ;
+
+//--------------------------------- nil initializer
+  public: static GGS_declaredRoutineMap_2E_element_3F_ init_nil (void) ;
+
+  public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
+
+  public: bool isValuated (void) const ;
+  public: inline GGS_declaredRoutineMap_2E_element unwrappedValue (void) const {
+    return mValue ;
+  }
+
+//--------------------------------- GALGAS read only properties
+  public: inline GGS_bool readProperty_isNil (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  }
+
+  public: inline GGS_bool readProperty_isSome (void) const {
+    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  }
+
+  
+//--- Methods that every type should implement
+  public: virtual bool isValid (void) const override ;
+  
+  public: virtual void drop (void) override ;
+
+  public: virtual void description (String & ioString,
+                                    const int32_t inIndentation) const override ;
+
+//-- Start of type generic part
+
+//--------------------------------- Initializers
+
+//--------------------------------- Setters
+
+//--------------------------------- Instance Methods
+//--------------------------------- Class Methods
+
+//--------------------------------- Getters
+
+//--------------------------------- Read subcripts
+
+
+//--------------------------------- Write subcripts
+
+
+//--------------------------------- Introspection
+  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
+
+} ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_declaredRoutineMap_2E_element_3F_ ;
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @pic18PiccoloInstruction.performInlining
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_performInlining (class cPtr_pic_31__38_PiccoloInstruction * inObject,
+                                          const class GGS_stringset constin__5F_inInlinedRoutineSet,
+                                          const class GGS_declaredRoutineMap constin__5F_inDeclaredRoutineMap,
+                                          const class GGS_stringset constin__5F_inCurrentlyInlinedRoutineSet,
+                                          class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & io_ioInstructionList,
+                                          Compiler * inCompiler
+                                          COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+// Filewrapper embeddedDevices
+//--------------------------------------------------------------------------------------------------
+
+extern const char * gWrapperFileContent_288_embeddedDevices ;
+extern const char * gWrapperFileContent_117_embeddedDevices ;
+extern const char * gWrapperFileContent_273_embeddedDevices ;
+extern const char * gWrapperFileContent_127_embeddedDevices ;
+extern const char * gWrapperFileContent_445_embeddedDevices ;
+extern const char * gWrapperFileContent_74_embeddedDevices ;
+extern const char * gWrapperFileContent_79_embeddedDevices ;
+extern const char * gWrapperFileContent_381_embeddedDevices ;
+extern const char * gWrapperFileContent_411_embeddedDevices ;
+extern const char * gWrapperFileContent_458_embeddedDevices ;
+extern const char * gWrapperFileContent_367_embeddedDevices ;
+extern const char * gWrapperFileContent_449_embeddedDevices ;
+extern const char * gWrapperFileContent_164_embeddedDevices ;
+extern const char * gWrapperFileContent_328_embeddedDevices ;
+extern const char * gWrapperFileContent_125_embeddedDevices ;
+extern const char * gWrapperFileContent_210_embeddedDevices ;
+extern const char * gWrapperFileContent_59_embeddedDevices ;
+extern const char * gWrapperFileContent_103_embeddedDevices ;
+extern const char * gWrapperFileContent_321_embeddedDevices ;
+extern const char * gWrapperFileContent_415_embeddedDevices ;
+extern const char * gWrapperFileContent_280_embeddedDevices ;
+extern const char * gWrapperFileContent_5_embeddedDevices ;
+extern const char * gWrapperFileContent_283_embeddedDevices ;
+extern const char * gWrapperFileContent_208_embeddedDevices ;
+extern const char * gWrapperFileContent_428_embeddedDevices ;
+extern const char * gWrapperFileContent_358_embeddedDevices ;
+extern const char * gWrapperFileContent_216_embeddedDevices ;
+extern const char * gWrapperFileContent_231_embeddedDevices ;
+extern const char * gWrapperFileContent_440_embeddedDevices ;
+extern const char * gWrapperFileContent_146_embeddedDevices ;
+extern const char * gWrapperFileContent_351_embeddedDevices ;
+extern const char * gWrapperFileContent_112_embeddedDevices ;
+extern const char * gWrapperFileContent_54_embeddedDevices ;
+extern const char * gWrapperFileContent_319_embeddedDevices ;
+extern const char * gWrapperFileContent_202_embeddedDevices ;
+extern const char * gWrapperFileContent_377_embeddedDevices ;
+extern const char * gWrapperFileContent_384_embeddedDevices ;
+extern const char * gWrapperFileContent_471_embeddedDevices ;
+extern const char * gWrapperFileContent_179_embeddedDevices ;
+extern const char * gWrapperFileContent_284_embeddedDevices ;
+extern const char * gWrapperFileContent_461_embeddedDevices ;
+extern const char * gWrapperFileContent_406_embeddedDevices ;
+extern const char * gWrapperFileContent_37_embeddedDevices ;
+extern const char * gWrapperFileContent_100_embeddedDevices ;
+extern const char * gWrapperFileContent_472_embeddedDevices ;
+extern const char * gWrapperFileContent_383_embeddedDevices ;
+extern const char * gWrapperFileContent_227_embeddedDevices ;
+extern const char * gWrapperFileContent_234_embeddedDevices ;
+extern const char * gWrapperFileContent_282_embeddedDevices ;
+extern const char * gWrapperFileContent_118_embeddedDevices ;
+extern const char * gWrapperFileContent_309_embeddedDevices ;
+extern const char * gWrapperFileContent_16_embeddedDevices ;
+extern const char * gWrapperFileContent_62_embeddedDevices ;
+extern const char * gWrapperFileContent_42_embeddedDevices ;
+extern const char * gWrapperFileContent_136_embeddedDevices ;
+extern const char * gWrapperFileContent_29_embeddedDevices ;
+extern const char * gWrapperFileContent_262_embeddedDevices ;
+extern const char * gWrapperFileContent_1_embeddedDevices ;
+extern const char * gWrapperFileContent_96_embeddedDevices ;
+extern const char * gWrapperFileContent_15_embeddedDevices ;
+extern const char * gWrapperFileContent_334_embeddedDevices ;
+extern const char * gWrapperFileContent_464_embeddedDevices ;
+extern const char * gWrapperFileContent_159_embeddedDevices ;
+extern const char * gWrapperFileContent_341_embeddedDevices ;
+extern const char * gWrapperFileContent_143_embeddedDevices ;
+extern const char * gWrapperFileContent_356_embeddedDevices ;
+extern const char * gWrapperFileContent_261_embeddedDevices ;
+extern const char * gWrapperFileContent_339_embeddedDevices ;
+extern const char * gWrapperFileContent_246_embeddedDevices ;
+extern const char * gWrapperFileContent_196_embeddedDevices ;
+extern const char * gWrapperFileContent_245_embeddedDevices ;
+extern const char * gWrapperFileContent_124_embeddedDevices ;
+extern const char * gWrapperFileContent_218_embeddedDevices ;
+extern const char * gWrapperFileContent_114_embeddedDevices ;
+extern const char * gWrapperFileContent_390_embeddedDevices ;
+extern const char * gWrapperFileContent_181_embeddedDevices ;
+extern const char * gWrapperFileContent_150_embeddedDevices ;
+extern const char * gWrapperFileContent_266_embeddedDevices ;
+extern const char * gWrapperFileContent_305_embeddedDevices ;
+extern const char * gWrapperFileContent_174_embeddedDevices ;
+extern const char * gWrapperFileContent_226_embeddedDevices ;
+extern const char * gWrapperFileContent_281_embeddedDevices ;
+extern const char * gWrapperFileContent_120_embeddedDevices ;
+extern const char * gWrapperFileContent_203_embeddedDevices ;
+extern const char * gWrapperFileContent_253_embeddedDevices ;
+extern const char * gWrapperFileContent_350_embeddedDevices ;
+extern const char * gWrapperFileContent_142_embeddedDevices ;
+extern const char * gWrapperFileContent_194_embeddedDevices ;
+extern const char * gWrapperFileContent_248_embeddedDevices ;
+extern const char * gWrapperFileContent_336_embeddedDevices ;
+extern const char * gWrapperFileContent_263_embeddedDevices ;
+extern const char * gWrapperFileContent_340_embeddedDevices ;
+extern const char * gWrapperFileContent_152_embeddedDevices ;
+extern const char * gWrapperFileContent_361_embeddedDevices ;
+extern const char * gWrapperFileContent_357_embeddedDevices ;
+extern const char * gWrapperFileContent_168_embeddedDevices ;
+extern const char * gWrapperFileContent_375_embeddedDevices ;
+extern const char * gWrapperFileContent_451_embeddedDevices ;
+extern const char * gWrapperFileContent_364_embeddedDevices ;
+extern const char * gWrapperFileContent_66_embeddedDevices ;
+extern const char * gWrapperFileContent_444_embeddedDevices ;
+extern const char * gWrapperFileContent_417_embeddedDevices ;
+extern const char * gWrapperFileContent_161_embeddedDevices ;
+extern const char * gWrapperFileContent_55_embeddedDevices ;
+extern const char * gWrapperFileContent_332_embeddedDevices ;
+extern const char * gWrapperFileContent_258_embeddedDevices ;
+extern const char * gWrapperFileContent_175_embeddedDevices ;
+extern const char * gWrapperFileContent_171_embeddedDevices ;
+extern const char * gWrapperFileContent_274_embeddedDevices ;
+extern const char * gWrapperFileContent_318_embeddedDevices ;
+extern const char * gWrapperFileContent_72_embeddedDevices ;
+extern const char * gWrapperFileContent_2_embeddedDevices ;
+extern const char * gWrapperFileContent_211_embeddedDevices ;
+extern const char * gWrapperFileContent_396_embeddedDevices ;
+extern const char * gWrapperFileContent_424_embeddedDevices ;
+extern const char * gWrapperFileContent_267_embeddedDevices ;
+extern const char * gWrapperFileContent_109_embeddedDevices ;
+extern const char * gWrapperFileContent_277_embeddedDevices ;
+extern const char * gWrapperFileContent_80_embeddedDevices ;
+extern const char * gWrapperFileContent_235_embeddedDevices ;
+extern const char * gWrapperFileContent_312_embeddedDevices ;
+extern const char * gWrapperFileContent_177_embeddedDevices ;
+extern const char * gWrapperFileContent_78_embeddedDevices ;
+extern const char * gWrapperFileContent_410_embeddedDevices ;
+extern const char * gWrapperFileContent_430_embeddedDevices ;
+extern const char * gWrapperFileContent_232_embeddedDevices ;
+extern const char * gWrapperFileContent_87_embeddedDevices ;
+extern const char * gWrapperFileContent_354_embeddedDevices ;
+extern const char * gWrapperFileContent_141_embeddedDevices ;
+extern const char * gWrapperFileContent_230_embeddedDevices ;
+extern const char * gWrapperFileContent_275_embeddedDevices ;
+extern const char * gWrapperFileContent_128_embeddedDevices ;
+extern const char * gWrapperFileContent_388_embeddedDevices ;
+extern const char * gWrapperFileContent_101_embeddedDevices ;
+extern const char * gWrapperFileContent_126_embeddedDevices ;
+extern const char * gWrapperFileContent_450_embeddedDevices ;
+extern const char * gWrapperFileContent_204_embeddedDevices ;
+extern const char * gWrapperFileContent_343_embeddedDevices ;
+extern const char * gWrapperFileContent_157_embeddedDevices ;
+extern const char * gWrapperFileContent_170_embeddedDevices ;
+extern const char * gWrapperFileContent_353_embeddedDevices ;
+extern const char * gWrapperFileContent_140_embeddedDevices ;
+extern const char * gWrapperFileContent_293_embeddedDevices ;
+extern const char * gWrapperFileContent_192_embeddedDevices ;
+extern const char * gWrapperFileContent_303_embeddedDevices ;
+extern const char * gWrapperFileContent_224_embeddedDevices ;
+extern const char * gWrapperFileContent_222_embeddedDevices ;
+extern const char * gWrapperFileContent_22_embeddedDevices ;
+extern const char * gWrapperFileContent_285_embeddedDevices ;
+extern const char * gWrapperFileContent_81_embeddedDevices ;
+extern const char * gWrapperFileContent_459_embeddedDevices ;
+extern const char * gWrapperFileContent_291_embeddedDevices ;
+extern const char * gWrapperFileContent_213_embeddedDevices ;
+extern const char * gWrapperFileContent_237_embeddedDevices ;
+extern const char * gWrapperFileContent_348_embeddedDevices ;
+extern const char * gWrapperFileContent_18_embeddedDevices ;
+extern const char * gWrapperFileContent_256_embeddedDevices ;
+extern const char * gWrapperFileContent_32_embeddedDevices ;
+extern const char * gWrapperFileContent_469_embeddedDevices ;
+extern const char * gWrapperFileContent_374_embeddedDevices ;
+extern const char * gWrapperFileContent_58_embeddedDevices ;
+extern const char * gWrapperFileContent_344_embeddedDevices ;
+extern const char * gWrapperFileContent_48_embeddedDevices ;
+extern const char * gWrapperFileContent_302_embeddedDevices ;
+extern const char * gWrapperFileContent_368_embeddedDevices ;
+extern const char * gWrapperFileContent_394_embeddedDevices ;
+extern const char * gWrapperFileContent_67_embeddedDevices ;
+extern const char * gWrapperFileContent_436_embeddedDevices ;
+extern const char * gWrapperFileContent_33_embeddedDevices ;
+extern const char * gWrapperFileContent_398_embeddedDevices ;
+extern const char * gWrapperFileContent_94_embeddedDevices ;
+extern const char * gWrapperFileContent_3_embeddedDevices ;
+extern const char * gWrapperFileContent_422_embeddedDevices ;
+extern const char * gWrapperFileContent_71_embeddedDevices ;
+extern const char * gWrapperFileContent_193_embeddedDevices ;
+extern const char * gWrapperFileContent_138_embeddedDevices ;
+extern const char * gWrapperFileContent_264_embeddedDevices ;
+extern const char * gWrapperFileContent_172_embeddedDevices ;
+extern const char * gWrapperFileContent_441_embeddedDevices ;
+extern const char * gWrapperFileContent_173_embeddedDevices ;
+extern const char * gWrapperFileContent_311_embeddedDevices ;
+extern const char * gWrapperFileContent_233_embeddedDevices ;
+extern const char * gWrapperFileContent_43_embeddedDevices ;
+extern const char * gWrapperFileContent_135_embeddedDevices ;
+extern const char * gWrapperFileContent_360_embeddedDevices ;
+extern const char * gWrapperFileContent_251_embeddedDevices ;
+extern const char * gWrapperFileContent_160_embeddedDevices ;
+extern const char * gWrapperFileContent_331_embeddedDevices ;
+extern const char * gWrapperFileContent_349_embeddedDevices ;
+extern const char * gWrapperFileContent_238_embeddedDevices ;
+extern const char * gWrapperFileContent_426_embeddedDevices ;
+extern const char * gWrapperFileContent_407_embeddedDevices ;
+extern const char * gWrapperFileContent_115_embeddedDevices ;
+extern const char * gWrapperFileContent_191_embeddedDevices ;
+extern const char * gWrapperFileContent_97_embeddedDevices ;
+extern const char * gWrapperFileContent_38_embeddedDevices ;
+extern const char * gWrapperFileContent_287_embeddedDevices ;
+extern const char * gWrapperFileContent_301_embeddedDevices ;
+extern const char * gWrapperFileContent_470_embeddedDevices ;
+extern const char * gWrapperFileContent_373_embeddedDevices ;
+extern const char * gWrapperFileContent_379_embeddedDevices ;
+extern const char * gWrapperFileContent_27_embeddedDevices ;
+extern const char * gWrapperFileContent_423_embeddedDevices ;
+extern const char * gWrapperFileContent_52_embeddedDevices ;
+extern const char * gWrapperFileContent_463_embeddedDevices ;
+extern const char * gWrapperFileContent_84_embeddedDevices ;
+extern const char * gWrapperFileContent_123_embeddedDevices ;
+extern const char * gWrapperFileContent_304_embeddedDevices ;
+extern const char * gWrapperFileContent_70_embeddedDevices ;
+extern const char * gWrapperFileContent_363_embeddedDevices ;
+extern const char * gWrapperFileContent_465_embeddedDevices ;
+extern const char * gWrapperFileContent_320_embeddedDevices ;
+extern const char * gWrapperFileContent_201_embeddedDevices ;
+extern const char * gWrapperFileContent_165_embeddedDevices ;
+extern const char * gWrapperFileContent_386_embeddedDevices ;
+extern const char * gWrapperFileContent_26_embeddedDevices ;
+extern const char * gWrapperFileContent_50_embeddedDevices ;
+extern const char * gWrapperFileContent_371_embeddedDevices ;
+extern const char * gWrapperFileContent_178_embeddedDevices ;
+extern const char * gWrapperFileContent_4_embeddedDevices ;
+extern const char * gWrapperFileContent_432_embeddedDevices ;
+extern const char * gWrapperFileContent_308_embeddedDevices ;
+extern const char * gWrapperFileContent_333_embeddedDevices ;
+extern const char * gWrapperFileContent_189_embeddedDevices ;
+extern const char * gWrapperFileContent_198_embeddedDevices ;
+extern const char * gWrapperFileContent_241_embeddedDevices ;
+extern const char * gWrapperFileContent_73_embeddedDevices ;
+extern const char * gWrapperFileContent_116_embeddedDevices ;
+extern const char * gWrapperFileContent_286_embeddedDevices ;
+extern const char * gWrapperFileContent_147_embeddedDevices ;
+extern const char * gWrapperFileContent_88_embeddedDevices ;
+extern const char * gWrapperFileContent_416_embeddedDevices ;
+extern const char * gWrapperFileContent_454_embeddedDevices ;
+extern const char * gWrapperFileContent_209_embeddedDevices ;
+extern const char * gWrapperFileContent_119_embeddedDevices ;
+extern const char * gWrapperFileContent_268_embeddedDevices ;
+extern const char * gWrapperFileContent_13_embeddedDevices ;
+extern const char * gWrapperFileContent_188_embeddedDevices ;
+extern const char * gWrapperFileContent_144_embeddedDevices ;
+extern const char * gWrapperFileContent_265_embeddedDevices ;
+extern const char * gWrapperFileContent_21_embeddedDevices ;
+extern const char * gWrapperFileContent_439_embeddedDevices ;
+extern const char * gWrapperFileContent_51_embeddedDevices ;
+extern const char * gWrapperFileContent_382_embeddedDevices ;
+extern const char * gWrapperFileContent_229_embeddedDevices ;
+extern const char * gWrapperFileContent_19_embeddedDevices ;
+extern const char * gWrapperFileContent_402_embeddedDevices ;
+extern const char * gWrapperFileContent_40_embeddedDevices ;
+extern const char * gWrapperFileContent_206_embeddedDevices ;
+extern const char * gWrapperFileContent_279_embeddedDevices ;
+extern const char * gWrapperFileContent_404_embeddedDevices ;
+extern const char * gWrapperFileContent_300_embeddedDevices ;
+extern const char * gWrapperFileContent_228_embeddedDevices ;
+extern const char * gWrapperFileContent_113_embeddedDevices ;
+extern const char * gWrapperFileContent_44_embeddedDevices ;
+extern const char * gWrapperFileContent_366_embeddedDevices ;
+extern const char * gWrapperFileContent_323_embeddedDevices ;
+extern const char * gWrapperFileContent_292_embeddedDevices ;
+extern const char * gWrapperFileContent_403_embeddedDevices ;
+extern const char * gWrapperFileContent_9_embeddedDevices ;
+extern const char * gWrapperFileContent_297_embeddedDevices ;
+extern const char * gWrapperFileContent_260_embeddedDevices ;
+extern const char * gWrapperFileContent_392_embeddedDevices ;
+extern const char * gWrapperFileContent_443_embeddedDevices ;
+extern const char * gWrapperFileContent_7_embeddedDevices ;
+extern const char * gWrapperFileContent_254_embeddedDevices ;
+extern const char * gWrapperFileContent_187_embeddedDevices ;
+extern const char * gWrapperFileContent_166_embeddedDevices ;
+extern const char * gWrapperFileContent_419_embeddedDevices ;
+extern const char * gWrapperFileContent_8_embeddedDevices ;
+extern const char * gWrapperFileContent_466_embeddedDevices ;
+extern const char * gWrapperFileContent_276_embeddedDevices ;
+extern const char * gWrapperFileContent_338_embeddedDevices ;
+extern const char * gWrapperFileContent_249_embeddedDevices ;
+extern const char * gWrapperFileContent_180_embeddedDevices ;
+extern const char * gWrapperFileContent_370_embeddedDevices ;
+extern const char * gWrapperFileContent_307_embeddedDevices ;
+extern const char * gWrapperFileContent_105_embeddedDevices ;
+extern const char * gWrapperFileContent_6_embeddedDevices ;
+extern const char * gWrapperFileContent_447_embeddedDevices ;
+extern const char * gWrapperFileContent_385_embeddedDevices ;
+extern const char * gWrapperFileContent_47_embeddedDevices ;
+extern const char * gWrapperFileContent_448_embeddedDevices ;
+extern const char * gWrapperFileContent_108_embeddedDevices ;
+extern const char * gWrapperFileContent_83_embeddedDevices ;
+extern const char * gWrapperFileContent_442_embeddedDevices ;
+extern const char * gWrapperFileContent_295_embeddedDevices ;
+extern const char * gWrapperFileContent_225_embeddedDevices ;
+extern const char * gWrapperFileContent_322_embeddedDevices ;
+extern const char * gWrapperFileContent_393_embeddedDevices ;
+extern const char * gWrapperFileContent_425_embeddedDevices ;
+extern const char * gWrapperFileContent_85_embeddedDevices ;
+extern const char * gWrapperFileContent_298_embeddedDevices ;
+extern const char * gWrapperFileContent_362_embeddedDevices ;
+extern const char * gWrapperFileContent_453_embeddedDevices ;
+extern const char * gWrapperFileContent_399_embeddedDevices ;
+extern const char * gWrapperFileContent_315_embeddedDevices ;
+extern const char * gWrapperFileContent_130_embeddedDevices ;
+extern const char * gWrapperFileContent_133_embeddedDevices ;
+extern const char * gWrapperFileContent_359_embeddedDevices ;
+extern const char * gWrapperFileContent_24_embeddedDevices ;
+extern const char * gWrapperFileContent_219_embeddedDevices ;
+extern const char * gWrapperFileContent_306_embeddedDevices ;
+extern const char * gWrapperFileContent_197_embeddedDevices ;
+extern const char * gWrapperFileContent_0_embeddedDevices ;
+extern const char * gWrapperFileContent_75_embeddedDevices ;
+extern const char * gWrapperFileContent_236_embeddedDevices ;
+extern const char * gWrapperFileContent_12_embeddedDevices ;
+extern const char * gWrapperFileContent_408_embeddedDevices ;
+extern const char * gWrapperFileContent_427_embeddedDevices ;
+extern const char * gWrapperFileContent_200_embeddedDevices ;
+extern const char * gWrapperFileContent_325_embeddedDevices ;
+extern const char * gWrapperFileContent_412_embeddedDevices ;
+extern const char * gWrapperFileContent_446_embeddedDevices ;
+extern const char * gWrapperFileContent_317_embeddedDevices ;
+extern const char * gWrapperFileContent_214_embeddedDevices ;
+extern const char * gWrapperFileContent_397_embeddedDevices ;
+extern const char * gWrapperFileContent_473_embeddedDevices ;
+extern const char * gWrapperFileContent_299_embeddedDevices ;
+extern const char * gWrapperFileContent_155_embeddedDevices ;
+extern const char * gWrapperFileContent_149_embeddedDevices ;
+extern const char * gWrapperFileContent_182_embeddedDevices ;
+extern const char * gWrapperFileContent_158_embeddedDevices ;
+extern const char * gWrapperFileContent_347_embeddedDevices ;
+extern const char * gWrapperFileContent_186_embeddedDevices ;
+extern const char * gWrapperFileContent_190_embeddedDevices ;
+extern const char * gWrapperFileContent_162_embeddedDevices ;
+extern const char * gWrapperFileContent_326_embeddedDevices ;
+extern const char * gWrapperFileContent_134_embeddedDevices ;
+extern const char * gWrapperFileContent_131_embeddedDevices ;
+extern const char * gWrapperFileContent_316_embeddedDevices ;
+extern const char * gWrapperFileContent_217_embeddedDevices ;
+extern const char * gWrapperFileContent_391_embeddedDevices ;
+extern const char * gWrapperFileContent_28_embeddedDevices ;
+extern const char * gWrapperFileContent_475_embeddedDevices ;
+extern const char * gWrapperFileContent_455_embeddedDevices ;
+extern const char * gWrapperFileContent_129_embeddedDevices ;
+extern const char * gWrapperFileContent_45_embeddedDevices ;
+extern const char * gWrapperFileContent_431_embeddedDevices ;
+extern const char * gWrapperFileContent_107_embeddedDevices ;
+extern const char * gWrapperFileContent_223_embeddedDevices ;
+extern const char * gWrapperFileContent_429_embeddedDevices ;
+extern const char * gWrapperFileContent_20_embeddedDevices ;
+extern const char * gWrapperFileContent_102_embeddedDevices ;
+extern const char * gWrapperFileContent_409_embeddedDevices ;
+extern const char * gWrapperFileContent_111_embeddedDevices ;
+extern const char * gWrapperFileContent_289_embeddedDevices ;
+extern const char * gWrapperFileContent_365_embeddedDevices ;
+extern const char * gWrapperFileContent_65_embeddedDevices ;
+extern const char * gWrapperFileContent_60_embeddedDevices ;
+extern const char * gWrapperFileContent_31_embeddedDevices ;
+extern const char * gWrapperFileContent_294_embeddedDevices ;
+extern const char * gWrapperFileContent_220_embeddedDevices ;
+extern const char * gWrapperFileContent_389_embeddedDevices ;
+extern const char * gWrapperFileContent_76_embeddedDevices ;
+extern const char * gWrapperFileContent_380_embeddedDevices ;
+extern const char * gWrapperFileContent_474_embeddedDevices ;
+extern const char * gWrapperFileContent_372_embeddedDevices ;
+extern const char * gWrapperFileContent_86_embeddedDevices ;
+extern const char * gWrapperFileContent_271_embeddedDevices ;
+extern const char * gWrapperFileContent_313_embeddedDevices ;
+extern const char * gWrapperFileContent_250_embeddedDevices ;
+extern const char * gWrapperFileContent_163_embeddedDevices ;
+extern const char * gWrapperFileContent_335_embeddedDevices ;
+extern const char * gWrapperFileContent_259_embeddedDevices ;
+extern const char * gWrapperFileContent_176_embeddedDevices ;
+extern const char * gWrapperFileContent_395_embeddedDevices ;
+extern const char * gWrapperFileContent_296_embeddedDevices ;
+extern const char * gWrapperFileContent_243_embeddedDevices ;
+extern const char * gWrapperFileContent_324_embeddedDevices ;
+extern const char * gWrapperFileContent_252_embeddedDevices ;
+extern const char * gWrapperFileContent_221_embeddedDevices ;
+extern const char * gWrapperFileContent_435_embeddedDevices ;
+extern const char * gWrapperFileContent_89_embeddedDevices ;
+extern const char * gWrapperFileContent_82_embeddedDevices ;
+extern const char * gWrapperFileContent_10_embeddedDevices ;
+extern const char * gWrapperFileContent_476_embeddedDevices ;
+extern const char * gWrapperFileContent_46_embeddedDevices ;
+extern const char * gWrapperFileContent_11_embeddedDevices ;
+extern const char * gWrapperFileContent_17_embeddedDevices ;
+extern const char * gWrapperFileContent_91_embeddedDevices ;
+extern const char * gWrapperFileContent_39_embeddedDevices ;
+extern const char * gWrapperFileContent_456_embeddedDevices ;
+extern const char * gWrapperFileContent_69_embeddedDevices ;
+extern const char * gWrapperFileContent_376_embeddedDevices ;
+extern const char * gWrapperFileContent_36_embeddedDevices ;
+extern const char * gWrapperFileContent_330_embeddedDevices ;
+extern const char * gWrapperFileContent_342_embeddedDevices ;
+extern const char * gWrapperFileContent_156_embeddedDevices ;
+extern const char * gWrapperFileContent_139_embeddedDevices ;
+extern const char * gWrapperFileContent_437_embeddedDevices ;
+extern const char * gWrapperFileContent_345_embeddedDevices ;
+extern const char * gWrapperFileContent_110_embeddedDevices ;
+extern const char * gWrapperFileContent_413_embeddedDevices ;
+extern const char * gWrapperFileContent_242_embeddedDevices ;
+extern const char * gWrapperFileContent_199_embeddedDevices ;
+extern const char * gWrapperFileContent_167_embeddedDevices ;
+extern const char * gWrapperFileContent_352_embeddedDevices ;
+extern const char * gWrapperFileContent_56_embeddedDevices ;
+extern const char * gWrapperFileContent_467_embeddedDevices ;
+extern const char * gWrapperFileContent_183_embeddedDevices ;
+extern const char * gWrapperFileContent_255_embeddedDevices ;
+extern const char * gWrapperFileContent_240_embeddedDevices ;
+extern const char * gWrapperFileContent_327_embeddedDevices ;
+extern const char * gWrapperFileContent_98_embeddedDevices ;
+extern const char * gWrapperFileContent_418_embeddedDevices ;
+extern const char * gWrapperFileContent_215_embeddedDevices ;
+extern const char * gWrapperFileContent_272_embeddedDevices ;
+extern const char * gWrapperFileContent_270_embeddedDevices ;
+extern const char * gWrapperFileContent_195_embeddedDevices ;
+extern const char * gWrapperFileContent_154_embeddedDevices ;
+extern const char * gWrapperFileContent_169_embeddedDevices ;
+extern const char * gWrapperFileContent_269_embeddedDevices ;
+extern const char * gWrapperFileContent_25_embeddedDevices ;
+extern const char * gWrapperFileContent_434_embeddedDevices ;
+extern const char * gWrapperFileContent_93_embeddedDevices ;
+extern const char * gWrapperFileContent_401_embeddedDevices ;
+extern const char * gWrapperFileContent_63_embeddedDevices ;
+extern const char * gWrapperFileContent_369_embeddedDevices ;
+extern const char * gWrapperFileContent_212_embeddedDevices ;
+extern const char * gWrapperFileContent_90_embeddedDevices ;
+extern const char * gWrapperFileContent_421_embeddedDevices ;
+extern const char * gWrapperFileContent_57_embeddedDevices ;
+extern const char * gWrapperFileContent_35_embeddedDevices ;
+extern const char * gWrapperFileContent_68_embeddedDevices ;
+extern const char * gWrapperFileContent_420_embeddedDevices ;
+extern const char * gWrapperFileContent_106_embeddedDevices ;
+extern const char * gWrapperFileContent_151_embeddedDevices ;
+extern const char * gWrapperFileContent_329_embeddedDevices ;
+extern const char * gWrapperFileContent_104_embeddedDevices ;
+extern const char * gWrapperFileContent_41_embeddedDevices ;
+extern const char * gWrapperFileContent_23_embeddedDevices ;
+extern const char * gWrapperFileContent_77_embeddedDevices ;
+extern const char * gWrapperFileContent_468_embeddedDevices ;
+extern const char * gWrapperFileContent_414_embeddedDevices ;
+extern const char * gWrapperFileContent_30_embeddedDevices ;
+extern const char * gWrapperFileContent_145_embeddedDevices ;
+extern const char * gWrapperFileContent_121_embeddedDevices ;
+extern const char * gWrapperFileContent_310_embeddedDevices ;
+extern const char * gWrapperFileContent_34_embeddedDevices ;
+extern const char * gWrapperFileContent_355_embeddedDevices ;
+extern const char * gWrapperFileContent_205_embeddedDevices ;
+extern const char * gWrapperFileContent_14_embeddedDevices ;
+extern const char * gWrapperFileContent_438_embeddedDevices ;
+extern const char * gWrapperFileContent_153_embeddedDevices ;
+extern const char * gWrapperFileContent_452_embeddedDevices ;
+extern const char * gWrapperFileContent_99_embeddedDevices ;
+extern const char * gWrapperFileContent_148_embeddedDevices ;
+extern const char * gWrapperFileContent_92_embeddedDevices ;
+extern const char * gWrapperFileContent_433_embeddedDevices ;
+extern const char * gWrapperFileContent_257_embeddedDevices ;
+extern const char * gWrapperFileContent_346_embeddedDevices ;
+extern const char * gWrapperFileContent_49_embeddedDevices ;
+extern const char * gWrapperFileContent_244_embeddedDevices ;
+extern const char * gWrapperFileContent_314_embeddedDevices ;
+extern const char * gWrapperFileContent_457_embeddedDevices ;
+extern const char * gWrapperFileContent_61_embeddedDevices ;
+extern const char * gWrapperFileContent_95_embeddedDevices ;
+extern const char * gWrapperFileContent_400_embeddedDevices ;
+extern const char * gWrapperFileContent_185_embeddedDevices ;
+extern const char * gWrapperFileContent_387_embeddedDevices ;
+extern const char * gWrapperFileContent_207_embeddedDevices ;
+extern const char * gWrapperFileContent_290_embeddedDevices ;
+extern const char * gWrapperFileContent_64_embeddedDevices ;
+extern const char * gWrapperFileContent_239_embeddedDevices ;
+extern const char * gWrapperFileContent_132_embeddedDevices ;
+extern const char * gWrapperFileContent_53_embeddedDevices ;
+extern const char * gWrapperFileContent_122_embeddedDevices ;
+extern const char * gWrapperFileContent_278_embeddedDevices ;
+extern const char * gWrapperFileContent_462_embeddedDevices ;
+extern const char * gWrapperFileContent_378_embeddedDevices ;
+extern const char * gWrapperFileContent_137_embeddedDevices ;
+extern const char * gWrapperFileContent_460_embeddedDevices ;
+extern const char * gWrapperFileContent_405_embeddedDevices ;
+extern const char * gWrapperFileContent_247_embeddedDevices ;
+extern const char * gWrapperFileContent_184_embeddedDevices ;
+extern const char * gWrapperFileContent_337_embeddedDevices ;
+
+//--------------------------------------------------------------------------------------------------
+
+
+//--------------------------------------------------------------------------------------------------
+
+extern const RegularFileWrapper gWrapperFile_0_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_1_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_2_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_3_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_4_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_5_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_6_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_7_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_8_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_9_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_10_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_11_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_12_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_13_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_14_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_15_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_16_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_17_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_18_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_19_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_20_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_21_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_22_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_23_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_24_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_25_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_26_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_27_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_28_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_29_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_30_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_31_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_32_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_33_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_34_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_35_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_36_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_37_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_38_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_39_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_40_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_41_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_42_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_43_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_44_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_45_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_46_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_47_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_48_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_49_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_50_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_51_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_52_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_53_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_54_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_55_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_56_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_57_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_58_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_59_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_60_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_61_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_62_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_63_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_64_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_65_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_66_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_67_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_68_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_69_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_70_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_71_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_72_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_73_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_74_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_75_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_76_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_77_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_78_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_79_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_80_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_81_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_82_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_83_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_84_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_85_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_86_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_87_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_88_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_89_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_90_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_91_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_92_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_93_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_94_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_95_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_96_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_97_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_98_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_99_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_100_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_101_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_102_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_103_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_104_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_105_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_106_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_107_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_108_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_109_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_110_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_111_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_112_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_113_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_114_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_115_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_116_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_117_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_118_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_119_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_120_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_121_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_122_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_123_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_124_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_125_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_126_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_127_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_128_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_129_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_130_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_131_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_132_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_133_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_134_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_135_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_136_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_137_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_138_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_139_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_140_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_141_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_142_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_143_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_144_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_145_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_146_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_147_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_148_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_149_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_150_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_151_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_152_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_153_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_154_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_155_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_156_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_157_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_158_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_159_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_160_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_161_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_162_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_163_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_164_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_165_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_166_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_167_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_168_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_169_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_170_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_171_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_172_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_173_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_174_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_175_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_176_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_177_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_178_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_179_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_180_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_181_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_182_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_183_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_184_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_185_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_186_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_187_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_188_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_189_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_190_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_191_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_192_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_193_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_194_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_195_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_196_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_197_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_198_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_199_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_200_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_201_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_202_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_203_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_204_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_205_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_206_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_207_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_208_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_209_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_210_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_211_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_212_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_213_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_214_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_215_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_216_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_217_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_218_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_219_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_220_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_221_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_222_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_223_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_224_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_225_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_226_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_227_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_228_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_229_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_230_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_231_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_232_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_233_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_234_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_235_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_236_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_237_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_238_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_239_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_240_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_241_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_242_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_243_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_244_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_245_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_246_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_247_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_248_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_249_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_250_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_251_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_252_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_253_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_254_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_255_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_256_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_257_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_258_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_259_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_260_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_261_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_262_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_263_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_264_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_265_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_266_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_267_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_268_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_269_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_270_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_271_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_272_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_273_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_274_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_275_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_276_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_277_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_278_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_279_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_280_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_281_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_282_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_283_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_284_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_285_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_286_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_287_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_288_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_289_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_290_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_291_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_292_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_293_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_294_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_295_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_296_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_297_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_298_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_299_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_300_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_301_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_302_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_303_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_304_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_305_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_306_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_307_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_308_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_309_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_310_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_311_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_312_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_313_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_314_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_315_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_316_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_317_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_318_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_319_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_320_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_321_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_322_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_323_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_324_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_325_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_326_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_327_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_328_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_329_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_330_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_331_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_332_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_333_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_334_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_335_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_336_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_337_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_338_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_339_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_340_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_341_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_342_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_343_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_344_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_345_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_346_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_347_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_348_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_349_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_350_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_351_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_352_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_353_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_354_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_355_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_356_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_357_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_358_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_359_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_360_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_361_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_362_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_363_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_364_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_365_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_366_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_367_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_368_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_369_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_370_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_371_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_372_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_373_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_374_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_375_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_376_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_377_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_378_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_379_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_380_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_381_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_382_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_383_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_384_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_385_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_386_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_387_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_388_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_389_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_390_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_391_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_392_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_393_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_394_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_395_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_396_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_397_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_398_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_399_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_400_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_401_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_402_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_403_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_404_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_405_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_406_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_407_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_408_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_409_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_410_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_411_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_412_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_413_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_414_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_415_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_416_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_417_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_418_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_419_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_420_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_421_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_422_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_423_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_424_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_425_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_426_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_427_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_428_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_429_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_430_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_431_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_432_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_433_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_434_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_435_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_436_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_437_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_438_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_439_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_440_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_441_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_442_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_443_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_444_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_445_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_446_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_447_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_448_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_449_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_450_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_451_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_452_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_453_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_454_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_455_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_456_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_457_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_458_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_459_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_460_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_461_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_462_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_463_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_464_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_465_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_466_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_467_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_468_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_469_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_470_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_471_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_472_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_473_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_474_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_475_embeddedDevices ;
+extern const RegularFileWrapper gWrapperFile_476_embeddedDevices ;
+
+//--------------------------------------------------------------------------------------------------
+
+extern const DirectoryWrapper gWrapperDirectory_0_embeddedDevices ;
+
+//--------------------------------------------------------------------------------------------------
+
+class GGS_embeddedDevices final {
+//-- Start of package generic part
+
+//--------------------------------- GALGAS class getters
+  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
+
+//--------------------------------- Class Methods
+
+} ;
 

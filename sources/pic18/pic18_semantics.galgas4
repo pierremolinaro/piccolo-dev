@@ -1,0 +1,290 @@
+//----------------------------------------------------------------------------*
+//                                                                            *
+//               S E M A N T I C    A N A L Y S I S                           *
+//                                                                            *
+//----------------------------------------------------------------------------*
+
+proc pic18_analyze
+  (let @pic18AST inPiccoloModel,
+  let @string inSourceFileName
+) {
+//-------------------------------- Check source file name
+  let @string sourceFileBaseName = inSourceFileName.lastPathComponent.deletingPathExtension
+  if sourceFileBaseName != inPiccoloModel.mProgramName.string then
+    error inPiccoloModel.mProgramName: "the program name ('" + inPiccoloModel.mProgramName
+    + "') should be identical to the file base name '" + sourceFileBaseName + "'"
+  end
+  var @string listFileContents = ""
+//-------------------------------- Analyze Device
+  let @piccoloDeviceModel piccoloDeviceModel
+  let @u32 accessBankSplitOffset
+  var @ramBankTable ramBank
+  let @bootloaderReservedRAMmap bootloaderReservedRAMmap // Used only for bootloader implementation
+  let [@routineDeclaration] bootloaderRoutineDeclarationListForBootloaderImplementation
+  let [@routineDeclaration] userRoutineDeclarationListForBootloaderImplementation
+  let [@routineDeclaration] bootloaderRoutineDeclarationListForUserProgramImplementation
+  let [@routineDeclaration] userRoutineDeclarationListForUserProgramImplementation
+  let @lu32 bootloaderReservedROMsize // Used only for bootloader implementation or user program implementation, zero for regular program
+  var @registerTable registerTable
+  let @string piccoloDeviceName
+  switch inPiccoloModel.mProgramKind
+  case regularProgram :
+    piccoloDeviceName = inPiccoloModel.mDeviceNameOrBootLoaderReference.string
+    parseDeviceDefinition ( inPiccoloModel.mDeviceNameOrBootLoaderReference, ?piccoloDeviceModel )
+    switch piccoloDeviceModel.mProcessorType
+      case pic18_60 : accessBankSplitOffset = 0x60
+      case pic18_80 : accessBankSplitOffset = 0x80
+      case midrange : error inPiccoloModel.mDeviceNameOrBootLoaderReference: "a midrange device is not accepted here" spoil accessBankSplitOffset
+      case baseline : error inPiccoloModel.mDeviceNameOrBootLoaderReference: "a baseline device is not accepted here" spoil accessBankSplitOffset
+    end
+    ramBank = piccoloDeviceModel.mRamBankTable
+    bootloaderReservedRAMmap = @bootloaderReservedRAMmap ()
+    registerTable = piccoloDeviceModel.mRegisterTable
+    bootloaderRoutineDeclarationListForBootloaderImplementation = [@routineDeclaration] ()
+    userRoutineDeclarationListForBootloaderImplementation = [@routineDeclaration] ()
+    bootloaderRoutineDeclarationListForUserProgramImplementation = [@routineDeclaration] ()
+    userRoutineDeclarationListForUserProgramImplementation = [@routineDeclaration] ()
+    bootloaderReservedROMsize = @lu32 ( 0, @location.here)
+  case bootloaderProgram :
+    bootloaderRoutineDeclarationListForUserProgramImplementation = [@routineDeclaration] ()
+    userRoutineDeclarationListForUserProgramImplementation = [@routineDeclaration] ()
+    grammar pic18_grammar label importBootloaderSpecification (
+      ?piccoloDeviceModel,
+      ?piccoloDeviceName,
+      ?accessBankSplitOffset,
+      ?ramBank,
+      ?registerTable,
+      ?bootloaderReservedRAMmap,
+      ?bootloaderRoutineDeclarationListForBootloaderImplementation,
+      ?userRoutineDeclarationListForBootloaderImplementation,
+      ?bootloaderReservedROMsize
+    ) in inPiccoloModel.mDeviceNameOrBootLoaderReference
+    for r in ramBank do //--- Reset first free addresses for all banks
+      !?ramBank.setMFirstFreeAddressForKey (r.mFirstAddress, r.lkey.string)
+    end
+  case userProgram :
+    grammar pic18_grammar label importBootloaderSpecification (
+      ?piccoloDeviceModel,
+      ?piccoloDeviceName,
+      ?accessBankSplitOffset,
+      ?ramBank,
+      ?registerTable,
+      ?bootloaderReservedRAMmap,
+      ?bootloaderRoutineDeclarationListForUserProgramImplementation,
+      ?userRoutineDeclarationListForUserProgramImplementation,
+      ?bootloaderReservedROMsize
+    ) in inPiccoloModel.mDeviceNameOrBootLoaderReference
+    bootloaderRoutineDeclarationListForBootloaderImplementation = [@routineDeclaration] ()
+    userRoutineDeclarationListForBootloaderImplementation = [@routineDeclaration] ()
+  end
+//-------------------------------- Build macro map
+  var @pic18MacroMap macroMap = @()
+  for m in inPiccoloModel.mMacroDefinitionList do
+    !?macroMap.insertKey (m.mMacroName, m.mConstantNameList, m.mInstructionList)
+  end
+//-------------------------------- Compute used routine set
+  let @stringset usedRoutineSet = pic18_computeUsedRoutines (
+    inPiccoloModel.mInterruptDefinitionList,
+    inPiccoloModel.mRoutineDefinitionList,
+    macroMap,
+    bootloaderRoutineDeclarationListForBootloaderImplementation,
+    userRoutineDeclarationListForUserProgramImplementation
+  )
+  var declaredRoutineMap =@declaredRoutineMap ()
+  for r in inPiccoloModel.mRoutineDefinitionList do
+    !?declaredRoutineMap.insertKey (
+      r.mRoutineName,
+      r.mRequiredBank,
+      r.mReturnedBank,
+      r.mPreservesBank,
+      r.mIsNoReturn,
+      r.mInstructionList
+    )
+  end
+//-------------------------------- Check used routines
+  var unusedDeclarationUnicity =@stringset ()
+  for r in inPiccoloModel.mUnusedRoutineList do
+    if not declaredRoutineMap.contains (r.string) then
+      error r : "the '" + r + "' routine is not declared"
+    elsif unusedDeclarationUnicity.contains (r.string) then
+      warning r : "the '" + r + "' routine is already declared as unused"
+    elsif usedRoutineSet.contains (r.string) then
+      warning r : "the '" + r + "' routine is declared as unused, but is used"
+    end
+    unusedDeclarationUnicity ++= r.string
+  end
+  for r in declaredRoutineMap do
+    if (not usedRoutineSet.contains (r.lkey.string)) & (not unusedDeclarationUnicity.contains (r.lkey.string)) then
+      warning r.lkey : "the '" + r.lkey + "' routine is unused"
+    end
+  end
+//-------------------------------- inline routines
+  var inlinedRoutineSet = @stringset ()
+  for r in inPiccoloModel.mInlinedRoutineList do
+    if not declaredRoutineMap.contains (r.string) then
+      error r : "the '" + r + "' routine is not declared"
+    elsif not usedRoutineSet.contains (r.string) then
+      warning r : "useless declaration, the '" + r + "' routine is unused"
+    else
+      inlinedRoutineSet ++= r.string
+    end
+  end
+  var [@pic18InterruptDefinition] interruptDefinitionList = inPiccoloModel.mInterruptDefinitionList
+  var [@pic18RoutineDefinition] routineDefinitionList = inPiccoloModel.mRoutineDefinitionList
+  pic18PerformRoutineInline (
+    inlinedRoutineSet,
+    declaredRoutineMap,
+    !?interruptDefinitionList,
+    !?routineDefinitionList
+  )
+//-------------------------------- Check 'checkpic' instructions
+  for c in inPiccoloModel.mCheckpicList do
+    var @bool found = false
+    for v in c.mValueList while not found do
+      found = v.string == piccoloDeviceName
+    end
+    if not found then
+      error c.mErrorLocation: "this code is not available for '" + piccoloDeviceName + "'"
+    end
+  end
+//-------------------------------- Interrupts ?
+  var @bool hasHighInterrupt = false
+  var @bool highInterruptIsFast = false
+  var @bool hasLowInterrupt = false
+  var @bool lowInterruptIsFast = false
+  for r in interruptDefinitionList do
+    if inPiccoloModel.mProgramKind == @programKind. userProgram then
+      error r.mInterruptName: "interrupt routine is not allowed for a bootloader user program"
+    end
+    if r.mInterruptName.string == "high" then
+      highInterruptIsFast = r.mFastReturn
+      if hasHighInterrupt then
+        error r.mInterruptName: "Only one 'high' interrupt routine is allowed"
+      end
+      hasHighInterrupt = true
+    elsif r.mInterruptName.string == "low" then
+      lowInterruptIsFast = r.mFastReturn
+      if hasLowInterrupt then
+        error r.mInterruptName: "Only one 'low' interrupt routine is allowed"
+      end
+      hasLowInterrupt = true
+    else
+      error r.mInterruptName: "An interrupt routine should be named 'low' or 'high'"
+    end
+    if highInterruptIsFast & lowInterruptIsFast then
+      error r.mInterruptName:"either low interrupt or high interrupt can be \"fast\", not both"
+    end
+  end
+//-------------------------------- Config definition
+  let @actualConfigurationMap actualConfigurationMap
+  if inPiccoloModel.mProgramKind == @programKind. userProgram then
+    for c in inPiccoloModel.mConfigDefinitionList do
+      error c.mDefinitionLocation: "configuration is not allowed for a bootloader user program"
+    end
+    actualConfigurationMap = @actualConfigurationMap ()
+  else
+    buildConfig (
+      piccoloDeviceModel.mConfigRegisterMap,
+      inPiccoloModel.mConfigDefinitionList,
+      !?listFileContents,
+      ?actualConfigurationMap
+    )
+  end
+//-------------------------------- Compute RAM size
+  var @u32 RAMsize = 0
+  for r in ramBank do
+    if r.mLastAddressPlusOne > RAMsize then
+      RAMsize = r.mLastAddressPlusOne
+    end
+  end
+//-------------------------------- Build constant map
+  var @constantMap constantMap = @()
+//--- Add "ROM_SIZE" and "RAM_SIZE" constants
+  !?constantMap.insertKey (@lstring ( "ROM_SIZE", @location.here), piccoloDeviceModel.mRomSize.u32.s64)
+  !?constantMap.insertKey (@lstring ( "RAM_SIZE", @location.here), RAMsize.s64)
+//--- Add "BOOTLOADER_RESERVED_SIZE" constant
+  if inPiccoloModel.mProgramKind != @programKind. regularProgram then
+    let bootloaderSizeString = @lstring ( "BOOTLOADER_RESERVED_SIZE", @location.here)
+    !?constantMap.insertKey (bootloaderSizeString, bootloaderReservedROMsize.u32.s64)
+  end
+//--- Add declared constants
+  var usedRegisters = @stringset ()
+  for c in inPiccoloModel.mConstantDefinitionList do
+    c.mExpression.eval (piccoloDeviceModel.mRegisterTable, constantMap, ?let @s64 result, !?usedRegisters)
+    if piccoloDeviceModel.mRegisterTable.contains (c.mConstantName.string) then
+      error c.mConstantName: "'" + c.mConstantName + "' is already declared as ram register or special register"
+    else
+      !?constantMap.insertKey (c.mConstantName, result)
+    end
+  end
+//-------------------------------- Ram definition
+  analyze_ram_sections (
+    "DECLARED VARIABLES",
+    inPiccoloModel.mRamDefinitionList,
+    constantMap,
+    !?usedRegisters,
+    !?ramBank,
+    piccoloDeviceModel.mRegisterTable,
+    !?listFileContents,
+    !?registerTable,
+    ?let @declaredByteMap declaredByteMap
+  )
+//--- For bootloader implementation, check declared var footprint does not span beyond values declared in specification
+  if inPiccoloModel.mProgramKind == @programKind. bootloaderProgram then
+    for r in ramBank do
+      if bootloaderReservedRAMmap.contains (r.lkey.string) then
+        let @lu32 bootloaderReservedSize
+        bootloaderReservedRAMmap.searchKey (r.lkey, ?bootloaderReservedSize)
+        if (r.mFirstFreeAddress - r.mFirstAddress) > bootloaderReservedSize.u32 then
+          error @location.here: "for '" + r.lkey + "' RAM bank, the bootloader implementation declares "
+          + (r.mFirstFreeAddress - r.mFirstAddress).string
+          + " byte(s), althought the bootloader specification reserves "
+          + bootloaderReservedSize.u32.string
+          + " byte(s)"
+        end
+      elsif r.mFirstFreeAddress > r.mFirstAddress then
+        error @location.here: "for '" + r.lkey + "' RAM bank, the bootloader implementation declares "
+        + (r.mFirstFreeAddress - r.mFirstAddress).string
+        + " byte(s), althought the bootloader specification reserves no space"
+      end
+    end
+  end
+//-------------------------------- Build block representation
+  build_ipic18_block_representation_list (
+    inSourceFileName,
+    piccoloDeviceModel.mRomSize.u32.s64,
+    macroMap,
+    bootloaderRoutineDeclarationListForBootloaderImplementation, // Empty for regular program
+    userRoutineDeclarationListForBootloaderImplementation, // Empty for regular program
+    bootloaderReservedROMsize,
+    bootloaderRoutineDeclarationListForUserProgramImplementation,
+    userRoutineDeclarationListForUserProgramImplementation,
+    accessBankSplitOffset,
+    registerTable,
+    declaredByteMap,
+    routineDefinitionList,
+    inPiccoloModel.mProgramKind,
+    constantMap,
+    usedRegisters,
+    inPiccoloModel.mDataList,
+    interruptDefinitionList,
+    inPiccoloModel.mUnusedRegisterList,
+    ramBank,
+    hasHighInterrupt,
+    hasLowInterrupt,
+    piccoloDeviceModel.mDeviceName.string,
+    piccoloDeviceModel.mRegisterTable,
+    actualConfigurationMap,
+    inPiccoloModel.mEndOfProgram,
+    !?listFileContents
+  )
+//-------------------------------- Write listing file
+  if @buildOptionValue.ouputListingFile then
+    listFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
+    let @string listFile = inSourceFileName.deletingPathExtension + ".list"
+    listFileContents.writeToFileWhenDifferentContents (listFile, ?*)
+  end
+}
+
+//----------------------------------------------------*
+

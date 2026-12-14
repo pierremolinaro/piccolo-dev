@@ -4,16 +4,6 @@
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-abstract proc @declarationInRam.handleDeclaration
-  (let @constantMap inConstantMap,
-  ?!@stringset ioUsedRegisters,
-  ?!@ramBankTable ioRamBank,
-  ?!@registerTable ioRegisterTable,
-  let @lstring inCurrentRamBank,
-  ?!@declaredByteMap ioDeclaredByteMap)
-
-//----------------------------------------------------------------------------*
-
 override proc @byteDeclarationInRam.handleDeclaration
   (let @constantMap inConstantMap,
   ?!@stringset ioUsedRegisters,
@@ -22,17 +12,17 @@ override proc @byteDeclarationInRam.handleDeclaration
   let @lstring inCurrentRamBank,
   ?!@declaredByteMap ioDeclaredByteMap
 ) {
-  let @uint lastAddressPlusOne
-  var @uint firstFreeAddress
-  let [@uint] mirrorOffsetList
+  let @u32 lastAddressPlusOne
+  var @u32 firstFreeAddress
+  let [@u32] mirrorOffsetList
   ioRamBank.searchKey (inCurrentRamBank, ?*, ?firstFreeAddress, ?lastAddressPlusOne, ?mirrorOffsetList)
-  self.mSizeExpression.eval (ioRegisterTable, inConstantMap, ?let @sint64 size, !?ioUsedRegisters)
+  self.mSizeExpression.eval (ioRegisterTable, inConstantMap, ?let @s64 size, !?ioUsedRegisters)
   if size <= 0 then
-    error (self.mName: "size expression should be > 0")
+    error self.mName: "size expression should be > 0"
   elsif size > 4096 then
-    error (self.mName: "size expression should be < 4096")
+    error self.mName: "size expression should be < 4096"
   else
-    var [@uint] addressList = [firstFreeAddress]
+    var [@u32] addressList = [firstFreeAddress]
     for mo in mirrorOffsetList do
       addressList ++= firstFreeAddress + mo
     end
@@ -42,18 +32,18 @@ override proc @byteDeclarationInRam.handleDeclaration
     !?ioRegisterTable.insertKey
       (self.mName,
       addressList,
-      size.uint,
+      size.u32,
       self.mBitSliceTable,
       self.mBitDefinitionString,
       self.mProtection
     )
     if inConstantMap.contains (self.mName) then
-      error (self.mName : "this symbol is already declared as a constant")
+      error self.mName : "this symbol is already declared as a constant"
     end
-    firstFreeAddress = firstFreeAddress + size.uint
+    firstFreeAddress = firstFreeAddress + size.u32
     !?ioRamBank.setMFirstFreeAddressForKey (firstFreeAddress, inCurrentRamBank.string)
     if firstFreeAddress > lastAddressPlusOne then
-      error (self.mName: "overflow in '" + inCurrentRamBank + "' ram bank for '" + self.mName + "' declaration")
+      error self.mName: "overflow in '" + inCurrentRamBank + "' ram bank for '" + self.mName + "' declaration"
     end
   end
 }
@@ -65,7 +55,7 @@ override proc @byteDeclarationInRam.handleDeclaration
 //----------------------------------------------------------------------------*
 
 proc analyze_ram_sections (let @string inListingTitle,
-                           let @ramDefinitionList inRamDefinitionList,
+                           let [@ramDefinition] inRamDefinitionList,
                            let @constantMap inConstantMap,
                            ?!@stringset ioUsedRegisters,
                            ?!@ramBankTable ioRamBankTable,
@@ -76,7 +66,7 @@ proc analyze_ram_sections (let @string inListingTitle,
   outDeclaredByteMap = @()
   for r in inRamDefinitionList do
     for d in r.mDeclaration do
-      d.mDeclarationInRAM.handleDeclaration
+      d.handleDeclaration
         (inConstantMap,
         !?ioUsedRegisters,
         !?ioRamBankTable,
@@ -86,7 +76,7 @@ proc analyze_ram_sections (let @string inListingTitle,
       )
     end
   end
-  if option piccoloOptions [ouputListingFile.value] then
+  if @buildOptionValue.ouputListingFile then
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
     ioListFileContents += "*" + inListingTitle.leftAndRightPadding (117, ' ') + "*\n"
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"

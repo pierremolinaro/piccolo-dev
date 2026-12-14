@@ -1,5 +1,4 @@
 gui cocoa {
-with option piccoloOptions
 
 project "piccolo" indexing in "PICCOLO_INDEXES"
 

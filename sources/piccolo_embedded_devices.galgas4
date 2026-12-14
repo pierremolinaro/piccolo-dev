@@ -2,10 +2,8 @@
 
 //----------------------------------------------------*
 
-filewrapper embeddedDevices in "../deviceDefinitions" {
-  "piccoloDevice"
-}{
-}{
+filewrapper @embeddedDevices : "../deviceDefinitions" {
+  #textFileExtension "piccoloDevice"
 }
 
 //----------------------------------------------------*
@@ -13,16 +11,16 @@ filewrapper embeddedDevices in "../deviceDefinitions" {
 proc parseDeviceDefinition
   (let @lstring inDeviceName,
   !@piccoloDeviceModel outPiccoloDeviceModel ) {
-  let @filewrapper fw = filewrapper [embeddedDevices]
+  let @filewrapper fw = @embeddedDevices.contents ()
   let @string deviceFullName = inDeviceName.string + ".piccoloDevice"
   if fw.fileExistsAtPath (deviceFullName) then
     let @string definitionString = fw.textFileContentsAtPath (deviceFullName)
     grammar piccoloDevice_grammar (?outPiccoloDeviceModel) on definitionString : deviceFullName
   else
-    error (
+    error 
       inDeviceName:
       "The '" + inDeviceName + "' definition file is not defined"
-      spoil outPiccoloDeviceModel)
+      spoil outPiccoloDeviceModel
   end
 }
 

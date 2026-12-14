@@ -8,8 +8,8 @@ map @declaredByteMap {
 //----------------------------------------------------*
 
 map @registerTable {
-  public let [@uint] mRegisterAddressList
-  public let @uint mSize
+  public let [@u32] mRegisterAddressList
+  public let @u32 mSize
   public let @bitSliceTable mBitSliceTable
   public let @string mBitDefinitionString
   public let @registerProtection mProtection
@@ -30,14 +30,14 @@ proc @registerTable.checkPrivateAccess
     if inWriteAccess && self.contains (inKey) then
       let declarationLocation = self.locationForKey (inKey)
       if declarationLocation.file != inKey.location.file then
-        error (inKey : "register is protected, write is reserved to instructions in declaration file")
+        error inKey : "register is protected, write is reserved to instructions in declaration file"
       end
     end
   case privateRegister :
     if self.contains (inKey) then
       let declarationLocation = self.locationForKey (inKey)
       if declarationLocation.file != inKey.location.file then
-        error (inKey : "register is private to declaration file")
+        error inKey : "register is private to declaration file"
       end
     end
   end
@@ -46,10 +46,10 @@ proc @registerTable.checkPrivateAccess
 //----------------------------------------------------*
 
 map @ramBankTable {
-  public let @uint mFirstAddress
-  public let @uint mFirstFreeAddress
-  public let @uint mLastAddressPlusOne
-  public let [@uint] mMirrorOffsetList
+  public let @u32 mFirstAddress
+  public let @u32 mFirstFreeAddress
+  public let @u32 mLastAddressPlusOne
+  public let [@u32] mMirrorOffsetList
   #insertSetter insertKey #errorMessage "the '%K' bank ram is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' bank ram is not declared"
 }
@@ -62,17 +62,17 @@ enum @processorType {
 
 //----------------------------------------------------*
 
-list @illegalMaskList {
-  public let @luint mIllegalValue
-  public let @luint mIllegalMask
+struct @illegalMask {
+  public let @lu32 mIllegalValue
+  public let @lu32 mIllegalMask
   public let @lstring mDescription
 }
 
 //----------------------------------------------------*
 
 map @fieldSettingMap {
-  public let @uint mValue
-  public let @uint mMask
+  public let @u32 mValue
+  public let @u32 mMask
   #insertSetter insertKey #errorMessage "the '%K' configuration register setting is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' configuration register setting is not declared"
 }
@@ -80,7 +80,7 @@ map @fieldSettingMap {
 //----------------------------------------------------*
 
 map @configRegisterMaskMap {
-  public let @luint mMaskValue
+  public let @lu32 mMaskValue
   public let @lstring mDescription
   public let @fieldSettingMap mFieldSettingMap
   #insertSetter insertKey #errorMessage "the '%K' configuration register mask is already declared in %L"
@@ -90,10 +90,10 @@ map @configRegisterMaskMap {
 //----------------------------------------------------*
 
 map @configRegisterMap {
-  public let @luint mRegisterAddress
-  public let @luint mRegisterWidth
+  public let @lu32 mRegisterAddress
+  public let @lu32 mRegisterWidth
   public let @configRegisterMaskMap mConfigRegisterMaskMap
-  public let @illegalMaskList mIllegalMaskList
+  public let [@illegalMask] mIllegalMaskList
   #insertSetter insertKey #errorMessage "the '%K' configuration register is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' configuration register is not declared"
 }
@@ -103,12 +103,12 @@ map @configRegisterMap {
 struct @piccoloDeviceModel {
   public let @lstring mDeviceName
   public let @processorType mProcessorType
-  public let @luint mRomSize
-  public let @luint mBankCount
+  public let @lu32 mRomSize
+  public let @lu32 mBankCount
   public let @registerTable mRegisterTable
   public let @ramBankTable mRamBankTable
-  public let @uint mEepromSize // 0 if no EEPROM
-  public let @uint mEepromAddress // 0 if no EEPROM
+  public let @u32 mEepromSize // 0 if no EEPROM
+  public let @u32 mEepromAddress // 0 if no EEPROM
   public let @configRegisterMap mConfigRegisterMap
   public let @string mSharedBankName
 }

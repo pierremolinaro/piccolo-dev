@@ -1,0 +1,212 @@
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_IF_BitTest.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  self.mInstruction.addUsedRoutines (!?ioUsedRoutines)
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_IF_SEMI_COLON.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  self.mInstruction.addUsedRoutines (!?ioUsedRoutines)
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_IF_IncDec.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  self.mInstruction.addUsedRoutines (!?ioUsedRoutines)
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_JUMP.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  ioUsedRoutines ++= self.mTargetLabel.string
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_GOTO.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  ioUsedRoutines ++= self.mTargetLabel.string
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_CALL.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  ioUsedRoutines ++= self.mTargetLabel.string
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_FOREVER.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  addMidRangeUsedRoutinesFromInstructionList ( self.mInstructionList, !?ioUsedRoutines )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_STATIC_REPEAT.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  addMidRangeUsedRoutinesFromInstructionList ( self.mInstructionList, !?ioUsedRoutines )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_MNOP.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_F.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_CLRW.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_CLRWDT.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_SLEEP.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_FB.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_NOP.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_banksel.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrangeInstruction_checkbank.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrangeInstruction_checknobank.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_banksel_register.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_do_while.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  addMidRangeUsedRoutinesFromInstructionList ( self.mRepeatedInstructionList, !?ioUsedRoutines )
+  for i in  self.mWhilePartList do
+    addMidRangeUsedRoutinesFromInstructionList (i.mInstructionList, !?ioUsedRoutines )
+  end
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_nobanksel.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_savebank.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  addMidRangeUsedRoutinesFromInstructionList ( self.mInstructionList, !?ioUsedRoutines )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_structured_if.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  addMidRangeUsedRoutinesFromInstructionList ( self.mThenInstructionList, !?ioUsedRoutines )
+  addMidRangeUsedRoutinesFromInstructionList ( self.mElseInstructionList, !?ioUsedRoutines )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_FD.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_JSR.addUsedRoutines
+  (?!@stringset ioUsedRoutines ) {
+  ioUsedRoutines ++= self.mTargetLabel.string
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @midrange_instruction_literalOperation.addUsedRoutines
+  (?!@stringset _ioUsedRoutines ) {
+}
+
+//---------------------------------------------------------------------------*
+
+proc addMidRangeUsedRoutinesFromInstructionList
+  (let [@midrange_instruction] inInstructionList,
+  ?!@stringset ioUsedRoutines ) {
+  for i in  inInstructionList do
+    i.addUsedRoutines (!?ioUsedRoutines)
+  end
+}
+
+//---------------------------------------------------------------------------*
+
+func midrange_computeUsedRoutines
+  (?let [@midrange_interruptDefinition] inInterruptDefinitionList,
+  ?let [@midrange_routineDefinition] inRoutineDefinitionList
+  ) -> @stringset {
+//--- Main routine is used
+  result = @stringset. setWithString ( "main")
+//--- Routines called by interrupt routines are used
+  for i in  inInterruptDefinitionList do
+    addMidRangeUsedRoutinesFromInstructionList (
+      i.mInstructionList,
+      !?result
+    )
+  end
+//--- Loop for accumulating used routines
+  var s = @stringset ()
+  loop( inRoutineDefinitionList.count)
+  while s != result do
+    s = result
+    for r in inRoutineDefinitionList do
+      if result.contains (r.mRoutineName.string) then
+        addMidRangeUsedRoutinesFromInstructionList (r.mInstructionList, !?result )
+      end
+    end
+  end
+}
+
+//---------------------------------------------------------------------------*
+

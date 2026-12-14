@@ -1,0 +1,13 @@
+indexing grammar baseline_include_grammar "SLR" {
+syntax baseline_syntax
+syntax communs
+
+ <section_list> (
+  ?![@baseline_routineDefinition] ioRoutineDefinitionList,
+  ?![@lstring] ioUnusedRoutineList,
+  ?![@ramDefinition] ioRamDefinitionList,
+  ?![@lstring] unusedRegisterList,
+  ?![@configDefinition] ioConfigDefinitionList,
+  ?![@constantDefinition] ioConstantDefinitionList
+  )
+}

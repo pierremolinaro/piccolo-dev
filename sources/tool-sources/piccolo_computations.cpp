@@ -306,34 +306,34 @@ PrologueEpilogue freeSparseArrayOnEpilogue (NULL, freeSparseArray) ;
 
 //---------------------------------------------------------------------------*
 
-void routine_setEmitAddress_3F_ (const GGS_uint inAddress,
+void routine_setEmitAddress_3F_ (const GGS_u_33__32_ inAddress,
                              Compiler * /* inCompiler */
                              COMMA_UNUSED_LOCATION_ARGS) {
-  gCurrentAddress = inAddress.uintValue () ;
+  gCurrentAddress = inAddress.u32 () ;
 }
 
 //---------------------------------------------------------------------------*
 
-void routine_currentEmitAddress_21_ (GGS_uint & outAddress,
+void routine_currentEmitAddress_21_ (GGS_u_33__32_ & outAddress,
                                  Compiler * /* inCompiler */
                                  COMMA_UNUSED_LOCATION_ARGS) {
-  outAddress = GGS_uint (gCurrentAddress) ;
+  outAddress = GGS_u_33__32_ (gCurrentAddress) ;
 }
 
 //---------------------------------------------------------------------------*
 
-void routine_emitCode_3F_ (const GGS_uint inCode,
+void routine_emitCode_3F_ (const GGS_u_33__32_ inCode,
                        Compiler * inCompiler
                        COMMA_LOCATION_ARGS) {
-  if (inCode.uintValue () > 0xFFFF) {
+  if (inCode.u32 () > 0xFFFF) {
     String errorMessage ;
     errorMessage.appendString ("Internal error: code (") ;
-    errorMessage.appendUnsigned (inCode.uintValue ()) ;
+    errorMessage.appendUnsigned (inCode.u32 ()) ;
     errorMessage.appendString (") greater than 2**16-1") ;
     inCompiler->onTheFlySemanticError (errorMessage COMMA_THERE) ;
   }
-  const unsigned char lowByte = (unsigned char) (inCode.uintValue () & 255) ;
-  const unsigned char highByte = (unsigned char) ((inCode.uintValue () >> 8) & 255) ;
+  const unsigned char lowByte = (unsigned char) (inCode.u32 () & 255) ;
+  const unsigned char highByte = (unsigned char) ((inCode.u32 () >> 8) & 255) ;
 //--- Low Byte
   gSparseArray.setObjectAtIndex (lowByte, gCurrentAddress) ;
   if (gSparseArray.isDefaultObjectAtIndex (gCurrentAddress)) {
@@ -356,18 +356,18 @@ void routine_emitCode_3F_ (const GGS_uint inCode,
 
 //---------------------------------------------------------------------------*
 
-void routine_emitByte_3F_ (const GGS_uint inCode,
-                       Compiler * inCompiler
-                       COMMA_LOCATION_ARGS) {
-  if (inCode.uintValue () > 0xFF) {
+void routine_emitByte_3F_ (const GGS_u_33__32_ inCode,
+                           Compiler * inCompiler
+                           COMMA_LOCATION_ARGS) {
+  if (inCode.u32 () > 0xFF) {
     String errorMessage ;
     errorMessage.appendString ("Internal error: code (") ;
-    errorMessage.appendUnsigned (inCode.uintValue ()) ;
+    errorMessage.appendUnsigned (inCode.u32 ()) ;
     errorMessage.appendString (") greater than 255") ;
     inCompiler->onTheFlySemanticError (errorMessage COMMA_THERE) ;
   }
 //---
-  gSparseArray.setObjectAtIndex ((unsigned char) (inCode.uintValue () & 255), gCurrentAddress) ;
+  gSparseArray.setObjectAtIndex ((unsigned char) (inCode.u32 () & 255), gCurrentAddress) ;
   if (gSparseArray.isDefaultObjectAtIndex (gCurrentAddress)) {
     String errorMessage ;
     errorMessage.appendString ("Internal error: still default object at index ") ;

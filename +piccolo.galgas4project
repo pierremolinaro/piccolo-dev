@@ -1,13 +1,41 @@
-project (3:1:10) -> "piccolo" {
-  #codeblocks-linux32
-  #codeblocks-linux64
-  #codeblocks-windows
+#productName : "piccolo"
+#version : 3.1.10
 
-  #makefile-unix
-  #makefile-x86linux32-on-macosx
-  #makefile-x86linux64-on-macosx
-  #makefile-win32-on-macosx
-  #MacSwiftApp
-  #macCodeSign : "MacDeveloper:YW8QY74J2A"
-  #applicationBundleBase : "fr.irccyn"
-}
+#codeblocks-linux32
+#codeblocks-linux64
+#codeblocks-windows
+
+#makefile-unix
+#makefile-x86linux32-on-macosx
+#makefile-x86linux64-on-macosx
+#makefile-win32-on-macosx
+#macSwiftApp
+#macCodeSign : "MacDeveloper:YW8QY74J2A"
+#macAppBundleBaseName : "fr.irccyn"
+
+#lexical-style keywordStyle : "Keywords:"
+#lexical-style instructionStyle : "Instructions:"
+#lexical-style delimitersStyle : "Delimiters:"
+#lexical-style integerStyle : "Integer Constants:"
+#lexical-style characterStyle : "Character Constants:"
+#lexical-style stringStyle : "String Constants:"
+#lexical-style commentStyle : "Comments:"
+#lexical-style labelStyle : "Labels:"
+
+#bool-build-option generateAssembly : 'S' "asm" -> "Generate also an assembly language text file (with .asm extension)"
+#bool-build-option output_C_Array : 'C' "output-c-files" -> "Generate output code in a C header file and C source file"
+#bool-build-option ouputListingFile : 'L' "list" -> "Output a list file"
+#bool-build-option performOptimizations : 'O' "optimize" -> "Perform code optimizations"
+#string-build-option optimizationFlags : "optimization-flags" -> "Fine tuning of optimizations (PIC18 compiler only)"
+#bool-build-option generateGraphvizFiles : 'G' "generate-graphviz-files" -> "Generate Graphviz files  containing block invocation, block sorting constraints, ..."
+#bool-build-option doNotWarnRecursive : 'R' "no-warning-on-recursive-routines" -> "Do not warn when there are recursive routines (PIC18 compiler only)"
+#bool-build-option doNotReorderCluster : 'N' "no-relative-resolution" -> "Do not try to re order blocks for using relatives branches (PIC18 compiler only)"
+
+#bool-build-option outputDeviceList : 'D' "device-list" -> "Output the list of supported devices"
+#bool-build-option outputPic18DeviceList : "pic18" -> "Output the list of supported pic18 devices"
+#bool-build-option outputMidrangeDeviceList : "midrange" -> "Output the list of supported mid-range devices"
+#bool-build-option outputBaselineDeviceList : "baseline" -> "Output the list of supported baseline devices"
+#string-build-option memoryDescription : 'M' "memory" -> "Output the RAM, ROM and EEPROM description of the device named by string"
+#string-build-option registerDescription : "registers" -> "Output the special register description of the device named by string"
+#string-build-option configDescription : 'F' "configuration" -> "Output the configuration register description of the device named by string"
+#string-build-option exportDeviceFiles : 'E' "export" -> "Export device definition files to the directory named by string"

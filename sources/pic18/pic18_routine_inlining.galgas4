@@ -1,0 +1,276 @@
+//----------------------------------------------------------------------------*
+
+map @declaredRoutineMap {
+  public let @lu32 mRequiredBank
+  public let @lu32 mReturnedBank
+  public let @bool mPreservesBank
+  public let @bool mIsNoReturn
+  public let [@pic18PiccoloInstruction] mInstructionList
+  #insertSetter insertKey #errorMessage "the '%K' routine is already declared"
+  #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
+}
+
+//---------------------------------------------------------------------------*
+
+proc @pic18PiccoloInstruction.performInlining
+  (let @stringset _inInlinedRoutineSet,
+  let @declaredRoutineMap _inDeclaredRoutineMap,
+  let @stringset _inCurrentlyInlinedRoutineSet,
+  ?![@pic18PiccoloInstruction] ioInstructionList ) {
+  ioInstructionList ++= self
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @pic18Instruction_block.performInlining
+  (let @stringset inInlinedRoutineSet,
+  let @declaredRoutineMap inDeclaredRoutineMap,
+  let @stringset inCurrentlyInlinedRoutineSet,
+  ?![@pic18PiccoloInstruction] ioInstructionList
+) {
+  var [@pic18BlockInstructionBlock] inlinedBlockList = @()
+  for b in self.mBlockList do
+    performInlineFromInstructionList (
+      b.mInstructionList,
+      inInlinedRoutineSet,
+      inDeclaredRoutineMap,
+      inCurrentlyInlinedRoutineSet,
+      ?let [@pic18PiccoloInstruction] instructionList
+    )
+    inlinedBlockList ++= @(
+      b.mBlockName,
+      instructionList,
+      b.mBlockTerminaisonForBlockInstruction,
+      b.mEndOfBlock
+    )
+  end
+  ioInstructionList ++= @pic18Instruction_block (
+    self.mInstructionLocation,
+    self.mStartBlockName,
+    inlinedBlockList,
+    self.mEndOfBlockInstruction
+  )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @pic18Instruction_FOREVER.performInlining
+  (let @stringset inInlinedRoutineSet,
+  let @declaredRoutineMap inDeclaredRoutineMap,
+  let @stringset inCurrentlyInlinedRoutineSet,
+  ?![@pic18PiccoloInstruction] ioInstructionList
+) {
+  performInlineFromInstructionList (
+    self.mInstructionList,
+    inInlinedRoutineSet,
+    inDeclaredRoutineMap,
+    inCurrentlyInlinedRoutineSet,
+    ?let [@pic18PiccoloInstruction] instructionList
+  )
+  ioInstructionList ++= @pic18Instruction_FOREVER (
+    self.mInstructionLocation,
+    instructionList,
+    self.mEndOfInstructionList
+  )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @pic18Instruction_do_while.performInlining
+  (let @stringset inInlinedRoutineSet,
+  let @declaredRoutineMap inDeclaredRoutineMap,
+  let @stringset inCurrentlyInlinedRoutineSet,
+  ?![@pic18PiccoloInstruction] ioInstructionList ) {
+  performInlineFromInstructionList (
+    self.mRepeatedInstructionList,
+    inInlinedRoutineSet,
+    inDeclaredRoutineMap,
+    inCurrentlyInlinedRoutineSet,
+    ?let [@pic18PiccoloInstruction] repeatedInstructionList
+  )
+  var whilePartList = [@pic18DoWhilePart] ()
+  for w in self.mWhilePartList do
+    performInlineFromInstructionList (
+      w.mInstructionList,
+      inInlinedRoutineSet,
+      inDeclaredRoutineMap,
+      inCurrentlyInlinedRoutineSet,
+      ?let [@pic18PiccoloInstruction] instructionList
+    )
+    whilePartList ++= @(w.mCondition, instructionList, w.mEndOfPartLocation)
+  end
+  ioInstructionList ++= @pic18Instruction_do_while (
+    self.mInstructionLocation,
+    repeatedInstructionList,
+    self.mEndOfRepeatedInstructionList,
+    whilePartList
+  )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @pic18Instruction_savebank.performInlining
+  (let @stringset inInlinedRoutineSet,
+  let @declaredRoutineMap inDeclaredRoutineMap,
+  let @stringset inCurrentlyInlinedRoutineSet,
+  ?![@pic18PiccoloInstruction] ioInstructionList ) {
+  performInlineFromInstructionList (
+    self.mInstructionList,
+    inInlinedRoutineSet,
+    inDeclaredRoutineMap,
+    inCurrentlyInlinedRoutineSet,
+    ?let [@pic18PiccoloInstruction] instructionList
+  )
+  ioInstructionList ++= @pic18Instruction_savebank (
+    self.mInstructionLocation,
+    self.mRegister,
+    instructionList,
+    self.mEndOfSaveBankInstruction
+  )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @pic18Instruction_structured_if.performInlining
+  (let @stringset inInlinedRoutineSet,
+  let @declaredRoutineMap inDeclaredRoutineMap,
+  let @stringset inCurrentlyInlinedRoutineSet,
+  ?![@pic18PiccoloInstruction] ioInstructionList ) {
+  performInlineFromInstructionList (
+    self.mThenInstructionList,
+    inInlinedRoutineSet,
+    inDeclaredRoutineMap,
+    inCurrentlyInlinedRoutineSet,
+    ?let [@pic18PiccoloInstruction] thenInstructionList
+  )
+  performInlineFromInstructionList (
+    self.mElseInstructionList,
+    inInlinedRoutineSet,
+    inDeclaredRoutineMap,
+    inCurrentlyInlinedRoutineSet,
+    ?let [@pic18PiccoloInstruction] elseInstructionList
+  )
+  ioInstructionList ++= @pic18Instruction_structured_if (
+    self.mInstructionLocation,
+    self.mIfCondition,
+    thenInstructionList,
+    elseInstructionList,
+    self.mEndOfElsePartLocation
+  )
+}
+
+//---------------------------------------------------------------------------*
+
+override proc @pic18Instruction_JSR.performInlining
+                      (let @stringset inInlinedRoutineSet,
+                      let @declaredRoutineMap inDeclaredRoutineMap,
+                      let @stringset inCurrentlyInlinedRoutineSet,
+                      ?![@pic18PiccoloInstruction] ioInstructionList ) {
+  let @bool inlineDone
+  if inDeclaredRoutineMap.contains (self.mTargetLabel.string)
+   & inInlinedRoutineSet.contains (self.mTargetLabel.string)
+   & not inCurrentlyInlinedRoutineSet.contains (self.mTargetLabel.string) then
+    inDeclaredRoutineMap.searchKey
+      (self.mTargetLabel,
+      ?let @lu32 requiredBank,
+      ?*, //??@lu32 returnedBank
+      ?*, //??@bool preservesBank
+      ?let @bool isNoReturn,
+      ?let [@pic18PiccoloInstruction] instructionList
+    )
+    if isNoReturn then
+      error self.mTargetLabel: "a \"noreturn\" routine cannot be inlined" spoil inlineDone
+    else
+      if requiredBank.u32 != @u32. max then
+        ioInstructionList ++= @pic18Instruction_checkbank (self.mInstructionLocation, requiredBank.u32)
+      end
+      var @stringset currentlyInlinedRoutineSet = inCurrentlyInlinedRoutineSet
+      currentlyInlinedRoutineSet ++= self.mTargetLabel.string
+      for i in instructionList do
+        i.performInlining
+          (inInlinedRoutineSet,
+          inDeclaredRoutineMap,
+          currentlyInlinedRoutineSet,
+          !?ioInstructionList
+        )
+      end
+      inlineDone = true
+    end
+  else
+    inlineDone = false
+  end
+  if not inlineDone then
+    ioInstructionList ++= self
+  end
+}
+
+//---------------------------------------------------------------------------*
+
+proc performInlineFromInstructionList
+  (let [@pic18PiccoloInstruction] inInstructionList,
+  let @stringset inInlinedRoutineSet,
+  let @declaredRoutineMap inDeclaredRoutineMap,
+  let @stringset inCurrentlyInlinedRoutineSet,
+  ![@pic18PiccoloInstruction] outInstructionList ) {
+  outInstructionList = [@pic18PiccoloInstruction] ()
+  for i in  inInstructionList do
+    i.performInlining
+      (inInlinedRoutineSet,
+      inDeclaredRoutineMap,
+      inCurrentlyInlinedRoutineSet,
+      !?outInstructionList
+   )
+  end
+}
+
+//---------------------------------------------------------------------------*
+
+proc pic18PerformRoutineInline
+  (let @stringset inInlinedRoutineSet,
+  let @declaredRoutineMap inDeclaredRoutineMap,
+  ?![@pic18InterruptDefinition] ioInterruptDefinitionList,
+  ?![@pic18RoutineDefinition] ioRoutineDefinitionList
+) {
+//--- Interrupt routines
+  var interruptDefinitionList = [@pic18InterruptDefinition] ()
+  for it in ioInterruptDefinitionList do
+    performInlineFromInstructionList (
+      it.mInstructionList,
+      inInlinedRoutineSet,
+      inDeclaredRoutineMap,
+      [],
+      ?let [@pic18PiccoloInstruction] instructionList
+    )
+    interruptDefinitionList ++= @(
+      it.mInterruptName,
+      it.mFastReturn,
+      instructionList,
+      it.mEndOfInterruptLocation
+    )
+  end
+  ioInterruptDefinitionList = interruptDefinitionList
+//--- Regular routines
+  var routineDefinitionList = [@pic18RoutineDefinition] ()
+  for r in ioRoutineDefinitionList do
+    performInlineFromInstructionList (
+      r.mInstructionList,
+      inInlinedRoutineSet,
+      inDeclaredRoutineMap,
+      [],
+      ?let [@pic18PiccoloInstruction] instructionList
+    )
+    routineDefinitionList ++= @(
+      r.mRoutineName,
+      r.mRequiredBank,
+      r.mReturnedBank,
+      r.mPreservesBank,
+      r.mIsNoReturn,
+      instructionList,
+      r.mEndOfRoutineLocation
+    )
+  end
+  ioRoutineDefinitionList = routineDefinitionList
+}
+
+//---------------------------------------------------------------------------*
+

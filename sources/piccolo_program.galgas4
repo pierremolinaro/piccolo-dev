@@ -1,12 +1,13 @@
+
 //--- Prologue routine
 before {
 //------------------------------------------------ Print supported device list
-  if option piccolo_options_not_in_cocoa [outputDeviceList.value]
-   | option piccolo_options_not_in_cocoa [outputPic18DeviceList.value]
-   | option piccolo_options_not_in_cocoa [outputBaselineDeviceList.value]
-   | option piccolo_options_not_in_cocoa [outputMidrangeDeviceList.value] then
+  if @buildOptionValue.outputDeviceList
+   | @buildOptionValue.outputPic18DeviceList
+   | @buildOptionValue.outputBaselineDeviceList
+   | @buildOptionValue.outputMidrangeDeviceList then
   //--- Enumerate devices
-    let [@string] allDevices = filewrapper [embeddedDevices].allTextFilePaths
+    let [@string] allDevices = @embeddedDevices.contents ().allTextFilePaths
     var pic18_devices = [@string] ()
     var midrange_devices = [@string] ()
     var baseline_devices = [@string] ()
@@ -24,9 +25,9 @@ before {
       end
     end
   //--- Print baseline device list
-    if option piccolo_options_not_in_cocoa [outputDeviceList.value] | option piccolo_options_not_in_cocoa [outputBaselineDeviceList.value] then
+    if @buildOptionValue.outputDeviceList | @buildOptionValue.outputBaselineDeviceList then
       print (baseline_devices.count.string + " baseline devices supported by Piccolo " + @application.projectVersionString + ":\n")
-      var @uint idx = 0
+      var @u32 idx = 0
       for d in baseline_devices do
         print (d.rightPadding (15, ' '))
         idx += 1
@@ -40,9 +41,9 @@ before {
       end
     end
   //--- Print mid-range device list
-    if option piccolo_options_not_in_cocoa [outputDeviceList.value] | option piccolo_options_not_in_cocoa [outputMidrangeDeviceList.value] then
+    if @buildOptionValue.outputDeviceList | @buildOptionValue.outputMidrangeDeviceList then
       print (midrange_devices.count.string + " mid-range devices supported by Piccolo " + @application.projectVersionString + ":\n")
-      var @uint idx = 0
+      var @u32 idx = 0
       for d in midrange_devices do
         print (d.rightPadding (15, ' '))
         idx += 1
@@ -56,9 +57,9 @@ before {
       end
     end
   //--- Print pic18 device list
-    if option piccolo_options_not_in_cocoa [outputDeviceList.value] | option piccolo_options_not_in_cocoa [outputPic18DeviceList.value] then
+    if @buildOptionValue.outputDeviceList | @buildOptionValue.outputPic18DeviceList then
       print (pic18_devices.count.string + " pic18 devices supported by Piccolo " + @application.projectVersionString + ":\n")
-      var @uint idx = 0
+      var @u32 idx = 0
       for d in pic18_devices do
         print (d.rightPadding (15, ' '))
         idx += 1
@@ -74,13 +75,13 @@ before {
   //---
   end
 //------------------------------------------------ Export Device definition files
-  if option piccolo_options_not_in_cocoa [exportDeviceFiles.value].count > 0 then
-    let @string dir = option piccolo_options_not_in_cocoa [exportDeviceFiles.value]
+  if @buildOptionValue.exportDeviceFiles.count > 0 then
+    let @string dir = @buildOptionValue.exportDeviceFiles
     if not dir.directoryExists then
       dir.makeDirectory ()
     end
-    let @filewrapper fw = filewrapper [embeddedDevices]
-    let [@string] allDevices = filewrapper [embeddedDevices].allTextFilePaths
+    let @filewrapper fw = @embeddedDevices.contents ()
+    let [@string] allDevices = @embeddedDevices.contents ().allTextFilePaths
     for d in allDevices do
       let @string definitionString = fw.textFileContentsAtPath (d)
       definitionString.writeToFile (dir + d)
@@ -88,12 +89,12 @@ before {
     print (allDevices.count.string + " devices copied in '" + dir + "' directory\n")
   end
 //------------------------------------------------ Print RAM description
-  let @string deviceForMemoryDescription = option piccolo_options_not_in_cocoa [memoryDescription.value]
+  let @string deviceForMemoryDescription = @buildOptionValue.memoryDescription
   if deviceForMemoryDescription.count > 0 then
     let @string devicePath = "/" + deviceForMemoryDescription + ".piccoloDevice"
-    if filewrapper [embeddedDevices].fileExistsAtPath (devicePath) then
+    if @embeddedDevices.contents ().fileExistsAtPath (devicePath) then
       parseDeviceDefinition (@lstring ( deviceForMemoryDescription, @location.here), ?let piccoloDeviceModel)
-      var @uint totalRam = 0
+      var @u32 totalRam = 0
       for r in piccoloDeviceModel.mRamBankTable do
         totalRam  = totalRam  + r.mLastAddressPlusOne - r.mFirstFreeAddress
       end
@@ -112,17 +113,17 @@ before {
       end
       switch piccoloDeviceModel.mProcessorType
       case pic18_60, pic18_80 :
-        print ("  ROM size: " + piccoloDeviceModel.mRomSize.uint.string + " bytes\n")
+        print ("  ROM size: " + piccoloDeviceModel.mRomSize.u32.string + " bytes\n")
       case midrange :
-        let @uint pageCount = (piccoloDeviceModel.mRomSize.uint + 2047) / 2048
+        let @u32 pageCount = (piccoloDeviceModel.mRomSize.u32 + 2047) / 2048
         var @string s = ""
         if pageCount > 1 then
           s = "s"
         end
-        print ("  ROM size: " + piccoloDeviceModel.mRomSize.uint.string + " instructions ("
+        print ("  ROM size: " + piccoloDeviceModel.mRomSize.u32.string + " instructions ("
         + pageCount.string + " page" + s + ")\n")
       case baseline :
-        print ("  ROM size: " + piccoloDeviceModel.mRomSize.uint.string + " instructions\n")
+        print ("  ROM size: " + piccoloDeviceModel.mRomSize.u32.string + " instructions\n")
       end
       if piccoloDeviceModel.mEepromSize == 0 then
         print ("  No EEPROM\n")
@@ -131,14 +132,14 @@ before {
         + piccoloDeviceModel.mEepromAddress.hexString + ")\n")
       end
     else
-      error (.here:"The " + deviceForMemoryDescription + " device is not supported or does not exist")
+      error .here:"The " + deviceForMemoryDescription + " device is not supported or does not exist"
     end
   end
 //------------------------------------------------ Print REGISTERS description
-  let @string deviceForRegistersDescription = option piccolo_options_not_in_cocoa [registerDescription.value]
+  let @string deviceForRegistersDescription = @buildOptionValue.registerDescription
   if deviceForRegistersDescription.count > 0 then
     let @string devicePath = "/" + deviceForRegistersDescription + ".piccoloDevice"
-    if filewrapper [embeddedDevices].fileExistsAtPath (devicePath) then
+    if @embeddedDevices.contents ().fileExistsAtPath (devicePath) then
       parseDeviceDefinition (@lstring (  deviceForRegistersDescription, @location.here), ?let piccoloDeviceModel)
       print (deviceForRegistersDescription + " has " + piccoloDeviceModel.mRegisterTable.count.string + " special registers:\n")
       for register in  piccoloDeviceModel.mRegisterTable do
@@ -151,23 +152,23 @@ before {
         print (s)
       end
     else
-      error (.here:"The " + deviceForRegistersDescription + " device is not supported or does not exist")
+      error .here:"The " + deviceForRegistersDescription + " device is not supported or does not exist"
     end
   end
 //------------------------------------------------ Print CONFIGURATION description
-  let @string deviceForConfigDescription = option piccolo_options_not_in_cocoa [configDescription.value]
+  let @string deviceForConfigDescription = @buildOptionValue.configDescription
   if deviceForConfigDescription.count > 0 then
     let @string devicePath = "/" + deviceForConfigDescription + ".piccoloDevice"
-    if filewrapper [embeddedDevices].fileExistsAtPath (devicePath) then
+    if @embeddedDevices.contents ().fileExistsAtPath (devicePath) then
       parseDeviceDefinition (@lstring (  deviceForConfigDescription, @location.here), ?let piccoloDeviceModel)
       print (deviceForConfigDescription + " has " + piccoloDeviceModel.mConfigRegisterMap.count.string + " configuration registers:\n")
       for d in piccoloDeviceModel.mConfigRegisterMap do
-        var @string s = "REGISTER '" + d.lkey + "' at " + d.mRegisterAddress.uint.hexString + ", width " + d.mRegisterWidth.uint.string + "\n"
+        var @string s = "REGISTER '" + d.lkey + "' at " + d.mRegisterAddress.u32.hexString + ", width " + d.mRegisterWidth.u32.string + "\n"
         for im in d.mIllegalMaskList do
-          s += "  illegal value " + im.mIllegalValue.uint.hexString + " mask " + im.mIllegalMask.uint.hexString + " description \"" + im.mDescription + "\"\n"
+          s += "  illegal value " + im.mIllegalValue.u32.hexString + " mask " + im.mIllegalMask.u32.hexString + " description \"" + im.mDescription + "\"\n"
         end
         for others in d.mConfigRegisterMaskMap do
-          s += "  setting '" + others.lkey + "': mask " + others.mMaskValue.uint.hexString + " description \"" + others.mDescription + "\"\n"
+          s += "  setting '" + others.lkey + "': mask " + others.mMaskValue.u32.hexString + " description \"" + others.mDescription + "\"\n"
           for second in  others.mFieldSettingMap do
             s += "    value " + second.mValue.hexString + " description \"" + second.lkey + "\"\n"
           end
@@ -175,7 +176,7 @@ before {
         print (s)
       end
     else
-      error (.here:"The " + deviceForConfigDescription + " device is not supported or does not exist")
+      error .here:"The " + deviceForConfigDescription + " device is not supported or does not exist"
     end
   end
 }

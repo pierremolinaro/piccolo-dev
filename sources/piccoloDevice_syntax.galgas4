@@ -1,4 +1,4 @@
-syntax piccoloDevice_syntax (piccoloDevice_lexique) {
+syntax piccoloDevice_syntax : piccoloDevice_lexique {
 
 //----------------------------------------------------*
 
@@ -23,37 +23,37 @@ rule <start_symbol>
   elsif processorName.string == "baseline" then
     processorType = @processorType. baseline
   else
-    error (@location.here : "The '" + processorName + "' processor is not handled" spoil processorType)
+    error @location.here : "The '" + processorName + "' processor is not handled" spoil processorType
   end
   $;$
   $romsize$
-  $integer$ (?let @luint romSize)
+  $integer$ (?let @lu32 romSize)
   $;$
-  let @uint eepromSize
-  let @uint eepromAddress
+  let @u32 eepromSize
+  let @u32 eepromAddress
   select
     eepromSize = 0
     eepromAddress = 0
   or
     $eepromsize$
-    $integer$ (?let @luint l_eepromSize)
-    eepromSize = l_eepromSize.uint
+    $integer$ (?let @lu32 l_eepromSize)
+    eepromSize = l_eepromSize.u32
     $at$
-    $integer$ (?let @luint l_eepromAddress)
-    eepromAddress = l_eepromAddress.uint
+    $integer$ (?let @lu32 l_eepromAddress)
+    eepromAddress = l_eepromAddress.u32
     $;$
   end
   $bank$
-  $integer$ (?let @luint bankCount)
+  $integer$ (?let @lu32 bankCount)
   $;$
   repeat
   while
     $unusedregister$
-    $integer$ (?*) // let @luint unusedRegisterStart
+    $integer$ (?*) // let @lu32 unusedRegisterStart
     select
     or
      $to$
-     $integer$ (?*) // let @luint unusedRegisterEnd
+     $integer$ (?*) // let @lu32 unusedRegisterEnd
     end
     $;$
   end
@@ -63,16 +63,16 @@ rule <start_symbol>
     $ram$
     $identifier$ (?let @lstring ramName)
     $:$
-    $integer$ (?let @luint ramStart)
+    $integer$ (?let @lu32 ramStart)
     $to$
-    $integer$ (?let @luint ramEnd)
-    var mirrorOffsetList =[@uint] ()
+    $integer$ (?let @lu32 ramEnd)
+    var mirrorOffsetList =[@u32] ()
     select
     or
       $mirrorat$
       repeat
-        $integer$ (?let @luint mirrorStartAddress)
-        mirrorOffsetList ++= mirrorStartAddress.uint - ramStart.uint
+        $integer$ (?let @lu32 mirrorStartAddress)
+        mirrorOffsetList ++= mirrorStartAddress.u32 - ramStart.u32
       while
         $,$
       end
@@ -80,9 +80,9 @@ rule <start_symbol>
     $;$
     !?ramBankTable.insertKey
       (ramName,
-      ramStart.uint, // Start
-      ramStart.uint, // First free address (mutable)
-      ramEnd.uint + 1,
+      ramStart.u32, // Start
+      ramStart.u32, // First free address (mutable)
+      ramEnd.u32 + 1,
       mirrorOffsetList
     )
   end
@@ -92,39 +92,39 @@ rule <start_symbol>
     $register$
     $identifier$ (?let @lstring registerName)
     $at$
-    var registerAddressList =[@uint] ()
+    var registerAddressList =[@u32] ()
     repeat
-      $integer$ (?let @luint registerAddress)
-      registerAddressList ++= registerAddress.uint
+      $integer$ (?let @lu32 registerAddress)
+      registerAddressList ++= registerAddress.u32
     while
       $,$
     end
     $<$
-    var @uint sliceIndex = 8
+    var @u32 sliceIndex = 8
     var bitSliceTable =@bitSliceTable ()
     var @string bitDefinitionString = " <"
     repeat
       select
-        var @uint sliceWidth = 0 // Means undefined
+        var @u32 sliceWidth = 0 // Means undefined
         repeat
-          var @uint sliceBase = sliceIndex
+          var @u32 sliceBase = sliceIndex
           $identifier$ (?let @lstring sliceName)
           select
             if (sliceWidth != 0) & (sliceWidth != 1) then
-              error (sliceName:"a slice of 1 bit is expected for '" + sliceName + "'")
+              error sliceName:"a slice of 1 bit is expected for '" + sliceName + "'"
             end
             sliceWidth = 1
             bitDefinitionString += sliceName.string
           or
             $[$
-            $integer$ (?let @luint sliceSize)
-            if (sliceWidth != 0) & (sliceWidth != sliceSize.uint) then
-              error (sliceName:"a slice of " + sliceWidth.string + " bits is expected for '" + sliceName + "'")
+            $integer$ (?let @lu32 sliceSize)
+            if (sliceWidth != 0) & (sliceWidth != sliceSize.u32) then
+              error sliceName:"a slice of " + sliceWidth.string + " bits is expected for '" + sliceName + "'"
             end
-            sliceWidth = sliceSize.uint
-            sliceBase = sliceBase + 1 - sliceSize.uint
+            sliceWidth = sliceSize.u32
+            sliceBase = sliceBase + 1 - sliceSize.u32
             $]$
-            bitDefinitionString += sliceName.string + "[" + sliceSize.uint.string + "]"
+            bitDefinitionString += sliceName.string + "[" + sliceSize.u32.string + "]"
           end
           !?bitSliceTable.insertKey (sliceName, sliceIndex-sliceWidth, sliceWidth)
         while
@@ -142,7 +142,7 @@ rule <start_symbol>
       bitDefinitionString += ", "
     end
     if sliceIndex != 0 then
-      error (registerName:"Incorrect bit definition for register '" + registerName + "'")
+      error registerName:"Incorrect bit definition for register '" + registerName + "'"
     end
     bitDefinitionString += ">"
     $>$
@@ -155,16 +155,16 @@ rule <start_symbol>
     $configuration$
     $identifier$ (?let @lstring configRegisterName)
     $at$
-    $integer$ (?let @luint configRegisterAddress)
+    $integer$ (?let @lu32 configRegisterAddress)
     $width$
-    $integer$ (?let @luint configRegisterWidth)
-    var illegalMaskList =@illegalMaskList ()
+    $integer$ (?let @lu32 configRegisterWidth)
+    var illegalMaskList = [@illegalMask] ()
     repeat
     while
       $illegal$
-      $integer$ (?let @luint illegalValue)
+      $integer$ (?let @lu32 illegalValue)
       $mask$
-      $integer$ (?let @luint illegalMask)
+      $integer$ (?let @lu32 illegalMask)
       $message$
       $string$ (?let @lstring illegalDescriptionString)
       illegalMaskList ++= @(illegalValue, illegalMask, illegalDescriptionString)
@@ -176,22 +176,22 @@ rule <start_symbol>
     while
       $identifier$ (?let @lstring maskName)
       if settingNameSet.contains (maskName.string) then
-        error (maskName:"The '" + maskName + "' setting is already defined")
+        error maskName:"The '" + maskName + "' setting is already defined"
       end
       settingNameSet ++= maskName.string
       $mask$
-      $integer$ (?let @luint maskValue)
+      $integer$ (?let @lu32 maskValue)
       $description$
       $string$ (?let @lstring maskDescriptionString)
       var fieldSettingMap =@fieldSettingMap ()
       repeat
         $setting$
-        $integer$ (?let @luint value)
+        $integer$ (?let @lu32 value)
         $mask$
-        $integer$ (?let @luint mask)
+        $integer$ (?let @lu32 mask)
         $description$
         $string$ (?let @lstring descriptionString)
-        !?fieldSettingMap.insertKey (descriptionString, value.uint, mask.uint)
+        !?fieldSettingMap.insertKey (descriptionString, value.u32, mask.u32)
       while
       end
       !?configRegisterMaskMap.insertKey (maskName, maskValue, maskDescriptionString, fieldSettingMap)
@@ -217,11 +217,11 @@ rule <start_symbol>
   var @string sharedBankName = "" // No shared bank by default
   if processorName.string == "mid-range" then
     for r in ramBankTable while sharedBankName  == "" do
-      var @uint bankAccessibility = 1 << (r.mFirstFreeAddress >> 7)
+      var @u32 bankAccessibility = 1 << (r.mFirstFreeAddress >> 7)
       for v in r.mMirrorOffsetList do
         bankAccessibility = bankAccessibility  | (1 << ((r.mFirstFreeAddress + v) >> 7))
       end
-      if (1 << bankCount.uint) == (bankAccessibility + 1) then
+      if (1 << bankCount.u32) == (bankAccessibility + 1) then
         sharedBankName = r.lkey.string
       end
     end

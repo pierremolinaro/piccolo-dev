@@ -6,13 +6,13 @@
 
 extern proc initCodeGenerator ()
 
-extern proc setEmitAddress (let @uint inAddress)
+extern proc setEmitAddress (let @u32 inAddress)
 
-extern proc currentEmitAddress (!@uint outAddress)
+extern proc currentEmitAddress (!@u32 outAddress)
 
-extern proc emitCode (let @uint inCode)
+extern proc emitCode (let @u32 inCode)
 
-extern proc emitByte (let @uint inCode)
+extern proc emitByte (let @u32 inCode)
 
 extern proc getGeneratedContents (!@string outContents)
 
@@ -22,24 +22,24 @@ extern proc get_C_ArrayHeader (let @string inSourceName ,!@string outContents)
 
 //----------------------------------------------------------------------------*
 
-func @uint.x4String () ->@string outResult {
+func @u32.x4String () ->@string {
   if self > 0xFFFF then
-    outResult = "****"
+    result = "****"
   else
-    outResult  = (self >> 12).xString
-    outResult += ((self >> 8) & 0xF).xString
-    outResult += ((self >> 4) & 0xF).xString
-    outResult += (self & 0xF).xString
+    result  = (self >> 12).xString
+    result += ((self >> 8) & 0xF).xString
+    result += ((self >> 4) & 0xF).xString
+    result += (self & 0xF).xString
   end
 }
 
 //----------------------------------------------------------------------------*
 
-proc checkCurrentEmitAddress (let @uint inCurrentAddress ) {
+proc checkCurrentEmitAddress (let @u32 inCurrentAddress ) {
   currentEmitAddress (?let addr)
-  if (@uint. errorCount == 0) & (addr != inCurrentAddress) then
-    error (@location.here:"internal error: current emit address is " + addr.hexString
-    + "; it should be " + inCurrentAddress.hexString)
+  if (@application.errorCount == 0) & (addr != inCurrentAddress) then
+    error @location.here:"internal error: current emit address is " + addr.hexString
+    + "; it should be " + inCurrentAddress.hexString
   end
 }
 
@@ -48,7 +48,7 @@ proc checkCurrentEmitAddress (let @uint inCurrentAddress ) {
 //----------------------------------------------------------------------------*
 
 map @constantMap {
-  public let @sint64 mValue
+  public let @s64 mValue
   #insertSetter insertKey #errorMessage "the '%K' constant is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' constant is not declared"
 }
@@ -59,8 +59,8 @@ map @constantMap {
 
 map @routineMap {
   public let @bool mIsNoReturn
-  public let @uint mRequiredBank
-  public let @uint mReturnedBank
+  public let @u32 mRequiredBank
+  public let @u32 mReturnedBank
   public let @bool mPreservesBank
   #insertSetter insertKey #errorMessage "the '%K' routine is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
@@ -73,26 +73,14 @@ enum @routineKind #equatable {
 }
 
 //----------------------------------------------------------------------------*
-//                                                                            *
-//                    IMMEDIAT EXPRESSION EVALUATION                          *
-//                                                                            *
-//----------------------------------------------------------------------------*
-
-abstract proc @immediatExpression.eval
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  !@sint64 outResult,
-  ?!@stringset ioUsedRegisters)
-
-//----------------------------------------------------------------------------*
 
 override proc @immediatInteger.eval
   (let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset _ioUsedRegisters
 ) {
-  outResult = self.mValue.uint.sint64
+  outResult = self.mValue.u32.s64
 }
 
 //----------------------------------------------------------------------------*
@@ -100,32 +88,32 @@ override proc @immediatInteger.eval
 override proc @immediatRegister.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters
 ) {
   if inRegisterTable.contains (self.mRegister.mRegisterName.string) then
     ioUsedRegisters ++= self.mRegister.mRegisterName.string
     inRegisterTable.searchKey (self.mRegister.mRegisterName, ?let registerAddressList, ?let size, ?2*, ?let protection)
     inRegisterTable.checkPrivateAccess (self.mRegister.mRegisterName, !write:false, protection)
-    let @uint registerAddress = registerAddressList.first
-    self.mRegister.mOffset.eval (inRegisterTable, inConstantMap, ?let @sint64 offset, !?ioUsedRegisters)
+    let @u32 registerAddress = registerAddressList.first
+    self.mRegister.mOffset.eval (inRegisterTable, inConstantMap, ?let @s64 offset, !?ioUsedRegisters)
     if offset < 0 then
-      error (self.mRegister.mEndOfOffsetExpression
-      :"index (" + offset + ") should be >= 0")
-    elsif offset.uint >= size then
-      error (self.mRegister.mEndOfOffsetExpression
-      :"index (" + offset + ") should be lower than size (" + size.string + ")")
+      error self.mRegister.mEndOfOffsetExpression
+      :"index (" + offset + ") should be >= 0"
+    elsif offset.u32 >= size then
+      error self.mRegister.mEndOfOffsetExpression
+      :"index (" + offset + ") should be lower than size (" + size.string + ")"
     end
-    outResult = registerAddress.sint64 + offset
+    outResult = registerAddress.s64 + offset
   elsif inConstantMap.contains (self.mRegister.mRegisterName.string) then
     inConstantMap.searchKey (self.mRegister.mRegisterName, ?outResult)
-    self.mRegister.mOffset.eval (inRegisterTable, inConstantMap, ?let @sint64 offset, !?ioUsedRegisters)
+    self.mRegister.mOffset.eval (inRegisterTable, inConstantMap, ?let @s64 offset, !?ioUsedRegisters)
     if 0 != offset then
-      error (self.mRegister.mEndOfOffsetExpression:
-      "index notation (" + offset + ") cannot be used with a constant")
+      error self.mRegister.mEndOfOffsetExpression:
+      "index notation (" + offset + ") cannot be used with a constant"
     end
   else
-    error (self.mRegister.mRegisterName: "'" + self.mRegister.mRegisterName + "' should be declared as ram register or as constant" spoil outResult)
+    error self.mRegister.mRegisterName: "'" + self.mRegister.mRegisterName + "' should be declared as ram register or as constant" spoil outResult
   end
 }
 
@@ -134,10 +122,10 @@ override proc @immediatRegister.eval
 override proc @immediatAdd.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   outResult = leftResult + rightResult
 }
 
@@ -146,10 +134,10 @@ override proc @immediatAdd.eval
 override proc @immediatSub.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   outResult = leftResult - rightResult
 }
 
@@ -158,10 +146,10 @@ override proc @immediatSub.eval
 override proc @immediatMul.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   outResult = leftResult * rightResult
 }
 
@@ -170,10 +158,10 @@ override proc @immediatMul.eval
 override proc @immediatDiv.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   outResult = leftResult / rightResult
 }
 
@@ -182,11 +170,11 @@ override proc @immediatDiv.eval
 override proc @immediatMod.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
-  outResult = leftResult mod rightResult
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
+  outResult = leftResult % rightResult
 }
 
 //----------------------------------------------------------------------------*
@@ -194,10 +182,10 @@ override proc @immediatMod.eval
 override proc @immediatAnd.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   outResult = leftResult & rightResult
 }
 
@@ -206,10 +194,10 @@ override proc @immediatAnd.eval
 override proc @immediatOr.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   outResult = leftResult | rightResult
 }
 
@@ -218,10 +206,10 @@ override proc @immediatOr.eval
 override proc @immediatXor.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   outResult = leftResult ^ rightResult
 }
 
@@ -230,11 +218,11 @@ override proc @immediatXor.eval
 override proc @immediatLeftShift.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
-  outResult = leftResult << rightResult.uint
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
+  outResult = leftResult << rightResult.u32
 }
 
 //----------------------------------------------------------------------------*
@@ -242,11 +230,11 @@ override proc @immediatLeftShift.eval
 override proc @immediatRightShift.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
-  outResult = leftResult >> rightResult.uint
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
+  outResult = leftResult >> rightResult.u32
 }
 
 //----------------------------------------------------------------------------*
@@ -254,10 +242,10 @@ override proc @immediatRightShift.eval
 override proc @immediatEqualTest.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   if leftResult == rightResult then
     outResult = 1
   else
@@ -270,10 +258,10 @@ override proc @immediatEqualTest.eval
 override proc @immediatNotEqualTest.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   if leftResult != rightResult then
     outResult = 1
   else
@@ -286,10 +274,10 @@ override proc @immediatNotEqualTest.eval
 override proc @immediatGreaterOrEqualTest.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   if leftResult >= rightResult then
     outResult = 1
   else
@@ -302,10 +290,10 @@ override proc @immediatGreaterOrEqualTest.eval
 override proc @immediatLowerOrEqualTest.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   if leftResult <= rightResult then
     outResult = 1
   else
@@ -318,10 +306,10 @@ override proc @immediatLowerOrEqualTest.eval
 override proc @immediatGreaterTest.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   if leftResult > rightResult then
     outResult = 1
   else
@@ -334,10 +322,10 @@ override proc @immediatGreaterTest.eval
 override proc @immediatLowerTest.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 leftResult, !?ioUsedRegisters)
-  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 rightResult, !?ioUsedRegisters)
+  self.mLeftExpression.eval (inRegisterTable, inConstantMap, ?let @s64 leftResult, !?ioUsedRegisters)
+  self.mRightExpression.eval (inRegisterTable, inConstantMap, ?let @s64 rightResult, !?ioUsedRegisters)
   if leftResult < rightResult then
     outResult = 1
   else
@@ -350,9 +338,9 @@ override proc @immediatLowerTest.eval
 override proc @immediatNegate.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 result, !?ioUsedRegisters)
+  self.mExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
   outResult = - result
 }
 
@@ -361,9 +349,9 @@ override proc @immediatNegate.eval
 override proc @immediatComplement.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters ) {
-  self.mExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 result, !?ioUsedRegisters)
+  self.mExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
   outResult = ~ result
 }
 
@@ -372,7 +360,7 @@ override proc @immediatComplement.eval
 override proc @immediatSlice.eval
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  !@sint64 outResult,
+  !@s64 outResult,
   ?!@stringset ioUsedRegisters
 ) {
   let @bitSliceTable bitSliceTable
@@ -383,32 +371,19 @@ override proc @immediatSlice.eval
   var sliceNameSet = @stringset ()
   for s in  self.mSliceExpressionList do
     if sliceNameSet.contains (s.mSliceName.string) then
-      error (s.mSliceName : "the '" + s.mSliceName + "' bit field has been already defined")
+      error s.mSliceName : "the '" + s.mSliceName + "' bit field has been already defined"
     else
       sliceNameSet ++= s.mSliceName.string
       bitSliceTable.searchKey (s.mSliceName, ?let sliceIndex, ?let sliceSize)
-      s.mExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 result, !?ioUsedRegisters)
+      s.mExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
       if (result < 0) | (result > ((1 << sliceSize) - 1)) then
-        error (s.mSliceName:"invalid immediat value associated to the '" + s.mSliceName + "' bit field, evaluated as " + result.string
-        + " (should be between 0 and " + ((1 << sliceSize) - 1).string + ")")
+        error s.mSliceName:"invalid immediat value associated to the '" + s.mSliceName + "' bit field, evaluated as " + result.string
+        + " (should be between 0 and " + ((1 << sliceSize) - 1).string + ")"
       end
       outResult = outResult | (result << sliceIndex)
       end
   end
 }
-
-//----------------------------------------------------------------------------*
-//                                                                            *
-//                        BIT NUMBER EXPRESSION                               *
-//                                                                            *
-//----------------------------------------------------------------------------*
-
-abstract proc @bitNumberExpression.getBitNumber
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@stringset ioUsedRegisters,
-  let @bitSliceTable inBitSliceTable,
-  !@uint outBitNumber)
 
 //----------------------------------------------------------------------------*
 
@@ -417,12 +392,12 @@ override proc @bitNumberLiteralValue.getBitNumber
   let @constantMap _inConstantMap,
   ?!@stringset _ioUsedRegisters,
   let @bitSliceTable _inBitSliceTable,
-  !@uint outBitNumber
+  !@u32 outBitNumber
 ) {
-  if self.mBitNumberLiteralValue.uint > 7 then
-    error (self.mBitNumberLiteralValue:"The bit number is " + self.mBitNumberLiteralValue.uint.string + " (should be <= 7)")
+  if self.mBitNumberLiteralValue.u32 > 7 then
+    error self.mBitNumberLiteralValue:"The bit number is " + self.mBitNumberLiteralValue.u32.string + " (should be <= 7)"
   end
-  outBitNumber = self.mBitNumberLiteralValue.uint
+  outBitNumber = self.mBitNumberLiteralValue.u32
 }
 
 //----------------------------------------------------------------------------*
@@ -432,14 +407,14 @@ override proc @bitNumberLabelValue.getBitNumber
   let @constantMap _inConstantMap,
   ?!@stringset _ioUsedRegisters,
   let @bitSliceTable inBitSliceTable,
-  !@uint outBitNumber
+  !@u32 outBitNumber
 ) {
   inBitSliceTable.searchKey (self.mBitNumberLabelValue, ?let sliceIndex, ?let sliceSize)
-  if self.mBitNumberIndexValue.uint > sliceSize then
-    error (self.mBitNumberIndexValue: "The " + self.mBitNumberIndexValue.uint.string
-    + " index is too large (should be < " + sliceSize.string + ")")
+  if self.mBitNumberIndexValue.u32 > sliceSize then
+    error self.mBitNumberIndexValue: "The " + self.mBitNumberIndexValue.u32.string
+    + " index is too large (should be < " + sliceSize.string + ")"
   end
-  outBitNumber = sliceIndex + self.mBitNumberIndexValue.uint
+  outBitNumber = sliceIndex + self.mBitNumberIndexValue.u32
 }
 
 //----------------------------------------------------------------------------*
@@ -449,22 +424,22 @@ override proc @bitNumberLiteralExpression.getBitNumber
   let @constantMap inConstantMap,
   ?!@stringset ioUsedRegisters,
   let @bitSliceTable _inBitSliceTable,
-  !@uint outBitNumber
+  !@u32 outBitNumber
 ) {
-  self.mBitNumberLiteralExpression.eval (inRegisterTable, inConstantMap, ?let @sint64 result, !?ioUsedRegisters)
+  self.mBitNumberLiteralExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
   if result < 0 then
-    error (self.mEndOfExpression : "bit index is " + result + ", but should be >= 0" spoil outBitNumber)
+    error self.mEndOfExpression : "bit index is " + result + ", but should be >= 0" spoil outBitNumber
   elsif result > 7 then
-    error (self.mEndOfExpression: "bit index is " + result + ", but should be <= 7" spoil outBitNumber)
+    error self.mEndOfExpression: "bit index is " + result + ", but should be <= 7" spoil outBitNumber
   else
-    outBitNumber = result.uint
+    outBitNumber = result.u32
   end
 }
 
 //----------------------------------------------------------------------------*
 
 map @symbolTableForOptimizations {
-  public let @uint mDefinitionLineIndex
+  public let @u32 mDefinitionLineIndex
   public let @bool mIsDeletable
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' label is not declared"

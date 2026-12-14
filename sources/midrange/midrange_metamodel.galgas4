@@ -1,0 +1,382 @@
+//----------------------------------------------------*
+
+abstract class @midrange_instruction {
+  public let @location mInstructionLocation
+
+  abstract proc build_midrange_ipic_instructionList (let @routineMap _inRoutineMap,
+                                                     let @registerTable inRegisterTable,
+                                                     let @constantMap inConstantMap,
+                                                     ?!@u32 ioLocalLabelIndex,
+                                                     ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
+                                                     ?!@string ioListFileContents,
+                                                     let @u32 inTotalBankCount,
+                                                     ?!@u32 ioCurrentBank,
+                                                     let @bool inShouldPreserveBank,
+                                                     ?!@bool ioContinuesInSequence,
+                                                     let @routineKind inRoutineKind,
+                                                     ?!@stringset ioUsedRegisters)
+
+  abstract proc addUsedRoutines (?!@stringset ioUsedRoutines)
+
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_nobanksel : @midrange_instruction {
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_banksel : @midrange_instruction {
+  public let @lu32 mBankIndex
+  public let @bool mWarningOnUselessBanksel
+}
+
+//----------------------------------------------------*
+
+class @midrangeInstruction_checkbank : @midrange_instruction {
+  public let @u32 mBankIndex
+}
+
+//----------------------------------------------------*
+
+class @midrangeInstruction_checknobank : @midrange_instruction {
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_banksel_register : @midrange_instruction {
+  public let @registerExpression mRegister
+  public let @bool mWarningOnUselessBanksel
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_savebank : @midrange_instruction {
+  public let @registerExpression mRegister
+  public let [@midrange_instruction] mInstructionList
+  public let @location mEndOfSaveBankInstruction
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_STATIC_REPEAT : @midrange_instruction {
+  public let @lstring mConstantName
+  public let @immediatExpression mLowerBoundExpression
+  public let @immediatExpression mUpperBoundExpression
+  public let [@midrange_instruction] mInstructionList
+  public let @location mEndOfInstruction
+}
+
+//----------------------------------------------------*
+
+enum @midrange_instruction_FD_base_code #equatable {
+  case ADDWF  case ANDWF  case COMF  case DECF  case DECFSZ  case INCF  case INCFSZ  case IORWF  case MOVF  case RLF  case RRF  case SUBWF  case SWAPF  case XORWF
+}
+
+func @midrange_instruction_FD_base_code.mnemonic () -> @string {
+  switch self
+    case ADDWF : result = "ADDWF"
+    case ANDWF : result = "ANDWF"
+    case COMF : result = "COMF"
+    case DECF : result = "DECF"
+    case DECFSZ : result = "DECFSZ"
+    case INCF : result = "INCF"
+    case INCFSZ : result = "INCFSZ"
+    case IORWF : result = "IORWF"
+    case MOVF : result = "MOVF"
+    case RLF : result = "RLF"
+    case RRF : result = "RRF"
+    case SUBWF : result = "SUBWF"
+    case SWAPF : result = "SWAPF"
+    case XORWF : result = "XORWF"
+  end
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_FD : @midrange_instruction {
+  public let @midrange_instruction_FD_base_code mInstruction_FD_base_code
+  public let @registerExpression mRegisterExpression
+  public let @bool m_W_isDestination
+}
+
+//----------------------------------------------------*
+
+enum @midrange_F_instruction_base_code {
+  case CLRF  case MOVWF
+}
+
+func @midrange_F_instruction_base_code.mnemonic () -> @string {
+  switch self
+    case CLRF   : result = "CLRF"
+    case MOVWF  : result = "MOVWF"
+  end
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_F : @midrange_instruction {
+  public let @midrange_F_instruction_base_code mFAinstruction
+  public let @registerExpression mRegisterExpression
+}
+
+//----------------------------------------------------*
+
+enum @midrange_bit_oriented_op {
+  case BCF  case BSF
+}
+
+func @midrange_bit_oriented_op.mnemonic () -> @string {
+  switch self
+    case BCF : result = "BCF"
+    case BSF : result = "BSF"
+  end
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_FB : @midrange_instruction {
+  public let @midrange_bit_oriented_op mBitOrientedOp
+  public let @registerExpression mRegisterExpression
+  public let @bitNumberExpression mBitNumber
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_CALL : @midrange_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_JSR : @midrange_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_JUMP : @midrange_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_GOTO : @midrange_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_CLRWDT : @midrange_instruction {
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_CLRW : @midrange_instruction {
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_NOP : @midrange_instruction {
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_SLEEP : @midrange_instruction {
+}
+
+//----------------------------------------------------*
+
+enum @midrange_literal_instruction_opcode #equatable {
+  case ADDLW  case ANDLW  case IORLW  case MOVLW  case RETLW  case SUBLW  case XORLW
+}
+
+func @midrange_literal_instruction_opcode.mnemonic () -> @string {
+  switch self
+    case ADDLW : result = "ADDLW"
+    case ANDLW : result = "ANDLW"
+    case IORLW : result = "IORLW"
+    case MOVLW : result = "MOVLW"
+    case RETLW : result = "RETLW"
+    case SUBLW : result = "SUBLW"
+    case XORLW : result = "XORLW"
+  end
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_literalOperation : @midrange_instruction {
+  public let @midrange_literal_instruction_opcode mLiteralInstruction
+  public let @immediatExpression mImmediatExpression
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_MNOP : @midrange_instruction {
+  public let @lu32 mOccurrenceFactor
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_FOREVER : @midrange_instruction {
+  public let [@midrange_instruction] mInstructionList
+  public let @location mEndOfInstructionList
+}
+
+//----------------------------------------------------*
+
+abstract class @midrange_instruction_IF_SEMI_COLON : @midrange_instruction {
+  public let @midrange_instruction mInstruction
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_IF_BitTest : @midrange_instruction_IF_SEMI_COLON {
+  public let @bool mSkipIfSet
+  public let @registerExpression mRegisterExpression
+  public let @bitNumberExpression mBitNumber
+}
+
+proc @midrange_instruction_IF_BitTest.getBaseCode (!@u32 outBaseCode ) {
+  if self.mSkipIfSet then
+    outBaseCode = 0x1C00 // BTFSS
+  else
+    outBaseCode = 0x1800 // BTFSC
+  end
+}
+
+proc @midrange_instruction_IF_BitTest.getMnemonic (!@string outMnemonic ) {
+  if self.mSkipIfSet then
+    outMnemonic = "BTFSS"
+  else
+    outMnemonic = "BTFSC"
+  end
+}
+
+
+//----------------------------------------------------*
+
+class @midrange_instruction_IF_IncDec : @midrange_instruction_IF_SEMI_COLON {
+  public let @bool mIncrement
+  public let @registerExpression mRegisterExpression
+  public let @bool m_W_isDestination
+}
+
+//----------------------------------------------------*
+
+abstract class @midrange_conditionExpression {
+
+  abstract proc buildIPICinstructionForCondition (let @u32 inTotalBankCount,
+                                                  let @u32 inCurrentBank,
+                                                  let @registerTable inRegisterTable,
+                                                  let @constantMap inConstantMap,
+                                                  ?!@u32 ioLocalLabelIndex,
+                                                  let @bool inComplementaryBranch,
+                                                  let @location inInstructionLocation,
+                                                  let @string inTargetLabel,
+                                                  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
+                                                  ?!@string _ioListFileContents,
+                                                  ?!@stringset ioUsedRegisters)
+
+  abstract proc computeInstructionCountForCondition (let @bool inComplementaryBranch,
+                                                     !@u32 outInstructionCount)
+}
+
+//----------------------------------------------------*
+
+class @midrange_incDecRegisterInCondition : @midrange_conditionExpression {
+  public let @registerExpression mRegisterExpression
+  public let @bool mIncrement
+  public let @bool m_W_isDestination
+  public let @bool mBranchIfZero
+}
+
+//----------------------------------------------------*
+
+class @midrange_negateCondition : @midrange_conditionExpression {
+  public let @midrange_conditionExpression mCondition
+}
+
+//----------------------------------------------------*
+
+class @midrange_andCondition : @midrange_conditionExpression {
+  public let @midrange_conditionExpression mLeftExpression
+  public let @midrange_conditionExpression mRightExpression
+}
+
+//----------------------------------------------------*
+
+class @midrange_bitTest_in_structured_if_condition : @midrange_conditionExpression {
+  public let @registerExpression mRegisterExpression
+  public let @bitNumberExpression mBitNumber
+//  @bool mBTFSSinstruction
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_structured_if : @midrange_instruction {
+  public let @midrange_conditionExpression mIfCondition
+  public let [@midrange_instruction] mThenInstructionList
+  public let [@midrange_instruction] mElseInstructionList
+  public let @location mEndOfElsePartLocation
+}
+
+//----------------------------------------------------*
+
+struct @midrange_part {
+  public let @midrange_conditionExpression mCondition
+  public let [@midrange_instruction] mInstructionList
+  public let @location mEndOfPartLocation
+}
+
+//----------------------------------------------------*
+
+class @midrange_instruction_do_while : @midrange_instruction {
+  public let [@midrange_instruction] mRepeatedInstructionList
+  public let @location mEndOfRepeatedInstructionList
+  public let [@midrange_part] mWhilePartList
+}
+
+//----------------------------------------------------*
+
+struct @midrange_interruptDefinition {
+  public let @location mInterruptLocation
+  public let [@midrange_instruction] mInstructionList
+  public let @lstring mFirstSaveRegister
+  public let @lstring mSecondSaveRegister
+  public let @location mEndOfInterruptLocation
+}
+
+//----------------------------------------------------*
+
+struct @midrange_routineDefinition {
+  public let @lstring mRoutineName
+  public let @lu32 mPage
+  public let @lu32 mRequiredBank
+  public let @lu32 mReturnedBank
+  public let @bool mPreservesBank
+  public let @bool mIsNoReturn
+  public let [@midrange_instruction] mInstructionList
+  public let @location mEndOfRoutineLocation
+}
+
+//----------------------------------------------------*
+
+struct @midrange_model {
+  public let @lstring mProgramName
+  public let @lstring mDeviceName
+  public let [@configDefinition] mConfigDefinitionList
+  public let [@ramDefinition] mRamDefinitionList
+  public let [@lstring] mUnusedRegisterList
+  public let [@midrange_interruptDefinition] mInterruptDefinitionList
+  public let [@constantDefinition] mConstantDefinitionList
+  public let [@midrange_routineDefinition] mRoutineDefinitionList
+  public let [@lstring] mUnusedRoutineList
+  public let @bool mNeedsComputedGoto2
+  public let @bool mNeedsComputedGoto4
+  public let @location mEndOfProgram
+}
+
+//----------------------------------------------------*
+

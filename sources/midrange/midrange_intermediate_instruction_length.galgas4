@@ -1,0 +1,72 @@
+
+
+//----------------------------------------------------*
+
+override func @midrange_intermediate_NULL.instructionLength () -> @u32 {
+  result = 0
+}
+
+//----------------------------------------------------*
+
+override func @midrange_intermediate_pseudo_ORG.instructionLength () -> @u32 {
+  result = 0
+}
+
+//----------------------------------------------------*
+
+override func @midrange_intermediate_pseudo_LABEL.instructionLength () -> @u32 {
+  result = 0
+}
+
+//----------------------------------------------------*
+
+override func @midrange_intermediate_actualInstruction.instructionLength () -> @u32 {
+  result = 1
+}
+
+//----------------------------------------------------*
+
+override
+func @midrange_intermediate_JUMP.instructionLength () -> @u32 {
+  result = 1
+  if self.mBit11 != @midrange_call_goto_bit. noChange then
+    result += 1
+  end
+  if self.mBit12 != @midrange_call_goto_bit. noChange then
+    result += 1
+  end
+}
+
+//----------------------------------------------------*
+
+override
+func @midrange_intermediate_JSR.instructionLength () -> @u32 {
+  result = 1
+  if self.mBit11 != @midrange_call_goto_bit. noChange then
+    result = result  + 2
+  end
+  if self.mBit12 != @midrange_call_goto_bit. noChange then
+    result = result  + 2
+  end
+}
+
+//----------------------------------------------------*
+
+override
+func @midrange_intermediate_instruction_MNOP.instructionLength () -> @u32 {
+  result = self.mOccurrenceFactor.u32
+}
+
+//----------------------------------------------------*
+
+override
+func @midrange_intermediate_incDecRegisterInCondition.instructionLength () -> @u32 {
+  if self.mBranchIfZero then
+    result = 3
+  else
+    result = 2
+  end
+}
+
+//----------------------------------------------------*
+

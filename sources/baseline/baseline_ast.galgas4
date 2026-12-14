@@ -1,0 +1,245 @@
+//----------------------------------------------------*
+
+abstract class @baseline_instruction {
+  public let @location mInstructionLocation
+
+  abstract proc addUsedRoutines (?!@stringset ioUsedRoutines)
+
+  abstract proc build_baseline_intermediate_instructionList (let @u32 _inCurrentPage,
+                                                let @baselineRoutineMap _inRoutineMap,
+                                                let @registerTable inRegisterTable,
+                                                let @constantMap _inConstantMap,
+                                                ?!@u32 _ioLocalLabelIndex,
+                                  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
+                                  ?!@string ioListFileContents,
+                                  ?!@bool ioContinuesInSequence,
+                                  let @routineKind _inRoutineKind,
+                                  let @bool inLastInstructionShouldReturn,
+                                  ?!@stringset ioUsedRegisters)
+
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_FD : @baseline_instruction {
+  public let @baseline_instruction_FD_base_code mInstruction_FD_base_code
+  public let @registerExpression mRegisterExpression
+  public let @bool m_W_isDestination
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_F : @baseline_instruction {
+  public let @baseline_F_instruction_base_code mFAinstruction
+  public let @registerExpression mRegisterExpression
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_FB : @baseline_instruction {
+  public let @baseline_bit_oriented_op mBitOrientedOp
+  public let @registerExpression mRegisterExpression
+  public let @bitNumberExpression mBitNumber
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_CALL : @baseline_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_JSR : @baseline_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_GOTO : @baseline_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_JUMP : @baseline_instruction {
+  public let @lstring mTargetLabel
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_WO_OPERAND : @baseline_instruction {
+  public let @baseline_WO_OPERAND_group mInstruction
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_TRIS : @baseline_instruction {
+  public let @lstring mOperand
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_literalOperation : @baseline_instruction {
+  public let @baseline_literal_instruction_opcode mLiteralInstruction
+  public let @immediatExpression mImmediatExpression
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_MNOP : @baseline_instruction {
+  public let @lu32 mOccurrenceFactor
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_FOREVER : @baseline_instruction {
+  public let [@baseline_instruction] mInstructionList
+  public let @location mEndOfInstructionList
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_STATIC_REPEAT : @baseline_instruction {
+  public let @lstring mConstantName
+  public let @immediatExpression mLowerBoundExpression
+  public let @immediatExpression mUpperBoundExpression
+  public let [@baseline_instruction] mInstructionList
+  public let @location mEndOfInstruction
+}
+
+//----------------------------------------------------*
+
+abstract class @baseline_instruction_IF_SEMI_COLON : @baseline_instruction {
+  public let @baseline_instruction mInstruction
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_IF_BitTest : @baseline_instruction_IF_SEMI_COLON {
+  public let @bool mSkipIfSet
+  public let @registerExpression mRegisterExpression
+  public let @bitNumberExpression mBitNumber
+}
+
+proc @baseline_instruction_IF_BitTest.getBaseCode (!@u32 outBaseCode ) {
+  if self.mSkipIfSet then
+    outBaseCode = 0x1C00 // BTFSS
+  else
+    outBaseCode = 0x1800 // BTFSC
+  end
+}
+
+proc @baseline_instruction_IF_BitTest.getMnemonic (!@string outMnemonic ) {
+  if self.mSkipIfSet then
+    outMnemonic = "BTFSS"
+  else
+    outMnemonic = "BTFSC"
+  end
+}
+
+
+//----------------------------------------------------*
+
+class @baseline_instruction_IF_IncDec : @baseline_instruction_IF_SEMI_COLON {
+  public let @bool mIncrement
+  public let @registerExpression mRegisterExpression
+  public let @bool m_W_isDestination
+}
+
+//----------------------------------------------------*
+
+abstract class @baseline_conditionExpression {
+
+  abstract proc build_intermediate_condition_instructions (let @u32 inCurrentPage,
+                                                           let @registerTable inRegisterTable,
+                                                           let @constantMap inConstantMap,
+                                                           ?!@u32 ioLocalLabelIndex,
+                                                           let @bool inComplementaryBranch,
+                                                           let @location inInstructionLocation,
+                                                           let @string inTargetLabel,
+                                                           ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
+                                                           ?!@stringset ioUsedRegisters)
+}
+
+//----------------------------------------------------*
+
+class @baseline_incDecRegisterInCondition : @baseline_conditionExpression {
+  public let @registerExpression mRegisterExpression
+  public let @bool mIncrement
+  public let @bool m_W_isDestination
+  public let @bool mBranchIfZero
+}
+
+//----------------------------------------------------*
+
+class @baseline_negateCondition : @baseline_conditionExpression {
+  public let @baseline_conditionExpression mCondition
+}
+
+//----------------------------------------------------*
+
+class @baseline_andCondition : @baseline_conditionExpression {
+  public let @baseline_conditionExpression mLeftExpression
+  public let @baseline_conditionExpression mRightExpression
+}
+
+//----------------------------------------------------*
+
+class @baseline_bitTest_in_structured_if_condition : @baseline_conditionExpression {
+  public let @registerExpression mRegisterExpression
+  public let @bitNumberExpression mBitNumber
+//  @bool mBTFSSinstruction
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_structured_if : @baseline_instruction {
+  public let @baseline_conditionExpression mIfCondition
+  public let [@baseline_instruction] mThenInstructionList
+  public let [@baseline_instruction] mElseInstructionList
+  public let @location mEndOfElsePartLocation
+}
+
+//----------------------------------------------------*
+
+struct @baseline_part {
+  public let @baseline_conditionExpression mCondition
+  public let [@baseline_instruction] mInstructionList
+  public let @location mEndOfPartLocation
+}
+
+//----------------------------------------------------*
+
+class @baseline_instruction_do_while : @baseline_instruction {
+  public let [@baseline_instruction] mRepeatedInstructionList
+  public let @location mEndOfRepeatedInstructionList
+  public let [@baseline_part] mWhilePartList
+}
+
+//----------------------------------------------------*
+
+struct @baseline_routineDefinition {
+  public let @lstring mRoutineName
+  public let @lu32 mPage
+  public let @bool mIsNoReturn
+  public let [@baseline_instruction] mInstructionList
+  public let @location mEndOfRoutineLocation
+}
+
+//----------------------------------------------------*
+
+struct @baseline_model {
+  public let @lstring mProgramName
+  public let @lstring mDeviceName
+  public let [@configDefinition] mConfigDefinitionList
+  public let [@ramDefinition] mRamDefinitionList
+  public let [@lstring] mUnusedRegisterList
+  public let [@constantDefinition] mConstantDefinitionList
+  public let [@baseline_routineDefinition] mRoutineDefinitionList
+  public let [@lstring] mUnusedRoutineList
+  public let @location mEndOfProgram
+}
+
+//----------------------------------------------------*
+

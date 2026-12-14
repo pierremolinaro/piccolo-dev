@@ -10,179 +10,6 @@ import SwiftUI
 
 //--------------------------------------------------------------------------------------------------
 
-struct SettingViewFor_piccoloDevice_lexique : View {
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  @State private var mUnused = false
-
-  @AppStorage("FontFor_piccoloDevice_lexique")
-  private var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))
-
-  @AppStorage("LineHeightFor_piccoloDevice_lexique")
-  private var mLineHeight : Int = 12
-
-  @AppStorage("ColorFor_piccoloDevice_lexique")
-  private var mDefaultColor : Color = .black
-
-  @AppStorage("ColorFor_piccoloDevice_lexique-keywordStyle")
-  private var mColorFor_keywordStyle : Color = .black
-
-  @AppStorage("BoldFor_piccoloDevice_lexique-keywordStyle")
-  private var mBoldFor_keywordStyle : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique-keywordStyle")
-  private var mItalicFor_keywordStyle : Bool = false
-
-  @AppStorage("ColorFor_piccoloDevice_lexique-instructionStyle")
-  private var mColorFor_instructionStyle : Color = .black
-
-  @AppStorage("BoldFor_piccoloDevice_lexique-instructionStyle")
-  private var mBoldFor_instructionStyle : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique-instructionStyle")
-  private var mItalicFor_instructionStyle : Bool = false
-
-  @AppStorage("ColorFor_piccoloDevice_lexique-delimitersStyle")
-  private var mColorFor_delimitersStyle : Color = .black
-
-  @AppStorage("BoldFor_piccoloDevice_lexique-delimitersStyle")
-  private var mBoldFor_delimitersStyle : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique-delimitersStyle")
-  private var mItalicFor_delimitersStyle : Bool = false
-
-  @AppStorage("ColorFor_piccoloDevice_lexique-integerStyle")
-  private var mColorFor_integerStyle : Color = .black
-
-  @AppStorage("BoldFor_piccoloDevice_lexique-integerStyle")
-  private var mBoldFor_integerStyle : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique-integerStyle")
-  private var mItalicFor_integerStyle : Bool = false
-
-  @AppStorage("ColorFor_piccoloDevice_lexique-stringStyle")
-  private var mColorFor_stringStyle : Color = .black
-
-  @AppStorage("BoldFor_piccoloDevice_lexique-stringStyle")
-  private var mBoldFor_stringStyle : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique-stringStyle")
-  private var mItalicFor_stringStyle : Bool = false
-
-  @AppStorage("ColorFor_piccoloDevice_lexique-commentStyle")
-  private var mColorFor_commentStyle : Color = .black
-
-  @AppStorage("BoldFor_piccoloDevice_lexique-commentStyle")
-  private var mBoldFor_commentStyle : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique-commentStyle")
-  private var mItalicFor_commentStyle : Bool = false
-
-
-  @AppStorage("ColorFor_piccoloDevice_lexique_lexical_error")
-  private var mColorFor_lexical_error : Color = .red
-
-  @AppStorage("BoldFor_piccoloDevice_lexique_lexical_error")
-  private var mBoldFor_lexical_error : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique_lexical_error")
-  private var mItalicFor_lexical_error : Bool = false
-
-  @AppStorage("ColorFor_piccoloDevice_lexique_template")
-  private var mColorFor_template : Color = .gray
-
-  @AppStorage("BoldFor_piccoloDevice_lexique_template")
-  private var mBoldFor_template : Bool = false
-
-  @AppStorage("ItalicFor_piccoloDevice_lexique_template")
-  private var mItalicFor_template : Bool = false
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  var body : some View {
-    Form {
-      LabeledContent ("Font") { CustomFontPicker (fontBinding: self.$mFont) }
-      Picker("Line Height", selection: self.$mLineHeight) {
-        Text("1.0").tag(10)
-        Text("1.1").tag(11)
-        Text("1.2").tag(12)
-        Text("1.5").tag(15)
-        Text("1.7").tag(17)
-        Text("2.0").tag(20)
-      }.pickerStyle(.automatic)
-      LabeledContent ("Default Color") {
-        HStack {
-          ColorPicker ("", selection: self.$mDefaultColor).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mUnused).hidden () // Hidden, unused
-          Toggle ("Italic", isOn: self.$mUnused).hidden () // Hidden, unused
-        }
-      }
-      LabeledContent ("Keywords:") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_keywordStyle).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_keywordStyle)
-          Toggle ("Italic", isOn: self.$mItalicFor_keywordStyle)
-        }
-      }
-      LabeledContent ("Instructions:") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_instructionStyle).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_instructionStyle)
-          Toggle ("Italic", isOn: self.$mItalicFor_instructionStyle)
-        }
-      }
-      LabeledContent ("Delimiters:") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_delimitersStyle).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_delimitersStyle)
-          Toggle ("Italic", isOn: self.$mItalicFor_delimitersStyle)
-        }
-      }
-      LabeledContent ("Integer Constants:") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_integerStyle).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_integerStyle)
-          Toggle ("Italic", isOn: self.$mItalicFor_integerStyle)
-        }
-      }
-      LabeledContent ("String Constants:") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_stringStyle).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_stringStyle)
-          Toggle ("Italic", isOn: self.$mItalicFor_stringStyle)
-        }
-      }
-      LabeledContent ("Comments:") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_commentStyle).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_commentStyle)
-          Toggle ("Italic", isOn: self.$mItalicFor_commentStyle)
-        }
-      }
-      LabeledContent ("Lexical Error") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_lexical_error).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_lexical_error)
-          Toggle ("Italic", isOn: self.$mItalicFor_lexical_error)
-        }
-      }
-      LabeledContent ("Template") {
-        HStack {
-          ColorPicker ("", selection: self.$mColorFor_template).labelsHidden ()
-          Toggle ("Bold", isOn: self.$mBoldFor_template)
-          Toggle ("Italic", isOn: self.$mItalicFor_template)
-        }
-      }
-    }.padding (20)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-}
-
-//--------------------------------------------------------------------------------------------------
-
 class ScannerFor_piccoloDevice_lexique : AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -255,15 +82,7 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func lexiqueIdentifier () -> String {
-    return piccoloDevice_lexique_lexiqueIdentifier ()
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  func isTemplateLexique () -> Bool {
-    return false
-  }
+  func lexiqueIdentifier () -> String { "piccoloDevice_lexique" }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -278,8 +97,8 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       0, // Default
       0, // 1 : piccoloDevice_lexique_1_identifier
       4, // 2 : piccoloDevice_lexique_1_integer
-      5, // 3 : piccoloDevice_lexique_1_string
-      6, // 4 : piccoloDevice_lexique_1_comment
+      6, // 3 : piccoloDevice_lexique_1_string
+      7, // 4 : piccoloDevice_lexique_1_comment
       1, // 5 : piccoloDevice_lexique_1_controller
       1, // 6 : piccoloDevice_lexique_1_processor
       1, // 7 : piccoloDevice_lexique_1_romsize
@@ -309,8 +128,7 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       3, // 31 : piccoloDevice_lexique_1__5D_
       3, // 32 : piccoloDevice_lexique_1__7B_
       3, // 33 : piccoloDevice_lexique_1__7D_
-      7, // 34 : piccoloDevice_lexique_2_ERROR
-      8  // 35 : piccoloDevice_lexique_2_TEMPLATE
+      9 // 34 : piccoloDevice_lexique_2_ERROR
     ]
     return kTerminalSymbolStyles [Int (inTokenIndex)]
   }
@@ -353,8 +171,7 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       true, // 31 : piccoloDevice_lexique_1__5D_
       true, // 32 : piccoloDevice_lexique_1__7B_
       true, // 33 : piccoloDevice_lexique_1__7D_
-      false, // 34 : piccoloDevice_lexique_2_ERROR
-      false  // 35 : piccoloDevice_lexique_2_TEMPLATE
+      false // 34 : piccoloDevice_lexique_2_ERROR
     ]
     return kTerminalAtomicSelection [Int (inTokenIndex)]
   }
@@ -367,381 +184,36 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-  //  S T Y L E S
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  func styleCount () -> UInt8 {
-    return 6
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  func styleNameFor (styleIndex inIndex : UInt8) -> String {
-    return piccoloDevice_lexique_styleNameFor (styleIndex: inIndex)
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  func styleIdentifierFor (styleIndex inIndex : UInt8) -> String {
-    return piccoloDevice_lexique_styleIdentifierFor (styleIndex: inIndex)
-  }
-
- // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  final var mFont = CustomFont (nsFont: NSFont.monospacedSystemFont (ofSize: 13.0, weight: .regular))
-  final var mLineHeight : Int = 12
-  final var mDefaultColor : Color = .black
-  final var mColorFor_keywordStyle : Color = .black
-  final var mBoldFor_keywordStyle : Bool = false
-  final var mItalicFor_keywordStyle : Bool = false
-  final var mColorFor_instructionStyle : Color = .black
-  final var mBoldFor_instructionStyle : Bool = false
-  final var mItalicFor_instructionStyle : Bool = false
-  final var mColorFor_delimitersStyle : Color = .black
-  final var mBoldFor_delimitersStyle : Bool = false
-  final var mItalicFor_delimitersStyle : Bool = false
-  final var mColorFor_integerStyle : Color = .black
-  final var mBoldFor_integerStyle : Bool = false
-  final var mItalicFor_integerStyle : Bool = false
-  final var mColorFor_stringStyle : Color = .black
-  final var mBoldFor_stringStyle : Bool = false
-  final var mItalicFor_stringStyle : Bool = false
-  final var mColorFor_commentStyle : Color = .black
-  final var mBoldFor_commentStyle : Bool = false
-  final var mItalicFor_commentStyle : Bool = false
-  final var mColorFor_lexical_error : Color = .red
-  final var mBoldFor_lexical_error : Bool = false
-  final var mItalicFor_lexical_error : Bool = false
-  final var mColorFor_template : Color = .gray
-  final var mBoldFor_template : Bool = false
-  final var mItalicFor_template : Bool = false
-  final var mTokenAttributeArray = [[NSAttributedString.Key : Any]?] ()
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  func updateTokenStyleArrays (_ ioStyleDidChange : inout Bool) {
-    ioStyleDidChange = false
-    let ud = UserDefaults.standard
-    if let s = ud.string (forKey: "FontFor_piccoloDevice_lexique"), let v = CustomFont (rawValue: s) {
-      if self.mFont != v {
-        self.mFont = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "LineHeightFor_piccoloDevice_lexique"), let v = Int (s) {
-      if self.mLineHeight != v {
-        self.mLineHeight = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique"), let v = Color (rawValue: s) {
-      if self.mDefaultColor != v {
-        self.mDefaultColor = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique-keywordStyle"), let v = Color (rawValue: s) {
-      if self.mColorFor_keywordStyle != v {
-        self.mColorFor_keywordStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique-keywordStyle") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique-keywordStyle")
-      if self.mBoldFor_keywordStyle != v {
-        self.mBoldFor_keywordStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique-keywordStyle") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique-keywordStyle")
-      if self.mItalicFor_keywordStyle != v {
-        self.mItalicFor_keywordStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique-instructionStyle"), let v = Color (rawValue: s) {
-      if self.mColorFor_instructionStyle != v {
-        self.mColorFor_instructionStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique-instructionStyle") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique-instructionStyle")
-      if self.mBoldFor_instructionStyle != v {
-        self.mBoldFor_instructionStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique-instructionStyle") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique-instructionStyle")
-      if self.mItalicFor_instructionStyle != v {
-        self.mItalicFor_instructionStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique-delimitersStyle"), let v = Color (rawValue: s) {
-      if self.mColorFor_delimitersStyle != v {
-        self.mColorFor_delimitersStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique-delimitersStyle") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique-delimitersStyle")
-      if self.mBoldFor_delimitersStyle != v {
-        self.mBoldFor_delimitersStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique-delimitersStyle") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique-delimitersStyle")
-      if self.mItalicFor_delimitersStyle != v {
-        self.mItalicFor_delimitersStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique-integerStyle"), let v = Color (rawValue: s) {
-      if self.mColorFor_integerStyle != v {
-        self.mColorFor_integerStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique-integerStyle") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique-integerStyle")
-      if self.mBoldFor_integerStyle != v {
-        self.mBoldFor_integerStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique-integerStyle") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique-integerStyle")
-      if self.mItalicFor_integerStyle != v {
-        self.mItalicFor_integerStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique-stringStyle"), let v = Color (rawValue: s) {
-      if self.mColorFor_stringStyle != v {
-        self.mColorFor_stringStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique-stringStyle") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique-stringStyle")
-      if self.mBoldFor_stringStyle != v {
-        self.mBoldFor_stringStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique-stringStyle") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique-stringStyle")
-      if self.mItalicFor_stringStyle != v {
-        self.mItalicFor_stringStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique-commentStyle"), let v = Color (rawValue: s) {
-      if self.mColorFor_commentStyle != v {
-        self.mColorFor_commentStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique-commentStyle") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique-commentStyle")
-      if self.mBoldFor_commentStyle != v {
-        self.mBoldFor_commentStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique-commentStyle") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique-commentStyle")
-      if self.mItalicFor_commentStyle != v {
-        self.mItalicFor_commentStyle = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique_lexical_error"), let v = Color (rawValue: s) {
-      if self.mColorFor_lexical_error != v {
-        self.mColorFor_lexical_error = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique_lexical_error") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique_lexical_error")
-      if self.mBoldFor_lexical_error != v {
-        self.mBoldFor_lexical_error = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique_lexical_error") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique_lexical_error")
-      if self.mItalicFor_lexical_error != v {
-        self.mItalicFor_lexical_error = v
-        ioStyleDidChange = true
-      }
-    }
-    if let s = ud.string (forKey: "ColorFor_piccoloDevice_lexique_template"), let v = Color (rawValue: s) {
-      if self.mColorFor_template != v {
-        self.mColorFor_template = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "BoldFor_piccoloDevice_lexique_template") != nil {
-      let v = ud.bool (forKey: "BoldFor_piccoloDevice_lexique_template")
-      if self.mBoldFor_template != v {
-        self.mBoldFor_template = v
-        ioStyleDidChange = true
-      }
-    }
-    if ud.string (forKey: "ItalicFor_piccoloDevice_lexique_template") != nil {
-      let v = ud.bool (forKey: "ItalicFor_piccoloDevice_lexique_template")
-      if self.mItalicFor_template != v {
-        self.mItalicFor_template = v
-        ioStyleDidChange = true
-      }
-    }
-  //--- Build token attribute array
-    if ioStyleDidChange {
-      let fontManager = NSFontManager.shared
-      let boldFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .boldFontMask)
-      let italicFont = fontManager.convert (self.mFont.nsFont, toHaveTrait: .italicFontMask)
-      let boldItalicFont = fontManager.convert (boldFont, toHaveTrait: .italicFontMask)
-      self.mTokenAttributeArray.removeAll (keepingCapacity: true)
-      var attributes = [NSAttributedString.Key : Any] ()
-    //--- Attributes for keywordStyle
-      if self.mColorFor_keywordStyle != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_keywordStyle)
-      }
-      if self.mBoldFor_keywordStyle && self.mItalicFor_keywordStyle {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_keywordStyle {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_keywordStyle {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-      attributes.removeAll (keepingCapacity: true)
-    //--- Attributes for instructionStyle
-      if self.mColorFor_instructionStyle != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_instructionStyle)
-      }
-      if self.mBoldFor_instructionStyle && self.mItalicFor_instructionStyle {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_instructionStyle {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_instructionStyle {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-      attributes.removeAll (keepingCapacity: true)
-    //--- Attributes for delimitersStyle
-      if self.mColorFor_delimitersStyle != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_delimitersStyle)
-      }
-      if self.mBoldFor_delimitersStyle && self.mItalicFor_delimitersStyle {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_delimitersStyle {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_delimitersStyle {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-      attributes.removeAll (keepingCapacity: true)
-    //--- Attributes for integerStyle
-      if self.mColorFor_integerStyle != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_integerStyle)
-      }
-      if self.mBoldFor_integerStyle && self.mItalicFor_integerStyle {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_integerStyle {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_integerStyle {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-      attributes.removeAll (keepingCapacity: true)
-    //--- Attributes for stringStyle
-      if self.mColorFor_stringStyle != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_stringStyle)
-      }
-      if self.mBoldFor_stringStyle && self.mItalicFor_stringStyle {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_stringStyle {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_stringStyle {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-      attributes.removeAll (keepingCapacity: true)
-    //--- Attributes for commentStyle
-      if self.mColorFor_commentStyle != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_commentStyle)
-      }
-      if self.mBoldFor_commentStyle && self.mItalicFor_commentStyle {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_commentStyle {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_commentStyle {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-      attributes.removeAll (keepingCapacity: true)
-    //--- Lexical error
-      if self.mColorFor_lexical_error != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_lexical_error)
-      }
-      if self.mBoldFor_lexical_error && self.mItalicFor_lexical_error {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_lexical_error {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_lexical_error {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-      attributes.removeAll (keepingCapacity: true)
-    //--- Template
-      if self.mColorFor_template != self.mDefaultColor {
-        attributes [.foregroundColor] = NSColor (self.mColorFor_template)
-      }
-      if self.mBoldFor_template && self.mItalicFor_template {
-        attributes [.font] = boldItalicFont
-      }else if self.mBoldFor_template {
-        attributes [.font] = boldFont
-      }else if self.mItalicFor_template {
-        attributes [.font] = italicFont
-      }
-      self.mTokenAttributeArray.append (attributes.isEmpty ? nil : attributes)
-    }
-  }
+  final var mLexicalStyleSnapShot = LexicalStyleSnapShot ()
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   override func performLexicalColoringAfterUserDefaultChange (textStorage inTextStorage : NSTextStorage) {
     if self.mDebug { Swift.print ("performLexicalColoringAfterUserDefaultChange") }
     let start = Date ()
-    var styleDidChange = false
-    self.updateTokenStyleArrays (&styleDidChange)
-    if styleDidChange {
+    if stylesDidChange (&self.mLexicalStyleSnapShot) {
       let nsString = inTextStorage.string as NSString
       let fullRange = NSRange (location: 0, length: nsString.length)
     //---- Apply default attributes
       let tsDelegate : (any NSTextStorageDelegate)? = inTextStorage.delegate
       inTextStorage.delegate = nil // NSTextStorageDelegate
       inTextStorage.beginEditing ()
-      let defaultFont = self.mFont.nsFont
+      let defaultFont = self.mLexicalStyleSnapShot.mFont.nsFont
       inTextStorage.font = defaultFont
       let ps = NSMutableParagraphStyle ()
-      ps.lineHeightMultiple = CGFloat (self.mLineHeight) / 10.0
+      ps.lineHeightMultiple = CGFloat (self.mLexicalStyleSnapShot.mLineHeight) / 10.0
       let defaultAttributes : [NSAttributedString.Key : Any] = [
         .font: defaultFont,
-        .foregroundColor: NSColor (self.mDefaultColor),
+        .foregroundColor: NSColor (self.mLexicalStyleSnapShot.mDefaultColor),
         .paragraphStyle : ps
       ]
       inTextStorage.setAttributes (defaultAttributes, range: fullRange)
     //--- Apply styles
       for token in self.mTokenArray {
         let idx = Int (self.styleIndexFor (token: token.tokenCode))
-        if idx > 0, idx < (self.mTokenAttributeArray.count - 1), let attributes = self.mTokenAttributeArray [idx - 1] {
+        if idx > 0, idx < self.mLexicalStyleSnapShot.mAttributeArray.count, // §
+           let attributes = self.mLexicalStyleSnapShot.mAttributeArray [idx - 1] {
           inTextStorage.addAttributes (attributes, range: token.range)
         }
       }
@@ -757,7 +229,7 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
                                                    editedRange inEditedRange : NSRange,
                                                    changeInLength inDelta : Int,
                                                    popMenuItems ioPopupMenuItems : inout [IdentifiableAttributedString]) {
-    if self.mDebug { Swift.print ("performLexicalAnalysisAndColoring \(inEditedRange), delta \(inDelta)") }
+    if self.mDebug { Swift.print ("performLexicalAnalysisAndColoring \(inEditedRange), delta \(inDelta), \(self.mTokenArray.count) tokens") }
     let nsString = inTextStorage.string as NSString
   //---
     var savedTokenCount = 0
@@ -782,8 +254,7 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       let token = self.mTokenArray [i]
       let newToken = LexicalToken (
         range: NSRange (location: token.range.location + inDelta, length: token.range.length),
-        tokenCode: token.tokenCode,
-        templateDelimiterIndex: token.templateDelimiterIndex
+        tokenCode: token.tokenCode
       )
       self.mTokenArray [i] = newToken
       i += 1
@@ -801,8 +272,7 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
     }else{
       self.resetScanner (
         withString: nsString,
-        location: self.mTokenArray [savedTokenCount-1].range.upperBound,
-        templateDelimiterIndex : self.mTokenArray [savedTokenCount-1].templateDelimiterIndex
+        location: self.mTokenArray [savedTokenCount-1].range.upperBound
       )
     }
     if self.mDebug { Swift.print ("  Scanning start location: \(self.currentLocation)") }
@@ -852,12 +322,12 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       let tsDelegate : (any NSTextStorageDelegate)? = inTextStorage.delegate
       inTextStorage.delegate = nil // NSTextStorageDelegate
       inTextStorage.beginEditing ()
-      let defaultFont = self.mFont.nsFont
+      let defaultFont = self.mLexicalStyleSnapShot.mFont.nsFont
       let ps = NSMutableParagraphStyle ()
-      ps.lineHeightMultiple = CGFloat (self.mLineHeight) / 10.0
+      ps.lineHeightMultiple = CGFloat (self.mLexicalStyleSnapShot.mLineHeight) / 10.0
       let defaultAttributes : [NSAttributedString.Key : Any] = [
         .font: defaultFont,
-        .foregroundColor: NSColor (self.mDefaultColor),
+        .foregroundColor: NSColor (self.mLexicalStyleSnapShot.mDefaultColor),
         .paragraphStyle : ps
       ]
       if self.mVerboseDebug { Swift.print ("Apply default attributes \(modifiedRange)") }
@@ -872,7 +342,8 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
           stop = true
         }else if token.range.upperBound > modifiedRange.lowerBound {
           let styleIndex = Int (self.styleIndexFor (token: token.tokenCode))
-          if styleIndex > 0, styleIndex < (self.mTokenAttributeArray.count - 1), let attributes = self.mTokenAttributeArray [styleIndex - 1] {
+          if styleIndex > 0, styleIndex < self.mLexicalStyleSnapShot.mAttributeArray.count, // §
+             let attributes = self.mLexicalStyleSnapShot.mAttributeArray [styleIndex - 1] {
             inTextStorage.addAttributes (attributes, range: token.range)
           }
         }
@@ -897,11 +368,11 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
     self.mLexicalAttribute_uint32value = 0
     var tokenCode : UInt16 = 0
     let startLocation = self.currentLocation
-    if scanningOk && (self.testForInputFromChar (97, toChar:122) || self.testForInputFromChar (65, toChar:90)) {
+    if scanningOk && (self.testForInput (fromChar: 97, toChar:122) || self.testForInput (fromChar: 65, toChar:90)) {
       while (loop && scanningOk) {
-        scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_identifierString, scanner_cocoa_function_toLower (self.previousChar))
-        scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
-        if scanningOk && (self.testForInputFromChar (97, toChar:122) || self.testForInputFromChar (65, toChar:90) || self.testForInputChar (95) || self.testForInputFromChar (48, toChar:57)) {
+        self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_identifierString, self.function_toLower (self.previousChar))
+        self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
+        if scanningOk && (self.testForInput (fromChar: 97, toChar:122) || self.testForInput (fromChar: 65, toChar:90) || self.testForInputChar (95) || self.testForInput (fromChar: 48, toChar:57)) {
         }else{
           loop = false
         }
@@ -915,12 +386,12 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       }
     }else if scanningOk && (self.testForInputString ("0x", advance: true)) {
       while (loop && scanningOk) {
-        if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
-          scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-        }else if scanningOk && (self.testForInputFromChar (97, toChar:102)) {
-          scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
-        }else if scanningOk && (self.testForInputFromChar (65, toChar:70)) {
-          scanner_cocoa_routine_enterHexDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+        if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
+          self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+        }else if scanningOk && (self.testForInput (fromChar: 97, toChar:102)) {
+          self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+        }else if scanningOk && (self.testForInput (fromChar: 65, toChar:70)) {
+          self.routine_enterHexDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
         }else if scanningOk && (self.testForInputChar (95)) {
         }else{
           loop = false
@@ -928,11 +399,11 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       }
       loop = true
       tokenCode = piccoloDevice_lexique_1_integer
-    }else if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
-      scanner_cocoa_routine_enterDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+    }else if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
+      self.routine_enterDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
       while (loop && scanningOk) {
-        if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
-          scanner_cocoa_routine_enterDigitIntoUInt (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
+        if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
+          self.routine_enterDigitIntoU32 (&scanningOk, self.previousChar, &self.mLexicalAttribute_uint32value)
         }else if scanningOk && (self.testForInputChar (95)) {
         }else{
           loop = false
@@ -966,38 +437,38 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       while (loop && scanningOk) {
         if scanningOk && (self.testForInputChar (92)) {
           if scanningOk && (self.testForInputChar (102)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 12)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 12)
           }else if scanningOk && (self.testForInputChar (110)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 10)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 10)
           }else if scanningOk && (self.testForInputChar (114)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 13)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 13)
           }else if scanningOk && (self.testForInputChar (116)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 9)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 9)
           }else if scanningOk && (self.testForInputChar (118)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 11)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 11)
           }else if scanningOk && (self.testForInputChar (92)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 92)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 92)
           }else if scanningOk && (self.testForInputChar (48)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 0)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 0)
           }else if scanningOk && (self.testForInputChar (34)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 34)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 34)
           }else if scanningOk && (self.testForInputChar (39)) {
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 39)
-          }else if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, 39)
+          }else if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
             while (loop && scanningOk) {
-              scanner_cocoa_routine_enterHexDigitIntoASCIIcharacter (&scanningOk, &self.mLexicalAttribute_charValue, self.previousChar)
-              if scanningOk && (self.testForInputFromChar (48, toChar:57)) {
+              self.routine_enterHexDigitIntoASCIIcharacter (&scanningOk, &self.mLexicalAttribute_charValue, self.previousChar)
+              if scanningOk && (self.testForInput (fromChar: 48, toChar:57)) {
               }else{
                 loop = false
               }
             }
             loop = true
-            scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
+            self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, mLexicalAttribute_charValue)
           }else{
             scanningOk = false
           }
-        }else if scanningOk && (self.testForInputChar (32) || self.testForInputChar (33) || self.testForInputFromChar (35, toChar:126)) {
-          scanner_cocoa_routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
+        }else if scanningOk && (self.testForInputChar (32) || self.testForInputChar (33) || self.testForInput (fromChar: 35, toChar:126)) {
+          self.routine_enterCharacterIntoString (&scanningOk, &self.mLexicalAttribute_tokenString, self.previousChar)
         }else{
           loop = false
         }
@@ -1010,24 +481,22 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
       }
     }else if scanningOk && (self.testForInputChar (35)) {
       while (loop && scanningOk) {
-        if scanningOk && (self.testForInputFromChar (1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInputFromChar (14, toChar:65533)) {
+        if scanningOk && (self.testForInput (fromChar: 1, toChar:9) || self.testForInputChar (11) || self.testForInputChar (12) || self.testForInput (fromChar: 14, toChar:65533)) {
         }else{
           loop = false
         }
       }
       loop = true
       tokenCode = piccoloDevice_lexique_1_comment
-    }else if scanningOk && (self.testForInputFromChar (1, toChar:32)) {
+    }else if scanningOk && (self.testForInput (fromChar: 1, toChar:32)) {
     }else if self.testForInputChar (0) { // End of source text ?
       tokenCode = piccoloDevice_lexique_1_ ; // Empty string code
     }else{ // Unknown input character
-      tokenCode = piccoloDevice_lexique_2_TEMPLATE
-      self.advance ()
+       self.advance () // ... go throught unknown character §
     }
     return LexicalToken (
       range: NSRange (location: startLocation, length: self.currentLocation - startLocation),
-      tokenCode: tokenCode,
-      templateDelimiterIndex: self.mEndTemplateDelimiterIndex
+      tokenCode: tokenCode
     )
   }
 
@@ -1036,7 +505,7 @@ class ScannerFor_piccoloDevice_lexique : AbstractScanner {
 }
 
 //--------------------------------------------------------------------------------------------------
-//             Key words table 'controlKeyWordList'      
+//             Key words table 'controlKeyWordList'
 //--------------------------------------------------------------------------------------------------
 
 fileprivate let kDictionary_piccoloDevice_5F_lexique_controlKeyWordList : [String : UInt16] = [
@@ -1063,58 +532,6 @@ fileprivate let kDictionary_piccoloDevice_5F_lexique_controlKeyWordList : [Strin
 fileprivate func search_into_piccoloDevice_5F_lexique_controlKeyWordList (_ inSearchedString : String) -> UInt16 {
   return kDictionary_piccoloDevice_5F_lexique_controlKeyWordList [inSearchedString, default: piccoloDevice_lexique_1_]
 }
-
-
-
-//--------------------------------------------------------------------------------------------------
-
-func piccoloDevice_lexique_lexiqueIdentifier () -> String {
-  return "piccoloDevice_lexique"
-}
-
-//--------------------------------------------------------------------------------------------------
-
-func piccoloDevice_lexique_styleNameFor (styleIndex inIndex : UInt8) -> String {
-  let kStyleArray : [String] = [
-    "Default Style", // 0
-    "Keywords:", // 1
-    "Instructions:", // 2
-    "Delimiters:", // 3
-    "Integer Constants:", // 4
-    "String Constants:", // 5
-    "Comments:", // 6
-    "Lexical error", // 7
-    "Template" // 8
-  ]
-  return kStyleArray [Int (inIndex)]
-}
-
-//--------------------------------------------------------------------------------------------------
-
-func piccoloDevice_lexique_styleIdentifierFor (styleIndex inIndex : UInt8) -> String {
-  let kStyleArray : [String] = [
-    "piccoloDevice_lexique", // 0
-    "piccoloDevice_lexique-keywordStyle", // 1
-    "piccoloDevice_lexique-instructionStyle", // 2
-    "piccoloDevice_lexique-delimitersStyle", // 3
-    "piccoloDevice_lexique-integerStyle", // 4
-    "piccoloDevice_lexique-stringStyle", // 5
-    "piccoloDevice_lexique-commentStyle", // 6
-    "piccoloDevice_lexique.ERROR", // 7
-    "piccoloDevice_lexique.TEMPLATE" // 8
-  ]
-  return kStyleArray [Int (inIndex)]
-}
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Replacements
-//--------------------------------------------------------------------------------------------------
-
-
-
-//--------------------------------------------------------------------------------------------------
-//                           Template Delimiters
-//--------------------------------------------------------------------------------------------------
 
 
 
@@ -1157,7 +574,6 @@ let piccoloDevice_lexique_1__5D_ : UInt16 = 31
 let piccoloDevice_lexique_1__7B_ : UInt16 = 32
 let piccoloDevice_lexique_1__7D_ : UInt16 = 33
 let piccoloDevice_lexique_2_ERROR : UInt16 = 34
-let piccoloDevice_lexique_2_TEMPLATE : UInt16 = 35
 
 //--------------------------------------------------------------------------------------------------
 

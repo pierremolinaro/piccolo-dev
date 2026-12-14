@@ -1,0 +1,53 @@
+//----------------------------------------------------------------------------*
+
+//! Block display
+
+//----------------------------------------------------------------------------*
+
+proc @ipic18Block.display
+  (let @string inNextBlockLabel,
+  ?!@string ioListFileContents ) {
+  ioListFileContents += "LABEL " + self.mLabel
+  if self.mAddress != @u32. max then
+    ioListFileContents += ", ORG " + self.mAddress.hexString
+  end
+  ioListFileContents += ":\n"
+//--- Instruction list
+  for i in  self.mInstructionList do
+    let [@string] d = i.mInstruction.instructionDisplay
+    for entry in  d do
+      ioListFileContents += "  " + entry + "\n"
+    end
+  end
+//--- Terminator
+  ioListFileContents += "  "
+  ioListFileContents += self.mTerminator.terminatorDisplay (inNextBlockLabel)
+  ioListFileContents += "\n\n"
+}
+
+//----------------------------------------------------------------------------*
+
+//! Block list display
+
+//----------------------------------------------------------------------------*
+
+proc displayBlockList
+  (let @string inTitle,
+  ?!@string ioListFileContents,
+  let [@ipic18Block] inGeneratedBlockList ) {
+  ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
+  ioListFileContents += "*" + inTitle.leftAndRightPadding (117, ' ') + "*\n"
+  ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
+  for b in inGeneratedBlockList do(blockIndex)
+    let @string nextBlockLabel
+    if (blockIndex+1) < inGeneratedBlockList.count then
+      nextBlockLabel = inGeneratedBlockList [blockIndex+1].mLabel.string
+    else
+      nextBlockLabel = ""
+    end
+    b.display (nextBlockLabel, !?ioListFileContents)
+  end
+}
+
+//----------------------------------------------------------------------------*
+

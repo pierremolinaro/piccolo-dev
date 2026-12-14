@@ -1,0 +1,92 @@
+
+//----------------------------------------------------*
+
+enum @baseline_instruction_FD_base_code #equatable {
+  case ADDWF  case ANDWF  case COMF  case DECF  case DECFSZ  case INCF  case INCFSZ  case IORWF  case MOVF  case RLF  case RRF  case SUBWF  case SWAPF  case XORWF
+}
+
+func @baseline_instruction_FD_base_code.mnemonic () -> @string {
+  switch self
+    case ADDWF : result = "ADDWF"
+    case ANDWF : result = "ANDWF"
+    case COMF : result = "COMF"
+    case DECF : result = "DECF"
+    case DECFSZ : result = "DECFSZ"
+    case INCF : result = "INCF"
+    case INCFSZ : result = "INCFSZ"
+    case IORWF : result = "IORWF"
+    case MOVF : result = "MOVF"
+    case RLF : result = "RLF"
+    case RRF : result = "RRF"
+    case SUBWF : result = "SUBWF"
+    case SWAPF : result = "SWAPF"
+    case XORWF : result = "XORWF"
+  end
+}
+
+//----------------------------------------------------*
+
+enum @baseline_F_instruction_base_code {
+  case CLRF  case MOVWF
+}
+
+func @baseline_F_instruction_base_code.mnemonic () -> @string {
+  switch self
+    case CLRF   : result = "CLRF"
+    case MOVWF  : result = "MOVWF"
+  end
+}
+
+//----------------------------------------------------*
+
+enum @baseline_bit_oriented_op {
+  case BCF  case BSF
+}
+
+//----------------------------------------------------*
+
+func @baseline_bit_oriented_op.mnemonic () -> @string {
+  switch self
+    case BCF : result = "BCF"
+    case BSF : result = "BSF"
+  end
+}
+
+//----------------------------------------------------*
+
+enum @baseline_literal_instruction_opcode #equatable {
+  case ANDLW  case IORLW  case MOVLW  case RETLW  case XORLW
+}
+
+//----------------------------------------------------*
+
+func @baseline_literal_instruction_opcode.mnemonic () -> @string {
+  switch self
+    case ANDLW : result = "ANDLW"
+    case IORLW : result = "IORLW"
+    case MOVLW : result = "MOVLW"
+    case RETLW : result = "RETLW"
+    case XORLW : result = "XORLW"
+  end
+}
+
+//----------------------------------------------------*
+
+enum @baseline_WO_OPERAND_group {
+  case CLRW  case NOP  case CLRWDT  case OPTION_  case SLEEP
+}
+
+//----------------------------------------------------*
+
+func @baseline_WO_OPERAND_group.mnemonic () -> @string {
+  switch self
+  case NOP     : result = "NOP"
+  case CLRW    : result = "CLRW"
+  case CLRWDT  : result = "CLRWDT"
+  case OPTION_ : result = "OPTION"
+  case SLEEP   : result = "SLEEP"
+  end
+}
+
+//----------------------------------------------------*
+

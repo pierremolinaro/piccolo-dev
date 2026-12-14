@@ -1,0 +1,250 @@
+
+
+//----------------------------------------------------------------------------*
+
+proc @ipic18Block.performRelativesResolution
+  (let @symbolTableForRelativesResolution inSymbolTable,
+  let @string inNextBlockLabel,
+  let @u32 inBlockStartAddress,
+  ?!@u32 ioConversionCount,
+  ?!@string ioListFileContents,
+  !@ipic18Block outModifiedBlock
+) {
+//--- Instruction
+  var modifiedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
+  var @u32 address = inBlockStartAddress
+  for i in self.mInstructionList do
+    i.mInstruction.performInstructionRelativeBranchResolution (
+      address,
+      self.mLabel.string,
+      inSymbolTable,
+      !?ioConversionCount,
+      !?ioListFileContents,
+      ?let @ipic18SequentialInstruction modifiedInstruction
+    )
+    modifiedInstructionList ++= @(modifiedInstruction, @u32.max, 0)
+    address = address + i.mInstruction.instructionSize
+  end
+//--- Terminator
+  self.mTerminator.performTerminatorRelativeBranchResolution
+    (address,
+    self.mLabel.string,
+    inSymbolTable,
+    inNextBlockLabel,
+    !?ioConversionCount,
+    !?ioListFileContents,
+    ?let @ipic18AbstractBlockTerminator modifiedTerminator
+  )
+//---
+  outModifiedBlock = @ipic18Block (
+    self.mAddress,
+    self.mLabel,
+    modifiedInstructionList,
+    modifiedTerminator,
+    @u32.max,
+    0
+  )
+}
+
+//----------------------------------------------------------------------------*
+
+proc performRelativesResolution
+  (let @symbolTableForRelativesResolution inSymbolTable,
+  ?![@ipic18Block] ioBlockList,
+  ?!@u32 ioConversionCount,
+  ?!@string ioListFileContents ) {
+  var modifiedBlockList =[@ipic18Block] ()
+  var @u32 blockStartAddress = 0
+  for b in ioBlockList do(blockIndex)
+    let @string nextBlockLabel
+    if (blockIndex+1) < ioBlockList.count then
+      nextBlockLabel = ioBlockList [blockIndex+1].mLabel.string
+    else
+      nextBlockLabel = ""
+    end
+    if b.mAddress != @u32. max then // Absolute block
+      blockStartAddress = b.mAddress
+    end
+    b.performRelativesResolution
+      (inSymbolTable,
+      nextBlockLabel,
+      blockStartAddress,
+      !?ioConversionCount,
+      !?ioListFileContents,
+      ?let @ipic18Block modifiedBlock
+    )
+    modifiedBlockList ++= modifiedBlock
+    let @u32 blockSize = b.blockSize (nextBlockLabel)
+    blockStartAddress = blockStartAddress + blockSize
+  end
+  ioBlockList = modifiedBlockList
+}
+
+//----------------------------------------------------------------------------*
+
+//!Block Size and address
+
+//----------------------------------------------------------------------------*
+
+func @ipic18Block.blockSize
+  (?let @string inNextBlockLabel
+  ) ->@u32 {
+  result = self.mTerminator.terminatorSize (inNextBlockLabel)
+  for i in self.mInstructionList do
+    result = result + i.mInstruction.instructionSize
+  end
+}
+
+//----------------------------------------------------------------------------*
+
+proc computeLabelAbsoluteAddressMap
+  (let [@ipic18Block] inGeneratedBlockList,
+  let [@ipic18Block] inInitialBlockList, // for entering absolute labels
+  !@symbolTableForRelativesResolution outSymbolTable,
+  !@u32 outFreeAddress ) {
+  outSymbolTable = @symbolTableForRelativesResolution ()
+  outFreeAddress = @u32. max
+//--- Pass first absolute blocks
+  var @u32 blockStartAddress = 0
+  for b in inGeneratedBlockList do(blockIndex)
+    let @string nextBlockLabel
+    if (blockIndex+1) < inGeneratedBlockList.count then
+      nextBlockLabel = inGeneratedBlockList [blockIndex+1].mLabel.string
+    else
+      nextBlockLabel = ""
+    end
+    if b.mAddress != @u32. max then // Absolute block
+      blockStartAddress = b.mAddress
+    end
+    !?outSymbolTable.insertKey (b.mLabel, blockStartAddress)
+    let @u32 blockSize = b.blockSize (nextBlockLabel)
+    blockStartAddress = blockStartAddress + blockSize
+    if b.mAddress == @u32. max then // Relocatable block
+      outFreeAddress = blockStartAddress
+    end
+  end
+//---
+  for b in inInitialBlockList do
+    if b.mAddress != @u32. max then // Absolute block
+      if not outSymbolTable.contains (b.mLabel.string) then
+        !?outSymbolTable.insertKey (b.mLabel, b.mAddress)
+      end
+    end
+  end
+}
+
+//----------------------------------------------------------------------------*
+
+proc ipic18RelativesResolution
+  (?!@string ioListFileContents,
+  ?![@ipic18Block] ioGeneratedBlockList ) {
+//---
+  print ("Relative branch conversion to absolute:\n")
+  ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
+  ioListFileContents += "*" + "RELATIVES RESOLUTION".leftAndRightPadding (117, ' ') + "*\n"
+  ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
+//---
+  var @bool resolutionDone = false
+  var @u32 pass = 0
+  loop( ioGeneratedBlockList.count + 1)
+  while (not resolutionDone) & (@application.errorCount == 0) do
+    pass += 1
+    computeLabelAbsoluteAddressMap (
+      ioGeneratedBlockList,
+      [@ipic18Block] (),
+      ?let @symbolTableForRelativesResolution symbolTable,
+      ?*
+    )
+    ioListFileContents += "\nPass " + pass + ":\n"
+    var @u32 conversionCount = 0
+    performRelativesResolution (
+      symbolTable,
+      !?ioGeneratedBlockList,
+      !?conversionCount,
+      !?ioListFileContents
+    )
+    resolutionDone = conversionCount == 0
+    var @string s = "  Pass " + pass + ": "
+    if conversionCount == 0 then
+      s += "none."
+    elsif conversionCount == 1 then
+      s += "1 conversion"
+    else
+      s += conversionCount.string + " conversions"
+    end
+    print (s + "\n")
+  end
+  ioListFileContents += "  No conversion.\n\n"
+  print ("\n")
+}
+
+//----------------------------------------------------------------------------*
+
+//! Relative Branch overflow
+
+//----------------------------------------------------------------------------*
+
+proc @ipic18Block.relativeBranchOverflow
+  (let @symbolTableForRelativesResolution inSymbolTable,
+  let @string inNextBlockLabel,
+  let @u32 inBlockStartAddress,
+  ?!@branchOverflowMap ioOverflowMap ) {
+//--- Instruction
+  var @u32 address = inBlockStartAddress
+  for i in self.mInstructionList do
+    i.mInstruction.instructionRelativeBranchOverflow
+      (address,
+      self.mLabel.string,
+      inSymbolTable,
+      !?ioOverflowMap
+    )
+    address = address + i.mInstruction.instructionSize
+  end
+//--- Terminator
+  self.mTerminator.terminatorRelativeBranchOverflow
+    (address,
+    self.mLabel.string,
+    inSymbolTable,
+    inNextBlockLabel,
+    !?ioOverflowMap
+  )
+}
+
+//----------------------------------------------------------------------------*
+
+proc ipic18RelativeBranchOverflow
+  (let [@ipic18Block] inBlockList,
+  let [@ipic18Block] inInitialBlockList, // for entering absolute labels
+  !@branchOverflowMap outOverflowMap ) {
+//--- Compute label map
+  computeLabelAbsoluteAddressMap (
+    inBlockList,
+    inInitialBlockList, // for entering absolute labels
+    ?let @symbolTableForRelativesResolution symbolTable,
+    ?*
+  )
+//---
+  outOverflowMap = @branchOverflowMap ()
+  var @u32 blockStartAddress = 0
+  for b in inBlockList do(blockIndex)
+    let @string nextBlockLabel
+    if (blockIndex+1) < inBlockList.count then
+      nextBlockLabel = inBlockList [blockIndex+1].mLabel.string
+    else
+      nextBlockLabel = ""
+    end
+    if b.mAddress != @u32. max then // Absolute block
+      blockStartAddress = b.mAddress
+    end
+    b.relativeBranchOverflow (
+      symbolTable,
+      nextBlockLabel,
+      blockStartAddress,
+      !?outOverflowMap
+    )
+    let @u32 blockSize = b.blockSize (nextBlockLabel)
+    blockStartAddress = blockStartAddress + blockSize
+  end
+}
+
+//----------------------------------------------------------------------------*

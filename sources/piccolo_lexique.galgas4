@@ -1,18 +1,9 @@
 lexique piccolo_lexique {
 
-@string identifierString
-@uint uint32value
-@char charValue
-@string tokenString
-
-style keywordStyle -> "Keywords:"
-style instructionStyle -> "Instructions:"
-style delimitersStyle -> "Delimiters:"
-style integerStyle -> "Integer Constants:"
-style characterStyle -> "Character Constants:"
-style stringStyle -> "String Constants:"
-style commentStyle -> "Comments:"
-style labelStyle -> "Labels:"
+  var @string identifierString
+  var @u32 uint32value
+  var @char charValue
+  var @string tokenString
 
 //--- Indexing keys
 indexing routineDefinition : "Routine Definition"
@@ -25,7 +16,7 @@ indexing constantDeclaration : "Constant Declaration"
 // keywords can be written in lower or upper case
 // for identifiers, case is significant
 
-$identifier$ ! tokenString #errorMessage "an identifier"
+  case $identifier$ ! tokenString #errorMessage "an identifier"
 
 list controlKeyWordList style keywordStyle #errorMessage "the '%K' keyword"{
   "bank",
@@ -164,7 +155,7 @@ rule isUnicodeLetter {
 }
 
 //------------------------------- Label ------------------
-$label$ ! tokenString  style labelStyle #errorMessage "a label beginning with '@'"
+  case $label$ ! tokenString  style labelStyle #errorMessage "a label beginning with '@'"
 rule '@' {
   repeat
     enterCharacterIntoString (!?tokenString !* )
@@ -174,7 +165,7 @@ rule '@' {
 }
 
 //------------------------------- Integer, floating Point Constant ------------------
-$integer$ ! uint32value  style integerStyle #errorMessage "a 32-bit unsigned number"
+  case $integer$ ! uint32value  style integerStyle #errorMessage "a 32-bit unsigned number"
 
 #errorMessage hexNumberTooLarge : "hex number too large"
 #errorMessage binNumberTooLarge : "bin number too large"
@@ -184,11 +175,11 @@ $integer$ ! uint32value  style integerStyle #errorMessage "a 32-bit unsigned num
 rule "0x" {
   repeat
   while '0'->'9' :
-    enterHexDigitIntoUInt ( !* !?uint32value error hexNumberTooLarge, internalError )
+    enterHexDigitIntoU32 ( !* !?uint32value error hexNumberTooLarge, internalError )
   while 'a'->'f' :
-    enterHexDigitIntoUInt ( !* !?uint32value error hexNumberTooLarge, internalError )
+    enterHexDigitIntoU32 ( !* !?uint32value error hexNumberTooLarge, internalError )
   while 'A'->'F' :
-    enterHexDigitIntoUInt ( !* !?uint32value error hexNumberTooLarge, internalError )
+    enterHexDigitIntoU32 ( !* !?uint32value error hexNumberTooLarge, internalError )
   while '_' :
   end
   send $integer$
@@ -197,24 +188,24 @@ rule "0x" {
 rule "0b" {
   repeat
   while '0'->'1' :
-    enterBinDigitIntoUInt ( !* !?uint32value error binNumberTooLarge, internalError )
+    enterBinDigitIntoU32 ( !* !?uint32value error binNumberTooLarge, internalError )
   while '_' :
   end
   send $integer$
 }
 
 rule '0'->'9' {
-  enterDigitIntoUInt ( !* !?uint32value error decimalNumberTooLarge, internalError )
+  enterDigitIntoU32 ( !* !?uint32value error decimalNumberTooLarge, internalError )
   repeat
   while '0'->'9' :
-    enterDigitIntoUInt ( !* !?uint32value error decimalNumberTooLarge, internalError )
+    enterDigitIntoU32 ( !* !?uint32value error decimalNumberTooLarge, internalError )
   while '_' :
   end
   send $integer$
 }
 
 //--------------------------------- Character constant ------------------------------------
-$literal_char$ ! charValue  style characterStyle #errorMessage "a character constant"
+  case $literal_char$ ! charValue  style characterStyle #errorMessage "a character constant"
 
 #errorMessage incorrectCharConstant : "incorrect literal character"
 
@@ -253,7 +244,7 @@ rule '\'' {
     default
       error incorrectCharConstant
     end
-  case ' ' -> '\u007E' :
+  case ' ' -> '\u{7E}' :
      enterCharacterIntoCharacter (!?charValue !* )
   default
     error incorrectCharConstant
@@ -278,7 +269,7 @@ list delimitorsList style delimitersStyle #errorMessage "the '%K' delimitor"{
 rule list delimitorsList
 
 // -------------------- Characters string --------------------------------------
-$literal_string$ ! tokenString  style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
+  case $literal_string$ ! tokenString  style stringStyle #nonAtomicSelection #errorMessage "a character string constant \"...\""
 
 #errorMessage incorrectStringEnd : "string does not end with '\"'"
 
@@ -313,7 +304,7 @@ rule '"' {
     default
       error incorrectCharConstant
     end
-   while ' ' | '!' | '#'-> '\u007E' :
+   while ' ' | '!' | '#'-> '\u{7E}' :
     enterCharacterIntoString (!?tokenString !* )
   end
   select
@@ -325,18 +316,18 @@ rule '"' {
 }
 
 // ------------------------------------ Comment ----------------------------
-$comment$  style commentStyle #nonAtomicSelection #errorMessage "a comment"
-$commentMark$  style commentStyle #nonAtomicSelection #errorMessage "a comment"
+  case $comment$  style commentStyle #nonAtomicSelection #errorMessage "a comment"
+  case $commentMark$  style commentStyle #nonAtomicSelection #errorMessage "a comment"
 rule '#' {
   select
   case '!' :
     repeat
-    while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\uFFFD' :
+    while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{FFFD}' :
     end
     drop $commentMark$
   default
     repeat
-    while '\u0001' -> '\u0009' | '\u000B' | '\u000C' | '\u000E' -> '\uFFFD' :
+    while '\u{1}' -> '\u{9}' | '\u{B}' | '\u{C}' | '\u{E}' -> '\u{FFFD}' :
     end
     drop $comment$
   end
@@ -344,7 +335,7 @@ rule '#' {
 
 
 // --------------------- separators -----------------------------------------
-rule '\u0001' -> ' ' {
+rule '\u{1}' -> ' ' {
 }
 
 //------------------------------------------------------------------------------------

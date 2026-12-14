@@ -1,8 +1,8 @@
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 map @bitSliceTable {
-  public let @uint mSliceIndex
-  public let @uint mSliceSize
+  public let @u32 mSliceIndex
+  public let @u32 mSliceSize
   #insertSetter insertKey #errorMessage "the '%K' slice is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' slice is not declared"
 }
@@ -18,6 +18,14 @@ class @registerExpression {
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 abstract class @declarationInRam {
+
+  abstract proc handleDeclaration (let @constantMap inConstantMap,
+                                   ?!@stringset ioUsedRegisters,
+                                   ?!@ramBankTable ioRamBank,
+                                   ?!@registerTable ioRegisterTable,
+                                   let @lstring inCurrentRamBank,
+                                   ?!@declaredByteMap ioDeclaredByteMap)
+
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
@@ -40,39 +48,38 @@ class @byteDeclarationInRam : @declarationInRam {
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-list @declarationInRamList {
-  public let @declarationInRam mDeclarationInRAM
-}
-
-//———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
-
-list @ramDefinitionList {
+struct @ramDefinition {
   public let @lstring mBankName
-  public let @declarationInRamList mDeclaration
+  public let [@declarationInRam] mDeclaration
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-list @configSettingList {
+struct @configSetting {
   public let @lstring mSettingName
   public let @lstring mSettingValue
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-list @configDefinitionList {
+struct @configDefinition {
   public let @location mDefinitionLocation
-  public let @configSettingList mSettingList
+  public let [@configSetting] mSettingList
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 abstract class @immediatExpression {
+
+  abstract proc eval (let @registerTable inRegisterTable,
+                      let @constantMap inConstantMap,
+                      !@s64 outResult,
+                      ?!@stringset ioUsedRegisters)
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-list @immediatExpressionList {
+struct @immediatLocatedExpression {
   public let @immediatExpression mExpression
   public let @location mErrorLocation
 }
@@ -80,7 +87,7 @@ list @immediatExpressionList {
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 class @immediatInteger : @immediatExpression {
-  public let @luint mValue
+  public let @lu32 mValue
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
@@ -215,7 +222,7 @@ class @immediatComplement : @immediatExpression {
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-list @immediatSliceExpressionList {
+struct @immediatSliceExpression {
   public let @lstring mSliceName
   public let @immediatExpression mExpression
 }
@@ -224,12 +231,12 @@ list @immediatSliceExpressionList {
 
 class @immediatSlice : @immediatExpression {
   public let @lstring mRegisterName
-  public let @immediatSliceExpressionList mSliceExpressionList
+  public let [@immediatSliceExpression] mSliceExpressionList
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-list @constantDefinitionList {
+struct @constantDefinition {
   public let @lstring mConstantName
   public let @immediatExpression mExpression
 }
@@ -237,8 +244,8 @@ list @constantDefinitionList {
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 map @actualConfigurationMap {
-  public let @uint mRegisterAddress
-  public let @uint mRegisterValue
+  public let @u32 mRegisterAddress
+  public let @u32 mRegisterValue
   #insertSetter insertKey #errorMessage "the '%K' configuration register is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' configuration register is not declared"
 }
@@ -246,6 +253,12 @@ map @actualConfigurationMap {
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 abstract class @bitNumberExpression {
+
+  abstract proc getBitNumber (let @registerTable inRegisterTable,
+                              let @constantMap inConstantMap,
+                              ?!@stringset ioUsedRegisters,
+                              let @bitSliceTable inBitSliceTable,
+                              !@u32 outBitNumber)
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
@@ -258,14 +271,14 @@ class @bitNumberLiteralExpression : @bitNumberExpression {
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 class @bitNumberLiteralValue : @bitNumberExpression {
-  public let @luint mBitNumberLiteralValue
+  public let @lu32 mBitNumberLiteralValue
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
 class @bitNumberLabelValue : @bitNumberExpression {
   public let @lstring mBitNumberLabelValue
-  public let @luint mBitNumberIndexValue
+  public let @lu32 mBitNumberIndexValue
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
