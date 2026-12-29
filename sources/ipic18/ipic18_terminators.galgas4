@@ -118,13 +118,8 @@ override proc @ipic18RetlwTerminator.generateTerminatorCode
 override func @ipic18RetlwTerminator.isEqualToTerminator
   (?let @ipic18AbstractBlockTerminator inTerminator
   ) -> @bool {
-//  result = (inTerminator is @ipic18RetlwTerminator)
-//  if result then
-//    let @ipic18RetlwTerminator t = ( inTerminator as @ipic18RetlwTerminator)
-//    result = mLiteralValue == [t mLiteralValue]
-//  end
 
-  if let t = inTerminator as @ipic18RetlwTerminator then
+  if let t = inTerminator as? @ipic18RetlwTerminator then
     result = self.mLiteralValue == t.mLiteralValue
   else
     result = false
@@ -245,7 +240,7 @@ override proc @ipic18JumpTerminator.generateTerminatorCode
 override func @ipic18JumpTerminator.isEqualToTerminator
   (?let @ipic18AbstractBlockTerminator inTerminator
   ) -> @bool {
-  if let t = inTerminator as @ipic18JumpTerminator then
+  if let t = inTerminator as? @ipic18JumpTerminator then
     result = (self.mLabel.string == t.mLabel.string) & (self.mKind == t.mKind)
   else
     result = false
@@ -358,8 +353,8 @@ override proc @pic18RegisterComparisonTerminator.performTerminatorRelativeBranch
   else
     outModifiedTerminator = @pic18RegisterComparisonTerminator (
       self.mInstructionLocation,
-      ( outModifiedTrueTerminator as @ipic18SingleInstructionTerminator),
-      ( outModifiedFalseTerminator as @ipic18SingleInstructionTerminator),
+      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
       self.mRegisterDescription,
       self.mComparison)
   end
@@ -416,7 +411,7 @@ override func @pic18RegisterComparisonTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @pic18RegisterComparisonTerminator)
   if result then
-    let @pic18RegisterComparisonTerminator t = ( inTerminator as @pic18RegisterComparisonTerminator)
+    let @pic18RegisterComparisonTerminator t = inTerminator as! @pic18RegisterComparisonTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -490,8 +485,8 @@ override proc @pic18TestRegisterTerminator.performTerminatorRelativeBranchResolu
   else
     outModifiedTerminator = @pic18TestRegisterTerminator (
       self.mInstructionLocation,
-      ( outModifiedTrueTerminator as @ipic18SingleInstructionTerminator),
-      ( outModifiedFalseTerminator as @ipic18SingleInstructionTerminator),
+      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
       self.mRegisterDescription)
   end
 }
@@ -535,7 +530,7 @@ override func @pic18TestRegisterTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @pic18TestRegisterTerminator)
   if result then
-    let @pic18TestRegisterTerminator t = ( inTerminator as @pic18TestRegisterTerminator)
+    let @pic18TestRegisterTerminator t = inTerminator as! @pic18TestRegisterTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -595,8 +590,8 @@ override proc @pic18BitTestTerminator.performTerminatorRelativeBranchResolution
   else
     outModifiedTerminator = @pic18BitTestTerminator (
       self.mInstructionLocation,
-      ( outModifiedTrueTerminator as @ipic18SingleInstructionTerminator),
-      ( outModifiedFalseTerminator as @ipic18SingleInstructionTerminator),
+      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
       self.mRegisterDescription,
       self.mBitNumber)
   end
@@ -666,7 +661,7 @@ override func @pic18BitTestTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @pic18BitTestTerminator)
   if result then
-    let @pic18BitTestTerminator t = ( inTerminator as @pic18BitTestTerminator)
+    let @pic18BitTestTerminator t = inTerminator as! @pic18BitTestTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -740,8 +735,8 @@ override proc @ipic18IncDecRegisterTerminator.performTerminatorRelativeBranchRes
   else
     outModifiedTerminator = @ipic18IncDecRegisterTerminator (
       self.mInstructionLocation,
-      ( outModifiedTrueTerminator as @ipic18SingleInstructionTerminator),
-      ( outModifiedFalseTerminator as @ipic18SingleInstructionTerminator),
+      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
       self.mRegisterDescription,
       self.mIncrement,
       self.m_W_isDestination)
@@ -820,7 +815,7 @@ override func @ipic18IncDecRegisterTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @ipic18IncDecRegisterTerminator)
   if result then
-    let @ipic18IncDecRegisterTerminator t = ( inTerminator as @ipic18IncDecRegisterTerminator)
+    let @ipic18IncDecRegisterTerminator t = inTerminator as! @ipic18IncDecRegisterTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -929,7 +924,7 @@ override func @ipic18ComputedRETLWTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @ipic18ComputedRETLWTerminator)
   if result then
-    let @ipic18ComputedRETLWTerminator t = (inTerminator as @ipic18ComputedRETLWTerminator)
+    let @ipic18ComputedRETLWTerminator t = inTerminator as! @ipic18ComputedRETLWTerminator
     result = self.mLiteralValues.count == t.mLiteralValues.count
     for literal in self.mLiteralValues, other in  t.mLiteralValues while result do
       result = literal == other
@@ -1032,7 +1027,7 @@ override func @ipic18ComputedGotoTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @ipic18ComputedGotoTerminator)
   if result then
-    let @ipic18ComputedGotoTerminator t = ( inTerminator as @ipic18ComputedGotoTerminator)
+    let @ipic18ComputedGotoTerminator t = inTerminator as! @ipic18ComputedGotoTerminator
     result = self.mTargetLabels.count == t.mTargetLabels.count
     for entry in self.mTargetLabels, other in t.mTargetLabels while result do
       result = entry.string == other.string
@@ -1151,7 +1146,7 @@ override func @ipic18ComputedBraTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @ipic18ComputedBraTerminator)
   if result then
-    let @ipic18ComputedBraTerminator t = ( inTerminator as @ipic18ComputedBraTerminator)
+    let @ipic18ComputedBraTerminator t = inTerminator as! @ipic18ComputedBraTerminator
     result = self.mTargetLabels.count == t.mTargetLabels.count
     for entry in self.mTargetLabels, other in t.mTargetLabels while result do
       result = entry.string == other.string
@@ -1441,32 +1436,32 @@ override proc @ipic18ConditionalJumpTerminator.generateTerminatorCode
   ![@code] outCode ) {
   inSymbolTable.searchKey (self.mTargetLabelWhenTrue, ?let @u32 trueTargetAddress)
   inSymbolTable.searchKey (self.mTargetLabelWhenFalse, ?let @u32 falseTargetAddress)
-  let Zlabel = @lstring ( "_Bcc_" + inAddress.xString, self.mInstructionLocation)
+  let zlabel = @lstring ( "_Bcc_" + inAddress.xString, self.mInstructionLocation)
   if self.mTargetLabelWhenTrue.string == inNextBlockLabel then
     switch self.mBranchModeOnFalseLabel
     case native : // !Bcc F
       outCode = pic18_Bcc_instruction_code (inAddress, falseTargetAddress, self.mTargetLabelWhenFalse, self.mConditionalBranch, true)
     case ipicBRA : // Bcc Z ; BRA F ; Z:
-      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, Zlabel, self.mConditionalBranch, false)
+      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, zlabel, self.mConditionalBranch, false)
       outCode += pic18_BRA_instruction_code (inAddress+2, falseTargetAddress, self.mTargetLabelWhenFalse)
-      outCode += pic18_definition_label (Zlabel)
+      outCode += pic18_definition_label (zlabel)
     case ipicGOTO : // Bcc Z ; GOTO F ; Z:
-      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, Zlabel, self.mConditionalBranch, false)
+      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, zlabel, self.mConditionalBranch, false)
       outCode += pic18_GOTO_instruction_code (falseTargetAddress, self.mTargetLabelWhenFalse)
-      outCode += pic18_definition_label (Zlabel)
+      outCode += pic18_definition_label (zlabel)
     end
   elsif self.mTargetLabelWhenFalse.string == inNextBlockLabel then
     switch self.mBranchModeOnTrueLabel
     case native : // Bcc T
       outCode = pic18_Bcc_instruction_code (inAddress, trueTargetAddress, self.mTargetLabelWhenTrue, self.mConditionalBranch, false)
     case ipicBRA : // !Bcc Z ; BRA T ; Z:
-      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, Zlabel, self.mConditionalBranch, true)
+      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, zlabel, self.mConditionalBranch, true)
       outCode += pic18_BRA_instruction_code (inAddress+2, trueTargetAddress, self.mTargetLabelWhenTrue)
-      outCode += pic18_definition_label (Zlabel)
+      outCode += pic18_definition_label (zlabel)
     case ipicGOTO : // !Bcc Z ; GOTO T ; Z:
-      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, Zlabel, self.mConditionalBranch, true)
+      outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, zlabel, self.mConditionalBranch, true)
       outCode += pic18_GOTO_instruction_code (trueTargetAddress, self.mTargetLabelWhenTrue)
-      outCode += pic18_definition_label (Zlabel)
+      outCode += pic18_definition_label (zlabel)
     end
   else
     switch self.mBranchModeOnFalseLabel
@@ -1485,14 +1480,14 @@ override proc @ipic18ConditionalJumpTerminator.generateTerminatorCode
         outCode = pic18_Bcc_instruction_code (inAddress, trueTargetAddress, self.mTargetLabelWhenTrue, self.mConditionalBranch, true)
         outCode += pic18_BRA_instruction_code (inAddress+2, falseTargetAddress, self.mTargetLabelWhenFalse)
       case ipicBRA  : // Bcc Z ; BRA F ; Z: BRA T
-        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, Zlabel, self.mConditionalBranch, true)
+        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, zlabel, self.mConditionalBranch, true)
         outCode += pic18_BRA_instruction_code (inAddress+2, falseTargetAddress, self.mTargetLabelWhenFalse)
-        outCode += pic18_definition_label (Zlabel)
+        outCode += pic18_definition_label (zlabel)
         outCode += pic18_BRA_instruction_code (inAddress, trueTargetAddress, self.mTargetLabelWhenTrue)
       case ipicGOTO : // Bcc Z ; BRA F ; Z: GOTO T
-        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, Zlabel, self.mConditionalBranch, true)
+        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 4, zlabel, self.mConditionalBranch, true)
         outCode += pic18_BRA_instruction_code (inAddress+2, falseTargetAddress, self.mTargetLabelWhenFalse)
-        outCode += pic18_definition_label (Zlabel)
+        outCode += pic18_definition_label (zlabel)
         outCode += pic18_GOTO_instruction_code (trueTargetAddress, self.mTargetLabelWhenTrue)
       end
     case ipicGOTO :
@@ -1501,14 +1496,14 @@ override proc @ipic18ConditionalJumpTerminator.generateTerminatorCode
         outCode = pic18_Bcc_instruction_code (inAddress, trueTargetAddress, self.mTargetLabelWhenTrue, self.mConditionalBranch, true)
         outCode += pic18_GOTO_instruction_code (falseTargetAddress, self.mTargetLabelWhenFalse)
       case ipicBRA  : // Bcc Z ; GOTO F ; Z: BRA T
-        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, Zlabel, self.mConditionalBranch, true)
+        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, zlabel, self.mConditionalBranch, true)
         outCode += pic18_GOTO_instruction_code (falseTargetAddress, self.mTargetLabelWhenFalse)
-        outCode += pic18_definition_label (Zlabel)
+        outCode += pic18_definition_label (zlabel)
         outCode += pic18_BRA_instruction_code (inAddress+6, trueTargetAddress, self.mTargetLabelWhenTrue)
       case ipicGOTO : // Bcc Z ; GOTO F ; Z: GOTO T
-        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, Zlabel, self.mConditionalBranch, true)
+        outCode = pic18_Bcc_instruction_code (inAddress, inAddress + 6, zlabel, self.mConditionalBranch, true)
         outCode += pic18_GOTO_instruction_code (falseTargetAddress, self.mTargetLabelWhenFalse)
-        outCode += pic18_definition_label (Zlabel)
+        outCode += pic18_definition_label (zlabel)
         outCode += pic18_GOTO_instruction_code (trueTargetAddress, self.mTargetLabelWhenTrue)
       end
     end
@@ -1522,7 +1517,7 @@ override func @ipic18ConditionalJumpTerminator.isEqualToTerminator
   ) -> @bool {
   result = (inTerminator is @ipic18ConditionalJumpTerminator)
   if result then
-    let @ipic18ConditionalJumpTerminator t = ( inTerminator as @ipic18ConditionalJumpTerminator)
+    let @ipic18ConditionalJumpTerminator t = inTerminator as! @ipic18ConditionalJumpTerminator
     result = self.mConditionalBranch == t.mConditionalBranch
     if result then
       result = self.mTargetLabelWhenTrue.string == t.mTargetLabelWhenTrue.string

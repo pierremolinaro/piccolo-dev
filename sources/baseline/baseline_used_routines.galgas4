@@ -135,11 +135,10 @@ proc addBaselineUsedRoutinesFromInstructionList
 
 func baseline_computeUsedRoutines (?let [@baseline_routineDefinition] inRoutineDefinitionList) -> @stringset {
 //--- Main routine is used
-  result = @stringset. setWithString ( "main")
+  result = @stringset (!string: "main")
 //--- Loop for accumulating used routines
   var s = @stringset ()
-  loop( inRoutineDefinitionList.count)
-  while s != result do
+  loop while s != result do
     s = result
     for r in  inRoutineDefinitionList do
       if result.contains (r.mRoutineName.string) then

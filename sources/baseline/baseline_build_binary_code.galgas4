@@ -116,20 +116,20 @@ override proc @baseline_assembly_instruction_FD.generateBinaryCodeAtAddress
 //--- Emit Code
   var @u32 code
   switch self.mInstruction
-  case ADDWF  : code = 0x01C0
-  case ANDWF  : code = 0x0140
-  case COMF   : code = 0x0240
-  case DECF   : code = 0x00C0
-  case DECFSZ : code = 0x02C0
-  case INCF   : code = 0x0280
-  case INCFSZ : code = 0x3C00
-  case IORWF  : code = 0x0100
-  case MOVF   : code = 0x0200
-  case RLF    : code = 0x0340
-  case RRF    : code = 0x0300
-  case SUBWF  : code = 0x0080
-  case SWAPF  : code = 0x0380
-  case XORWF  : code = 0x0180
+  case addwf  : code = 0x01C0
+  case andwf  : code = 0x0140
+  case comf   : code = 0x0240
+  case decf   : code = 0x00C0
+  case decfsz : code = 0x02C0
+  case incf   : code = 0x0280
+  case incfsz : code = 0x3C00
+  case iorwf  : code = 0x0100
+  case movf   : code = 0x0200
+  case rlf    : code = 0x0340
+  case rrf    : code = 0x0300
+  case subwf  : code = 0x0080
+  case swapf  : code = 0x0380
+  case xorwf  : code = 0x0180
   end
   if not self.m_W_isDestination then
     code = code | 0x20
@@ -146,8 +146,8 @@ override proc @baseline_assembly_instruction_F.generateBinaryCodeAtAddress
   ?!@u32 ioWordAddress ) {
   var @u32 code
   switch self.mInstruction
-    case CLRF   : code = 0x0060
-    case MOVWF  : code = 0x0020
+    case clrf   : code = 0x0060
+    case movwf  : code = 0x0020
   end
   code = code | (self.mRegisterDescription.mRegisterAddress & 0x1F)
   emitBaselineCodeAtWordAddress ( code, !?ioWordAddress, self, !?ioListFileContents )
@@ -161,8 +161,8 @@ override proc @baseline_assembly_instruction_FB.generateBinaryCodeAtAddress
   ?!@u32 ioWordAddress ) {
   var @u32 code
   switch self.mInstruction
-    case BCF : code = 0x0400
-    case BSF : code = 0x0500
+    case bcf : code = 0x0400
+    case bsf : code = 0x0500
   end
   code = code | (self.mRegisterDescription.mRegisterAddress & 0x1F)
   code = code | (self.mBitNumber << 5)
@@ -247,11 +247,11 @@ override proc @baseline_assembly_WO_OPERAND.generateBinaryCodeAtAddress
   ?!@u32 ioWordAddress ) {
   let @u32 code
   switch self.mInstruction
-  case CLRW    : code = 0x0040
-  case NOP     : code = 0x0000
-  case CLRWDT  : code = 0x0004
-  case OPTION_ : code = 0x0002
-  case SLEEP   : code = 0x0003
+  case clrw    : code = 0x0040
+  case nop     : code = 0x0000
+  case clrwdt  : code = 0x0004
+  case option_ : code = 0x0002
+  case sleep   : code = 0x0003
   end
   emitBaselineCodeAtWordAddress ( code, !?ioWordAddress, self, !?ioListFileContents )
 }
@@ -273,11 +273,11 @@ override proc @baseline_assembly_instruction_literalOperation.generateBinaryCode
   ?!@u32 ioWordAddress ) {
   var @u32 code
   switch self.mInstruction
-  case ANDLW : code = 0x0E00
-  case IORLW : code = 0x0D00
-  case MOVLW : code = 0x0C00
-  case RETLW : code = 0x0800
-  case XORLW : code = 0x0F00
+  case andlw : code = 0x0E00
+  case iorlw : code = 0x0D00
+  case movlw : code = 0x0C00
+  case retlw : code = 0x0800
+  case xorlw : code = 0x0F00
   end
   code = code | self.mLiteralValue
   emitBaselineCodeAtWordAddress ( code, !?ioWordAddress, self, !?ioListFileContents )

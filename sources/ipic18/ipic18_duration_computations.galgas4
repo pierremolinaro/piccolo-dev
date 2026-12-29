@@ -548,7 +548,7 @@ proc ipic18DurationComputations
 //--- Compute durations
   outBlockDurationMap = @()
   var continue = true
-  loop (ioBlockList.count + 1) while continue do
+  loop while continue do
     continue = false
     let tempBlockList = ioBlockList
     ioBlockList = @()

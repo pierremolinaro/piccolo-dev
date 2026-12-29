@@ -204,12 +204,11 @@ proc midrange_compute_JSR_JUMP
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "COMPUTE JSR and JUMP".leftAndRightPadding (117, ' ') + "*\n"
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
-  var @bool JUMP_or_JSR_fixed = true
+  var @bool jump_or_jsr_fixed = true
   var @u32 iteration = 0
-  loop( ioGeneratedInstructionList.count)
-  while JUMP_or_JSR_fixed & (@application.errorCount == 0)
+  loop while jump_or_jsr_fixed & (@application.errorCount == 0)
   do
-    JUMP_or_JSR_fixed = false
+    jump_or_jsr_fixed = false
     iteration += 1
     ioListFileContents += "Pass " + iteration.string + ":\n"
   //-------------------------------- First pass: build label map
@@ -222,7 +221,7 @@ proc midrange_compute_JSR_JUMP
   //-------------------------------- Second pass: generate code
     currentAddress = 0
     for i in ioGeneratedInstructionList do(idx)
-      i.compute (symbolTable, !?currentAddress, !?JUMP_or_JSR_fixed, !?ioGeneratedInstructionList, idx, !?ioListFileContents)
+      i.compute (symbolTable, !?currentAddress, !?jump_or_jsr_fixed, !?ioGeneratedInstructionList, idx, !?ioListFileContents)
       currentAddress = currentAddress + i.instructionLength
     end
     if lastAddressForFirstPass != currentAddress then
@@ -230,7 +229,7 @@ proc midrange_compute_JSR_JUMP
       + " value when checking relative branches, while it gets "
       + lastAddressForFirstPass.hexString + " value when computing routine map"
     end
-    if not JUMP_or_JSR_fixed then
+    if not jump_or_jsr_fixed then
       ioListFileContents += "  No JUMP, no JSR to fix\n\n"
       ioListFileContents += "Program size: " + currentAddress.string + " instructions\n\n"
     end

@@ -149,12 +149,11 @@ override proc @baseline_intermediate_instruction_MNOP.generateAssemblyCode
     warning self.mOccurrenceFactor: "No generated code"
   end
   var @u32 idx = 0
-  loop( self.mOccurrenceFactor.u32)
-  while idx < self.mOccurrenceFactor.u32
+  loop while idx < self.mOccurrenceFactor.u32
   do
     ioAssemblyInstructionList ++= @baseline_assembly_WO_OPERAND (
       self.mInstructionLocation,
-      @baseline_WO_OPERAND_group. NOP
+      @baseline_WO_OPERAND_group. nop
     )
     idx += 1
   end
@@ -182,7 +181,7 @@ override proc @baseline_intermediate_JUMP.generateAssemblyCode
   var @u32 pageChangeFlags = self.mCurrentPage ^ self.mTargetPage
   var @u32 targetPageFlags = self.mTargetPage
   var @u32 idx = 0
-  loop (8) while pageChangeFlags != 0 do
+  loop while pageChangeFlags != 0 do
     if (pageChangeFlags & 1) != 0 then
       let @u32 bitIndex
       if inStatusRegisterBitSliceTable.contains ("PA") then
@@ -210,7 +209,7 @@ override proc @baseline_intermediate_JUMP.generateAssemblyCode
       end
       ioAssemblyInstructionList ++= @baseline_assembly_instruction_FB (
         self.mInstructionLocation,
-        if (targetPageFlags & 1) != 0 then @baseline_bit_oriented_op. BSF else @baseline_bit_oriented_op. BCF end,
+        if (targetPageFlags & 1) != 0 then @baseline_bit_oriented_op. bsf else @baseline_bit_oriented_op. bcf end,
         inSTATUSregister,
         bitIndex
       )
@@ -248,7 +247,7 @@ override proc @baseline_intermediate_JSR.generateAssemblyCode
   var @u32 targetPageFlags = self.mTargetPage
   var @u32 idx = 0
   var pageRestoreInstructions =[@baseline_assembly_instruction] ()
-  loop (8) while pageChangeFlags != 0 do
+  loop while pageChangeFlags != 0 do
     if (pageChangeFlags & 1) != 0 then
       let @u32 bitIndex
       if inStatusRegisterBitSliceTable.contains ("PA") then
@@ -276,13 +275,13 @@ override proc @baseline_intermediate_JSR.generateAssemblyCode
       end
       ioAssemblyInstructionList ++= @baseline_assembly_instruction_FB (
         self.mInstructionLocation,
-        if (targetPageFlags & 1) != 0 then @baseline_bit_oriented_op. BSF else @baseline_bit_oriented_op. BCF end,
+        if (targetPageFlags & 1) != 0 then @baseline_bit_oriented_op. bsf else @baseline_bit_oriented_op. bcf end,
         inSTATUSregister,
         bitIndex
       )
       pageRestoreInstructions ++= @baseline_assembly_instruction_FB (
         self.mInstructionLocation,
-        if (targetPageFlags & 1) == 0 then @baseline_bit_oriented_op. BSF else @baseline_bit_oriented_op. BCF end,
+        if (targetPageFlags & 1) == 0 then @baseline_bit_oriented_op. bsf else @baseline_bit_oriented_op. bcf end,
         inSTATUSregister,
         bitIndex
       )

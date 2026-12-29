@@ -48,7 +48,7 @@ proc @registerExpression.resolveMidrangeAccess
   //--- No selected bank, register should be mirrored in all banks
     var @u32 bank = 0
     var @bool ok = true
-    loop( inTotalBankCount) while (bank < inTotalBankCount) & ok do
+    loop while (bank < inTotalBankCount) & ok do
       ok = false
       for r in registerAddressList while not ok do
         ok = (r >= (bank * 128)) & (r < (bank * 128 + 128))

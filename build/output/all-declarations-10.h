@@ -10,27 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine emitBaselineCodeAtWordAddress?&?&
-//--------------------------------------------------------------------------------------------------
-
-void routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (const class GGS_u_33__32_ constinArgument0,
-                                                            class GGS_u_33__32_ & ioArgument1,
-                                                            const class GGS_baseline_5F_assembly_5F_instruction constinArgument2,
-                                                            class GGS_string & ioArgument3,
-                                                            Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//   Routine emitNoBaselineCodeAtWordAddress??&
-//--------------------------------------------------------------------------------------------------
-
-void routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (const class GGS_u_33__32_ constinArgument0,
-                                                          const class GGS_baseline_5F_assembly_5F_instruction constinArgument1,
-                                                          class GGS_string & ioArgument2,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine build_baseline_binary_code??&!
 //--------------------------------------------------------------------------------------------------
 
@@ -348,4 +327,24 @@ void routine_pic_31__38_GenerateAssemblyFile_3F__3F__3F__3F__3F__3F_ (const clas
                                                                       const class GGS_string constinArgument5,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterGoto2block??&
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterGoto_32_block_3F__3F__26_ (const class GGS_symbolTableForBlockOptimization constinArgument0,
+                                             const class GGS__5B_ipic_31__38_Block_5D_ constinArgument1,
+                                             class GGS_stringset & ioArgument2,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterGoto4block??&
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterGoto_34_block_3F__3F__26_ (const class GGS_symbolTableForBlockOptimization constinArgument0,
+                                             const class GGS__5B_ipic_31__38_Block_5D_ constinArgument1,
+                                             class GGS_stringset & ioArgument2,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) ;
 

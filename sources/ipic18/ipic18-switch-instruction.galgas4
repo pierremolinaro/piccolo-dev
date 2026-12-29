@@ -218,7 +218,7 @@ override proc @pic18SimpleConstantCaseItem.analyzeCaseItem
   ioGeneratedInstructionList ++= @(
     @ipic18_intermediate_instruction_literalOperation (
       self.mCaseExpressionLocation,
-      .ADDLW,
+      .addlw,
       ((ioLastComparisonValue - result) & 0xFF).u32
     ),
     @u32.max,
@@ -301,13 +301,13 @@ override proc @pic18IntervalCaseItem.analyzeCaseItem
   //--- Second sublw instruction
     let @ipic18SequentialInstruction secondTestInstruction = @ipic18_intermediate_instruction_literalOperation (
       self.mCaseExpressionLocation,
-      .ADDLW,
+      .addlw,
       (maxBound - minBound + 1).u32
     )
   //---------------------- First test
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
         self.mCaseExpressionLocation,
-        .ADDLW,
+        .addlw,
         ((ioLastComparisonValue + 255 - maxBound) & 0xFF).u32
       ),
       .max,

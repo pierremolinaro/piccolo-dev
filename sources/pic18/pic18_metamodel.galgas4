@@ -188,9 +188,9 @@ abstract class @pic18AbstractCaseItem {
 //----------------------------------------------------*
 
 enum @pic18Instruction_FDA_base_code_AST #equatable {
-  case ADDWF  case ADDWFC  case ANDWF  case COMF  case DECF  case INCF
-  case IORWF  case MOVF  case RLCF  case RLNCF  case RRCF  case RRNCF
-  case SUBFWB  case SUBWF  case SUBWFB  case SWAPF  case XORWF
+  case addwf  case addwfc  case andwf  case comf  case decf  case incf
+  case iorwf  case movf  case rlcf  case rlncf  case rrcf  case rrncf
+  case subfwb  case subwf  case subwfb  case swapf  case xorwf
 }
 
 //----------------------------------------------------*
@@ -204,7 +204,7 @@ class @pic18Instruction_FDA : @pic18PiccoloSimpleInstruction {
 //----------------------------------------------------*
 
 enum @FA_instruction_base_code {
-  case CLRF  case CPFSEQ  case CPFSGT  case CPFSLT  case MOVWF  case MULWF  case NEGF  case SETF  case TSTFSZ
+  case clrf  case cpfseq  case cpfsgt  case cpfslt  case movwf  case mulwf  case negf  case setf  case tstfsz
 }
 
 //----------------------------------------------------*
@@ -224,7 +224,7 @@ class @pic18Instruction_MOVFF : @pic18PiccoloSimpleInstruction {
 //----------------------------------------------------*
 
 enum @bit_oriented_op {
-  case BCF  case BSF  case BTG
+  case bcf  case bsf  case btg
 }
 
 //----------------------------------------------------*
@@ -281,13 +281,13 @@ class @pic18Instruction_JUMPCC : @pic18PiccoloInstruction {
 //----------------------------------------------------*
 
 enum @pic18InstructionWithNoOperandKind {
-  case CLRWDT
-  case DAW
-  case NOP
-  case POP
-  case PUSH
-  case RESET
-  case SLEEP
+  case clrwdt
+  case daw
+  case nop
+  case pop
+  case push
+  case reset
+  case sleep
 }
 
 //----------------------------------------------------*
@@ -299,7 +299,7 @@ class @pic18Instruction_withNoOperand : @pic18PiccoloSimpleInstruction {
 //----------------------------------------------------*
 
 enum @literal_instruction_opcode #equatable {
-  case ADDLW  case ANDLW  case IORLW  case MOVLW  case MULLW  case SUBLW  case XORLW
+  case addlw  case andlw  case iorlw  case movlw  case mullw  case sublw  case xorlw
 }
 
 //----------------------------------------------------*
@@ -382,7 +382,7 @@ class @pic18Instruction_FOREVER : @pic18PiccoloInstruction {
 //----------------------------------------------------*
 
 enum @if_semi_colon_op {
-  case CPFSEQ  case CPFSGT  case CPFSLT  case TSTFSZ
+  case cpfseq  case cpfsgt  case cpfslt  case tstfsz
 }
 
 //----------------------------------------------------*

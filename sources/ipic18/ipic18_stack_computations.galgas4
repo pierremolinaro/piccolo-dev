@@ -197,8 +197,7 @@ proc ipic18StackComputations
   end
 //--- Explore all blocks to find called routines
   var @routineCallMap routineCallMap = @()
-  loop( inBlockList.count + 1)
-  while startLabelsToExplore.count > 0
+  loop while startLabelsToExplore.count > 0
   do
     let startLabel = startLabelsToExplore.any
     !?startLabelsToExplore.removeKey (startLabel)
@@ -208,8 +207,7 @@ proc ipic18StackComputations
     var @stringset exploredBlockSet = @()
     var @stringset calledRoutineSet = @()
     var @u32 terminatorStackNeeds = 0
-    loop( inBlockList.count + 1)
-    while blockToExploreSet.count > 0
+    loop while blockToExploreSet.count > 0
     do
       let @string b = blockToExploreSet.any
       !?blockToExploreSet.removeKey (b)
@@ -238,9 +236,7 @@ proc ipic18StackComputations
 //--- Compute stack requirement of every routine
   var @routineStackRequirementMap routineStackRequirementMap = @()
   var progress = true
-  loop (routineCallMap.count + 1)
-  while progress
-  do
+  loop while progress do
     progress = false
     let @routineCallMap tempRoutineCallMap = routineCallMap
     routineCallMap = @()

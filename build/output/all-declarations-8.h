@@ -56,10 +56,10 @@ class cGrammar_piccoloDevice_5F_grammar : public cParser_piccoloDevice_5F_syntax
                                             Lexique_piccoloDevice_5F_lexique * inCompiler) ;
 
 //--- Start symbol
-  public: static void _performSourceFileParsing_ (Compiler * inCompiler,
-                                                  GGS_lstring inFileName,
-                                                  GGS_piccoloDeviceModel & outArgument0
-                                                  COMMA_LOCATION_ARGS) ;
+  public: static void performSourceFileParsing_ (Compiler * inCompiler,
+                                                 GGS_lstring inFileName,
+                                                 GGS_piccoloDeviceModel & outArgument0
+                                                 COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_string inSourceString,
@@ -404,15 +404,15 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
                                             Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //--- Start symbol
-  public: static void _performSourceFileParsing_ (Compiler * inCompiler,
-                                                  GGS_lstring inFileName,
-                                                  GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
-                                                  GGS__5B_lstring_5D_ & ioArgument1,
-                                                  GGS__5B_ramDefinition_5D_ & ioArgument2,
-                                                  GGS__5B_lstring_5D_ & ioArgument3,
-                                                  GGS__5B_configDefinition_5D_ & ioArgument4,
-                                                  GGS__5B_constantDefinition_5D_ & ioArgument5
-                                                  COMMA_LOCATION_ARGS) ;
+  public: static void performSourceFileParsing_ (Compiler * inCompiler,
+                                                 GGS_lstring inFileName,
+                                                 GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
+                                                 GGS__5B_lstring_5D_ & ioArgument1,
+                                                 GGS__5B_ramDefinition_5D_ & ioArgument2,
+                                                 GGS__5B_lstring_5D_ & ioArgument3,
+                                                 GGS__5B_configDefinition_5D_ & ioArgument4,
+                                                 GGS__5B_constantDefinition_5D_ & ioArgument5
+                                                 COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_string inSourceString,
@@ -637,4 +637,22 @@ void routine_print_5F_constant_5F_definition_3F__26_ (const class GGS_constantMa
                                                       class GGS_string & ioArgument1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine addMidRangeUsedRoutinesFromInstructionList?&
+//--------------------------------------------------------------------------------------------------
+
+void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const class GGS__5B_midrange_5F_instruction_5D_ constinArgument0,
+                                                                 class GGS_stringset & ioArgument1,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  Function midrange_computeUsedRoutines
+//--------------------------------------------------------------------------------------------------
+
+class GGS_stringset function_midrange_5F_computeUsedRoutines (const class GGS__5B_midrange_5F_interruptDefinition_5D_ & constinArgument0,
+                                                              const class GGS__5B_midrange_5F_routineDefinition_5D_ & constinArgument1,
+                                                              Compiler * inCompiler
+                                                              COMMA_LOCATION_ARGS) ;
 

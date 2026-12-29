@@ -43,7 +43,7 @@ override proc @ipic18JumpTerminator.optimizeTerminator
      & (targetBlock.mTerminator is @ipic18SingleInstructionTerminator) then
       let @bool optimize
       if (targetBlock.mTerminator is @ipic18JumpTerminator) then
-        let @ipic18JumpTerminator candidate = ( targetBlock.mTerminator as @ipic18JumpTerminator)
+        let @ipic18JumpTerminator candidate = targetBlock.mTerminator as! @ipic18JumpTerminator
         optimize = self.mLabel.string != candidate.mLabel.string
       else
         optimize = true
@@ -91,7 +91,7 @@ override proc @ipic18ConditionalJumpTerminator.optimizeTerminator
       let @ipic18Block targetBlock = inBlockList [targetBlockIndex]
       if targetBlock.mAddress == @u32.max, // Relocatable
              targetBlock.mInstructionList.count == 0, // Empty block
-             let targetBlockJumpTerminator = targetBlock.mTerminator as @ipic18JumpTerminator then
+             let targetBlockJumpTerminator = targetBlock.mTerminator as? @ipic18JumpTerminator then
         targetLabelWhenTrue = targetBlockJumpTerminator.mLabel
         if self.mTargetLabelWhenTrue.string != targetLabelWhenTrue.string then
           optimized = true
@@ -110,7 +110,7 @@ override proc @ipic18ConditionalJumpTerminator.optimizeTerminator
       let @ipic18Block targetBlock = inBlockList [targetBlockIndex]
       if targetBlock.mAddress == @u32.max, // Relocatable
             targetBlock.mInstructionList.count == 0, // Empty block
-            let targetBlockJumpTerminator = targetBlock.mTerminator as @ipic18JumpTerminator then
+            let targetBlockJumpTerminator = targetBlock.mTerminator as? @ipic18JumpTerminator then
          targetLabelWhenFalse = targetBlockJumpTerminator.mLabel
          if self.mTargetLabelWhenFalse.string != targetLabelWhenFalse.string then
           optimized = true
@@ -161,7 +161,7 @@ proc @ipic18AbstractConditionTerminator.getOptimizedTerminators
     !?ioListFileContents,
     ?let @ipic18AbstractBlockTerminator optimizedTrueTerminator
   )
-  outOptimizedTrueTerminator = ( optimizedTrueTerminator as @ipic18SingleInstructionTerminator)
+  outOptimizedTrueTerminator = optimizedTrueTerminator as! @ipic18SingleInstructionTerminator
 //---
   self.mSingleInstructionTerminatorIfConditionFalse.optimizeTerminator
     (inSymbolTable,
@@ -172,17 +172,17 @@ proc @ipic18AbstractConditionTerminator.getOptimizedTerminators
     !?ioListFileContents,
     ?let @ipic18AbstractBlockTerminator optimizedFalseTerminator
   )
-  outOptimizedFalseTerminator = ( optimizedFalseTerminator as @ipic18SingleInstructionTerminator)
+  outOptimizedFalseTerminator = optimizedFalseTerminator as! @ipic18SingleInstructionTerminator
 //---- Useless condition ?
   if (outOptimizedTrueTerminator is @ipic18ReturnTerminator) & (outOptimizedFalseTerminator is @ipic18ReturnTerminator) then
     outIdenticalTerminators = true
   elsif (outOptimizedTrueTerminator is @ipic18RetlwTerminator) & (outOptimizedFalseTerminator is @ipic18RetlwTerminator) then
-    let @ipic18RetlwTerminator t = ( outOptimizedTrueTerminator as @ipic18RetlwTerminator)
-    let @ipic18RetlwTerminator f = ( outOptimizedFalseTerminator as @ipic18RetlwTerminator)
+    let @ipic18RetlwTerminator t = outOptimizedTrueTerminator as! @ipic18RetlwTerminator
+    let @ipic18RetlwTerminator f = outOptimizedFalseTerminator as! @ipic18RetlwTerminator
     outIdenticalTerminators = t.mLiteralValue == f.mLiteralValue
   elsif (outOptimizedTrueTerminator is @ipic18JumpTerminator) & (outOptimizedFalseTerminator is @ipic18JumpTerminator) then
-    let @ipic18JumpTerminator t = ( outOptimizedTrueTerminator as @ipic18JumpTerminator)
-    let @ipic18JumpTerminator f = ( outOptimizedFalseTerminator as @ipic18JumpTerminator)
+    let @ipic18JumpTerminator t = outOptimizedTrueTerminator as! @ipic18JumpTerminator
+    let @ipic18JumpTerminator f = outOptimizedFalseTerminator as! @ipic18JumpTerminator
     outIdenticalTerminators = t.mLabel == f.mLabel
   else
     outIdenticalTerminators = false
@@ -678,21 +678,21 @@ override proc @ipic18_intermediate_JSR.optimizeInstruction
     ioListFileContents += "  [E] " + inBlockLabel + ": "
     ioListFileContents += "call to empty " + self.mTargetLabel + " routine deleted"
     ioListFileContents += "\n"
-    outOptimizedInstruction = @ipic18InstructionWithNoOperand ( self.mInstructionLocation, @pic18InstructionWithNoOperandKind. NOP)
+    outOptimizedInstruction = @ipic18InstructionWithNoOperand ( self.mInstructionLocation, @pic18InstructionWithNoOperandKind. nop)
     outNOPsubstitution = true
 //--- Replace call to a RETLW routine with a MOVLW instruction
   elsif inOptimizeFlagStruct.mJSRtoRETLWreplacedByMOVLW
        & (targetBloc.mInstructionList.count == 0) // Empty Block
        & (targetBloc.mAddress == @u32. max) // Relocatable
        & (targetBloc.mTerminator is @ipic18RetlwTerminator) then // Ends with RETLW
-    let @ipic18RetlwTerminator t = ( targetBloc.mTerminator as @ipic18RetlwTerminator)
+    let @ipic18RetlwTerminator t = targetBloc.mTerminator as! @ipic18RetlwTerminator
     outOptimizationDone = true
     ioListFileContents += "  [R] " + inBlockLabel + ": "
     ioListFileContents += "call to RETLW " + self.mTargetLabel + " routine transformed to MOVLW"
     ioListFileContents += "\n"
     outOptimizedInstruction = @ipic18_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
-      @literal_instruction_opcode. MOVLW,
+      @literal_instruction_opcode. movlw,
       t.mLiteralValue)
 //--- Replace call to a single instruction routine with the routine instruction
   elsif inOptimizeFlagStruct.mJSRtoOneInstructionRoutineReplacedByInstruction
@@ -726,7 +726,7 @@ override proc @ipic18_intermediate_instruction_computed_rcall.optimizeInstructio
   for i in self.mTargetInstructions do
     var @bool opt = false
     if (i.mInstruction is @ipic18_intermediate_JSR) then
-      let @ipic18_intermediate_JSR jsr = (i.mInstruction as @ipic18_intermediate_JSR)
+      let @ipic18_intermediate_JSR jsr = i.mInstruction as! @ipic18_intermediate_JSR
       inSymbolTable.searchKey (jsr.mTargetLabel, ?let @u32 targetBlockIndex)
       let @ipic18Block targetBloc = inBlockList [targetBlockIndex]
       if (targetBloc.mTerminator is @ipic18ReturnTerminator) // One instruction bloc
@@ -897,12 +897,12 @@ proc instructionListOptimization
       ?let @bool optimizationDone,
       !?ioListFileContents,
       ?let @ipic18SequentialInstruction optimizedInstruction,
-      ?let @bool NOPsubstitution
+      ?let @bool nopsubstitution
     )
     if optimizationDone then
       outOptimizationDone = true
     end
-    if not NOPsubstitution then
+    if not nopsubstitution then
       outOptimizedInstructionList ++= @(optimizedInstruction, @u32.max, 0)
     end
   end
@@ -969,16 +969,16 @@ proc @ipic18Block.optimize
   var @ipic18AbstractBlockTerminator optimizedTerminator = self.mTerminator
   if (optimizedInstructionList.count > 0) & (self.mTerminator is @ipic18ReturnTerminator) then
     let @ipic18SequentialInstruction lastInstruction = optimizedInstructionList.last.mInstruction
-    if let op = lastInstruction as @ipic18_intermediate_instruction_literalOperation then
+    if let op = lastInstruction as? @ipic18_intermediate_instruction_literalOperation then
 //    case == @ipic18_intermediate_instruction_literalOperation op :
-      if inOptimizeFlagStruct.mMOVLWfollowedByRETreplacedByRETLW & (op.mLiteralInstruction == @literal_instruction_opcode. MOVLW) then
+      if inOptimizeFlagStruct.mMOVLWfollowedByRETreplacedByRETLW & (op.mLiteralInstruction == @literal_instruction_opcode. movlw) then
         !?optimizedInstructionList.removeLast (?*)
         optimizedTerminator = @ipic18RetlwTerminator ( op.mInstructionLocation, op.mLiteralValue)
         optimized = true
         ioListFileContents += "  [M] " + self.mLabel + ": MOVLW k ; RETURN --> RETLW k\n"
       end
   //--- Transform JSR label ; RETURN to JUMP label
-    elsif let jsr = lastInstruction as @ipic18_intermediate_JSR then
+    elsif let jsr = lastInstruction as? @ipic18_intermediate_JSR then
 //    case == @ipic18_intermediate_JSR jsr :
       if inOptimizeFlagStruct.mJSRfollowedByRETreplacedByJUMP then
         !?optimizedInstructionList.removeLast (?*)
@@ -1087,8 +1087,7 @@ proc ipic18OptimizeBlocks
 //--- Optimizations loops
   var @bool optimizationDone = true
   var @u32 optimizationPass = 0
-  loop( ioGeneratedBlockList.count + 1)
-  while optimizationDone & (@application.errorCount == 0) do
+  loop while optimizationDone & (@application.errorCount == 0) do
     optimizationDone = false
     optimizationPass = optimizationPass + 1
     ioListFileContents += "\n--- Pass " + optimizationPass + " (" + ioGeneratedBlockList.count + " blocks)\n"

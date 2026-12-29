@@ -10,24 +10,6 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine addMidRangeUsedRoutinesFromInstructionList?&
-//--------------------------------------------------------------------------------------------------
-
-void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const class GGS__5B_midrange_5F_instruction_5D_ constinArgument0,
-                                                                 class GGS_stringset & ioArgument1,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
-//  Function midrange_computeUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-class GGS_stringset function_midrange_5F_computeUsedRoutines (const class GGS__5B_midrange_5F_interruptDefinition_5D_ & constinArgument0,
-                                                              const class GGS__5B_midrange_5F_routineDefinition_5D_ & constinArgument1,
-                                                              Compiler * inCompiler
-                                                              COMMA_LOCATION_ARGS) ;
-
-//--------------------------------------------------------------------------------------------------
 //   Routine midrange_compute_JSR_JUMP&&
 //--------------------------------------------------------------------------------------------------
 
@@ -340,4 +322,25 @@ void routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3
 
 class GGS_stringset function_gAcceptableTRISoperand (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine emitBaselineCodeAtWordAddress?&?&
+//--------------------------------------------------------------------------------------------------
+
+void routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (const class GGS_u_33__32_ constinArgument0,
+                                                            class GGS_u_33__32_ & ioArgument1,
+                                                            const class GGS_baseline_5F_assembly_5F_instruction constinArgument2,
+                                                            class GGS_string & ioArgument3,
+                                                            Compiler * inCompiler
+                                                            COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//   Routine emitNoBaselineCodeAtWordAddress??&
+//--------------------------------------------------------------------------------------------------
+
+void routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (const class GGS_u_33__32_ constinArgument0,
+                                                          const class GGS_baseline_5F_assembly_5F_instruction constinArgument1,
+                                                          class GGS_string & ioArgument2,
+                                                          Compiler * inCompiler
+                                                          COMMA_LOCATION_ARGS) ;
 

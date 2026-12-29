@@ -331,11 +331,11 @@ rule <condition_factor>
       $decf$ ; isIncrement = false
     end
     <register_parsing> (?let registerExpression)
-    let @bool W_isDestination
+    let @bool w_isdestination
     select
-      W_isDestination = false
+      w_isdestination = false
     or
-      $,$ ; $w$ ; W_isDestination = true
+      $,$ ; $w$ ; w_isdestination = true
     end
     $identifier$ (?let @lstring conditionString)
     let @string condition = conditionString.string.uppercased
@@ -352,7 +352,7 @@ rule <condition_factor>
     outCondition = @pic18IncDecRegisterInCondition (
       registerExpression,
       isIncrement,
-      W_isDestination,
+      w_isdestination,
       branchIfZero)
   or
     <register_parsing> (?let registerExpression)
@@ -831,18 +831,18 @@ rule <structured_instruction>
     <register_parsing> (?let registerName)
     let @if_semi_colon_op opCode
     select
-      $!=$ ; $w$ ; opCode = @if_semi_colon_op. CPFSEQ
+      $!=$ ; $w$ ; opCode = @if_semi_colon_op. cpfseq
     or
-      $<=$ ; $w$ ; opCode = @if_semi_colon_op. CPFSGT
+      $<=$ ; $w$ ; opCode = @if_semi_colon_op. cpfsgt
     or
-      $>=$ ; $w$ ; opCode = @if_semi_colon_op. CPFSLT
+      $>=$ ; $w$ ; opCode = @if_semi_colon_op. cpfslt
     or
       $identifier$ (?let @lstring conditionString)
       let @string condition = conditionString.string.uppercased
       if condition != "NZ" then
         error conditionString:"invalid '" + condition + "' condition; it should be 'nz'"
       end
-      opCode = @if_semi_colon_op. TSTFSZ
+      opCode = @if_semi_colon_op. tstfsz
     end
     $:$
     <simple_instruction> (?let @pic18PiccoloSimpleInstruction instruction)
@@ -1181,67 +1181,67 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
     let @pic18Instruction_FDA_base_code_AST baseCode
     select
       $addwf$
-      baseCode = .ADDWF
+      baseCode = .addwf
     or
       $addwfc$
-      baseCode = .ADDWFC
+      baseCode = .addwfc
     or
       $andwf$
-      baseCode = .ANDWF
+      baseCode = .andwf
     or
       $comf$
-      baseCode = .COMF
+      baseCode = .comf
     or
       $decf$
-      baseCode = .DECF
+      baseCode = .decf
     or
       $incf$
-      baseCode = .INCF
+      baseCode = .incf
     or
       $iorwf$
-      baseCode = .IORWF
+      baseCode = .iorwf
     or
       $movf$
-      baseCode = .MOVF
+      baseCode = .movf
     or
       $rlcf$
-      baseCode = .RLCF
+      baseCode = .rlcf
     or
       $rlncf$
-      baseCode = .RLNCF
+      baseCode = .rlncf
     or
       $rrcf$
-      baseCode = .RRCF
+      baseCode = .rrcf
     or
       $rrncf$
-      baseCode = .RRNCF
+      baseCode = .rrncf
     or
       $subfwb$
-      baseCode = .SUBFWB
+      baseCode = .subfwb
     or
       $subwf$
-      baseCode = .SUBWF
+      baseCode = .subwf
     or
       $subwfb$
-      baseCode = .SUBWFB
+      baseCode = .subwfb
     or
       $swapf$
-      baseCode = .SWAPF
+      baseCode = .swapf
     or
       $xorwf$
-      baseCode = .XORWF
+      baseCode = .xorwf
     end
     let @location instructionLocation = .here
     <register_parsing> (?let registerName)
-    <optional_w_as_dest> (?let W_isDestination)
+    <optional_w_as_dest> (?let w_isdestination)
     outInstruction = @pic18Instruction_FDA (
       instructionLocation,
       baseCode,
       registerName,
-      W_isDestination
+      w_isdestination
     )
   //--- Emit a warning if instruction is "movf" and W is not destination
-    if (baseCode == .MOVF) && not W_isDestination then
+    if (baseCode == .movf) && not w_isdestination then
       warning instructionLocation :  "This instruction does not move data, it only sets flags. "
         "Use 'movf *, reg' instead of 'movf reg' to suppress this warning"
     end
@@ -1253,33 +1253,33 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
     <register_parsing> (?let registerName)
     outInstruction = @pic18Instruction_FDA (
       instructionLocation,
-      .MOVF,
+      .movf,
       registerName,
       false // W is not destination
     )
   or
-    let @FA_instruction_base_code FAinstruction
+    let @FA_instruction_base_code fainstruction
     select
       $clrf$
-      FAinstruction = @FA_instruction_base_code. CLRF
+      fainstruction = @FA_instruction_base_code. clrf
     or
       $movwf$
-      FAinstruction = @FA_instruction_base_code. MOVWF
+      fainstruction = @FA_instruction_base_code. movwf
     or
       $mulwf$
-      FAinstruction = @FA_instruction_base_code. MULWF
+      fainstruction = @FA_instruction_base_code. mulwf
     or
       $negf$
-      FAinstruction = @FA_instruction_base_code. NEGF
+      fainstruction = @FA_instruction_base_code. negf
     or
       $setf$
-      FAinstruction = @FA_instruction_base_code. SETF
+      fainstruction = @FA_instruction_base_code. setf
     end
     let @location instructionLocation = @location.here
     <register_parsing> (?let registerName)
     outInstruction = @pic18Instruction_FA (
       instructionLocation,
-      FAinstruction,
+      fainstruction,
       registerName)
   or
     $movff$
@@ -1294,11 +1294,11 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
   or
     let @bit_oriented_op bitOrientedOp
     select
-      $bcf$ ; bitOrientedOp = @bit_oriented_op. BCF
+      $bcf$ ; bitOrientedOp = @bit_oriented_op. bcf
     or
-      $bsf$ ; bitOrientedOp = @bit_oriented_op. BSF
+      $bsf$ ; bitOrientedOp = @bit_oriented_op. bsf
     or
-      $btg$ ; bitOrientedOp = @bit_oriented_op. BTG
+      $btg$ ; bitOrientedOp = @bit_oriented_op. btg
     end
     let @location instructionLocation = @location.here
     <register_parsing> (?let @registerExpression registerName)
@@ -1336,25 +1336,25 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
       @jumpInstructionKind. relative)
   or
     $clrwdt$
-    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. CLRWDT)
+    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. clrwdt)
   or
     $daw$
-    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. DAW)
+    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. daw)
   or
     $nop$
-    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. NOP)
+    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. nop)
   or
     $pop$
-    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. POP)
+    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. pop)
   or
     $push$
-    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. PUSH)
+    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. push)
   or
     $reset$
-    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. RESET)
+    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. reset)
   or
     $sleep$
-    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. SLEEP)
+    outInstruction = @pic18Instruction_withNoOperand ( @location.here, @pic18InstructionWithNoOperandKind. sleep)
   or
     $fnop$
     let @location instructionLocation = @location.here
@@ -1365,19 +1365,19 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
   or
     let @literal_instruction_opcode literalInstruction
     select
-      $addlw$ ; literalInstruction = @literal_instruction_opcode. ADDLW
+      $addlw$ ; literalInstruction = @literal_instruction_opcode. addlw
     or
-      $andlw$ ; literalInstruction = @literal_instruction_opcode. ANDLW
+      $andlw$ ; literalInstruction = @literal_instruction_opcode. andlw
     or
-      $iorlw$ ; literalInstruction = @literal_instruction_opcode. IORLW
+      $iorlw$ ; literalInstruction = @literal_instruction_opcode. iorlw
     or
-      $movlw$ ; literalInstruction = @literal_instruction_opcode. MOVLW
+      $movlw$ ; literalInstruction = @literal_instruction_opcode. movlw
     or
-      $mullw$ ; literalInstruction = @literal_instruction_opcode. MULLW
+      $mullw$ ; literalInstruction = @literal_instruction_opcode. mullw
     or
-      $sublw$ ; literalInstruction = @literal_instruction_opcode. SUBLW
+      $sublw$ ; literalInstruction = @literal_instruction_opcode. sublw
     or
-      $xorlw$ ; literalInstruction = @literal_instruction_opcode. XORLW
+      $xorlw$ ; literalInstruction = @literal_instruction_opcode. xorlw
     end
     let @location instructionLocation = @location.here
     <immediate_expression> (?let @immediatExpression expression)
@@ -1388,10 +1388,10 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
   or
     $lfsr$
     let @location instructionLocation = @location.here
-    $integer$ (?let @lu32 FSRindex)
+    $integer$ (?let @lu32 fsrindex)
     $,$
     <immediate_expression> (?let expression)
-    outInstruction = @pic18Instruction_LFSR ( instructionLocation, FSRindex, expression)
+    outInstruction = @pic18Instruction_LFSR ( instructionLocation, fsrindex, expression)
   or
     $tblrd$
     let @location instructionLocation = @location.here

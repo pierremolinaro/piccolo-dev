@@ -38,8 +38,7 @@ proc generateLineWithCode
  ) {
 //--- Complete text with empty lines
   var [@string] ipicText = inIpicText
-  loop( inCode.count + 1)
-  while ipicText.count < inCode.count do
+  loop while ipicText.count < inCode.count do
     ipicText ++= ""
   end
 //---

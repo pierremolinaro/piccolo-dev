@@ -191,7 +191,7 @@ override proc @baseline_instruction_literalOperation.build_baseline_intermediate
   let @routineKind _inRoutineKind,
   let @bool inLastInstructionShouldReturn,
   ?!@stringset ioUsedRegisters ) {
-  if inLastInstructionShouldReturn & (self.mLiteralInstruction != @baseline_literal_instruction_opcode. MOVLW) then
+  if inLastInstructionShouldReturn & (self.mLiteralInstruction != @baseline_literal_instruction_opcode. movlw) then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
   self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @s64 immediatValue, !?ioUsedRegisters)
@@ -203,7 +203,7 @@ override proc @baseline_instruction_literalOperation.build_baseline_intermediate
   if inLastInstructionShouldReturn then
     ioGeneratedInstructionList ++= @baseline_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
-      @baseline_literal_instruction_opcode. RETLW,
+      @baseline_literal_instruction_opcode. retlw,
       (immediatValue & 0x000000FF).u32
     )
   else
@@ -522,9 +522,9 @@ override proc @baseline_instruction_IF_IncDec.build_baseline_intermediate_instru
 //---
   let @baseline_instruction_FD_base_code baseCode
   if self.mIncrement then
-    baseCode = @baseline_instruction_FD_base_code. INCFSZ
+    baseCode = @baseline_instruction_FD_base_code. incfsz
   else
-    baseCode = @baseline_instruction_FD_base_code. DECFSZ
+    baseCode = @baseline_instruction_FD_base_code. decfsz
   end
 //---
   self.mRegisterExpression.resolveBaselineAccess
@@ -652,7 +652,7 @@ override proc @baseline_instruction_STATIC_REPEAT.build_baseline_intermediate_in
   end
 //--- Other passes
   var idx = lowerBound + 1
-  loop ((upperBound - lowerBound + 1).u32) while (idx <= upperBound) && (@application.errorCount == 0) do
+  loop while (idx <= upperBound) && (@application.errorCount == 0) do
     var constantMap = inConstantMap
     !?constantMap.insertKey (self.mConstantName, idx)
     handleBaselineInstructionList (

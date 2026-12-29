@@ -20,7 +20,7 @@ proc @baseline_instruction.shouldTerminateWithMOVLW
 
 override proc @baseline_instruction_literalOperation.shouldTerminateWithMOVLW
   (let @string inErrorMessage ) {
-  if self.mLiteralInstruction != @baseline_literal_instruction_opcode. MOVLW then
+  if self.mLiteralInstruction != @baseline_literal_instruction_opcode. movlw then
     error self.mInstructionLocation : inErrorMessage
   end
 }
@@ -196,7 +196,7 @@ proc baseline_analysis
   if @application.errorCount == 0 then
     var @u32 currentPage = 0
     var @u32 localLabelIndex = 0
-    loop( totalPageCount) while currentPage < totalPageCount do
+    loop while currentPage < totalPageCount do
       var @bool pseudo_PAGE_generated = false
       for r in sortedRoutineDefinitionList do
         if r.mPage.u32 == currentPage then

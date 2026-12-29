@@ -390,52 +390,52 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
     let @baseline_instruction_FD_base_code baseCode
     select
       $addwf$
-      baseCode = .ADDWF
+      baseCode = .addwf
     or
       $andwf$
-      baseCode = .ANDWF
+      baseCode = .andwf
     or
       $comf$
-      baseCode = .COMF
+      baseCode = .comf
     or
       $decf$
-      baseCode = .DECF
+      baseCode = .decf
     or
       $incf$
-      baseCode = .INCF
+      baseCode = .incf
     or
       $iorwf$
-      baseCode = .IORWF
+      baseCode = .iorwf
     or
       $movf$
-      baseCode = .MOVF
+      baseCode = .movf
     or
       $rlf$
-      baseCode = .RLF
+      baseCode = .rlf
     or
       $rrf$
-      baseCode = .RRF
+      baseCode = .rrf
     or
       $subwf$
-      baseCode = .SUBWF
+      baseCode = .subwf
     or
       $swapf$
-      baseCode = .SWAPF
+      baseCode = .swapf
     or
       $xorwf$
-      baseCode = .XORWF
+      baseCode = .xorwf
     end
     let instructionLocation = @location.here
     <register_parsing> (?let registerExpression)
-    <optional_w_as_dest> (?let W_isDestination)
+    <optional_w_as_dest> (?let w_isdestination)
     outInstruction = @baseline_instruction_FD (
       instructionLocation,
       baseCode,
       registerExpression,
-      W_isDestination
+      w_isdestination
     )
   //--- Emit a warning if instruction is "movf" and W is not destination
-    if (baseCode == .MOVF) && not W_isDestination then
+    if (baseCode == .movf) && not w_isdestination then
       warning instructionLocation :  "This instruction does not move data, it only sets flags. "
         "Use 'movf *, reg' instead of 'movf reg' to suppress this warning"
     end
@@ -447,31 +447,31 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
     <register_parsing> (?let registerName)
     outInstruction = @baseline_instruction_FD (
       instructionLocation,
-      .MOVF,
+      .movf,
       registerName,
       false // W is not destination
     )
   or
-    let @baseline_F_instruction_base_code FAinstruction
+    let @baseline_F_instruction_base_code fainstruction
     select
       $clrf$
-      FAinstruction = @baseline_F_instruction_base_code. CLRF
+      fainstruction = @baseline_F_instruction_base_code. clrf
     or
       $movwf$
-      FAinstruction = @baseline_F_instruction_base_code. MOVWF
+      fainstruction = @baseline_F_instruction_base_code. movwf
     end
     let @location instructionLocation = @location.here
     <register_parsing> (?let registerExpression)
     outInstruction = @baseline_instruction_F (
       instructionLocation,
-      FAinstruction,
+      fainstruction,
       registerExpression)
   or
     let @baseline_bit_oriented_op bitOrientedOp
     select
-      $bcf$ ; bitOrientedOp = @baseline_bit_oriented_op. BCF
+      $bcf$ ; bitOrientedOp = @baseline_bit_oriented_op. bcf
     or
-      $bsf$ ; bitOrientedOp = @baseline_bit_oriented_op. BSF
+      $bsf$ ; bitOrientedOp = @baseline_bit_oriented_op. bsf
     end
     let @location instructionLocation = @location.here
     <register_parsing> (?let registerExpression)
@@ -498,19 +498,19 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
       targetLabelName)
   or
     $clrw$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. CLRW)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. clrw)
   or
     $clrwdt$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. CLRWDT)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. clrwdt)
   or
     $nop$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. NOP)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. nop)
   or
     $option$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. OPTION_)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. option_)
   or
     $sleep$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. SLEEP)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. sleep)
   or
     $tris$
     $identifier$ (?let @lstring operand)
@@ -518,13 +518,13 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
   or
     let @baseline_literal_instruction_opcode literalInstruction
     select
-      $andlw$ ; literalInstruction = @baseline_literal_instruction_opcode. ANDLW
+      $andlw$ ; literalInstruction = @baseline_literal_instruction_opcode. andlw
     or
-      $iorlw$ ; literalInstruction = @baseline_literal_instruction_opcode. IORLW
+      $iorlw$ ; literalInstruction = @baseline_literal_instruction_opcode. iorlw
     or
-      $movlw$ ; literalInstruction = @baseline_literal_instruction_opcode. MOVLW
+      $movlw$ ; literalInstruction = @baseline_literal_instruction_opcode. movlw
     or
-      $xorlw$ ; literalInstruction = @baseline_literal_instruction_opcode. XORLW
+      $xorlw$ ; literalInstruction = @baseline_literal_instruction_opcode. xorlw
     end
     let @location instructionLocation = @location.here
     <immediate_expression> (?let expression)
@@ -563,11 +563,11 @@ rule <baseline_condition_factor>
       $decf$ ; isIncrement = false
     end
     <register_parsing> (?let registerExpression)
-    let @bool W_isDestination
+    let @bool w_isdestination
     select
-      W_isDestination = false
+      w_isdestination = false
     or
-      $,$ ; $w$ ; W_isDestination = true
+      $,$ ; $w$ ; w_isdestination = true
     end
     $identifier$ (?let @lstring conditionString)
     let @string condition = conditionString.string.uppercased
@@ -584,7 +584,7 @@ rule <baseline_condition_factor>
     outCondition = @baseline_incDecRegisterInCondition (
       registerExpression,
       isIncrement,
-      W_isDestination,
+      w_isdestination,
       branchIfZero)
   or
     <register_parsing> (?let registerExpression)

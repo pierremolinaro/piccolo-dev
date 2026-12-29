@@ -1,29 +1,29 @@
 #include "all-declarations-5.h"
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredByteMap_2E_element::GGS_declaredByteMap_2E_element (void) :
+GGS_declaredByteMap_2D_element::GGS_declaredByteMap_2D_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredByteMap_2E_element::GGS_declaredByteMap_2E_element (const GGS_declaredByteMap_2E_element & inSource) :
+GGS_declaredByteMap_2D_element::GGS_declaredByteMap_2D_element (const GGS_declaredByteMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredByteMap_2E_element & GGS_declaredByteMap_2E_element::operator = (const GGS_declaredByteMap_2E_element & inSource) {
+GGS_declaredByteMap_2D_element & GGS_declaredByteMap_2D_element::operator = (const GGS_declaredByteMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_declaredByteMap_2E_element GGS_declaredByteMap_2E_element::init_21_ (const GGS_lstring & in_lkey,
+GGS_declaredByteMap_2D_element GGS_declaredByteMap_2D_element::init_21_ (const GGS_lstring & in_lkey,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_declaredByteMap_2E_element result ;
+  GGS_declaredByteMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -31,82 +31,66 @@ GGS_declaredByteMap_2E_element GGS_declaredByteMap_2E_element::init_21_ (const G
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredByteMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_declaredByteMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredByteMap_2E_element::GGS_declaredByteMap_2E_element (const GGS_lstring & inOperand0) :
+GGS_declaredByteMap_2D_element::GGS_declaredByteMap_2D_element (const GGS_lstring & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_declaredByteMap_2E_element::isValid (void) const {
+bool GGS_declaredByteMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredByteMap_2E_element::drop (void) {
+void GGS_declaredByteMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredByteMap_2E_element::description (String & ioString,
-                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @declaredByteMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_declaredByteMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
+    s = "@declaredByteMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + declaredByteMap.element generic code implementation
+//Optional @declaredByteMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_declaredByteMap_2E_element ("declaredByteMap.element",
-                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_declaredByteMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_declaredByteMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @declaredByteMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_declaredByteMap_2E_element_3F_::GGS_declaredByteMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_declaredByteMap_2D_element_3F_::GGS_declaredByteMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredByteMap_2E_element_3F_::GGS_declaredByteMap_2E_element_3F_ (const GGS_declaredByteMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_declaredByteMap_2D_element_3F_::GGS_declaredByteMap_2D_element_3F_ (const GGS_declaredByteMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredByteMap_2E_element_3F_ GGS_declaredByteMap_2E_element_3F_::init_nil (void) {
-  GGS_declaredByteMap_2E_element_3F_ result ;
+GGS_declaredByteMap_2D_element_3F_ GGS_declaredByteMap_2D_element_3F_::init_nil (void) {
+  GGS_declaredByteMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_declaredByteMap_2E_element_3F_::isValid (void) const {
+bool GGS_declaredByteMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -123,54 +107,38 @@ bool GGS_declaredByteMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_declaredByteMap_2E_element_3F_::isValuated (void) const {
+bool GGS_declaredByteMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredByteMap_2E_element_3F_::drop (void) {
+void GGS_declaredByteMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_declaredByteMap_2E_element () ;
+  mValue = GGS_declaredByteMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredByteMap_2E_element_3F_::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_declaredByteMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + declaredByteMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_declaredByteMap_2E_element_3F_ ("declaredByteMap.element?",
-                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_declaredByteMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_declaredByteMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_registerTable_2E_element::GGS_registerTable_2E_element (void) :
+GGS_registerTable_2D_element::GGS_registerTable_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRegisterAddressList (),
 mProperty_mSize (),
@@ -181,7 +149,7 @@ mProperty_mProtection () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_registerTable_2E_element::GGS_registerTable_2E_element (const GGS_registerTable_2E_element & inSource) :
+GGS_registerTable_2D_element::GGS_registerTable_2D_element (const GGS_registerTable_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRegisterAddressList (inSource.mProperty_mRegisterAddressList),
 mProperty_mSize (inSource.mProperty_mSize),
@@ -192,7 +160,7 @@ mProperty_mProtection (inSource.mProperty_mProtection) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_registerTable_2E_element & GGS_registerTable_2E_element::operator = (const GGS_registerTable_2E_element & inSource) {
+GGS_registerTable_2D_element & GGS_registerTable_2D_element::operator = (const GGS_registerTable_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRegisterAddressList = inSource.mProperty_mRegisterAddressList ;
   mProperty_mSize = inSource.mProperty_mSize ;
@@ -204,7 +172,7 @@ GGS_registerTable_2E_element & GGS_registerTable_2E_element::operator = (const G
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_registerTable_2E_element GGS_registerTable_2E_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_registerTable_2D_element GGS_registerTable_2D_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                          const GGS__5B_u_33__32__5D_ & in_mRegisterAddressList,
                                                                                          const GGS_u_33__32_ & in_mSize,
                                                                                          const GGS_bitSliceTable & in_mBitSliceTable,
@@ -212,7 +180,7 @@ GGS_registerTable_2E_element GGS_registerTable_2E_element::init_21__21__21__21__
                                                                                          const GGS_registerProtection & in_mProtection,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_registerTable_2E_element result ;
+  GGS_registerTable_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRegisterAddressList = in_mRegisterAddressList ;
@@ -225,12 +193,12 @@ GGS_registerTable_2E_element GGS_registerTable_2E_element::init_21__21__21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_registerTable_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_registerTable_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_registerTable_2E_element::GGS_registerTable_2E_element (const GGS_lstring & inOperand0,
+GGS_registerTable_2D_element::GGS_registerTable_2D_element (const GGS_lstring & inOperand0,
                                                             const GGS__5B_u_33__32__5D_ & inOperand1,
                                                             const GGS_u_33__32_ & inOperand2,
                                                             const GGS_bitSliceTable & inOperand3,
@@ -246,13 +214,13 @@ mProperty_mProtection (inOperand5) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_registerTable_2E_element::isValid (void) const {
+bool GGS_registerTable_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRegisterAddressList.isValid () && mProperty_mSize.isValid () && mProperty_mBitSliceTable.isValid () && mProperty_mBitDefinitionString.isValid () && mProperty_mProtection.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_registerTable_2E_element::drop (void) {
+void GGS_registerTable_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRegisterAddressList.drop () ;
   mProperty_mSize.drop () ;
@@ -263,69 +231,43 @@ void GGS_registerTable_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_registerTable_2E_element::description (String & ioString,
-                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @registerTable.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_registerTable_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRegisterAddressList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mSize.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mBitSliceTable.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mBitDefinitionString.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mProtection.description (ioString, inIndentation+1) ;
+    s = "@registerTable-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + registerTable.element generic code implementation
+//Optional @registerTable-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_registerTable_2E_element ("registerTable.element",
-                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_registerTable_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_registerTable_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @registerTable.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_registerTable_2E_element_3F_::GGS_registerTable_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_registerTable_2D_element_3F_::GGS_registerTable_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_registerTable_2E_element_3F_::GGS_registerTable_2E_element_3F_ (const GGS_registerTable_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_registerTable_2D_element_3F_::GGS_registerTable_2D_element_3F_ (const GGS_registerTable_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_registerTable_2E_element_3F_ GGS_registerTable_2E_element_3F_::init_nil (void) {
-  GGS_registerTable_2E_element_3F_ result ;
+GGS_registerTable_2D_element_3F_ GGS_registerTable_2D_element_3F_::init_nil (void) {
+  GGS_registerTable_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_registerTable_2E_element_3F_::isValid (void) const {
+bool GGS_registerTable_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -342,54 +284,38 @@ bool GGS_registerTable_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_registerTable_2E_element_3F_::isValuated (void) const {
+bool GGS_registerTable_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_registerTable_2E_element_3F_::drop (void) {
+void GGS_registerTable_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_registerTable_2E_element () ;
+  mValue = GGS_registerTable_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_registerTable_2E_element_3F_::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_registerTable_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + registerTable.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_registerTable_2E_element_3F_ ("registerTable.element?",
-                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_registerTable_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_registerTable_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ramBankTable_2E_element::GGS_ramBankTable_2E_element (void) :
+GGS_ramBankTable_2D_element::GGS_ramBankTable_2D_element (void) :
 mProperty_lkey (),
 mProperty_mFirstAddress (),
 mProperty_mFirstFreeAddress (),
@@ -399,7 +325,7 @@ mProperty_mMirrorOffsetList () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ramBankTable_2E_element::GGS_ramBankTable_2E_element (const GGS_ramBankTable_2E_element & inSource) :
+GGS_ramBankTable_2D_element::GGS_ramBankTable_2D_element (const GGS_ramBankTable_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mFirstAddress (inSource.mProperty_mFirstAddress),
 mProperty_mFirstFreeAddress (inSource.mProperty_mFirstFreeAddress),
@@ -409,7 +335,7 @@ mProperty_mMirrorOffsetList (inSource.mProperty_mMirrorOffsetList) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ramBankTable_2E_element & GGS_ramBankTable_2E_element::operator = (const GGS_ramBankTable_2E_element & inSource) {
+GGS_ramBankTable_2D_element & GGS_ramBankTable_2D_element::operator = (const GGS_ramBankTable_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mFirstAddress = inSource.mProperty_mFirstAddress ;
   mProperty_mFirstFreeAddress = inSource.mProperty_mFirstFreeAddress ;
@@ -420,14 +346,14 @@ GGS_ramBankTable_2E_element & GGS_ramBankTable_2E_element::operator = (const GGS
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_ramBankTable_2E_element GGS_ramBankTable_2E_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_ramBankTable_2D_element GGS_ramBankTable_2D_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                    const GGS_u_33__32_ & in_mFirstAddress,
                                                                                    const GGS_u_33__32_ & in_mFirstFreeAddress,
                                                                                    const GGS_u_33__32_ & in_mLastAddressPlusOne,
                                                                                    const GGS__5B_u_33__32__5D_ & in_mMirrorOffsetList,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_ramBankTable_2E_element result ;
+  GGS_ramBankTable_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mFirstAddress = in_mFirstAddress ;
@@ -439,12 +365,12 @@ GGS_ramBankTable_2E_element GGS_ramBankTable_2E_element::init_21__21__21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ramBankTable_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_ramBankTable_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ramBankTable_2E_element::GGS_ramBankTable_2E_element (const GGS_lstring & inOperand0,
+GGS_ramBankTable_2D_element::GGS_ramBankTable_2D_element (const GGS_lstring & inOperand0,
                                                           const GGS_u_33__32_ & inOperand1,
                                                           const GGS_u_33__32_ & inOperand2,
                                                           const GGS_u_33__32_ & inOperand3,
@@ -458,13 +384,13 @@ mProperty_mMirrorOffsetList (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ramBankTable_2E_element::isValid (void) const {
+bool GGS_ramBankTable_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mFirstAddress.isValid () && mProperty_mFirstFreeAddress.isValid () && mProperty_mLastAddressPlusOne.isValid () && mProperty_mMirrorOffsetList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ramBankTable_2E_element::drop (void) {
+void GGS_ramBankTable_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mFirstAddress.drop () ;
   mProperty_mFirstFreeAddress.drop () ;
@@ -474,67 +400,43 @@ void GGS_ramBankTable_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ramBankTable_2E_element::description (String & ioString,
-                                               const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @ramBankTable.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_ramBankTable_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mFirstAddress.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mFirstFreeAddress.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mLastAddressPlusOne.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mMirrorOffsetList.description (ioString, inIndentation+1) ;
+    s = "@ramBankTable-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + ramBankTable.element generic code implementation
+//Optional @ramBankTable-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ramBankTable_2E_element ("ramBankTable.element",
-                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_ramBankTable_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_ramBankTable_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @ramBankTable.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_ramBankTable_2E_element_3F_::GGS_ramBankTable_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_ramBankTable_2D_element_3F_::GGS_ramBankTable_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ramBankTable_2E_element_3F_::GGS_ramBankTable_2E_element_3F_ (const GGS_ramBankTable_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_ramBankTable_2D_element_3F_::GGS_ramBankTable_2D_element_3F_ (const GGS_ramBankTable_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ramBankTable_2E_element_3F_ GGS_ramBankTable_2E_element_3F_::init_nil (void) {
-  GGS_ramBankTable_2E_element_3F_ result ;
+GGS_ramBankTable_2D_element_3F_ GGS_ramBankTable_2D_element_3F_::init_nil (void) {
+  GGS_ramBankTable_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ramBankTable_2E_element_3F_::isValid (void) const {
+bool GGS_ramBankTable_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -551,54 +453,38 @@ bool GGS_ramBankTable_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_ramBankTable_2E_element_3F_::isValuated (void) const {
+bool GGS_ramBankTable_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ramBankTable_2E_element_3F_::drop (void) {
+void GGS_ramBankTable_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_ramBankTable_2E_element () ;
+  mValue = GGS_ramBankTable_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ramBankTable_2E_element_3F_::description (String & ioString,
-                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_ramBankTable_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + ramBankTable.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ramBankTable_2E_element_3F_ ("ramBankTable.element?",
-                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_ramBankTable_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_ramBankTable_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fieldSettingMap_2E_element::GGS_fieldSettingMap_2E_element (void) :
+GGS_fieldSettingMap_2D_element::GGS_fieldSettingMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mValue (),
 mProperty_mMask () {
@@ -606,7 +492,7 @@ mProperty_mMask () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fieldSettingMap_2E_element::GGS_fieldSettingMap_2E_element (const GGS_fieldSettingMap_2E_element & inSource) :
+GGS_fieldSettingMap_2D_element::GGS_fieldSettingMap_2D_element (const GGS_fieldSettingMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mValue (inSource.mProperty_mValue),
 mProperty_mMask (inSource.mProperty_mMask) {
@@ -614,7 +500,7 @@ mProperty_mMask (inSource.mProperty_mMask) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fieldSettingMap_2E_element & GGS_fieldSettingMap_2E_element::operator = (const GGS_fieldSettingMap_2E_element & inSource) {
+GGS_fieldSettingMap_2D_element & GGS_fieldSettingMap_2D_element::operator = (const GGS_fieldSettingMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mValue = inSource.mProperty_mValue ;
   mProperty_mMask = inSource.mProperty_mMask ;
@@ -623,12 +509,12 @@ GGS_fieldSettingMap_2E_element & GGS_fieldSettingMap_2E_element::operator = (con
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_fieldSettingMap_2E_element GGS_fieldSettingMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_fieldSettingMap_2D_element GGS_fieldSettingMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                  const GGS_u_33__32_ & in_mValue,
                                                                                  const GGS_u_33__32_ & in_mMask,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_fieldSettingMap_2E_element result ;
+  GGS_fieldSettingMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mValue = in_mValue ;
@@ -638,12 +524,12 @@ GGS_fieldSettingMap_2E_element GGS_fieldSettingMap_2E_element::init_21__21__21_ 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_fieldSettingMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_fieldSettingMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fieldSettingMap_2E_element::GGS_fieldSettingMap_2E_element (const GGS_lstring & inOperand0,
+GGS_fieldSettingMap_2D_element::GGS_fieldSettingMap_2D_element (const GGS_lstring & inOperand0,
                                                                 const GGS_u_33__32_ & inOperand1,
                                                                 const GGS_u_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -653,13 +539,13 @@ mProperty_mMask (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_fieldSettingMap_2E_element::isValid (void) const {
+bool GGS_fieldSettingMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mValue.isValid () && mProperty_mMask.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_fieldSettingMap_2E_element::drop (void) {
+void GGS_fieldSettingMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mValue.drop () ;
   mProperty_mMask.drop () ;
@@ -667,63 +553,43 @@ void GGS_fieldSettingMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_fieldSettingMap_2E_element::description (String & ioString,
-                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @fieldSettingMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_fieldSettingMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mValue.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mMask.description (ioString, inIndentation+1) ;
+    s = "@fieldSettingMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + fieldSettingMap.element generic code implementation
+//Optional @fieldSettingMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fieldSettingMap_2E_element ("fieldSettingMap.element",
-                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_fieldSettingMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_fieldSettingMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @fieldSettingMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_fieldSettingMap_2E_element_3F_::GGS_fieldSettingMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_fieldSettingMap_2D_element_3F_::GGS_fieldSettingMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fieldSettingMap_2E_element_3F_::GGS_fieldSettingMap_2E_element_3F_ (const GGS_fieldSettingMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_fieldSettingMap_2D_element_3F_::GGS_fieldSettingMap_2D_element_3F_ (const GGS_fieldSettingMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_fieldSettingMap_2E_element_3F_ GGS_fieldSettingMap_2E_element_3F_::init_nil (void) {
-  GGS_fieldSettingMap_2E_element_3F_ result ;
+GGS_fieldSettingMap_2D_element_3F_ GGS_fieldSettingMap_2D_element_3F_::init_nil (void) {
+  GGS_fieldSettingMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_fieldSettingMap_2E_element_3F_::isValid (void) const {
+bool GGS_fieldSettingMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -740,54 +606,38 @@ bool GGS_fieldSettingMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_fieldSettingMap_2E_element_3F_::isValuated (void) const {
+bool GGS_fieldSettingMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_fieldSettingMap_2E_element_3F_::drop (void) {
+void GGS_fieldSettingMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_fieldSettingMap_2E_element () ;
+  mValue = GGS_fieldSettingMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_fieldSettingMap_2E_element_3F_::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_fieldSettingMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + fieldSettingMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_fieldSettingMap_2E_element_3F_ ("fieldSettingMap.element?",
-                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_fieldSettingMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_fieldSettingMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMaskMap_2E_element::GGS_configRegisterMaskMap_2E_element (void) :
+GGS_configRegisterMaskMap_2D_element::GGS_configRegisterMaskMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mMaskValue (),
 mProperty_mDescription (),
@@ -796,7 +646,7 @@ mProperty_mFieldSettingMap () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMaskMap_2E_element::GGS_configRegisterMaskMap_2E_element (const GGS_configRegisterMaskMap_2E_element & inSource) :
+GGS_configRegisterMaskMap_2D_element::GGS_configRegisterMaskMap_2D_element (const GGS_configRegisterMaskMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mMaskValue (inSource.mProperty_mMaskValue),
 mProperty_mDescription (inSource.mProperty_mDescription),
@@ -805,7 +655,7 @@ mProperty_mFieldSettingMap (inSource.mProperty_mFieldSettingMap) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMaskMap_2E_element & GGS_configRegisterMaskMap_2E_element::operator = (const GGS_configRegisterMaskMap_2E_element & inSource) {
+GGS_configRegisterMaskMap_2D_element & GGS_configRegisterMaskMap_2D_element::operator = (const GGS_configRegisterMaskMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mMaskValue = inSource.mProperty_mMaskValue ;
   mProperty_mDescription = inSource.mProperty_mDescription ;
@@ -815,13 +665,13 @@ GGS_configRegisterMaskMap_2E_element & GGS_configRegisterMaskMap_2E_element::ope
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_configRegisterMaskMap_2E_element GGS_configRegisterMaskMap_2E_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_configRegisterMaskMap_2D_element GGS_configRegisterMaskMap_2D_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                  const GGS_lu_33__32_ & in_mMaskValue,
                                                                                                  const GGS_lstring & in_mDescription,
                                                                                                  const GGS_fieldSettingMap & in_mFieldSettingMap,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_configRegisterMaskMap_2E_element result ;
+  GGS_configRegisterMaskMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mMaskValue = in_mMaskValue ;
@@ -832,12 +682,12 @@ GGS_configRegisterMaskMap_2E_element GGS_configRegisterMaskMap_2E_element::init_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMaskMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_configRegisterMaskMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMaskMap_2E_element::GGS_configRegisterMaskMap_2E_element (const GGS_lstring & inOperand0,
+GGS_configRegisterMaskMap_2D_element::GGS_configRegisterMaskMap_2D_element (const GGS_lstring & inOperand0,
                                                                             const GGS_lu_33__32_ & inOperand1,
                                                                             const GGS_lstring & inOperand2,
                                                                             const GGS_fieldSettingMap & inOperand3) :
@@ -849,13 +699,13 @@ mProperty_mFieldSettingMap (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configRegisterMaskMap_2E_element::isValid (void) const {
+bool GGS_configRegisterMaskMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mMaskValue.isValid () && mProperty_mDescription.isValid () && mProperty_mFieldSettingMap.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMaskMap_2E_element::drop (void) {
+void GGS_configRegisterMaskMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mMaskValue.drop () ;
   mProperty_mDescription.drop () ;
@@ -864,65 +714,43 @@ void GGS_configRegisterMaskMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMaskMap_2E_element::description (String & ioString,
-                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @configRegisterMaskMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_configRegisterMaskMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mMaskValue.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mDescription.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mFieldSettingMap.description (ioString, inIndentation+1) ;
+    s = "@configRegisterMaskMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + configRegisterMaskMap.element generic code implementation
+//Optional @configRegisterMaskMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configRegisterMaskMap_2E_element ("configRegisterMaskMap.element",
-                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_configRegisterMaskMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_configRegisterMaskMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @configRegisterMaskMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_configRegisterMaskMap_2E_element_3F_::GGS_configRegisterMaskMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_configRegisterMaskMap_2D_element_3F_::GGS_configRegisterMaskMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMaskMap_2E_element_3F_::GGS_configRegisterMaskMap_2E_element_3F_ (const GGS_configRegisterMaskMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_configRegisterMaskMap_2D_element_3F_::GGS_configRegisterMaskMap_2D_element_3F_ (const GGS_configRegisterMaskMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMaskMap_2E_element_3F_ GGS_configRegisterMaskMap_2E_element_3F_::init_nil (void) {
-  GGS_configRegisterMaskMap_2E_element_3F_ result ;
+GGS_configRegisterMaskMap_2D_element_3F_ GGS_configRegisterMaskMap_2D_element_3F_::init_nil (void) {
+  GGS_configRegisterMaskMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configRegisterMaskMap_2E_element_3F_::isValid (void) const {
+bool GGS_configRegisterMaskMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -939,54 +767,38 @@ bool GGS_configRegisterMaskMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configRegisterMaskMap_2E_element_3F_::isValuated (void) const {
+bool GGS_configRegisterMaskMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMaskMap_2E_element_3F_::drop (void) {
+void GGS_configRegisterMaskMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_configRegisterMaskMap_2E_element () ;
+  mValue = GGS_configRegisterMaskMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMaskMap_2E_element_3F_::description (String & ioString,
-                                                            const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_configRegisterMaskMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + configRegisterMaskMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configRegisterMaskMap_2E_element_3F_ ("configRegisterMaskMap.element?",
-                                                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_configRegisterMaskMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_configRegisterMaskMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMap_2E_element::GGS_configRegisterMap_2E_element (void) :
+GGS_configRegisterMap_2D_element::GGS_configRegisterMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRegisterAddress (),
 mProperty_mRegisterWidth (),
@@ -996,7 +808,7 @@ mProperty_mIllegalMaskList () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMap_2E_element::GGS_configRegisterMap_2E_element (const GGS_configRegisterMap_2E_element & inSource) :
+GGS_configRegisterMap_2D_element::GGS_configRegisterMap_2D_element (const GGS_configRegisterMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRegisterAddress (inSource.mProperty_mRegisterAddress),
 mProperty_mRegisterWidth (inSource.mProperty_mRegisterWidth),
@@ -1006,7 +818,7 @@ mProperty_mIllegalMaskList (inSource.mProperty_mIllegalMaskList) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMap_2E_element & GGS_configRegisterMap_2E_element::operator = (const GGS_configRegisterMap_2E_element & inSource) {
+GGS_configRegisterMap_2D_element & GGS_configRegisterMap_2D_element::operator = (const GGS_configRegisterMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRegisterAddress = inSource.mProperty_mRegisterAddress ;
   mProperty_mRegisterWidth = inSource.mProperty_mRegisterWidth ;
@@ -1017,14 +829,14 @@ GGS_configRegisterMap_2E_element & GGS_configRegisterMap_2E_element::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_configRegisterMap_2E_element GGS_configRegisterMap_2E_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_configRegisterMap_2D_element GGS_configRegisterMap_2D_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                              const GGS_lu_33__32_ & in_mRegisterAddress,
                                                                                              const GGS_lu_33__32_ & in_mRegisterWidth,
                                                                                              const GGS_configRegisterMaskMap & in_mConfigRegisterMaskMap,
                                                                                              const GGS__5B_illegalMask_5D_ & in_mIllegalMaskList,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_configRegisterMap_2E_element result ;
+  GGS_configRegisterMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRegisterAddress = in_mRegisterAddress ;
@@ -1036,12 +848,12 @@ GGS_configRegisterMap_2E_element GGS_configRegisterMap_2E_element::init_21__21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_configRegisterMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMap_2E_element::GGS_configRegisterMap_2E_element (const GGS_lstring & inOperand0,
+GGS_configRegisterMap_2D_element::GGS_configRegisterMap_2D_element (const GGS_lstring & inOperand0,
                                                                     const GGS_lu_33__32_ & inOperand1,
                                                                     const GGS_lu_33__32_ & inOperand2,
                                                                     const GGS_configRegisterMaskMap & inOperand3,
@@ -1055,13 +867,13 @@ mProperty_mIllegalMaskList (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configRegisterMap_2E_element::isValid (void) const {
+bool GGS_configRegisterMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRegisterAddress.isValid () && mProperty_mRegisterWidth.isValid () && mProperty_mConfigRegisterMaskMap.isValid () && mProperty_mIllegalMaskList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMap_2E_element::drop (void) {
+void GGS_configRegisterMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRegisterAddress.drop () ;
   mProperty_mRegisterWidth.drop () ;
@@ -1071,67 +883,43 @@ void GGS_configRegisterMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMap_2E_element::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @configRegisterMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_configRegisterMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRegisterAddress.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRegisterWidth.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mConfigRegisterMaskMap.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIllegalMaskList.description (ioString, inIndentation+1) ;
+    s = "@configRegisterMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + configRegisterMap.element generic code implementation
+//Optional @configRegisterMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configRegisterMap_2E_element ("configRegisterMap.element",
-                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_configRegisterMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_configRegisterMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @configRegisterMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_configRegisterMap_2E_element_3F_::GGS_configRegisterMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_configRegisterMap_2D_element_3F_::GGS_configRegisterMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMap_2E_element_3F_::GGS_configRegisterMap_2E_element_3F_ (const GGS_configRegisterMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_configRegisterMap_2D_element_3F_::GGS_configRegisterMap_2D_element_3F_ (const GGS_configRegisterMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configRegisterMap_2E_element_3F_ GGS_configRegisterMap_2E_element_3F_::init_nil (void) {
-  GGS_configRegisterMap_2E_element_3F_ result ;
+GGS_configRegisterMap_2D_element_3F_ GGS_configRegisterMap_2D_element_3F_::init_nil (void) {
+  GGS_configRegisterMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configRegisterMap_2E_element_3F_::isValid (void) const {
+bool GGS_configRegisterMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1148,68 +936,52 @@ bool GGS_configRegisterMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configRegisterMap_2E_element_3F_::isValuated (void) const {
+bool GGS_configRegisterMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMap_2E_element_3F_::drop (void) {
+void GGS_configRegisterMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_configRegisterMap_2E_element () ;
+  mValue = GGS_configRegisterMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configRegisterMap_2E_element_3F_::description (String & ioString,
-                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_configRegisterMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + configRegisterMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configRegisterMap_2E_element_3F_ ("configRegisterMap.element?",
-                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_configRegisterMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_configRegisterMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_constantMap_2E_element::GGS_constantMap_2E_element (void) :
+GGS_constantMap_2D_element::GGS_constantMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mValue () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_constantMap_2E_element::GGS_constantMap_2E_element (const GGS_constantMap_2E_element & inSource) :
+GGS_constantMap_2D_element::GGS_constantMap_2D_element (const GGS_constantMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mValue (inSource.mProperty_mValue) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_constantMap_2E_element & GGS_constantMap_2E_element::operator = (const GGS_constantMap_2E_element & inSource) {
+GGS_constantMap_2D_element & GGS_constantMap_2D_element::operator = (const GGS_constantMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mValue = inSource.mProperty_mValue ;
   return *this ;
@@ -1217,11 +989,11 @@ GGS_constantMap_2E_element & GGS_constantMap_2E_element::operator = (const GGS_c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_constantMap_2E_element GGS_constantMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_constantMap_2D_element GGS_constantMap_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                      const GGS_s_36__34_ & in_mValue,
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_constantMap_2E_element result ;
+  GGS_constantMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mValue = in_mValue ;
@@ -1230,12 +1002,12 @@ GGS_constantMap_2E_element GGS_constantMap_2E_element::init_21__21_ (const GGS_l
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_constantMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_constantMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_constantMap_2E_element::GGS_constantMap_2E_element (const GGS_lstring & inOperand0,
+GGS_constantMap_2D_element::GGS_constantMap_2D_element (const GGS_lstring & inOperand0,
                                                         const GGS_s_36__34_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mValue (inOperand1) {
@@ -1243,74 +1015,56 @@ mProperty_mValue (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_constantMap_2E_element::isValid (void) const {
+bool GGS_constantMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_constantMap_2E_element::drop (void) {
+void GGS_constantMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mValue.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_constantMap_2E_element::description (String & ioString,
-                                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @constantMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_constantMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mValue.description (ioString, inIndentation+1) ;
+    s = "@constantMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + constantMap.element generic code implementation
+//Optional @constantMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantMap_2E_element ("constantMap.element",
-                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_constantMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_constantMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @constantMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_constantMap_2E_element_3F_::GGS_constantMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_constantMap_2D_element_3F_::GGS_constantMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_constantMap_2E_element_3F_::GGS_constantMap_2E_element_3F_ (const GGS_constantMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_constantMap_2D_element_3F_::GGS_constantMap_2D_element_3F_ (const GGS_constantMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_constantMap_2E_element_3F_ GGS_constantMap_2E_element_3F_::init_nil (void) {
-  GGS_constantMap_2E_element_3F_ result ;
+GGS_constantMap_2D_element_3F_ GGS_constantMap_2D_element_3F_::init_nil (void) {
+  GGS_constantMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_constantMap_2E_element_3F_::isValid (void) const {
+bool GGS_constantMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1327,54 +1081,38 @@ bool GGS_constantMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_constantMap_2E_element_3F_::isValuated (void) const {
+bool GGS_constantMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_constantMap_2E_element_3F_::drop (void) {
+void GGS_constantMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_constantMap_2E_element () ;
+  mValue = GGS_constantMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_constantMap_2E_element_3F_::description (String & ioString,
-                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_constantMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + constantMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_constantMap_2E_element_3F_ ("constantMap.element?",
-                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_constantMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_constantMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineMap_2E_element::GGS_routineMap_2E_element (void) :
+GGS_routineMap_2D_element::GGS_routineMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mIsNoReturn (),
 mProperty_mRequiredBank (),
@@ -1384,7 +1122,7 @@ mProperty_mPreservesBank () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineMap_2E_element::GGS_routineMap_2E_element (const GGS_routineMap_2E_element & inSource) :
+GGS_routineMap_2D_element::GGS_routineMap_2D_element (const GGS_routineMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mIsNoReturn (inSource.mProperty_mIsNoReturn),
 mProperty_mRequiredBank (inSource.mProperty_mRequiredBank),
@@ -1394,7 +1132,7 @@ mProperty_mPreservesBank (inSource.mProperty_mPreservesBank) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineMap_2E_element & GGS_routineMap_2E_element::operator = (const GGS_routineMap_2E_element & inSource) {
+GGS_routineMap_2D_element & GGS_routineMap_2D_element::operator = (const GGS_routineMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mIsNoReturn = inSource.mProperty_mIsNoReturn ;
   mProperty_mRequiredBank = inSource.mProperty_mRequiredBank ;
@@ -1405,14 +1143,14 @@ GGS_routineMap_2E_element & GGS_routineMap_2E_element::operator = (const GGS_rou
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_routineMap_2E_element GGS_routineMap_2E_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_routineMap_2D_element GGS_routineMap_2D_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                const GGS_bool & in_mIsNoReturn,
                                                                                const GGS_u_33__32_ & in_mRequiredBank,
                                                                                const GGS_u_33__32_ & in_mReturnedBank,
                                                                                const GGS_bool & in_mPreservesBank,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_routineMap_2E_element result ;
+  GGS_routineMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mIsNoReturn = in_mIsNoReturn ;
@@ -1424,12 +1162,12 @@ GGS_routineMap_2E_element GGS_routineMap_2E_element::init_21__21__21__21__21_ (c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_routineMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineMap_2E_element::GGS_routineMap_2E_element (const GGS_lstring & inOperand0,
+GGS_routineMap_2D_element::GGS_routineMap_2D_element (const GGS_lstring & inOperand0,
                                                       const GGS_bool & inOperand1,
                                                       const GGS_u_33__32_ & inOperand2,
                                                       const GGS_u_33__32_ & inOperand3,
@@ -1443,13 +1181,13 @@ mProperty_mPreservesBank (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineMap_2E_element::isValid (void) const {
+bool GGS_routineMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mIsNoReturn.isValid () && mProperty_mRequiredBank.isValid () && mProperty_mReturnedBank.isValid () && mProperty_mPreservesBank.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineMap_2E_element::drop (void) {
+void GGS_routineMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mIsNoReturn.drop () ;
   mProperty_mRequiredBank.drop () ;
@@ -1459,67 +1197,43 @@ void GGS_routineMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineMap_2E_element::description (String & ioString,
-                                             const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @routineMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_routineMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIsNoReturn.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRequiredBank.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mReturnedBank.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mPreservesBank.description (ioString, inIndentation+1) ;
+    s = "@routineMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + routineMap.element generic code implementation
+//Optional @routineMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineMap_2E_element ("routineMap.element",
-                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @routineMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineMap_2E_element_3F_::GGS_routineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_routineMap_2D_element_3F_::GGS_routineMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineMap_2E_element_3F_::GGS_routineMap_2E_element_3F_ (const GGS_routineMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_routineMap_2D_element_3F_::GGS_routineMap_2D_element_3F_ (const GGS_routineMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineMap_2E_element_3F_ GGS_routineMap_2E_element_3F_::init_nil (void) {
-  GGS_routineMap_2E_element_3F_ result ;
+GGS_routineMap_2D_element_3F_ GGS_routineMap_2D_element_3F_::init_nil (void) {
+  GGS_routineMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineMap_2E_element_3F_::isValid (void) const {
+bool GGS_routineMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1536,54 +1250,38 @@ bool GGS_routineMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineMap_2E_element_3F_::isValuated (void) const {
+bool GGS_routineMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineMap_2E_element_3F_::drop (void) {
+void GGS_routineMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_routineMap_2E_element () ;
+  mValue = GGS_routineMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineMap_2E_element_3F_::description (String & ioString,
-                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_routineMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + routineMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineMap_2E_element_3F_ ("routineMap.element?",
-                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForOptimizations_2E_element::GGS_symbolTableForOptimizations_2E_element (void) :
+GGS_symbolTableForOptimizations_2D_element::GGS_symbolTableForOptimizations_2D_element (void) :
 mProperty_lkey (),
 mProperty_mDefinitionLineIndex (),
 mProperty_mIsDeletable () {
@@ -1591,7 +1289,7 @@ mProperty_mIsDeletable () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForOptimizations_2E_element::GGS_symbolTableForOptimizations_2E_element (const GGS_symbolTableForOptimizations_2E_element & inSource) :
+GGS_symbolTableForOptimizations_2D_element::GGS_symbolTableForOptimizations_2D_element (const GGS_symbolTableForOptimizations_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mDefinitionLineIndex (inSource.mProperty_mDefinitionLineIndex),
 mProperty_mIsDeletable (inSource.mProperty_mIsDeletable) {
@@ -1599,7 +1297,7 @@ mProperty_mIsDeletable (inSource.mProperty_mIsDeletable) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForOptimizations_2E_element & GGS_symbolTableForOptimizations_2E_element::operator = (const GGS_symbolTableForOptimizations_2E_element & inSource) {
+GGS_symbolTableForOptimizations_2D_element & GGS_symbolTableForOptimizations_2D_element::operator = (const GGS_symbolTableForOptimizations_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mDefinitionLineIndex = inSource.mProperty_mDefinitionLineIndex ;
   mProperty_mIsDeletable = inSource.mProperty_mIsDeletable ;
@@ -1608,12 +1306,12 @@ GGS_symbolTableForOptimizations_2E_element & GGS_symbolTableForOptimizations_2E_
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_symbolTableForOptimizations_2E_element GGS_symbolTableForOptimizations_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_symbolTableForOptimizations_2D_element GGS_symbolTableForOptimizations_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                          const GGS_u_33__32_ & in_mDefinitionLineIndex,
                                                                                                          const GGS_bool & in_mIsDeletable,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_symbolTableForOptimizations_2E_element result ;
+  GGS_symbolTableForOptimizations_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mDefinitionLineIndex = in_mDefinitionLineIndex ;
@@ -1623,12 +1321,12 @@ GGS_symbolTableForOptimizations_2E_element GGS_symbolTableForOptimizations_2E_el
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForOptimizations_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_symbolTableForOptimizations_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForOptimizations_2E_element::GGS_symbolTableForOptimizations_2E_element (const GGS_lstring & inOperand0,
+GGS_symbolTableForOptimizations_2D_element::GGS_symbolTableForOptimizations_2D_element (const GGS_lstring & inOperand0,
                                                                                         const GGS_u_33__32_ & inOperand1,
                                                                                         const GGS_bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -1638,13 +1336,13 @@ mProperty_mIsDeletable (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForOptimizations_2E_element::isValid (void) const {
+bool GGS_symbolTableForOptimizations_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mDefinitionLineIndex.isValid () && mProperty_mIsDeletable.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForOptimizations_2E_element::drop (void) {
+void GGS_symbolTableForOptimizations_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mDefinitionLineIndex.drop () ;
   mProperty_mIsDeletable.drop () ;
@@ -1652,63 +1350,43 @@ void GGS_symbolTableForOptimizations_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForOptimizations_2E_element::description (String & ioString,
-                                                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @symbolTableForOptimizations.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_symbolTableForOptimizations_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mDefinitionLineIndex.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIsDeletable.description (ioString, inIndentation+1) ;
+    s = "@symbolTableForOptimizations-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + symbolTableForOptimizations.element generic code implementation
+//Optional @symbolTableForOptimizations-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForOptimizations_2E_element ("symbolTableForOptimizations.element",
-                                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForOptimizations_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForOptimizations_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @symbolTableForOptimizations.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_symbolTableForOptimizations_2E_element_3F_::GGS_symbolTableForOptimizations_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_symbolTableForOptimizations_2D_element_3F_::GGS_symbolTableForOptimizations_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForOptimizations_2E_element_3F_::GGS_symbolTableForOptimizations_2E_element_3F_ (const GGS_symbolTableForOptimizations_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_symbolTableForOptimizations_2D_element_3F_::GGS_symbolTableForOptimizations_2D_element_3F_ (const GGS_symbolTableForOptimizations_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForOptimizations_2E_element_3F_ GGS_symbolTableForOptimizations_2E_element_3F_::init_nil (void) {
-  GGS_symbolTableForOptimizations_2E_element_3F_ result ;
+GGS_symbolTableForOptimizations_2D_element_3F_ GGS_symbolTableForOptimizations_2D_element_3F_::init_nil (void) {
+  GGS_symbolTableForOptimizations_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForOptimizations_2E_element_3F_::isValid (void) const {
+bool GGS_symbolTableForOptimizations_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1725,54 +1403,38 @@ bool GGS_symbolTableForOptimizations_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForOptimizations_2E_element_3F_::isValuated (void) const {
+bool GGS_symbolTableForOptimizations_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForOptimizations_2E_element_3F_::drop (void) {
+void GGS_symbolTableForOptimizations_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_symbolTableForOptimizations_2E_element () ;
+  mValue = GGS_symbolTableForOptimizations_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForOptimizations_2E_element_3F_::description (String & ioString,
-                                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_symbolTableForOptimizations_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + symbolTableForOptimizations.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForOptimizations_2E_element_3F_ ("symbolTableForOptimizations.element?",
-                                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForOptimizations_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForOptimizations_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bitSliceTable_2E_element::GGS_bitSliceTable_2E_element (void) :
+GGS_bitSliceTable_2D_element::GGS_bitSliceTable_2D_element (void) :
 mProperty_lkey (),
 mProperty_mSliceIndex (),
 mProperty_mSliceSize () {
@@ -1780,7 +1442,7 @@ mProperty_mSliceSize () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bitSliceTable_2E_element::GGS_bitSliceTable_2E_element (const GGS_bitSliceTable_2E_element & inSource) :
+GGS_bitSliceTable_2D_element::GGS_bitSliceTable_2D_element (const GGS_bitSliceTable_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mSliceIndex (inSource.mProperty_mSliceIndex),
 mProperty_mSliceSize (inSource.mProperty_mSliceSize) {
@@ -1788,7 +1450,7 @@ mProperty_mSliceSize (inSource.mProperty_mSliceSize) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bitSliceTable_2E_element & GGS_bitSliceTable_2E_element::operator = (const GGS_bitSliceTable_2E_element & inSource) {
+GGS_bitSliceTable_2D_element & GGS_bitSliceTable_2D_element::operator = (const GGS_bitSliceTable_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mSliceIndex = inSource.mProperty_mSliceIndex ;
   mProperty_mSliceSize = inSource.mProperty_mSliceSize ;
@@ -1797,12 +1459,12 @@ GGS_bitSliceTable_2E_element & GGS_bitSliceTable_2E_element::operator = (const G
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_bitSliceTable_2E_element GGS_bitSliceTable_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_bitSliceTable_2D_element GGS_bitSliceTable_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                              const GGS_u_33__32_ & in_mSliceIndex,
                                                                              const GGS_u_33__32_ & in_mSliceSize,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bitSliceTable_2E_element result ;
+  GGS_bitSliceTable_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mSliceIndex = in_mSliceIndex ;
@@ -1812,12 +1474,12 @@ GGS_bitSliceTable_2E_element GGS_bitSliceTable_2E_element::init_21__21__21_ (con
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bitSliceTable_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_bitSliceTable_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bitSliceTable_2E_element::GGS_bitSliceTable_2E_element (const GGS_lstring & inOperand0,
+GGS_bitSliceTable_2D_element::GGS_bitSliceTable_2D_element (const GGS_lstring & inOperand0,
                                                             const GGS_u_33__32_ & inOperand1,
                                                             const GGS_u_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -1827,13 +1489,13 @@ mProperty_mSliceSize (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bitSliceTable_2E_element::isValid (void) const {
+bool GGS_bitSliceTable_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mSliceIndex.isValid () && mProperty_mSliceSize.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bitSliceTable_2E_element::drop (void) {
+void GGS_bitSliceTable_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mSliceIndex.drop () ;
   mProperty_mSliceSize.drop () ;
@@ -1841,63 +1503,43 @@ void GGS_bitSliceTable_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bitSliceTable_2E_element::description (String & ioString,
-                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @bitSliceTable.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_bitSliceTable_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mSliceIndex.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mSliceSize.description (ioString, inIndentation+1) ;
+    s = "@bitSliceTable-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + bitSliceTable.element generic code implementation
+//Optional @bitSliceTable-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bitSliceTable_2E_element ("bitSliceTable.element",
-                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bitSliceTable_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bitSliceTable_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @bitSliceTable.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_bitSliceTable_2E_element_3F_::GGS_bitSliceTable_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_bitSliceTable_2D_element_3F_::GGS_bitSliceTable_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bitSliceTable_2E_element_3F_::GGS_bitSliceTable_2E_element_3F_ (const GGS_bitSliceTable_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_bitSliceTable_2D_element_3F_::GGS_bitSliceTable_2D_element_3F_ (const GGS_bitSliceTable_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bitSliceTable_2E_element_3F_ GGS_bitSliceTable_2E_element_3F_::init_nil (void) {
-  GGS_bitSliceTable_2E_element_3F_ result ;
+GGS_bitSliceTable_2D_element_3F_ GGS_bitSliceTable_2D_element_3F_::init_nil (void) {
+  GGS_bitSliceTable_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bitSliceTable_2E_element_3F_::isValid (void) const {
+bool GGS_bitSliceTable_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -1914,54 +1556,38 @@ bool GGS_bitSliceTable_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bitSliceTable_2E_element_3F_::isValuated (void) const {
+bool GGS_bitSliceTable_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bitSliceTable_2E_element_3F_::drop (void) {
+void GGS_bitSliceTable_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_bitSliceTable_2E_element () ;
+  mValue = GGS_bitSliceTable_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bitSliceTable_2E_element_3F_::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_bitSliceTable_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + bitSliceTable.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bitSliceTable_2E_element_3F_ ("bitSliceTable.element?",
-                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bitSliceTable_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bitSliceTable_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualConfigurationMap_2E_element::GGS_actualConfigurationMap_2E_element (void) :
+GGS_actualConfigurationMap_2D_element::GGS_actualConfigurationMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRegisterAddress (),
 mProperty_mRegisterValue () {
@@ -1969,7 +1595,7 @@ mProperty_mRegisterValue () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualConfigurationMap_2E_element::GGS_actualConfigurationMap_2E_element (const GGS_actualConfigurationMap_2E_element & inSource) :
+GGS_actualConfigurationMap_2D_element::GGS_actualConfigurationMap_2D_element (const GGS_actualConfigurationMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRegisterAddress (inSource.mProperty_mRegisterAddress),
 mProperty_mRegisterValue (inSource.mProperty_mRegisterValue) {
@@ -1977,7 +1603,7 @@ mProperty_mRegisterValue (inSource.mProperty_mRegisterValue) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualConfigurationMap_2E_element & GGS_actualConfigurationMap_2E_element::operator = (const GGS_actualConfigurationMap_2E_element & inSource) {
+GGS_actualConfigurationMap_2D_element & GGS_actualConfigurationMap_2D_element::operator = (const GGS_actualConfigurationMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRegisterAddress = inSource.mProperty_mRegisterAddress ;
   mProperty_mRegisterValue = inSource.mProperty_mRegisterValue ;
@@ -1986,12 +1612,12 @@ GGS_actualConfigurationMap_2E_element & GGS_actualConfigurationMap_2E_element::o
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_actualConfigurationMap_2E_element GGS_actualConfigurationMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_actualConfigurationMap_2D_element GGS_actualConfigurationMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                const GGS_u_33__32_ & in_mRegisterAddress,
                                                                                                const GGS_u_33__32_ & in_mRegisterValue,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_actualConfigurationMap_2E_element result ;
+  GGS_actualConfigurationMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRegisterAddress = in_mRegisterAddress ;
@@ -2001,12 +1627,12 @@ GGS_actualConfigurationMap_2E_element GGS_actualConfigurationMap_2E_element::ini
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_actualConfigurationMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_actualConfigurationMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualConfigurationMap_2E_element::GGS_actualConfigurationMap_2E_element (const GGS_lstring & inOperand0,
+GGS_actualConfigurationMap_2D_element::GGS_actualConfigurationMap_2D_element (const GGS_lstring & inOperand0,
                                                                               const GGS_u_33__32_ & inOperand1,
                                                                               const GGS_u_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -2016,13 +1642,13 @@ mProperty_mRegisterValue (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_actualConfigurationMap_2E_element::isValid (void) const {
+bool GGS_actualConfigurationMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRegisterAddress.isValid () && mProperty_mRegisterValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_actualConfigurationMap_2E_element::drop (void) {
+void GGS_actualConfigurationMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRegisterAddress.drop () ;
   mProperty_mRegisterValue.drop () ;
@@ -2030,63 +1656,43 @@ void GGS_actualConfigurationMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_actualConfigurationMap_2E_element::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @actualConfigurationMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_actualConfigurationMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRegisterAddress.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRegisterValue.description (ioString, inIndentation+1) ;
+    s = "@actualConfigurationMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + actualConfigurationMap.element generic code implementation
+//Optional @actualConfigurationMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualConfigurationMap_2E_element ("actualConfigurationMap.element",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_actualConfigurationMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_actualConfigurationMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @actualConfigurationMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_actualConfigurationMap_2E_element_3F_::GGS_actualConfigurationMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_actualConfigurationMap_2D_element_3F_::GGS_actualConfigurationMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualConfigurationMap_2E_element_3F_::GGS_actualConfigurationMap_2E_element_3F_ (const GGS_actualConfigurationMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_actualConfigurationMap_2D_element_3F_::GGS_actualConfigurationMap_2D_element_3F_ (const GGS_actualConfigurationMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_actualConfigurationMap_2E_element_3F_ GGS_actualConfigurationMap_2E_element_3F_::init_nil (void) {
-  GGS_actualConfigurationMap_2E_element_3F_ result ;
+GGS_actualConfigurationMap_2D_element_3F_ GGS_actualConfigurationMap_2D_element_3F_::init_nil (void) {
+  GGS_actualConfigurationMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_actualConfigurationMap_2E_element_3F_::isValid (void) const {
+bool GGS_actualConfigurationMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2103,76 +1709,60 @@ bool GGS_actualConfigurationMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_actualConfigurationMap_2E_element_3F_::isValuated (void) const {
+bool GGS_actualConfigurationMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_actualConfigurationMap_2E_element_3F_::drop (void) {
+void GGS_actualConfigurationMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_actualConfigurationMap_2E_element () ;
+  mValue = GGS_actualConfigurationMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_actualConfigurationMap_2E_element_3F_::description (String & ioString,
-                                                             const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_actualConfigurationMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + actualConfigurationMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_actualConfigurationMap_2E_element_3F_ ("actualConfigurationMap.element?",
-                                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_actualConfigurationMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_actualConfigurationMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_labelMap_2E_element::GGS_labelMap_2E_element (void) :
+GGS_labelMap_2D_element::GGS_labelMap_2D_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_labelMap_2E_element::GGS_labelMap_2E_element (const GGS_labelMap_2E_element & inSource) :
+GGS_labelMap_2D_element::GGS_labelMap_2D_element (const GGS_labelMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_labelMap_2E_element & GGS_labelMap_2E_element::operator = (const GGS_labelMap_2E_element & inSource) {
+GGS_labelMap_2D_element & GGS_labelMap_2D_element::operator = (const GGS_labelMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_labelMap_2E_element GGS_labelMap_2E_element::init_21_ (const GGS_lstring & in_lkey,
+GGS_labelMap_2D_element GGS_labelMap_2D_element::init_21_ (const GGS_lstring & in_lkey,
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_labelMap_2E_element result ;
+  GGS_labelMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -2180,82 +1770,66 @@ GGS_labelMap_2E_element GGS_labelMap_2E_element::init_21_ (const GGS_lstring & i
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_labelMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_labelMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_labelMap_2E_element::GGS_labelMap_2E_element (const GGS_lstring & inOperand0) :
+GGS_labelMap_2D_element::GGS_labelMap_2D_element (const GGS_lstring & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_labelMap_2E_element::isValid (void) const {
+bool GGS_labelMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_labelMap_2E_element::drop (void) {
+void GGS_labelMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_labelMap_2E_element::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @labelMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_labelMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
+    s = "@labelMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + labelMap.element generic code implementation
+//Optional @labelMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_labelMap_2E_element ("labelMap.element",
-                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_labelMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_labelMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @labelMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_labelMap_2E_element_3F_::GGS_labelMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_labelMap_2D_element_3F_::GGS_labelMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_labelMap_2E_element_3F_::GGS_labelMap_2E_element_3F_ (const GGS_labelMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_labelMap_2D_element_3F_::GGS_labelMap_2D_element_3F_ (const GGS_labelMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_labelMap_2E_element_3F_ GGS_labelMap_2E_element_3F_::init_nil (void) {
-  GGS_labelMap_2E_element_3F_ result ;
+GGS_labelMap_2D_element_3F_ GGS_labelMap_2D_element_3F_::init_nil (void) {
+  GGS_labelMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_labelMap_2E_element_3F_::isValid (void) const {
+bool GGS_labelMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2272,68 +1846,52 @@ bool GGS_labelMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_labelMap_2E_element_3F_::isValuated (void) const {
+bool GGS_labelMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_labelMap_2E_element_3F_::drop (void) {
+void GGS_labelMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_labelMap_2E_element () ;
+  mValue = GGS_labelMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_labelMap_2E_element_3F_::description (String & ioString,
-                                               const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_labelMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + labelMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_labelMap_2E_element_3F_ ("labelMap.element?",
-                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_labelMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_labelMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element (void) :
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRoutineAddress () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element (const GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element & inSource) :
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element (const GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRoutineAddress (inSource.mProperty_mRoutineAddress) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element & GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::operator = (const GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element & inSource) {
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element & GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::operator = (const GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRoutineAddress = inSource.mProperty_mRoutineAddress ;
   return *this ;
@@ -2341,11 +1899,11 @@ GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element & GGS_midrange_5F_s
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                                                          const GGS_u_33__32_ & in_mRoutineAddress,
                                                                                                                                          Compiler * inCompiler
                                                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element result ;
+  GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRoutineAddress = in_mRoutineAddress ;
@@ -2354,12 +1912,12 @@ GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element GGS_midrange_5F_sym
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element (const GGS_lstring & inOperand0,
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element (const GGS_lstring & inOperand0,
                                                                                                                             const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mRoutineAddress (inOperand1) {
@@ -2367,74 +1925,56 @@ mProperty_mRoutineAddress (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::isValid (void) const {
+bool GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRoutineAddress.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::drop (void) {
+void GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRoutineAddress.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::description (String & ioString,
-                                                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @midrange_symbolTableForConvertingRelatives.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRoutineAddress.description (ioString, inIndentation+1) ;
+    s = "@midrange_symbolTableForConvertingRelatives-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + midrange_symbolTableForConvertingRelatives.element generic code implementation
+//Optional @midrange_symbolTableForConvertingRelatives-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_symbolTableForConvertingRelatives_2E_element ("midrange_symbolTableForConvertingRelatives.element",
-                                                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_symbolTableForConvertingRelatives_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @midrange_symbolTableForConvertingRelatives.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_::GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_ (const GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_::GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_ (const GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_ GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::init_nil (void) {
-  GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_ result ;
+GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_ GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_::init_nil (void) {
+  GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::isValid (void) const {
+bool GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2451,68 +1991,52 @@ bool GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::isValid (
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::isValuated (void) const {
+bool GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::drop (void) {
+void GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element () ;
+  mValue = GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::description (String & ioString,
-                                                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_midrange_5F_symbolTableForConvertingRelatives_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_symbolTableForConvertingRelatives.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_ ("midrange_symbolTableForConvertingRelatives.element?",
-                                                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_symbolTableForConvertingRelatives_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTable_2E_element::GGS_midrange_5F_symbolTable_2E_element (void) :
+GGS_midrange_5F_symbolTable_2D_element::GGS_midrange_5F_symbolTable_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRoutineAddress () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTable_2E_element::GGS_midrange_5F_symbolTable_2E_element (const GGS_midrange_5F_symbolTable_2E_element & inSource) :
+GGS_midrange_5F_symbolTable_2D_element::GGS_midrange_5F_symbolTable_2D_element (const GGS_midrange_5F_symbolTable_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRoutineAddress (inSource.mProperty_mRoutineAddress) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTable_2E_element & GGS_midrange_5F_symbolTable_2E_element::operator = (const GGS_midrange_5F_symbolTable_2E_element & inSource) {
+GGS_midrange_5F_symbolTable_2D_element & GGS_midrange_5F_symbolTable_2D_element::operator = (const GGS_midrange_5F_symbolTable_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRoutineAddress = inSource.mProperty_mRoutineAddress ;
   return *this ;
@@ -2520,11 +2044,11 @@ GGS_midrange_5F_symbolTable_2E_element & GGS_midrange_5F_symbolTable_2E_element:
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTable_2E_element GGS_midrange_5F_symbolTable_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_midrange_5F_symbolTable_2D_element GGS_midrange_5F_symbolTable_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                              const GGS_u_33__32_ & in_mRoutineAddress,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_symbolTable_2E_element result ;
+  GGS_midrange_5F_symbolTable_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRoutineAddress = in_mRoutineAddress ;
@@ -2533,12 +2057,12 @@ GGS_midrange_5F_symbolTable_2E_element GGS_midrange_5F_symbolTable_2E_element::i
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTable_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_midrange_5F_symbolTable_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTable_2E_element::GGS_midrange_5F_symbolTable_2E_element (const GGS_lstring & inOperand0,
+GGS_midrange_5F_symbolTable_2D_element::GGS_midrange_5F_symbolTable_2D_element (const GGS_lstring & inOperand0,
                                                                                 const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mRoutineAddress (inOperand1) {
@@ -2546,74 +2070,56 @@ mProperty_mRoutineAddress (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_symbolTable_2E_element::isValid (void) const {
+bool GGS_midrange_5F_symbolTable_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRoutineAddress.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTable_2E_element::drop (void) {
+void GGS_midrange_5F_symbolTable_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRoutineAddress.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTable_2E_element::description (String & ioString,
-                                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @midrange_symbolTable.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_midrange_5F_symbolTable_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRoutineAddress.description (ioString, inIndentation+1) ;
+    s = "@midrange_symbolTable-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + midrange_symbolTable.element generic code implementation
+//Optional @midrange_symbolTable-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_symbolTable_2E_element ("midrange_symbolTable.element",
-                                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_symbolTable_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_symbolTable_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @midrange_symbolTable.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_midrange_5F_symbolTable_2E_element_3F_::GGS_midrange_5F_symbolTable_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_midrange_5F_symbolTable_2D_element_3F_::GGS_midrange_5F_symbolTable_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTable_2E_element_3F_::GGS_midrange_5F_symbolTable_2E_element_3F_ (const GGS_midrange_5F_symbolTable_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_midrange_5F_symbolTable_2D_element_3F_::GGS_midrange_5F_symbolTable_2D_element_3F_ (const GGS_midrange_5F_symbolTable_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_symbolTable_2E_element_3F_ GGS_midrange_5F_symbolTable_2E_element_3F_::init_nil (void) {
-  GGS_midrange_5F_symbolTable_2E_element_3F_ result ;
+GGS_midrange_5F_symbolTable_2D_element_3F_ GGS_midrange_5F_symbolTable_2D_element_3F_::init_nil (void) {
+  GGS_midrange_5F_symbolTable_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_symbolTable_2E_element_3F_::isValid (void) const {
+bool GGS_midrange_5F_symbolTable_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2630,76 +2136,60 @@ bool GGS_midrange_5F_symbolTable_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_symbolTable_2E_element_3F_::isValuated (void) const {
+bool GGS_midrange_5F_symbolTable_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTable_2E_element_3F_::drop (void) {
+void GGS_midrange_5F_symbolTable_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_midrange_5F_symbolTable_2E_element () ;
+  mValue = GGS_midrange_5F_symbolTable_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_symbolTable_2E_element_3F_::description (String & ioString,
-                                                              const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_midrange_5F_symbolTable_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_symbolTable.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_symbolTable_2E_element_3F_ ("midrange_symbolTable.element?",
-                                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_symbolTable_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_symbolTable_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_declaredRoutineMap_2E_element::GGS_midrange_5F_declaredRoutineMap_2E_element (void) :
+GGS_midrange_5F_declaredRoutineMap_2D_element::GGS_midrange_5F_declaredRoutineMap_2D_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_declaredRoutineMap_2E_element::GGS_midrange_5F_declaredRoutineMap_2E_element (const GGS_midrange_5F_declaredRoutineMap_2E_element & inSource) :
+GGS_midrange_5F_declaredRoutineMap_2D_element::GGS_midrange_5F_declaredRoutineMap_2D_element (const GGS_midrange_5F_declaredRoutineMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_declaredRoutineMap_2E_element & GGS_midrange_5F_declaredRoutineMap_2E_element::operator = (const GGS_midrange_5F_declaredRoutineMap_2E_element & inSource) {
+GGS_midrange_5F_declaredRoutineMap_2D_element & GGS_midrange_5F_declaredRoutineMap_2D_element::operator = (const GGS_midrange_5F_declaredRoutineMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_midrange_5F_declaredRoutineMap_2E_element GGS_midrange_5F_declaredRoutineMap_2E_element::init_21_ (const GGS_lstring & in_lkey,
+GGS_midrange_5F_declaredRoutineMap_2D_element GGS_midrange_5F_declaredRoutineMap_2D_element::init_21_ (const GGS_lstring & in_lkey,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_declaredRoutineMap_2E_element result ;
+  GGS_midrange_5F_declaredRoutineMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -2707,82 +2197,66 @@ GGS_midrange_5F_declaredRoutineMap_2E_element GGS_midrange_5F_declaredRoutineMap
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_declaredRoutineMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_midrange_5F_declaredRoutineMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_declaredRoutineMap_2E_element::GGS_midrange_5F_declaredRoutineMap_2E_element (const GGS_lstring & inOperand0) :
+GGS_midrange_5F_declaredRoutineMap_2D_element::GGS_midrange_5F_declaredRoutineMap_2D_element (const GGS_lstring & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_declaredRoutineMap_2E_element::isValid (void) const {
+bool GGS_midrange_5F_declaredRoutineMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_declaredRoutineMap_2E_element::drop (void) {
+void GGS_midrange_5F_declaredRoutineMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_declaredRoutineMap_2E_element::description (String & ioString,
-                                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @midrange_declaredRoutineMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_midrange_5F_declaredRoutineMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
+    s = "@midrange_declaredRoutineMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + midrange_declaredRoutineMap.element generic code implementation
+//Optional @midrange_declaredRoutineMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_declaredRoutineMap_2E_element ("midrange_declaredRoutineMap.element",
-                                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_declaredRoutineMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_declaredRoutineMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @midrange_declaredRoutineMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::GGS_midrange_5F_declaredRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_midrange_5F_declaredRoutineMap_2D_element_3F_::GGS_midrange_5F_declaredRoutineMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::GGS_midrange_5F_declaredRoutineMap_2E_element_3F_ (const GGS_midrange_5F_declaredRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_midrange_5F_declaredRoutineMap_2D_element_3F_::GGS_midrange_5F_declaredRoutineMap_2D_element_3F_ (const GGS_midrange_5F_declaredRoutineMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_declaredRoutineMap_2E_element_3F_ GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::init_nil (void) {
-  GGS_midrange_5F_declaredRoutineMap_2E_element_3F_ result ;
+GGS_midrange_5F_declaredRoutineMap_2D_element_3F_ GGS_midrange_5F_declaredRoutineMap_2D_element_3F_::init_nil (void) {
+  GGS_midrange_5F_declaredRoutineMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::isValid (void) const {
+bool GGS_midrange_5F_declaredRoutineMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -2799,54 +2273,38 @@ bool GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::isValuated (void) const {
+bool GGS_midrange_5F_declaredRoutineMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::drop (void) {
+void GGS_midrange_5F_declaredRoutineMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_midrange_5F_declaredRoutineMap_2E_element () ;
+  mValue = GGS_midrange_5F_declaredRoutineMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::description (String & ioString,
-                                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_midrange_5F_declaredRoutineMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_declaredRoutineMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_declaredRoutineMap_2E_element_3F_ ("midrange_declaredRoutineMap.element?",
-                                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_declaredRoutineMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_declaredRoutineMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configFieldMap_2E_element::GGS_configFieldMap_2E_element (void) :
+GGS_configFieldMap_2D_element::GGS_configFieldMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRegisterName (),
 mProperty_mMaskValue (),
@@ -2856,7 +2314,7 @@ mProperty_mFieldSettingMap () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configFieldMap_2E_element::GGS_configFieldMap_2E_element (const GGS_configFieldMap_2E_element & inSource) :
+GGS_configFieldMap_2D_element::GGS_configFieldMap_2D_element (const GGS_configFieldMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRegisterName (inSource.mProperty_mRegisterName),
 mProperty_mMaskValue (inSource.mProperty_mMaskValue),
@@ -2866,7 +2324,7 @@ mProperty_mFieldSettingMap (inSource.mProperty_mFieldSettingMap) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configFieldMap_2E_element & GGS_configFieldMap_2E_element::operator = (const GGS_configFieldMap_2E_element & inSource) {
+GGS_configFieldMap_2D_element & GGS_configFieldMap_2D_element::operator = (const GGS_configFieldMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRegisterName = inSource.mProperty_mRegisterName ;
   mProperty_mMaskValue = inSource.mProperty_mMaskValue ;
@@ -2877,14 +2335,14 @@ GGS_configFieldMap_2E_element & GGS_configFieldMap_2E_element::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_configFieldMap_2E_element GGS_configFieldMap_2E_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_configFieldMap_2D_element GGS_configFieldMap_2D_element::init_21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                        const GGS_lstring & in_mRegisterName,
                                                                                        const GGS_lu_33__32_ & in_mMaskValue,
                                                                                        const GGS_lstring & in_mDescription,
                                                                                        const GGS_fieldSettingMap & in_mFieldSettingMap,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_configFieldMap_2E_element result ;
+  GGS_configFieldMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRegisterName = in_mRegisterName ;
@@ -2896,12 +2354,12 @@ GGS_configFieldMap_2E_element GGS_configFieldMap_2E_element::init_21__21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_configFieldMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configFieldMap_2E_element::GGS_configFieldMap_2E_element (const GGS_lstring & inOperand0,
+GGS_configFieldMap_2D_element::GGS_configFieldMap_2D_element (const GGS_lstring & inOperand0,
                                                               const GGS_lstring & inOperand1,
                                                               const GGS_lu_33__32_ & inOperand2,
                                                               const GGS_lstring & inOperand3,
@@ -2915,13 +2373,13 @@ mProperty_mFieldSettingMap (inOperand4) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configFieldMap_2E_element::isValid (void) const {
+bool GGS_configFieldMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRegisterName.isValid () && mProperty_mMaskValue.isValid () && mProperty_mDescription.isValid () && mProperty_mFieldSettingMap.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap_2E_element::drop (void) {
+void GGS_configFieldMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRegisterName.drop () ;
   mProperty_mMaskValue.drop () ;
@@ -2931,67 +2389,43 @@ void GGS_configFieldMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap_2E_element::description (String & ioString,
-                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @configFieldMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_configFieldMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRegisterName.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mMaskValue.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mDescription.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mFieldSettingMap.description (ioString, inIndentation+1) ;
+    s = "@configFieldMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + configFieldMap.element generic code implementation
+//Optional @configFieldMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configFieldMap_2E_element ("configFieldMap.element",
-                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_configFieldMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_configFieldMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @configFieldMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_configFieldMap_2E_element_3F_::GGS_configFieldMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_configFieldMap_2D_element_3F_::GGS_configFieldMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configFieldMap_2E_element_3F_::GGS_configFieldMap_2E_element_3F_ (const GGS_configFieldMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_configFieldMap_2D_element_3F_::GGS_configFieldMap_2D_element_3F_ (const GGS_configFieldMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configFieldMap_2E_element_3F_ GGS_configFieldMap_2E_element_3F_::init_nil (void) {
-  GGS_configFieldMap_2E_element_3F_ result ;
+GGS_configFieldMap_2D_element_3F_ GGS_configFieldMap_2D_element_3F_::init_nil (void) {
+  GGS_configFieldMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configFieldMap_2E_element_3F_::isValid (void) const {
+bool GGS_configFieldMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3008,68 +2442,52 @@ bool GGS_configFieldMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_configFieldMap_2E_element_3F_::isValuated (void) const {
+bool GGS_configFieldMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap_2E_element_3F_::drop (void) {
+void GGS_configFieldMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_configFieldMap_2E_element () ;
+  mValue = GGS_configFieldMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap_2E_element_3F_::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_configFieldMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + configFieldMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_configFieldMap_2E_element_3F_ ("configFieldMap.element?",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_configFieldMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_configFieldMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2E_element::GGS_baselineSymbolTableForOptimizations_2E_element (void) :
+GGS_baselineSymbolTableForOptimizations_2D_element::GGS_baselineSymbolTableForOptimizations_2D_element (void) :
 mProperty_lkey (),
 mProperty_mDefinitionLineIndex () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2E_element::GGS_baselineSymbolTableForOptimizations_2E_element (const GGS_baselineSymbolTableForOptimizations_2E_element & inSource) :
+GGS_baselineSymbolTableForOptimizations_2D_element::GGS_baselineSymbolTableForOptimizations_2D_element (const GGS_baselineSymbolTableForOptimizations_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mDefinitionLineIndex (inSource.mProperty_mDefinitionLineIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2E_element & GGS_baselineSymbolTableForOptimizations_2E_element::operator = (const GGS_baselineSymbolTableForOptimizations_2E_element & inSource) {
+GGS_baselineSymbolTableForOptimizations_2D_element & GGS_baselineSymbolTableForOptimizations_2D_element::operator = (const GGS_baselineSymbolTableForOptimizations_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mDefinitionLineIndex = inSource.mProperty_mDefinitionLineIndex ;
   return *this ;
@@ -3077,11 +2495,11 @@ GGS_baselineSymbolTableForOptimizations_2E_element & GGS_baselineSymbolTableForO
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2E_element GGS_baselineSymbolTableForOptimizations_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_baselineSymbolTableForOptimizations_2D_element GGS_baselineSymbolTableForOptimizations_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                                      const GGS_u_33__32_ & in_mDefinitionLineIndex,
                                                                                                                      Compiler * inCompiler
                                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_baselineSymbolTableForOptimizations_2E_element result ;
+  GGS_baselineSymbolTableForOptimizations_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mDefinitionLineIndex = in_mDefinitionLineIndex ;
@@ -3090,12 +2508,12 @@ GGS_baselineSymbolTableForOptimizations_2E_element GGS_baselineSymbolTableForOpt
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_baselineSymbolTableForOptimizations_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2E_element::GGS_baselineSymbolTableForOptimizations_2E_element (const GGS_lstring & inOperand0,
+GGS_baselineSymbolTableForOptimizations_2D_element::GGS_baselineSymbolTableForOptimizations_2D_element (const GGS_lstring & inOperand0,
                                                                                                         const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mDefinitionLineIndex (inOperand1) {
@@ -3103,74 +2521,56 @@ mProperty_mDefinitionLineIndex (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baselineSymbolTableForOptimizations_2E_element::isValid (void) const {
+bool GGS_baselineSymbolTableForOptimizations_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mDefinitionLineIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations_2E_element::drop (void) {
+void GGS_baselineSymbolTableForOptimizations_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mDefinitionLineIndex.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations_2E_element::description (String & ioString,
-                                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @baselineSymbolTableForOptimizations.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_baselineSymbolTableForOptimizations_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mDefinitionLineIndex.description (ioString, inIndentation+1) ;
+    s = "@baselineSymbolTableForOptimizations-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + baselineSymbolTableForOptimizations.element generic code implementation
+//Optional @baselineSymbolTableForOptimizations-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baselineSymbolTableForOptimizations_2E_element ("baselineSymbolTableForOptimizations.element",
-                                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baselineSymbolTableForOptimizations_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baselineSymbolTableForOptimizations_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @baselineSymbolTableForOptimizations.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_baselineSymbolTableForOptimizations_2E_element_3F_::GGS_baselineSymbolTableForOptimizations_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_baselineSymbolTableForOptimizations_2D_element_3F_::GGS_baselineSymbolTableForOptimizations_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2E_element_3F_::GGS_baselineSymbolTableForOptimizations_2E_element_3F_ (const GGS_baselineSymbolTableForOptimizations_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_baselineSymbolTableForOptimizations_2D_element_3F_::GGS_baselineSymbolTableForOptimizations_2D_element_3F_ (const GGS_baselineSymbolTableForOptimizations_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2E_element_3F_ GGS_baselineSymbolTableForOptimizations_2E_element_3F_::init_nil (void) {
-  GGS_baselineSymbolTableForOptimizations_2E_element_3F_ result ;
+GGS_baselineSymbolTableForOptimizations_2D_element_3F_ GGS_baselineSymbolTableForOptimizations_2D_element_3F_::init_nil (void) {
+  GGS_baselineSymbolTableForOptimizations_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baselineSymbolTableForOptimizations_2E_element_3F_::isValid (void) const {
+bool GGS_baselineSymbolTableForOptimizations_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3187,54 +2587,38 @@ bool GGS_baselineSymbolTableForOptimizations_2E_element_3F_::isValid (void) cons
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baselineSymbolTableForOptimizations_2E_element_3F_::isValuated (void) const {
+bool GGS_baselineSymbolTableForOptimizations_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations_2E_element_3F_::drop (void) {
+void GGS_baselineSymbolTableForOptimizations_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_baselineSymbolTableForOptimizations_2E_element () ;
+  mValue = GGS_baselineSymbolTableForOptimizations_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations_2E_element_3F_::description (String & ioString,
-                                                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_baselineSymbolTableForOptimizations_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + baselineSymbolTableForOptimizations.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baselineSymbolTableForOptimizations_2E_element_3F_ ("baselineSymbolTableForOptimizations.element?",
-                                                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baselineSymbolTableForOptimizations_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baselineSymbolTableForOptimizations_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2E_element::GGS_baselineRoutineMap_2E_element (void) :
+GGS_baselineRoutineMap_2D_element::GGS_baselineRoutineMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mIsNoReturn (),
 mProperty_mPage () {
@@ -3242,7 +2626,7 @@ mProperty_mPage () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2E_element::GGS_baselineRoutineMap_2E_element (const GGS_baselineRoutineMap_2E_element & inSource) :
+GGS_baselineRoutineMap_2D_element::GGS_baselineRoutineMap_2D_element (const GGS_baselineRoutineMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mIsNoReturn (inSource.mProperty_mIsNoReturn),
 mProperty_mPage (inSource.mProperty_mPage) {
@@ -3250,7 +2634,7 @@ mProperty_mPage (inSource.mProperty_mPage) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2E_element & GGS_baselineRoutineMap_2E_element::operator = (const GGS_baselineRoutineMap_2E_element & inSource) {
+GGS_baselineRoutineMap_2D_element & GGS_baselineRoutineMap_2D_element::operator = (const GGS_baselineRoutineMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mIsNoReturn = inSource.mProperty_mIsNoReturn ;
   mProperty_mPage = inSource.mProperty_mPage ;
@@ -3259,12 +2643,12 @@ GGS_baselineRoutineMap_2E_element & GGS_baselineRoutineMap_2E_element::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2E_element GGS_baselineRoutineMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_baselineRoutineMap_2D_element GGS_baselineRoutineMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                        const GGS_bool & in_mIsNoReturn,
                                                                                        const GGS_lu_33__32_ & in_mPage,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_baselineRoutineMap_2E_element result ;
+  GGS_baselineRoutineMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mIsNoReturn = in_mIsNoReturn ;
@@ -3274,12 +2658,12 @@ GGS_baselineRoutineMap_2E_element GGS_baselineRoutineMap_2E_element::init_21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_baselineRoutineMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2E_element::GGS_baselineRoutineMap_2E_element (const GGS_lstring & inOperand0,
+GGS_baselineRoutineMap_2D_element::GGS_baselineRoutineMap_2D_element (const GGS_lstring & inOperand0,
                                                                       const GGS_bool & inOperand1,
                                                                       const GGS_lu_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -3289,13 +2673,13 @@ mProperty_mPage (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baselineRoutineMap_2E_element::isValid (void) const {
+bool GGS_baselineRoutineMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mIsNoReturn.isValid () && mProperty_mPage.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap_2E_element::drop (void) {
+void GGS_baselineRoutineMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mIsNoReturn.drop () ;
   mProperty_mPage.drop () ;
@@ -3303,63 +2687,43 @@ void GGS_baselineRoutineMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap_2E_element::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @baselineRoutineMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_baselineRoutineMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIsNoReturn.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mPage.description (ioString, inIndentation+1) ;
+    s = "@baselineRoutineMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + baselineRoutineMap.element generic code implementation
+//Optional @baselineRoutineMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baselineRoutineMap_2E_element ("baselineRoutineMap.element",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baselineRoutineMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baselineRoutineMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @baselineRoutineMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_baselineRoutineMap_2E_element_3F_::GGS_baselineRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_baselineRoutineMap_2D_element_3F_::GGS_baselineRoutineMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2E_element_3F_::GGS_baselineRoutineMap_2E_element_3F_ (const GGS_baselineRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_baselineRoutineMap_2D_element_3F_::GGS_baselineRoutineMap_2D_element_3F_ (const GGS_baselineRoutineMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2E_element_3F_ GGS_baselineRoutineMap_2E_element_3F_::init_nil (void) {
-  GGS_baselineRoutineMap_2E_element_3F_ result ;
+GGS_baselineRoutineMap_2D_element_3F_ GGS_baselineRoutineMap_2D_element_3F_::init_nil (void) {
+  GGS_baselineRoutineMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baselineRoutineMap_2E_element_3F_::isValid (void) const {
+bool GGS_baselineRoutineMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3376,68 +2740,52 @@ bool GGS_baselineRoutineMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baselineRoutineMap_2E_element_3F_::isValuated (void) const {
+bool GGS_baselineRoutineMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap_2E_element_3F_::drop (void) {
+void GGS_baselineRoutineMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_baselineRoutineMap_2E_element () ;
+  mValue = GGS_baselineRoutineMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap_2E_element_3F_::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_baselineRoutineMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + baselineRoutineMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baselineRoutineMap_2E_element_3F_ ("baselineRoutineMap.element?",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baselineRoutineMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baselineRoutineMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2E_element::GGS_baseline_5F_symbolTable_2E_element (void) :
+GGS_baseline_5F_symbolTable_2D_element::GGS_baseline_5F_symbolTable_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRoutineAddress () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2E_element::GGS_baseline_5F_symbolTable_2E_element (const GGS_baseline_5F_symbolTable_2E_element & inSource) :
+GGS_baseline_5F_symbolTable_2D_element::GGS_baseline_5F_symbolTable_2D_element (const GGS_baseline_5F_symbolTable_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRoutineAddress (inSource.mProperty_mRoutineAddress) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2E_element & GGS_baseline_5F_symbolTable_2E_element::operator = (const GGS_baseline_5F_symbolTable_2E_element & inSource) {
+GGS_baseline_5F_symbolTable_2D_element & GGS_baseline_5F_symbolTable_2D_element::operator = (const GGS_baseline_5F_symbolTable_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRoutineAddress = inSource.mProperty_mRoutineAddress ;
   return *this ;
@@ -3445,11 +2793,11 @@ GGS_baseline_5F_symbolTable_2E_element & GGS_baseline_5F_symbolTable_2E_element:
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2E_element GGS_baseline_5F_symbolTable_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_baseline_5F_symbolTable_2D_element GGS_baseline_5F_symbolTable_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                              const GGS_u_33__32_ & in_mRoutineAddress,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_baseline_5F_symbolTable_2E_element result ;
+  GGS_baseline_5F_symbolTable_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRoutineAddress = in_mRoutineAddress ;
@@ -3458,12 +2806,12 @@ GGS_baseline_5F_symbolTable_2E_element GGS_baseline_5F_symbolTable_2E_element::i
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_baseline_5F_symbolTable_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2E_element::GGS_baseline_5F_symbolTable_2E_element (const GGS_lstring & inOperand0,
+GGS_baseline_5F_symbolTable_2D_element::GGS_baseline_5F_symbolTable_2D_element (const GGS_lstring & inOperand0,
                                                                                 const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mRoutineAddress (inOperand1) {
@@ -3471,74 +2819,56 @@ mProperty_mRoutineAddress (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baseline_5F_symbolTable_2E_element::isValid (void) const {
+bool GGS_baseline_5F_symbolTable_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRoutineAddress.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable_2E_element::drop (void) {
+void GGS_baseline_5F_symbolTable_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRoutineAddress.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable_2E_element::description (String & ioString,
-                                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @baseline_symbolTable.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_baseline_5F_symbolTable_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRoutineAddress.description (ioString, inIndentation+1) ;
+    s = "@baseline_symbolTable-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + baseline_symbolTable.element generic code implementation
+//Optional @baseline_symbolTable-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_symbolTable_2E_element ("baseline_symbolTable.element",
-                                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_symbolTable_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_symbolTable_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @baseline_symbolTable.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_baseline_5F_symbolTable_2E_element_3F_::GGS_baseline_5F_symbolTable_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_baseline_5F_symbolTable_2D_element_3F_::GGS_baseline_5F_symbolTable_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2E_element_3F_::GGS_baseline_5F_symbolTable_2E_element_3F_ (const GGS_baseline_5F_symbolTable_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_baseline_5F_symbolTable_2D_element_3F_::GGS_baseline_5F_symbolTable_2D_element_3F_ (const GGS_baseline_5F_symbolTable_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2E_element_3F_ GGS_baseline_5F_symbolTable_2E_element_3F_::init_nil (void) {
-  GGS_baseline_5F_symbolTable_2E_element_3F_ result ;
+GGS_baseline_5F_symbolTable_2D_element_3F_ GGS_baseline_5F_symbolTable_2D_element_3F_::init_nil (void) {
+  GGS_baseline_5F_symbolTable_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baseline_5F_symbolTable_2E_element_3F_::isValid (void) const {
+bool GGS_baseline_5F_symbolTable_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3555,76 +2885,60 @@ bool GGS_baseline_5F_symbolTable_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baseline_5F_symbolTable_2E_element_3F_::isValuated (void) const {
+bool GGS_baseline_5F_symbolTable_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable_2E_element_3F_::drop (void) {
+void GGS_baseline_5F_symbolTable_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_baseline_5F_symbolTable_2E_element () ;
+  mValue = GGS_baseline_5F_symbolTable_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable_2E_element_3F_::description (String & ioString,
-                                                              const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_baseline_5F_symbolTable_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_symbolTable.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_symbolTable_2E_element_3F_ ("baseline_symbolTable.element?",
-                                                                                           nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_symbolTable_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_symbolTable_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2E_element::GGS_baseline_5F_declaredRoutineMap_2E_element (void) :
+GGS_baseline_5F_declaredRoutineMap_2D_element::GGS_baseline_5F_declaredRoutineMap_2D_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2E_element::GGS_baseline_5F_declaredRoutineMap_2E_element (const GGS_baseline_5F_declaredRoutineMap_2E_element & inSource) :
+GGS_baseline_5F_declaredRoutineMap_2D_element::GGS_baseline_5F_declaredRoutineMap_2D_element (const GGS_baseline_5F_declaredRoutineMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2E_element & GGS_baseline_5F_declaredRoutineMap_2E_element::operator = (const GGS_baseline_5F_declaredRoutineMap_2E_element & inSource) {
+GGS_baseline_5F_declaredRoutineMap_2D_element & GGS_baseline_5F_declaredRoutineMap_2D_element::operator = (const GGS_baseline_5F_declaredRoutineMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2E_element GGS_baseline_5F_declaredRoutineMap_2E_element::init_21_ (const GGS_lstring & in_lkey,
+GGS_baseline_5F_declaredRoutineMap_2D_element GGS_baseline_5F_declaredRoutineMap_2D_element::init_21_ (const GGS_lstring & in_lkey,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_baseline_5F_declaredRoutineMap_2E_element result ;
+  GGS_baseline_5F_declaredRoutineMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -3632,82 +2946,66 @@ GGS_baseline_5F_declaredRoutineMap_2E_element GGS_baseline_5F_declaredRoutineMap
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_declaredRoutineMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_baseline_5F_declaredRoutineMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2E_element::GGS_baseline_5F_declaredRoutineMap_2E_element (const GGS_lstring & inOperand0) :
+GGS_baseline_5F_declaredRoutineMap_2D_element::GGS_baseline_5F_declaredRoutineMap_2D_element (const GGS_lstring & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baseline_5F_declaredRoutineMap_2E_element::isValid (void) const {
+bool GGS_baseline_5F_declaredRoutineMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_declaredRoutineMap_2E_element::drop (void) {
+void GGS_baseline_5F_declaredRoutineMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_declaredRoutineMap_2E_element::description (String & ioString,
-                                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @baseline_declaredRoutineMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_baseline_5F_declaredRoutineMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
+    s = "@baseline_declaredRoutineMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + baseline_declaredRoutineMap.element generic code implementation
+//Optional @baseline_declaredRoutineMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_declaredRoutineMap_2E_element ("baseline_declaredRoutineMap.element",
-                                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_declaredRoutineMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_declaredRoutineMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @baseline_declaredRoutineMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::GGS_baseline_5F_declaredRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_baseline_5F_declaredRoutineMap_2D_element_3F_::GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::GGS_baseline_5F_declaredRoutineMap_2E_element_3F_ (const GGS_baseline_5F_declaredRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_baseline_5F_declaredRoutineMap_2D_element_3F_::GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ (const GGS_baseline_5F_declaredRoutineMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2E_element_3F_ GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::init_nil (void) {
-  GGS_baseline_5F_declaredRoutineMap_2E_element_3F_ result ;
+GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ GGS_baseline_5F_declaredRoutineMap_2D_element_3F_::init_nil (void) {
+  GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::isValid (void) const {
+bool GGS_baseline_5F_declaredRoutineMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3724,54 +3022,38 @@ bool GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::isValuated (void) const {
+bool GGS_baseline_5F_declaredRoutineMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::drop (void) {
+void GGS_baseline_5F_declaredRoutineMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_baseline_5F_declaredRoutineMap_2E_element () ;
+  mValue = GGS_baseline_5F_declaredRoutineMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::description (String & ioString,
-                                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_baseline_5F_declaredRoutineMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_declaredRoutineMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_declaredRoutineMap_2E_element_3F_ ("baseline_declaredRoutineMap.element?",
-                                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_declaredRoutineMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_declaredRoutineMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineCallMap_2E_element::GGS_routineCallMap_2E_element (void) :
+GGS_routineCallMap_2D_element::GGS_routineCallMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mCalledRoutineSet (),
 mProperty_mTerminatorStackNeeds () {
@@ -3779,7 +3061,7 @@ mProperty_mTerminatorStackNeeds () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineCallMap_2E_element::GGS_routineCallMap_2E_element (const GGS_routineCallMap_2E_element & inSource) :
+GGS_routineCallMap_2D_element::GGS_routineCallMap_2D_element (const GGS_routineCallMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mCalledRoutineSet (inSource.mProperty_mCalledRoutineSet),
 mProperty_mTerminatorStackNeeds (inSource.mProperty_mTerminatorStackNeeds) {
@@ -3787,7 +3069,7 @@ mProperty_mTerminatorStackNeeds (inSource.mProperty_mTerminatorStackNeeds) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineCallMap_2E_element & GGS_routineCallMap_2E_element::operator = (const GGS_routineCallMap_2E_element & inSource) {
+GGS_routineCallMap_2D_element & GGS_routineCallMap_2D_element::operator = (const GGS_routineCallMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mCalledRoutineSet = inSource.mProperty_mCalledRoutineSet ;
   mProperty_mTerminatorStackNeeds = inSource.mProperty_mTerminatorStackNeeds ;
@@ -3796,12 +3078,12 @@ GGS_routineCallMap_2E_element & GGS_routineCallMap_2E_element::operator = (const
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_routineCallMap_2E_element GGS_routineCallMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_routineCallMap_2D_element GGS_routineCallMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                const GGS_stringset & in_mCalledRoutineSet,
                                                                                const GGS_u_33__32_ & in_mTerminatorStackNeeds,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_routineCallMap_2E_element result ;
+  GGS_routineCallMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mCalledRoutineSet = in_mCalledRoutineSet ;
@@ -3811,12 +3093,12 @@ GGS_routineCallMap_2E_element GGS_routineCallMap_2E_element::init_21__21__21_ (c
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineCallMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_routineCallMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineCallMap_2E_element::GGS_routineCallMap_2E_element (const GGS_lstring & inOperand0,
+GGS_routineCallMap_2D_element::GGS_routineCallMap_2D_element (const GGS_lstring & inOperand0,
                                                               const GGS_stringset & inOperand1,
                                                               const GGS_u_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -3826,13 +3108,13 @@ mProperty_mTerminatorStackNeeds (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineCallMap_2E_element::isValid (void) const {
+bool GGS_routineCallMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mCalledRoutineSet.isValid () && mProperty_mTerminatorStackNeeds.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineCallMap_2E_element::drop (void) {
+void GGS_routineCallMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mCalledRoutineSet.drop () ;
   mProperty_mTerminatorStackNeeds.drop () ;
@@ -3840,63 +3122,43 @@ void GGS_routineCallMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineCallMap_2E_element::description (String & ioString,
-                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @routineCallMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_routineCallMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mCalledRoutineSet.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTerminatorStackNeeds.description (ioString, inIndentation+1) ;
+    s = "@routineCallMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + routineCallMap.element generic code implementation
+//Optional @routineCallMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineCallMap_2E_element ("routineCallMap.element",
-                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineCallMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineCallMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @routineCallMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineCallMap_2E_element_3F_::GGS_routineCallMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_routineCallMap_2D_element_3F_::GGS_routineCallMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineCallMap_2E_element_3F_::GGS_routineCallMap_2E_element_3F_ (const GGS_routineCallMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_routineCallMap_2D_element_3F_::GGS_routineCallMap_2D_element_3F_ (const GGS_routineCallMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineCallMap_2E_element_3F_ GGS_routineCallMap_2E_element_3F_::init_nil (void) {
-  GGS_routineCallMap_2E_element_3F_ result ;
+GGS_routineCallMap_2D_element_3F_ GGS_routineCallMap_2D_element_3F_::init_nil (void) {
+  GGS_routineCallMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineCallMap_2E_element_3F_::isValid (void) const {
+bool GGS_routineCallMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -3913,68 +3175,52 @@ bool GGS_routineCallMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineCallMap_2E_element_3F_::isValuated (void) const {
+bool GGS_routineCallMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineCallMap_2E_element_3F_::drop (void) {
+void GGS_routineCallMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_routineCallMap_2E_element () ;
+  mValue = GGS_routineCallMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineCallMap_2E_element_3F_::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_routineCallMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + routineCallMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineCallMap_2E_element_3F_ ("routineCallMap.element?",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineCallMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineCallMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineStackRequirementMap_2E_element::GGS_routineStackRequirementMap_2E_element (void) :
+GGS_routineStackRequirementMap_2D_element::GGS_routineStackRequirementMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mLevels () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineStackRequirementMap_2E_element::GGS_routineStackRequirementMap_2E_element (const GGS_routineStackRequirementMap_2E_element & inSource) :
+GGS_routineStackRequirementMap_2D_element::GGS_routineStackRequirementMap_2D_element (const GGS_routineStackRequirementMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLevels (inSource.mProperty_mLevels) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineStackRequirementMap_2E_element & GGS_routineStackRequirementMap_2E_element::operator = (const GGS_routineStackRequirementMap_2E_element & inSource) {
+GGS_routineStackRequirementMap_2D_element & GGS_routineStackRequirementMap_2D_element::operator = (const GGS_routineStackRequirementMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLevels = inSource.mProperty_mLevels ;
   return *this ;
@@ -3982,11 +3228,11 @@ GGS_routineStackRequirementMap_2E_element & GGS_routineStackRequirementMap_2E_el
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_routineStackRequirementMap_2E_element GGS_routineStackRequirementMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_routineStackRequirementMap_2D_element GGS_routineStackRequirementMap_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                    const GGS_u_33__32_ & in_mLevels,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_routineStackRequirementMap_2E_element result ;
+  GGS_routineStackRequirementMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLevels = in_mLevels ;
@@ -3995,12 +3241,12 @@ GGS_routineStackRequirementMap_2E_element GGS_routineStackRequirementMap_2E_elem
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineStackRequirementMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_routineStackRequirementMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineStackRequirementMap_2E_element::GGS_routineStackRequirementMap_2E_element (const GGS_lstring & inOperand0,
+GGS_routineStackRequirementMap_2D_element::GGS_routineStackRequirementMap_2D_element (const GGS_lstring & inOperand0,
                                                                                       const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mLevels (inOperand1) {
@@ -4008,74 +3254,56 @@ mProperty_mLevels (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineStackRequirementMap_2E_element::isValid (void) const {
+bool GGS_routineStackRequirementMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLevels.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineStackRequirementMap_2E_element::drop (void) {
+void GGS_routineStackRequirementMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLevels.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineStackRequirementMap_2E_element::description (String & ioString,
-                                                             const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @routineStackRequirementMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_routineStackRequirementMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mLevels.description (ioString, inIndentation+1) ;
+    s = "@routineStackRequirementMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + routineStackRequirementMap.element generic code implementation
+//Optional @routineStackRequirementMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineStackRequirementMap_2E_element ("routineStackRequirementMap.element",
-                                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineStackRequirementMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineStackRequirementMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @routineStackRequirementMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_routineStackRequirementMap_2E_element_3F_::GGS_routineStackRequirementMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_routineStackRequirementMap_2D_element_3F_::GGS_routineStackRequirementMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineStackRequirementMap_2E_element_3F_::GGS_routineStackRequirementMap_2E_element_3F_ (const GGS_routineStackRequirementMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_routineStackRequirementMap_2D_element_3F_::GGS_routineStackRequirementMap_2D_element_3F_ (const GGS_routineStackRequirementMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineStackRequirementMap_2E_element_3F_ GGS_routineStackRequirementMap_2E_element_3F_::init_nil (void) {
-  GGS_routineStackRequirementMap_2E_element_3F_ result ;
+GGS_routineStackRequirementMap_2D_element_3F_ GGS_routineStackRequirementMap_2D_element_3F_::init_nil (void) {
+  GGS_routineStackRequirementMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineStackRequirementMap_2E_element_3F_::isValid (void) const {
+bool GGS_routineStackRequirementMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4092,54 +3320,38 @@ bool GGS_routineStackRequirementMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_routineStackRequirementMap_2E_element_3F_::isValuated (void) const {
+bool GGS_routineStackRequirementMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineStackRequirementMap_2E_element_3F_::drop (void) {
+void GGS_routineStackRequirementMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_routineStackRequirementMap_2E_element () ;
+  mValue = GGS_routineStackRequirementMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_routineStackRequirementMap_2E_element_3F_::description (String & ioString,
-                                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_routineStackRequirementMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + routineStackRequirementMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_routineStackRequirementMap_2E_element_3F_ ("routineStackRequirementMap.element?",
-                                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_routineStackRequirementMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_routineStackRequirementMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockDurationMap_2E_element::GGS_blockDurationMap_2E_element (void) :
+GGS_blockDurationMap_2D_element::GGS_blockDurationMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mMinDuration (),
 mProperty_mMaxDuration () {
@@ -4147,7 +3359,7 @@ mProperty_mMaxDuration () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockDurationMap_2E_element::GGS_blockDurationMap_2E_element (const GGS_blockDurationMap_2E_element & inSource) :
+GGS_blockDurationMap_2D_element::GGS_blockDurationMap_2D_element (const GGS_blockDurationMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mMinDuration (inSource.mProperty_mMinDuration),
 mProperty_mMaxDuration (inSource.mProperty_mMaxDuration) {
@@ -4155,7 +3367,7 @@ mProperty_mMaxDuration (inSource.mProperty_mMaxDuration) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockDurationMap_2E_element & GGS_blockDurationMap_2E_element::operator = (const GGS_blockDurationMap_2E_element & inSource) {
+GGS_blockDurationMap_2D_element & GGS_blockDurationMap_2D_element::operator = (const GGS_blockDurationMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mMinDuration = inSource.mProperty_mMinDuration ;
   mProperty_mMaxDuration = inSource.mProperty_mMaxDuration ;
@@ -4164,12 +3376,12 @@ GGS_blockDurationMap_2E_element & GGS_blockDurationMap_2E_element::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_blockDurationMap_2E_element GGS_blockDurationMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_blockDurationMap_2D_element GGS_blockDurationMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                    const GGS_u_33__32_ & in_mMinDuration,
                                                                                    const GGS_u_33__32_ & in_mMaxDuration,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_blockDurationMap_2E_element result ;
+  GGS_blockDurationMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mMinDuration = in_mMinDuration ;
@@ -4179,12 +3391,12 @@ GGS_blockDurationMap_2E_element GGS_blockDurationMap_2E_element::init_21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockDurationMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_blockDurationMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockDurationMap_2E_element::GGS_blockDurationMap_2E_element (const GGS_lstring & inOperand0,
+GGS_blockDurationMap_2D_element::GGS_blockDurationMap_2D_element (const GGS_lstring & inOperand0,
                                                                   const GGS_u_33__32_ & inOperand1,
                                                                   const GGS_u_33__32_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -4194,13 +3406,13 @@ mProperty_mMaxDuration (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockDurationMap_2E_element::isValid (void) const {
+bool GGS_blockDurationMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mMinDuration.isValid () && mProperty_mMaxDuration.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockDurationMap_2E_element::drop (void) {
+void GGS_blockDurationMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mMinDuration.drop () ;
   mProperty_mMaxDuration.drop () ;
@@ -4208,63 +3420,43 @@ void GGS_blockDurationMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockDurationMap_2E_element::description (String & ioString,
-                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @blockDurationMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_blockDurationMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mMinDuration.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mMaxDuration.description (ioString, inIndentation+1) ;
+    s = "@blockDurationMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + blockDurationMap.element generic code implementation
+//Optional @blockDurationMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockDurationMap_2E_element ("blockDurationMap.element",
-                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_blockDurationMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_blockDurationMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @blockDurationMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_blockDurationMap_2E_element_3F_::GGS_blockDurationMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_blockDurationMap_2D_element_3F_::GGS_blockDurationMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockDurationMap_2E_element_3F_::GGS_blockDurationMap_2E_element_3F_ (const GGS_blockDurationMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_blockDurationMap_2D_element_3F_::GGS_blockDurationMap_2D_element_3F_ (const GGS_blockDurationMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockDurationMap_2E_element_3F_ GGS_blockDurationMap_2E_element_3F_::init_nil (void) {
-  GGS_blockDurationMap_2E_element_3F_ result ;
+GGS_blockDurationMap_2D_element_3F_ GGS_blockDurationMap_2D_element_3F_::init_nil (void) {
+  GGS_blockDurationMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockDurationMap_2E_element_3F_::isValid (void) const {
+bool GGS_blockDurationMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4281,76 +3473,60 @@ bool GGS_blockDurationMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockDurationMap_2E_element_3F_::isValuated (void) const {
+bool GGS_blockDurationMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockDurationMap_2E_element_3F_::drop (void) {
+void GGS_blockDurationMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_blockDurationMap_2E_element () ;
+  mValue = GGS_blockDurationMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockDurationMap_2E_element_3F_::description (String & ioString,
-                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_blockDurationMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + blockDurationMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockDurationMap_2E_element_3F_ ("blockDurationMap.element?",
-                                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_blockDurationMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_blockDurationMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_caseConstantMap_2E_element::GGS_caseConstantMap_2E_element (void) :
+GGS_caseConstantMap_2D_element::GGS_caseConstantMap_2D_element (void) :
 mProperty_lkey () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_caseConstantMap_2E_element::GGS_caseConstantMap_2E_element (const GGS_caseConstantMap_2E_element & inSource) :
+GGS_caseConstantMap_2D_element::GGS_caseConstantMap_2D_element (const GGS_caseConstantMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_caseConstantMap_2E_element & GGS_caseConstantMap_2E_element::operator = (const GGS_caseConstantMap_2E_element & inSource) {
+GGS_caseConstantMap_2D_element & GGS_caseConstantMap_2D_element::operator = (const GGS_caseConstantMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   return *this ;
 }
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_caseConstantMap_2E_element GGS_caseConstantMap_2E_element::init_21_ (const GGS_lstring & in_lkey,
+GGS_caseConstantMap_2D_element GGS_caseConstantMap_2D_element::init_21_ (const GGS_lstring & in_lkey,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_caseConstantMap_2E_element result ;
+  GGS_caseConstantMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   return result ;
@@ -4358,82 +3534,66 @@ GGS_caseConstantMap_2E_element GGS_caseConstantMap_2E_element::init_21_ (const G
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_caseConstantMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_caseConstantMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_caseConstantMap_2E_element::GGS_caseConstantMap_2E_element (const GGS_lstring & inOperand0) :
+GGS_caseConstantMap_2D_element::GGS_caseConstantMap_2D_element (const GGS_lstring & inOperand0) :
 mProperty_lkey (inOperand0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_caseConstantMap_2E_element::isValid (void) const {
+bool GGS_caseConstantMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_caseConstantMap_2E_element::drop (void) {
+void GGS_caseConstantMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_caseConstantMap_2E_element::description (String & ioString,
-                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @caseConstantMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_caseConstantMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
+    s = "@caseConstantMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + caseConstantMap.element generic code implementation
+//Optional @caseConstantMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_caseConstantMap_2E_element ("caseConstantMap.element",
-                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_caseConstantMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_caseConstantMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @caseConstantMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_caseConstantMap_2E_element_3F_::GGS_caseConstantMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_caseConstantMap_2D_element_3F_::GGS_caseConstantMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_caseConstantMap_2E_element_3F_::GGS_caseConstantMap_2E_element_3F_ (const GGS_caseConstantMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_caseConstantMap_2D_element_3F_::GGS_caseConstantMap_2D_element_3F_ (const GGS_caseConstantMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_caseConstantMap_2E_element_3F_ GGS_caseConstantMap_2E_element_3F_::init_nil (void) {
-  GGS_caseConstantMap_2E_element_3F_ result ;
+GGS_caseConstantMap_2D_element_3F_ GGS_caseConstantMap_2D_element_3F_::init_nil (void) {
+  GGS_caseConstantMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_caseConstantMap_2E_element_3F_::isValid (void) const {
+bool GGS_caseConstantMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4450,54 +3610,38 @@ bool GGS_caseConstantMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_caseConstantMap_2E_element_3F_::isValuated (void) const {
+bool GGS_caseConstantMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_caseConstantMap_2E_element_3F_::drop (void) {
+void GGS_caseConstantMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_caseConstantMap_2E_element () ;
+  mValue = GGS_caseConstantMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_caseConstantMap_2E_element_3F_::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_caseConstantMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + caseConstantMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_caseConstantMap_2E_element_3F_ ("caseConstantMap.element?",
-                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_caseConstantMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_caseConstantMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataMap_2E_element::GGS_pic_31__38__5F_dataMap_2E_element (void) :
+GGS_pic_31__38__5F_dataMap_2D_element::GGS_pic_31__38__5F_dataMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mData (),
 mProperty_mIsData_38_ () {
@@ -4505,7 +3649,7 @@ mProperty_mIsData_38_ () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataMap_2E_element::GGS_pic_31__38__5F_dataMap_2E_element (const GGS_pic_31__38__5F_dataMap_2E_element & inSource) :
+GGS_pic_31__38__5F_dataMap_2D_element::GGS_pic_31__38__5F_dataMap_2D_element (const GGS_pic_31__38__5F_dataMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mData (inSource.mProperty_mData),
 mProperty_mIsData_38_ (inSource.mProperty_mIsData_38_) {
@@ -4513,7 +3657,7 @@ mProperty_mIsData_38_ (inSource.mProperty_mIsData_38_) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataMap_2E_element & GGS_pic_31__38__5F_dataMap_2E_element::operator = (const GGS_pic_31__38__5F_dataMap_2E_element & inSource) {
+GGS_pic_31__38__5F_dataMap_2D_element & GGS_pic_31__38__5F_dataMap_2D_element::operator = (const GGS_pic_31__38__5F_dataMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mData = inSource.mProperty_mData ;
   mProperty_mIsData_38_ = inSource.mProperty_mIsData_38_ ;
@@ -4522,12 +3666,12 @@ GGS_pic_31__38__5F_dataMap_2E_element & GGS_pic_31__38__5F_dataMap_2E_element::o
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataMap_2E_element GGS_pic_31__38__5F_dataMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_pic_31__38__5F_dataMap_2D_element GGS_pic_31__38__5F_dataMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                const GGS__5B_u_33__32__5D_ & in_mData,
                                                                                                const GGS_bool & in_mIsData_38_,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_pic_31__38__5F_dataMap_2E_element result ;
+  GGS_pic_31__38__5F_dataMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mData = in_mData ;
@@ -4537,12 +3681,12 @@ GGS_pic_31__38__5F_dataMap_2E_element GGS_pic_31__38__5F_dataMap_2E_element::ini
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_pic_31__38__5F_dataMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataMap_2E_element::GGS_pic_31__38__5F_dataMap_2E_element (const GGS_lstring & inOperand0,
+GGS_pic_31__38__5F_dataMap_2D_element::GGS_pic_31__38__5F_dataMap_2D_element (const GGS_lstring & inOperand0,
                                                                               const GGS__5B_u_33__32__5D_ & inOperand1,
                                                                               const GGS_bool & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -4552,13 +3696,13 @@ mProperty_mIsData_38_ (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38__5F_dataMap_2E_element::isValid (void) const {
+bool GGS_pic_31__38__5F_dataMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mData.isValid () && mProperty_mIsData_38_.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataMap_2E_element::drop (void) {
+void GGS_pic_31__38__5F_dataMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mData.drop () ;
   mProperty_mIsData_38_.drop () ;
@@ -4566,63 +3710,43 @@ void GGS_pic_31__38__5F_dataMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataMap_2E_element::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @pic18_dataMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_pic_31__38__5F_dataMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mData.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIsData_38_.description (ioString, inIndentation+1) ;
+    s = "@pic18_dataMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + pic18_dataMap.element generic code implementation
+//Optional @pic18_dataMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38__5F_dataMap_2E_element ("pic18_dataMap.element",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_pic_31__38__5F_dataMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_pic_31__38__5F_dataMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @pic18_dataMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_pic_31__38__5F_dataMap_2E_element_3F_::GGS_pic_31__38__5F_dataMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_pic_31__38__5F_dataMap_2D_element_3F_::GGS_pic_31__38__5F_dataMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataMap_2E_element_3F_::GGS_pic_31__38__5F_dataMap_2E_element_3F_ (const GGS_pic_31__38__5F_dataMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_pic_31__38__5F_dataMap_2D_element_3F_::GGS_pic_31__38__5F_dataMap_2D_element_3F_ (const GGS_pic_31__38__5F_dataMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataMap_2E_element_3F_ GGS_pic_31__38__5F_dataMap_2E_element_3F_::init_nil (void) {
-  GGS_pic_31__38__5F_dataMap_2E_element_3F_ result ;
+GGS_pic_31__38__5F_dataMap_2D_element_3F_ GGS_pic_31__38__5F_dataMap_2D_element_3F_::init_nil (void) {
+  GGS_pic_31__38__5F_dataMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38__5F_dataMap_2E_element_3F_::isValid (void) const {
+bool GGS_pic_31__38__5F_dataMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4639,68 +3763,52 @@ bool GGS_pic_31__38__5F_dataMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38__5F_dataMap_2E_element_3F_::isValuated (void) const {
+bool GGS_pic_31__38__5F_dataMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataMap_2E_element_3F_::drop (void) {
+void GGS_pic_31__38__5F_dataMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_pic_31__38__5F_dataMap_2E_element () ;
+  mValue = GGS_pic_31__38__5F_dataMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataMap_2E_element_3F_::description (String & ioString,
-                                                             const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_pic_31__38__5F_dataMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + pic18_dataMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38__5F_dataMap_2E_element_3F_ ("pic18_dataMap.element?",
-                                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_pic_31__38__5F_dataMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_pic_31__38__5F_dataMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForBlockOptimization_2E_element::GGS_symbolTableForBlockOptimization_2E_element (void) :
+GGS_symbolTableForBlockOptimization_2D_element::GGS_symbolTableForBlockOptimization_2D_element (void) :
 mProperty_lkey (),
 mProperty_mDefinitionBlockIndex () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForBlockOptimization_2E_element::GGS_symbolTableForBlockOptimization_2E_element (const GGS_symbolTableForBlockOptimization_2E_element & inSource) :
+GGS_symbolTableForBlockOptimization_2D_element::GGS_symbolTableForBlockOptimization_2D_element (const GGS_symbolTableForBlockOptimization_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mDefinitionBlockIndex (inSource.mProperty_mDefinitionBlockIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForBlockOptimization_2E_element & GGS_symbolTableForBlockOptimization_2E_element::operator = (const GGS_symbolTableForBlockOptimization_2E_element & inSource) {
+GGS_symbolTableForBlockOptimization_2D_element & GGS_symbolTableForBlockOptimization_2D_element::operator = (const GGS_symbolTableForBlockOptimization_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mDefinitionBlockIndex = inSource.mProperty_mDefinitionBlockIndex ;
   return *this ;
@@ -4708,11 +3816,11 @@ GGS_symbolTableForBlockOptimization_2E_element & GGS_symbolTableForBlockOptimiza
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_symbolTableForBlockOptimization_2E_element GGS_symbolTableForBlockOptimization_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_symbolTableForBlockOptimization_2D_element GGS_symbolTableForBlockOptimization_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                              const GGS_u_33__32_ & in_mDefinitionBlockIndex,
                                                                                                              Compiler * inCompiler
                                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_symbolTableForBlockOptimization_2E_element result ;
+  GGS_symbolTableForBlockOptimization_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mDefinitionBlockIndex = in_mDefinitionBlockIndex ;
@@ -4721,12 +3829,12 @@ GGS_symbolTableForBlockOptimization_2E_element GGS_symbolTableForBlockOptimizati
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForBlockOptimization_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_symbolTableForBlockOptimization_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForBlockOptimization_2E_element::GGS_symbolTableForBlockOptimization_2E_element (const GGS_lstring & inOperand0,
+GGS_symbolTableForBlockOptimization_2D_element::GGS_symbolTableForBlockOptimization_2D_element (const GGS_lstring & inOperand0,
                                                                                                 const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mDefinitionBlockIndex (inOperand1) {
@@ -4734,74 +3842,56 @@ mProperty_mDefinitionBlockIndex (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForBlockOptimization_2E_element::isValid (void) const {
+bool GGS_symbolTableForBlockOptimization_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mDefinitionBlockIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForBlockOptimization_2E_element::drop (void) {
+void GGS_symbolTableForBlockOptimization_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mDefinitionBlockIndex.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForBlockOptimization_2E_element::description (String & ioString,
-                                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @symbolTableForBlockOptimization.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_symbolTableForBlockOptimization_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mDefinitionBlockIndex.description (ioString, inIndentation+1) ;
+    s = "@symbolTableForBlockOptimization-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + symbolTableForBlockOptimization.element generic code implementation
+//Optional @symbolTableForBlockOptimization-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForBlockOptimization_2E_element ("symbolTableForBlockOptimization.element",
-                                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForBlockOptimization_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForBlockOptimization_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @symbolTableForBlockOptimization.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_symbolTableForBlockOptimization_2E_element_3F_::GGS_symbolTableForBlockOptimization_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_symbolTableForBlockOptimization_2D_element_3F_::GGS_symbolTableForBlockOptimization_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForBlockOptimization_2E_element_3F_::GGS_symbolTableForBlockOptimization_2E_element_3F_ (const GGS_symbolTableForBlockOptimization_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_symbolTableForBlockOptimization_2D_element_3F_::GGS_symbolTableForBlockOptimization_2D_element_3F_ (const GGS_symbolTableForBlockOptimization_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForBlockOptimization_2E_element_3F_ GGS_symbolTableForBlockOptimization_2E_element_3F_::init_nil (void) {
-  GGS_symbolTableForBlockOptimization_2E_element_3F_ result ;
+GGS_symbolTableForBlockOptimization_2D_element_3F_ GGS_symbolTableForBlockOptimization_2D_element_3F_::init_nil (void) {
+  GGS_symbolTableForBlockOptimization_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForBlockOptimization_2E_element_3F_::isValid (void) const {
+bool GGS_symbolTableForBlockOptimization_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4818,68 +3908,52 @@ bool GGS_symbolTableForBlockOptimization_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForBlockOptimization_2E_element_3F_::isValuated (void) const {
+bool GGS_symbolTableForBlockOptimization_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForBlockOptimization_2E_element_3F_::drop (void) {
+void GGS_symbolTableForBlockOptimization_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_symbolTableForBlockOptimization_2E_element () ;
+  mValue = GGS_symbolTableForBlockOptimization_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForBlockOptimization_2E_element_3F_::description (String & ioString,
-                                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_symbolTableForBlockOptimization_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + symbolTableForBlockOptimization.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForBlockOptimization_2E_element_3F_ ("symbolTableForBlockOptimization.element?",
-                                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForBlockOptimization_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForBlockOptimization_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForClusterOrdering_2E_element::GGS_symbolTableForClusterOrdering_2E_element (void) :
+GGS_symbolTableForClusterOrdering_2D_element::GGS_symbolTableForClusterOrdering_2D_element (void) :
 mProperty_lkey (),
 mProperty_mCluster () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForClusterOrdering_2E_element::GGS_symbolTableForClusterOrdering_2E_element (const GGS_symbolTableForClusterOrdering_2E_element & inSource) :
+GGS_symbolTableForClusterOrdering_2D_element::GGS_symbolTableForClusterOrdering_2D_element (const GGS_symbolTableForClusterOrdering_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mCluster (inSource.mProperty_mCluster) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForClusterOrdering_2E_element & GGS_symbolTableForClusterOrdering_2E_element::operator = (const GGS_symbolTableForClusterOrdering_2E_element & inSource) {
+GGS_symbolTableForClusterOrdering_2D_element & GGS_symbolTableForClusterOrdering_2D_element::operator = (const GGS_symbolTableForClusterOrdering_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mCluster = inSource.mProperty_mCluster ;
   return *this ;
@@ -4887,11 +3961,11 @@ GGS_symbolTableForClusterOrdering_2E_element & GGS_symbolTableForClusterOrdering
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_symbolTableForClusterOrdering_2E_element GGS_symbolTableForClusterOrdering_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_symbolTableForClusterOrdering_2D_element GGS_symbolTableForClusterOrdering_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                          const GGS_u_33__32_ & in_mCluster,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_symbolTableForClusterOrdering_2E_element result ;
+  GGS_symbolTableForClusterOrdering_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mCluster = in_mCluster ;
@@ -4900,12 +3974,12 @@ GGS_symbolTableForClusterOrdering_2E_element GGS_symbolTableForClusterOrdering_2
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForClusterOrdering_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_symbolTableForClusterOrdering_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForClusterOrdering_2E_element::GGS_symbolTableForClusterOrdering_2E_element (const GGS_lstring & inOperand0,
+GGS_symbolTableForClusterOrdering_2D_element::GGS_symbolTableForClusterOrdering_2D_element (const GGS_lstring & inOperand0,
                                                                                             const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mCluster (inOperand1) {
@@ -4913,74 +3987,56 @@ mProperty_mCluster (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForClusterOrdering_2E_element::isValid (void) const {
+bool GGS_symbolTableForClusterOrdering_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mCluster.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForClusterOrdering_2E_element::drop (void) {
+void GGS_symbolTableForClusterOrdering_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mCluster.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForClusterOrdering_2E_element::description (String & ioString,
-                                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @symbolTableForClusterOrdering.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_symbolTableForClusterOrdering_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mCluster.description (ioString, inIndentation+1) ;
+    s = "@symbolTableForClusterOrdering-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + symbolTableForClusterOrdering.element generic code implementation
+//Optional @symbolTableForClusterOrdering-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForClusterOrdering_2E_element ("symbolTableForClusterOrdering.element",
-                                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForClusterOrdering_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForClusterOrdering_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @symbolTableForClusterOrdering.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_symbolTableForClusterOrdering_2E_element_3F_::GGS_symbolTableForClusterOrdering_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_symbolTableForClusterOrdering_2D_element_3F_::GGS_symbolTableForClusterOrdering_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForClusterOrdering_2E_element_3F_::GGS_symbolTableForClusterOrdering_2E_element_3F_ (const GGS_symbolTableForClusterOrdering_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_symbolTableForClusterOrdering_2D_element_3F_::GGS_symbolTableForClusterOrdering_2D_element_3F_ (const GGS_symbolTableForClusterOrdering_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForClusterOrdering_2E_element_3F_ GGS_symbolTableForClusterOrdering_2E_element_3F_::init_nil (void) {
-  GGS_symbolTableForClusterOrdering_2E_element_3F_ result ;
+GGS_symbolTableForClusterOrdering_2D_element_3F_ GGS_symbolTableForClusterOrdering_2D_element_3F_::init_nil (void) {
+  GGS_symbolTableForClusterOrdering_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForClusterOrdering_2E_element_3F_::isValid (void) const {
+bool GGS_symbolTableForClusterOrdering_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -4997,49 +4053,33 @@ bool GGS_symbolTableForClusterOrdering_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForClusterOrdering_2E_element_3F_::isValuated (void) const {
+bool GGS_symbolTableForClusterOrdering_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForClusterOrdering_2E_element_3F_::drop (void) {
+void GGS_symbolTableForClusterOrdering_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_symbolTableForClusterOrdering_2E_element () ;
+  mValue = GGS_symbolTableForClusterOrdering_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForClusterOrdering_2E_element_3F_::description (String & ioString,
-                                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_symbolTableForClusterOrdering_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + symbolTableForClusterOrdering.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForClusterOrdering_2E_element_3F_ ("symbolTableForClusterOrdering.element?",
-                                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForClusterOrdering_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForClusterOrdering_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5047,7 +4087,6 @@ const GALGAS_TypeDescriptor * GGS_symbolTableForClusterOrdering_2E_element_3F_::
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_string_5D__3F_::GGS__5B_string_5D__3F_ (void) :
-AC_GALGAS_root (),
 mValue (),
 mState (OptionalState::invalid) {
 }
@@ -5055,7 +4094,6 @@ mState (OptionalState::invalid) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_string_5D__3F_::GGS__5B_string_5D__3F_ (const GGS__5B_string_5D_ & inSource) :
-AC_GALGAS_root (),
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
@@ -5100,55 +4138,39 @@ void GGS__5B_string_5D__3F_::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_string_5D__3F_::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS__5B_string_5D__3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [string]? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_string_5D__3F_ ("[string]?",
-                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_string_5D__3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_string_5D__3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForRelativesResolution_2E_element::GGS_symbolTableForRelativesResolution_2E_element (void) :
+GGS_symbolTableForRelativesResolution_2D_element::GGS_symbolTableForRelativesResolution_2D_element (void) :
 mProperty_lkey (),
 mProperty_mLabelAddress () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForRelativesResolution_2E_element::GGS_symbolTableForRelativesResolution_2E_element (const GGS_symbolTableForRelativesResolution_2E_element & inSource) :
+GGS_symbolTableForRelativesResolution_2D_element::GGS_symbolTableForRelativesResolution_2D_element (const GGS_symbolTableForRelativesResolution_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mLabelAddress (inSource.mProperty_mLabelAddress) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForRelativesResolution_2E_element & GGS_symbolTableForRelativesResolution_2E_element::operator = (const GGS_symbolTableForRelativesResolution_2E_element & inSource) {
+GGS_symbolTableForRelativesResolution_2D_element & GGS_symbolTableForRelativesResolution_2D_element::operator = (const GGS_symbolTableForRelativesResolution_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mLabelAddress = inSource.mProperty_mLabelAddress ;
   return *this ;
@@ -5156,11 +4178,11 @@ GGS_symbolTableForRelativesResolution_2E_element & GGS_symbolTableForRelativesRe
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_symbolTableForRelativesResolution_2E_element GGS_symbolTableForRelativesResolution_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_symbolTableForRelativesResolution_2D_element GGS_symbolTableForRelativesResolution_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                                  const GGS_u_33__32_ & in_mLabelAddress,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_symbolTableForRelativesResolution_2E_element result ;
+  GGS_symbolTableForRelativesResolution_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mLabelAddress = in_mLabelAddress ;
@@ -5169,12 +4191,12 @@ GGS_symbolTableForRelativesResolution_2E_element GGS_symbolTableForRelativesReso
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForRelativesResolution_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_symbolTableForRelativesResolution_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForRelativesResolution_2E_element::GGS_symbolTableForRelativesResolution_2E_element (const GGS_lstring & inOperand0,
+GGS_symbolTableForRelativesResolution_2D_element::GGS_symbolTableForRelativesResolution_2D_element (const GGS_lstring & inOperand0,
                                                                                                     const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mLabelAddress (inOperand1) {
@@ -5182,74 +4204,56 @@ mProperty_mLabelAddress (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForRelativesResolution_2E_element::isValid (void) const {
+bool GGS_symbolTableForRelativesResolution_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mLabelAddress.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForRelativesResolution_2E_element::drop (void) {
+void GGS_symbolTableForRelativesResolution_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mLabelAddress.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForRelativesResolution_2E_element::description (String & ioString,
-                                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @symbolTableForRelativesResolution.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_symbolTableForRelativesResolution_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mLabelAddress.description (ioString, inIndentation+1) ;
+    s = "@symbolTableForRelativesResolution-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + symbolTableForRelativesResolution.element generic code implementation
+//Optional @symbolTableForRelativesResolution-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForRelativesResolution_2E_element ("symbolTableForRelativesResolution.element",
-                                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForRelativesResolution_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForRelativesResolution_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @symbolTableForRelativesResolution.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_symbolTableForRelativesResolution_2E_element_3F_::GGS_symbolTableForRelativesResolution_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_symbolTableForRelativesResolution_2D_element_3F_::GGS_symbolTableForRelativesResolution_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForRelativesResolution_2E_element_3F_::GGS_symbolTableForRelativesResolution_2E_element_3F_ (const GGS_symbolTableForRelativesResolution_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_symbolTableForRelativesResolution_2D_element_3F_::GGS_symbolTableForRelativesResolution_2D_element_3F_ (const GGS_symbolTableForRelativesResolution_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_symbolTableForRelativesResolution_2E_element_3F_ GGS_symbolTableForRelativesResolution_2E_element_3F_::init_nil (void) {
-  GGS_symbolTableForRelativesResolution_2E_element_3F_ result ;
+GGS_symbolTableForRelativesResolution_2D_element_3F_ GGS_symbolTableForRelativesResolution_2D_element_3F_::init_nil (void) {
+  GGS_symbolTableForRelativesResolution_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForRelativesResolution_2E_element_3F_::isValid (void) const {
+bool GGS_symbolTableForRelativesResolution_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5266,68 +4270,52 @@ bool GGS_symbolTableForRelativesResolution_2E_element_3F_::isValid (void) const 
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_symbolTableForRelativesResolution_2E_element_3F_::isValuated (void) const {
+bool GGS_symbolTableForRelativesResolution_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForRelativesResolution_2E_element_3F_::drop (void) {
+void GGS_symbolTableForRelativesResolution_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_symbolTableForRelativesResolution_2E_element () ;
+  mValue = GGS_symbolTableForRelativesResolution_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_symbolTableForRelativesResolution_2E_element_3F_::description (String & ioString,
-                                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_symbolTableForRelativesResolution_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + symbolTableForRelativesResolution.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_symbolTableForRelativesResolution_2E_element_3F_ ("symbolTableForRelativesResolution.element?",
-                                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_symbolTableForRelativesResolution_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_symbolTableForRelativesResolution_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataAddressMap_2E_element::GGS_pic_31__38__5F_dataAddressMap_2E_element (void) :
+GGS_pic_31__38__5F_dataAddressMap_2D_element::GGS_pic_31__38__5F_dataAddressMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mDataAddress () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataAddressMap_2E_element::GGS_pic_31__38__5F_dataAddressMap_2E_element (const GGS_pic_31__38__5F_dataAddressMap_2E_element & inSource) :
+GGS_pic_31__38__5F_dataAddressMap_2D_element::GGS_pic_31__38__5F_dataAddressMap_2D_element (const GGS_pic_31__38__5F_dataAddressMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mDataAddress (inSource.mProperty_mDataAddress) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataAddressMap_2E_element & GGS_pic_31__38__5F_dataAddressMap_2E_element::operator = (const GGS_pic_31__38__5F_dataAddressMap_2E_element & inSource) {
+GGS_pic_31__38__5F_dataAddressMap_2D_element & GGS_pic_31__38__5F_dataAddressMap_2D_element::operator = (const GGS_pic_31__38__5F_dataAddressMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mDataAddress = inSource.mProperty_mDataAddress ;
   return *this ;
@@ -5335,11 +4323,11 @@ GGS_pic_31__38__5F_dataAddressMap_2E_element & GGS_pic_31__38__5F_dataAddressMap
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataAddressMap_2E_element GGS_pic_31__38__5F_dataAddressMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_pic_31__38__5F_dataAddressMap_2D_element GGS_pic_31__38__5F_dataAddressMap_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                          const GGS_u_33__32_ & in_mDataAddress,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_pic_31__38__5F_dataAddressMap_2E_element result ;
+  GGS_pic_31__38__5F_dataAddressMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mDataAddress = in_mDataAddress ;
@@ -5348,12 +4336,12 @@ GGS_pic_31__38__5F_dataAddressMap_2E_element GGS_pic_31__38__5F_dataAddressMap_2
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataAddressMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_pic_31__38__5F_dataAddressMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataAddressMap_2E_element::GGS_pic_31__38__5F_dataAddressMap_2E_element (const GGS_lstring & inOperand0,
+GGS_pic_31__38__5F_dataAddressMap_2D_element::GGS_pic_31__38__5F_dataAddressMap_2D_element (const GGS_lstring & inOperand0,
                                                                                             const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mDataAddress (inOperand1) {
@@ -5361,74 +4349,56 @@ mProperty_mDataAddress (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38__5F_dataAddressMap_2E_element::isValid (void) const {
+bool GGS_pic_31__38__5F_dataAddressMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mDataAddress.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataAddressMap_2E_element::drop (void) {
+void GGS_pic_31__38__5F_dataAddressMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mDataAddress.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataAddressMap_2E_element::description (String & ioString,
-                                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @pic18_dataAddressMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_pic_31__38__5F_dataAddressMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mDataAddress.description (ioString, inIndentation+1) ;
+    s = "@pic18_dataAddressMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + pic18_dataAddressMap.element generic code implementation
+//Optional @pic18_dataAddressMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38__5F_dataAddressMap_2E_element ("pic18_dataAddressMap.element",
-                                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_pic_31__38__5F_dataAddressMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_pic_31__38__5F_dataAddressMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @pic18_dataAddressMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_::GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_ (const GGS_pic_31__38__5F_dataAddressMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_::GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_ (const GGS_pic_31__38__5F_dataAddressMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_ GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::init_nil (void) {
-  GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_ result ;
+GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_ GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_::init_nil (void) {
+  GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::isValid (void) const {
+bool GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5445,54 +4415,38 @@ bool GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::isValuated (void) const {
+bool GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::drop (void) {
+void GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_pic_31__38__5F_dataAddressMap_2E_element () ;
+  mValue = GGS_pic_31__38__5F_dataAddressMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::description (String & ioString,
-                                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_pic_31__38__5F_dataAddressMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + pic18_dataAddressMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38__5F_dataAddressMap_2E_element_3F_ ("pic18_dataAddressMap.element?",
-                                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_pic_31__38__5F_dataAddressMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_pic_31__38__5F_dataAddressMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_generatedCodeMap_2E_element::GGS_generatedCodeMap_2E_element (void) :
+GGS_generatedCodeMap_2D_element::GGS_generatedCodeMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mCode (),
 mProperty_mInstruction () {
@@ -5500,7 +4454,7 @@ mProperty_mInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_generatedCodeMap_2E_element::GGS_generatedCodeMap_2E_element (const GGS_generatedCodeMap_2E_element & inSource) :
+GGS_generatedCodeMap_2D_element::GGS_generatedCodeMap_2D_element (const GGS_generatedCodeMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mCode (inSource.mProperty_mCode),
 mProperty_mInstruction (inSource.mProperty_mInstruction) {
@@ -5508,7 +4462,7 @@ mProperty_mInstruction (inSource.mProperty_mInstruction) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_generatedCodeMap_2E_element & GGS_generatedCodeMap_2E_element::operator = (const GGS_generatedCodeMap_2E_element & inSource) {
+GGS_generatedCodeMap_2D_element & GGS_generatedCodeMap_2D_element::operator = (const GGS_generatedCodeMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mCode = inSource.mProperty_mCode ;
   mProperty_mInstruction = inSource.mProperty_mInstruction ;
@@ -5517,12 +4471,12 @@ GGS_generatedCodeMap_2E_element & GGS_generatedCodeMap_2E_element::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_generatedCodeMap_2E_element GGS_generatedCodeMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_generatedCodeMap_2D_element GGS_generatedCodeMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                    const GGS__5B_code_5D_ & in_mCode,
                                                                                    const GGS_ipic_31__38_SequentialInstruction & in_mInstruction,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_generatedCodeMap_2E_element result ;
+  GGS_generatedCodeMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mCode = in_mCode ;
@@ -5532,12 +4486,12 @@ GGS_generatedCodeMap_2E_element GGS_generatedCodeMap_2E_element::init_21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_generatedCodeMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_generatedCodeMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_generatedCodeMap_2E_element::GGS_generatedCodeMap_2E_element (const GGS_lstring & inOperand0,
+GGS_generatedCodeMap_2D_element::GGS_generatedCodeMap_2D_element (const GGS_lstring & inOperand0,
                                                                   const GGS__5B_code_5D_ & inOperand1,
                                                                   const GGS_ipic_31__38_SequentialInstruction & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -5547,13 +4501,13 @@ mProperty_mInstruction (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_generatedCodeMap_2E_element::isValid (void) const {
+bool GGS_generatedCodeMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mCode.isValid () && mProperty_mInstruction.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_generatedCodeMap_2E_element::drop (void) {
+void GGS_generatedCodeMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mCode.drop () ;
   mProperty_mInstruction.drop () ;
@@ -5561,63 +4515,43 @@ void GGS_generatedCodeMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_generatedCodeMap_2E_element::description (String & ioString,
-                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @generatedCodeMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_generatedCodeMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mCode.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInstruction.description (ioString, inIndentation+1) ;
+    s = "@generatedCodeMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + generatedCodeMap.element generic code implementation
+//Optional @generatedCodeMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_generatedCodeMap_2E_element ("generatedCodeMap.element",
-                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_generatedCodeMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_generatedCodeMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @generatedCodeMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_generatedCodeMap_2E_element_3F_::GGS_generatedCodeMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_generatedCodeMap_2D_element_3F_::GGS_generatedCodeMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_generatedCodeMap_2E_element_3F_::GGS_generatedCodeMap_2E_element_3F_ (const GGS_generatedCodeMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_generatedCodeMap_2D_element_3F_::GGS_generatedCodeMap_2D_element_3F_ (const GGS_generatedCodeMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_generatedCodeMap_2E_element_3F_ GGS_generatedCodeMap_2E_element_3F_::init_nil (void) {
-  GGS_generatedCodeMap_2E_element_3F_ result ;
+GGS_generatedCodeMap_2D_element_3F_ GGS_generatedCodeMap_2D_element_3F_::init_nil (void) {
+  GGS_generatedCodeMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_generatedCodeMap_2E_element_3F_::isValid (void) const {
+bool GGS_generatedCodeMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5634,54 +4568,38 @@ bool GGS_generatedCodeMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_generatedCodeMap_2E_element_3F_::isValuated (void) const {
+bool GGS_generatedCodeMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_generatedCodeMap_2E_element_3F_::drop (void) {
+void GGS_generatedCodeMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_generatedCodeMap_2E_element () ;
+  mValue = GGS_generatedCodeMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_generatedCodeMap_2E_element_3F_::description (String & ioString,
-                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_generatedCodeMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + generatedCodeMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_generatedCodeMap_2E_element_3F_ ("generatedCodeMap.element?",
-                                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_generatedCodeMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_generatedCodeMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInstructionBlockMap_2E_element::GGS_blockInstructionBlockMap_2E_element (void) :
+GGS_blockInstructionBlockMap_2D_element::GGS_blockInstructionBlockMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mInstructionList (),
 mProperty_mBlockTerminaisonForBlockInstruction (),
@@ -5690,7 +4608,7 @@ mProperty_mEndOfBlock () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInstructionBlockMap_2E_element::GGS_blockInstructionBlockMap_2E_element (const GGS_blockInstructionBlockMap_2E_element & inSource) :
+GGS_blockInstructionBlockMap_2D_element::GGS_blockInstructionBlockMap_2D_element (const GGS_blockInstructionBlockMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mInstructionList (inSource.mProperty_mInstructionList),
 mProperty_mBlockTerminaisonForBlockInstruction (inSource.mProperty_mBlockTerminaisonForBlockInstruction),
@@ -5699,7 +4617,7 @@ mProperty_mEndOfBlock (inSource.mProperty_mEndOfBlock) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInstructionBlockMap_2E_element & GGS_blockInstructionBlockMap_2E_element::operator = (const GGS_blockInstructionBlockMap_2E_element & inSource) {
+GGS_blockInstructionBlockMap_2D_element & GGS_blockInstructionBlockMap_2D_element::operator = (const GGS_blockInstructionBlockMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mInstructionList = inSource.mProperty_mInstructionList ;
   mProperty_mBlockTerminaisonForBlockInstruction = inSource.mProperty_mBlockTerminaisonForBlockInstruction ;
@@ -5709,13 +4627,13 @@ GGS_blockInstructionBlockMap_2E_element & GGS_blockInstructionBlockMap_2E_elemen
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_blockInstructionBlockMap_2E_element GGS_blockInstructionBlockMap_2E_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_blockInstructionBlockMap_2D_element GGS_blockInstructionBlockMap_2D_element::init_21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                        const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
                                                                                                        const GGS_abstractBlockTerminationForBlockInstruction & in_mBlockTerminaisonForBlockInstruction,
                                                                                                        const GGS_location & in_mEndOfBlock,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_blockInstructionBlockMap_2E_element result ;
+  GGS_blockInstructionBlockMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mInstructionList = in_mInstructionList ;
@@ -5726,12 +4644,12 @@ GGS_blockInstructionBlockMap_2E_element GGS_blockInstructionBlockMap_2E_element:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInstructionBlockMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_blockInstructionBlockMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInstructionBlockMap_2E_element::GGS_blockInstructionBlockMap_2E_element (const GGS_lstring & inOperand0,
+GGS_blockInstructionBlockMap_2D_element::GGS_blockInstructionBlockMap_2D_element (const GGS_lstring & inOperand0,
                                                                                   const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inOperand1,
                                                                                   const GGS_abstractBlockTerminationForBlockInstruction & inOperand2,
                                                                                   const GGS_location & inOperand3) :
@@ -5743,13 +4661,13 @@ mProperty_mEndOfBlock (inOperand3) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockInstructionBlockMap_2E_element::isValid (void) const {
+bool GGS_blockInstructionBlockMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mInstructionList.isValid () && mProperty_mBlockTerminaisonForBlockInstruction.isValid () && mProperty_mEndOfBlock.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInstructionBlockMap_2E_element::drop (void) {
+void GGS_blockInstructionBlockMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mInstructionList.drop () ;
   mProperty_mBlockTerminaisonForBlockInstruction.drop () ;
@@ -5758,65 +4676,43 @@ void GGS_blockInstructionBlockMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInstructionBlockMap_2E_element::description (String & ioString,
-                                                           const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @blockInstructionBlockMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_blockInstructionBlockMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mBlockTerminaisonForBlockInstruction.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mEndOfBlock.description (ioString, inIndentation+1) ;
+    s = "@blockInstructionBlockMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + blockInstructionBlockMap.element generic code implementation
+//Optional @blockInstructionBlockMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInstructionBlockMap_2E_element ("blockInstructionBlockMap.element",
-                                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_blockInstructionBlockMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_blockInstructionBlockMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @blockInstructionBlockMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_blockInstructionBlockMap_2E_element_3F_::GGS_blockInstructionBlockMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_blockInstructionBlockMap_2D_element_3F_::GGS_blockInstructionBlockMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInstructionBlockMap_2E_element_3F_::GGS_blockInstructionBlockMap_2E_element_3F_ (const GGS_blockInstructionBlockMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_blockInstructionBlockMap_2D_element_3F_::GGS_blockInstructionBlockMap_2D_element_3F_ (const GGS_blockInstructionBlockMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInstructionBlockMap_2E_element_3F_ GGS_blockInstructionBlockMap_2E_element_3F_::init_nil (void) {
-  GGS_blockInstructionBlockMap_2E_element_3F_ result ;
+GGS_blockInstructionBlockMap_2D_element_3F_ GGS_blockInstructionBlockMap_2D_element_3F_::init_nil (void) {
+  GGS_blockInstructionBlockMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockInstructionBlockMap_2E_element_3F_::isValid (void) const {
+bool GGS_blockInstructionBlockMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -5833,54 +4729,38 @@ bool GGS_blockInstructionBlockMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockInstructionBlockMap_2E_element_3F_::isValuated (void) const {
+bool GGS_blockInstructionBlockMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInstructionBlockMap_2E_element_3F_::drop (void) {
+void GGS_blockInstructionBlockMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_blockInstructionBlockMap_2E_element () ;
+  mValue = GGS_blockInstructionBlockMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInstructionBlockMap_2E_element_3F_::description (String & ioString,
-                                                               const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_blockInstructionBlockMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + blockInstructionBlockMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInstructionBlockMap_2E_element_3F_ ("blockInstructionBlockMap.element?",
-                                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_blockInstructionBlockMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_blockInstructionBlockMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInitialBankSelectionMap_2E_element::GGS_blockInitialBankSelectionMap_2E_element (void) :
+GGS_blockInitialBankSelectionMap_2D_element::GGS_blockInitialBankSelectionMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mInitialBankSelection (),
 mProperty_mSourceBlock () {
@@ -5888,7 +4768,7 @@ mProperty_mSourceBlock () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInitialBankSelectionMap_2E_element::GGS_blockInitialBankSelectionMap_2E_element (const GGS_blockInitialBankSelectionMap_2E_element & inSource) :
+GGS_blockInitialBankSelectionMap_2D_element::GGS_blockInitialBankSelectionMap_2D_element (const GGS_blockInitialBankSelectionMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mInitialBankSelection (inSource.mProperty_mInitialBankSelection),
 mProperty_mSourceBlock (inSource.mProperty_mSourceBlock) {
@@ -5896,7 +4776,7 @@ mProperty_mSourceBlock (inSource.mProperty_mSourceBlock) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInitialBankSelectionMap_2E_element & GGS_blockInitialBankSelectionMap_2E_element::operator = (const GGS_blockInitialBankSelectionMap_2E_element & inSource) {
+GGS_blockInitialBankSelectionMap_2D_element & GGS_blockInitialBankSelectionMap_2D_element::operator = (const GGS_blockInitialBankSelectionMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mInitialBankSelection = inSource.mProperty_mInitialBankSelection ;
   mProperty_mSourceBlock = inSource.mProperty_mSourceBlock ;
@@ -5905,12 +4785,12 @@ GGS_blockInitialBankSelectionMap_2E_element & GGS_blockInitialBankSelectionMap_2
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_blockInitialBankSelectionMap_2E_element GGS_blockInitialBankSelectionMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_blockInitialBankSelectionMap_2D_element GGS_blockInitialBankSelectionMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                            const GGS_u_33__32_ & in_mInitialBankSelection,
                                                                                                            const GGS_string & in_mSourceBlock,
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_blockInitialBankSelectionMap_2E_element result ;
+  GGS_blockInitialBankSelectionMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mInitialBankSelection = in_mInitialBankSelection ;
@@ -5920,12 +4800,12 @@ GGS_blockInitialBankSelectionMap_2E_element GGS_blockInitialBankSelectionMap_2E_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInitialBankSelectionMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_blockInitialBankSelectionMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInitialBankSelectionMap_2E_element::GGS_blockInitialBankSelectionMap_2E_element (const GGS_lstring & inOperand0,
+GGS_blockInitialBankSelectionMap_2D_element::GGS_blockInitialBankSelectionMap_2D_element (const GGS_lstring & inOperand0,
                                                                                           const GGS_u_33__32_ & inOperand1,
                                                                                           const GGS_string & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -5935,13 +4815,13 @@ mProperty_mSourceBlock (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockInitialBankSelectionMap_2E_element::isValid (void) const {
+bool GGS_blockInitialBankSelectionMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mInitialBankSelection.isValid () && mProperty_mSourceBlock.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInitialBankSelectionMap_2E_element::drop (void) {
+void GGS_blockInitialBankSelectionMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mInitialBankSelection.drop () ;
   mProperty_mSourceBlock.drop () ;
@@ -5949,63 +4829,43 @@ void GGS_blockInitialBankSelectionMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInitialBankSelectionMap_2E_element::description (String & ioString,
-                                                               const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @blockInitialBankSelectionMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_blockInitialBankSelectionMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInitialBankSelection.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mSourceBlock.description (ioString, inIndentation+1) ;
+    s = "@blockInitialBankSelectionMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + blockInitialBankSelectionMap.element generic code implementation
+//Optional @blockInitialBankSelectionMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInitialBankSelectionMap_2E_element ("blockInitialBankSelectionMap.element",
-                                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_blockInitialBankSelectionMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_blockInitialBankSelectionMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @blockInitialBankSelectionMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_blockInitialBankSelectionMap_2E_element_3F_::GGS_blockInitialBankSelectionMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_blockInitialBankSelectionMap_2D_element_3F_::GGS_blockInitialBankSelectionMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInitialBankSelectionMap_2E_element_3F_::GGS_blockInitialBankSelectionMap_2E_element_3F_ (const GGS_blockInitialBankSelectionMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_blockInitialBankSelectionMap_2D_element_3F_::GGS_blockInitialBankSelectionMap_2D_element_3F_ (const GGS_blockInitialBankSelectionMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_blockInitialBankSelectionMap_2E_element_3F_ GGS_blockInitialBankSelectionMap_2E_element_3F_::init_nil (void) {
-  GGS_blockInitialBankSelectionMap_2E_element_3F_ result ;
+GGS_blockInitialBankSelectionMap_2D_element_3F_ GGS_blockInitialBankSelectionMap_2D_element_3F_::init_nil (void) {
+  GGS_blockInitialBankSelectionMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockInitialBankSelectionMap_2E_element_3F_::isValid (void) const {
+bool GGS_blockInitialBankSelectionMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6022,68 +4882,52 @@ bool GGS_blockInitialBankSelectionMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_blockInitialBankSelectionMap_2E_element_3F_::isValuated (void) const {
+bool GGS_blockInitialBankSelectionMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInitialBankSelectionMap_2E_element_3F_::drop (void) {
+void GGS_blockInitialBankSelectionMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_blockInitialBankSelectionMap_2E_element () ;
+  mValue = GGS_blockInitialBankSelectionMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_blockInitialBankSelectionMap_2E_element_3F_::description (String & ioString,
-                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_blockInitialBankSelectionMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + blockInitialBankSelectionMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_blockInitialBankSelectionMap_2E_element_3F_ ("blockInitialBankSelectionMap.element?",
-                                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_blockInitialBankSelectionMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_blockInitialBankSelectionMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2E_element::GGS_neededConversionForClusterOrder_2E_element (void) :
+GGS_neededConversionForClusterOrder_2D_element::GGS_neededConversionForClusterOrder_2D_element (void) :
 mProperty_lkey (),
 mProperty_mConversions () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2E_element::GGS_neededConversionForClusterOrder_2E_element (const GGS_neededConversionForClusterOrder_2E_element & inSource) :
+GGS_neededConversionForClusterOrder_2D_element::GGS_neededConversionForClusterOrder_2D_element (const GGS_neededConversionForClusterOrder_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mConversions (inSource.mProperty_mConversions) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2E_element & GGS_neededConversionForClusterOrder_2E_element::operator = (const GGS_neededConversionForClusterOrder_2E_element & inSource) {
+GGS_neededConversionForClusterOrder_2D_element & GGS_neededConversionForClusterOrder_2D_element::operator = (const GGS_neededConversionForClusterOrder_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mConversions = inSource.mProperty_mConversions ;
   return *this ;
@@ -6091,11 +4935,11 @@ GGS_neededConversionForClusterOrder_2E_element & GGS_neededConversionForClusterO
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2E_element GGS_neededConversionForClusterOrder_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_neededConversionForClusterOrder_2D_element GGS_neededConversionForClusterOrder_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                              const GGS_u_33__32_ & in_mConversions,
                                                                                                              Compiler * inCompiler
                                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_neededConversionForClusterOrder_2E_element result ;
+  GGS_neededConversionForClusterOrder_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mConversions = in_mConversions ;
@@ -6104,12 +4948,12 @@ GGS_neededConversionForClusterOrder_2E_element GGS_neededConversionForClusterOrd
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_neededConversionForClusterOrder_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2E_element::GGS_neededConversionForClusterOrder_2E_element (const GGS_lstring & inOperand0,
+GGS_neededConversionForClusterOrder_2D_element::GGS_neededConversionForClusterOrder_2D_element (const GGS_lstring & inOperand0,
                                                                                                 const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mConversions (inOperand1) {
@@ -6117,74 +4961,56 @@ mProperty_mConversions (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_neededConversionForClusterOrder_2E_element::isValid (void) const {
+bool GGS_neededConversionForClusterOrder_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mConversions.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder_2E_element::drop (void) {
+void GGS_neededConversionForClusterOrder_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mConversions.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder_2E_element::description (String & ioString,
-                                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @neededConversionForClusterOrder.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_neededConversionForClusterOrder_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mConversions.description (ioString, inIndentation+1) ;
+    s = "@neededConversionForClusterOrder-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + neededConversionForClusterOrder.element generic code implementation
+//Optional @neededConversionForClusterOrder-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_neededConversionForClusterOrder_2E_element ("neededConversionForClusterOrder.element",
-                                                                                               nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_neededConversionForClusterOrder_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_neededConversionForClusterOrder_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @neededConversionForClusterOrder.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_neededConversionForClusterOrder_2E_element_3F_::GGS_neededConversionForClusterOrder_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_neededConversionForClusterOrder_2D_element_3F_::GGS_neededConversionForClusterOrder_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2E_element_3F_::GGS_neededConversionForClusterOrder_2E_element_3F_ (const GGS_neededConversionForClusterOrder_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_neededConversionForClusterOrder_2D_element_3F_::GGS_neededConversionForClusterOrder_2D_element_3F_ (const GGS_neededConversionForClusterOrder_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2E_element_3F_ GGS_neededConversionForClusterOrder_2E_element_3F_::init_nil (void) {
-  GGS_neededConversionForClusterOrder_2E_element_3F_ result ;
+GGS_neededConversionForClusterOrder_2D_element_3F_ GGS_neededConversionForClusterOrder_2D_element_3F_::init_nil (void) {
+  GGS_neededConversionForClusterOrder_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_neededConversionForClusterOrder_2E_element_3F_::isValid (void) const {
+bool GGS_neededConversionForClusterOrder_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6201,68 +5027,52 @@ bool GGS_neededConversionForClusterOrder_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_neededConversionForClusterOrder_2E_element_3F_::isValuated (void) const {
+bool GGS_neededConversionForClusterOrder_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder_2E_element_3F_::drop (void) {
+void GGS_neededConversionForClusterOrder_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_neededConversionForClusterOrder_2E_element () ;
+  mValue = GGS_neededConversionForClusterOrder_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder_2E_element_3F_::description (String & ioString,
-                                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_neededConversionForClusterOrder_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + neededConversionForClusterOrder.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_neededConversionForClusterOrder_2E_element_3F_ ("neededConversionForClusterOrder.element?",
-                                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_neededConversionForClusterOrder_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_neededConversionForClusterOrder_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2E_element::GGS_bootloaderReservedRAMmap_2E_element (void) :
+GGS_bootloaderReservedRAMmap_2D_element::GGS_bootloaderReservedRAMmap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mReservedSize () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2E_element::GGS_bootloaderReservedRAMmap_2E_element (const GGS_bootloaderReservedRAMmap_2E_element & inSource) :
+GGS_bootloaderReservedRAMmap_2D_element::GGS_bootloaderReservedRAMmap_2D_element (const GGS_bootloaderReservedRAMmap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mReservedSize (inSource.mProperty_mReservedSize) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2E_element & GGS_bootloaderReservedRAMmap_2E_element::operator = (const GGS_bootloaderReservedRAMmap_2E_element & inSource) {
+GGS_bootloaderReservedRAMmap_2D_element & GGS_bootloaderReservedRAMmap_2D_element::operator = (const GGS_bootloaderReservedRAMmap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mReservedSize = inSource.mProperty_mReservedSize ;
   return *this ;
@@ -6270,11 +5080,11 @@ GGS_bootloaderReservedRAMmap_2E_element & GGS_bootloaderReservedRAMmap_2E_elemen
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2E_element GGS_bootloaderReservedRAMmap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_bootloaderReservedRAMmap_2D_element GGS_bootloaderReservedRAMmap_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                                const GGS_lu_33__32_ & in_mReservedSize,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bootloaderReservedRAMmap_2E_element result ;
+  GGS_bootloaderReservedRAMmap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mReservedSize = in_mReservedSize ;
@@ -6283,12 +5093,12 @@ GGS_bootloaderReservedRAMmap_2E_element GGS_bootloaderReservedRAMmap_2E_element:
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_bootloaderReservedRAMmap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2E_element::GGS_bootloaderReservedRAMmap_2E_element (const GGS_lstring & inOperand0,
+GGS_bootloaderReservedRAMmap_2D_element::GGS_bootloaderReservedRAMmap_2D_element (const GGS_lstring & inOperand0,
                                                                                   const GGS_lu_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mReservedSize (inOperand1) {
@@ -6296,74 +5106,56 @@ mProperty_mReservedSize (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bootloaderReservedRAMmap_2E_element::isValid (void) const {
+bool GGS_bootloaderReservedRAMmap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mReservedSize.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap_2E_element::drop (void) {
+void GGS_bootloaderReservedRAMmap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mReservedSize.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap_2E_element::description (String & ioString,
-                                                           const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @bootloaderReservedRAMmap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_bootloaderReservedRAMmap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mReservedSize.description (ioString, inIndentation+1) ;
+    s = "@bootloaderReservedRAMmap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + bootloaderReservedRAMmap.element generic code implementation
+//Optional @bootloaderReservedRAMmap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bootloaderReservedRAMmap_2E_element ("bootloaderReservedRAMmap.element",
-                                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bootloaderReservedRAMmap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bootloaderReservedRAMmap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @bootloaderReservedRAMmap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_bootloaderReservedRAMmap_2E_element_3F_::GGS_bootloaderReservedRAMmap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_bootloaderReservedRAMmap_2D_element_3F_::GGS_bootloaderReservedRAMmap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2E_element_3F_::GGS_bootloaderReservedRAMmap_2E_element_3F_ (const GGS_bootloaderReservedRAMmap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_bootloaderReservedRAMmap_2D_element_3F_::GGS_bootloaderReservedRAMmap_2D_element_3F_ (const GGS_bootloaderReservedRAMmap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2E_element_3F_ GGS_bootloaderReservedRAMmap_2E_element_3F_::init_nil (void) {
-  GGS_bootloaderReservedRAMmap_2E_element_3F_ result ;
+GGS_bootloaderReservedRAMmap_2D_element_3F_ GGS_bootloaderReservedRAMmap_2D_element_3F_::init_nil (void) {
+  GGS_bootloaderReservedRAMmap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bootloaderReservedRAMmap_2E_element_3F_::isValid (void) const {
+bool GGS_bootloaderReservedRAMmap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6380,54 +5172,38 @@ bool GGS_bootloaderReservedRAMmap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_bootloaderReservedRAMmap_2E_element_3F_::isValuated (void) const {
+bool GGS_bootloaderReservedRAMmap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap_2E_element_3F_::drop (void) {
+void GGS_bootloaderReservedRAMmap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_bootloaderReservedRAMmap_2E_element () ;
+  mValue = GGS_bootloaderReservedRAMmap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap_2E_element_3F_::description (String & ioString,
-                                                               const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_bootloaderReservedRAMmap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + bootloaderReservedRAMmap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_bootloaderReservedRAMmap_2E_element_3F_ ("bootloaderReservedRAMmap.element?",
-                                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_bootloaderReservedRAMmap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_bootloaderReservedRAMmap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2E_element::GGS_pic_31__38_MacroMap_2E_element (void) :
+GGS_pic_31__38_MacroMap_2D_element::GGS_pic_31__38_MacroMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mConstantNameList (),
 mProperty_mInstructionList () {
@@ -6435,7 +5211,7 @@ mProperty_mInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2E_element::GGS_pic_31__38_MacroMap_2E_element (const GGS_pic_31__38_MacroMap_2E_element & inSource) :
+GGS_pic_31__38_MacroMap_2D_element::GGS_pic_31__38_MacroMap_2D_element (const GGS_pic_31__38_MacroMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mConstantNameList (inSource.mProperty_mConstantNameList),
 mProperty_mInstructionList (inSource.mProperty_mInstructionList) {
@@ -6443,7 +5219,7 @@ mProperty_mInstructionList (inSource.mProperty_mInstructionList) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2E_element & GGS_pic_31__38_MacroMap_2E_element::operator = (const GGS_pic_31__38_MacroMap_2E_element & inSource) {
+GGS_pic_31__38_MacroMap_2D_element & GGS_pic_31__38_MacroMap_2D_element::operator = (const GGS_pic_31__38_MacroMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mConstantNameList = inSource.mProperty_mConstantNameList ;
   mProperty_mInstructionList = inSource.mProperty_mInstructionList ;
@@ -6452,12 +5228,12 @@ GGS_pic_31__38_MacroMap_2E_element & GGS_pic_31__38_MacroMap_2E_element::operato
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2E_element GGS_pic_31__38_MacroMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_pic_31__38_MacroMap_2D_element GGS_pic_31__38_MacroMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                                          const GGS__5B_lstring_5D_ & in_mConstantNameList,
                                                                                          const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_pic_31__38_MacroMap_2E_element result ;
+  GGS_pic_31__38_MacroMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mConstantNameList = in_mConstantNameList ;
@@ -6467,12 +5243,12 @@ GGS_pic_31__38_MacroMap_2E_element GGS_pic_31__38_MacroMap_2E_element::init_21__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_pic_31__38_MacroMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2E_element::GGS_pic_31__38_MacroMap_2E_element (const GGS_lstring & inOperand0,
+GGS_pic_31__38_MacroMap_2D_element::GGS_pic_31__38_MacroMap_2D_element (const GGS_lstring & inOperand0,
                                                                         const GGS__5B_lstring_5D_ & inOperand1,
                                                                         const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -6482,13 +5258,13 @@ mProperty_mInstructionList (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38_MacroMap_2E_element::isValid (void) const {
+bool GGS_pic_31__38_MacroMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mConstantNameList.isValid () && mProperty_mInstructionList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap_2E_element::drop (void) {
+void GGS_pic_31__38_MacroMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mConstantNameList.drop () ;
   mProperty_mInstructionList.drop () ;
@@ -6496,63 +5272,43 @@ void GGS_pic_31__38_MacroMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap_2E_element::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @pic18MacroMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_pic_31__38_MacroMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mConstantNameList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
+    s = "@pic18MacroMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + pic18MacroMap.element generic code implementation
+//Optional @pic18MacroMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_MacroMap_2E_element ("pic18MacroMap.element",
-                                                                                   nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_pic_31__38_MacroMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_pic_31__38_MacroMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @pic18MacroMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_pic_31__38_MacroMap_2E_element_3F_::GGS_pic_31__38_MacroMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_pic_31__38_MacroMap_2D_element_3F_::GGS_pic_31__38_MacroMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2E_element_3F_::GGS_pic_31__38_MacroMap_2E_element_3F_ (const GGS_pic_31__38_MacroMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_pic_31__38_MacroMap_2D_element_3F_::GGS_pic_31__38_MacroMap_2D_element_3F_ (const GGS_pic_31__38_MacroMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2E_element_3F_ GGS_pic_31__38_MacroMap_2E_element_3F_::init_nil (void) {
-  GGS_pic_31__38_MacroMap_2E_element_3F_ result ;
+GGS_pic_31__38_MacroMap_2D_element_3F_ GGS_pic_31__38_MacroMap_2D_element_3F_::init_nil (void) {
+  GGS_pic_31__38_MacroMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38_MacroMap_2E_element_3F_::isValid (void) const {
+bool GGS_pic_31__38_MacroMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6569,54 +5325,38 @@ bool GGS_pic_31__38_MacroMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_pic_31__38_MacroMap_2E_element_3F_::isValuated (void) const {
+bool GGS_pic_31__38_MacroMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap_2E_element_3F_::drop (void) {
+void GGS_pic_31__38_MacroMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_pic_31__38_MacroMap_2E_element () ;
+  mValue = GGS_pic_31__38_MacroMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap_2E_element_3F_::description (String & ioString,
-                                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_pic_31__38_MacroMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + pic18MacroMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_pic_31__38_MacroMap_2E_element_3F_ ("pic18MacroMap.element?",
-                                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_pic_31__38_MacroMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_pic_31__38_MacroMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2E_element::GGS_declaredRoutineMap_2E_element (void) :
+GGS_declaredRoutineMap_2D_element::GGS_declaredRoutineMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mRequiredBank (),
 mProperty_mReturnedBank (),
@@ -6627,7 +5367,7 @@ mProperty_mInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2E_element::GGS_declaredRoutineMap_2E_element (const GGS_declaredRoutineMap_2E_element & inSource) :
+GGS_declaredRoutineMap_2D_element::GGS_declaredRoutineMap_2D_element (const GGS_declaredRoutineMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mRequiredBank (inSource.mProperty_mRequiredBank),
 mProperty_mReturnedBank (inSource.mProperty_mReturnedBank),
@@ -6638,7 +5378,7 @@ mProperty_mInstructionList (inSource.mProperty_mInstructionList) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2E_element & GGS_declaredRoutineMap_2E_element::operator = (const GGS_declaredRoutineMap_2E_element & inSource) {
+GGS_declaredRoutineMap_2D_element & GGS_declaredRoutineMap_2D_element::operator = (const GGS_declaredRoutineMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mRequiredBank = inSource.mProperty_mRequiredBank ;
   mProperty_mReturnedBank = inSource.mProperty_mReturnedBank ;
@@ -6650,7 +5390,7 @@ GGS_declaredRoutineMap_2E_element & GGS_declaredRoutineMap_2E_element::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2E_element GGS_declaredRoutineMap_2E_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_declaredRoutineMap_2D_element GGS_declaredRoutineMap_2D_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                    const GGS_lu_33__32_ & in_mRequiredBank,
                                                                                                    const GGS_lu_33__32_ & in_mReturnedBank,
                                                                                                    const GGS_bool & in_mPreservesBank,
@@ -6658,7 +5398,7 @@ GGS_declaredRoutineMap_2E_element GGS_declaredRoutineMap_2E_element::init_21__21
                                                                                                    const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_declaredRoutineMap_2E_element result ;
+  GGS_declaredRoutineMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mRequiredBank = in_mRequiredBank ;
@@ -6671,12 +5411,12 @@ GGS_declaredRoutineMap_2E_element GGS_declaredRoutineMap_2E_element::init_21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_declaredRoutineMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2E_element::GGS_declaredRoutineMap_2E_element (const GGS_lstring & inOperand0,
+GGS_declaredRoutineMap_2D_element::GGS_declaredRoutineMap_2D_element (const GGS_lstring & inOperand0,
                                                                       const GGS_lu_33__32_ & inOperand1,
                                                                       const GGS_lu_33__32_ & inOperand2,
                                                                       const GGS_bool & inOperand3,
@@ -6692,13 +5432,13 @@ mProperty_mInstructionList (inOperand5) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_declaredRoutineMap_2E_element::isValid (void) const {
+bool GGS_declaredRoutineMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mRequiredBank.isValid () && mProperty_mReturnedBank.isValid () && mProperty_mPreservesBank.isValid () && mProperty_mIsNoReturn.isValid () && mProperty_mInstructionList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap_2E_element::drop (void) {
+void GGS_declaredRoutineMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mRequiredBank.drop () ;
   mProperty_mReturnedBank.drop () ;
@@ -6709,69 +5449,43 @@ void GGS_declaredRoutineMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap_2E_element::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @declaredRoutineMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_declaredRoutineMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mRequiredBank.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mReturnedBank.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mPreservesBank.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIsNoReturn.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
+    s = "@declaredRoutineMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + declaredRoutineMap.element generic code implementation
+//Optional @declaredRoutineMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_declaredRoutineMap_2E_element ("declaredRoutineMap.element",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_declaredRoutineMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_declaredRoutineMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @declaredRoutineMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_declaredRoutineMap_2E_element_3F_::GGS_declaredRoutineMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_declaredRoutineMap_2D_element_3F_::GGS_declaredRoutineMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2E_element_3F_::GGS_declaredRoutineMap_2E_element_3F_ (const GGS_declaredRoutineMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_declaredRoutineMap_2D_element_3F_::GGS_declaredRoutineMap_2D_element_3F_ (const GGS_declaredRoutineMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2E_element_3F_ GGS_declaredRoutineMap_2E_element_3F_::init_nil (void) {
-  GGS_declaredRoutineMap_2E_element_3F_ result ;
+GGS_declaredRoutineMap_2D_element_3F_ GGS_declaredRoutineMap_2D_element_3F_::init_nil (void) {
+  GGS_declaredRoutineMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_declaredRoutineMap_2E_element_3F_::isValid (void) const {
+bool GGS_declaredRoutineMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -6788,49 +5502,33 @@ bool GGS_declaredRoutineMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_declaredRoutineMap_2E_element_3F_::isValuated (void) const {
+bool GGS_declaredRoutineMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap_2E_element_3F_::drop (void) {
+void GGS_declaredRoutineMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_declaredRoutineMap_2E_element () ;
+  mValue = GGS_declaredRoutineMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap_2E_element_3F_::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_declaredRoutineMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + declaredRoutineMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_declaredRoutineMap_2E_element_3F_ ("declaredRoutineMap.element?",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_declaredRoutineMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_declaredRoutineMap_2E_element_3F_ ;
+  return result ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -6935,7 +5633,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       repeatFlag_5 = false ;
     }
   }
-  GGS_ramBankTable var_ramBankTable_1540 = GGS_ramBankTable::init (inCompiler COMMA_HERE) ;
+  GGS_ramBankTable var_ramBankTable_1540 = GGS_ramBankTable::init (HERE) ;
   bool repeatFlag_6 = true ;
   while (repeatFlag_6) {
     if (select_piccoloDevice_5F_syntax_3 (inCompiler) == 2) {
@@ -6948,7 +5646,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_to COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 67)) ;
       GGS_lu_33__32_ var_ramEnd_1718 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 68)) ;
-      GGS__5B_u_33__32__5D_ var_mirrorOffsetList_1734 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_HERE) ;
+      GGS__5B_u_33__32__5D_ var_mirrorOffsetList_1734 = GGS__5B_u_33__32__5D_::init (HERE) ;
       switch (select_piccoloDevice_5F_syntax_4 (inCompiler)) {
       case 1: {
       } break ;
@@ -6977,7 +5675,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       repeatFlag_6 = false ;
     }
   }
-  GGS_registerTable var_registerTable_2166 = GGS_registerTable::init (inCompiler COMMA_HERE) ;
+  GGS_registerTable var_registerTable_2166 = GGS_registerTable::init (HERE) ;
   bool repeatFlag_8 = true ;
   while (repeatFlag_8) {
     if (select_piccoloDevice_5F_syntax_6 (inCompiler) == 2) {
@@ -6985,7 +5683,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       GGS_lstring var_registerName_2263 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 93)) ;
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_at COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 94)) ;
-      GGS__5B_u_33__32__5D_ var_registerAddressList_2294 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_HERE) ;
+      GGS__5B_u_33__32__5D_ var_registerAddressList_2294 = GGS__5B_u_33__32__5D_::init (HERE) ;
       bool repeatFlag_9 = true ;
       while (repeatFlag_9) {
         GGS_lu_33__32_ var_registerAddress_2364 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
@@ -6999,7 +5697,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       }
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken__3C_ COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 102)) ;
       GGS_u_33__32_ var_sliceIndex_2480 = GGS_u_33__32_ (uint32_t (8U)) ;
-      GGS_bitSliceTable var_bitSliceTable_2503 = GGS_bitSliceTable::init (inCompiler COMMA_HERE) ;
+      GGS_bitSliceTable var_bitSliceTable_2503 = GGS_bitSliceTable::init (HERE) ;
       GGS_string var_bitDefinitionString_2552 = GGS_string (" <") ;
       bool repeatFlag_10 = true ;
       while (repeatFlag_10) {
@@ -7089,7 +5787,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       repeatFlag_8 = false ;
     }
   }
-  GGS_configRegisterMap var_configRegisterMap_4157 = GGS_configRegisterMap::init (inCompiler COMMA_HERE) ;
+  GGS_configRegisterMap var_configRegisterMap_4157 = GGS_configRegisterMap::init (HERE) ;
   bool repeatFlag_18 = true ;
   while (repeatFlag_18) {
     if (select_piccoloDevice_5F_syntax_12 (inCompiler) == 2) {
@@ -7102,7 +5800,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_width COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 159)) ;
       GGS_lu_33__32_ var_configRegisterWidth_4383 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 160)) ;
-      GGS__5B_illegalMask_5D_ var_illegalMaskList_4412 = GGS__5B_illegalMask_5D_::init (inCompiler COMMA_HERE) ;
+      GGS__5B_illegalMask_5D_ var_illegalMaskList_4412 = GGS__5B_illegalMask_5D_::init (HERE) ;
       bool repeatFlag_19 = true ;
       while (repeatFlag_19) {
         if (select_piccoloDevice_5F_syntax_13 (inCompiler) == 2) {
@@ -7121,8 +5819,8 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
         }
       }
       inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 172)) ;
-      GGS_configRegisterMaskMap var_configRegisterMaskMap_4758 = GGS_configRegisterMaskMap::init (inCompiler COMMA_HERE) ;
-      GGS_stringset var_settingNameSet_4815 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+      GGS_configRegisterMaskMap var_configRegisterMaskMap_4758 = GGS_configRegisterMaskMap::init (HERE) ;
+      GGS_stringset var_settingNameSet_4815 = GGS_stringset::init (HERE) ;
       bool repeatFlag_20 = true ;
       while (repeatFlag_20) {
         if (select_piccoloDevice_5F_syntax_14 (inCompiler) == 2) {
@@ -7143,7 +5841,7 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
           inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_description COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 184)) ;
           GGS_lstring var_maskDescriptionString_5194 = inCompiler->synthetizedAttribute_tokenString () ;
           inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_string COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 185)) ;
-          GGS_fieldSettingMap var_fieldSettingMap_5227 = GGS_fieldSettingMap::init (inCompiler COMMA_HERE) ;
+          GGS_fieldSettingMap var_fieldSettingMap_5227 = GGS_fieldSettingMap::init (HERE) ;
           bool repeatFlag_23 = true ;
           while (repeatFlag_23) {
             inCompiler->acceptTerminal (Lexique_piccoloDevice_5F_lexique::kToken_setting COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 188)) ;
@@ -7218,15 +5916,15 @@ void cParser_piccoloDevice_5F_syntax::rule_piccoloDevice_5F_syntax_start_5F_symb
       bool bool_26 = GGS_bool (ComparisonKind::equal, var_sharedBankName_6334.objectCompare (GGS_string::makeEmptyString ())).isValidAndTrue () ;
       if (enumerator_6442.hasCurrentObject () && bool_26) {
         while (enumerator_6442.hasCurrentObject () && bool_26) {
-          GGS_u_33__32_ var_bankAccessibility_6501 = GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)).left_shift_operation (enumerator_6442.current (HERE).readProperty_mFirstFreeAddress ().right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)) ;
+          GGS_u_33__32_ var_bankAccessibility_6501 = GGS_bigint::bigintFromU64 (1UL).left_shift_operation (enumerator_6442.current (HERE).readProperty_mFirstFreeAddress ().right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 220)) ;
           UpEnumerator__5B_u_33__32__5D_ enumerator_6570 (enumerator_6442.current (HERE).readProperty_mMirrorOffsetList ()) ;
           while (enumerator_6570.hasCurrentObject ()) {
-            var_bankAccessibility_6501 = var_bankAccessibility_6501.operator_or (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)).left_shift_operation (enumerator_6442.current (HERE).readProperty_mFirstFreeAddress ().add_operation (enumerator_6570.current (HERE), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)).right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)) COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)) ;
+            var_bankAccessibility_6501 = var_bankAccessibility_6501.operator_or (GGS_bigint::bigintFromU64 (1UL).left_shift_operation (enumerator_6442.current (HERE).readProperty_mFirstFreeAddress ().add_operation (enumerator_6570.current (HERE), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)).right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)) COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 222)) ;
             enumerator_6570.gotoNextObject () ;
           }
           GalgasBool test_27 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_27) {
-            test_27 = GGS_bool (ComparisonKind::equal, GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 224)).left_shift_operation (var_bankCount_1326.readProperty_u_33__32_ (), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 224)).objectCompare (var_bankAccessibility_6501.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 224)).getter_bigint (SOURCE_FILE ("piccoloDevice_syntax.galgas4", 224)))).boolEnum () ;
+            test_27 = GGS_bool (ComparisonKind::equal, GGS_bigint::bigintFromU64 (1UL).left_shift_operation (var_bankCount_1326.readProperty_u_33__32_ (), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 224)).objectCompare (var_bankAccessibility_6501.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("piccoloDevice_syntax.galgas4", 224)).getter_bigint (SOURCE_FILE ("piccoloDevice_syntax.galgas4", 224)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_27) {
               var_sharedBankName_6334 = enumerator_6442.current (HERE).readProperty_lkey ().readProperty_string () ;
             }
@@ -7562,52 +6260,10 @@ mProperty_mEndOfOffsetExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_registerExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_registerExpression ;
-}
-
-void cPtr_registerExpression::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@registerExpression:") ;
-  mProperty_mRegisterName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mOffset.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mEndOfOffsetExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_registerExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_registerExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_registerExpression (mProperty_mRegisterName, mProperty_mOffset, mProperty_mEndOfOffsetExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_registerExpression::printNonNullClassInstanceProperties (void) const {
-    AbstractStrongPtrClass::printNonNullClassInstanceProperties () ;
-    mProperty_mRegisterName.printNonNullClassInstanceProperties ("mRegisterName") ;
-    mProperty_mOffset.printNonNullClassInstanceProperties ("mOffset") ;
-    mProperty_mEndOfOffsetExpression.printNonNullClassInstanceProperties ("mEndOfOffsetExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + registerExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_registerExpression ("registerExpression",
-                                                                       nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_registerExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_registerExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7718,46 +6374,10 @@ mProperty_mRegister () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_immediatRegister::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_immediatRegister ;
-}
-
-void cPtr_immediatRegister::description (String & ioString,
-                                         const int32_t inIndentation) const {
-  ioString.appendCString ("[@immediatRegister:") ;
-  mProperty_mRegister.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_immediatRegister::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_immediatRegister::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_immediatRegister (mProperty_mRegister, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_immediatRegister::printNonNullClassInstanceProperties (void) const {
-    cPtr_immediatExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mRegister.printNonNullClassInstanceProperties ("mRegister") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + immediatRegister generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_immediatRegister ("immediatRegister",
-                                                                     & kTypeDescriptor_GALGAS_immediatExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_immediatRegister::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_immediatRegister ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7816,72 +6436,72 @@ GGS_u_33__32_ extensionGetter_basecode (const GGS_midrange_5F_instruction_5F_FD_
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::invalid:
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_ADDWF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_addwf:
     {
       result = GGS_u_33__32_ (uint32_t (1792U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_ANDWF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_andwf:
     {
       result = GGS_u_33__32_ (uint32_t (1280U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_COMF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_comf:
     {
       result = GGS_u_33__32_ (uint32_t (2304U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_DECF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decf:
     {
       result = GGS_u_33__32_ (uint32_t (768U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_DECFSZ:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decfsz:
     {
       result = GGS_u_33__32_ (uint32_t (2816U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_INCF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incf:
     {
       result = GGS_u_33__32_ (uint32_t (2560U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_INCFSZ:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incfsz:
     {
       result = GGS_u_33__32_ (uint32_t (3840U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_IORWF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_iorwf:
     {
       result = GGS_u_33__32_ (uint32_t (1024U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_MOVF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_movf:
     {
       result = GGS_u_33__32_ (uint32_t (2048U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_RLF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rlf:
     {
       result = GGS_u_33__32_ (uint32_t (3328U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_RRF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rrf:
     {
       result = GGS_u_33__32_ (uint32_t (3072U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_SUBWF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_subwf:
     {
       result = GGS_u_33__32_ (uint32_t (512U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_SWAPF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_swapf:
     {
       result = GGS_u_33__32_ (uint32_t (3584U)) ;
     }
     break ;
-  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_XORWF:
+  case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_xorwf:
     {
       result = GGS_u_33__32_ (uint32_t (1536U)) ;
     }
@@ -7905,12 +6525,12 @@ GGS_u_33__32_ extensionGetter_baseCode (const GGS_midrange_5F_F_5F_instruction_5
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::invalid:
     break ;
-  case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_CLRF:
+  case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_clrf:
     {
       result = GGS_u_33__32_ (uint32_t (384U)) ;
     }
     break ;
-  case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_MOVWF:
+  case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_movwf:
     {
       result = GGS_u_33__32_ (uint32_t (128U)) ;
     }
@@ -7934,12 +6554,12 @@ GGS_u_33__32_ extensionGetter_baseCode (const GGS_midrange_5F_bit_5F_oriented_5F
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::invalid:
     break ;
-  case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::enum_BCF:
+  case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::enum_bcf:
     {
       result = GGS_u_33__32_ (uint32_t (4096U)) ;
     }
     break ;
-  case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::enum_BSF:
+  case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::enum_bsf:
     {
       result = GGS_u_33__32_ (uint32_t (5120U)) ;
     }
@@ -7963,37 +6583,37 @@ GGS_u_33__32_ extensionGetter_baseCode (const GGS_midrange_5F_literal_5F_instruc
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::invalid:
     break ;
-  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_ADDLW:
+  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_addlw:
     {
       result = GGS_u_33__32_ (uint32_t (15872U)) ;
     }
     break ;
-  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_ANDLW:
+  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_andlw:
     {
       result = GGS_u_33__32_ (uint32_t (14592U)) ;
     }
     break ;
-  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_IORLW:
+  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_iorlw:
     {
       result = GGS_u_33__32_ (uint32_t (14336U)) ;
     }
     break ;
-  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_MOVLW:
+  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_movlw:
     {
       result = GGS_u_33__32_ (uint32_t (12288U)) ;
     }
     break ;
-  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_RETLW:
+  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_retlw:
     {
       result = GGS_u_33__32_ (uint32_t (13312U)) ;
     }
     break ;
-  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_SUBLW:
+  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_sublw:
     {
       result = GGS_u_33__32_ (uint32_t (15360U)) ;
     }
     break ;
-  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_XORLW:
+  case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_xorlw:
     {
       result = GGS_u_33__32_ (uint32_t (14848U)) ;
     }
@@ -8049,10 +6669,10 @@ void cPtr_registerExpression::method_resolveMidrangeAccess (const GGS_u_33__32_ 
       inCompiler->emitSemanticError (temp_7.readProperty_mEndOfOffsetExpression (), GGS_string ("maximum index value is ").add_operation (var_size_994.subtract_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 38)).getter_string (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 38)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 38)), fixItArray8  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 38)) ;
     }
   }
-  GGS__5B_u_33__32__5D_ var_acceptableBanks_1299 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_u_33__32__5D_ var_acceptableBanks_1299 = GGS__5B_u_33__32__5D_::init (HERE) ;
   UpEnumerator__5B_u_33__32__5D_ enumerator_1337 (var_registerAddressList_959) ;
   while (enumerator_1337.hasCurrentObject ()) {
-    var_acceptableBanks_1299.plusPlusAssignOperation (enumerator_1337.current (HERE).right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 43)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 43))  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 43)) ;
+    var_acceptableBanks_1299.plusPlusAssignOperation (enumerator_1337.current (HERE).right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 43))  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 43)) ;
     enumerator_1337.gotoNextObject () ;
   }
   GGS_u_33__32_ var_registerAddress_1414 = GGS_u_33__32_ (uint32_t (0U)) ;
@@ -8062,30 +6682,23 @@ void cPtr_registerExpression::method_resolveMidrangeAccess (const GGS_u_33__32_ 
     if (GalgasBool::boolTrue == test_9) {
       GGS_u_33__32_ var_bank_1550 = GGS_u_33__32_ (uint32_t (0U)) ;
       GGS_bool var_ok_1573 = GGS_bool (true) ;
-      if (constinArgument_inTotalBankCount.isValid ()) {
-        uint32_t variant_1587 = constinArgument_inTotalBankCount.u32 () ;
-        bool loop_1587 = true ;
-        while (loop_1587) {
-          loop_1587 = GGS_bool (ComparisonKind::lowerThan, var_bank_1550.objectCompare (constinArgument_inTotalBankCount)).operator_and (var_ok_1573 COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 51)).isValid () ;
+      bool loop_1587 = true ;
+      while (loop_1587) {
+        GalgasBool test_10 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_10) {
+          test_10 = GGS_bool (ComparisonKind::lowerThan, var_bank_1550.objectCompare (constinArgument_inTotalBankCount)).operator_and (var_ok_1573 COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 51)).boolEnum () ;
+          loop_1587 = test_10 == GalgasBool::boolTrue ;
           if (loop_1587) {
-            loop_1587 = GGS_bool (ComparisonKind::lowerThan, var_bank_1550.objectCompare (constinArgument_inTotalBankCount)).operator_and (var_ok_1573 COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 51)).boolValue () ;
-          }
-          if (loop_1587 && (0 == variant_1587)) {
-            loop_1587 = false ;
-            inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 51)) ;
-          }
-          if (loop_1587) {
-            variant_1587 -= 1 ;
             var_ok_1573 = GGS_bool (false) ;
-            UpEnumerator__5B_u_33__32__5D_ enumerator_1683 (var_registerAddressList_959) ;
-            bool bool_10 = var_ok_1573.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 53)).isValidAndTrue () ;
-            if (enumerator_1683.hasCurrentObject () && bool_10) {
-              while (enumerator_1683.hasCurrentObject () && bool_10) {
-                var_ok_1573 = GGS_bool (ComparisonKind::greaterOrEqual, enumerator_1683.current (HERE).objectCompare (var_bank_1550.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)))).operator_and (GGS_bool (ComparisonKind::lowerThan, enumerator_1683.current (HERE).objectCompare (var_bank_1550.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)).add_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)))) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)) ;
-                var_registerAddress_1414 = enumerator_1683.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 55)) ;
-                enumerator_1683.gotoNextObject () ;
-                if (enumerator_1683.hasCurrentObject ()) {
-                  bool_10 = var_ok_1573.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 53)).isValidAndTrue () ;
+            UpEnumerator__5B_u_33__32__5D_ enumerator_1664 (var_registerAddressList_959) ;
+            bool bool_11 = var_ok_1573.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 53)).isValidAndTrue () ;
+            if (enumerator_1664.hasCurrentObject () && bool_11) {
+              while (enumerator_1664.hasCurrentObject () && bool_11) {
+                var_ok_1573 = GGS_bool (ComparisonKind::greaterOrEqual, enumerator_1664.current (HERE).objectCompare (var_bank_1550.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)))).operator_and (GGS_bool (ComparisonKind::lowerThan, enumerator_1664.current (HERE).objectCompare (var_bank_1550.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)).add_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)))) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 54)) ;
+                var_registerAddress_1414 = enumerator_1664.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 55)) ;
+                enumerator_1664.gotoNextObject () ;
+                if (enumerator_1664.hasCurrentObject ()) {
+                  bool_11 = var_ok_1573.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 53)).isValidAndTrue () ;
                 }
               }
             }
@@ -8093,58 +6706,58 @@ void cPtr_registerExpression::method_resolveMidrangeAccess (const GGS_u_33__32_ 
           }
         }
       }
-      GalgasBool test_11 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_11) {
-        test_11 = var_ok_1573.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 59)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_11) {
-          GGS_string var_acceptableBankMessage_1885 = GGS_string::makeEmptyString () ;
-          UpEnumerator__5B_u_33__32__5D_ enumerator_1928 (var_registerAddressList_959) ;
-          while (enumerator_1928.hasCurrentObject ()) {
-            var_acceptableBankMessage_1885.plusAssignOperation(enumerator_1928.current (HERE).right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 62)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 62)).getter_string (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 62)), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 62)) ;
-            enumerator_1928.gotoNextObject () ;
-            if (enumerator_1928.hasCurrentObject ()) {
-              var_acceptableBankMessage_1885.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 63)) ;
+      GalgasBool test_12 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_12) {
+        test_12 = var_ok_1573.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 59)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_12) {
+          GGS_string var_acceptableBankMessage_1866 = GGS_string::makeEmptyString () ;
+          UpEnumerator__5B_u_33__32__5D_ enumerator_1909 (var_registerAddressList_959) ;
+          while (enumerator_1909.hasCurrentObject ()) {
+            var_acceptableBankMessage_1866.plusAssignOperation(enumerator_1909.current (HERE).right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 62)).getter_string (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 62)), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 62)) ;
+            enumerator_1909.gotoNextObject () ;
+            if (enumerator_1909.hasCurrentObject ()) {
+              var_acceptableBankMessage_1866.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 63)) ;
             }
           }
-          const GGS_registerExpression temp_12 = this ;
           const GGS_registerExpression temp_13 = this ;
-          GenericArray <FixItDescription> fixItArray14 ;
-          inCompiler->emitSemanticError (temp_12.readProperty_mRegisterName ().readProperty_location (), GGS_string ("as no bank is currently known, the '").add_operation (temp_13.readProperty_mRegisterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)).add_operation (GGS_string ("' register accessible from bank "), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)).add_operation (var_acceptableBankMessage_1885, inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)).add_operation (GGS_string (", but should be able to be accessed from any bank setting"), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)), fixItArray14  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)) ;
+          const GGS_registerExpression temp_14 = this ;
+          GenericArray <FixItDescription> fixItArray15 ;
+          inCompiler->emitSemanticError (temp_13.readProperty_mRegisterName ().readProperty_location (), GGS_string ("as no bank is currently known, the '").add_operation (temp_14.readProperty_mRegisterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)).add_operation (GGS_string ("' register accessible from bank "), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)).add_operation (var_acceptableBankMessage_1866, inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)).add_operation (GGS_string (", but should be able to be accessed from any bank setting"), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)), fixItArray15  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 65)) ;
         }
       }
     }
   }
   if (GalgasBool::boolFalse == test_9) {
-    GGS_bool var_found_2295 = GGS_bool (false) ;
-    UpEnumerator__5B_u_33__32__5D_ enumerator_2322 (var_registerAddressList_959) ;
-    bool bool_15 = var_found_2295.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 69)).isValidAndTrue () ;
-    if (enumerator_2322.hasCurrentObject () && bool_15) {
-      while (enumerator_2322.hasCurrentObject () && bool_15) {
-        var_found_2295 = GGS_bool (ComparisonKind::greaterOrEqual, enumerator_2322.current (HERE).objectCompare (constinArgument_inCurrentBank.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)))).operator_and (GGS_bool (ComparisonKind::lowerThan, enumerator_2322.current (HERE).objectCompare (constinArgument_inCurrentBank.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)).add_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)))) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)) ;
-        var_registerAddress_1414 = enumerator_2322.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 71)) ;
-        enumerator_2322.gotoNextObject () ;
-        if (enumerator_2322.hasCurrentObject ()) {
-          bool_15 = var_found_2295.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 69)).isValidAndTrue () ;
+    GGS_bool var_found_2276 = GGS_bool (false) ;
+    UpEnumerator__5B_u_33__32__5D_ enumerator_2303 (var_registerAddressList_959) ;
+    bool bool_16 = var_found_2276.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 69)).isValidAndTrue () ;
+    if (enumerator_2303.hasCurrentObject () && bool_16) {
+      while (enumerator_2303.hasCurrentObject () && bool_16) {
+        var_found_2276 = GGS_bool (ComparisonKind::greaterOrEqual, enumerator_2303.current (HERE).objectCompare (constinArgument_inCurrentBank.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)))).operator_and (GGS_bool (ComparisonKind::lowerThan, enumerator_2303.current (HERE).objectCompare (constinArgument_inCurrentBank.multiply_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)).add_operation (GGS_u_33__32_ (uint32_t (128U)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)))) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 70)) ;
+        var_registerAddress_1414 = enumerator_2303.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 71)) ;
+        enumerator_2303.gotoNextObject () ;
+        if (enumerator_2303.hasCurrentObject ()) {
+          bool_16 = var_found_2276.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 69)).isValidAndTrue () ;
         }
       }
     }
-    GalgasBool test_16 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_16) {
-      test_16 = var_found_2295.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 73)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_16) {
-        GGS_string var_acceptableBankMessage_2521 = GGS_string::makeEmptyString () ;
-        UpEnumerator__5B_u_33__32__5D_ enumerator_2563 (var_registerAddressList_959) ;
-        while (enumerator_2563.hasCurrentObject ()) {
-          var_acceptableBankMessage_2521.plusAssignOperation(enumerator_2563.current (HERE).right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 76)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 76)).getter_string (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 76)), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 76)) ;
-          enumerator_2563.gotoNextObject () ;
-          if (enumerator_2563.hasCurrentObject ()) {
-            var_acceptableBankMessage_2521.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 77)) ;
+    GalgasBool test_17 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_17) {
+      test_17 = var_found_2276.operator_not (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 73)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_17) {
+        GGS_string var_acceptableBankMessage_2502 = GGS_string::makeEmptyString () ;
+        UpEnumerator__5B_u_33__32__5D_ enumerator_2544 (var_registerAddressList_959) ;
+        while (enumerator_2544.hasCurrentObject ()) {
+          var_acceptableBankMessage_2502.plusAssignOperation(enumerator_2544.current (HERE).right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 76)).getter_string (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 76)), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 76)) ;
+          enumerator_2544.gotoNextObject () ;
+          if (enumerator_2544.hasCurrentObject ()) {
+            var_acceptableBankMessage_2502.plusAssignOperation(GGS_string (", "), inCompiler  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 77)) ;
           }
         }
-        const GGS_registerExpression temp_17 = this ;
         const GGS_registerExpression temp_18 = this ;
-        GenericArray <FixItDescription> fixItArray19 ;
-        inCompiler->emitSemanticError (temp_17.readProperty_mRegisterName ().readProperty_location (), GGS_string ("the '").add_operation (temp_18.readProperty_mRegisterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (GGS_string ("' register cannot be accessed from bank "), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (constinArgument_inCurrentBank.getter_string (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (GGS_string (" (valid bank setting: "), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (var_acceptableBankMessage_2521, inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)), fixItArray19  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)) ;
+        const GGS_registerExpression temp_19 = this ;
+        GenericArray <FixItDescription> fixItArray20 ;
+        inCompiler->emitSemanticError (temp_18.readProperty_mRegisterName ().readProperty_location (), GGS_string ("the '").add_operation (temp_19.readProperty_mRegisterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (GGS_string ("' register cannot be accessed from bank "), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (constinArgument_inCurrentBank.getter_string (SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (GGS_string (" (valid bank setting: "), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (var_acceptableBankMessage_2502, inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)), fixItArray20  COMMA_SOURCE_FILE ("midrange_intermediate_classes.galgas4", 79)) ;
       }
     }
   }
@@ -8242,32 +6855,14 @@ void GGS_midrange_5F_part::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_midrange_5F_part::description (String & ioString,
-                                        const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @midrange_part:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_midrange_5F_part::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mCondition.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mEndOfPartLocation.description (ioString, inIndentation+1) ;
+    s = "@midrange_part" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_part generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_part ("midrange_part",
-                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_part::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_part ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8381,51 +6976,10 @@ mProperty_mWarningOnUselessBanksel () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_instruction_5F_banksel_5F_register::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel_5F_register ;
-}
-
-void cPtr_midrange_5F_instruction_5F_banksel_5F_register::description (String & ioString,
-                                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_instruction_banksel_register:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegister.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mWarningOnUselessBanksel.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_instruction_5F_banksel_5F_register::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_banksel_5F_register::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_instruction_5F_banksel_5F_register (mProperty_mInstructionLocation, mProperty_mRegister, mProperty_mWarningOnUselessBanksel, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_instruction_5F_banksel_5F_register::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mRegister.printNonNullClassInstanceProperties ("mRegister") ;
-    mProperty_mWarningOnUselessBanksel.printNonNullClassInstanceProperties ("mWarningOnUselessBanksel") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_instruction_banksel_register generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel_5F_register ("midrange_instruction_banksel_register",
-                                                                                                   & kTypeDescriptor_GALGAS_midrange_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_instruction_5F_banksel_5F_register::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_banksel_5F_register ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8558,54 +7112,10 @@ mProperty_mEndOfSaveBankInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_instruction_5F_savebank::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_savebank ;
-}
-
-void cPtr_midrange_5F_instruction_5F_savebank::description (String & ioString,
-                                                            const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_instruction_savebank:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegister.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstructionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mEndOfSaveBankInstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_instruction_5F_savebank::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_savebank::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_instruction_5F_savebank (mProperty_mInstructionLocation, mProperty_mRegister, mProperty_mInstructionList, mProperty_mEndOfSaveBankInstruction, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_instruction_5F_savebank::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mRegister.printNonNullClassInstanceProperties ("mRegister") ;
-    mProperty_mInstructionList.printNonNullClassInstanceProperties ("mInstructionList") ;
-    mProperty_mEndOfSaveBankInstruction.printNonNullClassInstanceProperties ("mEndOfSaveBankInstruction") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_instruction_savebank generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_savebank ("midrange_instruction_savebank",
-                                                                                        & kTypeDescriptor_GALGAS_midrange_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_instruction_5F_savebank::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_savebank ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8738,54 +7248,10 @@ mProperty_m_5F_W_5F_isDestination () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_instruction_5F_FD::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FD ;
-}
-
-void cPtr_midrange_5F_instruction_5F_FD::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_instruction_FD:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstruction_5F_FD_5F_base_5F_code.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_instruction_5F_FD::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_FD::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_instruction_5F_FD (mProperty_mInstructionLocation, mProperty_mInstruction_5F_FD_5F_base_5F_code, mProperty_mRegisterExpression, mProperty_m_5F_W_5F_isDestination, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_instruction_5F_FD::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mInstruction_5F_FD_5F_base_5F_code.printNonNullClassInstanceProperties ("mInstruction_FD_base_code") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_instruction_FD generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FD ("midrange_instruction_FD",
-                                                                                  & kTypeDescriptor_GALGAS_midrange_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_instruction_5F_FD::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FD ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8899,51 +7365,10 @@ mProperty_mRegisterExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_instruction_5F_F::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_F ;
-}
-
-void cPtr_midrange_5F_instruction_5F_F::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_instruction_F:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFAinstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_instruction_5F_F::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_F::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_instruction_5F_F (mProperty_mInstructionLocation, mProperty_mFAinstruction, mProperty_mRegisterExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_instruction_5F_F::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mFAinstruction.printNonNullClassInstanceProperties ("mFAinstruction") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_instruction_F generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_F ("midrange_instruction_F",
-                                                                                 & kTypeDescriptor_GALGAS_midrange_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_instruction_5F_F::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_F ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9076,54 +7501,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_instruction_5F_FB::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FB ;
-}
-
-void cPtr_midrange_5F_instruction_5F_FB::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_instruction_FB:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitOrientedOp.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitNumber.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_instruction_5F_FB::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_FB::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_instruction_5F_FB (mProperty_mInstructionLocation, mProperty_mBitOrientedOp, mProperty_mRegisterExpression, mProperty_mBitNumber, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_instruction_5F_FB::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mBitOrientedOp.printNonNullClassInstanceProperties ("mBitOrientedOp") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mBitNumber.printNonNullClassInstanceProperties ("mBitNumber") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_instruction_FB generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FB ("midrange_instruction_FB",
-                                                                                  & kTypeDescriptor_GALGAS_midrange_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_instruction_5F_FB::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_FB ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9261,56 +7642,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_instruction_5F_IF_5F_BitTest::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_BitTest ;
-}
-
-void cPtr_midrange_5F_instruction_5F_IF_5F_BitTest::description (String & ioString,
-                                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_instruction_IF_BitTest:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mSkipIfSet.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitNumber.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_instruction_5F_IF_5F_BitTest::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_IF_5F_BitTest::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_instruction_5F_IF_5F_BitTest (mProperty_mInstructionLocation, mProperty_mInstruction, mProperty_mSkipIfSet, mProperty_mRegisterExpression, mProperty_mBitNumber, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_instruction_5F_IF_5F_BitTest::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON::printNonNullClassInstanceProperties () ;
-    mProperty_mSkipIfSet.printNonNullClassInstanceProperties ("mSkipIfSet") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mBitNumber.printNonNullClassInstanceProperties ("mBitNumber") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_instruction_IF_BitTest generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_BitTest ("midrange_instruction_IF_BitTest",
-                                                                                             & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_instruction_5F_IF_5F_BitTest::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_BitTest ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9514,56 +7849,10 @@ mProperty_m_5F_W_5F_isDestination () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_instruction_5F_IF_5F_IncDec::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_IncDec ;
-}
-
-void cPtr_midrange_5F_instruction_5F_IF_5F_IncDec::description (String & ioString,
-                                                                const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_instruction_IF_IncDec:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mIncrement.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_instruction_5F_IF_5F_IncDec::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_IF_5F_IncDec::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_instruction_5F_IF_5F_IncDec (mProperty_mInstructionLocation, mProperty_mInstruction, mProperty_mIncrement, mProperty_mRegisterExpression, mProperty_m_5F_W_5F_isDestination, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_instruction_5F_IF_5F_IncDec::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON::printNonNullClassInstanceProperties () ;
-    mProperty_mIncrement.printNonNullClassInstanceProperties ("mIncrement") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_instruction_IF_IncDec generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_IncDec ("midrange_instruction_IF_IncDec",
-                                                                                            & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_instruction_5F_IF_5F_IncDec::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_instruction_5F_IF_5F_IncDec ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9736,55 +8025,10 @@ mProperty_mBranchIfZero () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_incDecRegisterInCondition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_incDecRegisterInCondition ;
-}
-
-void cPtr_midrange_5F_incDecRegisterInCondition::description (String & ioString,
-                                                              const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_incDecRegisterInCondition:") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mIncrement.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBranchIfZero.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_incDecRegisterInCondition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_incDecRegisterInCondition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_incDecRegisterInCondition (mProperty_mRegisterExpression, mProperty_mIncrement, mProperty_m_5F_W_5F_isDestination, mProperty_mBranchIfZero, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_incDecRegisterInCondition::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_conditionExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mIncrement.printNonNullClassInstanceProperties ("mIncrement") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-    mProperty_mBranchIfZero.printNonNullClassInstanceProperties ("mBranchIfZero") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_incDecRegisterInCondition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_incDecRegisterInCondition ("midrange_incDecRegisterInCondition",
-                                                                                          & kTypeDescriptor_GALGAS_midrange_5F_conditionExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_incDecRegisterInCondition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_incDecRegisterInCondition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9893,49 +8137,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ;
-}
-
-void cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::description (String & ioString,
-                                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@midrange_bitTest_in_structured_if_condition:") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitNumber.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (mProperty_mRegisterExpression, mProperty_mBitNumber, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::printNonNullClassInstanceProperties (void) const {
-    cPtr_midrange_5F_conditionExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mBitNumber.printNonNullClassInstanceProperties ("mBitNumber") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + midrange_bitTest_in_structured_if_condition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ("midrange_bitTest_in_structured_if_condition",
-                                                                                                               & kTypeDescriptor_GALGAS_midrange_5F_conditionExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10082,54 +8287,10 @@ mProperty_m_5F_W_5F_isDestination () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_assembly_5F_instruction_5F_FD::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_assembly_5F_instruction_5F_FD ;
-}
-
-void cPtr_baseline_5F_assembly_5F_instruction_5F_FD::description (String & ioString,
-                                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_assembly_instruction_FD:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterDescription.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_assembly_5F_instruction_5F_FD::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_assembly_5F_instruction_5F_FD::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_assembly_5F_instruction_5F_FD (mProperty_mInstructionLocation, mProperty_mInstruction, mProperty_mRegisterDescription, mProperty_m_5F_W_5F_isDestination, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_assembly_5F_instruction_5F_FD::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_assembly_5F_actualInstruction::printNonNullClassInstanceProperties () ;
-    mProperty_mInstruction.printNonNullClassInstanceProperties ("mInstruction") ;
-    mProperty_mRegisterDescription.printNonNullClassInstanceProperties ("mRegisterDescription") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_assembly_instruction_FD generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_assembly_5F_instruction_5F_FD ("baseline_assembly_instruction_FD",
-                                                                                              & kTypeDescriptor_GALGAS_baseline_5F_assembly_5F_actualInstruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_assembly_5F_instruction_5F_FD::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_assembly_5F_instruction_5F_FD ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10247,48 +8408,10 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_intermediate_5F_GOTO::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_GOTO ;
-}
-
-void cPtr_baseline_5F_intermediate_5F_GOTO::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_intermediate_GOTO:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetLabel.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_intermediate_5F_GOTO::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_intermediate_5F_GOTO::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_intermediate_5F_GOTO (mProperty_mInstructionLocation, mProperty_mTargetLabel, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_intermediate_5F_GOTO::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_intermediate_5F_actualInstruction::printNonNullClassInstanceProperties () ;
-    mProperty_mTargetLabel.printNonNullClassInstanceProperties ("mTargetLabel") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_intermediate_GOTO generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_GOTO ("baseline_intermediate_GOTO",
-                                                                                     & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_actualInstruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_intermediate_5F_GOTO::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_GOTO ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10421,54 +8544,10 @@ mProperty_mTargetPage () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_intermediate_5F_JUMP::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_JUMP ;
-}
-
-void cPtr_baseline_5F_intermediate_5F_JUMP::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_intermediate_JUMP:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetLabel.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mCurrentPage.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetPage.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_intermediate_5F_JUMP::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_intermediate_5F_JUMP::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_intermediate_5F_JUMP (mProperty_mInstructionLocation, mProperty_mTargetLabel, mProperty_mCurrentPage, mProperty_mTargetPage, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_intermediate_5F_JUMP::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_intermediate_5F_actualInstruction::printNonNullClassInstanceProperties () ;
-    mProperty_mTargetLabel.printNonNullClassInstanceProperties ("mTargetLabel") ;
-    mProperty_mCurrentPage.printNonNullClassInstanceProperties ("mCurrentPage") ;
-    mProperty_mTargetPage.printNonNullClassInstanceProperties ("mTargetPage") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_intermediate_JUMP generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_JUMP ("baseline_intermediate_JUMP",
-                                                                                     & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_actualInstruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_intermediate_5F_JUMP::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_JUMP ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10563,48 +8642,10 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_intermediate_5F_CALL::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_CALL ;
-}
-
-void cPtr_baseline_5F_intermediate_5F_CALL::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_intermediate_CALL:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetLabel.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_intermediate_5F_CALL::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_intermediate_5F_CALL::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_intermediate_5F_CALL (mProperty_mInstructionLocation, mProperty_mTargetLabel, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_intermediate_5F_CALL::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_intermediate_5F_actualInstruction::printNonNullClassInstanceProperties () ;
-    mProperty_mTargetLabel.printNonNullClassInstanceProperties ("mTargetLabel") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_intermediate_CALL generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_CALL ("baseline_intermediate_CALL",
-                                                                                     & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_actualInstruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_intermediate_5F_CALL::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_CALL ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10737,54 +8778,10 @@ mProperty_mTargetPage () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_intermediate_5F_JSR::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_JSR ;
-}
-
-void cPtr_baseline_5F_intermediate_5F_JSR::description (String & ioString,
-                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_intermediate_JSR:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetLabel.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mCurrentPage.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetPage.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_intermediate_5F_JSR::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_intermediate_5F_JSR::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_intermediate_5F_JSR (mProperty_mInstructionLocation, mProperty_mTargetLabel, mProperty_mCurrentPage, mProperty_mTargetPage, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_intermediate_5F_JSR::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_intermediate_5F_actualInstruction::printNonNullClassInstanceProperties () ;
-    mProperty_mTargetLabel.printNonNullClassInstanceProperties ("mTargetLabel") ;
-    mProperty_mCurrentPage.printNonNullClassInstanceProperties ("mCurrentPage") ;
-    mProperty_mTargetPage.printNonNullClassInstanceProperties ("mTargetPage") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_intermediate_JSR generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_JSR ("baseline_intermediate_JSR",
-                                                                                    & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_actualInstruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_intermediate_5F_JSR::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_JSR ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10893,49 +8890,10 @@ mProperty_mIsRegular () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE ;
-}
-
-void cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::description (String & ioString,
-                                                                               const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_intermediate_pseudo_BEGIN_ROUTINE:") ;
-  mProperty_mRoutineName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mIsRegular.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE (mProperty_mRoutineName, mProperty_mIsRegular, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_intermediate_5F_pseudo::printNonNullClassInstanceProperties () ;
-    mProperty_mRoutineName.printNonNullClassInstanceProperties ("mRoutineName") ;
-    mProperty_mIsRegular.printNonNullClassInstanceProperties ("mIsRegular") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_intermediate_pseudo_BEGIN_ROUTINE generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE ("baseline_intermediate_pseudo_BEGIN_ROUTINE",
-                                                                                                           & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_pseudo) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11106,60 +9064,10 @@ mProperty_mBranchIfZero () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_incDecRegisterInCondition ;
-}
-
-void cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::description (String & ioString,
-                                                                              const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_intermediate_incDecRegisterInCondition:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterDescription.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetLabel.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mIncrement.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBranchIfZero.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition (mProperty_mInstructionLocation, mProperty_mRegisterDescription, mProperty_mTargetLabel, mProperty_mIncrement, mProperty_m_5F_W_5F_isDestination, mProperty_mBranchIfZero, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_intermediate_5F_actualInstruction::printNonNullClassInstanceProperties () ;
-    mProperty_mRegisterDescription.printNonNullClassInstanceProperties ("mRegisterDescription") ;
-    mProperty_mTargetLabel.printNonNullClassInstanceProperties ("mTargetLabel") ;
-    mProperty_mIncrement.printNonNullClassInstanceProperties ("mIncrement") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-    mProperty_mBranchIfZero.printNonNullClassInstanceProperties ("mBranchIfZero") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_intermediate_incDecRegisterInCondition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_incDecRegisterInCondition ("baseline_intermediate_incDecRegisterInCondition",
-                                                                                                          & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_actualInstruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_intermediate_5F_incDecRegisterInCondition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11308,54 +9216,10 @@ mProperty_m_5F_W_5F_isDestination () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_instruction_5F_FD::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_FD ;
-}
-
-void cPtr_baseline_5F_instruction_5F_FD::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_instruction_FD:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstruction_5F_FD_5F_base_5F_code.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_instruction_5F_FD::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_instruction_5F_FD::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_instruction_5F_FD (mProperty_mInstructionLocation, mProperty_mInstruction_5F_FD_5F_base_5F_code, mProperty_mRegisterExpression, mProperty_m_5F_W_5F_isDestination, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_instruction_5F_FD::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mInstruction_5F_FD_5F_base_5F_code.printNonNullClassInstanceProperties ("mInstruction_FD_base_code") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_instruction_FD generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_FD ("baseline_instruction_FD",
-                                                                                  & kTypeDescriptor_GALGAS_baseline_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_instruction_5F_FD::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_FD ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11469,51 +9333,10 @@ mProperty_mRegisterExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_instruction_5F_F::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_F ;
-}
-
-void cPtr_baseline_5F_instruction_5F_F::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_instruction_F:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mFAinstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_instruction_5F_F::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_instruction_5F_F::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_instruction_5F_F (mProperty_mInstructionLocation, mProperty_mFAinstruction, mProperty_mRegisterExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_instruction_5F_F::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mFAinstruction.printNonNullClassInstanceProperties ("mFAinstruction") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_instruction_F generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_F ("baseline_instruction_F",
-                                                                                 & kTypeDescriptor_GALGAS_baseline_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_instruction_5F_F::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_F ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11646,54 +9469,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_instruction_5F_FB::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_FB ;
-}
-
-void cPtr_baseline_5F_instruction_5F_FB::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_instruction_FB:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitOrientedOp.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitNumber.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_instruction_5F_FB::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_instruction_5F_FB::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_instruction_5F_FB (mProperty_mInstructionLocation, mProperty_mBitOrientedOp, mProperty_mRegisterExpression, mProperty_mBitNumber, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_instruction_5F_FB::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_instruction::printNonNullClassInstanceProperties () ;
-    mProperty_mBitOrientedOp.printNonNullClassInstanceProperties ("mBitOrientedOp") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mBitNumber.printNonNullClassInstanceProperties ("mBitNumber") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_instruction_FB generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_FB ("baseline_instruction_FB",
-                                                                                  & kTypeDescriptor_GALGAS_baseline_5F_instruction) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_instruction_5F_FB::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_FB ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11831,56 +9610,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_instruction_5F_IF_5F_BitTest::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_BitTest ;
-}
-
-void cPtr_baseline_5F_instruction_5F_IF_5F_BitTest::description (String & ioString,
-                                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_instruction_IF_BitTest:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mSkipIfSet.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitNumber.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_instruction_5F_IF_5F_BitTest::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_instruction_5F_IF_5F_BitTest::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_instruction_5F_IF_5F_BitTest (mProperty_mInstructionLocation, mProperty_mInstruction, mProperty_mSkipIfSet, mProperty_mRegisterExpression, mProperty_mBitNumber, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_instruction_5F_IF_5F_BitTest::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON::printNonNullClassInstanceProperties () ;
-    mProperty_mSkipIfSet.printNonNullClassInstanceProperties ("mSkipIfSet") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mBitNumber.printNonNullClassInstanceProperties ("mBitNumber") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_instruction_IF_BitTest generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_BitTest ("baseline_instruction_IF_BitTest",
-                                                                                             & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_instruction_5F_IF_5F_BitTest::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_BitTest ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12084,56 +9817,10 @@ mProperty_m_5F_W_5F_isDestination () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_instruction_5F_IF_5F_IncDec::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_IncDec ;
-}
-
-void cPtr_baseline_5F_instruction_5F_IF_5F_IncDec::description (String & ioString,
-                                                                const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_instruction_IF_IncDec:") ;
-  mProperty_mInstructionLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInstruction.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mIncrement.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_instruction_5F_IF_5F_IncDec::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_instruction_5F_IF_5F_IncDec::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_instruction_5F_IF_5F_IncDec (mProperty_mInstructionLocation, mProperty_mInstruction, mProperty_mIncrement, mProperty_mRegisterExpression, mProperty_m_5F_W_5F_isDestination, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_instruction_5F_IF_5F_IncDec::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON::printNonNullClassInstanceProperties () ;
-    mProperty_mIncrement.printNonNullClassInstanceProperties ("mIncrement") ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_instruction_IF_IncDec generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_IncDec ("baseline_instruction_IF_IncDec",
-                                                                                            & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_instruction_5F_IF_5F_IncDec::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_instruction_5F_IF_5F_IncDec ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12304,55 +9991,10 @@ mProperty_mBranchIfZero () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_incDecRegisterInCondition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_incDecRegisterInCondition ;
-}
-
-void cPtr_baseline_5F_incDecRegisterInCondition::description (String & ioString,
-                                                              const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_incDecRegisterInCondition:") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mIncrement.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_m_5F_W_5F_isDestination.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBranchIfZero.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_incDecRegisterInCondition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_incDecRegisterInCondition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_incDecRegisterInCondition (mProperty_mRegisterExpression, mProperty_mIncrement, mProperty_m_5F_W_5F_isDestination, mProperty_mBranchIfZero, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_incDecRegisterInCondition::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_conditionExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mIncrement.printNonNullClassInstanceProperties ("mIncrement") ;
-    mProperty_m_5F_W_5F_isDestination.printNonNullClassInstanceProperties ("m_W_isDestination") ;
-    mProperty_mBranchIfZero.printNonNullClassInstanceProperties ("mBranchIfZero") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_incDecRegisterInCondition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_incDecRegisterInCondition ("baseline_incDecRegisterInCondition",
-                                                                                          & kTypeDescriptor_GALGAS_baseline_5F_conditionExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_incDecRegisterInCondition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_incDecRegisterInCondition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12461,49 +10103,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ;
-}
-
-void cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::description (String & ioString,
-                                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@baseline_bitTest_in_structured_if_condition:") ;
-  mProperty_mRegisterExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mBitNumber.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition (mProperty_mRegisterExpression, mProperty_mBitNumber, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::printNonNullClassInstanceProperties (void) const {
-    cPtr_baseline_5F_conditionExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mRegisterExpression.printNonNullClassInstanceProperties ("mRegisterExpression") ;
-    mProperty_mBitNumber.printNonNullClassInstanceProperties ("mBitNumber") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + baseline_bitTest_in_structured_if_condition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ("baseline_bitTest_in_structured_if_condition",
-                                                                                                               & kTypeDescriptor_GALGAS_baseline_5F_conditionExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -12624,7 +10227,7 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_instruction
                                                                                               GGS_labelMap & ioArgument_ioLabelMap,
                                                                                               Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outInstructionList.drop () ; // Release 'out' argument
-  outArgument_outInstructionList = GGS__5B_baseline_5F_instruction_5D_::init (inCompiler COMMA_HERE) ;
+  outArgument_outInstructionList = GGS__5B_baseline_5F_instruction_5D_::init (HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     switch (select_baseline_5F_syntax_3 (inCompiler)) {
@@ -12698,7 +10301,7 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_routine_5F_
     break ;
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 106)) ;
-  GGS_labelMap var_labelMap_2498 = GGS_labelMap::init (inCompiler COMMA_HERE) ;
+  GGS_labelMap var_labelMap_2498 = GGS_labelMap::init (HERE) ;
   GGS__5B_baseline_5F_instruction_5D_ var_instructionList_2553 ;
   nt_baseline_5F_instruction_5F_list_ (var_instructionList_2553, var_labelMap_2498, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 111)) ;
@@ -13009,7 +10612,7 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_structured_
     GGS__5B_baseline_5F_instruction_5D_ var_repeatedInstructionList_7530 ;
     nt_baseline_5F_instruction_5F_list_ (var_repeatedInstructionList_7530, ioArgument_ioLabelMap, inCompiler) ;
     GGS_location var_endOfRepeatedInstructionList_7577 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 292)) ;
-    GGS__5B_baseline_5F_part_5D_ var_whilePartList_7631 = GGS__5B_baseline_5F_part_5D_::init (inCompiler COMMA_HERE) ;
+    GGS__5B_baseline_5F_part_5D_ var_whilePartList_7631 = GGS__5B_baseline_5F_part_5D_::init (HERE) ;
     bool repeatFlag_14 = true ;
     while (repeatFlag_14) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_while COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 295)) ;
@@ -13293,7 +10896,7 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_structured_
   GGS__5B_baseline_5F_instruction_5D_ var_elseInstructionList_9392 ;
   switch (select_baseline_5F_syntax_20 (inCompiler)) {
   case 1: {
-    var_elseInstructionList_9392 = GGS__5B_baseline_5F_instruction_5D_::init (inCompiler COMMA_HERE) ;
+    var_elseInstructionList_9392 = GGS__5B_baseline_5F_instruction_5D_::init (HERE) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_elsif COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 349)) ;
@@ -13326,7 +10929,7 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_structured_
     }
     GGS_baseline_5F_instruction var_elsifPartInstruction_9883 ;
     nt_baseline_5F_structured_5F_if_5F_instruction_ (constinArgument_ifLabel, var_elsifPartInstruction_9883, ioArgument_ioLabelMap, inCompiler) ;
-    var_elseInstructionList_9392 = GGS__5B_baseline_5F_instruction_5D_::init (inCompiler COMMA_HERE) ;
+    var_elseInstructionList_9392 = GGS__5B_baseline_5F_instruction_5D_::init (HERE) ;
     var_elseInstructionList_9392.plusPlusAssignOperation (var_elsifPartInstruction_9883  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 362)) ;
   } break ;
   case 3: {
@@ -13417,51 +11020,51 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_simple_5F_i
     switch (select_baseline_5F_syntax_24 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_addwf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 392)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_ADDWF (SOURCE_FILE ("baseline_syntax.galgas4", 393)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_addwf (SOURCE_FILE ("baseline_syntax.galgas4", 393)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_andwf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 395)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_ANDWF (SOURCE_FILE ("baseline_syntax.galgas4", 396)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_andwf (SOURCE_FILE ("baseline_syntax.galgas4", 396)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_comf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 398)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_COMF (SOURCE_FILE ("baseline_syntax.galgas4", 399)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_comf (SOURCE_FILE ("baseline_syntax.galgas4", 399)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_decf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 401)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_DECF (SOURCE_FILE ("baseline_syntax.galgas4", 402)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_decf (SOURCE_FILE ("baseline_syntax.galgas4", 402)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_incf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 404)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_INCF (SOURCE_FILE ("baseline_syntax.galgas4", 405)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_incf (SOURCE_FILE ("baseline_syntax.galgas4", 405)) ;
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_iorwf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 407)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_IORWF (SOURCE_FILE ("baseline_syntax.galgas4", 408)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_iorwf (SOURCE_FILE ("baseline_syntax.galgas4", 408)) ;
     } break ;
     case 7: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 410)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_MOVF (SOURCE_FILE ("baseline_syntax.galgas4", 411)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("baseline_syntax.galgas4", 411)) ;
     } break ;
     case 8: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rlf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 413)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_RLF (SOURCE_FILE ("baseline_syntax.galgas4", 414)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_rlf (SOURCE_FILE ("baseline_syntax.galgas4", 414)) ;
     } break ;
     case 9: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rrf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 416)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_RRF (SOURCE_FILE ("baseline_syntax.galgas4", 417)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_rrf (SOURCE_FILE ("baseline_syntax.galgas4", 417)) ;
     } break ;
     case 10: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_subwf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 419)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_SUBWF (SOURCE_FILE ("baseline_syntax.galgas4", 420)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_subwf (SOURCE_FILE ("baseline_syntax.galgas4", 420)) ;
     } break ;
     case 11: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_swapf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 422)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("baseline_syntax.galgas4", 423)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("baseline_syntax.galgas4", 423)) ;
     } break ;
     case 12: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_xorwf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 425)) ;
-      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_XORWF (SOURCE_FILE ("baseline_syntax.galgas4", 426)) ;
+      var_baseCode_10865 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_xorwf (SOURCE_FILE ("baseline_syntax.galgas4", 426)) ;
     } break ;
     default:
       break ;
@@ -13469,14 +11072,14 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_simple_5F_i
     GGS_location var_instructionLocation_11418 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 428)) ;
     GGS_registerExpression var_registerExpression_11484 ;
     nt_register_5F_parsing_ (var_registerExpression_11484, inCompiler) ;
-    GGS_bool var_W_5F_isDestination_11535 ;
-    nt_optional_5F_w_5F_as_5F_dest_ (var_W_5F_isDestination_11535, inCompiler) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_11418, var_baseCode_10865, var_registerExpression_11484, var_W_5F_isDestination_11535, inCompiler COMMA_HERE) ;
+    GGS_bool var_w_5F_isdestination_11535 ;
+    nt_optional_5F_w_5F_as_5F_dest_ (var_w_5F_isdestination_11535, inCompiler) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_11418, var_baseCode_10865, var_registerExpression_11484, var_w_5F_isdestination_11535, inCompiler COMMA_HERE) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_bool test_1 = GGS_bool (ComparisonKind::equal, var_baseCode_10865.objectCompare (GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_MOVF (SOURCE_FILE ("baseline_syntax.galgas4", 438)))) ;
+      GGS_bool test_1 = GGS_bool (ComparisonKind::equal, var_baseCode_10865.objectCompare (GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("baseline_syntax.galgas4", 438)))) ;
       if (GalgasBool::boolTrue == test_1.boolEnum ()) {
-        test_1 = var_W_5F_isDestination_11535.operator_not (SOURCE_FILE ("baseline_syntax.galgas4", 438)) ;
+        test_1 = var_w_5F_isdestination_11535.operator_not (SOURCE_FILE ("baseline_syntax.galgas4", 438)) ;
       }
       test_0 = test_1.boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
@@ -13492,18 +11095,18 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_simple_5F_i
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 446)) ;
     GGS_registerExpression var_registerName_12112 ;
     nt_register_5F_parsing_ (var_registerName_12112, inCompiler) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_12039, GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_MOVF (SOURCE_FILE ("baseline_syntax.galgas4", 450)), var_registerName_12112, GGS_bool (false), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_12039, GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("baseline_syntax.galgas4", 450)), var_registerName_12112, GGS_bool (false), inCompiler COMMA_HERE) ;
   } break ;
   case 3: {
-    GGS_baseline_5F_F_5F_instruction_5F_base_5F_code var_FAinstruction_12323 ;
+    GGS_baseline_5F_F_5F_instruction_5F_base_5F_code var_fainstruction_12323 ;
     switch (select_baseline_5F_syntax_25 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 457)) ;
-      var_FAinstruction_12323 = GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::class_func_CLRF (SOURCE_FILE ("baseline_syntax.galgas4", 458)) ;
+      var_fainstruction_12323 = GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("baseline_syntax.galgas4", 458)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movwf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 460)) ;
-      var_FAinstruction_12323 = GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("baseline_syntax.galgas4", 461)) ;
+      var_fainstruction_12323 = GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("baseline_syntax.galgas4", 461)) ;
     } break ;
     default:
       break ;
@@ -13511,18 +11114,18 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_simple_5F_i
     GGS_location var_instructionLocation_12533 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 463)) ;
     GGS_registerExpression var_registerExpression_12599 ;
     nt_register_5F_parsing_ (var_registerExpression_12599, inCompiler) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_F::init_21__21__21_ (var_instructionLocation_12533, var_FAinstruction_12323, var_registerExpression_12599, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_F::init_21__21__21_ (var_instructionLocation_12533, var_fainstruction_12323, var_registerExpression_12599, inCompiler COMMA_HERE) ;
   } break ;
   case 4: {
     GGS_baseline_5F_bit_5F_oriented_5F_op var_bitOrientedOp_12779 ;
     switch (select_baseline_5F_syntax_26 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bcf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 472)) ;
-      var_bitOrientedOp_12779 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("baseline_syntax.galgas4", 472)) ;
+      var_bitOrientedOp_12779 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("baseline_syntax.galgas4", 472)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bsf COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 474)) ;
-      var_bitOrientedOp_12779 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("baseline_syntax.galgas4", 474)) ;
+      var_bitOrientedOp_12779 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("baseline_syntax.galgas4", 474)) ;
     } break ;
     default:
       break ;
@@ -13553,23 +11156,23 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_simple_5F_i
   } break ;
   case 7: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrw COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 500)) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 501)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_CLRW (SOURCE_FILE ("baseline_syntax.galgas4", 501)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 501)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_clrw (SOURCE_FILE ("baseline_syntax.galgas4", 501)), inCompiler COMMA_HERE) ;
   } break ;
   case 8: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrwdt COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 503)) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 504)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_CLRWDT (SOURCE_FILE ("baseline_syntax.galgas4", 504)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 504)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_clrwdt (SOURCE_FILE ("baseline_syntax.galgas4", 504)), inCompiler COMMA_HERE) ;
   } break ;
   case 9: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_nop COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 506)) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 507)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_NOP (SOURCE_FILE ("baseline_syntax.galgas4", 507)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 507)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_nop (SOURCE_FILE ("baseline_syntax.galgas4", 507)), inCompiler COMMA_HERE) ;
   } break ;
   case 10: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_option COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 509)) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 510)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_OPTION_5F_ (SOURCE_FILE ("baseline_syntax.galgas4", 510)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 510)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_option_5F_ (SOURCE_FILE ("baseline_syntax.galgas4", 510)), inCompiler COMMA_HERE) ;
   } break ;
   case 11: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_sleep COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 512)) ;
-    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 513)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_SLEEP (SOURCE_FILE ("baseline_syntax.galgas4", 513)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 513)), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_sleep (SOURCE_FILE ("baseline_syntax.galgas4", 513)), inCompiler COMMA_HERE) ;
   } break ;
   case 12: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_tris COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 515)) ;
@@ -13582,19 +11185,19 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_simple_5F_i
     switch (select_baseline_5F_syntax_27 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_andlw COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 521)) ;
-      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_ANDLW (SOURCE_FILE ("baseline_syntax.galgas4", 521)) ;
+      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_andlw (SOURCE_FILE ("baseline_syntax.galgas4", 521)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_iorlw COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 523)) ;
-      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_IORLW (SOURCE_FILE ("baseline_syntax.galgas4", 523)) ;
+      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_iorlw (SOURCE_FILE ("baseline_syntax.galgas4", 523)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movlw COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 525)) ;
-      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_MOVLW (SOURCE_FILE ("baseline_syntax.galgas4", 525)) ;
+      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("baseline_syntax.galgas4", 525)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_xorlw COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 527)) ;
-      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_XORLW (SOURCE_FILE ("baseline_syntax.galgas4", 527)) ;
+      var_literalInstruction_14541 = GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_xorlw (SOURCE_FILE ("baseline_syntax.galgas4", 527)) ;
     } break ;
     default:
       break ;
@@ -13798,15 +11401,15 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_condition_5
     }
     GGS_registerExpression var_registerExpression_15914 ;
     nt_register_5F_parsing_ (var_registerExpression_15914, inCompiler) ;
-    GGS_bool var_W_5F_isDestination_15948 ;
+    GGS_bool var_w_5F_isdestination_15948 ;
     switch (select_baseline_5F_syntax_30 (inCompiler)) {
     case 1: {
-      var_W_5F_isDestination_15948 = GGS_bool (false) ;
+      var_w_5F_isdestination_15948 = GGS_bool (false) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 570)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("baseline_syntax.galgas4", 570)) ;
-      var_W_5F_isDestination_15948 = GGS_bool (true) ;
+      var_w_5F_isdestination_15948 = GGS_bool (true) ;
     } break ;
     default:
       break ;
@@ -13836,7 +11439,7 @@ void cParser_baseline_5F_syntax::rule_baseline_5F_syntax_baseline_5F_condition_5
         var_branchIfZero_16186.drop () ; // Release error dropped variable
       }
     }
-    outArgument_outCondition = GGS_baseline_5F_incDecRegisterInCondition::init_21__21__21__21_ (var_registerExpression_15914, var_isIncrement_15778, var_W_5F_isDestination_15948, var_branchIfZero_16186, inCompiler COMMA_HERE) ;
+    outArgument_outCondition = GGS_baseline_5F_incDecRegisterInCondition::init_21__21__21__21_ (var_registerExpression_15914, var_isIncrement_15778, var_w_5F_isdestination_15948, var_branchIfZero_16186, inCompiler COMMA_HERE) ;
   } break ;
   case 2: {
     GGS_registerExpression var_registerExpression_16646 ;
@@ -13969,7 +11572,7 @@ void cParser_communs::rule_communs_configuration_5F_definition_i0_ (GGS__5B_conf
                                                                     Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_configuration COMMA_SOURCE_FILE ("communs.galgas4", 6)) ;
   GGS_location var_defLocation_198 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("communs.galgas4", 7)) ;
-  GGS__5B_configSetting_5D_ var_settingList_233 = GGS__5B_configSetting_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_configSetting_5D_ var_settingList_233 = GGS__5B_configSetting_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("communs.galgas4", 9)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -14064,7 +11667,7 @@ void cParser_communs::rule_communs_declaration_5F_in_5F_ram_i1_ (GGS_declaration
   default:
     break ;
   }
-  GGS_bitSliceTable var_bitSliceTable_1170 = GGS_bitSliceTable::init (inCompiler COMMA_HERE) ;
+  GGS_bitSliceTable var_bitSliceTable_1170 = GGS_bitSliceTable::init (HERE) ;
   GGS_string var_bitDefinitionString_1218 ;
   switch (select_communs_4 (inCompiler)) {
   case 1: {
@@ -14286,7 +11889,7 @@ void cParser_communs::rule_communs_ram_5F_definition_i2_ (GGS__5B_ramDefinition_
   GGS_lstring var_bankName_3659 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("communs.galgas4", 127)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("communs.galgas4", 128)) ;
-  GGS__5B_declarationInRam_5D_ var_declarationInRamList_3681 = GGS__5B_declarationInRam_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_declarationInRam_5D_ var_declarationInRamList_3681 = GGS__5B_declarationInRam_5D_::init (HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     if (select_communs_9 (inCompiler) == 2) {
@@ -14702,7 +12305,7 @@ void cParser_communs::rule_communs_immediate_5F_primary_i9_ (GGS_immediatExpress
     GGS_lstring var_registerName_8603 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("communs.galgas4", 296)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__28_ COMMA_SOURCE_FILE ("communs.galgas4", 297)) ;
-    GGS__5B_immediatSliceExpression_5D_ var_sliceExpressionList_8633 = GGS__5B_immediatSliceExpression_5D_::init (inCompiler COMMA_HERE) ;
+    GGS__5B_immediatSliceExpression_5D_ var_sliceExpressionList_8633 = GGS__5B_immediatSliceExpression_5D_::init (HERE) ;
     bool repeatFlag_0 = true ;
     while (repeatFlag_0) {
       GGS_lstring var_sliceName_8730 = inCompiler->synthetizedAttribute_tokenString () ;
@@ -15119,37 +12722,1923 @@ void GGS_ipic_31__38_Block::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_ipic_31__38_Block::description (String & ioString,
-                                         const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @ipic18Block:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_ipic_31__38_Block::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mAddress.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mLabel.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInstructionList.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTerminator.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTerminatorMin.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTerminatorMax.description (ioString, inIndentation+1) ;
+    s = "@ipic18Block" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + ipic18Block generic code implementation
+//   Extension proc @ipic18SequentialInstruction.buildCalledRoutineSetForStackComputations
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_ipic_31__38_Block ("ipic18Block",
-                                                                      nullptr) ;
+void cPtr_ipic_31__38_SequentialInstruction::method_buildCalledRoutineSetForStackComputations (GGS_stringset & /* ioArgument__5F_ioRoutineCalledSet */,
+                                                                                               Compiler * /* inCompiler */
+                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
+}
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * GGS_ipic_31__38_Block::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_ipic_31__38_Block ;
+void callExtensionMethod_buildCalledRoutineSetForStackComputations (cPtr_ipic_31__38_SequentialInstruction * inObject,
+                                                                    GGS_stringset & io__5F_ioRoutineCalledSet,
+                                                                    Compiler * inCompiler
+                                                                    COMMA_LOCATION_ARGS) {
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_ipic_31__38_SequentialInstruction) ;
+    inObject->method_buildCalledRoutineSetForStackComputations (io__5F_ioRoutineCalledSet, inCompiler COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @ipic18Block.computeDuration
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_computeDuration (const GGS_ipic_31__38_Block inObject,
+                                      GGS_blockDurationMap & ioArgument_ioExploredBlockMap,
+                                      const GGS_string constinArgument_inNextLabel,
+                                      GGS_ipic_31__38_Block & outArgument_outNewBlock,
+                                      GGS_bool & ioArgument_ioContinue,
+                                      Compiler * inCompiler
+                                      COMMA_UNUSED_LOCATION_ARGS) {
+  outArgument_outNewBlock.drop () ; // Release 'out' argument
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_ipic_31__38_Block temp_1 = inObject ;
+    const GGS_ipic_31__38_Block temp_2 = inObject ;
+    test_0 = GGS_bool (ComparisonKind::lowerOrEqual, temp_1.readProperty_mTerminatorMin ().objectCompare (temp_2.readProperty_mTerminatorMax ())).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      const GGS_ipic_31__38_Block temp_3 = inObject ;
+      outArgument_outNewBlock = temp_3 ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GGS_u_33__32_ var_terminatorMin_21362 ;
+    GGS_u_33__32_ var_terminatorMax_21382 ;
+    const GGS_ipic_31__38_Block temp_4 = inObject ;
+    callExtensionMethod_terminatorMinMaxDuration ((cPtr_ipic_31__38_AbstractBlockTerminator *) temp_4.readProperty_mTerminator ().ptr (), ioArgument_ioExploredBlockMap, constinArgument_inNextLabel, var_terminatorMin_21362, var_terminatorMax_21382, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 573)) ;
+    GGS_u_33__32_ var_min_21405 = var_terminatorMin_21362 ;
+    GGS_u_33__32_ var_max_21433 = var_terminatorMax_21382 ;
+    GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ var_computedInstructionList_21502 = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (HERE) ;
+    GGS_bool var_ok_21540 = GGS_bool (ComparisonKind::lowerOrEqual, var_min_21405.objectCompare (var_max_21433)) ;
+    const GGS_ipic_31__38_Block temp_5 = inObject ;
+    DownEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_21580 (temp_5.readProperty_mInstructionList ()) ;
+    while (enumerator_21580.hasCurrentObject ()) {
+      GGS_u_33__32_ var_instructionMin_21688 ;
+      GGS_u_33__32_ var_instructionMax_21722 ;
+      callExtensionMethod_minMaxDuration ((cPtr_ipic_31__38_SequentialInstruction *) enumerator_21580.current (HERE).readProperty_mInstruction ().ptr (), ioArgument_ioExploredBlockMap, var_instructionMin_21688, var_instructionMax_21722, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 579)) ;
+      GalgasBool test_6 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_6) {
+        GGS_bool test_7 = var_ok_21540 ;
+        if (GalgasBool::boolTrue == test_7.boolEnum ()) {
+          test_7 = GGS_bool (ComparisonKind::lowerOrEqual, var_instructionMin_21688.objectCompare (var_instructionMax_21722)) ;
+        }
+        test_6 = test_7.boolEnum () ;
+        if (GalgasBool::boolTrue == test_6) {
+          var_min_21405 = var_min_21405.add_operation (var_instructionMin_21688, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 585)) ;
+          var_max_21433 = var_max_21433.add_operation (var_instructionMax_21722, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 586)) ;
+          {
+          var_computedInstructionList_21502.setter_insert (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (enumerator_21580.current (HERE).readProperty_mInstruction (), var_min_21405, var_max_21433, inCompiler COMMA_HERE), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 587)) ;
+          }
+        }
+      }
+      if (GalgasBool::boolFalse == test_6) {
+        var_ok_21540 = GGS_bool (false) ;
+        {
+        var_computedInstructionList_21502.setter_insert (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (enumerator_21580.current (HERE).readProperty_mInstruction (), GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_duration_computations.galgas4", 590)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 590)) ;
+        }
+      }
+      enumerator_21580.gotoNextObject () ;
+    }
+    GalgasBool test_8 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_8) {
+      test_8 = var_ok_21540.boolEnum () ;
+      if (GalgasBool::boolTrue == test_8) {
+        const GGS_ipic_31__38_Block temp_9 = inObject ;
+        const GGS_ipic_31__38_Block temp_10 = inObject ;
+        const GGS_ipic_31__38_Block temp_11 = inObject ;
+        outArgument_outNewBlock = GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (temp_9.readProperty_mAddress (), temp_10.readProperty_mLabel (), var_computedInstructionList_21502, temp_11.readProperty_mTerminator (), var_terminatorMin_21362, var_terminatorMax_21382, inCompiler COMMA_HERE) ;
+        ioArgument_ioContinue = GGS_bool (true) ;
+        {
+        const GGS_ipic_31__38_Block temp_12 = inObject ;
+        ioArgument_ioExploredBlockMap.setter_insertKey (temp_12.readProperty_mLabel (), var_min_21405, var_max_21433, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 603)) ;
+        }
+      }
+    }
+    if (GalgasBool::boolFalse == test_8) {
+      const GGS_ipic_31__38_Block temp_13 = inObject ;
+      outArgument_outNewBlock = temp_13 ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+// @pic_31__38_SimpleConstantCaseItem reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_pic_31__38_SimpleConstantCaseItem::objectCompare (const GGS_pic_31__38_SimpleConstantCaseItem & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_pic_31__38_SimpleConstantCaseItem::GGS_pic_31__38_SimpleConstantCaseItem (void) :
+GGS_pic_31__38_AbstractCaseItem () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_pic_31__38_SimpleConstantCaseItem GGS_pic_31__38_SimpleConstantCaseItem::
+init_21__21_ (const GGS_immediatExpression & in_mCaseExpression,
+              const GGS_location & in_mCaseExpressionLocation,
+              Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  cPtr_pic_31__38_SimpleConstantCaseItem * object = nullptr ;
+  macroMyNew (object, cPtr_pic_31__38_SimpleConstantCaseItem (inCompiler COMMA_THERE)) ;
+  object->pic_31__38_SimpleConstantCaseItem_init_21__21_ (in_mCaseExpression, in_mCaseExpressionLocation, inCompiler) ;
+  const GGS_pic_31__38_SimpleConstantCaseItem result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_pic_31__38_SimpleConstantCaseItem::
+pic_31__38_SimpleConstantCaseItem_init_21__21_ (const GGS_immediatExpression & in_mCaseExpression,
+                                                const GGS_location & in_mCaseExpressionLocation,
+                                                Compiler * /* inCompiler */) {
+  mProperty_mCaseExpression = in_mCaseExpression ;
+  mProperty_mCaseExpressionLocation = in_mCaseExpressionLocation ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_pic_31__38_SimpleConstantCaseItem::GGS_pic_31__38_SimpleConstantCaseItem (const cPtr_pic_31__38_SimpleConstantCaseItem * inSourcePtr) :
+GGS_pic_31__38_AbstractCaseItem (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_pic_31__38_SimpleConstantCaseItem) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_immediatExpression GGS_pic_31__38_SimpleConstantCaseItem::readProperty_mCaseExpression (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_immediatExpression () ;
+  }else{
+    cPtr_pic_31__38_SimpleConstantCaseItem * p = (cPtr_pic_31__38_SimpleConstantCaseItem *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_pic_31__38_SimpleConstantCaseItem) ;
+    return p->mProperty_mCaseExpression ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_location GGS_pic_31__38_SimpleConstantCaseItem::readProperty_mCaseExpressionLocation (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_location () ;
+  }else{
+    cPtr_pic_31__38_SimpleConstantCaseItem * p = (cPtr_pic_31__38_SimpleConstantCaseItem *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_pic_31__38_SimpleConstantCaseItem) ;
+    return p->mProperty_mCaseExpressionLocation ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @pic18SimpleConstantCaseItem class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_pic_31__38_SimpleConstantCaseItem::cPtr_pic_31__38_SimpleConstantCaseItem (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_pic_31__38_AbstractCaseItem (inCompiler COMMA_THERE),
+mProperty_mCaseExpression (),
+mProperty_mCaseExpressionLocation () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_pic_31__38_SimpleConstantCaseItem::cPtr_pic_31__38_SimpleConstantCaseItem (const GGS_immediatExpression & in_mCaseExpression,
+                                                                                const GGS_location & in_mCaseExpressionLocation,
+                                                                                Compiler * inCompiler
+                                                                                COMMA_LOCATION_ARGS) :
+cPtr_pic_31__38_AbstractCaseItem (inCompiler COMMA_THERE),
+mProperty_mCaseExpression (),
+mProperty_mCaseExpressionLocation () {
+  mProperty_mCaseExpression = in_mCaseExpression ;
+  mProperty_mCaseExpressionLocation = in_mCaseExpressionLocation ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_pic_31__38_SimpleConstantCaseItem::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_pic_31__38_SimpleConstantCaseItem (mProperty_mCaseExpression, mProperty_mCaseExpressionLocation, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @ipic18Block.display
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_display (const GGS_ipic_31__38_Block inObject,
+                              const GGS_string constinArgument_inNextBlockLabel,
+                              GGS_string & ioArgument_ioListFileContents,
+                              Compiler * inCompiler
+                              COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_Block temp_0 = inObject ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("LABEL ").add_operation (temp_0.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 10)), inCompiler  COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 10)) ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    const GGS_ipic_31__38_Block temp_2 = inObject ;
+    test_1 = GGS_bool (ComparisonKind::notEqual, temp_2.readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_display_block_list.galgas4", 11)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      const GGS_ipic_31__38_Block temp_3 = inObject ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string (", ORG ").add_operation (temp_3.readProperty_mAddress ().getter_hexString (SOURCE_FILE ("ipic18_display_block_list.galgas4", 12)), inCompiler COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 12)), inCompiler  COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 12)) ;
+    }
+  }
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string (":\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 14)) ;
+  const GGS_ipic_31__38_Block temp_4 = inObject ;
+  UpEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_496 (temp_4.readProperty_mInstructionList ()) ;
+  while (enumerator_496.hasCurrentObject ()) {
+    GGS__5B_string_5D_ var_d_534 = callExtensionGetter_instructionDisplay ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_496.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 17)) ;
+    UpEnumerator__5B_string_5D_ enumerator_590 (var_d_534) ;
+    while (enumerator_590.hasCurrentObject ()) {
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (enumerator_590.current (HERE), inCompiler COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 19)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 19)), inCompiler  COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 19)) ;
+      enumerator_590.gotoNextObject () ;
+    }
+    enumerator_496.gotoNextObject () ;
+  }
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  "), inCompiler  COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 23)) ;
+  const GGS_ipic_31__38_Block temp_5 = inObject ;
+  ioArgument_ioListFileContents.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_AbstractBlockTerminator *) temp_5.readProperty_mTerminator ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 24)), inCompiler  COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 24)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_display_block_list.galgas4", 25)) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//  Abstract extension func @"ipic18AbstractBlockTerminator.terminatorDisplay
+//--------------------------------------------------------------------------------------------------
+
+GGS_string callExtensionGetter_terminatorDisplay (const cPtr_ipic_31__38_AbstractBlockTerminator * inObject,
+                                                  const GGS_string in_inNextBlockLabel,
+                                                  Compiler * inCompiler
+                                                  COMMA_LOCATION_ARGS) {
+  GGS_string result ;
+  if (nullptr != inObject) {
+    result = inObject->getter_terminatorDisplay (in_inNextBlockLabel, inCompiler COMMA_THERE) ;
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//  Abstract extension proc @ipic18SingleInstructionTerminator.duration
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_duration (cPtr_ipic_31__38_SingleInstructionTerminator * inObject,
+                                   const GGS_blockDurationMap constin__5F_inExploredBlockMap,
+                                   const GGS_string constin__5F_inNextLabel,
+                                   GGS_u_33__32_ & out_outMin,
+                                   GGS_u_33__32_ & out_outMax,
+                                   Compiler * inCompiler
+                                   COMMA_LOCATION_ARGS) {
+//--- Drop output arguments
+  out_outMin.drop () ;
+  out_outMax.drop () ;
+//--- Find proc
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_ipic_31__38_SingleInstructionTerminator) ;
+    inObject->method_duration (constin__5F_inExploredBlockMap, constin__5F_inNextLabel, out_outMin, out_outMax, inCompiler COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+// @ipic_31__38_JumpTerminator reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_ipic_31__38_JumpTerminator::objectCompare (const GGS_ipic_31__38_JumpTerminator & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38_JumpTerminator::GGS_ipic_31__38_JumpTerminator (void) :
+GGS_ipic_31__38_SingleInstructionTerminator () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_ipic_31__38_JumpTerminator GGS_ipic_31__38_JumpTerminator::
+init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+                  const GGS_lstring & in_mLabel,
+                  const GGS_jumpInstructionKind & in_mKind,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_ipic_31__38_JumpTerminator * object = nullptr ;
+  macroMyNew (object, cPtr_ipic_31__38_JumpTerminator (inCompiler COMMA_THERE)) ;
+  object->ipic_31__38_JumpTerminator_init_21__21__21_ (in_mInstructionLocation, in_mLabel, in_mKind, inCompiler) ;
+  const GGS_ipic_31__38_JumpTerminator result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_JumpTerminator::
+ipic_31__38_JumpTerminator_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                             const GGS_lstring & in_mLabel,
+                                             const GGS_jumpInstructionKind & in_mKind,
+                                             Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mLabel = in_mLabel ;
+  mProperty_mKind = in_mKind ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38_JumpTerminator::GGS_ipic_31__38_JumpTerminator (const cPtr_ipic_31__38_JumpTerminator * inSourcePtr) :
+GGS_ipic_31__38_SingleInstructionTerminator (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_ipic_31__38_JumpTerminator) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_ipic_31__38_JumpTerminator::readProperty_mLabel (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_ipic_31__38_JumpTerminator * p = (cPtr_ipic_31__38_JumpTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_JumpTerminator) ;
+    return p->mProperty_mLabel ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_jumpInstructionKind GGS_ipic_31__38_JumpTerminator::readProperty_mKind (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_jumpInstructionKind () ;
+  }else{
+    cPtr_ipic_31__38_JumpTerminator * p = (cPtr_ipic_31__38_JumpTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_JumpTerminator) ;
+    return p->mProperty_mKind ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @ipic18JumpTerminator class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38_JumpTerminator::cPtr_ipic_31__38_JumpTerminator (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SingleInstructionTerminator (inCompiler COMMA_THERE),
+mProperty_mLabel (),
+mProperty_mKind () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38_JumpTerminator::cPtr_ipic_31__38_JumpTerminator (const GGS_location & in_mInstructionLocation,
+                                                                  const GGS_lstring & in_mLabel,
+                                                                  const GGS_jumpInstructionKind & in_mKind,
+                                                                  Compiler * inCompiler
+                                                                  COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SingleInstructionTerminator (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mLabel (),
+mProperty_mKind () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mLabel = in_mLabel ;
+  mProperty_mKind = in_mKind ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_ipic_31__38_JumpTerminator::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_ipic_31__38_JumpTerminator (mProperty_mInstructionLocation, mProperty_mLabel, mProperty_mKind, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @ipic_31__38_ConditionalJumpTerminator reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_ipic_31__38_ConditionalJumpTerminator::objectCompare (const GGS_ipic_31__38_ConditionalJumpTerminator & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38_ConditionalJumpTerminator::GGS_ipic_31__38_ConditionalJumpTerminator (void) :
+GGS_ipic_31__38_AbstractBlockTerminator () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_ipic_31__38_ConditionalJumpTerminator GGS_ipic_31__38_ConditionalJumpTerminator::
+init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                              const GGS_conditional_5F_branch & in_mConditionalBranch,
+                              const GGS_lstring & in_mTargetLabelWhenTrue,
+                              const GGS_conditionalBranchMode & in_mBranchModeOnTrueLabel,
+                              const GGS_lstring & in_mTargetLabelWhenFalse,
+                              const GGS_conditionalBranchMode & in_mBranchModeOnFalseLabel,
+                              Compiler * inCompiler
+                              COMMA_LOCATION_ARGS) {
+  cPtr_ipic_31__38_ConditionalJumpTerminator * object = nullptr ;
+  macroMyNew (object, cPtr_ipic_31__38_ConditionalJumpTerminator (inCompiler COMMA_THERE)) ;
+  object->ipic_31__38_ConditionalJumpTerminator_init_21__21__21__21__21__21_ (in_mInstructionLocation, in_mConditionalBranch, in_mTargetLabelWhenTrue, in_mBranchModeOnTrueLabel, in_mTargetLabelWhenFalse, in_mBranchModeOnFalseLabel, inCompiler) ;
+  const GGS_ipic_31__38_ConditionalJumpTerminator result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ConditionalJumpTerminator::
+ipic_31__38_ConditionalJumpTerminator_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                                    const GGS_conditional_5F_branch & in_mConditionalBranch,
+                                                                    const GGS_lstring & in_mTargetLabelWhenTrue,
+                                                                    const GGS_conditionalBranchMode & in_mBranchModeOnTrueLabel,
+                                                                    const GGS_lstring & in_mTargetLabelWhenFalse,
+                                                                    const GGS_conditionalBranchMode & in_mBranchModeOnFalseLabel,
+                                                                    Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mConditionalBranch = in_mConditionalBranch ;
+  mProperty_mTargetLabelWhenTrue = in_mTargetLabelWhenTrue ;
+  mProperty_mBranchModeOnTrueLabel = in_mBranchModeOnTrueLabel ;
+  mProperty_mTargetLabelWhenFalse = in_mTargetLabelWhenFalse ;
+  mProperty_mBranchModeOnFalseLabel = in_mBranchModeOnFalseLabel ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38_ConditionalJumpTerminator::GGS_ipic_31__38_ConditionalJumpTerminator (const cPtr_ipic_31__38_ConditionalJumpTerminator * inSourcePtr) :
+GGS_ipic_31__38_AbstractBlockTerminator (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_ipic_31__38_ConditionalJumpTerminator) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_conditional_5F_branch GGS_ipic_31__38_ConditionalJumpTerminator::readProperty_mConditionalBranch (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_conditional_5F_branch () ;
+  }else{
+    cPtr_ipic_31__38_ConditionalJumpTerminator * p = (cPtr_ipic_31__38_ConditionalJumpTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_ConditionalJumpTerminator) ;
+    return p->mProperty_mConditionalBranch ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_ipic_31__38_ConditionalJumpTerminator::readProperty_mTargetLabelWhenTrue (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_ipic_31__38_ConditionalJumpTerminator * p = (cPtr_ipic_31__38_ConditionalJumpTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_ConditionalJumpTerminator) ;
+    return p->mProperty_mTargetLabelWhenTrue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_conditionalBranchMode GGS_ipic_31__38_ConditionalJumpTerminator::readProperty_mBranchModeOnTrueLabel (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_conditionalBranchMode () ;
+  }else{
+    cPtr_ipic_31__38_ConditionalJumpTerminator * p = (cPtr_ipic_31__38_ConditionalJumpTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_ConditionalJumpTerminator) ;
+    return p->mProperty_mBranchModeOnTrueLabel ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_lstring GGS_ipic_31__38_ConditionalJumpTerminator::readProperty_mTargetLabelWhenFalse (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_lstring () ;
+  }else{
+    cPtr_ipic_31__38_ConditionalJumpTerminator * p = (cPtr_ipic_31__38_ConditionalJumpTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_ConditionalJumpTerminator) ;
+    return p->mProperty_mTargetLabelWhenFalse ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_conditionalBranchMode GGS_ipic_31__38_ConditionalJumpTerminator::readProperty_mBranchModeOnFalseLabel (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_conditionalBranchMode () ;
+  }else{
+    cPtr_ipic_31__38_ConditionalJumpTerminator * p = (cPtr_ipic_31__38_ConditionalJumpTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_ConditionalJumpTerminator) ;
+    return p->mProperty_mBranchModeOnFalseLabel ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @ipic18ConditionalJumpTerminator class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38_ConditionalJumpTerminator::cPtr_ipic_31__38_ConditionalJumpTerminator (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_AbstractBlockTerminator (inCompiler COMMA_THERE),
+mProperty_mConditionalBranch (),
+mProperty_mTargetLabelWhenTrue (),
+mProperty_mBranchModeOnTrueLabel (),
+mProperty_mTargetLabelWhenFalse (),
+mProperty_mBranchModeOnFalseLabel () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38_ConditionalJumpTerminator::cPtr_ipic_31__38_ConditionalJumpTerminator (const GGS_location & in_mInstructionLocation,
+                                                                                        const GGS_conditional_5F_branch & in_mConditionalBranch,
+                                                                                        const GGS_lstring & in_mTargetLabelWhenTrue,
+                                                                                        const GGS_conditionalBranchMode & in_mBranchModeOnTrueLabel,
+                                                                                        const GGS_lstring & in_mTargetLabelWhenFalse,
+                                                                                        const GGS_conditionalBranchMode & in_mBranchModeOnFalseLabel,
+                                                                                        Compiler * inCompiler
+                                                                                        COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_AbstractBlockTerminator (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mConditionalBranch (),
+mProperty_mTargetLabelWhenTrue (),
+mProperty_mBranchModeOnTrueLabel (),
+mProperty_mTargetLabelWhenFalse (),
+mProperty_mBranchModeOnFalseLabel () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mConditionalBranch = in_mConditionalBranch ;
+  mProperty_mTargetLabelWhenTrue = in_mTargetLabelWhenTrue ;
+  mProperty_mBranchModeOnTrueLabel = in_mBranchModeOnTrueLabel ;
+  mProperty_mTargetLabelWhenFalse = in_mTargetLabelWhenFalse ;
+  mProperty_mBranchModeOnFalseLabel = in_mBranchModeOnFalseLabel ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_ipic_31__38_ConditionalJumpTerminator::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_ipic_31__38_ConditionalJumpTerminator (mProperty_mInstructionLocation, mProperty_mConditionalBranch, mProperty_mTargetLabelWhenTrue, mProperty_mBranchModeOnTrueLabel, mProperty_mTargetLabelWhenFalse, mProperty_mBranchModeOnFalseLabel, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @pic_31__38_RegisterComparisonTerminator reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_pic_31__38_RegisterComparisonTerminator::objectCompare (const GGS_pic_31__38_RegisterComparisonTerminator & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_pic_31__38_RegisterComparisonTerminator::GGS_pic_31__38_RegisterComparisonTerminator (void) :
+GGS_ipic_31__38_AbstractConditionTerminator () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_pic_31__38_RegisterComparisonTerminator GGS_pic_31__38_RegisterComparisonTerminator::
+init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                          const GGS_ipic_31__38_SingleInstructionTerminator & in_mSingleInstructionTerminatorIfConditionTrue,
+                          const GGS_ipic_31__38_SingleInstructionTerminator & in_mSingleInstructionTerminatorIfConditionFalse,
+                          const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                          const GGS_ipic_31__38_RegisterComparison & in_mComparison,
+                          Compiler * inCompiler
+                          COMMA_LOCATION_ARGS) {
+  cPtr_pic_31__38_RegisterComparisonTerminator * object = nullptr ;
+  macroMyNew (object, cPtr_pic_31__38_RegisterComparisonTerminator (inCompiler COMMA_THERE)) ;
+  object->pic_31__38_RegisterComparisonTerminator_init_21__21__21__21__21_ (in_mInstructionLocation, in_mSingleInstructionTerminatorIfConditionTrue, in_mSingleInstructionTerminatorIfConditionFalse, in_mRegisterDescription, in_mComparison, inCompiler) ;
+  const GGS_pic_31__38_RegisterComparisonTerminator result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_pic_31__38_RegisterComparisonTerminator::
+pic_31__38_RegisterComparisonTerminator_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                                  const GGS_ipic_31__38_SingleInstructionTerminator & in_mSingleInstructionTerminatorIfConditionTrue,
+                                                                  const GGS_ipic_31__38_SingleInstructionTerminator & in_mSingleInstructionTerminatorIfConditionFalse,
+                                                                  const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                                                                  const GGS_ipic_31__38_RegisterComparison & in_mComparison,
+                                                                  Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mSingleInstructionTerminatorIfConditionTrue = in_mSingleInstructionTerminatorIfConditionTrue ;
+  mProperty_mSingleInstructionTerminatorIfConditionFalse = in_mSingleInstructionTerminatorIfConditionFalse ;
+  mProperty_mRegisterDescription = in_mRegisterDescription ;
+  mProperty_mComparison = in_mComparison ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_pic_31__38_RegisterComparisonTerminator::GGS_pic_31__38_RegisterComparisonTerminator (const cPtr_pic_31__38_RegisterComparisonTerminator * inSourcePtr) :
+GGS_ipic_31__38_AbstractConditionTerminator (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_pic_31__38_RegisterComparisonTerminator) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_registerExpression GGS_pic_31__38_RegisterComparisonTerminator::readProperty_mRegisterDescription (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_ipic_31__38__5F_intermediate_5F_registerExpression () ;
+  }else{
+    cPtr_pic_31__38_RegisterComparisonTerminator * p = (cPtr_pic_31__38_RegisterComparisonTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_pic_31__38_RegisterComparisonTerminator) ;
+    return p->mProperty_mRegisterDescription ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38_RegisterComparison GGS_pic_31__38_RegisterComparisonTerminator::readProperty_mComparison (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_ipic_31__38_RegisterComparison () ;
+  }else{
+    cPtr_pic_31__38_RegisterComparisonTerminator * p = (cPtr_pic_31__38_RegisterComparisonTerminator *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_pic_31__38_RegisterComparisonTerminator) ;
+    return p->mProperty_mComparison ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @pic18RegisterComparisonTerminator class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_pic_31__38_RegisterComparisonTerminator::cPtr_pic_31__38_RegisterComparisonTerminator (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_AbstractConditionTerminator (inCompiler COMMA_THERE),
+mProperty_mRegisterDescription (),
+mProperty_mComparison () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_pic_31__38_RegisterComparisonTerminator::cPtr_pic_31__38_RegisterComparisonTerminator (const GGS_location & in_mInstructionLocation,
+                                                                                            const GGS_ipic_31__38_SingleInstructionTerminator & in_mSingleInstructionTerminatorIfConditionTrue,
+                                                                                            const GGS_ipic_31__38_SingleInstructionTerminator & in_mSingleInstructionTerminatorIfConditionFalse,
+                                                                                            const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                                                                                            const GGS_ipic_31__38_RegisterComparison & in_mComparison,
+                                                                                            Compiler * inCompiler
+                                                                                            COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_AbstractConditionTerminator (in_mInstructionLocation, in_mSingleInstructionTerminatorIfConditionTrue, in_mSingleInstructionTerminatorIfConditionFalse, inCompiler COMMA_THERE),
+mProperty_mRegisterDescription (),
+mProperty_mComparison () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mSingleInstructionTerminatorIfConditionTrue = in_mSingleInstructionTerminatorIfConditionTrue ;
+  mProperty_mSingleInstructionTerminatorIfConditionFalse = in_mSingleInstructionTerminatorIfConditionFalse ;
+  mProperty_mRegisterDescription = in_mRegisterDescription ;
+  mProperty_mComparison = in_mComparison ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_pic_31__38_RegisterComparisonTerminator::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_pic_31__38_RegisterComparisonTerminator (mProperty_mInstructionLocation, mProperty_mSingleInstructionTerminatorIfConditionTrue, mProperty_mSingleInstructionTerminatorIfConditionFalse, mProperty_mRegisterDescription, mProperty_mComparison, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @ipic_31__38_InstructionWithNoOperand reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_ipic_31__38_InstructionWithNoOperand::objectCompare (const GGS_ipic_31__38_InstructionWithNoOperand & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38_InstructionWithNoOperand::GGS_ipic_31__38_InstructionWithNoOperand (void) :
+GGS_ipic_31__38_SequentialInstruction () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_ipic_31__38_InstructionWithNoOperand GGS_ipic_31__38_InstructionWithNoOperand::
+init_21__21_ (const GGS_location & in_mInstructionLocation,
+              const GGS_pic_31__38_InstructionWithNoOperandKind & in_mKind,
+              Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  cPtr_ipic_31__38_InstructionWithNoOperand * object = nullptr ;
+  macroMyNew (object, cPtr_ipic_31__38_InstructionWithNoOperand (inCompiler COMMA_THERE)) ;
+  object->ipic_31__38_InstructionWithNoOperand_init_21__21_ (in_mInstructionLocation, in_mKind, inCompiler) ;
+  const GGS_ipic_31__38_InstructionWithNoOperand result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_InstructionWithNoOperand::
+ipic_31__38_InstructionWithNoOperand_init_21__21_ (const GGS_location & in_mInstructionLocation,
+                                                   const GGS_pic_31__38_InstructionWithNoOperandKind & in_mKind,
+                                                   Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mKind = in_mKind ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38_InstructionWithNoOperand::GGS_ipic_31__38_InstructionWithNoOperand (const cPtr_ipic_31__38_InstructionWithNoOperand * inSourcePtr) :
+GGS_ipic_31__38_SequentialInstruction (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_ipic_31__38_InstructionWithNoOperand) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_pic_31__38_InstructionWithNoOperandKind GGS_ipic_31__38_InstructionWithNoOperand::readProperty_mKind (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_pic_31__38_InstructionWithNoOperandKind () ;
+  }else{
+    cPtr_ipic_31__38_InstructionWithNoOperand * p = (cPtr_ipic_31__38_InstructionWithNoOperand *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38_InstructionWithNoOperand) ;
+    return p->mProperty_mKind ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @ipic18InstructionWithNoOperand class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38_InstructionWithNoOperand::cPtr_ipic_31__38_InstructionWithNoOperand (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (inCompiler COMMA_THERE),
+mProperty_mKind () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38_InstructionWithNoOperand::cPtr_ipic_31__38_InstructionWithNoOperand (const GGS_location & in_mInstructionLocation,
+                                                                                      const GGS_pic_31__38_InstructionWithNoOperandKind & in_mKind,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mKind () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mKind = in_mKind ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_ipic_31__38_InstructionWithNoOperand::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_ipic_31__38_InstructionWithNoOperand (mProperty_mInstructionLocation, mProperty_mKind, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @ipic_31__38__5F_intermediate_5F_instruction_5F_FDA reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA (void) :
+GGS_ipic_31__38_SequentialInstruction () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::
+init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                      const GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST & in_mInstruction_5F_FDA_5F_base_5F_code,
+                      const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                      const GGS_bool & in_m_5F_W_5F_isDestination,
+                      Compiler * inCompiler
+                      COMMA_LOCATION_ARGS) {
+  cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA * object = nullptr ;
+  macroMyNew (object, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA (inCompiler COMMA_THERE)) ;
+  object->ipic_31__38__5F_intermediate_5F_instruction_5F_FDA_init_21__21__21__21_ (in_mInstructionLocation, in_mInstruction_5F_FDA_5F_base_5F_code, in_mRegisterDescription, in_m_5F_W_5F_isDestination, inCompiler) ;
+  const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::
+ipic_31__38__5F_intermediate_5F_instruction_5F_FDA_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                                         const GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST & in_mInstruction_5F_FDA_5F_base_5F_code,
+                                                                         const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                                                                         const GGS_bool & in_m_5F_W_5F_isDestination,
+                                                                         Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mInstruction_5F_FDA_5F_base_5F_code = in_mInstruction_5F_FDA_5F_base_5F_code ;
+  mProperty_mRegisterDescription = in_mRegisterDescription ;
+  mProperty_m_5F_W_5F_isDestination = in_m_5F_W_5F_isDestination ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA (const cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA * inSourcePtr) :
+GGS_ipic_31__38_SequentialInstruction (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::readProperty_mInstruction_5F_FDA_5F_base_5F_code (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA) ;
+    return p->mProperty_mInstruction_5F_FDA_5F_base_5F_code ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_registerExpression GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::readProperty_mRegisterDescription (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_ipic_31__38__5F_intermediate_5F_registerExpression () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA) ;
+    return p->mProperty_mRegisterDescription ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_bool GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::readProperty_m_5F_W_5F_isDestination (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bool () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA) ;
+    return p->mProperty_m_5F_W_5F_isDestination ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @ipic18_intermediate_instruction_FDA class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (inCompiler COMMA_THERE),
+mProperty_mInstruction_5F_FDA_5F_base_5F_code (),
+mProperty_mRegisterDescription (),
+mProperty_m_5F_W_5F_isDestination () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA (const GGS_location & in_mInstructionLocation,
+                                                                                                                  const GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST & in_mInstruction_5F_FDA_5F_base_5F_code,
+                                                                                                                  const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                                                                                                                  const GGS_bool & in_m_5F_W_5F_isDestination,
+                                                                                                                  Compiler * inCompiler
+                                                                                                                  COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mInstruction_5F_FDA_5F_base_5F_code (),
+mProperty_mRegisterDescription (),
+mProperty_m_5F_W_5F_isDestination () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mInstruction_5F_FDA_5F_base_5F_code = in_mInstruction_5F_FDA_5F_base_5F_code ;
+  mProperty_mRegisterDescription = in_mRegisterDescription ;
+  mProperty_m_5F_W_5F_isDestination = in_m_5F_W_5F_isDestination ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FDA (mProperty_mInstructionLocation, mProperty_mInstruction_5F_FDA_5F_base_5F_code, mProperty_mRegisterDescription, mProperty_m_5F_W_5F_isDestination, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation (void) :
+GGS_ipic_31__38_SequentialInstruction () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::
+init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+                  const GGS_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
+                  const GGS_u_33__32_ & in_mLiteralValue,
+                  Compiler * inCompiler
+                  COMMA_LOCATION_ARGS) {
+  cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation * object = nullptr ;
+  macroMyNew (object, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation (inCompiler COMMA_THERE)) ;
+  object->ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation_init_21__21__21_ (in_mInstructionLocation, in_mLiteralInstruction, in_mLiteralValue, inCompiler) ;
+  const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::
+ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                                                  const GGS_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
+                                                                                  const GGS_u_33__32_ & in_mLiteralValue,
+                                                                                  Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mLiteralInstruction = in_mLiteralInstruction ;
+  mProperty_mLiteralValue = in_mLiteralValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation (const cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation * inSourcePtr) :
+GGS_ipic_31__38_SequentialInstruction (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_literal_5F_instruction_5F_opcode GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::readProperty_mLiteralInstruction (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_literal_5F_instruction_5F_opcode () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation) ;
+    return p->mProperty_mLiteralInstruction ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::readProperty_mLiteralValue (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_u_33__32_ () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation) ;
+    return p->mProperty_mLiteralValue ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @ipic18_intermediate_instruction_literalOperation class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (inCompiler COMMA_THERE),
+mProperty_mLiteralInstruction (),
+mProperty_mLiteralValue () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation (const GGS_location & in_mInstructionLocation,
+                                                                                                                                            const GGS_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
+                                                                                                                                            const GGS_u_33__32_ & in_mLiteralValue,
+                                                                                                                                            Compiler * inCompiler
+                                                                                                                                            COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mLiteralInstruction (),
+mProperty_mLiteralValue () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mLiteralInstruction = in_mLiteralInstruction ;
+  mProperty_mLiteralValue = in_mLiteralValue ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation (mProperty_mInstructionLocation, mProperty_mLiteralInstruction, mProperty_mLiteralValue, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @ipic_31__38__5F_intermediate_5F_instruction_5F_FBA reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA (void) :
+GGS_ipic_31__38_SequentialInstruction () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::
+init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                      const GGS_bit_5F_oriented_5F_op & in_mBitOrientedOp,
+                      const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                      const GGS_u_33__32_ & in_mBitNumber,
+                      Compiler * inCompiler
+                      COMMA_LOCATION_ARGS) {
+  cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA * object = nullptr ;
+  macroMyNew (object, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA (inCompiler COMMA_THERE)) ;
+  object->ipic_31__38__5F_intermediate_5F_instruction_5F_FBA_init_21__21__21__21_ (in_mInstructionLocation, in_mBitOrientedOp, in_mRegisterDescription, in_mBitNumber, inCompiler) ;
+  const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::
+ipic_31__38__5F_intermediate_5F_instruction_5F_FBA_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+                                                                         const GGS_bit_5F_oriented_5F_op & in_mBitOrientedOp,
+                                                                         const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                                                                         const GGS_u_33__32_ & in_mBitNumber,
+                                                                         Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mBitOrientedOp = in_mBitOrientedOp ;
+  mProperty_mRegisterDescription = in_mRegisterDescription ;
+  mProperty_mBitNumber = in_mBitNumber ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA (const cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA * inSourcePtr) :
+GGS_ipic_31__38_SequentialInstruction (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_bit_5F_oriented_5F_op GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::readProperty_mBitOrientedOp (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_bit_5F_oriented_5F_op () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA) ;
+    return p->mProperty_mBitOrientedOp ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_registerExpression GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::readProperty_mRegisterDescription (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_ipic_31__38__5F_intermediate_5F_registerExpression () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA) ;
+    return p->mProperty_mRegisterDescription ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::readProperty_mBitNumber (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_u_33__32_ () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA) ;
+    return p->mProperty_mBitNumber ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @ipic18_intermediate_instruction_FBA class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (inCompiler COMMA_THERE),
+mProperty_mBitOrientedOp (),
+mProperty_mRegisterDescription (),
+mProperty_mBitNumber () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA (const GGS_location & in_mInstructionLocation,
+                                                                                                                  const GGS_bit_5F_oriented_5F_op & in_mBitOrientedOp,
+                                                                                                                  const GGS_ipic_31__38__5F_intermediate_5F_registerExpression & in_mRegisterDescription,
+                                                                                                                  const GGS_u_33__32_ & in_mBitNumber,
+                                                                                                                  Compiler * inCompiler
+                                                                                                                  COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mBitOrientedOp (),
+mProperty_mRegisterDescription (),
+mProperty_mBitNumber () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mBitOrientedOp = in_mBitOrientedOp ;
+  mProperty_mRegisterDescription = in_mRegisterDescription ;
+  mProperty_mBitNumber = in_mBitNumber ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_FBA (mProperty_mInstructionLocation, mProperty_mBitOrientedOp, mProperty_mRegisterDescription, mProperty_mBitNumber, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+// @ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD reference class
+//--------------------------------------------------------------------------------------------------
+
+ComparisonResult GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::objectCompare (const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD & inOperand) const {
+  ComparisonResult result = ComparisonResult::invalid ;
+  if (isValid () && inOperand.isValid ()) {
+    const size_t myObjectPtr = size_t (mObjectPtr) ;
+    const size_t operandObjectPtr = size_t (inOperand.mObjectPtr) ;
+    if (myObjectPtr < operandObjectPtr) {
+      result = ComparisonResult::firstOperandLowerThanSecond ;
+    }else if (myObjectPtr > operandObjectPtr) {
+      result = ComparisonResult::firstOperandGreaterThanSecond ;
+    }else{
+      result = ComparisonResult::operandEqual ;
+    }
+  }
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD (void) :
+GGS_ipic_31__38_SequentialInstruction () {
+}
+
+//--- Synthetized initializer ----------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::
+init_21__21_ (const GGS_location & in_mInstructionLocation,
+              const GGS_tableAccessOption & in_mOption,
+              Compiler * inCompiler
+              COMMA_LOCATION_ARGS) {
+  cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD * object = nullptr ;
+  macroMyNew (object, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD (inCompiler COMMA_THERE)) ;
+  object->ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD_init_21__21_ (in_mInstructionLocation, in_mOption, inCompiler) ;
+  const GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD result (object) ;
+  macroDetachSharedObject (object) ;
+  return result ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::
+ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD_init_21__21_ (const GGS_location & in_mInstructionLocation,
+                                                                   const GGS_tableAccessOption & in_mOption,
+                                                                   Compiler * /* inCompiler */) {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mOption = in_mOption ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD (const cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD * inSourcePtr) :
+GGS_ipic_31__38_SequentialInstruction (inSourcePtr) {
+  macroNullOrValidSharedObject (inSourcePtr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD) ;
+}
+//--------------------------------------------------------------------------------------------------
+
+GGS_tableAccessOption GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::readProperty_mOption (void) const {
+  if (nullptr == mObjectPtr) {
+    return GGS_tableAccessOption () ;
+  }else{
+    cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD * p = (cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD *) mObjectPtr ;
+    macroValidSharedObject (p, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD) ;
+    return p->mProperty_mOption ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//Pointer class for @ipic18_intermediate_instruction_TBLRD class
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD (Compiler * inCompiler COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (inCompiler COMMA_THERE),
+mProperty_mOption () {
+}
+
+//--------------------------------------------------------------------------------------------------
+
+cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD (const GGS_location & in_mInstructionLocation,
+                                                                                                                      const GGS_tableAccessOption & in_mOption,
+                                                                                                                      Compiler * inCompiler
+                                                                                                                      COMMA_LOCATION_ARGS) :
+cPtr_ipic_31__38_SequentialInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
+mProperty_mOption () {
+  mProperty_mInstructionLocation = in_mInstructionLocation ;
+  mProperty_mOption = in_mOption ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+AbstractStrongPtrClass * cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
+  macroMyNew (ptr, cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_TBLRD (mProperty_mInstructionLocation, mProperty_mOption, inCompiler COMMA_THERE)) ;
+  return ptr ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @branchOverflowMap.insertKey
+//--------------------------------------------------------------------------------------------------
+
+void extensionSetter_insertKey (GGS_branchOverflowMap & ioObject,
+                                const GGS_string constinArgument_inKey,
+                                const GGS_string constinArgument_inValue,
+                                Compiler * inCompiler
+                                COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_branchOverflowMap temp_0 = ioObject ;
+  GGS__5B_string_5D_ var_aList_17130 = temp_0.readProperty_dictionary ().readSubscript__3F__3F_default (constinArgument_inKey, GGS__5B_string_5D_::init (HERE), inCompiler COMMA_HERE) ;
+  var_aList_17130.plusPlusAssignOperation (constinArgument_inValue  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 442)) ;
+  ioObject.mProperty_dictionary.writeSubscript__3F_ (constinArgument_inKey, var_aList_17130, inCompiler COMMA_HERE) ; 
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @ipic18Block.performRelativesResolution
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_performRelativesResolution (const GGS_ipic_31__38_Block inObject,
+                                                 const GGS_symbolTableForRelativesResolution constinArgument_inSymbolTable,
+                                                 const GGS_string constinArgument_inNextBlockLabel,
+                                                 const GGS_u_33__32_ constinArgument_inBlockStartAddress,
+                                                 GGS_u_33__32_ & ioArgument_ioConversionCount,
+                                                 GGS_string & ioArgument_ioListFileContents,
+                                                 GGS_ipic_31__38_Block & outArgument_outModifiedBlock,
+                                                 Compiler * inCompiler
+                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  outArgument_outModifiedBlock.drop () ; // Release 'out' argument
+  GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ var_modifiedInstructionList_370 = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (HERE) ;
+  GGS_u_33__32_ var_address_451 = constinArgument_inBlockStartAddress ;
+  const GGS_ipic_31__38_Block temp_0 = inObject ;
+  UpEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_497 (temp_0.readProperty_mInstructionList ()) ;
+  while (enumerator_497.hasCurrentObject ()) {
+    GGS_ipic_31__38_SequentialInstruction var_modifiedInstruction_738 ;
+    const GGS_ipic_31__38_Block temp_1 = inObject ;
+    callExtensionMethod_performInstructionRelativeBranchResolution ((cPtr_ipic_31__38_SequentialInstruction *) enumerator_497.current (HERE).readProperty_mInstruction ().ptr (), var_address_451, temp_1.readProperty_mLabel ().readProperty_string (), constinArgument_inSymbolTable, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_modifiedInstruction_738, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 17)) ;
+    var_modifiedInstructionList_370.plusPlusAssignOperation (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (var_modifiedInstruction_738, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 25)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 25)) ;
+    var_address_451 = var_address_451.add_operation (callExtensionGetter_instructionSize ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_497.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 26)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 26)) ;
+    enumerator_497.gotoNextObject () ;
+  }
+  GGS_ipic_31__38_AbstractBlockTerminator var_modifiedTerminator_1141 ;
+  const GGS_ipic_31__38_Block temp_2 = inObject ;
+  const GGS_ipic_31__38_Block temp_3 = inObject ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_AbstractBlockTerminator *) temp_2.readProperty_mTerminator ().ptr (), var_address_451, temp_3.readProperty_mLabel ().readProperty_string (), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_modifiedTerminator_1141, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 29)) ;
+  const GGS_ipic_31__38_Block temp_4 = inObject ;
+  const GGS_ipic_31__38_Block temp_5 = inObject ;
+  outArgument_outModifiedBlock = GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (temp_4.readProperty_mAddress (), temp_5.readProperty_mLabel (), var_modifiedInstructionList_370, var_modifiedTerminator_1141, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 44)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//  Extension Getter @ipic18Block.blockSize
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ extensionGetter_blockSize (const GGS_ipic_31__38_Block & inObject,
+                                         const GGS_string & constinArgument_inNextBlockLabel,
+                                         Compiler * inCompiler
+                                         COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ result ; // Returned variable
+  const GGS_ipic_31__38_Block temp_0 = inObject ;
+  result = callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_AbstractBlockTerminator *) temp_0.readProperty_mTerminator ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 92)) ;
+  const GGS_ipic_31__38_Block temp_1 = inObject ;
+  UpEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_2718 (temp_1.readProperty_mInstructionList ()) ;
+  while (enumerator_2718.hasCurrentObject ()) {
+    result = result.add_operation (callExtensionGetter_instructionSize ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_2718.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 94)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 94)) ;
+    enumerator_2718.gotoNextObject () ;
+  }
+//---
+  return result ;
+}
+
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @ipic18Block.relativeBranchOverflow
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_relativeBranchOverflow (const GGS_ipic_31__38_Block inObject,
+                                             const GGS_symbolTableForRelativesResolution constinArgument_inSymbolTable,
+                                             const GGS_string constinArgument_inNextBlockLabel,
+                                             const GGS_u_33__32_ constinArgument_inBlockStartAddress,
+                                             GGS_branchOverflowMap & ioArgument_ioOverflowMap,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_address_5923 = constinArgument_inBlockStartAddress ;
+  const GGS_ipic_31__38_Block temp_0 = inObject ;
+  UpEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_5969 (temp_0.readProperty_mInstructionList ()) ;
+  while (enumerator_5969.hasCurrentObject ()) {
+    const GGS_ipic_31__38_Block temp_1 = inObject ;
+    callExtensionMethod_instructionRelativeBranchOverflow ((cPtr_ipic_31__38_SequentialInstruction *) enumerator_5969.current (HERE).readProperty_mInstruction ().ptr (), var_address_5923, temp_1.readProperty_mLabel ().readProperty_string (), constinArgument_inSymbolTable, ioArgument_ioOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 194)) ;
+    var_address_5923 = var_address_5923.add_operation (callExtensionGetter_instructionSize ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_5969.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 200)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 200)) ;
+    enumerator_5969.gotoNextObject () ;
+  }
+  const GGS_ipic_31__38_Block temp_2 = inObject ;
+  const GGS_ipic_31__38_Block temp_3 = inObject ;
+  callExtensionMethod_terminatorRelativeBranchOverflow ((cPtr_ipic_31__38_AbstractBlockTerminator *) temp_2.readProperty_mTerminator ().ptr (), var_address_5923, temp_3.readProperty_mLabel ().readProperty_string (), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 203)) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @ipic18Block.generateCodeForBlock
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_generateCodeForBlock (const GGS_ipic_31__38_Block inObject,
+                                           const GGS_symbolTableForRelativesResolution constinArgument_inSymbolTable,
+                                           const GGS_pic_31__38__5F_dataAddressMap constinArgument_inDataMap,
+                                           const GGS_u_33__32_ constinArgument_inBlockAddress,
+                                           const GGS_string constinArgument_inNextBlockLabel,
+                                           GGS_string & ioArgument_ioListFileContents,
+                                           GGS_string & ioArgument_ioAssemblyString,
+                                           GGS_generatedCodeMap & ioArgument_ioGeneratedCodeMap,
+                                           Compiler * inCompiler
+                                           COMMA_UNUSED_LOCATION_ARGS) {
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Addr.  Code       Duration    Assembly                                           Intermediate Representation\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 97)) ;
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_ipic_31__38_Block temp_1 = inObject ;
+    test_0 = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 99)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      {
+      GGS__5B_code_5D_ temp_2 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 102)) ;
+      const GGS_ipic_31__38_Block temp_3 = inObject ;
+      temp_2.plusPlusAssignOperation (GGS_code::init_21__21_ (temp_3.readProperty_mLabel ().readProperty_string ().add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 102)), GGS__5B_u_33__32__5D_::init (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 102)) ;
+      GGS__5B_string_5D_ temp_4 = GGS__5B_string_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 103)) ;
+      const GGS_ipic_31__38_Block temp_5 = inObject ;
+      temp_4.plusPlusAssignOperation (GGS_string ("LABEL ").add_operation (temp_5.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 103))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 103)) ;
+      routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (constinArgument_inBlockAddress, temp_2, temp_4, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 104)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 100)) ;
+      }
+      const GGS_ipic_31__38_Block temp_6 = inObject ;
+      ioArgument_ioAssemblyString.plusAssignOperation(temp_6.readProperty_mLabel ().readProperty_string ().add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 108)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 108)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GGS__5B_code_5D_ var_cd_3369 = GGS__5B_code_5D_::init (HERE) ;
+    var_cd_3369.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("ORG ").add_operation (constinArgument_inBlockAddress.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 111)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 111)), GGS__5B_u_33__32__5D_::init (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 111)) ;
+    const GGS_ipic_31__38_Block temp_7 = inObject ;
+    var_cd_3369.plusPlusAssignOperation (GGS_code::init_21__21_ (temp_7.readProperty_mLabel ().readProperty_string ().add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 112)), GGS__5B_u_33__32__5D_::init (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 112)) ;
+    {
+    GGS__5B_string_5D_ temp_8 = GGS__5B_string_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 116)) ;
+    const GGS_ipic_31__38_Block temp_9 = inObject ;
+    temp_8.plusPlusAssignOperation (GGS_string ("LABEL ").add_operation (temp_9.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 116)).add_operation (GGS_string (", ORG "), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 116)).add_operation (constinArgument_inBlockAddress.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 116)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 116))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 116)) ;
+    routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (constinArgument_inBlockAddress, var_cd_3369, temp_8, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 117)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 113)) ;
+    }
+    ioArgument_ioAssemblyString.plusAssignOperation(GGS_string ("    ORG ").add_operation (constinArgument_inBlockAddress.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 121)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 121)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 121)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 121)) ;
+    const GGS_ipic_31__38_Block temp_10 = inObject ;
+    ioArgument_ioAssemblyString.plusAssignOperation(temp_10.readProperty_mLabel ().readProperty_string ().add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 122)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 122)) ;
+  }
+  GGS_u_33__32_ var_address_3828 = constinArgument_inBlockAddress ;
+  const GGS_ipic_31__38_Block temp_11 = inObject ;
+  UpEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_3869 (temp_11.readProperty_mInstructionList ()) ;
+  while (enumerator_3869.hasCurrentObject ()) {
+    GGS__5B_code_5D_ var_code_3994 ;
+    callExtensionMethod_generateCode ((cPtr_ipic_31__38_SequentialInstruction *) enumerator_3869.current (HERE).readProperty_mInstruction ().ptr (), var_address_3828, constinArgument_inSymbolTable, constinArgument_inDataMap, var_code_3994, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 127)) ;
+    {
+    ioArgument_ioGeneratedCodeMap.setter_insertKey (var_address_3828.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 133)).getter_nowhere (SOURCE_FILE ("ipic18_code_generation.galgas4", 133)), var_code_3994, enumerator_3869.current (HERE).readProperty_mInstruction (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 133)) ;
+    }
+    {
+    routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_address_3828, var_code_3994, callExtensionGetter_instructionDisplay ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_3869.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 137)), enumerator_3869.current (HERE).readProperty_mMin (), enumerator_3869.current (HERE).readProperty_mMax (), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 134)) ;
+    }
+    UpEnumerator__5B_code_5D_ enumerator_4256 (var_code_3994) ;
+    while (enumerator_4256.hasCurrentObject ()) {
+      UpEnumerator__5B_u_33__32__5D_ enumerator_4281 (enumerator_4256.current (HERE).readProperty_mBinaryCode ()) ;
+      while (enumerator_4281.hasCurrentObject ()) {
+        {
+        routine_emitCode_3F_ (enumerator_4281.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 144)) ;
+        }
+        enumerator_4281.gotoNextObject () ;
+      }
+      ioArgument_ioAssemblyString.plusAssignOperation(enumerator_4256.current (HERE).readProperty_mAssemblyCode ().add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 146)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 146)) ;
+      enumerator_4256.gotoNextObject () ;
+    }
+    var_address_3828 = var_address_3828.add_operation (callExtensionGetter_instructionSize ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_3869.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 148)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 148)) ;
+    GGS_u_33__32_ var_generatedCodeSize_4515 = GGS_u_33__32_ (uint32_t (0U)) ;
+    UpEnumerator__5B_code_5D_ enumerator_4550 (var_code_3994) ;
+    while (enumerator_4550.hasCurrentObject ()) {
+      var_generatedCodeSize_4515 = var_generatedCodeSize_4515.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (enumerator_4550.current (HERE).readProperty_mBinaryCode ().getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 152)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 152)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 152)) ;
+      enumerator_4550.gotoNextObject () ;
+    }
+    GalgasBool test_12 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_12) {
+      test_12 = GGS_bool (ComparisonKind::notEqual, var_generatedCodeSize_4515.objectCompare (callExtensionGetter_instructionSize ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_3869.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 154)))).boolEnum () ;
+      if (GalgasBool::boolTrue == test_12) {
+        GGS_string var_s_4710 = GGS_string ("*** INTERNAL ERROR ** generated code size (").add_operation (var_generatedCodeSize_4515.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 155)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 155)).add_operation (GGS_string (") != instruction size ("), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 156)).add_operation (callExtensionGetter_instructionSize ((const cPtr_ipic_31__38_SequentialInstruction *) enumerator_3869.current (HERE).readProperty_mInstruction ().ptr (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 156)).getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 156)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 156)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 156)) ;
+        GenericArray <FixItDescription> fixItArray13 ;
+        inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("ipic18_code_generation.galgas4", 157)), var_s_4710, fixItArray13  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 157)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(var_s_4710.add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 158)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 158)) ;
+      }
+    }
+    enumerator_3869.gotoNextObject () ;
+  }
+  GGS__5B_code_5D_ var_code_5075 ;
+  const GGS_ipic_31__38_Block temp_14 = inObject ;
+  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_AbstractBlockTerminator *) temp_14.readProperty_mTerminator ().ptr (), var_address_3828, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_code_5075, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 162)) ;
+  {
+  GGS__5B_string_5D_ temp_15 = GGS__5B_string_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 171)) ;
+  const GGS_ipic_31__38_Block temp_16 = inObject ;
+  temp_15.plusPlusAssignOperation (callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_AbstractBlockTerminator *) temp_16.readProperty_mTerminator ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 171))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 171)) ;
+  const GGS_ipic_31__38_Block temp_17 = inObject ;
+  const GGS_ipic_31__38_Block temp_18 = inObject ;
+  routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_address_3828, var_code_5075, temp_15, temp_17.readProperty_mTerminatorMin (), temp_18.readProperty_mTerminatorMax (), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 168)) ;
+  }
+  UpEnumerator__5B_code_5D_ enumerator_5283 (var_code_5075) ;
+  while (enumerator_5283.hasCurrentObject ()) {
+    UpEnumerator__5B_u_33__32__5D_ enumerator_5306 (enumerator_5283.current (HERE).readProperty_mBinaryCode ()) ;
+    while (enumerator_5306.hasCurrentObject ()) {
+      {
+      routine_emitCode_3F_ (enumerator_5306.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 178)) ;
+      }
+      enumerator_5306.gotoNextObject () ;
+    }
+    ioArgument_ioAssemblyString.plusAssignOperation(enumerator_5283.current (HERE).readProperty_mAssemblyCode ().add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 180)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 180)) ;
+    enumerator_5283.gotoNextObject () ;
+  }
+  GGS_bigint var_generatedCodeSize_5471 = GGS_bigint::bigintFromU64 (0UL) ;
+  UpEnumerator__5B_code_5D_ enumerator_5506 (var_code_5075) ;
+  while (enumerator_5506.hasCurrentObject ()) {
+    var_generatedCodeSize_5471 = var_generatedCodeSize_5471.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (enumerator_5506.current (HERE).readProperty_mBinaryCode ().getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 185)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 185)).getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 185)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 185)) ;
+    enumerator_5506.gotoNextObject () ;
+  }
+  GalgasBool test_19 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_19) {
+    const GGS_ipic_31__38_Block temp_20 = inObject ;
+    test_19 = GGS_bool (ComparisonKind::notEqual, var_generatedCodeSize_5471.objectCompare (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_AbstractBlockTerminator *) temp_20.readProperty_mTerminator ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 187)).getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 187)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_19) {
+      const GGS_ipic_31__38_Block temp_21 = inObject ;
+      GGS_string var_s_5686 = GGS_string ("*** INTERNAL ERROR ** generated code size (").add_operation (var_generatedCodeSize_5471.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 188)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 188)).add_operation (GGS_string (") != instruction size ("), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 189)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_AbstractBlockTerminator *) temp_21.readProperty_mTerminator ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 189)).getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 189)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 189)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 189)) ;
+      GenericArray <FixItDescription> fixItArray22 ;
+      inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("ipic18_code_generation.galgas4", 190)), var_s_5686, fixItArray22  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 190)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(var_s_5686.add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 191)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 191)) ;
+    }
+  }
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 194)) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @ipic18Block.enterReferencedLabels
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_enterReferencedLabels (const GGS_ipic_31__38_Block inObject,
+                                            const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                            const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                            GGS_stringset & ioArgument_ioReferencedBlockSet,
+                                            Compiler * inCompiler
+                                            COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_Block temp_0 = inObject ;
+  extensionMethod_enterInstructionReferencedLabels (temp_0.readProperty_mInstructionList (), constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 936)) ;
+  const GGS_ipic_31__38_Block temp_1 = inObject ;
+  callExtensionMethod_enterTerminatorReferencedLabels ((cPtr_ipic_31__38_AbstractBlockTerminator *) temp_1.readProperty_mTerminator ().ptr (), constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 941)) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @ipic18Block.optimize
+//--------------------------------------------------------------------------------------------------
+
+void extensionMethod_optimize (const GGS_ipic_31__38_Block inObject,
+                               const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                               const GGS_optimizeFlagStruct constinArgument_inOptimizeFlagStruct,
+                               const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                               GGS_bool & ioArgument_ioOptimizationDone,
+                               GGS_string & ioArgument_ioListFileContents,
+                               GGS_ipic_31__38_Block & outArgument_outOptimizedBlock,
+                               Compiler * inCompiler
+                               COMMA_UNUSED_LOCATION_ARGS) {
+  outArgument_outOptimizedBlock.drop () ; // Release 'out' argument
+  GGS_bool var_optimized_35757 ;
+  GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ var_optimizedInstructionList_35844 ;
+  {
+  const GGS_ipic_31__38_Block temp_0 = inObject ;
+  const GGS_ipic_31__38_Block temp_1 = inObject ;
+  routine_instructionListOptimization_3F__3F__3F__3F__3F__21__26__21_ (constinArgument_inSymbolTable, constinArgument_inOptimizeFlagStruct, constinArgument_inBlockList, temp_0.readProperty_mInstructionList (), temp_1.readProperty_mLabel (), var_optimized_35757, ioArgument_ioListFileContents, var_optimizedInstructionList_35844, inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 958)) ;
+  }
+  const GGS_ipic_31__38_Block temp_2 = inObject ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_optimizedTerminator_35952 = temp_2.readProperty_mTerminator () ;
+  GalgasBool test_3 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_3) {
+    const GGS_ipic_31__38_Block temp_4 = inObject ;
+    test_3 = GGS_bool (ComparisonKind::greaterThan, var_optimizedInstructionList_35844.getter_count (SOURCE_FILE ("ipic18_optimize_block.galgas4", 970)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_bool (nullptr != dynamic_cast <const cPtr_ipic_31__38_ReturnTerminator *> (temp_4.readProperty_mTerminator ().ptr ())) COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 970)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_3) {
+      GGS_ipic_31__38_SequentialInstruction var_lastInstruction_36123 = var_optimizedInstructionList_35844.getter_last (inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 971)).readProperty_mInstruction () ;
+      GalgasBool test_5 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_5) {
+        GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation var_op_36195 (dynamic_cast <const cPtr_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation *> (var_lastInstruction_36123.ptr ())) ;
+        if (nullptr == var_op_36195.ptr ()) {
+          test_5 = GalgasBool::boolFalse ;
+        }
+        if (GalgasBool::boolTrue == test_5) {
+          GalgasBool test_6 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_6) {
+            test_6 = constinArgument_inOptimizeFlagStruct.readProperty_mMOVLWfollowedByRETreplacedByRETLW ().operator_and (GGS_bool (ComparisonKind::equal, var_op_36195.readProperty_mLiteralInstruction ().objectCompare (GGS_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("ipic18_optimize_block.galgas4", 974)))) COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 974)).boolEnum () ;
+            if (GalgasBool::boolTrue == test_6) {
+              {
+              GGS_ipic_31__38_SequentialInstructionWithMinMax joker_36526 ; // Joker input parameter
+              var_optimizedInstructionList_35844.setter_removeLast (joker_36526, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 975)) ;
+              }
+              var_optimizedTerminator_35952 = GGS_ipic_31__38_RetlwTerminator::init_21__21_ (var_op_36195.readProperty_mInstructionLocation (), var_op_36195.readProperty_mLiteralValue (), inCompiler COMMA_HERE) ;
+              var_optimized_35757 = GGS_bool (true) ;
+              const GGS_ipic_31__38_Block temp_7 = inObject ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [M] ").add_operation (temp_7.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 978)).add_operation (GGS_string (": MOVLW k ; RETURN --> RETLW k\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 978)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 978)) ;
+            }
+          }
+        }
+      }
+      if (GalgasBool::boolFalse == test_5) {
+        GalgasBool test_8 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_8) {
+          GGS_ipic_31__38__5F_intermediate_5F_JSR var_jsr_36818 (dynamic_cast <const cPtr_ipic_31__38__5F_intermediate_5F_JSR *> (var_lastInstruction_36123.ptr ())) ;
+          if (nullptr == var_jsr_36818.ptr ()) {
+            test_8 = GalgasBool::boolFalse ;
+          }
+          if (GalgasBool::boolTrue == test_8) {
+            GalgasBool test_9 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_9) {
+              test_9 = constinArgument_inOptimizeFlagStruct.readProperty_mJSRfollowedByRETreplacedByJUMP ().boolEnum () ;
+              if (GalgasBool::boolTrue == test_9) {
+                {
+                GGS_ipic_31__38_SequentialInstructionWithMinMax joker_37033 ; // Joker input parameter
+                var_optimizedInstructionList_35844.setter_removeLast (joker_37033, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 984)) ;
+                }
+                var_optimizedTerminator_35952 = GGS_ipic_31__38_JumpTerminator::init_21__21__21_ (var_jsr_36818.readProperty_mInstructionLocation (), var_jsr_36818.readProperty_mTargetLabel (), var_jsr_36818.readProperty_mKind (), inCompiler COMMA_HERE) ;
+                var_optimized_35757 = GGS_bool (true) ;
+                const GGS_ipic_31__38_Block temp_10 = inObject ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [J] ").add_operation (temp_10.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 987)).add_operation (GGS_string (": JSR "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 987)).add_operation (var_jsr_36818.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 987)).add_operation (GGS_string (" ; RETURN --> JUMP "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 987)).add_operation (var_jsr_36818.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 987)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 987)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 987)) ;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  GalgasBool test_11 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_11) {
+    test_11 = var_optimized_35757.operator_not (SOURCE_FILE ("ipic18_optimize_block.galgas4", 1006)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_11) {
+      const GGS_ipic_31__38_Block temp_12 = inObject ;
+      const GGS_ipic_31__38_Block temp_13 = inObject ;
+      callExtensionMethod_optimizeTerminator ((cPtr_ipic_31__38_AbstractBlockTerminator *) temp_12.readProperty_mTerminator ().ptr (), constinArgument_inSymbolTable, constinArgument_inOptimizeFlagStruct, constinArgument_inBlockList, temp_13.readProperty_mLabel ().readProperty_string (), var_optimized_35757, ioArgument_ioListFileContents, var_optimizedTerminator_35952, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 1007)) ;
+    }
+  }
+  GalgasBool test_14 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_14) {
+    test_14 = var_optimized_35757.boolEnum () ;
+    if (GalgasBool::boolTrue == test_14) {
+      ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      const GGS_ipic_31__38_Block temp_15 = inObject ;
+      const GGS_ipic_31__38_Block temp_16 = inObject ;
+      outArgument_outOptimizedBlock = GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (temp_15.readProperty_mAddress (), temp_16.readProperty_mLabel (), var_optimizedInstructionList_35844, var_optimizedTerminator_35952, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_optimize_block.galgas4", 1025)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_14) {
+    const GGS_ipic_31__38_Block temp_17 = inObject ;
+    outArgument_outOptimizedBlock = temp_17 ;
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @registerExpression.analyzeRegisterExpression
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_registerExpression::method_analyzeRegisterExpression (const GGS_u_33__32_ constinArgument_inAccessBankSplitOffset,
+                                                                const GGS_u_33__32_ constinArgument_inCurrentBank,
+                                                                const GGS_registerTable constinArgument_inRegisterTable,
+                                                                const GGS_constantMap constinArgument_inConstantMap,
+                                                                const GGS_bool constinArgument_inWriteAccess,
+                                                                GGS_ipic_31__38__5F_intermediate_5F_registerExpression & outArgument_outIPICregisterDescription,
+                                                                GGS_bitSliceTable & outArgument_outBitSliceTable,
+                                                                GGS_stringset & ioArgument_ioUsedRegisters,
+                                                                Compiler * inCompiler
+                                                                COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_s_36__34_ var_offset_615 ;
+  const GGS_registerExpression temp_0 = this ;
+  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_0.readProperty_mOffset ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_offset_615, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 17)) ;
+  const GGS_registerExpression temp_1 = this ;
+  ioArgument_ioUsedRegisters.plusPlusAssignOperation (temp_1.readProperty_mRegisterName ().readProperty_string ()  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 18)) ;
+  const GGS_registerExpression temp_2 = this ;
+  GGS_string var_assemblyString_732 = temp_2.readProperty_mRegisterName ().readProperty_string () ;
+  GalgasBool test_3 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_3) {
+    test_3 = GGS_bool (ComparisonKind::greaterThan, var_offset_615.objectCompare (GGS_s_36__34_ (int64_t (0LL)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_3) {
+      var_assemblyString_732.plusAssignOperation(GGS_string (" + ").add_operation (var_offset_615.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 22)).getter_hexString (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 22)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 22)), inCompiler  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 22)) ;
+    }
+  }
+  GGS_u_33__32_ var_registerAddress_870 = GGS_u_33__32_ (uint32_t (0U)) ;
+  GGS__5B_u_33__32__5D_ var_registerAddressList_952 ;
+  GGS_u_33__32_ var_size_987 ;
+  GGS_registerProtection var_protection_1033 ;
+  const GGS_registerExpression temp_4 = this ;
+  GGS_string joker_1020 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (temp_4.readProperty_mRegisterName (), var_registerAddressList_952, var_size_987, outArgument_outBitSliceTable, joker_1020, var_protection_1033, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 26)) ;
+  const GGS_registerExpression temp_5 = this ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, temp_5.readProperty_mRegisterName (), constinArgument_inWriteAccess, var_protection_1033, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 34)) ;
+  GalgasBool test_6 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_6) {
+    test_6 = GGS_bool (ComparisonKind::lowerThan, var_offset_615.objectCompare (GGS_s_36__34_ (int64_t (0LL)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_6) {
+      const GGS_registerExpression temp_7 = this ;
+      GenericArray <FixItDescription> fixItArray8 ;
+      inCompiler->emitSemanticError (temp_7.readProperty_mEndOfOffsetExpression (), GGS_string ("offset (").add_operation (var_offset_615.getter_string (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 37)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 37)).add_operation (GGS_string (") should be >= 0"), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 37)), fixItArray8  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 37)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_6) {
+    GalgasBool test_9 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_9) {
+      test_9 = GGS_bool (ComparisonKind::greaterOrEqual, var_offset_615.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 38)).objectCompare (var_size_987)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_9) {
+        const GGS_registerExpression temp_10 = this ;
+        GenericArray <FixItDescription> fixItArray11 ;
+        inCompiler->emitSemanticError (temp_10.readProperty_mEndOfOffsetExpression (), GGS_string ("this offset is too large: should be lower than ").add_operation (var_size_987.getter_string (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 39)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 39)), fixItArray11  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 39)) ;
+      }
+    }
+  }
+  GGS_bool var_found_1406 = GGS_bool (false) ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_1431 (var_registerAddressList_952) ;
+  bool bool_12 = var_found_1406.operator_not (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 43)).isValidAndTrue () ;
+  if (enumerator_1431.hasCurrentObject () && bool_12) {
+    while (enumerator_1431.hasCurrentObject () && bool_12) {
+      var_found_1406 = GGS_bool (ComparisonKind::lowerThan, enumerator_1431.current (HERE).objectCompare (constinArgument_inAccessBankSplitOffset)).operator_or (GGS_bool (ComparisonKind::greaterOrEqual, enumerator_1431.current (HERE).objectCompare (GGS_u_33__32_ (uint32_t (3840U)).add_operation (constinArgument_inAccessBankSplitOffset, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 44)))) COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 44)) ;
+      var_registerAddress_870 = enumerator_1431.current (HERE) ;
+      enumerator_1431.gotoNextObject () ;
+      if (enumerator_1431.hasCurrentObject ()) {
+        bool_12 = var_found_1406.operator_not (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 43)).isValidAndTrue () ;
+      }
+    }
+  }
+  GGS_bool var_needsBSRaccess_1598 = GGS_bool (false) ;
+  GalgasBool test_13 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_13) {
+    test_13 = var_found_1406.operator_not (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 48)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_13) {
+      var_needsBSRaccess_1598 = GGS_bool (true) ;
+      var_registerAddress_870 = var_registerAddressList_952.getter_first (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 50)) ;
+      GGS_u_33__32_ var_neededBank_1728 = var_registerAddress_870.right_shift_operation (GGS_bigint::bigintFromU64 (8UL), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 51)) ;
+      GalgasBool test_14 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_14) {
+        test_14 = GGS_bool (ComparisonKind::notEqual, var_neededBank_1728.objectCompare (constinArgument_inCurrentBank)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_14) {
+          const GGS_registerExpression temp_15 = this ;
+          GGS_string var_errorMessage_1822 = GGS_string ("Accessing the '").add_operation (temp_15.readProperty_mRegisterName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 53)).add_operation (GGS_string ("' needs the bank selection set to "), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 53)).add_operation (var_neededBank_1728.getter_string (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 53)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 53)) ;
+          GalgasBool test_16 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_16) {
+            test_16 = GGS_bool (ComparisonKind::equal, constinArgument_inCurrentBank.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 54)))).boolEnum () ;
+            if (GalgasBool::boolTrue == test_16) {
+              var_errorMessage_1822.plusAssignOperation(GGS_string (", but current bank selection cannot be known"), inCompiler  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 55)) ;
+            }
+          }
+          if (GalgasBool::boolFalse == test_16) {
+            var_errorMessage_1822.plusAssignOperation(GGS_string (", but current bank selection is set to ").add_operation (constinArgument_inCurrentBank.getter_string (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 57)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 57)), inCompiler  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 57)) ;
+          }
+          const GGS_registerExpression temp_17 = this ;
+          GenericArray <FixItDescription> fixItArray18 ;
+          inCompiler->emitSemanticError (temp_17.readProperty_mRegisterName ().readProperty_location (), var_errorMessage_1822, fixItArray18  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 59)) ;
+        }
+      }
+    }
+  }
+  outArgument_outIPICregisterDescription = GGS_ipic_31__38__5F_intermediate_5F_registerExpression::init_21__21__21_ (var_assemblyString_732, var_registerAddress_870.add_operation (var_offset_615.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 65)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 65)), var_needsBSRaccess_1598, inCompiler COMMA_HERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_analyzeRegisterExpression (cPtr_registerExpression * inObject,
+                                                    const GGS_u_33__32_ constin_inAccessBankSplitOffset,
+                                                    const GGS_u_33__32_ constin_inCurrentBank,
+                                                    const GGS_registerTable constin_inRegisterTable,
+                                                    const GGS_constantMap constin_inConstantMap,
+                                                    const GGS_bool constin_inWriteAccess,
+                                                    GGS_ipic_31__38__5F_intermediate_5F_registerExpression & out_outIPICregisterDescription,
+                                                    GGS_bitSliceTable & out_outBitSliceTable,
+                                                    GGS_stringset & io_ioUsedRegisters,
+                                                    Compiler * inCompiler
+                                                    COMMA_LOCATION_ARGS) {
+  out_outIPICregisterDescription.drop () ;
+  out_outBitSliceTable.drop () ;
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_registerExpression) ;
+    inObject->method_analyzeRegisterExpression (constin_inAccessBankSplitOffset, constin_inCurrentBank, constin_inRegisterTable, constin_inConstantMap, constin_inWriteAccess, out_outIPICregisterDescription, out_outBitSliceTable, io_ioUsedRegisters, inCompiler COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @registerExpression.analyzeRegisterExpressionWithoutCheckingBank
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_registerExpression::method_analyzeRegisterExpressionWithoutCheckingBank (const GGS_registerTable constinArgument_inRegisterTable,
+                                                                                   const GGS_constantMap constinArgument_inConstantMap,
+                                                                                   const GGS_bool constinArgument_inWriteAccess,
+                                                                                   GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication & outArgument_outIPICregisterDescription,
+                                                                                   GGS_stringset & ioArgument_ioUsedRegisters,
+                                                                                   Compiler * inCompiler
+                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_registerExpression temp_0 = this ;
+  ioArgument_ioUsedRegisters.plusPlusAssignOperation (temp_0.readProperty_mRegisterName ().readProperty_string ()  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 79)) ;
+  const GGS_registerExpression temp_1 = this ;
+  GGS_string var_assemblyString_2854 = temp_1.readProperty_mRegisterName ().readProperty_string () ;
+  GGS_s_36__34_ var_offset_2960 ;
+  const GGS_registerExpression temp_2 = this ;
+  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_2.readProperty_mOffset ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_offset_2960, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 82)) ;
+  GalgasBool test_3 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_3) {
+    test_3 = GGS_bool (ComparisonKind::greaterThan, var_offset_2960.objectCompare (GGS_s_36__34_ (int64_t (0LL)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_3) {
+      var_assemblyString_2854.plusAssignOperation(GGS_string (" + ").add_operation (var_offset_2960.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 84)).getter_hexString (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 84)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 84)), inCompiler  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 84)) ;
+    }
+  }
+  GGS__5B_u_33__32__5D_ var_registerAddressList_3132 ;
+  GGS_u_33__32_ var_size_3163 ;
+  GGS_registerProtection var_protection_3179 ;
+  const GGS_registerExpression temp_4 = this ;
+  GGS_bitSliceTable joker_3169_2 ; // Joker input parameter
+  GGS_string joker_3169_1 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (temp_4.readProperty_mRegisterName (), var_registerAddressList_3132, var_size_3163, joker_3169_2, joker_3169_1, var_protection_3179, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 87)) ;
+  const GGS_registerExpression temp_5 = this ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, temp_5.readProperty_mRegisterName (), constinArgument_inWriteAccess, var_protection_3179, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 88)) ;
+  GGS_u_33__32_ var_registerAddress_3294 = var_registerAddressList_3132.getter_first (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 89)) ;
+  GalgasBool test_6 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_6) {
+    test_6 = GGS_bool (ComparisonKind::greaterOrEqual, var_offset_2960.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 91)).objectCompare (var_size_3163)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_6) {
+      const GGS_registerExpression temp_7 = this ;
+      GenericArray <FixItDescription> fixItArray8 ;
+      inCompiler->emitSemanticError (temp_7.readProperty_mEndOfOffsetExpression (), GGS_string ("this offset is too large: should be lower than ").add_operation (var_size_3163.getter_string (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 92)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 92)), fixItArray8  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 92)) ;
+    }
+  }
+  outArgument_outIPICregisterDescription = GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication::init_21__21_ (var_assemblyString_2854, var_registerAddress_3294.add_operation (var_offset_2960.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 97)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 97)), inCompiler COMMA_HERE) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_analyzeRegisterExpressionWithoutCheckingBank (cPtr_registerExpression * inObject,
+                                                                       const GGS_registerTable constin_inRegisterTable,
+                                                                       const GGS_constantMap constin_inConstantMap,
+                                                                       const GGS_bool constin_inWriteAccess,
+                                                                       GGS_ipic_31__38__5F_intermediate_5F_registerExpressionWithoutBSRIndication & out_outIPICregisterDescription,
+                                                                       GGS_stringset & io_ioUsedRegisters,
+                                                                       Compiler * inCompiler
+                                                                       COMMA_LOCATION_ARGS) {
+  out_outIPICregisterDescription.drop () ;
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_registerExpression) ;
+    inObject->method_analyzeRegisterExpressionWithoutCheckingBank (constin_inRegisterTable, constin_inConstantMap, constin_inWriteAccess, out_outIPICregisterDescription, io_ioUsedRegisters, inCompiler COMMA_THERE) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Extension proc @registerExpression.getRegisterAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_registerExpression::method_getRegisterAddress (const GGS_registerTable constinArgument_inRegisterTable,
+                                                         const GGS_constantMap constinArgument_inConstantMap,
+                                                         const GGS_bool constinArgument_inWriteAccess,
+                                                         GGS_stringset & ioArgument_ioUsedRegisters,
+                                                         GGS_u_33__32_ & outArgument_outRegisterAddress,
+                                                         Compiler * inCompiler
+                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  GGS__5B_u_33__32__5D_ var_registerAddressList_4003 ;
+  GGS_u_33__32_ var_size_4034 ;
+  GGS_registerProtection var_protection_4050 ;
+  const GGS_registerExpression temp_0 = this ;
+  GGS_bitSliceTable joker_4040_2 ; // Joker input parameter
+  GGS_string joker_4040_1 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (temp_0.readProperty_mRegisterName (), var_registerAddressList_4003, var_size_4034, joker_4040_2, joker_4040_1, var_protection_4050, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 110)) ;
+  const GGS_registerExpression temp_1 = this ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, temp_1.readProperty_mRegisterName (), constinArgument_inWriteAccess, var_protection_4050, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 111)) ;
+  GGS_s_36__34_ var_offset_4223 ;
+  const GGS_registerExpression temp_2 = this ;
+  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_2.readProperty_mOffset ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_offset_4223, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 113)) ;
+  GalgasBool test_3 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_3) {
+    test_3 = GGS_bool (ComparisonKind::lowerThan, var_offset_4223.objectCompare (GGS_s_36__34_ (int64_t (0LL)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_3) {
+      const GGS_registerExpression temp_4 = this ;
+      GenericArray <FixItDescription> fixItArray5 ;
+      inCompiler->emitSemanticError (temp_4.readProperty_mEndOfOffsetExpression (), GGS_string ("offset (").add_operation (var_offset_4223.getter_string (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 115)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 115)).add_operation (GGS_string (") should be >= 0"), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 115)), fixItArray5  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 115)) ;
+      outArgument_outRegisterAddress.drop () ; // Release error dropped variable
+    }
+  }
+  if (GalgasBool::boolFalse == test_3) {
+    GalgasBool test_6 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_6) {
+      test_6 = GGS_bool (ComparisonKind::greaterOrEqual, var_offset_4223.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 116)).objectCompare (var_size_4034)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_6) {
+        const GGS_registerExpression temp_7 = this ;
+        GenericArray <FixItDescription> fixItArray8 ;
+        inCompiler->emitSemanticError (temp_7.readProperty_mEndOfOffsetExpression (), GGS_string ("this offset is too large: should be lower than ").add_operation (var_size_4034.getter_string (SOURCE_FILE ("ipic18_build_block_representation.galgas4", 117)), inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 117)), fixItArray8  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 117)) ;
+        outArgument_outRegisterAddress.drop () ; // Release error dropped variable
+      }
+    }
+    if (GalgasBool::boolFalse == test_6) {
+      outArgument_outRegisterAddress = var_registerAddressList_4003.getter_first (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 119)) ;
+      outArgument_outRegisterAddress.plusAssignOperation(var_offset_4223.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 120)), inCompiler  COMMA_SOURCE_FILE ("ipic18_build_block_representation.galgas4", 120)) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void callExtensionMethod_getRegisterAddress (cPtr_registerExpression * inObject,
+                                             const GGS_registerTable constin_inRegisterTable,
+                                             const GGS_constantMap constin_inConstantMap,
+                                             const GGS_bool constin_inWriteAccess,
+                                             GGS_stringset & io_ioUsedRegisters,
+                                             GGS_u_33__32_ & out_outRegisterAddress,
+                                             Compiler * inCompiler
+                                             COMMA_LOCATION_ARGS) {
+  out_outRegisterAddress.drop () ;
+  if (nullptr != inObject) {
+    macroValidSharedObject (inObject, cPtr_registerExpression) ;
+    inObject->method_getRegisterAddress (constin_inRegisterTable, constin_inConstantMap, constin_inWriteAccess, io_ioUsedRegisters, out_outRegisterAddress, inCompiler COMMA_THERE) ;
+  }
 }
 

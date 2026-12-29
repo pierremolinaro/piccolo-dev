@@ -33,13 +33,13 @@ func @conditional_branch.condition () -> @string {
 func @pic18InstructionWithNoOperandKind.assemblyCode
   () -> @string {
   switch self
-  case CLRWDT : result = "CLRWDT"
-  case DAW : result = "DAW"
-  case NOP : result = "NOP"
-  case POP : result = "POP"
-  case PUSH : result = "PUSH"
-  case RESET : result = "RESET"
-  case SLEEP : result = "SLEEP"
+  case clrwdt : result = "CLRWDT"
+  case daw : result = "DAW"
+  case nop : result = "NOP"
+  case pop : result = "POP"
+  case push : result = "PUSH"
+  case reset : result = "RESET"
+  case sleep : result = "SLEEP"
   end
 }
 
@@ -47,15 +47,15 @@ func @pic18InstructionWithNoOperandKind.assemblyCode
 
 func @FA_instruction_base_code.mnemonic () -> @string {
   switch self
-    case CLRF   : result = "CLRF"
-    case CPFSEQ : result = "CPFSEQ"
-    case CPFSGT : result = "CPFSGT"
-    case CPFSLT : result = "CPFSLT"
-    case MOVWF  : result = "MOVWF"
-    case MULWF  : result = "MULWF"
-    case NEGF   : result = "NEGF"
-    case SETF   : result = "SETF"
-    case TSTFSZ : result = "TSTFSZ"
+    case clrf   : result = "CLRF"
+    case cpfseq : result = "CPFSEQ"
+    case cpfsgt : result = "CPFSGT"
+    case cpfslt : result = "CPFSLT"
+    case movwf  : result = "MOVWF"
+    case mulwf  : result = "MULWF"
+    case negf   : result = "NEGF"
+    case setf   : result = "SETF"
+    case tstfsz : result = "TSTFSZ"
   end
 }
 
@@ -63,9 +63,9 @@ func @FA_instruction_base_code.mnemonic () -> @string {
 
 func @bit_oriented_op.mnemonic  () -> @string {
   switch self
-    case BCF : result = "BCF"
-    case BSF : result = "BSF"
-    case BTG : result = "BTG"
+    case bcf : result = "BCF"
+    case bsf : result = "BSF"
+    case btg : result = "BTG"
   end
 }
 
@@ -88,13 +88,13 @@ func @conditional_branch.mnemonic  () -> @string {
 
 func @literal_instruction_opcode.mnemonic () -> @string {
   switch self
-    case ADDLW : result = "ADDLW"
-    case ANDLW : result = "ANDLW"
-    case IORLW : result = "IORLW"
-    case MOVLW : result = "MOVLW"
-    case MULLW : result = "MULLW"
-    case SUBLW : result = "SUBLW"
-    case XORLW : result = "XORLW"
+    case addlw : result = "ADDLW"
+    case andlw : result = "ANDLW"
+    case iorlw : result = "IORLW"
+    case movlw : result = "MOVLW"
+    case mullw : result = "MULLW"
+    case sublw : result = "SUBLW"
+    case xorlw : result = "XORLW"
   end
 }
 

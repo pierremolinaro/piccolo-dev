@@ -183,11 +183,11 @@ before {
 
 //----------------------------------------------------------------------------*
 
-case . "piccolo"
-#errorMessage "a source text file with the .piccolo extension"
-grammar pic18_grammar
-?sourceFilePath:@lstring inSourceFile {
-  grammar pic18_grammar () in inSourceFile
+//case . "piccolo"
+//#errorMessage "a source text file with the .piccolo extension"
+//grammar pic18_grammar
+proc buildProject (?sourceFilePath: @string _inSourceFile) {
+//  grammar pic18_grammar () in inSourceFile.nowhere
 }
 
 //----------------------------------------------------------------------------*

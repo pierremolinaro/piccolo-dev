@@ -1,648 +1,5 @@
 #include "all-declarations-10.h"
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_andCondition.build_intermediate_condition_instructions
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_andCondition::method_build_5F_intermediate_5F_condition_5F_instructions (const GGS_u_33__32_ constinArgument_inCurrentPage,
-                                                                                               const GGS_registerTable constinArgument_inRegisterTable,
-                                                                                               const GGS_constantMap constinArgument_inConstantMap,
-                                                                                               GGS_u_33__32_ & ioArgument_ioLocalLabelIndex,
-                                                                                               const GGS_bool constinArgument_inComplementaryBranch,
-                                                                                               const GGS_location constinArgument_inInstructionLocation,
-                                                                                               const GGS_string constinArgument_inTargetLabel,
-                                                                                               GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                                                               GGS_stringset & ioArgument_ioUsedRegisters,
-                                                                                               Compiler * inCompiler
-                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    test_0 = constinArgument_inComplementaryBranch.boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      const GGS_baseline_5F_andCondition temp_1 = this ;
-      callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_1.readProperty_mLeftExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 901)) ;
-      const GGS_baseline_5F_andCondition temp_2 = this ;
-      callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_2.readProperty_mRightExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 912)) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_0) {
-    GGS_string var_label_30__32679 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 924)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 924)) ;
-    ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 924)) ;
-    const GGS_baseline_5F_andCondition temp_3 = this ;
-    callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_3.readProperty_mLeftExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, var_label_30__32679, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 925)) ;
-    const GGS_baseline_5F_andCondition temp_4 = this ;
-    callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_4.readProperty_mRightExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 936)) ;
-    ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_label_30__32679, constinArgument_inInstructionLocation, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 947)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_bitTest_in_structured_if_condition.build_intermediate_condition_instructions
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::method_build_5F_intermediate_5F_condition_5F_instructions (const GGS_u_33__32_ /* constinArgument__5F_inCurrentPage */,
-                                                                                                                                 const GGS_registerTable constinArgument_inRegisterTable,
-                                                                                                                                 const GGS_constantMap constinArgument_inConstantMap,
-                                                                                                                                 GGS_u_33__32_ & /* ioArgument__5F_ioLocalLabelIndex */,
-                                                                                                                                 const GGS_bool constinArgument_inComplementaryBranch,
-                                                                                                                                 const GGS_location constinArgument_inInstructionLocation,
-                                                                                                                                 const GGS_string constinArgument_inTargetLabel,
-                                                                                                                                 GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                                                                                                 GGS_stringset & ioArgument_ioUsedRegisters,
-                                                                                                                                 Compiler * inCompiler
-                                                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_baseline_5F_intermediate_5F_registerExpression var_intermediateRegisterDescription_34112 ;
-  GGS_bitSliceTable var_bitSliceTable_34169 ;
-  const GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition temp_0 = this ;
-  callExtensionMethod_resolveBaselineAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_intermediateRegisterDescription_34112, var_bitSliceTable_34169, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 964)) ;
-  GGS_u_33__32_ var_bitNumber_34333 ;
-  const GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition temp_1 = this ;
-  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_34169, var_bitNumber_34333, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 971)) ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::init_21__21__21__21_ (constinArgument_inInstructionLocation, constinArgument_inComplementaryBranch, var_intermediateRegisterDescription_34112, var_bitNumber_34333, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 978)) ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_GOTO::init_21__21_ (constinArgument_inInstructionLocation, GGS_lstring::init_21__21_ (constinArgument_inTargetLabel, constinArgument_inInstructionLocation, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 984)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_NULL.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_NULL::getter_length (Compiler */* inCompiler */
-                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  result = GGS_u_33__32_ (uint32_t (0U)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_pseudo_PAGE.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE::getter_length (Compiler */* inCompiler */
-                                                                              COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  result = GGS_u_33__32_ (uint32_t (0U)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_pseudo_BEGIN_ROUTINE.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::getter_length (Compiler */* inCompiler */
-                                                                                          COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  result = GGS_u_33__32_ (uint32_t (0U)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_pseudo_END_ROUTINE.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::getter_length (Compiler */* inCompiler */
-                                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  result = GGS_u_33__32_ (uint32_t (0U)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_pseudo_LABEL.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL::getter_length (Compiler */* inCompiler */
-                                                                               COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  result = GGS_u_33__32_ (uint32_t (0U)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_actualInstruction.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_actualInstruction::getter_length (Compiler */* inCompiler */
-                                                                                 COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  result = GGS_u_33__32_ (uint32_t (1U)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_JUMP.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_JUMP::getter_length (Compiler * inCompiler
-                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  const GGS_baseline_5F_intermediate_5F_JUMP temp_0 = this ;
-  const GGS_baseline_5F_intermediate_5F_JUMP temp_1 = this ;
-  result = GGS_u_33__32_ (uint32_t (1U)).add_operation (temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 40)).getter_oneBitCount (SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 40)), inCompiler COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 40)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_JSR.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_JSR::getter_length (Compiler * inCompiler
-                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  const GGS_baseline_5F_intermediate_5F_JSR temp_0 = this ;
-  const GGS_baseline_5F_intermediate_5F_JSR temp_1 = this ;
-  result = GGS_u_33__32_ (uint32_t (1U)).add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)).getter_oneBitCount (SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)), inCompiler COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)), inCompiler COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)) ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_instruction_MNOP.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP::getter_length (Compiler */* inCompiler */
-                                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  const GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP temp_0 = this ;
-  result = temp_0.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ () ;
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension func @baseline_intermediate_incDecRegisterInCondition.length
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::getter_length (Compiler */* inCompiler */
-                                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_1 = this ;
-    test_0 = temp_1.readProperty_mBranchIfZero ().boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      result = GGS_u_33__32_ (uint32_t (3U)) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_0) {
-    result = GGS_u_33__32_ (uint32_t (2U)) ;
-  }
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Routine emitBaselineCodeAtWordAddress?&?&
-//--------------------------------------------------------------------------------------------------
-
-void routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (const GGS_u_33__32_ constinArgument_inCode,
-                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                            const GGS_baseline_5F_assembly_5F_instruction constinArgument_inInstruction,
-                                                            GGS_string & ioArgument_ioListFileContents,
-                                                            Compiler * inCompiler
-                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("   ").add_operation (extensionGetter_x_34_String (ioArgument_ioWordAddress.multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" ").add_operation (extensionGetter_x_34_String (constinArgument_inCode, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)) ;
-  callExtensionMethod_print ((cPtr_baseline_5F_assembly_5F_instruction *) constinArgument_inInstruction.ptr (), ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 10)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 11)) ;
-  {
-  routine_emitCode_3F_ (constinArgument_inCode, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 12)) ;
-  }
-  ioArgument_ioWordAddress = ioArgument_ioWordAddress.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 13)) ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Routine emitNoBaselineCodeAtWordAddress??&
-//--------------------------------------------------------------------------------------------------
-
-void routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (const GGS_u_33__32_ constinArgument_inWordAddress,
-                                                          const GGS_baseline_5F_assembly_5F_instruction constinArgument_inInstruction,
-                                                          GGS_string & ioArgument_ioListFileContents,
-                                                          Compiler * inCompiler
-                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("   ").add_operation (extensionGetter_x_34_String (constinArgument_inWordAddress.multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("      "), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 23)) ;
-  callExtensionMethod_print ((cPtr_baseline_5F_assembly_5F_instruction *) constinArgument_inInstruction.ptr (), ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 24)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 25)) ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_pseudo_LABEL.enterLabelAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL::method_enterLabelAtAddress (GGS_baseline_5F_symbolTable & ioArgument_ioRoutineSymbolTable,
-                                                                               GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_baseline_5F_assembly_5F_pseudo_5F_LABEL temp_0 = this ;
-  ioArgument_ioRoutineSymbolTable.setter_insertKey (temp_0.readProperty_mLabel (), ioArgument_ioWordAddress, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 52)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_pseudo_ORG.enterLabelAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG::method_enterLabelAtAddress (GGS_baseline_5F_symbolTable & /* ioArgument__5F_ioRoutineSymbolTable */,
-                                                                             GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                             Compiler * /* inCompiler */
-                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_0 = this ;
-  ioArgument_ioWordAddress = temp_0.readProperty_mOrigin () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_actualInstruction.enterLabelAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_actualInstruction::method_enterLabelAtAddress (GGS_baseline_5F_symbolTable & /* ioArgument__5F_ioRoutineSymbolTable */,
-                                                                                 GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_baseline_5F_assembly_5F_actualInstruction temp_0 = this ;
-  ioArgument_ioWordAddress = ioArgument_ioWordAddress.add_operation (callExtensionGetter_length ((const cPtr_baseline_5F_assembly_5F_actualInstruction *) temp_0.ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 68)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 68)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_pseudo_BEGINOFROUTINE.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                                GGS_string & ioArgument_ioListFileContents,
-                                                                                                GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                                Compiler * inCompiler
-                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    const GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE temp_1 = this ;
-    test_0 = temp_1.readProperty_mIsRegular ().operator_and (GGS_bool (ComparisonKind::notEqual, ioArgument_ioWordAddress.operator_and (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 81)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 81)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      const GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE temp_2 = this ;
-      GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (temp_2.readProperty_mRoutineName ().readProperty_location (), GGS_string ("the 8th bit of the routine address is not 0; a regular routine should be begin in the first half of a page"), fixItArray3  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 82)) ;
-    }
-  }
-  {
-  const GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE temp_4 = this ;
-  routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (ioArgument_ioWordAddress, temp_4, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 84)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_pseudo_ENDOFROUTINE.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                              GGS_string & ioArgument_ioListFileContents,
-                                                                                              GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                              Compiler * inCompiler
-                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_1 = this ;
-    test_0 = GGS_bool (ComparisonKind::greaterThan, ioArgument_ioWordAddress.objectCompare (temp_1.readProperty_mPage ().multiply_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 93)).add_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 93)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_2 = this ;
-      const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_3 = this ;
-      const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_4 = this ;
-      GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (temp_2.readProperty_mRoutineName ().readProperty_location (), GGS_string ("the routine is too large, it does not lie in page ").add_operation (temp_3.readProperty_mPage ().getter_string (SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (ioArgument_ioWordAddress.subtract_operation (temp_4.readProperty_mPage ().multiply_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).getter_string (SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (GGS_string (" word(s) in excess)"), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), fixItArray5  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)) ;
-    }
-  }
-  {
-  const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_6 = this ;
-  routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (ioArgument_ioWordAddress, temp_6, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 96)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_pseudo_ORG.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                     GGS_string & ioArgument_ioListFileContents,
-                                                                                     GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                     Compiler * inCompiler
-                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_0 = this ;
-  ioArgument_ioWordAddress = temp_0.readProperty_mOrigin () ;
-  {
-  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_1 = this ;
-  routine_setEmitAddress_3F_ (temp_1.readProperty_mOrigin ().multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 106)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 106)) ;
-  }
-  {
-  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_2 = this ;
-  routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (ioArgument_ioWordAddress, temp_2, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 107)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_instruction_FD.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_instruction_5F_FD::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                         GGS_string & ioArgument_ioListFileContents,
-                                                                                         GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_code_4742 ;
-  const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_0 = this ;
-  switch (temp_0.readProperty_mInstruction ().enumValue ()) {
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::invalid:
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_ADDWF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (448U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_ANDWF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (320U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_COMF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (576U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_DECF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (192U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_DECFSZ:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (704U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_INCF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (640U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_INCFSZ:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (15360U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_IORWF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (256U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_MOVF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (512U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_RLF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (832U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_RRF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (768U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_SUBWF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (128U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_SWAPF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (896U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_XORWF:
-    {
-      var_code_4742 = GGS_u_33__32_ (uint32_t (384U)) ;
-    }
-    break ;
-  }
-  GalgasBool test_1 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_1) {
-    const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_2 = this ;
-    test_1 = temp_2.readProperty_m_5F_W_5F_isDestination ().operator_not (SOURCE_FILE ("baseline_build_binary_code.galgas4", 134)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_1) {
-      var_code_4742 = var_code_4742.operator_or (GGS_u_33__32_ (uint32_t (32U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 135)) ;
-    }
-  }
-  const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_3 = this ;
-  var_code_4742 = var_code_4742.operator_or (temp_3.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 137)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 137)) ;
-  {
-  const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_4 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_4742, ioArgument_ioWordAddress, temp_4, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 138)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_instruction_F.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_instruction_5F_F::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                        GGS_string & ioArgument_ioListFileContents,
-                                                                                        GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                        Compiler * inCompiler
-                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_code_5701 ;
-  const GGS_baseline_5F_assembly_5F_instruction_5F_F temp_0 = this ;
-  switch (temp_0.readProperty_mInstruction ().enumValue ()) {
-  case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::invalid:
-    break ;
-  case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_CLRF:
-    {
-      var_code_5701 = GGS_u_33__32_ (uint32_t (96U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_MOVWF:
-    {
-      var_code_5701 = GGS_u_33__32_ (uint32_t (32U)) ;
-    }
-    break ;
-  }
-  const GGS_baseline_5F_assembly_5F_instruction_5F_F temp_1 = this ;
-  var_code_5701 = var_code_5701.operator_or (temp_1.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 152)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 152)) ;
-  {
-  const GGS_baseline_5F_assembly_5F_instruction_5F_F temp_2 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_5701, ioArgument_ioWordAddress, temp_2, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 153)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_instruction_FB.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_instruction_5F_FB::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                         GGS_string & ioArgument_ioListFileContents,
-                                                                                         GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                         Compiler * inCompiler
-                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_code_6239 ;
-  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_0 = this ;
-  switch (temp_0.readProperty_mInstruction ().enumValue ()) {
-  case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::invalid:
-    break ;
-  case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::enum_BCF:
-    {
-      var_code_6239 = GGS_u_33__32_ (uint32_t (1024U)) ;
-    }
-    break ;
-  case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::enum_BSF:
-    {
-      var_code_6239 = GGS_u_33__32_ (uint32_t (1280U)) ;
-    }
-    break ;
-  }
-  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_1 = this ;
-  var_code_6239 = var_code_6239.operator_or (temp_1.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 167)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 167)) ;
-  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_2 = this ;
-  var_code_6239 = var_code_6239.operator_or (temp_2.readProperty_mBitNumber ().left_shift_operation (GGS_bigint ("5", inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 168)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 168)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 168)) ;
-  {
-  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_3 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_6239, ioArgument_ioWordAddress, temp_3, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 169)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_instruction_BitTestSkip.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                                  GGS_string & ioArgument_ioListFileContents,
-                                                                                                  GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                                  Compiler * inCompiler
-                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_code_6835 ;
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_1 = this ;
-    test_0 = temp_1.readProperty_mSkipIfSet ().boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      var_code_6835 = GGS_u_33__32_ (uint32_t (1792U)) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_0) {
-    var_code_6835 = GGS_u_33__32_ (uint32_t (1536U)) ;
-  }
-  const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_2 = this ;
-  var_code_6835 = var_code_6835.operator_or (temp_2.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 185)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 185)) ;
-  const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_3 = this ;
-  var_code_6835 = var_code_6835.operator_or (temp_3.readProperty_mBitNumber ().left_shift_operation (GGS_bigint ("5", inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 186)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 186)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 186)) ;
-  {
-  const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_4 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_6835, ioArgument_ioWordAddress, temp_4, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 187)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_GOTO.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_GOTO::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable constinArgument_inRoutineSymbolTable,
-                                                                            GGS_string & ioArgument_ioListFileContents,
-                                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_targetAddress_7457 ;
-  const GGS_baseline_5F_assembly_5F_GOTO temp_0 = this ;
-  constinArgument_inRoutineSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabel (), var_targetAddress_7457, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 197)) ;
-  {
-  const GGS_baseline_5F_assembly_5F_GOTO temp_1 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (2560U)).operator_or (var_targetAddress_7457.operator_and (GGS_u_33__32_ (uint32_t (511U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 199)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 199)), ioArgument_ioWordAddress, temp_1, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 199)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_SKIP.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_SKIP::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                            GGS_string & ioArgument_ioListFileContents,
-                                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_baseline_5F_assembly_5F_SKIP temp_0 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (2560U)).operator_or (ioArgument_ioWordAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)).operator_and (GGS_u_33__32_ (uint32_t (511U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)), ioArgument_ioWordAddress, temp_0, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_CALL.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_CALL::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable constinArgument_inRoutineSymbolTable,
-                                                                            GGS_string & ioArgument_ioListFileContents,
-                                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                            Compiler * inCompiler
-                                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_targetAddress_8297 ;
-  const GGS_baseline_5F_assembly_5F_CALL temp_0 = this ;
-  constinArgument_inRoutineSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabel (), var_targetAddress_8297, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 218)) ;
-  {
-  const GGS_baseline_5F_assembly_5F_CALL temp_1 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (2304U)).operator_or (var_targetAddress_8297.operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 220)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 220)), ioArgument_ioWordAddress, temp_1, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 220)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @baseline_assembly_incDecRegisterInCondition.generateBinaryCodeAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                                                 GGS_string & ioArgument_ioListFileContents,
-                                                                                                 GGS_u_33__32_ & ioArgument_ioWordAddress,
-                                                                                                 Compiler * inCompiler
-                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_code_8700 ;
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_1 = this ;
-    test_0 = temp_1.readProperty_mIncrement ().boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      var_code_8700 = GGS_u_33__32_ (uint32_t (960U)) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_0) {
-    var_code_8700 = GGS_u_33__32_ (uint32_t (704U)) ;
-  }
-  GalgasBool test_2 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_2) {
-    const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_3 = this ;
-    test_2 = temp_3.readProperty_m_5F_W_5F_isDestination ().operator_not (SOURCE_FILE ("baseline_build_binary_code.galgas4", 235)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_2) {
-      var_code_8700 = var_code_8700.operator_or (GGS_u_33__32_ (uint32_t (32U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 236)) ;
-    }
-  }
-  const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_4 = this ;
-  var_code_8700 = var_code_8700.operator_or (temp_4.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 238)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 238)) ;
-  {
-  const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_5 = this ;
-  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_8700, ioArgument_ioWordAddress, temp_5, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 239)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
 //   Overriding extension proc @baseline_assembly_WO_OPERAND.generateBinaryCodeAtAddress
 //--------------------------------------------------------------------------------------------------
 
@@ -656,27 +13,27 @@ void cPtr_baseline_5F_assembly_5F_WO_5F_OPERAND::method_generateBinaryCodeAtAddr
   switch (temp_0.readProperty_mInstruction ().enumValue ()) {
   case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::invalid:
     break ;
-  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_CLRW:
+  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_clrw:
     {
       var_code_9300 = GGS_u_33__32_ (uint32_t (64U)) ;
     }
     break ;
-  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_NOP:
+  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_nop:
     {
       var_code_9300 = GGS_u_33__32_ (uint32_t (0U)) ;
     }
     break ;
-  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_CLRWDT:
+  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_clrwdt:
     {
       var_code_9300 = GGS_u_33__32_ (uint32_t (4U)) ;
     }
     break ;
-  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_OPTION_5F_:
+  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_option_5F_:
     {
       var_code_9300 = GGS_u_33__32_ (uint32_t (2U)) ;
     }
     break ;
-  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_SLEEP:
+  case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_sleep:
     {
       var_code_9300 = GGS_u_33__32_ (uint32_t (3U)) ;
     }
@@ -718,27 +75,27 @@ void cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation::method_genera
   switch (temp_0.readProperty_mInstruction ().enumValue ()) {
   case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::invalid:
     break ;
-  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_ANDLW:
+  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_andlw:
     {
       var_code_10230 = GGS_u_33__32_ (uint32_t (3584U)) ;
     }
     break ;
-  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_IORLW:
+  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_iorlw:
     {
       var_code_10230 = GGS_u_33__32_ (uint32_t (3328U)) ;
     }
     break ;
-  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_MOVLW:
+  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_movlw:
     {
       var_code_10230 = GGS_u_33__32_ (uint32_t (3072U)) ;
     }
     break ;
-  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_RETLW:
+  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_retlw:
     {
       var_code_10230 = GGS_u_33__32_ (uint32_t (2048U)) ;
     }
     break ;
-  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_XORLW:
+  case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_xorlw:
     {
       var_code_10230 = GGS_u_33__32_ (uint32_t (3840U)) ;
     }
@@ -791,7 +148,7 @@ void routine_build_5F_baseline_5F_binary_5F_code_3F__3F__26__21_ (const GGS__5B_
                                                                   Compiler * inCompiler
                                                                   COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outUsedROMsize.drop () ; // Release 'out' argument
-  GGS_baseline_5F_symbolTable var_symbolTable_11863 = GGS_baseline_5F_symbolTable::init (inCompiler COMMA_HERE) ;
+  GGS_baseline_5F_symbolTable var_symbolTable_11863 = GGS_baseline_5F_symbolTable::init (HERE) ;
   GGS_u_33__32_ var_currentWordAddress_11912 = GGS_u_33__32_ (uint32_t (0U)) ;
   UpEnumerator__5B_baseline_5F_assembly_5F_instruction_5D_ enumerator_11946 (constinArgument_inAssemblyInstructionList) ;
   while (enumerator_11946.hasCurrentObject ()) {
@@ -843,7 +200,7 @@ void cPtr_baseline_5F_instruction_5F_literalOperation::method_shouldTerminateWit
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_baseline_5F_instruction_5F_literalOperation temp_1 = this ;
-    test_0 = GGS_bool (ComparisonKind::notEqual, temp_1.readProperty_mLiteralInstruction ().objectCompare (GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_MOVLW (SOURCE_FILE ("baseline_compilation.galgas4", 23)))).boolEnum () ;
+    test_0 = GGS_bool (ComparisonKind::notEqual, temp_1.readProperty_mLiteralInstruction ().objectCompare (GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("baseline_compilation.galgas4", 23)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_baseline_5F_instruction_5F_literalOperation temp_2 = this ;
       GenericArray <FixItDescription> fixItArray3 ;
@@ -972,9 +329,9 @@ void routine_baseline_5F_analysis_3F__3F_ (const GGS_baseline_5F_model constinAr
   {
   routine_buildConfig_3F__3F__26__21_ (var_piccoloDeviceModel_4509.readProperty_mConfigRegisterMap (), constinArgument_inPiccoloModel.readProperty_mConfigDefinitionList (), var_listFileContents_4378, var_actualConfigurationMap_5034, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 106)) ;
   }
-  GGS_constantMap var_constantMap_5134 = GGS_constantMap::init (inCompiler COMMA_HERE) ;
+  GGS_constantMap var_constantMap_5134 = GGS_constantMap::init (HERE) ;
   GGS_registerTable var_registerTable_5173 = var_piccoloDeviceModel_4509.readProperty_mRegisterTable () ;
-  GGS_stringset var_usedRegisters_5269 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_usedRegisters_5269 = GGS_stringset::init (HERE) ;
   UpEnumerator__5B_constantDefinition_5D_ enumerator_5315 (constinArgument_inPiccoloModel.readProperty_mConstantDefinitionList ()) ;
   while (enumerator_5315.hasCurrentObject ()) {
     GGS_s_36__34_ var_result_5404 ;
@@ -999,7 +356,7 @@ void routine_baseline_5F_analysis_3F__3F_ (const GGS_baseline_5F_model constinAr
   {
   routine_analyze_5F_ram_5F_sections_3F__3F__3F__26__26__3F__26__26__21_ (GGS_string ("DECLARED VARIABLES"), constinArgument_inPiccoloModel.readProperty_mRamDefinitionList (), var_constantMap_5134, var_usedRegisters_5269, var_ramBank_5751, var_piccoloDeviceModel_4509.readProperty_mRegisterTable (), var_listFileContents_4378, var_registerTable_5173, var_declaredByteMap_6047, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 127)) ;
   }
-  GGS_baselineRoutineMap var_routineMap_6126 = GGS_baselineRoutineMap::init (inCompiler COMMA_HERE) ;
+  GGS_baselineRoutineMap var_routineMap_6126 = GGS_baselineRoutineMap::init (HERE) ;
   UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_6188 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
   while (enumerator_6188.hasCurrentObject ()) {
     {
@@ -1066,7 +423,7 @@ void routine_baseline_5F_analysis_3F__3F_ (const GGS_baseline_5F_model constinAr
     }
     enumerator_7316.gotoNextObject () ;
   }
-  GGS__5B_baseline_5F_routineDefinition_5D_ var_sortedRoutineDefinitionList_7671 = GGS__5B_baseline_5F_routineDefinition_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_baseline_5F_routineDefinition_5D_ var_sortedRoutineDefinitionList_7671 = GGS__5B_baseline_5F_routineDefinition_5D_::init (HERE) ;
   UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_7760 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
   while (enumerator_7760.hasCurrentObject ()) {
     GalgasBool test_16 = GalgasBool::boolTrue ;
@@ -1083,101 +440,94 @@ void routine_baseline_5F_analysis_3F__3F_ (const GGS_baseline_5F_model constinAr
     }
     enumerator_7760.gotoNextObject () ;
   }
-  GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ var_intermediateInstructionList_8285 = GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ var_intermediateInstructionList_8285 = GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::init (HERE) ;
   GalgasBool test_17 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_17) {
     test_17 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 196)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_17) {
       GGS_u_33__32_ var_currentPage_8407 = GGS_u_33__32_ (uint32_t (0U)) ;
       GGS_u_33__32_ var_localLabelIndex_8436 = GGS_u_33__32_ (uint32_t (0U)) ;
-      if (var_totalPageCount_7227.isValid ()) {
-        uint32_t variant_8460 = var_totalPageCount_7227.u32 () ;
-        bool loop_8460 = true ;
-        while (loop_8460) {
-          loop_8460 = GGS_bool (ComparisonKind::lowerThan, var_currentPage_8407.objectCompare (var_totalPageCount_7227)).isValid () ;
+      bool loop_8460 = true ;
+      while (loop_8460) {
+        GalgasBool test_18 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_18) {
+          test_18 = GGS_bool (ComparisonKind::lowerThan, var_currentPage_8407.objectCompare (var_totalPageCount_7227)).boolEnum () ;
+          loop_8460 = test_18 == GalgasBool::boolTrue ;
           if (loop_8460) {
-            loop_8460 = GGS_bool (ComparisonKind::lowerThan, var_currentPage_8407.objectCompare (var_totalPageCount_7227)).boolValue () ;
-          }
-          if (loop_8460 && (0 == variant_8460)) {
-            loop_8460 = false ;
-            inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_compilation.galgas4", 199)) ;
-          }
-          if (loop_8460) {
-            variant_8460 -= 1 ;
-            GGS_bool var_pseudo_5F_PAGE_5F_generated_8536 = GGS_bool (false) ;
-            UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_8581 (var_sortedRoutineDefinitionList_7671) ;
-            while (enumerator_8581.hasCurrentObject ()) {
-              GalgasBool test_18 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_18) {
-                test_18 = GGS_bool (ComparisonKind::equal, enumerator_8581.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (var_currentPage_8407)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_18) {
-                  GalgasBool test_19 = GalgasBool::boolTrue ;
-                  if (GalgasBool::boolTrue == test_19) {
-                    test_19 = var_pseudo_5F_PAGE_5F_generated_8536.operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 204)).boolEnum () ;
-                    if (GalgasBool::boolTrue == test_19) {
-                      var_pseudo_5F_PAGE_5F_generated_8536 = GGS_bool (true) ;
+            GGS_bool var_pseudo_5F_PAGE_5F_generated_8519 = GGS_bool (false) ;
+            UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_8564 (var_sortedRoutineDefinitionList_7671) ;
+            while (enumerator_8564.hasCurrentObject ()) {
+              GalgasBool test_19 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_19) {
+                test_19 = GGS_bool (ComparisonKind::equal, enumerator_8564.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (var_currentPage_8407)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_19) {
+                  GalgasBool test_20 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_20) {
+                    test_20 = var_pseudo_5F_PAGE_5F_generated_8519.operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 204)).boolEnum () ;
+                    if (GalgasBool::boolTrue == test_20) {
+                      var_pseudo_5F_PAGE_5F_generated_8519 = GGS_bool (true) ;
                       var_intermediateInstructionList_8285.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_PAGE::init_21_ (var_currentPage_8407, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 206)) ;
                     }
                   }
-                  GGS_routineKind var_routineKind_8902 ;
-                  GalgasBool test_20 = GalgasBool::boolTrue ;
-                  if (GalgasBool::boolTrue == test_20) {
-                    test_20 = enumerator_8581.current (HERE).readProperty_mIsNoReturn ().boolEnum () ;
-                    if (GalgasBool::boolTrue == test_20) {
-                      var_routineKind_8902 = GGS_routineKind::class_func_noReturnRoutine (SOURCE_FILE ("baseline_compilation.galgas4", 211)) ;
-                      GalgasBool test_21 = GalgasBool::boolTrue ;
-                      if (GalgasBool::boolTrue == test_21) {
-                        test_21 = GGS_bool (ComparisonKind::equal, enumerator_8581.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("baseline_compilation.galgas4", 213)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-                        if (GalgasBool::boolTrue == test_21) {
-                          GenericArray <FixItDescription> fixItArray22 ;
-                          inCompiler->emitSemanticError (enumerator_8581.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("a noreturn routine should terminate by a GOTO or a FOREVER loop"), fixItArray22  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 214)) ;
+                  GGS_routineKind var_routineKind_8885 ;
+                  GalgasBool test_21 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_21) {
+                    test_21 = enumerator_8564.current (HERE).readProperty_mIsNoReturn ().boolEnum () ;
+                    if (GalgasBool::boolTrue == test_21) {
+                      var_routineKind_8885 = GGS_routineKind::class_func_noReturnRoutine (SOURCE_FILE ("baseline_compilation.galgas4", 211)) ;
+                      GalgasBool test_22 = GalgasBool::boolTrue ;
+                      if (GalgasBool::boolTrue == test_22) {
+                        test_22 = GGS_bool (ComparisonKind::equal, enumerator_8564.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("baseline_compilation.galgas4", 213)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+                        if (GalgasBool::boolTrue == test_22) {
+                          GenericArray <FixItDescription> fixItArray23 ;
+                          inCompiler->emitSemanticError (enumerator_8564.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("a noreturn routine should terminate by a GOTO or a FOREVER loop"), fixItArray23  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 214)) ;
                         }
                       }
-                      if (GalgasBool::boolFalse == test_21) {
-                        GGS_baseline_5F_instruction var_lastInstruction_9262 = enumerator_8581.current (HERE).readProperty_mInstructionList ().getter_last (inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 216)) ;
-                        callExtensionMethod_shouldNotContinueInSequence ((cPtr_baseline_5F_instruction *) var_lastInstruction_9262.ptr (), GGS_string ("a noreturn routine should terminate by a GOTO or a FOREVER loop"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 217)) ;
+                      if (GalgasBool::boolFalse == test_22) {
+                        GGS_baseline_5F_instruction var_lastInstruction_9245 = enumerator_8564.current (HERE).readProperty_mInstructionList ().getter_last (inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 216)) ;
+                        callExtensionMethod_shouldNotContinueInSequence ((cPtr_baseline_5F_instruction *) var_lastInstruction_9245.ptr (), GGS_string ("a noreturn routine should terminate by a GOTO or a FOREVER loop"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 217)) ;
                       }
                     }
                   }
-                  if (GalgasBool::boolFalse == test_20) {
-                    var_routineKind_8902 = GGS_routineKind::class_func_regularRoutine (SOURCE_FILE ("baseline_compilation.galgas4", 220)) ;
-                    GalgasBool test_23 = GalgasBool::boolTrue ;
-                    if (GalgasBool::boolTrue == test_23) {
-                      test_23 = GGS_bool (ComparisonKind::equal, enumerator_8581.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("baseline_compilation.galgas4", 222)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-                      if (GalgasBool::boolTrue == test_23) {
-                        GenericArray <FixItDescription> fixItArray24 ;
-                        inCompiler->emitSemanticError (enumerator_8581.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("a baseline routine must end with a MOVLW instruction"), fixItArray24  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 223)) ;
+                  if (GalgasBool::boolFalse == test_21) {
+                    var_routineKind_8885 = GGS_routineKind::class_func_regularRoutine (SOURCE_FILE ("baseline_compilation.galgas4", 220)) ;
+                    GalgasBool test_24 = GalgasBool::boolTrue ;
+                    if (GalgasBool::boolTrue == test_24) {
+                      test_24 = GGS_bool (ComparisonKind::equal, enumerator_8564.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("baseline_compilation.galgas4", 222)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+                      if (GalgasBool::boolTrue == test_24) {
+                        GenericArray <FixItDescription> fixItArray25 ;
+                        inCompiler->emitSemanticError (enumerator_8564.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("a baseline routine must end with a MOVLW instruction"), fixItArray25  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 223)) ;
                       }
                     }
-                    if (GalgasBool::boolFalse == test_23) {
-                      GGS_baseline_5F_instruction var_lastInstruction_9786 = enumerator_8581.current (HERE).readProperty_mInstructionList ().getter_last (inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 225)) ;
-                      callExtensionMethod_shouldTerminateWithMOVLW ((cPtr_baseline_5F_instruction *) var_lastInstruction_9786.ptr (), GGS_string ("the last routine instruction should be MOVLW"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 226)) ;
+                    if (GalgasBool::boolFalse == test_24) {
+                      GGS_baseline_5F_instruction var_lastInstruction_9769 = enumerator_8564.current (HERE).readProperty_mInstructionList ().getter_last (inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 225)) ;
+                      callExtensionMethod_shouldTerminateWithMOVLW ((cPtr_baseline_5F_instruction *) var_lastInstruction_9769.ptr (), GGS_string ("the last routine instruction should be MOVLW"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 226)) ;
                     }
                   }
-                  GalgasBool test_25 = GalgasBool::boolTrue ;
-                  if (GalgasBool::boolTrue == test_25) {
-                    test_25 = GGS_bool (ComparisonKind::notEqual, enumerator_8581.current (HERE).readProperty_mRoutineName ().readProperty_string ().objectCompare (GGS_string ("main"))).boolEnum () ;
-                    if (GalgasBool::boolTrue == test_25) {
-                      var_intermediateInstructionList_8285.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::init_21__21_ (enumerator_8581.current (HERE).readProperty_mRoutineName (), enumerator_8581.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 231)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 231)) ;
-                      var_intermediateInstructionList_8285.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (enumerator_8581.current (HERE).readProperty_mRoutineName (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 232)) ;
-                    }
-                  }
-                  GGS_bool var_continuesInSequence_10597 ;
-                  {
-                  routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (var_currentPage_8407, enumerator_8581.current (HERE).readProperty_mInstructionList (), var_routineMap_6126, var_registerTable_5173, var_constantMap_5134, var_localLabelIndex_8436, var_intermediateInstructionList_8285, var_listFileContents_4378, var_continuesInSequence_10597, var_routineKind_8902, enumerator_8581.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 244)), var_usedRegisters_5269, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 234)) ;
-                  }
-                  var_intermediateInstructionList_8285.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::init_21__21_ (enumerator_8581.current (HERE).readProperty_mRoutineName (), var_currentPage_8407, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 248)) ;
                   GalgasBool test_26 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_26) {
-                    test_26 = enumerator_8581.current (HERE).readProperty_mIsNoReturn ().operator_and (var_continuesInSequence_10597 COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 249)).boolEnum () ;
+                    test_26 = GGS_bool (ComparisonKind::notEqual, enumerator_8564.current (HERE).readProperty_mRoutineName ().readProperty_string ().objectCompare (GGS_string ("main"))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_26) {
-                      GenericArray <FixItDescription> fixItArray27 ;
-                      inCompiler->emitSemanticError (enumerator_8581.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("execution should not reach the end of a \"noreturn\" routine"), fixItArray27  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 250)) ;
+                      var_intermediateInstructionList_8285.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::init_21__21_ (enumerator_8564.current (HERE).readProperty_mRoutineName (), enumerator_8564.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 231)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 231)) ;
+                      var_intermediateInstructionList_8285.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (enumerator_8564.current (HERE).readProperty_mRoutineName (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 232)) ;
+                    }
+                  }
+                  GGS_bool var_continuesInSequence_10580 ;
+                  {
+                  routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (var_currentPage_8407, enumerator_8564.current (HERE).readProperty_mInstructionList (), var_routineMap_6126, var_registerTable_5173, var_constantMap_5134, var_localLabelIndex_8436, var_intermediateInstructionList_8285, var_listFileContents_4378, var_continuesInSequence_10580, var_routineKind_8885, enumerator_8564.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 244)), var_usedRegisters_5269, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 234)) ;
+                  }
+                  var_intermediateInstructionList_8285.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::init_21__21_ (enumerator_8564.current (HERE).readProperty_mRoutineName (), var_currentPage_8407, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 248)) ;
+                  GalgasBool test_27 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_27) {
+                    test_27 = enumerator_8564.current (HERE).readProperty_mIsNoReturn ().operator_and (var_continuesInSequence_10580 COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 249)).boolEnum () ;
+                    if (GalgasBool::boolTrue == test_27) {
+                      GenericArray <FixItDescription> fixItArray28 ;
+                      inCompiler->emitSemanticError (enumerator_8564.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("execution should not reach the end of a \"noreturn\" routine"), fixItArray28  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 250)) ;
                     }
                   }
                 }
               }
-              enumerator_8581.gotoNextObject () ;
+              enumerator_8564.gotoNextObject () ;
             }
             var_currentPage_8407.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 254)) ;
           }
@@ -1185,136 +535,136 @@ void routine_baseline_5F_analysis_3F__3F_ (const GGS_baseline_5F_model constinAr
       }
     }
   }
-  GGS_stringset var_usedRoutineSet_11166 = function_baseline_5F_computeUsedRoutines (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 258)) ;
-  GGS_baseline_5F_declaredRoutineMap var_declaredRoutineMap_11266 = GGS_baseline_5F_declaredRoutineMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_11344 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
-  while (enumerator_11344.hasCurrentObject ()) {
+  GGS_stringset var_usedRoutineSet_11149 = function_baseline_5F_computeUsedRoutines (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 258)) ;
+  GGS_baseline_5F_declaredRoutineMap var_declaredRoutineMap_11249 = GGS_baseline_5F_declaredRoutineMap::init (HERE) ;
+  UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_11327 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
+  while (enumerator_11327.hasCurrentObject ()) {
     {
-    var_declaredRoutineMap_11266.setter_insertKey (enumerator_11344.current (HERE).readProperty_mRoutineName (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 263)) ;
+    var_declaredRoutineMap_11249.setter_insertKey (enumerator_11327.current (HERE).readProperty_mRoutineName (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 263)) ;
     }
-    enumerator_11344.gotoNextObject () ;
+    enumerator_11327.gotoNextObject () ;
   }
-  GGS_stringset var_unusedRoutineDeclarationUnicity_11489 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_lstring_5D_ enumerator_11562 (constinArgument_inPiccoloModel.readProperty_mUnusedRoutineList ()) ;
-  while (enumerator_11562.hasCurrentObject ()) {
-    GalgasBool test_28 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_28) {
-      test_28 = var_declaredRoutineMap_11266.getter_contains (enumerator_11562.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 268)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 268)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_28) {
-        GenericArray <FixItDescription> fixItArray29 ;
-        inCompiler->emitSemanticError (enumerator_11562.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_11562.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 269)).add_operation (GGS_string ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 269)), fixItArray29  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 269)) ;
+  GGS_stringset var_unusedRoutineDeclarationUnicity_11472 = GGS_stringset::init (HERE) ;
+  UpEnumerator__5B_lstring_5D_ enumerator_11545 (constinArgument_inPiccoloModel.readProperty_mUnusedRoutineList ()) ;
+  while (enumerator_11545.hasCurrentObject ()) {
+    GalgasBool test_29 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_29) {
+      test_29 = var_declaredRoutineMap_11249.getter_contains (enumerator_11545.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 268)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 268)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_29) {
+        GenericArray <FixItDescription> fixItArray30 ;
+        inCompiler->emitSemanticError (enumerator_11545.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_11545.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 269)).add_operation (GGS_string ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 269)), fixItArray30  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 269)) ;
       }
     }
-    if (GalgasBool::boolFalse == test_28) {
-      GalgasBool test_30 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_30) {
-        test_30 = var_unusedRoutineDeclarationUnicity_11489.getter_contains (enumerator_11562.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 270)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_30) {
-          GenericArray <FixItDescription> fixItArray31 ;
-          inCompiler->emitSemanticWarning (enumerator_11562.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_11562.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 271)).add_operation (GGS_string ("' routine is already declared as unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 271)), fixItArray31  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 271)) ;
+    if (GalgasBool::boolFalse == test_29) {
+      GalgasBool test_31 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_31) {
+        test_31 = var_unusedRoutineDeclarationUnicity_11472.getter_contains (enumerator_11545.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 270)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_31) {
+          GenericArray <FixItDescription> fixItArray32 ;
+          inCompiler->emitSemanticWarning (enumerator_11545.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_11545.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 271)).add_operation (GGS_string ("' routine is already declared as unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 271)), fixItArray32  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 271)) ;
         }
       }
-      if (GalgasBool::boolFalse == test_30) {
-        GalgasBool test_32 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_32) {
-          test_32 = var_usedRoutineSet_11166.getter_contains (enumerator_11562.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 272)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_32) {
-            GenericArray <FixItDescription> fixItArray33 ;
-            inCompiler->emitSemanticWarning (enumerator_11562.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_11562.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 273)).add_operation (GGS_string ("' routine is declared as unused, but is used"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 273)), fixItArray33  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 273)) ;
+      if (GalgasBool::boolFalse == test_31) {
+        GalgasBool test_33 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_33) {
+          test_33 = var_usedRoutineSet_11149.getter_contains (enumerator_11545.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 272)).boolEnum () ;
+          if (GalgasBool::boolTrue == test_33) {
+            GenericArray <FixItDescription> fixItArray34 ;
+            inCompiler->emitSemanticWarning (enumerator_11545.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_11545.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 273)).add_operation (GGS_string ("' routine is declared as unused, but is used"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 273)), fixItArray34  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 273)) ;
           }
         }
       }
     }
-    var_unusedRoutineDeclarationUnicity_11489.plusPlusAssignOperation (enumerator_11562.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 275)) ;
-    enumerator_11562.gotoNextObject () ;
+    var_unusedRoutineDeclarationUnicity_11472.plusPlusAssignOperation (enumerator_11545.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 275)) ;
+    enumerator_11545.gotoNextObject () ;
   }
-  UpEnumerator_baseline_5F_declaredRoutineMap enumerator_12041 (var_declaredRoutineMap_11266) ;
-  while (enumerator_12041.hasCurrentObject ()) {
-    GalgasBool test_34 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_34) {
-      test_34 = var_usedRoutineSet_11166.getter_contains (enumerator_12041.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 278)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 278)).operator_and (var_unusedRoutineDeclarationUnicity_11489.getter_contains (enumerator_12041.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 278)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 278)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 278)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_34) {
-        GenericArray <FixItDescription> fixItArray35 ;
-        inCompiler->emitSemanticWarning (enumerator_12041.current (HERE).readProperty_lkey ().readProperty_location (), GGS_string ("the '").add_operation (enumerator_12041.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 279)).add_operation (GGS_string ("' routine is unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 279)), fixItArray35  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 279)) ;
+  UpEnumerator_baseline_5F_declaredRoutineMap enumerator_12024 (var_declaredRoutineMap_11249) ;
+  while (enumerator_12024.hasCurrentObject ()) {
+    GalgasBool test_35 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_35) {
+      test_35 = var_usedRoutineSet_11149.getter_contains (enumerator_12024.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 278)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 278)).operator_and (var_unusedRoutineDeclarationUnicity_11472.getter_contains (enumerator_12024.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 278)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 278)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 278)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_35) {
+        GenericArray <FixItDescription> fixItArray36 ;
+        inCompiler->emitSemanticWarning (enumerator_12024.current (HERE).readProperty_lkey ().readProperty_location (), GGS_string ("the '").add_operation (enumerator_12024.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 279)).add_operation (GGS_string ("' routine is unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 279)), fixItArray36  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 279)) ;
       }
     }
-    enumerator_12041.gotoNextObject () ;
+    enumerator_12024.gotoNextObject () ;
   }
-  GGS_stringset var_unusedDeclarationUnicity_12362 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_lstring_5D_ enumerator_12429 (constinArgument_inPiccoloModel.readProperty_mUnusedRegisterList ()) ;
-  while (enumerator_12429.hasCurrentObject ()) {
-    GalgasBool test_36 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_36) {
-      test_36 = var_registerTable_5173.getter_contains (enumerator_12429.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 285)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 285)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_36) {
-        GenericArray <FixItDescription> fixItArray37 ;
-        inCompiler->emitSemanticError (enumerator_12429.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_12429.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 286)).add_operation (GGS_string ("' byte is not declared"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 286)), fixItArray37  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 286)) ;
+  GGS_stringset var_unusedDeclarationUnicity_12345 = GGS_stringset::init (HERE) ;
+  UpEnumerator__5B_lstring_5D_ enumerator_12412 (constinArgument_inPiccoloModel.readProperty_mUnusedRegisterList ()) ;
+  while (enumerator_12412.hasCurrentObject ()) {
+    GalgasBool test_37 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_37) {
+      test_37 = var_registerTable_5173.getter_contains (enumerator_12412.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 285)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 285)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_37) {
+        GenericArray <FixItDescription> fixItArray38 ;
+        inCompiler->emitSemanticError (enumerator_12412.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_12412.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 286)).add_operation (GGS_string ("' byte is not declared"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 286)), fixItArray38  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 286)) ;
       }
     }
-    if (GalgasBool::boolFalse == test_36) {
-      GalgasBool test_38 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_38) {
-        test_38 = var_unusedDeclarationUnicity_12362.getter_contains (enumerator_12429.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 287)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_38) {
-          GenericArray <FixItDescription> fixItArray39 ;
-          inCompiler->emitSemanticWarning (enumerator_12429.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_12429.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 288)).add_operation (GGS_string ("' byte is already declared as unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 288)), fixItArray39  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 288)) ;
+    if (GalgasBool::boolFalse == test_37) {
+      GalgasBool test_39 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_39) {
+        test_39 = var_unusedDeclarationUnicity_12345.getter_contains (enumerator_12412.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 287)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_39) {
+          GenericArray <FixItDescription> fixItArray40 ;
+          inCompiler->emitSemanticWarning (enumerator_12412.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_12412.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 288)).add_operation (GGS_string ("' byte is already declared as unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 288)), fixItArray40  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 288)) ;
         }
       }
-      if (GalgasBool::boolFalse == test_38) {
-        GalgasBool test_40 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_40) {
-          test_40 = var_usedRegisters_5269.getter_contains (enumerator_12429.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 289)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_40) {
-            GenericArray <FixItDescription> fixItArray41 ;
-            inCompiler->emitSemanticWarning (enumerator_12429.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_12429.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 290)).add_operation (GGS_string ("' byte is declared as unused, but is used"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 290)), fixItArray41  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 290)) ;
+      if (GalgasBool::boolFalse == test_39) {
+        GalgasBool test_41 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_41) {
+          test_41 = var_usedRegisters_5269.getter_contains (enumerator_12412.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 289)).boolEnum () ;
+          if (GalgasBool::boolTrue == test_41) {
+            GenericArray <FixItDescription> fixItArray42 ;
+            inCompiler->emitSemanticWarning (enumerator_12412.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_12412.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 290)).add_operation (GGS_string ("' byte is declared as unused, but is used"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 290)), fixItArray42  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 290)) ;
           }
         }
       }
     }
-    var_unusedDeclarationUnicity_12362.plusPlusAssignOperation (enumerator_12429.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 292)) ;
-    enumerator_12429.gotoNextObject () ;
+    var_unusedDeclarationUnicity_12345.plusPlusAssignOperation (enumerator_12412.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 292)) ;
+    enumerator_12412.gotoNextObject () ;
   }
-  UpEnumerator_declaredByteMap enumerator_12880 (var_declaredByteMap_6047) ;
-  while (enumerator_12880.hasCurrentObject ()) {
-    GalgasBool test_42 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_42) {
-      test_42 = var_usedRegisters_5269.getter_contains (enumerator_12880.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 295)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 295)).operator_and (var_unusedDeclarationUnicity_12362.getter_contains (enumerator_12880.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 295)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 295)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 295)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_42) {
-        GenericArray <FixItDescription> fixItArray43 ;
-        inCompiler->emitSemanticWarning (enumerator_12880.current (HERE).readProperty_lkey ().readProperty_location (), GGS_string ("the '").add_operation (enumerator_12880.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 296)).add_operation (GGS_string ("' byte is unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 296)), fixItArray43  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 296)) ;
+  UpEnumerator_declaredByteMap enumerator_12863 (var_declaredByteMap_6047) ;
+  while (enumerator_12863.hasCurrentObject ()) {
+    GalgasBool test_43 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_43) {
+      test_43 = var_usedRegisters_5269.getter_contains (enumerator_12863.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 295)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 295)).operator_and (var_unusedDeclarationUnicity_12345.getter_contains (enumerator_12863.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 295)).operator_not (SOURCE_FILE ("baseline_compilation.galgas4", 295)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 295)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_43) {
+        GenericArray <FixItDescription> fixItArray44 ;
+        inCompiler->emitSemanticWarning (enumerator_12863.current (HERE).readProperty_lkey ().readProperty_location (), GGS_string ("the '").add_operation (enumerator_12863.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 296)).add_operation (GGS_string ("' byte is unused"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 296)), fixItArray44  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 296)) ;
       }
     }
-    enumerator_12880.gotoNextObject () ;
+    enumerator_12863.gotoNextObject () ;
   }
-  GalgasBool test_44 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_44) {
-    test_44 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 300)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("baseline_compilation.galgas4", 300)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 300)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_44) {
+  GalgasBool test_45 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_45) {
+    test_45 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 300)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("baseline_compilation.galgas4", 300)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 300)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_45) {
       var_listFileContents_4378.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 301)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 301)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 301)) ;
       var_listFileContents_4378.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("INTERMEDIATE INSTRUCTION LIST").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 302)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 302)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 302)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 302)) ;
       var_listFileContents_4378.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 303)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 303)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 303)) ;
       var_listFileContents_4378.plusAssignOperation(GGS_string ("Generated intermediate code:\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 304)) ;
       var_listFileContents_4378.plusAssignOperation(GGS_string (" Line Length Mnemonic\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 305)) ;
-      GGS_u_33__32_ var_currentAddress_13591 = GGS_u_33__32_ (uint32_t (0U)) ;
-      UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_13623 (var_intermediateInstructionList_8285) ;
-      GGS_u_33__32_ index_13614 (uint32_t (0)) ;
-      while (enumerator_13623.hasCurrentObject ()) {
-        var_listFileContents_4378.plusAssignOperation(index_13614.getter_string (SOURCE_FILE ("baseline_compilation.galgas4", 308)).getter_leftPadding (GGS_u_33__32_ (uint32_t (5U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 308)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 308)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 308)) ;
-        var_listFileContents_4378.plusAssignOperation(callExtensionGetter_length ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13623.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)).getter_string (SOURCE_FILE ("baseline_compilation.galgas4", 309)).getter_leftPadding (GGS_u_33__32_ (uint32_t (6U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)) ;
-        callExtensionMethod_print ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13623.current (HERE).ptr (), var_listFileContents_4378, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 310)) ;
+      GGS_u_33__32_ var_currentAddress_13574 = GGS_u_33__32_ (uint32_t (0U)) ;
+      UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_13606 (var_intermediateInstructionList_8285) ;
+      GGS_u_33__32_ index_13597 (uint32_t (0)) ;
+      while (enumerator_13606.hasCurrentObject ()) {
+        var_listFileContents_4378.plusAssignOperation(index_13597.getter_string (SOURCE_FILE ("baseline_compilation.galgas4", 308)).getter_leftPadding (GGS_u_33__32_ (uint32_t (5U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 308)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 308)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 308)) ;
+        var_listFileContents_4378.plusAssignOperation(callExtensionGetter_length ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13606.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)).getter_string (SOURCE_FILE ("baseline_compilation.galgas4", 309)).getter_leftPadding (GGS_u_33__32_ (uint32_t (6U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 309)) ;
+        callExtensionMethod_print ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13606.current (HERE).ptr (), var_listFileContents_4378, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 310)) ;
         var_listFileContents_4378.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 311)) ;
-        callExtensionMethod_setCurrentAddress ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13623.current (HERE).ptr (), var_currentAddress_13591, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 312)) ;
-        enumerator_13623.gotoNextObject () ;
-        index_13614.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 307)) ;
+        callExtensionMethod_setCurrentAddress ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13606.current (HERE).ptr (), var_currentAddress_13574, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 312)) ;
+        enumerator_13606.gotoNextObject () ;
+        index_13597.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 307)) ;
       }
       var_listFileContents_4378.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 314)) ;
-      var_listFileContents_4378.plusAssignOperation(GGS_string ("Code size without optimization: ").add_operation (var_currentAddress_13591.getter_string (SOURCE_FILE ("baseline_compilation.galgas4", 315)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 315)).add_operation (GGS_string (" words.\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 315)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 315)) ;
+      var_listFileContents_4378.plusAssignOperation(GGS_string ("Code size without optimization: ").add_operation (var_currentAddress_13574.getter_string (SOURCE_FILE ("baseline_compilation.galgas4", 315)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 315)).add_operation (GGS_string (" words.\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 315)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 315)) ;
     }
   }
-  GalgasBool test_45 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_45) {
-    test_45 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 318)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_buildOptionValue::class_func_performOptimizations (SOURCE_FILE ("baseline_compilation.galgas4", 318)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 318)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_45) {
+  GalgasBool test_46 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_46) {
+    test_46 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 318)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_buildOptionValue::class_func_performOptimizations (SOURCE_FILE ("baseline_compilation.galgas4", 318)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 318)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_46) {
       {
       routine_perform_5F_baseline_5F_optimizations_26__26_ (var_intermediateInstructionList_8285, var_listFileContents_4378, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 319)) ;
       }
@@ -1323,124 +673,124 @@ void routine_baseline_5F_analysis_3F__3F_ (const GGS_baseline_5F_model constinAr
   {
   routine_initCodeGenerator (inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 322)) ;
   }
-  GGS_registerExpression var_sr_14379 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 324)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 325)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 326)), inCompiler COMMA_HERE) ;
-  GGS_baseline_5F_intermediate_5F_registerExpression var_statusRegister_14597 ;
-  GGS_bitSliceTable var_statusRegisterBitSliceTable_14637 ;
-  callExtensionMethod_resolveBaselineAccess ((cPtr_registerExpression *) var_sr_14379.ptr (), var_registerTable_5173, var_constantMap_5134, var_statusRegister_14597, var_statusRegisterBitSliceTable_14637, var_usedRegisters_5269, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 328)) ;
-  GGS__5B_baseline_5F_assembly_5F_instruction_5D_ var_assemblyInstructionList_14696 = GGS__5B_baseline_5F_assembly_5F_instruction_5D_::init (inCompiler COMMA_HERE) ;
-  GalgasBool test_46 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_46) {
-    test_46 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 336)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_46) {
-      {
-      routine_build_5F_baseline_5F_assembly_5F_code_3F__3F__3F__3F__26_ (var_intermediateInstructionList_8285, var_actualConfigurationMap_5034, var_statusRegister_14597, var_statusRegisterBitSliceTable_14637, var_assemblyInstructionList_14696, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 337)) ;
-      }
-    }
-  }
+  GGS_registerExpression var_sr_14362 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 324)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 325)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 326)), inCompiler COMMA_HERE) ;
+  GGS_baseline_5F_intermediate_5F_registerExpression var_statusRegister_14580 ;
+  GGS_bitSliceTable var_statusRegisterBitSliceTable_14620 ;
+  callExtensionMethod_resolveBaselineAccess ((cPtr_registerExpression *) var_sr_14362.ptr (), var_registerTable_5173, var_constantMap_5134, var_statusRegister_14580, var_statusRegisterBitSliceTable_14620, var_usedRegisters_5269, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 328)) ;
+  GGS__5B_baseline_5F_assembly_5F_instruction_5D_ var_assemblyInstructionList_14679 = GGS__5B_baseline_5F_assembly_5F_instruction_5D_::init (HERE) ;
   GalgasBool test_47 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_47) {
-    test_47 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 346)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_47 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 336)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_47) {
-      var_listFileContents_4378.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 347)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 347)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 347)) ;
-      var_listFileContents_4378.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("GENERATED CODE").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)) ;
-      var_listFileContents_4378.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 349)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 349)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 349)) ;
-      var_listFileContents_4378.plusAssignOperation(GGS_string ("Address Code Mnemonic\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 350)) ;
-      GGS_u_33__32_ var__5F_usedROMsize_15503 ;
       {
-      routine_build_5F_baseline_5F_binary_5F_code_3F__3F__26__21_ (var_assemblyInstructionList_14696, var_piccoloDeviceModel_4509.readProperty_mRomSize ().readProperty_u_33__32_ (), var_listFileContents_4378, var__5F_usedROMsize_15503, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 351)) ;
+      routine_build_5F_baseline_5F_assembly_5F_code_3F__3F__3F__3F__26_ (var_intermediateInstructionList_8285, var_actualConfigurationMap_5034, var_statusRegister_14580, var_statusRegisterBitSliceTable_14620, var_assemblyInstructionList_14679, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 337)) ;
       }
     }
   }
   GalgasBool test_48 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_48) {
-    test_48 = GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("baseline_compilation.galgas4", 359)).boolEnum () ;
+    test_48 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 346)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_48) {
-      GGS_string var_listFile_15637 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 360)).add_operation (GGS_string (".list"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 360)) ;
-      GGS_bool joker_15762 ; // Joker input parameter
-      var_listFileContents_4378.method_writeToFileWhenDifferentContents (var_listFile_15637, joker_15762, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 361)) ;
+      var_listFileContents_4378.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 347)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 347)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 347)) ;
+      var_listFileContents_4378.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("GENERATED CODE").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 348)) ;
+      var_listFileContents_4378.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 349)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 349)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 349)) ;
+      var_listFileContents_4378.plusAssignOperation(GGS_string ("Address Code Mnemonic\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 350)) ;
+      GGS_u_33__32_ var__5F_usedROMsize_15486 ;
+      {
+      routine_build_5F_baseline_5F_binary_5F_code_3F__3F__26__21_ (var_assemblyInstructionList_14679, var_piccoloDeviceModel_4509.readProperty_mRomSize ().readProperty_u_33__32_ (), var_listFileContents_4378, var__5F_usedROMsize_15486, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 351)) ;
+      }
     }
   }
   GalgasBool test_49 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_49) {
-    test_49 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 365)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_49 = GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("baseline_compilation.galgas4", 359)).boolEnum () ;
     if (GalgasBool::boolTrue == test_49) {
-      GGS_string var_contents_15944 ;
+      GGS_string var_listFile_15620 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 360)).add_operation (GGS_string (".list"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 360)) ;
+      GGS_bool joker_15745 ; // Joker input parameter
+      var_listFileContents_4378.method_writeToFileWhenDifferentContents (var_listFile_15620, joker_15745, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 361)) ;
+    }
+  }
+  GalgasBool test_50 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_50) {
+    test_50 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_compilation.galgas4", 365)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_50) {
+      GGS_string var_contents_15927 ;
       {
-      routine_getGeneratedContents_21_ (var_contents_15944, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 366)) ;
+      routine_getGeneratedContents_21_ (var_contents_15927, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 366)) ;
       }
-      GGS_string var_destinationFile_15970 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 367)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 367)) ;
-      GGS_bool joker_16100 ; // Joker input parameter
-      var_contents_15944.method_writeToFileWhenDifferentContents (var_destinationFile_15970, joker_16100, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 368)) ;
-      GalgasBool test_50 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_50) {
-        test_50 = GGS_buildOptionValue::class_func_output_5F_C_5F_Array (SOURCE_FILE ("baseline_compilation.galgas4", 369)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_50) {
-          GGS_string var_baseName_16167 = constinArgument_inSourceFileName.getter_lastPathComponent (SOURCE_FILE ("baseline_compilation.galgas4", 370)).getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 370)) ;
-          {
-          routine_get_5F_C_5F_ArrayImplementation_3F__21_ (var_baseName_16167, var_contents_15944, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 371)) ;
-          }
-          var_destinationFile_15970 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 372)).add_operation (GGS_string (".c"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 372)) ;
-          GGS_bool joker_16427 ; // Joker input parameter
-          var_contents_15944.method_writeToFileWhenDifferentContents (var_destinationFile_15970, joker_16427, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 373)) ;
-          {
-          routine_get_5F_C_5F_ArrayHeader_3F__21_ (var_baseName_16167, var_contents_15944, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 374)) ;
-          }
-          var_destinationFile_15970 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 375)).add_operation (GGS_string (".h"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 375)) ;
-          GGS_bool joker_16615 ; // Joker input parameter
-          var_contents_15944.method_writeToFileWhenDifferentContents (var_destinationFile_15970, joker_16615, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 376)) ;
-        }
-      }
+      GGS_string var_destinationFile_15953 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 367)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 367)) ;
+      GGS_bool joker_16083 ; // Joker input parameter
+      var_contents_15927.method_writeToFileWhenDifferentContents (var_destinationFile_15953, joker_16083, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 368)) ;
       GalgasBool test_51 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_51) {
-        test_51 = GGS_buildOptionValue::class_func_generateAssembly (SOURCE_FILE ("baseline_compilation.galgas4", 379)).boolEnum () ;
+        test_51 = GGS_buildOptionValue::class_func_output_5F_C_5F_Array (SOURCE_FILE ("baseline_compilation.galgas4", 369)).boolEnum () ;
         if (GalgasBool::boolTrue == test_51) {
-          GGS_string var_assemblyCode_16751 = GGS_string ("  processor ").add_operation (constinArgument_inPiccoloModel.readProperty_mDeviceName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 380)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 380)) ;
-          UpEnumerator__5B_baseline_5F_assembly_5F_instruction_5D_ enumerator_16834 (var_assemblyInstructionList_14696) ;
-          while (enumerator_16834.hasCurrentObject ()) {
-            callExtensionMethod_print ((cPtr_baseline_5F_assembly_5F_instruction *) enumerator_16834.current (HERE).ptr (), var_assemblyCode_16751, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 382)) ;
-            var_assemblyCode_16751.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 383)) ;
-            enumerator_16834.gotoNextObject () ;
+          GGS_string var_baseName_16150 = constinArgument_inSourceFileName.getter_lastPathComponent (SOURCE_FILE ("baseline_compilation.galgas4", 370)).getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 370)) ;
+          {
+          routine_get_5F_C_5F_ArrayImplementation_3F__21_ (var_baseName_16150, var_contents_15927, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 371)) ;
           }
-          var_assemblyCode_16751.plusAssignOperation(GGS_string ("\n;--- Registers\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 385)) ;
-          UpEnumerator_registerTable enumerator_16991 (var_registerTable_5173) ;
-          while (enumerator_16991.hasCurrentObject ()) {
-            GGS_u_33__32_ var_address_17025 = enumerator_16991.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 387)) ;
-            var_assemblyCode_16751.plusAssignOperation(enumerator_16991.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)).add_operation (var_address_17025.getter_hexString (SOURCE_FILE ("baseline_compilation.galgas4", 388)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)) ;
-            enumerator_16991.gotoNextObject () ;
+          var_destinationFile_15953 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 372)).add_operation (GGS_string (".c"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 372)) ;
+          GGS_bool joker_16410 ; // Joker input parameter
+          var_contents_15927.method_writeToFileWhenDifferentContents (var_destinationFile_15953, joker_16410, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 373)) ;
+          {
+          routine_get_5F_C_5F_ArrayHeader_3F__21_ (var_baseName_16150, var_contents_15927, inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 374)) ;
           }
-          var_assemblyCode_16751.plusAssignOperation(GGS_string ("W EQU 0\n\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 390)) ;
-          var_assemblyCode_16751.plusAssignOperation(GGS_string (";--- Configuration\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 391)) ;
-          UpEnumerator_actualConfigurationMap enumerator_17245 (var_actualConfigurationMap_5034) ;
-          while (enumerator_17245.hasCurrentObject ()) {
-            var_assemblyCode_16751.plusAssignOperation(GGS_string ("  __config ").add_operation (enumerator_17245.current (HERE).readProperty_mRegisterAddress ().getter_hexString (SOURCE_FILE ("baseline_compilation.galgas4", 393)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).add_operation (enumerator_17245.current (HERE).readProperty_mRegisterValue ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).getter_hexString (SOURCE_FILE ("baseline_compilation.galgas4", 393)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)) ;
-            enumerator_17245.gotoNextObject () ;
+          var_destinationFile_15953 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 375)).add_operation (GGS_string (".h"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 375)) ;
+          GGS_bool joker_16598 ; // Joker input parameter
+          var_contents_15927.method_writeToFileWhenDifferentContents (var_destinationFile_15953, joker_16598, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 376)) ;
+        }
+      }
+      GalgasBool test_52 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_52) {
+        test_52 = GGS_buildOptionValue::class_func_generateAssembly (SOURCE_FILE ("baseline_compilation.galgas4", 379)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_52) {
+          GGS_string var_assemblyCode_16734 = GGS_string ("  processor ").add_operation (constinArgument_inPiccoloModel.readProperty_mDeviceName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 380)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 380)) ;
+          UpEnumerator__5B_baseline_5F_assembly_5F_instruction_5D_ enumerator_16817 (var_assemblyInstructionList_14679) ;
+          while (enumerator_16817.hasCurrentObject ()) {
+            callExtensionMethod_print ((cPtr_baseline_5F_assembly_5F_instruction *) enumerator_16817.current (HERE).ptr (), var_assemblyCode_16734, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 382)) ;
+            var_assemblyCode_16734.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 383)) ;
+            enumerator_16817.gotoNextObject () ;
           }
-          var_assemblyCode_16751.plusAssignOperation(GGS_string ("\n  END\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 395)) ;
-          GGS_string var_asmDestinationFile_17453 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 396)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 396)) ;
-          GGS_bool joker_17595 ; // Joker input parameter
-          var_assemblyCode_16751.method_writeToFileWhenDifferentContents (var_asmDestinationFile_17453, joker_17595, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 397)) ;
+          var_assemblyCode_16734.plusAssignOperation(GGS_string ("\n;--- Registers\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 385)) ;
+          UpEnumerator_registerTable enumerator_16974 (var_registerTable_5173) ;
+          while (enumerator_16974.hasCurrentObject ()) {
+            GGS_u_33__32_ var_address_17008 = enumerator_16974.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 387)) ;
+            var_assemblyCode_16734.plusAssignOperation(enumerator_16974.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)).add_operation (var_address_17008.getter_hexString (SOURCE_FILE ("baseline_compilation.galgas4", 388)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 388)) ;
+            enumerator_16974.gotoNextObject () ;
+          }
+          var_assemblyCode_16734.plusAssignOperation(GGS_string ("W EQU 0\n\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 390)) ;
+          var_assemblyCode_16734.plusAssignOperation(GGS_string (";--- Configuration\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 391)) ;
+          UpEnumerator_actualConfigurationMap enumerator_17228 (var_actualConfigurationMap_5034) ;
+          while (enumerator_17228.hasCurrentObject ()) {
+            var_assemblyCode_16734.plusAssignOperation(GGS_string ("  __config ").add_operation (enumerator_17228.current (HERE).readProperty_mRegisterAddress ().getter_hexString (SOURCE_FILE ("baseline_compilation.galgas4", 393)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).add_operation (enumerator_17228.current (HERE).readProperty_mRegisterValue ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).getter_hexString (SOURCE_FILE ("baseline_compilation.galgas4", 393)), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 393)) ;
+            enumerator_17228.gotoNextObject () ;
+          }
+          var_assemblyCode_16734.plusAssignOperation(GGS_string ("\n  END\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 395)) ;
+          GGS_string var_asmDestinationFile_17436 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 396)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 396)) ;
+          GGS_bool joker_17578 ; // Joker input parameter
+          var_assemblyCode_16734.method_writeToFileWhenDifferentContents (var_asmDestinationFile_17436, joker_17578, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 397)) ;
         }
       }
     }
   }
-  if (GalgasBool::boolFalse == test_49) {
-    GGS_string var_hexDestinationFile_17677 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 400)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 400)) ;
-    GalgasBool test_52 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_52) {
-      test_52 = var_hexDestinationFile_17677.getter_fileExists (SOURCE_FILE ("baseline_compilation.galgas4", 401)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_52) {
+  if (GalgasBool::boolFalse == test_50) {
+    GGS_string var_hexDestinationFile_17660 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 400)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 400)) ;
+    GalgasBool test_53 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_53) {
+      test_53 = var_hexDestinationFile_17660.getter_fileExists (SOURCE_FILE ("baseline_compilation.galgas4", 401)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_53) {
         {
-        GGS_string::class_method_deleteFile (var_hexDestinationFile_17677, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 402)) ;
+        GGS_string::class_method_deleteFile (var_hexDestinationFile_17660, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 402)) ;
         }
       }
     }
-    GGS_string var_asmDestinationFile_17858 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 404)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 404)) ;
-    GalgasBool test_53 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_53) {
-      test_53 = var_asmDestinationFile_17858.getter_fileExists (SOURCE_FILE ("baseline_compilation.galgas4", 405)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_53) {
+    GGS_string var_asmDestinationFile_17841 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("baseline_compilation.galgas4", 404)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 404)) ;
+    GalgasBool test_54 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_54) {
+      test_54 = var_asmDestinationFile_17841.getter_fileExists (SOURCE_FILE ("baseline_compilation.galgas4", 405)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_54) {
         {
-        GGS_string::class_method_deleteFile (var_asmDestinationFile_17858, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 406)) ;
+        GGS_string::class_method_deleteFile (var_asmDestinationFile_17841, inCompiler COMMA_SOURCE_FILE ("baseline_compilation.galgas4", 406)) ;
         }
       }
     }
@@ -1640,25 +990,17 @@ void cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP::method_generateAssemb
     }
   }
   GGS_u_33__32_ var_idx_6411 = GGS_u_33__32_ (uint32_t (0U)) ;
-  const GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP temp_4 = this ;
-  if (temp_4.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ().isValid ()) {
-    uint32_t variant_6421 = temp_4.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ().u32 () ;
-    bool loop_6421 = true ;
-    while (loop_6421) {
+  bool loop_6421 = true ;
+  while (loop_6421) {
+    GalgasBool test_4 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_4) {
       const GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP temp_5 = this ;
-      loop_6421 = GGS_bool (ComparisonKind::lowerThan, var_idx_6411.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).isValid () ;
+      test_4 = GGS_bool (ComparisonKind::lowerThan, var_idx_6411.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).boolEnum () ;
+      loop_6421 = test_4 == GalgasBool::boolTrue ;
       if (loop_6421) {
-        loop_6421 = GGS_bool (ComparisonKind::lowerThan, var_idx_6411.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).boolValue () ;
-      }
-      if (loop_6421 && (0 == variant_6421)) {
-        loop_6421 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 152)) ;
-      }
-      if (loop_6421) {
-        variant_6421 -= 1 ;
         const GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP temp_6 = this ;
-        ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_WO_5F_OPERAND::init_21__21_ (temp_6.readProperty_mInstructionLocation (), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_NOP (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 157)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 155)) ;
-        var_idx_6411.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 159)) ;
+        ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_WO_5F_OPERAND::init_21__21_ (temp_6.readProperty_mInstructionLocation (), GGS_baseline_5F_WO_5F_OPERAND_5F_group::class_func_nop (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 156)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 154)) ;
+        var_idx_6411.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 158)) ;
       }
     }
   }
@@ -1675,7 +1017,7 @@ void cPtr_baseline_5F_intermediate_5F_GOTO::method_generateAssemblyCode (const G
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_baseline_5F_intermediate_5F_GOTO temp_0 = this ;
   const GGS_baseline_5F_intermediate_5F_GOTO temp_1 = this ;
-  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_GOTO::init_21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 169)) ;
+  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_GOTO::init_21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 168)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1689,97 +1031,90 @@ void cPtr_baseline_5F_intermediate_5F_JUMP::method_generateAssemblyCode (const G
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_baseline_5F_intermediate_5F_JUMP temp_0 = this ;
   const GGS_baseline_5F_intermediate_5F_JUMP temp_1 = this ;
-  GGS_u_33__32_ var_pageChangeFlags_7463 = temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 182)) ;
+  GGS_u_33__32_ var_pageChangeFlags_7432 = temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 181)) ;
   const GGS_baseline_5F_intermediate_5F_JUMP temp_2 = this ;
-  GGS_u_33__32_ var_targetPageFlags_7529 = temp_2.readProperty_mTargetPage () ;
-  GGS_u_33__32_ var_idx_7575 = GGS_u_33__32_ (uint32_t (0U)) ;
-  if (GGS_u_33__32_ (uint32_t (8U)).isValid ()) {
-    uint32_t variant_7585 = GGS_u_33__32_ (uint32_t (8U)).u32 () ;
-    bool loop_7585 = true ;
-    while (loop_7585) {
-      loop_7585 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_7463.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).isValid () ;
-      if (loop_7585) {
-        loop_7585 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_7463.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolValue () ;
-      }
-      if (loop_7585 && (0 == variant_7585)) {
-        loop_7585 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 185)) ;
-      }
-      if (loop_7585) {
-        variant_7585 -= 1 ;
-        GalgasBool test_3 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_3) {
-          test_3 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_7463.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 186)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-          if (GalgasBool::boolTrue == test_3) {
-            GGS_u_33__32_ var_bitIndex_7678 ;
-            GalgasBool test_4 = GalgasBool::boolTrue ;
-            if (GalgasBool::boolTrue == test_4) {
-              test_4 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA") COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 188)).boolEnum () ;
-              if (GalgasBool::boolTrue == test_4) {
-                GGS_u_33__32_ var_sliceIndex_7871 ;
-                GGS_u_33__32_ var_sliceSize_7903 ;
-                const GGS_baseline_5F_intermediate_5F_JUMP temp_5 = this ;
-                constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA"), temp_5.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_7871, var_sliceSize_7903, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 189)) ;
-                GalgasBool test_6 = GalgasBool::boolTrue ;
-                if (GalgasBool::boolTrue == test_6) {
-                  test_6 = GGS_bool (ComparisonKind::greaterOrEqual, var_idx_7575.objectCompare (var_sliceSize_7903)).boolEnum () ;
-                  if (GalgasBool::boolTrue == test_6) {
-                    const GGS_baseline_5F_intermediate_5F_JUMP temp_7 = this ;
-                    GenericArray <FixItDescription> fixItArray8 ;
-                    inCompiler->emitSemanticError (temp_7.readProperty_mInstructionLocation (), GGS_string ("internal error, idx (").add_operation (var_idx_7575.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 195)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 195)).add_operation (GGS_string (") >= sliceSize ("), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 195)).add_operation (var_sliceSize_7903.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 195)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 195)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 195)), fixItArray8  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 195)) ;
+  GGS_u_33__32_ var_targetPageFlags_7498 = temp_2.readProperty_mTargetPage () ;
+  GGS_u_33__32_ var_idx_7544 = GGS_u_33__32_ (uint32_t (0U)) ;
+  bool loop_7554 = true ;
+  while (loop_7554) {
+    GalgasBool test_3 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_3) {
+      test_3 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_7432.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      loop_7554 = test_3 == GalgasBool::boolTrue ;
+      if (loop_7554) {
+        GalgasBool test_4 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_4) {
+          test_4 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_7432.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 185)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          if (GalgasBool::boolTrue == test_4) {
+            GGS_u_33__32_ var_bitIndex_7643 ;
+            GalgasBool test_5 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_5) {
+              test_5 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA") COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 187)).boolEnum () ;
+              if (GalgasBool::boolTrue == test_5) {
+                GGS_u_33__32_ var_sliceIndex_7836 ;
+                GGS_u_33__32_ var_sliceSize_7868 ;
+                const GGS_baseline_5F_intermediate_5F_JUMP temp_6 = this ;
+                constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA"), temp_6.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_7836, var_sliceSize_7868, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 188)) ;
+                GalgasBool test_7 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_7) {
+                  test_7 = GGS_bool (ComparisonKind::greaterOrEqual, var_idx_7544.objectCompare (var_sliceSize_7868)).boolEnum () ;
+                  if (GalgasBool::boolTrue == test_7) {
+                    const GGS_baseline_5F_intermediate_5F_JUMP temp_8 = this ;
+                    GenericArray <FixItDescription> fixItArray9 ;
+                    inCompiler->emitSemanticError (temp_8.readProperty_mInstructionLocation (), GGS_string ("internal error, idx (").add_operation (var_idx_7544.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 194)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 194)).add_operation (GGS_string (") >= sliceSize ("), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 194)).add_operation (var_sliceSize_7868.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 194)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 194)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 194)), fixItArray9  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 194)) ;
                   }
                 }
-                var_bitIndex_7678 = var_sliceIndex_7871.add_operation (var_idx_7575, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 197)) ;
+                var_bitIndex_7643 = var_sliceIndex_7836.add_operation (var_idx_7544, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 196)) ;
               }
             }
-            if (GalgasBool::boolFalse == test_4) {
-              GalgasBool test_9 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_9) {
-                test_9 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA").add_operation (var_idx_7575.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 198)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 198)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 198)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_9) {
-                  GGS_u_33__32_ var_sliceIndex_8314 ;
-                  GGS_u_33__32_ var_sliceSize_8346 ;
-                  const GGS_baseline_5F_intermediate_5F_JUMP temp_10 = this ;
-                  constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA").add_operation (var_idx_7575.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 200)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 200)), temp_10.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_8314, var_sliceSize_8346, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 199)) ;
-                  GalgasBool test_11 = GalgasBool::boolTrue ;
-                  if (GalgasBool::boolTrue == test_11) {
-                    test_11 = GGS_bool (ComparisonKind::notEqual, var_sliceSize_8346.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
-                    if (GalgasBool::boolTrue == test_11) {
-                      const GGS_baseline_5F_intermediate_5F_JUMP temp_12 = this ;
-                      GenericArray <FixItDescription> fixItArray13 ;
-                      inCompiler->emitSemanticError (temp_12.readProperty_mInstructionLocation (), GGS_string ("internal error: sliceSize (").add_operation (var_sliceSize_8346.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 205)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 205)).add_operation (GGS_string (") != 1"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 205)), fixItArray13  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 205)) ;
+            if (GalgasBool::boolFalse == test_5) {
+              GalgasBool test_10 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_10) {
+                test_10 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA").add_operation (var_idx_7544.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 197)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 197)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 197)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_10) {
+                  GGS_u_33__32_ var_sliceIndex_8279 ;
+                  GGS_u_33__32_ var_sliceSize_8311 ;
+                  const GGS_baseline_5F_intermediate_5F_JUMP temp_11 = this ;
+                  constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA").add_operation (var_idx_7544.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 199)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 199)), temp_11.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_8279, var_sliceSize_8311, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 198)) ;
+                  GalgasBool test_12 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_12) {
+                    test_12 = GGS_bool (ComparisonKind::notEqual, var_sliceSize_8311.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+                    if (GalgasBool::boolTrue == test_12) {
+                      const GGS_baseline_5F_intermediate_5F_JUMP temp_13 = this ;
+                      GenericArray <FixItDescription> fixItArray14 ;
+                      inCompiler->emitSemanticError (temp_13.readProperty_mInstructionLocation (), GGS_string ("internal error: sliceSize (").add_operation (var_sliceSize_8311.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 204)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 204)).add_operation (GGS_string (") != 1"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 204)), fixItArray14  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 204)) ;
                     }
                   }
-                  var_bitIndex_7678 = var_sliceIndex_8314 ;
+                  var_bitIndex_7643 = var_sliceIndex_8279 ;
                 }
               }
-              if (GalgasBool::boolFalse == test_9) {
-                const GGS_baseline_5F_intermediate_5F_JUMP temp_14 = this ;
-                GenericArray <FixItDescription> fixItArray15 ;
-                inCompiler->emitSemanticError (temp_14.readProperty_mInstructionLocation (), GGS_string ("internal error, cannot solve page bit addressing"), fixItArray15  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 209)) ;
-                var_bitIndex_7678.drop () ; // Release error dropped variable
+              if (GalgasBool::boolFalse == test_10) {
+                const GGS_baseline_5F_intermediate_5F_JUMP temp_15 = this ;
+                GenericArray <FixItDescription> fixItArray16 ;
+                inCompiler->emitSemanticError (temp_15.readProperty_mInstructionLocation (), GGS_string ("internal error, cannot solve page bit addressing"), fixItArray16  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 208)) ;
+                var_bitIndex_7643.drop () ; // Release error dropped variable
               }
             }
-            const GGS_baseline_5F_intermediate_5F_JUMP temp_16 = this ;
-            GGS_baseline_5F_bit_5F_oriented_5F_op temp_17 ;
-            const GalgasBool test_18 = GGS_bool (ComparisonKind::notEqual, var_targetPageFlags_7529.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 213)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-            if (GalgasBool::boolTrue == test_18) {
-              temp_17 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 213)) ;
-            }else if (GalgasBool::boolFalse == test_18) {
-              temp_17 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 213)) ;
+            const GGS_baseline_5F_intermediate_5F_JUMP temp_17 = this ;
+            GGS_baseline_5F_bit_5F_oriented_5F_op temp_18 ;
+            const GalgasBool test_19 = GGS_bool (ComparisonKind::notEqual, var_targetPageFlags_7498.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 212)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+            if (GalgasBool::boolTrue == test_19) {
+              temp_18 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 212)) ;
+            }else if (GalgasBool::boolFalse == test_19) {
+              temp_18 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 212)) ;
             }
-            ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_instruction_5F_FB::init_21__21__21__21_ (temp_16.readProperty_mInstructionLocation (), temp_17, constinArgument_inSTATUSregister, var_bitIndex_7678, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 211)) ;
+            ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_instruction_5F_FB::init_21__21__21__21_ (temp_17.readProperty_mInstructionLocation (), temp_18, constinArgument_inSTATUSregister, var_bitIndex_7643, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 210)) ;
           }
         }
-        var_pageChangeFlags_7463 = var_pageChangeFlags_7463.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 218)) ;
-        var_targetPageFlags_7529 = var_targetPageFlags_7529.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 219)) ;
-        var_idx_7575 = var_idx_7575.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 220)) ;
+        var_pageChangeFlags_7432 = var_pageChangeFlags_7432.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 217)) ;
+        var_targetPageFlags_7498 = var_targetPageFlags_7498.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 218)) ;
+        var_idx_7544 = var_idx_7544.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 219)) ;
       }
     }
   }
-  const GGS_baseline_5F_intermediate_5F_JUMP temp_19 = this ;
   const GGS_baseline_5F_intermediate_5F_JUMP temp_20 = this ;
-  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_GOTO::init_21__21_ (temp_19.readProperty_mInstructionLocation (), temp_20.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 222)) ;
+  const GGS_baseline_5F_intermediate_5F_JUMP temp_21 = this ;
+  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_GOTO::init_21__21_ (temp_20.readProperty_mInstructionLocation (), temp_21.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 221)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1793,7 +1128,7 @@ void cPtr_baseline_5F_intermediate_5F_CALL::method_generateAssemblyCode (const G
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_baseline_5F_intermediate_5F_CALL temp_0 = this ;
   const GGS_baseline_5F_intermediate_5F_CALL temp_1 = this ;
-  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_CALL::init_21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 234)) ;
+  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_CALL::init_21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 233)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1807,111 +1142,104 @@ void cPtr_baseline_5F_intermediate_5F_JSR::method_generateAssemblyCode (const GG
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_baseline_5F_intermediate_5F_JSR temp_0 = this ;
   const GGS_baseline_5F_intermediate_5F_JSR temp_1 = this ;
-  GGS_u_33__32_ var_pageChangeFlags_9968 = temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 247)) ;
+  GGS_u_33__32_ var_pageChangeFlags_9933 = temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 246)) ;
   const GGS_baseline_5F_intermediate_5F_JSR temp_2 = this ;
-  GGS_u_33__32_ var_targetPageFlags_10034 = temp_2.readProperty_mTargetPage () ;
-  GGS_u_33__32_ var_idx_10080 = GGS_u_33__32_ (uint32_t (0U)) ;
-  GGS__5B_baseline_5F_assembly_5F_instruction_5D_ var_pageRestoreInstructions_10094 = GGS__5B_baseline_5F_assembly_5F_instruction_5D_::init (inCompiler COMMA_HERE) ;
-  if (GGS_u_33__32_ (uint32_t (8U)).isValid ()) {
-    uint32_t variant_10157 = GGS_u_33__32_ (uint32_t (8U)).u32 () ;
-    bool loop_10157 = true ;
-    while (loop_10157) {
-      loop_10157 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_9968.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).isValid () ;
-      if (loop_10157) {
-        loop_10157 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_9968.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolValue () ;
-      }
-      if (loop_10157 && (0 == variant_10157)) {
-        loop_10157 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 251)) ;
-      }
-      if (loop_10157) {
-        variant_10157 -= 1 ;
-        GalgasBool test_3 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_3) {
-          test_3 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_9968.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 252)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-          if (GalgasBool::boolTrue == test_3) {
-            GGS_u_33__32_ var_bitIndex_10250 ;
-            GalgasBool test_4 = GalgasBool::boolTrue ;
-            if (GalgasBool::boolTrue == test_4) {
-              test_4 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA") COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 254)).boolEnum () ;
-              if (GalgasBool::boolTrue == test_4) {
-                GGS_u_33__32_ var_sliceIndex_10443 ;
-                GGS_u_33__32_ var_sliceSize_10475 ;
-                const GGS_baseline_5F_intermediate_5F_JSR temp_5 = this ;
-                constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA"), temp_5.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_10443, var_sliceSize_10475, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 255)) ;
-                GalgasBool test_6 = GalgasBool::boolTrue ;
-                if (GalgasBool::boolTrue == test_6) {
-                  test_6 = GGS_bool (ComparisonKind::greaterOrEqual, var_idx_10080.objectCompare (var_sliceSize_10475)).boolEnum () ;
-                  if (GalgasBool::boolTrue == test_6) {
-                    const GGS_baseline_5F_intermediate_5F_JSR temp_7 = this ;
-                    GenericArray <FixItDescription> fixItArray8 ;
-                    inCompiler->emitSemanticError (temp_7.readProperty_mInstructionLocation (), GGS_string ("internal error, idx (").add_operation (var_idx_10080.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 261)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 261)).add_operation (GGS_string (") >= sliceSize ("), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 261)).add_operation (var_sliceSize_10475.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 261)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 261)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 261)), fixItArray8  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 261)) ;
+  GGS_u_33__32_ var_targetPageFlags_9999 = temp_2.readProperty_mTargetPage () ;
+  GGS_u_33__32_ var_idx_10045 = GGS_u_33__32_ (uint32_t (0U)) ;
+  GGS__5B_baseline_5F_assembly_5F_instruction_5D_ var_pageRestoreInstructions_10059 = GGS__5B_baseline_5F_assembly_5F_instruction_5D_::init (HERE) ;
+  bool loop_10122 = true ;
+  while (loop_10122) {
+    GalgasBool test_3 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_3) {
+      test_3 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_9933.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      loop_10122 = test_3 == GalgasBool::boolTrue ;
+      if (loop_10122) {
+        GalgasBool test_4 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_4) {
+          test_4 = GGS_bool (ComparisonKind::notEqual, var_pageChangeFlags_9933.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 251)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          if (GalgasBool::boolTrue == test_4) {
+            GGS_u_33__32_ var_bitIndex_10211 ;
+            GalgasBool test_5 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_5) {
+              test_5 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA") COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 253)).boolEnum () ;
+              if (GalgasBool::boolTrue == test_5) {
+                GGS_u_33__32_ var_sliceIndex_10404 ;
+                GGS_u_33__32_ var_sliceSize_10436 ;
+                const GGS_baseline_5F_intermediate_5F_JSR temp_6 = this ;
+                constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA"), temp_6.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_10404, var_sliceSize_10436, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 254)) ;
+                GalgasBool test_7 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_7) {
+                  test_7 = GGS_bool (ComparisonKind::greaterOrEqual, var_idx_10045.objectCompare (var_sliceSize_10436)).boolEnum () ;
+                  if (GalgasBool::boolTrue == test_7) {
+                    const GGS_baseline_5F_intermediate_5F_JSR temp_8 = this ;
+                    GenericArray <FixItDescription> fixItArray9 ;
+                    inCompiler->emitSemanticError (temp_8.readProperty_mInstructionLocation (), GGS_string ("internal error, idx (").add_operation (var_idx_10045.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 260)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 260)).add_operation (GGS_string (") >= sliceSize ("), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 260)).add_operation (var_sliceSize_10436.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 260)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 260)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 260)), fixItArray9  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 260)) ;
                   }
                 }
-                var_bitIndex_10250 = var_sliceIndex_10443.add_operation (var_idx_10080, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 263)) ;
+                var_bitIndex_10211 = var_sliceIndex_10404.add_operation (var_idx_10045, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 262)) ;
               }
             }
-            if (GalgasBool::boolFalse == test_4) {
-              GalgasBool test_9 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_9) {
-                test_9 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA").add_operation (var_idx_10080.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 264)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 264)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 264)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_9) {
-                  GGS_u_33__32_ var_sliceIndex_10886 ;
-                  GGS_u_33__32_ var_sliceSize_10918 ;
-                  const GGS_baseline_5F_intermediate_5F_JSR temp_10 = this ;
-                  constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA").add_operation (var_idx_10080.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 266)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 266)), temp_10.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_10886, var_sliceSize_10918, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 265)) ;
-                  GalgasBool test_11 = GalgasBool::boolTrue ;
-                  if (GalgasBool::boolTrue == test_11) {
-                    test_11 = GGS_bool (ComparisonKind::notEqual, var_sliceSize_10918.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
-                    if (GalgasBool::boolTrue == test_11) {
-                      const GGS_baseline_5F_intermediate_5F_JSR temp_12 = this ;
-                      GenericArray <FixItDescription> fixItArray13 ;
-                      inCompiler->emitSemanticError (temp_12.readProperty_mInstructionLocation (), GGS_string ("internal error: sliceSize (").add_operation (var_sliceSize_10918.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 271)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 271)).add_operation (GGS_string (") != 1"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 271)), fixItArray13  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 271)) ;
+            if (GalgasBool::boolFalse == test_5) {
+              GalgasBool test_10 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_10) {
+                test_10 = constinArgument_inStatusRegisterBitSliceTable.getter_contains (GGS_string ("PA").add_operation (var_idx_10045.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 263)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 263)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 263)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_10) {
+                  GGS_u_33__32_ var_sliceIndex_10847 ;
+                  GGS_u_33__32_ var_sliceSize_10879 ;
+                  const GGS_baseline_5F_intermediate_5F_JSR temp_11 = this ;
+                  constinArgument_inStatusRegisterBitSliceTable.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("PA").add_operation (var_idx_10045.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 265)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 265)), temp_11.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), var_sliceIndex_10847, var_sliceSize_10879, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 264)) ;
+                  GalgasBool test_12 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_12) {
+                    test_12 = GGS_bool (ComparisonKind::notEqual, var_sliceSize_10879.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+                    if (GalgasBool::boolTrue == test_12) {
+                      const GGS_baseline_5F_intermediate_5F_JSR temp_13 = this ;
+                      GenericArray <FixItDescription> fixItArray14 ;
+                      inCompiler->emitSemanticError (temp_13.readProperty_mInstructionLocation (), GGS_string ("internal error: sliceSize (").add_operation (var_sliceSize_10879.getter_string (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 270)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 270)).add_operation (GGS_string (") != 1"), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 270)), fixItArray14  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 270)) ;
                     }
                   }
-                  var_bitIndex_10250 = var_sliceIndex_10886 ;
+                  var_bitIndex_10211 = var_sliceIndex_10847 ;
                 }
               }
-              if (GalgasBool::boolFalse == test_9) {
-                const GGS_baseline_5F_intermediate_5F_JSR temp_14 = this ;
-                GenericArray <FixItDescription> fixItArray15 ;
-                inCompiler->emitSemanticError (temp_14.readProperty_mInstructionLocation (), GGS_string ("internal error, cannot solve page bit addressing"), fixItArray15  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 275)) ;
-                var_bitIndex_10250.drop () ; // Release error dropped variable
+              if (GalgasBool::boolFalse == test_10) {
+                const GGS_baseline_5F_intermediate_5F_JSR temp_15 = this ;
+                GenericArray <FixItDescription> fixItArray16 ;
+                inCompiler->emitSemanticError (temp_15.readProperty_mInstructionLocation (), GGS_string ("internal error, cannot solve page bit addressing"), fixItArray16  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 274)) ;
+                var_bitIndex_10211.drop () ; // Release error dropped variable
               }
             }
-            const GGS_baseline_5F_intermediate_5F_JSR temp_16 = this ;
-            GGS_baseline_5F_bit_5F_oriented_5F_op temp_17 ;
-            const GalgasBool test_18 = GGS_bool (ComparisonKind::notEqual, var_targetPageFlags_10034.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 279)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-            if (GalgasBool::boolTrue == test_18) {
-              temp_17 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 279)) ;
-            }else if (GalgasBool::boolFalse == test_18) {
-              temp_17 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 279)) ;
+            const GGS_baseline_5F_intermediate_5F_JSR temp_17 = this ;
+            GGS_baseline_5F_bit_5F_oriented_5F_op temp_18 ;
+            const GalgasBool test_19 = GGS_bool (ComparisonKind::notEqual, var_targetPageFlags_9999.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 278)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+            if (GalgasBool::boolTrue == test_19) {
+              temp_18 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 278)) ;
+            }else if (GalgasBool::boolFalse == test_19) {
+              temp_18 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 278)) ;
             }
-            ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_instruction_5F_FB::init_21__21__21__21_ (temp_16.readProperty_mInstructionLocation (), temp_17, constinArgument_inSTATUSregister, var_bitIndex_10250, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 277)) ;
-            const GGS_baseline_5F_intermediate_5F_JSR temp_19 = this ;
-            GGS_baseline_5F_bit_5F_oriented_5F_op temp_20 ;
-            const GalgasBool test_21 = GGS_bool (ComparisonKind::equal, var_targetPageFlags_10034.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 285)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-            if (GalgasBool::boolTrue == test_21) {
-              temp_20 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 285)) ;
-            }else if (GalgasBool::boolFalse == test_21) {
-              temp_20 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 285)) ;
+            ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_instruction_5F_FB::init_21__21__21__21_ (temp_17.readProperty_mInstructionLocation (), temp_18, constinArgument_inSTATUSregister, var_bitIndex_10211, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 276)) ;
+            const GGS_baseline_5F_intermediate_5F_JSR temp_20 = this ;
+            GGS_baseline_5F_bit_5F_oriented_5F_op temp_21 ;
+            const GalgasBool test_22 = GGS_bool (ComparisonKind::equal, var_targetPageFlags_9999.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 284)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+            if (GalgasBool::boolTrue == test_22) {
+              temp_21 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 284)) ;
+            }else if (GalgasBool::boolFalse == test_22) {
+              temp_21 = GGS_baseline_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("baseline_build_assembly_code.galgas4", 284)) ;
             }
-            var_pageRestoreInstructions_10094.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_instruction_5F_FB::init_21__21__21__21_ (temp_19.readProperty_mInstructionLocation (), temp_20, constinArgument_inSTATUSregister, var_bitIndex_10250, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 283)) ;
+            var_pageRestoreInstructions_10059.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_instruction_5F_FB::init_21__21__21__21_ (temp_20.readProperty_mInstructionLocation (), temp_21, constinArgument_inSTATUSregister, var_bitIndex_10211, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 282)) ;
           }
         }
-        var_pageChangeFlags_9968 = var_pageChangeFlags_9968.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 290)) ;
-        var_targetPageFlags_10034 = var_targetPageFlags_10034.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 291)) ;
-        var_idx_10080 = var_idx_10080.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 292)) ;
+        var_pageChangeFlags_9933 = var_pageChangeFlags_9933.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 289)) ;
+        var_targetPageFlags_9999 = var_targetPageFlags_9999.divide_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 290)) ;
+        var_idx_10045 = var_idx_10045.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 291)) ;
       }
     }
   }
-  const GGS_baseline_5F_intermediate_5F_JSR temp_22 = this ;
   const GGS_baseline_5F_intermediate_5F_JSR temp_23 = this ;
-  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_CALL::init_21__21_ (temp_22.readProperty_mInstructionLocation (), temp_23.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 294)) ;
-  UpEnumerator__5B_baseline_5F_assembly_5F_instruction_5D_ enumerator_12023 (var_pageRestoreInstructions_10094) ;
-  while (enumerator_12023.hasCurrentObject ()) {
-    ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (enumerator_12023.current (HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 299)) ;
-    enumerator_12023.gotoNextObject () ;
+  const GGS_baseline_5F_intermediate_5F_JSR temp_24 = this ;
+  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_CALL::init_21__21_ (temp_23.readProperty_mInstructionLocation (), temp_24.readProperty_mTargetLabel (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 293)) ;
+  UpEnumerator__5B_baseline_5F_assembly_5F_instruction_5D_ enumerator_11984 (var_pageRestoreInstructions_10059) ;
+  while (enumerator_11984.hasCurrentObject ()) {
+    ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (enumerator_11984.current (HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 298)) ;
+    enumerator_11984.gotoNextObject () ;
   }
 }
 
@@ -1928,20 +1256,20 @@ void cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::method_generate
   const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_1 = this ;
   const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_2 = this ;
   const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_3 = this ;
-  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::init_21__21__21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mRegisterDescription (), temp_2.readProperty_mIncrement (), temp_3.readProperty_m_5F_W_5F_isDestination (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 309)) ;
+  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::init_21__21__21__21_ (temp_0.readProperty_mInstructionLocation (), temp_1.readProperty_mRegisterDescription (), temp_2.readProperty_mIncrement (), temp_3.readProperty_m_5F_W_5F_isDestination (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 308)) ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
     const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_5 = this ;
     test_4 = temp_5.readProperty_mBranchIfZero ().boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_6 = this ;
-      ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_SKIP::init_21_ (temp_6.readProperty_mInstructionLocation (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 317)) ;
+      ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_SKIP::init_21_ (temp_6.readProperty_mInstructionLocation (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 316)) ;
     }
   }
   const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_7 = this ;
   const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_8 = this ;
   const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_9 = this ;
-  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_GOTO::init_21__21_ (temp_7.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (temp_8.readProperty_mTargetLabel (), temp_9.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 320)) ;
+  ioArgument_ioAssemblyInstructionList.plusPlusAssignOperation (GGS_baseline_5F_assembly_5F_GOTO::init_21__21_ (temp_7.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (temp_8.readProperty_mTargetLabel (), temp_9.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 319)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1955,20 +1283,20 @@ void routine_build_5F_baseline_5F_assembly_5F_code_3F__3F__3F__3F__26_ (const GG
                                                                         GGS__5B_baseline_5F_assembly_5F_instruction_5D_ & ioArgument_ioAssemblyInstructionList,
                                                                         Compiler * inCompiler
                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_13667 (constinArgument_inGeneratedInstructionList) ;
-  while (enumerator_13667.hasCurrentObject ()) {
-    callExtensionMethod_generateAssemblyCode ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13667.current (HERE).ptr (), constinArgument_inSTATUSregister, constinArgument_inStatusRegisterBitSliceTable, ioArgument_ioAssemblyInstructionList, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 339)) ;
-    enumerator_13667.gotoNextObject () ;
+  UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_13628 (constinArgument_inGeneratedInstructionList) ;
+  while (enumerator_13628.hasCurrentObject ()) {
+    callExtensionMethod_generateAssemblyCode ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_13628.current (HERE).ptr (), constinArgument_inSTATUSregister, constinArgument_inStatusRegisterBitSliceTable, ioArgument_ioAssemblyInstructionList, inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 338)) ;
+    enumerator_13628.gotoNextObject () ;
   }
-  UpEnumerator_actualConfigurationMap enumerator_13873 (constinArgument_inActualConfigurationMap) ;
-  while (enumerator_13873.hasCurrentObject ()) {
+  UpEnumerator_actualConfigurationMap enumerator_13834 (constinArgument_inActualConfigurationMap) ;
+  while (enumerator_13834.hasCurrentObject ()) {
     {
-    routine_setEmitAddress_3F_ (enumerator_13873.current (HERE).readProperty_mRegisterAddress ().add_operation (enumerator_13873.current (HERE).readProperty_mRegisterAddress (), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 343)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 343)) ;
+    routine_setEmitAddress_3F_ (enumerator_13834.current (HERE).readProperty_mRegisterAddress ().add_operation (enumerator_13834.current (HERE).readProperty_mRegisterAddress (), inCompiler COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 342)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 342)) ;
     }
     {
-    routine_emitCode_3F_ (enumerator_13873.current (HERE).readProperty_mRegisterValue (), inCompiler  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 344)) ;
+    routine_emitCode_3F_ (enumerator_13834.current (HERE).readProperty_mRegisterValue (), inCompiler  COMMA_SOURCE_FILE ("baseline_build_assembly_code.galgas4", 343)) ;
     }
-    enumerator_13873.gotoNextObject () ;
+    enumerator_13834.gotoNextObject () ;
   }
 }
 
@@ -2416,35 +1744,28 @@ GGS_stringset function_baseline_5F_computeUsedRoutines (const GGS__5B_baseline_5
                                                         Compiler * inCompiler
                                                         COMMA_UNUSED_LOCATION_ARGS) {
   GGS_stringset result ; // Returned variable
-  result = GGS_stringset::class_func_setWithString (GGS_string ("main")  COMMA_SOURCE_FILE ("baseline_used_routines.galgas4", 138)) ;
-  GGS_stringset var_s_4757 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  if (constinArgument_inRoutineDefinitionList.getter_count (SOURCE_FILE ("baseline_used_routines.galgas4", 141)).isValid ()) {
-    uint32_t variant_4777 = constinArgument_inRoutineDefinitionList.getter_count (SOURCE_FILE ("baseline_used_routines.galgas4", 141)).u32 () ;
-    bool loop_4777 = true ;
-    while (loop_4777) {
-      loop_4777 = GGS_bool (ComparisonKind::notEqual, var_s_4757.objectCompare (result)).isValid () ;
-      if (loop_4777) {
-        loop_4777 = GGS_bool (ComparisonKind::notEqual, var_s_4757.objectCompare (result)).boolValue () ;
-      }
-      if (loop_4777 && (0 == variant_4777)) {
-        loop_4777 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_used_routines.galgas4", 141)) ;
-      }
-      if (loop_4777) {
-        variant_4777 -= 1 ;
-        var_s_4757 = result ;
-        UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_4866 (constinArgument_inRoutineDefinitionList) ;
-        while (enumerator_4866.hasCurrentObject ()) {
-          GalgasBool test_0 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_0) {
-            test_0 = result.getter_contains (enumerator_4866.current (HERE).readProperty_mRoutineName ().readProperty_string () COMMA_SOURCE_FILE ("baseline_used_routines.galgas4", 145)).boolEnum () ;
-            if (GalgasBool::boolTrue == test_0) {
+  result = GGS_stringset::init_21_string (GGS_string ("main") COMMA_HERE) ;
+  GGS_stringset var_s_4750 = GGS_stringset::init (HERE) ;
+  bool loop_4770 = true ;
+  while (loop_4770) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = GGS_bool (ComparisonKind::notEqual, var_s_4750.objectCompare (result)).boolEnum () ;
+      loop_4770 = test_0 == GalgasBool::boolTrue ;
+      if (loop_4770) {
+        var_s_4750 = result ;
+        UpEnumerator__5B_baseline_5F_routineDefinition_5D_ enumerator_4825 (constinArgument_inRoutineDefinitionList) ;
+        while (enumerator_4825.hasCurrentObject ()) {
+          GalgasBool test_1 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_1) {
+            test_1 = result.getter_contains (enumerator_4825.current (HERE).readProperty_mRoutineName ().readProperty_string () COMMA_SOURCE_FILE ("baseline_used_routines.galgas4", 144)).boolEnum () ;
+            if (GalgasBool::boolTrue == test_1) {
               {
-              routine_addBaselineUsedRoutinesFromInstructionList_3F__26_ (enumerator_4866.current (HERE).readProperty_mInstructionList (), result, inCompiler  COMMA_SOURCE_FILE ("baseline_used_routines.galgas4", 146)) ;
+              routine_addBaselineUsedRoutinesFromInstructionList_3F__26_ (enumerator_4825.current (HERE).readProperty_mInstructionList (), result, inCompiler  COMMA_SOURCE_FILE ("baseline_used_routines.galgas4", 145)) ;
               }
             }
           }
-          enumerator_4866.gotoNextObject () ;
+          enumerator_4825.gotoNextObject () ;
         }
       }
     }
@@ -2674,8 +1995,8 @@ void routine_ipic_31__38_StackComputations_26__3F_ (GGS_string & ioArgument_ioLi
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 186)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 186)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 186)) ;
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("STACK COMPUTATIONS").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 187)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 187)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 187)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 187)) ;
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 188)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 188)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 188)) ;
-  GGS_stringset var_startLabelsToExplore_6359 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  GGS_blockMapForStackComputation var_blockMapForStackComputation_6401 = GGS_blockMapForStackComputation::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_startLabelsToExplore_6359 = GGS_stringset::init (HERE) ;
+  GGS_blockMapForStackComputation var_blockMapForStackComputation_6401 = GGS_blockMapForStackComputation::init (HERE) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_6474 (constinArgument_inBlockList) ;
   while (enumerator_6474.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
@@ -2690,217 +2011,196 @@ void routine_ipic_31__38_StackComputations_26__3F_ (GGS_string & ioArgument_ioLi
     }
     enumerator_6474.gotoNextObject () ;
   }
-  GGS_routineCallMap var_routineCallMap_6732 = GGS_routineCallMap::init (inCompiler COMMA_HERE) ;
-  if (constinArgument_inBlockList.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 200)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 200)).isValid ()) {
-    uint32_t variant_6755 = constinArgument_inBlockList.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 200)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 200)).u32 () ;
-    bool loop_6755 = true ;
-    while (loop_6755) {
-      loop_6755 = GGS_bool (ComparisonKind::greaterThan, var_startLabelsToExplore_6359.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 201)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).isValid () ;
+  GGS_routineCallMap var_routineCallMap_6732 = GGS_routineCallMap::init (HERE) ;
+  bool loop_6755 = true ;
+  while (loop_6755) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      test_1 = GGS_bool (ComparisonKind::greaterThan, var_startLabelsToExplore_6359.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 200)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      loop_6755 = test_1 == GalgasBool::boolTrue ;
       if (loop_6755) {
-        loop_6755 = GGS_bool (ComparisonKind::greaterThan, var_startLabelsToExplore_6359.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 201)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolValue () ;
-      }
-      if (loop_6755 && (0 == variant_6755)) {
-        loop_6755 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("ipic18_stack_computations.galgas4", 200)) ;
-      }
-      if (loop_6755) {
-        variant_6755 -= 1 ;
-        GGS_string var_startLabel_6836 = var_startLabelsToExplore_6359.getter_any (inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 203)) ;
+        GGS_string var_startLabel_6810 = var_startLabelsToExplore_6359.getter_any (inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 202)) ;
         {
-        var_startLabelsToExplore_6359.setter_removeKey (var_startLabel_6836 COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 204)) ;
+        var_startLabelsToExplore_6359.setter_removeKey (var_startLabel_6810 COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 203)) ;
         }
-        GGS_stringset var_blockToExploreSet_6966 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-        var_blockToExploreSet_6966.plusPlusAssignOperation (var_startLabel_6836  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 207)) ;
-        GGS_stringset var_exploredBlockSet_7055 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-        GGS_stringset var_calledRoutineSet_7097 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-        GGS_u_33__32_ var_terminatorStackNeeds_7133 = GGS_u_33__32_ (uint32_t (0U)) ;
-        if (constinArgument_inBlockList.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 211)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 211)).isValid ()) {
-          uint32_t variant_7162 = constinArgument_inBlockList.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 211)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 211)).u32 () ;
-          bool loop_7162 = true ;
-          while (loop_7162) {
-            loop_7162 = GGS_bool (ComparisonKind::greaterThan, var_blockToExploreSet_6966.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 212)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).isValid () ;
-            if (loop_7162) {
-              loop_7162 = GGS_bool (ComparisonKind::greaterThan, var_blockToExploreSet_6966.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 212)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolValue () ;
-            }
-            if (loop_7162 && (0 == variant_7162)) {
-              loop_7162 = false ;
-              inCompiler->loopRunTimeVariantError (SOURCE_FILE ("ipic18_stack_computations.galgas4", 211)) ;
-            }
-            if (loop_7162) {
-              variant_7162 -= 1 ;
-              GGS_string var_b_7254 = var_blockToExploreSet_6966.getter_any (inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 214)) ;
-              {
-              var_blockToExploreSet_6966.setter_removeKey (var_b_7254 COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 215)) ;
-              }
-              var_exploredBlockSet_7055.plusPlusAssignOperation (var_b_7254  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 216)) ;
-              GGS_ipic_31__38_Block var_aBlock_7423 ;
-              var_blockMapForStackComputation_6401.method_searchKey (var_b_7254.getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 217)), var_aBlock_7423, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 217)) ;
-              GGS_u_33__32_ var_tsn_7571 ;
-              callExtensionMethod_exploreAccessibleBlocksForStackComputations ((cPtr_ipic_31__38_AbstractBlockTerminator *) var_aBlock_7423.readProperty_mTerminator ().ptr (), var_blockToExploreSet_6966, var_exploredBlockSet_7055, var_tsn_7571, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 218)) ;
-              GalgasBool test_1 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_1) {
-                test_1 = GGS_bool (ComparisonKind::greaterThan, var_tsn_7571.objectCompare (var_terminatorStackNeeds_7133)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_1) {
-                  var_terminatorStackNeeds_7133 = var_tsn_7571 ;
-                }
-              }
-              UpEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_7695 (var_aBlock_7423.readProperty_mInstructionList ()) ;
-              while (enumerator_7695.hasCurrentObject ()) {
-                callExtensionMethod_buildCalledRoutineSetForStackComputations ((cPtr_ipic_31__38_SequentialInstruction *) enumerator_7695.current (HERE).readProperty_mInstruction ().ptr (), var_calledRoutineSet_7097, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 227)) ;
-                enumerator_7695.gotoNextObject () ;
-              }
-            }
-          }
-        }
-        {
-        var_routineCallMap_6732.setter_insertKey (var_startLabel_6836.getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 230)), var_calledRoutineSet_7097, var_terminatorStackNeeds_7133, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 230)) ;
-        }
-        UpEnumerator_stringset enumerator_7930 (var_calledRoutineSet_7097) ;
-        while (enumerator_7930.hasCurrentObject ()) {
+        GGS_stringset var_blockToExploreSet_6940 = GGS_stringset::init (HERE) ;
+        var_blockToExploreSet_6940.plusPlusAssignOperation (var_startLabel_6810  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 206)) ;
+        GGS_stringset var_exploredBlockSet_7029 = GGS_stringset::init (HERE) ;
+        GGS_stringset var_calledRoutineSet_7071 = GGS_stringset::init (HERE) ;
+        GGS_u_33__32_ var_terminatorStackNeeds_7107 = GGS_u_33__32_ (uint32_t (0U)) ;
+        bool loop_7136 = true ;
+        while (loop_7136) {
           GalgasBool test_2 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_2) {
-            test_2 = var_routineCallMap_6732.getter_contains (enumerator_7930.current (HERE) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 232)).operator_not (SOURCE_FILE ("ipic18_stack_computations.galgas4", 232)).boolEnum () ;
-            if (GalgasBool::boolTrue == test_2) {
-              var_startLabelsToExplore_6359.plusPlusAssignOperation (enumerator_7930.current (HERE)  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 233)) ;
+            test_2 = GGS_bool (ComparisonKind::greaterThan, var_blockToExploreSet_6940.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 210)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+            loop_7136 = test_2 == GalgasBool::boolTrue ;
+            if (loop_7136) {
+              GGS_string var_b_7200 = var_blockToExploreSet_6940.getter_any (inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 212)) ;
+              {
+              var_blockToExploreSet_6940.setter_removeKey (var_b_7200 COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 213)) ;
+              }
+              var_exploredBlockSet_7029.plusPlusAssignOperation (var_b_7200  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 214)) ;
+              GGS_ipic_31__38_Block var_aBlock_7369 ;
+              var_blockMapForStackComputation_6401.method_searchKey (var_b_7200.getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 215)), var_aBlock_7369, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 215)) ;
+              GGS_u_33__32_ var_tsn_7517 ;
+              callExtensionMethod_exploreAccessibleBlocksForStackComputations ((cPtr_ipic_31__38_AbstractBlockTerminator *) var_aBlock_7369.readProperty_mTerminator ().ptr (), var_blockToExploreSet_6940, var_exploredBlockSet_7029, var_tsn_7517, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 216)) ;
+              GalgasBool test_3 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_3) {
+                test_3 = GGS_bool (ComparisonKind::greaterThan, var_tsn_7517.objectCompare (var_terminatorStackNeeds_7107)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_3) {
+                  var_terminatorStackNeeds_7107 = var_tsn_7517 ;
+                }
+              }
+              UpEnumerator__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ enumerator_7641 (var_aBlock_7369.readProperty_mInstructionList ()) ;
+              while (enumerator_7641.hasCurrentObject ()) {
+                callExtensionMethod_buildCalledRoutineSetForStackComputations ((cPtr_ipic_31__38_SequentialInstruction *) enumerator_7641.current (HERE).readProperty_mInstruction ().ptr (), var_calledRoutineSet_7071, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 225)) ;
+                enumerator_7641.gotoNextObject () ;
+              }
             }
           }
-          enumerator_7930.gotoNextObject () ;
+        }
+        {
+        var_routineCallMap_6732.setter_insertKey (var_startLabel_6810.getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 228)), var_calledRoutineSet_7071, var_terminatorStackNeeds_7107, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 228)) ;
+        }
+        UpEnumerator_stringset enumerator_7876 (var_calledRoutineSet_7071) ;
+        while (enumerator_7876.hasCurrentObject ()) {
+          GalgasBool test_4 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_4) {
+            test_4 = var_routineCallMap_6732.getter_contains (enumerator_7876.current (HERE) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 230)).operator_not (SOURCE_FILE ("ipic18_stack_computations.galgas4", 230)).boolEnum () ;
+            if (GalgasBool::boolTrue == test_4) {
+              var_startLabelsToExplore_6359.plusPlusAssignOperation (enumerator_7876.current (HERE)  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 231)) ;
+            }
+          }
+          enumerator_7876.gotoNextObject () ;
         }
       }
     }
   }
-  GGS_routineStackRequirementMap var_routineStackRequirementMap_8167 = GGS_routineStackRequirementMap::init (inCompiler COMMA_HERE) ;
-  GGS_bool var_progress_8206 = GGS_bool (true) ;
-  if (var_routineCallMap_6732.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 241)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 241)).isValid ()) {
-    uint32_t variant_8224 = var_routineCallMap_6732.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 241)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 241)).u32 () ;
-    bool loop_8224 = true ;
-    while (loop_8224) {
-      loop_8224 = var_progress_8206.isValid () ;
-      if (loop_8224) {
-        loop_8224 = var_progress_8206.boolValue () ;
-      }
-      if (loop_8224 && (0 == variant_8224)) {
-        loop_8224 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("ipic18_stack_computations.galgas4", 241)) ;
-      }
-      if (loop_8224) {
-        variant_8224 -= 1 ;
-        var_progress_8206 = GGS_bool (false) ;
-        GGS_routineCallMap var_tempRoutineCallMap_8323 = var_routineCallMap_6732 ;
-        var_routineCallMap_6732 = GGS_routineCallMap::init (inCompiler COMMA_HERE) ;
-        UpEnumerator_routineCallMap enumerator_8397 (var_tempRoutineCallMap_8323) ;
-        while (enumerator_8397.hasCurrentObject ()) {
-          GGS_u_33__32_ var_levels_8434 = enumerator_8397.current (HERE).readProperty_mTerminatorStackNeeds () ;
-          GGS_bool var_solved_8483 = GGS_bool (true) ;
-          UpEnumerator_stringset enumerator_8516 (enumerator_8397.current (HERE).readProperty_mCalledRoutineSet ()) ;
-          bool bool_3 = var_solved_8483.isValidAndTrue () ;
-          if (enumerator_8516.hasCurrentObject () && bool_3) {
-            while (enumerator_8516.hasCurrentObject () && bool_3) {
-              var_solved_8483 = var_routineStackRequirementMap_8167.getter_contains (enumerator_8516.current (HERE) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 251)) ;
-              GalgasBool test_4 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_4) {
-                test_4 = var_solved_8483.boolEnum () ;
-                if (GalgasBool::boolTrue == test_4) {
-                  GGS_u_33__32_ var_rLevel_8703 ;
-                  var_routineStackRequirementMap_8167.method_searchKey (enumerator_8516.current (HERE).getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 253)), var_rLevel_8703, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 253)) ;
-                  GalgasBool test_5 = GalgasBool::boolTrue ;
-                  if (GalgasBool::boolTrue == test_5) {
-                    test_5 = GGS_bool (ComparisonKind::lowerOrEqual, var_levels_8434.objectCompare (var_rLevel_8703)).boolEnum () ;
-                    if (GalgasBool::boolTrue == test_5) {
-                      var_levels_8434 = var_rLevel_8703.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 255)) ;
+  GGS_routineStackRequirementMap var_routineStackRequirementMap_8113 = GGS_routineStackRequirementMap::init (HERE) ;
+  GGS_bool var_progress_8152 = GGS_bool (true) ;
+  bool loop_8170 = true ;
+  while (loop_8170) {
+    GalgasBool test_5 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_5) {
+      test_5 = var_progress_8152.boolEnum () ;
+      loop_8170 = test_5 == GalgasBool::boolTrue ;
+      if (loop_8170) {
+        var_progress_8152 = GGS_bool (false) ;
+        GGS_routineCallMap var_tempRoutineCallMap_8238 = var_routineCallMap_6732 ;
+        var_routineCallMap_6732 = GGS_routineCallMap::init (HERE) ;
+        UpEnumerator_routineCallMap enumerator_8312 (var_tempRoutineCallMap_8238) ;
+        while (enumerator_8312.hasCurrentObject ()) {
+          GGS_u_33__32_ var_levels_8349 = enumerator_8312.current (HERE).readProperty_mTerminatorStackNeeds () ;
+          GGS_bool var_solved_8398 = GGS_bool (true) ;
+          UpEnumerator_stringset enumerator_8431 (enumerator_8312.current (HERE).readProperty_mCalledRoutineSet ()) ;
+          bool bool_6 = var_solved_8398.isValidAndTrue () ;
+          if (enumerator_8431.hasCurrentObject () && bool_6) {
+            while (enumerator_8431.hasCurrentObject () && bool_6) {
+              var_solved_8398 = var_routineStackRequirementMap_8113.getter_contains (enumerator_8431.current (HERE) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 247)) ;
+              GalgasBool test_7 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_7) {
+                test_7 = var_solved_8398.boolEnum () ;
+                if (GalgasBool::boolTrue == test_7) {
+                  GGS_u_33__32_ var_rLevel_8618 ;
+                  var_routineStackRequirementMap_8113.method_searchKey (enumerator_8431.current (HERE).getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 249)), var_rLevel_8618, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 249)) ;
+                  GalgasBool test_8 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_8) {
+                    test_8 = GGS_bool (ComparisonKind::lowerOrEqual, var_levels_8349.objectCompare (var_rLevel_8618)).boolEnum () ;
+                    if (GalgasBool::boolTrue == test_8) {
+                      var_levels_8349 = var_rLevel_8618.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 251)) ;
                     }
                   }
                 }
               }
-              enumerator_8516.gotoNextObject () ;
-              if (enumerator_8516.hasCurrentObject ()) {
-                bool_3 = var_solved_8483.isValidAndTrue () ;
+              enumerator_8431.gotoNextObject () ;
+              if (enumerator_8431.hasCurrentObject ()) {
+                bool_6 = var_solved_8398.isValidAndTrue () ;
               }
             }
           }
-          GalgasBool test_6 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_6) {
-            test_6 = var_solved_8483.boolEnum () ;
-            if (GalgasBool::boolTrue == test_6) {
+          GalgasBool test_9 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_9) {
+            test_9 = var_solved_8398.boolEnum () ;
+            if (GalgasBool::boolTrue == test_9) {
               {
-              var_routineStackRequirementMap_8167.setter_insertKey (enumerator_8397.current (HERE).readProperty_lkey (), var_levels_8434, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 260)) ;
+              var_routineStackRequirementMap_8113.setter_insertKey (enumerator_8312.current (HERE).readProperty_lkey (), var_levels_8349, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 256)) ;
               }
-              var_progress_8206 = GGS_bool (true) ;
+              var_progress_8152 = GGS_bool (true) ;
             }
           }
-          if (GalgasBool::boolFalse == test_6) {
+          if (GalgasBool::boolFalse == test_9) {
             {
-            var_routineCallMap_6732.setter_insertKey (enumerator_8397.current (HERE).readProperty_lkey (), enumerator_8397.current (HERE).readProperty_mCalledRoutineSet (), enumerator_8397.current (HERE).readProperty_mTerminatorStackNeeds (), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 263)) ;
+            var_routineCallMap_6732.setter_insertKey (enumerator_8312.current (HERE).readProperty_lkey (), enumerator_8312.current (HERE).readProperty_mCalledRoutineSet (), enumerator_8312.current (HERE).readProperty_mTerminatorStackNeeds (), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 259)) ;
             }
           }
-          enumerator_8397.gotoNextObject () ;
+          enumerator_8312.gotoNextObject () ;
         }
       }
     }
   }
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Levels Routine\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 267)) ;
-  UpEnumerator_routineStackRequirementMap enumerator_9102 (var_routineStackRequirementMap_8167) ;
-  while (enumerator_9102.hasCurrentObject ()) {
-    ioArgument_ioListFileContents.plusAssignOperation(enumerator_9102.current (HERE).readProperty_mLevels ().getter_string (SOURCE_FILE ("ipic18_stack_computations.galgas4", 269)).getter_leftPadding (GGS_u_33__32_ (uint32_t (6U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 269)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 269)).add_operation (enumerator_9102.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 269)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 269)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 269)) ;
-    enumerator_9102.gotoNextObject () ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Levels Routine\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 263)) ;
+  UpEnumerator_routineStackRequirementMap enumerator_9017 (var_routineStackRequirementMap_8113) ;
+  while (enumerator_9017.hasCurrentObject ()) {
+    ioArgument_ioListFileContents.plusAssignOperation(enumerator_9017.current (HERE).readProperty_mLevels ().getter_string (SOURCE_FILE ("ipic18_stack_computations.galgas4", 265)).getter_leftPadding (GGS_u_33__32_ (uint32_t (6U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 265)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 265)).add_operation (enumerator_9017.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 265)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 265)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 265)) ;
+    enumerator_9017.gotoNextObject () ;
   }
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 271)) ;
-  GGS_bool var_noRecursiveRoutine_9290 = GGS_bool (ComparisonKind::equal, var_routineCallMap_6732.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 273)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
-  GalgasBool test_7 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_7) {
-    test_7 = var_noRecursiveRoutine_9290.operator_not (SOURCE_FILE ("ipic18_stack_computations.galgas4", 274)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_7) {
-      GalgasBool test_8 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_8) {
-        test_8 = GGS_buildOptionValue::class_func_doNotWarnRecursive (SOURCE_FILE ("ipic18_stack_computations.galgas4", 275)).operator_not (SOURCE_FILE ("ipic18_stack_computations.galgas4", 275)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_8) {
-          GenericArray <FixItDescription> fixItArray9 ;
-          inCompiler->emitSemanticWarning (GGS_location::class_func_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 276)), GGS_string ("There are recursive routines"), fixItArray9  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 276)) ;
-        }
-      }
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("The following routines are recursive:\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 278)) ;
-      UpEnumerator_routineCallMap enumerator_9587 (var_routineCallMap_6732) ;
-      while (enumerator_9587.hasCurrentObject ()) {
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  - ").add_operation (enumerator_9587.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 280)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 280)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 280)) ;
-        enumerator_9587.gotoNextObject () ;
-      }
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 282)) ;
-    }
-  }
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 267)) ;
+  GGS_bool var_noRecursiveRoutine_9205 = GGS_bool (ComparisonKind::equal, var_routineCallMap_6732.getter_count (SOURCE_FILE ("ipic18_stack_computations.galgas4", 269)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
   GalgasBool test_10 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_10) {
-    test_10 = var_noRecursiveRoutine_9290.boolEnum () ;
+    test_10 = var_noRecursiveRoutine_9205.operator_not (SOURCE_FILE ("ipic18_stack_computations.galgas4", 270)).boolEnum () ;
     if (GalgasBool::boolTrue == test_10) {
-      GGS_u_33__32_ var_mainLevels_9841 ;
-      var_routineStackRequirementMap_8167.method_searchKey (GGS_string (".START").getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 286)), var_mainLevels_9841, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 286)) ;
-      GGS_u_33__32_ var_totalLevels_9866 = var_mainLevels_9841 ;
       GalgasBool test_11 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_11) {
-        test_11 = var_routineStackRequirementMap_8167.getter_contains (GGS_string (".HIGH_INTERRUPT") COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 288)).boolEnum () ;
+        test_11 = GGS_buildOptionValue::class_func_doNotWarnRecursive (SOURCE_FILE ("ipic18_stack_computations.galgas4", 271)).operator_not (SOURCE_FILE ("ipic18_stack_computations.galgas4", 271)).boolEnum () ;
         if (GalgasBool::boolTrue == test_11) {
-          GGS_u_33__32_ var_highIntLevels_10040 ;
-          var_routineStackRequirementMap_8167.method_searchKey (GGS_string (".HIGH_INTERRUPT").getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 289)), var_highIntLevels_10040, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 289)) ;
-          var_totalLevels_9866 = var_totalLevels_9866.add_operation (var_highIntLevels_10040, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 290)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 290)) ;
+          GenericArray <FixItDescription> fixItArray12 ;
+          inCompiler->emitSemanticWarning (GGS_location::class_func_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 272)), GGS_string ("There are recursive routines"), fixItArray12  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 272)) ;
         }
       }
-      GalgasBool test_12 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_12) {
-        test_12 = var_routineStackRequirementMap_8167.getter_contains (GGS_string (".LOW_INTERRUPT") COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 292)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_12) {
-          GGS_u_33__32_ var_lowIntLevels_10262 ;
-          var_routineStackRequirementMap_8167.method_searchKey (GGS_string (".LOW_INTERRUPT").getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 293)), var_lowIntLevels_10262, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 293)) ;
-          var_totalLevels_9866 = var_totalLevels_9866.add_operation (var_lowIntLevels_10262, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 294)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 294)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("The following routines are recursive:\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 274)) ;
+      UpEnumerator_routineCallMap enumerator_9502 (var_routineCallMap_6732) ;
+      while (enumerator_9502.hasCurrentObject ()) {
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  - ").add_operation (enumerator_9502.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 276)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 276)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 276)) ;
+        enumerator_9502.gotoNextObject () ;
+      }
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 278)) ;
+    }
+  }
+  GalgasBool test_13 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_13) {
+    test_13 = var_noRecursiveRoutine_9205.boolEnum () ;
+    if (GalgasBool::boolTrue == test_13) {
+      GGS_u_33__32_ var_mainLevels_9756 ;
+      var_routineStackRequirementMap_8113.method_searchKey (GGS_string (".START").getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 282)), var_mainLevels_9756, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 282)) ;
+      GGS_u_33__32_ var_totalLevels_9781 = var_mainLevels_9756 ;
+      GalgasBool test_14 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_14) {
+        test_14 = var_routineStackRequirementMap_8113.getter_contains (GGS_string (".HIGH_INTERRUPT") COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 284)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_14) {
+          GGS_u_33__32_ var_highIntLevels_9955 ;
+          var_routineStackRequirementMap_8113.method_searchKey (GGS_string (".HIGH_INTERRUPT").getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 285)), var_highIntLevels_9955, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 285)) ;
+          var_totalLevels_9781 = var_totalLevels_9781.add_operation (var_highIntLevels_9955, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 286)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 286)) ;
+        }
+      }
+      GalgasBool test_15 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_15) {
+        test_15 = var_routineStackRequirementMap_8113.getter_contains (GGS_string (".LOW_INTERRUPT") COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 288)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_15) {
+          GGS_u_33__32_ var_lowIntLevels_10177 ;
+          var_routineStackRequirementMap_8113.method_searchKey (GGS_string (".LOW_INTERRUPT").getter_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 289)), var_lowIntLevels_10177, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 289)) ;
+          var_totalLevels_9781 = var_totalLevels_9781.add_operation (var_lowIntLevels_10177, inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 290)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 290)) ;
         }
       }
       {
-      routine_print_3F_ (GGS_string ("Max stack depth: ").add_operation (var_totalLevels_9866.getter_string (SOURCE_FILE ("ipic18_stack_computations.galgas4", 296)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 296)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 296)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 296)) ;
+      routine_print_3F_ (GGS_string ("Max stack depth: ").add_operation (var_totalLevels_9781.getter_string (SOURCE_FILE ("ipic18_stack_computations.galgas4", 292)), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 292)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 292)), inCompiler  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 292)) ;
       }
-      GalgasBool test_13 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_13) {
-        test_13 = GGS_bool (ComparisonKind::greaterThan, var_totalLevels_9866.objectCompare (GGS_u_33__32_ (uint32_t (31U)))).boolEnum () ;
-        if (GalgasBool::boolTrue == test_13) {
-          GenericArray <FixItDescription> fixItArray14 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 298)), GGS_string ("Max stack depth is greater than 31"), fixItArray14  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 298)) ;
+      GalgasBool test_16 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_16) {
+        test_16 = GGS_bool (ComparisonKind::greaterThan, var_totalLevels_9781.objectCompare (GGS_u_33__32_ (uint32_t (31U)))).boolEnum () ;
+        if (GalgasBool::boolTrue == test_16) {
+          GenericArray <FixItDescription> fixItArray17 ;
+          inCompiler->emitSemanticError (GGS_location::class_func_nowhere (SOURCE_FILE ("ipic18_stack_computations.galgas4", 294)), GGS_string ("Max stack depth is greater than 31"), fixItArray17  COMMA_SOURCE_FILE ("ipic18_stack_computations.galgas4", 294)) ;
         }
       }
     }
@@ -3918,7 +3218,7 @@ void routine_ipic_31__38_DurationComputations_26__21_ (GGS__5B_ipic_31__38_Block
                                                        Compiler * inCompiler
                                                        COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outBlockDurationMap.drop () ; // Release 'out' argument
-  GGS__5B_string_5D_ var_nextLabelList_20370 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_string_5D_ var_nextLabelList_20370 = GGS__5B_string_5D_::init (HERE) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_20401 (ioArgument_ioBlockList) ;
   while (enumerator_20401.hasCurrentObject ()) {
     var_nextLabelList_20370.plusPlusAssignOperation (enumerator_20401.current (HERE).readProperty_mLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 544)) ;
@@ -3929,33 +3229,26 @@ void routine_ipic_31__38_DurationComputations_26__21_ (GGS__5B_ipic_31__38_Block
   GGS_string joker_20514 ; // Joker input parameter
   var_nextLabelList_20370.setter_removeFirst (joker_20514, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 547)) ;
   }
-  outArgument_outBlockDurationMap = GGS_blockDurationMap::init (inCompiler COMMA_HERE) ;
+  outArgument_outBlockDurationMap = GGS_blockDurationMap::init (HERE) ;
   GGS_bool var_continue_20576 = GGS_bool (true) ;
-  if (ioArgument_ioBlockList.getter_count (SOURCE_FILE ("ipic18_duration_computations.galgas4", 551)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 551)).isValid ()) {
-    uint32_t variant_20594 = ioArgument_ioBlockList.getter_count (SOURCE_FILE ("ipic18_duration_computations.galgas4", 551)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 551)).u32 () ;
-    bool loop_20594 = true ;
-    while (loop_20594) {
-      loop_20594 = var_continue_20576.isValid () ;
+  bool loop_20594 = true ;
+  while (loop_20594) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = var_continue_20576.boolEnum () ;
+      loop_20594 = test_0 == GalgasBool::boolTrue ;
       if (loop_20594) {
-        loop_20594 = var_continue_20576.boolValue () ;
-      }
-      if (loop_20594 && (0 == variant_20594)) {
-        loop_20594 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("ipic18_duration_computations.galgas4", 551)) ;
-      }
-      if (loop_20594) {
-        variant_20594 -= 1 ;
         var_continue_20576 = GGS_bool (false) ;
-        GGS__5B_ipic_31__38_Block_5D_ var_tempBlockList_20670 = ioArgument_ioBlockList ;
-        ioArgument_ioBlockList = GGS__5B_ipic_31__38_Block_5D_::init (inCompiler COMMA_HERE) ;
-        UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_20738 (var_tempBlockList_20670) ;
-        UpEnumerator__5B_string_5D_ enumerator_20766 (var_nextLabelList_20370) ;
-        while (enumerator_20738.hasCurrentObject () && enumerator_20766.hasCurrentObject ()) {
-          GGS_ipic_31__38_Block var_newBlock_20852 ;
-          extensionMethod_computeDuration (enumerator_20738.current (HERE), outArgument_outBlockDurationMap, enumerator_20766.current (HERE), var_newBlock_20852, var_continue_20576, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 556)) ;
-          ioArgument_ioBlockList.plusPlusAssignOperation (var_newBlock_20852  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 557)) ;
-          enumerator_20738.gotoNextObject () ;
-          enumerator_20766.gotoNextObject () ;
+        GGS__5B_ipic_31__38_Block_5D_ var_tempBlockList_20646 = ioArgument_ioBlockList ;
+        ioArgument_ioBlockList = GGS__5B_ipic_31__38_Block_5D_::init (HERE) ;
+        UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_20714 (var_tempBlockList_20646) ;
+        UpEnumerator__5B_string_5D_ enumerator_20742 (var_nextLabelList_20370) ;
+        while (enumerator_20714.hasCurrentObject () && enumerator_20742.hasCurrentObject ()) {
+          GGS_ipic_31__38_Block var_newBlock_20828 ;
+          extensionMethod_computeDuration (enumerator_20714.current (HERE), outArgument_outBlockDurationMap, enumerator_20742.current (HERE), var_newBlock_20828, var_continue_20576, inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 556)) ;
+          ioArgument_ioBlockList.plusPlusAssignOperation (var_newBlock_20828  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 557)) ;
+          enumerator_20714.gotoNextObject () ;
+          enumerator_20742.gotoNextObject () ;
         }
       }
     }
@@ -3975,10 +3268,10 @@ void routine_ipic_31__38_PrintDurations_26__3F_ (GGS_string & ioArgument_ioListF
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("TIMINGS").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 615)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 615)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 615)), inCompiler  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 615)) ;
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 616)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 616)), inCompiler  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 616)) ;
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Label").getter_leftPadding (GGS_u_33__32_ (uint32_t (100U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 617)).add_operation (GGS_string (": min ... max\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 617)), inCompiler  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 617)) ;
-  UpEnumerator_blockDurationMap enumerator_23025 (constinArgument_inBlockDurationMap) ;
-  while (enumerator_23025.hasCurrentObject ()) {
-    ioArgument_ioListFileContents.plusAssignOperation(enumerator_23025.current (HERE).readProperty_lkey ().readProperty_string ().getter_leftPadding (GGS_u_33__32_ (uint32_t (100U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (GGS_string (": "), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (enumerator_23025.current (HERE).readProperty_mMinDuration ().getter_string (SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (GGS_string (" ... "), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (enumerator_23025.current (HERE).readProperty_mMaxDuration ().getter_string (SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)), inCompiler  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)) ;
-    enumerator_23025.gotoNextObject () ;
+  UpEnumerator_blockDurationMap enumerator_23001 (constinArgument_inBlockDurationMap) ;
+  while (enumerator_23001.hasCurrentObject ()) {
+    ioArgument_ioListFileContents.plusAssignOperation(enumerator_23001.current (HERE).readProperty_lkey ().readProperty_string ().getter_leftPadding (GGS_u_33__32_ (uint32_t (100U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (GGS_string (": "), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (enumerator_23001.current (HERE).readProperty_mMinDuration ().getter_string (SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (GGS_string (" ... "), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (enumerator_23001.current (HERE).readProperty_mMaxDuration ().getter_string (SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)), inCompiler  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 619)) ;
+    enumerator_23001.gotoNextObject () ;
   }
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_duration_computations.galgas4", 621)) ;
 }
@@ -4022,8 +3315,8 @@ void cPtr_ipic_31__38_ReturnTerminator::method_generateTerminatorCode (const GGS
                                                                        GGS__5B_code_5D_ & outArgument_outCode,
                                                                        Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 28)) ;
-  GGS__5B_u_33__32__5D_ temp_1 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 28)) ;
+  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 28)) ;
+  GGS__5B_u_33__32__5D_ temp_1 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 28)) ;
   temp_1.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (18U))  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 28)) ;
   temp_0.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    RETURN"), temp_1, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 28)) ;
   outArgument_outCode = temp_0 ;
@@ -4089,16 +3382,16 @@ void cPtr_ipic_31__38_RetfieTerminator::method_generateTerminatorCode (const GGS
                                                                        GGS__5B_code_5D_ & outArgument_outCode,
                                                                        Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 72)) ;
+  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 72)) ;
   const GGS_ipic_31__38_RetfieTerminator temp_1 = this ;
-  GGS__5B_u_33__32__5D_ temp_2 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 71)) ;
+  GGS__5B_u_33__32__5D_ temp_2 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 71)) ;
   const GGS_ipic_31__38_RetfieTerminator temp_3 = this ;
   GGS_bigint temp_4 ;
   const GalgasBool test_5 = temp_3.readProperty_mFastReturn ().boolEnum () ;
   if (GalgasBool::boolTrue == test_5) {
-    temp_4 = GGS_bigint ("17", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 71)) ;
+    temp_4 = GGS_bigint::bigintFromU64 (17UL) ;
   }else if (GalgasBool::boolFalse == test_5) {
-    temp_4 = GGS_bigint ("16", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 71)) ;
+    temp_4 = GGS_bigint::bigintFromU64 (16UL) ;
   }
   temp_2.plusPlusAssignOperation (temp_4.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 71))  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 71)) ;
   temp_0.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    ").add_operation (callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_RetfieTerminator *) temp_1.ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 70)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 70)), temp_2, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 72)) ;
@@ -4158,9 +3451,9 @@ void cPtr_ipic_31__38_RetlwTerminator::method_generateTerminatorCode (const GGS_
                                                                       GGS__5B_code_5D_ & outArgument_outCode,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 113)) ;
+  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 113)) ;
   const GGS_ipic_31__38_RetlwTerminator temp_1 = this ;
-  GGS__5B_u_33__32__5D_ temp_2 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 112)) ;
+  GGS__5B_u_33__32__5D_ temp_2 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 112)) ;
   const GGS_ipic_31__38_RetlwTerminator temp_3 = this ;
   temp_2.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (3072U)).operator_or (temp_3.readProperty_mLiteralValue () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 112))  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 112)) ;
   temp_0.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    ").add_operation (callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_RetlwTerminator *) temp_1.ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 111)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 111)), temp_2, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 113)) ;
@@ -4177,13 +3470,13 @@ GGS_bool cPtr_ipic_31__38_RetlwTerminator::getter_isEqualToTerminator (const GGS
   GGS_bool result ; // Returned variable
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    GGS_ipic_31__38_RetlwTerminator var_t_3786 (dynamic_cast <const cPtr_ipic_31__38_RetlwTerminator *> (constinArgument_inTerminator.ptr ())) ;
-    if (nullptr == var_t_3786.ptr ()) {
+    GGS_ipic_31__38_RetlwTerminator var_t_3576 (dynamic_cast <const cPtr_ipic_31__38_RetlwTerminator *> (constinArgument_inTerminator.ptr ())) ;
+    if (nullptr == var_t_3576.ptr ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
       const GGS_ipic_31__38_RetlwTerminator temp_1 = this ;
-      result = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mLiteralValue ().objectCompare (var_t_3786.readProperty_mLiteralValue ())) ;
+      result = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mLiteralValue ().objectCompare (var_t_3576.readProperty_mLiteralValue ())) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
@@ -4259,11 +3552,11 @@ void cPtr_ipic_31__38_JumpTerminator::method_terminatorRelativeBranchOverflow (c
           GalgasBool test_3 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_3) {
             const GGS_ipic_31__38_JumpTerminator temp_4 = this ;
-            test_3 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_4.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 167)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 167)).boolEnum () ;
+            test_3 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_4.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 162)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 162)).boolEnum () ;
             if (GalgasBool::boolTrue == test_3) {
               {
               const GGS_ipic_31__38_JumpTerminator temp_5 = this ;
-              extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_5.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 168)) ;
+              extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_5.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 163)) ;
               }
             }
           }
@@ -4305,15 +3598,15 @@ void cPtr_ipic_31__38_JumpTerminator::method_performTerminatorRelativeBranchReso
           GalgasBool test_4 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_4) {
             const GGS_ipic_31__38_JumpTerminator temp_5 = this ;
-            test_4 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_5.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 189)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 189)).boolEnum () ;
+            test_4 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_5.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 184)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 184)).boolEnum () ;
             if (GalgasBool::boolTrue == test_4) {
-              ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 190)) ;
+              ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 185)) ;
               const GGS_ipic_31__38_JumpTerminator temp_6 = this ;
               const GGS_ipic_31__38_JumpTerminator temp_7 = this ;
-              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)).add_operation (GGS_string (": JUMP "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)).add_operation (temp_6.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)).add_operation (GGS_string (" --> GOTO "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)).add_operation (temp_7.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 186)).add_operation (GGS_string (": JUMP "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 186)).add_operation (temp_6.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 186)).add_operation (GGS_string (" --> GOTO "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 186)).add_operation (temp_7.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 186)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 186)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 186)) ;
               const GGS_ipic_31__38_JumpTerminator temp_8 = this ;
               const GGS_ipic_31__38_JumpTerminator temp_9 = this ;
-              outArgument_outModifiedTerminator = GGS_ipic_31__38_JumpTerminator::init_21__21__21_ (temp_8.readProperty_mInstructionLocation (), temp_9.readProperty_mLabel (), GGS_jumpInstructionKind::class_func_absolute (SOURCE_FILE ("ipic18_terminators.galgas4", 192)), inCompiler COMMA_HERE) ;
+              outArgument_outModifiedTerminator = GGS_ipic_31__38_JumpTerminator::init_21__21__21_ (temp_8.readProperty_mInstructionLocation (), temp_9.readProperty_mLabel (), GGS_jumpInstructionKind::class_func_absolute (SOURCE_FILE ("ipic18_terminators.galgas4", 187)), inCompiler COMMA_HERE) ;
             }
           }
         }
@@ -4323,13 +3616,13 @@ void cPtr_ipic_31__38_JumpTerminator::method_performTerminatorRelativeBranchReso
           GalgasBool test_10 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_10) {
             const GGS_ipic_31__38_JumpTerminator temp_11 = this ;
-            test_10 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_11.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 195)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 195)).boolEnum () ;
+            test_10 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_11.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 190)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 190)).boolEnum () ;
             if (GalgasBool::boolTrue == test_10) {
               const GGS_ipic_31__38_JumpTerminator temp_12 = this ;
               const GGS_ipic_31__38_JumpTerminator temp_13 = this ;
               const GGS_ipic_31__38_JumpTerminator temp_14 = this ;
               GenericArray <FixItDescription> fixItArray15 ;
-              inCompiler->emitSemanticError (temp_12.readProperty_mInstructionLocation (), GGS_string ("displacement (").add_operation (function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (constinArgument_inSymbolTable, temp_13.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 197)).getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 196)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 196)).add_operation (GGS_string (") too large for BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 197)).add_operation (temp_14.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 197)).add_operation (GGS_string (" instruction (limited to [-1024, 1023])"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 198)), fixItArray15  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 196)) ;
+              inCompiler->emitSemanticError (temp_12.readProperty_mInstructionLocation (), GGS_string ("displacement (").add_operation (function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (constinArgument_inSymbolTable, temp_13.readProperty_mLabel (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 192)).getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 191)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)).add_operation (GGS_string (") too large for BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 192)).add_operation (temp_14.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 192)).add_operation (GGS_string (" instruction (limited to [-1024, 1023])"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 193)), fixItArray15  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 191)) ;
             }
           }
         }
@@ -4349,24 +3642,24 @@ GGS_string cPtr_ipic_31__38_JumpTerminator::getter_terminatorDisplay (const GGS_
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ; // Returned variable
-  GGS_string var_name_6524 ;
+  GGS_string var_name_6315 ;
   const GGS_ipic_31__38_JumpTerminator temp_0 = this ;
   switch (temp_0.readProperty_mKind ().enumValue ()) {
   case GGS_jumpInstructionKind::Enumeration::invalid:
     break ;
   case GGS_jumpInstructionKind::Enumeration::enum_ipicRelative:
     {
-      var_name_6524 = GGS_string ("JUMP ") ;
+      var_name_6315 = GGS_string ("JUMP ") ;
     }
     break ;
   case GGS_jumpInstructionKind::Enumeration::enum_relative:
     {
-      var_name_6524 = GGS_string ("BRA ") ;
+      var_name_6315 = GGS_string ("BRA ") ;
     }
     break ;
   case GGS_jumpInstructionKind::Enumeration::enum_absolute:
     {
-      var_name_6524 = GGS_string ("GOTO ") ;
+      var_name_6315 = GGS_string ("GOTO ") ;
     }
     break ;
   }
@@ -4376,12 +3669,12 @@ GGS_string cPtr_ipic_31__38_JumpTerminator::getter_terminatorDisplay (const GGS_
     test_1 = GGS_bool (ComparisonKind::equal, constinArgument_inNextBlockLabel.objectCompare (temp_2.readProperty_mLabel ().readProperty_string ())).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_ipic_31__38_JumpTerminator temp_3 = this ;
-      result = GGS_string ("(").add_operation (var_name_6524, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 217)).add_operation (temp_3.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 217)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 217)) ;
+      result = GGS_string ("(").add_operation (var_name_6315, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 212)).add_operation (temp_3.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 212)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 212)) ;
     }
   }
   if (GalgasBool::boolFalse == test_1) {
     const GGS_ipic_31__38_JumpTerminator temp_4 = this ;
-    result = var_name_6524.add_operation (temp_4.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 219)) ;
+    result = var_name_6315.add_operation (temp_4.readProperty_mLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 214)) ;
   }
 //---
   return result ;
@@ -4403,13 +3696,13 @@ void cPtr_ipic_31__38_JumpTerminator::method_generateTerminatorCode (const GGS_u
     const GGS_ipic_31__38_JumpTerminator temp_1 = this ;
     test_0 = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mLabel ().readProperty_string ().objectCompare (constinArgument_inNextBlockLabel)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      outArgument_outCode = GGS__5B_code_5D_::init (inCompiler COMMA_HERE) ;
+      outArgument_outCode = GGS__5B_code_5D_::init (HERE) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_u_33__32_ var_targetAddress_7219 ;
+    GGS_u_33__32_ var_targetAddress_7010 ;
     const GGS_ipic_31__38_JumpTerminator temp_2 = this ;
-    constinArgument_inSymbolTable.method_searchKey (temp_2.readProperty_mLabel (), var_targetAddress_7219, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 233)) ;
+    constinArgument_inSymbolTable.method_searchKey (temp_2.readProperty_mLabel (), var_targetAddress_7010, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 228)) ;
     const GGS_ipic_31__38_JumpTerminator temp_3 = this ;
     switch (temp_3.readProperty_mKind ().enumValue ()) {
     case GGS_jumpInstructionKind::Enumeration::invalid:
@@ -4418,13 +3711,13 @@ void cPtr_ipic_31__38_JumpTerminator::method_generateTerminatorCode (const GGS_u
     case GGS_jumpInstructionKind::Enumeration::enum_relative:
       {
         const GGS_ipic_31__38_JumpTerminator temp_4 = this ;
-        outArgument_outCode = function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_7219, temp_4.readProperty_mLabel (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 236)) ;
+        outArgument_outCode = function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_7010, temp_4.readProperty_mLabel (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 231)) ;
       }
       break ;
     case GGS_jumpInstructionKind::Enumeration::enum_absolute:
       {
         const GGS_ipic_31__38_JumpTerminator temp_5 = this ;
-        outArgument_outCode = function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_targetAddress_7219, temp_5.readProperty_mLabel (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 238)) ;
+        outArgument_outCode = function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_targetAddress_7010, temp_5.readProperty_mLabel (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 233)) ;
       }
       break ;
     }
@@ -4441,14 +3734,14 @@ GGS_bool cPtr_ipic_31__38_JumpTerminator::getter_isEqualToTerminator (const GGS_
   GGS_bool result ; // Returned variable
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    GGS_ipic_31__38_JumpTerminator var_t_7696 (dynamic_cast <const cPtr_ipic_31__38_JumpTerminator *> (constinArgument_inTerminator.ptr ())) ;
-    if (nullptr == var_t_7696.ptr ()) {
+    GGS_ipic_31__38_JumpTerminator var_t_7487 (dynamic_cast <const cPtr_ipic_31__38_JumpTerminator *> (constinArgument_inTerminator.ptr ())) ;
+    if (nullptr == var_t_7487.ptr ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
       const GGS_ipic_31__38_JumpTerminator temp_1 = this ;
       const GGS_ipic_31__38_JumpTerminator temp_2 = this ;
-      result = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mLabel ().readProperty_string ().objectCompare (var_t_7696.readProperty_mLabel ().readProperty_string ())).operator_and (GGS_bool (ComparisonKind::equal, temp_2.readProperty_mKind ().objectCompare (var_t_7696.readProperty_mKind ())) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 249)) ;
+      result = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mLabel ().readProperty_string ().objectCompare (var_t_7487.readProperty_mLabel ().readProperty_string ())).operator_and (GGS_bool (ComparisonKind::equal, temp_2.readProperty_mKind ().objectCompare (var_t_7487.readProperty_mKind ())) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 244)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
@@ -4469,7 +3762,7 @@ GGS_u_33__32_ cPtr_ipic_31__38_AbstractConditionTerminator::getter_terminatorSiz
   GGS_u_33__32_ result ; // Returned variable
   const GGS_ipic_31__38_AbstractConditionTerminator temp_0 = this ;
   const GGS_ipic_31__38_AbstractConditionTerminator temp_1 = this ;
-  result = GGS_u_33__32_ (uint32_t (2U)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 265)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 264)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 266)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 265)) ;
+  result = GGS_u_33__32_ (uint32_t (2U)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 260)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 259)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 261)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 260)) ;
 //---
   return result ;
 }
@@ -4487,9 +3780,9 @@ void cPtr_ipic_31__38_AbstractConditionTerminator::method_terminatorRelativeBran
                                                                                             Compiler * inCompiler
                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_ipic_31__38_AbstractConditionTerminator temp_0 = this ;
-  callExtensionMethod_terminatorRelativeBranchOverflow ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 277)) ;
+  callExtensionMethod_terminatorRelativeBranchOverflow ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 272)) ;
   const GGS_ipic_31__38_AbstractConditionTerminator temp_1 = this ;
-  callExtensionMethod_terminatorRelativeBranchOverflow ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 284)) ;
+  callExtensionMethod_terminatorRelativeBranchOverflow ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 279)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4502,7 +3795,7 @@ GGS_u_33__32_ cPtr_pic_31__38_RegisterComparisonTerminator::getter_terminatorSiz
   GGS_u_33__32_ result ; // Returned variable
   const GGS_pic_31__38_RegisterComparisonTerminator temp_0 = this ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_1 = this ;
-  result = GGS_u_33__32_ (uint32_t (2U)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 303)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 302)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 304)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 303)) ;
+  result = GGS_u_33__32_ (uint32_t (2U)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 298)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 297)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 299)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 298)) ;
 //---
   return result ;
 }
@@ -4517,33 +3810,33 @@ GGS_string cPtr_pic_31__38_RegisterComparisonTerminator::getter_terminatorDispla
                                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_string result ; // Returned variable
   const GGS_pic_31__38_RegisterComparisonTerminator temp_0 = this ;
-  result = temp_0.readProperty_mRegisterDescription ().readProperty_mAssemblyString ().add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 312)) ;
+  result = temp_0.readProperty_mRegisterDescription ().readProperty_mAssemblyString ().add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 307)) ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_1 = this ;
   switch (temp_1.readProperty_mComparison ().enumValue ()) {
   case GGS_ipic_31__38_RegisterComparison::Enumeration::invalid:
     break ;
   case GGS_ipic_31__38_RegisterComparison::Enumeration::enum_registerEqualsToW:
     {
-      result.plusAssignOperation(GGS_string ("=="), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 315)) ;
+      result.plusAssignOperation(GGS_string ("=="), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 310)) ;
     }
     break ;
   case GGS_ipic_31__38_RegisterComparison::Enumeration::enum_registerGreaterThanW:
     {
-      result.plusAssignOperation(GGS_string (">"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 317)) ;
+      result.plusAssignOperation(GGS_string (">"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 312)) ;
     }
     break ;
   case GGS_ipic_31__38_RegisterComparison::Enumeration::enum_registerLowerThanW:
     {
-      result.plusAssignOperation(GGS_string ("<"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 319)) ;
+      result.plusAssignOperation(GGS_string ("<"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 314)) ;
     }
     break ;
   }
-  result.plusAssignOperation(GGS_string (" W \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 321)) ;
+  result.plusAssignOperation(GGS_string (" W \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 316)) ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_2 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 322)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 322)) ;
-  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 323)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 317)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 317)) ;
+  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 318)) ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_3 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_3.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 324)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 324)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_3.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 319)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 319)) ;
 //---
   return result ;
 }
@@ -4562,16 +3855,16 @@ void cPtr_pic_31__38_RegisterComparisonTerminator::method_performTerminatorRelat
                                                                                                      GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outModifiedTerminator,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_n_10675 = ioArgument_ioConversionCount ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_10956 ;
+  GGS_u_33__32_ var_n_10467 = ioArgument_ioConversionCount ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_10748 ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_0 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_10956, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 338)) ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_11246 ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_10748, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 333)) ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_11038 ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_1 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_11246, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 347)) ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_11038, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 342)) ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_10675)).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_10467)).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_pic_31__38_RegisterComparisonTerminator temp_3 = this ;
       outArgument_outModifiedTerminator = temp_3 ;
@@ -4580,19 +3873,19 @@ void cPtr_pic_31__38_RegisterComparisonTerminator::method_performTerminatorRelat
   if (GalgasBool::boolFalse == test_2) {
     const GGS_pic_31__38_RegisterComparisonTerminator temp_4 = this ;
     GGS_ipic_31__38_SingleInstructionTerminator temp_5 ;
-    if (var_outModifiedTrueTerminator_10956.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_10956.ptr ())) {
-        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_10956.ptr () ;
+    if (var_outModifiedTrueTerminator_10748.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_10748.ptr ())) {
+        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_10748.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_10956.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 361)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_10748.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 356)) ;
       }
     }
     GGS_ipic_31__38_SingleInstructionTerminator temp_6 ;
-    if (var_outModifiedFalseTerminator_11246.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_11246.ptr ())) {
-        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_11246.ptr () ;
+    if (var_outModifiedFalseTerminator_11038.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_11038.ptr ())) {
+        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_11038.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_11246.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 362)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_11038.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 357)) ;
       }
     }
     const GGS_pic_31__38_RegisterComparisonTerminator temp_7 = this ;
@@ -4611,58 +3904,58 @@ void cPtr_pic_31__38_RegisterComparisonTerminator::method_generateTerminatorCode
                                                                                   GGS__5B_code_5D_ & outArgument_outCode,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_binCode_11961 ;
-  GGS_string var_assemblyCode_11983 ;
+  GGS_u_33__32_ var_binCode_11749 ;
+  GGS_string var_assemblyCode_11771 ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_0 = this ;
   switch (temp_0.readProperty_mComparison ().enumValue ()) {
   case GGS_ipic_31__38_RegisterComparison::Enumeration::invalid:
     break ;
   case GGS_ipic_31__38_RegisterComparison::Enumeration::enum_registerEqualsToW:
     {
-      var_binCode_11961 = GGS_u_33__32_ (uint32_t (25088U)) ;
-      var_assemblyCode_11983 = GGS_string ("    CPFSEQ") ;
+      var_binCode_11749 = GGS_u_33__32_ (uint32_t (25088U)) ;
+      var_assemblyCode_11771 = GGS_string ("    CPFSEQ") ;
     }
     break ;
   case GGS_ipic_31__38_RegisterComparison::Enumeration::enum_registerGreaterThanW:
     {
-      var_binCode_11961 = GGS_u_33__32_ (uint32_t (25600U)) ;
-      var_assemblyCode_11983 = GGS_string ("    CPFSGT") ;
+      var_binCode_11749 = GGS_u_33__32_ (uint32_t (25600U)) ;
+      var_assemblyCode_11771 = GGS_string ("    CPFSGT") ;
     }
     break ;
   case GGS_ipic_31__38_RegisterComparison::Enumeration::enum_registerLowerThanW:
     {
-      var_binCode_11961 = GGS_u_33__32_ (uint32_t (24576U)) ;
-      var_assemblyCode_11983 = GGS_string ("    CPFSLT") ;
+      var_binCode_11749 = GGS_u_33__32_ (uint32_t (24576U)) ;
+      var_assemblyCode_11771 = GGS_string ("    CPFSLT") ;
     }
     break ;
   }
   const GGS_pic_31__38_RegisterComparisonTerminator temp_1 = this ;
-  var_assemblyCode_11983.plusAssignOperation(GGS_string (" ").add_operation (temp_1.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 389)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 389)) ;
+  var_assemblyCode_11771.plusAssignOperation(GGS_string (" ").add_operation (temp_1.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 384)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 384)) ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_2 = this ;
-  var_binCode_11961 = var_binCode_11961.operator_or (temp_2.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 390)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 390)) ;
+  var_binCode_11749 = var_binCode_11749.operator_or (temp_2.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 385)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 385)) ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
     const GGS_pic_31__38_RegisterComparisonTerminator temp_4 = this ;
     test_3 = temp_4.readProperty_mRegisterDescription ().readProperty_mNeedsBSR ().boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
-      var_binCode_11961 = var_binCode_11961.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 392)) ;
-      var_assemblyCode_11983.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 393)) ;
+      var_binCode_11749 = var_binCode_11749.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 387)) ;
+      var_assemblyCode_11771.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 388)) ;
     }
   }
-  GGS__5B_code_5D_ temp_5 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 395)) ;
-  GGS__5B_u_33__32__5D_ temp_6 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 395)) ;
-  temp_6.plusPlusAssignOperation (var_binCode_11961  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 395)) ;
-  temp_5.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_11983, temp_6, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 395)) ;
+  GGS__5B_code_5D_ temp_5 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 390)) ;
+  GGS__5B_u_33__32__5D_ temp_6 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 390)) ;
+  temp_6.plusPlusAssignOperation (var_binCode_11749  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 390)) ;
+  temp_5.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_11771, temp_6, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 390)) ;
   outArgument_outCode = temp_5 ;
-  GGS__5B_code_5D_ var_falseTerminatorCode_12717 ;
+  GGS__5B_code_5D_ var_falseTerminatorCode_12505 ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_7 = this ;
-  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_7.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 397)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_falseTerminatorCode_12717, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 396)) ;
-  outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_12717, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 402)) ;
-  GGS__5B_code_5D_ var_trueTerminatorCode_13000 ;
+  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_7.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 392)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_falseTerminatorCode_12505, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 391)) ;
+  outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_12505, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 397)) ;
+  GGS__5B_code_5D_ var_trueTerminatorCode_12788 ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_8 = this ;
   const GGS_pic_31__38_RegisterComparisonTerminator temp_9 = this ;
-  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_8.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 404)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_9.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 404)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 404)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_trueTerminatorCode_13000, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 403)) ;
-  outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_13000, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 409)) ;
+  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_8.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 399)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_9.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 399)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 399)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_trueTerminatorCode_12788, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 398)) ;
+  outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_12788, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 404)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4683,18 +3976,18 @@ GGS_bool cPtr_pic_31__38_RegisterComparisonTerminator::getter_isEqualToTerminato
         if (nullptr != dynamic_cast <const cPtr_pic_31__38_RegisterComparisonTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_pic_31__38_RegisterComparisonTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("pic_31__38_RegisterComparisonTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 419)) ;
+          inCompiler->castError ("@pic_31__38_RegisterComparisonTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 414)) ;
         }
       }
-      GGS_pic_31__38_RegisterComparisonTerminator var_t_13401 = temp_1 ;
+      GGS_pic_31__38_RegisterComparisonTerminator var_t_13189 = temp_1 ;
       const GGS_pic_31__38_RegisterComparisonTerminator temp_2 = this ;
-      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_13401.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 420)) ;
+      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_13189.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 415)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
           const GGS_pic_31__38_RegisterComparisonTerminator temp_4 = this ;
-          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_13401.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 422)) ;
+          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_13189.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 417)) ;
         }
       }
       GalgasBool test_5 = GalgasBool::boolTrue ;
@@ -4702,7 +3995,7 @@ GGS_bool cPtr_pic_31__38_RegisterComparisonTerminator::getter_isEqualToTerminato
         test_5 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           const GGS_pic_31__38_RegisterComparisonTerminator temp_6 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mComparison ().objectCompare (var_t_13401.readProperty_mComparison ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mComparison ().objectCompare (var_t_13189.readProperty_mComparison ())) ;
         }
       }
       GalgasBool test_7 = GalgasBool::boolTrue ;
@@ -4710,7 +4003,7 @@ GGS_bool cPtr_pic_31__38_RegisterComparisonTerminator::getter_isEqualToTerminato
         test_7 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           const GGS_pic_31__38_RegisterComparisonTerminator temp_8 = this ;
-          result = extensionGetter_isEqualToRegister (temp_8.readProperty_mRegisterDescription (), var_t_13401.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 428)) ;
+          result = extensionGetter_isEqualToRegister (temp_8.readProperty_mRegisterDescription (), var_t_13189.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 423)) ;
         }
       }
     }
@@ -4730,7 +4023,7 @@ GGS_u_33__32_ cPtr_pic_31__38_TestRegisterTerminator::getter_terminatorSize (con
   GGS_u_33__32_ result ; // Returned variable
   const GGS_pic_31__38_TestRegisterTerminator temp_0 = this ;
   const GGS_pic_31__38_TestRegisterTerminator temp_1 = this ;
-  result = GGS_u_33__32_ (uint32_t (2U)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 443)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 442)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 444)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 443)) ;
+  result = GGS_u_33__32_ (uint32_t (2U)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 438)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 437)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 439)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 438)) ;
 //---
   return result ;
 }
@@ -4746,12 +4039,12 @@ GGS_string cPtr_pic_31__38_TestRegisterTerminator::getter_terminatorDisplay (con
   GGS_string result ; // Returned variable
   const GGS_pic_31__38_TestRegisterTerminator temp_0 = this ;
   result = temp_0.readProperty_mRegisterDescription ().readProperty_mAssemblyString () ;
-  result.plusAssignOperation(GGS_string (" Z \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 453)) ;
+  result.plusAssignOperation(GGS_string (" Z \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 448)) ;
   const GGS_pic_31__38_TestRegisterTerminator temp_1 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 454)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 454)) ;
-  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 455)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 449)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 449)) ;
+  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 450)) ;
   const GGS_pic_31__38_TestRegisterTerminator temp_2 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 456)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 456)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 451)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 451)) ;
 //---
   return result ;
 }
@@ -4770,16 +4063,16 @@ void cPtr_pic_31__38_TestRegisterTerminator::method_performTerminatorRelativeBra
                                                                                                GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outModifiedTerminator,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_n_15342 = ioArgument_ioConversionCount ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_15623 ;
+  GGS_u_33__32_ var_n_15128 = ioArgument_ioConversionCount ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_15409 ;
   const GGS_pic_31__38_TestRegisterTerminator temp_0 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_15623, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 470)) ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_15913 ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_15409, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 465)) ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_15699 ;
   const GGS_pic_31__38_TestRegisterTerminator temp_1 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_15913, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 479)) ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_15699, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 474)) ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_15342)).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_15128)).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_pic_31__38_TestRegisterTerminator temp_3 = this ;
       outArgument_outModifiedTerminator = temp_3 ;
@@ -4788,19 +4081,19 @@ void cPtr_pic_31__38_TestRegisterTerminator::method_performTerminatorRelativeBra
   if (GalgasBool::boolFalse == test_2) {
     const GGS_pic_31__38_TestRegisterTerminator temp_4 = this ;
     GGS_ipic_31__38_SingleInstructionTerminator temp_5 ;
-    if (var_outModifiedTrueTerminator_15623.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_15623.ptr ())) {
-        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_15623.ptr () ;
+    if (var_outModifiedTrueTerminator_15409.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_15409.ptr ())) {
+        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_15409.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_15623.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 493)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_15409.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 488)) ;
       }
     }
     GGS_ipic_31__38_SingleInstructionTerminator temp_6 ;
-    if (var_outModifiedFalseTerminator_15913.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_15913.ptr ())) {
-        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_15913.ptr () ;
+    if (var_outModifiedFalseTerminator_15699.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_15699.ptr ())) {
+        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_15699.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_15913.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 494)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_15699.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 489)) ;
       }
     }
     const GGS_pic_31__38_TestRegisterTerminator temp_7 = this ;
@@ -4818,34 +4111,34 @@ void cPtr_pic_31__38_TestRegisterTerminator::method_generateTerminatorCode (cons
                                                                             GGS__5B_code_5D_ & outArgument_outCode,
                                                                             Compiler * inCompiler
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_binCode_16592 = GGS_u_33__32_ (uint32_t (26112U)) ;
+  GGS_u_33__32_ var_binCode_16374 = GGS_u_33__32_ (uint32_t (26112U)) ;
   const GGS_pic_31__38_TestRegisterTerminator temp_0 = this ;
-  GGS_string var_assemblyCode_16623 = GGS_string ("    TSTFSZ ").add_operation (temp_0.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 507)) ;
+  GGS_string var_assemblyCode_16405 = GGS_string ("    TSTFSZ ").add_operation (temp_0.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 502)) ;
   const GGS_pic_31__38_TestRegisterTerminator temp_1 = this ;
-  var_binCode_16592 = var_binCode_16592.operator_or (temp_1.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 508)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 508)) ;
+  var_binCode_16374 = var_binCode_16374.operator_or (temp_1.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 503)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 503)) ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
     const GGS_pic_31__38_TestRegisterTerminator temp_3 = this ;
     test_2 = temp_3.readProperty_mRegisterDescription ().readProperty_mNeedsBSR ().boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
-      var_binCode_16592 = var_binCode_16592.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 510)) ;
-      var_assemblyCode_16623.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 511)) ;
+      var_binCode_16374 = var_binCode_16374.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 505)) ;
+      var_assemblyCode_16405.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 506)) ;
     }
   }
-  GGS__5B_code_5D_ temp_4 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 513)) ;
-  GGS__5B_u_33__32__5D_ temp_5 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 513)) ;
-  temp_5.plusPlusAssignOperation (var_binCode_16592  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 513)) ;
-  temp_4.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_16623, temp_5, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 513)) ;
+  GGS__5B_code_5D_ temp_4 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 508)) ;
+  GGS__5B_u_33__32__5D_ temp_5 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 508)) ;
+  temp_5.plusPlusAssignOperation (var_binCode_16374  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 508)) ;
+  temp_4.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_16405, temp_5, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 508)) ;
   outArgument_outCode = temp_4 ;
-  GGS__5B_code_5D_ var_falseTerminatorCode_17144 ;
+  GGS__5B_code_5D_ var_falseTerminatorCode_16926 ;
   const GGS_pic_31__38_TestRegisterTerminator temp_6 = this ;
-  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_6.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 516)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_falseTerminatorCode_17144, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 515)) ;
-  outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_17144, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 521)) ;
-  GGS__5B_code_5D_ var_trueTerminatorCode_17427 ;
+  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_6.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 511)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_falseTerminatorCode_16926, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 510)) ;
+  outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_16926, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 516)) ;
+  GGS__5B_code_5D_ var_trueTerminatorCode_17209 ;
   const GGS_pic_31__38_TestRegisterTerminator temp_7 = this ;
   const GGS_pic_31__38_TestRegisterTerminator temp_8 = this ;
-  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_7.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 523)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_8.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 523)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 523)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_trueTerminatorCode_17427, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 522)) ;
-  outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_17427, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 528)) ;
+  callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_7.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 518)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_8.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 518)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 518)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_trueTerminatorCode_17209, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 517)) ;
+  outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_17209, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 523)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4866,18 +4159,18 @@ GGS_bool cPtr_pic_31__38_TestRegisterTerminator::getter_isEqualToTerminator (con
         if (nullptr != dynamic_cast <const cPtr_pic_31__38_TestRegisterTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_pic_31__38_TestRegisterTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("pic_31__38_TestRegisterTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 538)) ;
+          inCompiler->castError ("@pic_31__38_TestRegisterTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 533)) ;
         }
       }
-      GGS_pic_31__38_TestRegisterTerminator var_t_17810 = temp_1 ;
+      GGS_pic_31__38_TestRegisterTerminator var_t_17592 = temp_1 ;
       const GGS_pic_31__38_TestRegisterTerminator temp_2 = this ;
-      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_17810.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 539)) ;
+      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_17592.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 534)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
           const GGS_pic_31__38_TestRegisterTerminator temp_4 = this ;
-          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_17810.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 541)) ;
+          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_17592.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 536)) ;
         }
       }
       GalgasBool test_5 = GalgasBool::boolTrue ;
@@ -4885,7 +4178,7 @@ GGS_bool cPtr_pic_31__38_TestRegisterTerminator::getter_isEqualToTerminator (con
         test_5 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           const GGS_pic_31__38_TestRegisterTerminator temp_6 = this ;
-          result = extensionGetter_isEqualToRegister (temp_6.readProperty_mRegisterDescription (), var_t_17810.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 544)) ;
+          result = extensionGetter_isEqualToRegister (temp_6.readProperty_mRegisterDescription (), var_t_17592.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 539)) ;
         }
       }
     }
@@ -4905,12 +4198,12 @@ GGS_string cPtr_pic_31__38_BitTestTerminator::getter_terminatorDisplay (const GG
   GGS_string result ; // Returned variable
   const GGS_pic_31__38_BitTestTerminator temp_0 = this ;
   const GGS_pic_31__38_BitTestTerminator temp_1 = this ;
-  result = temp_0.readProperty_mRegisterDescription ().readProperty_mAssemblyString ().add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 558)).add_operation (temp_1.readProperty_mBitNumber ().getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 558)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 558)).add_operation (GGS_string (" \? "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 558)) ;
+  result = temp_0.readProperty_mRegisterDescription ().readProperty_mAssemblyString ().add_operation (GGS_string ("."), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 553)).add_operation (temp_1.readProperty_mBitNumber ().getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 553)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 553)).add_operation (GGS_string (" \? "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 553)) ;
   const GGS_pic_31__38_BitTestTerminator temp_2 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 559)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 559)) ;
-  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 560)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 554)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 554)) ;
+  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 555)) ;
   const GGS_pic_31__38_BitTestTerminator temp_3 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_3.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 561)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 561)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_3.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 556)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 556)) ;
 //---
   return result ;
 }
@@ -4929,16 +4222,16 @@ void cPtr_pic_31__38_BitTestTerminator::method_performTerminatorRelativeBranchRe
                                                                                           GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outModifiedTerminator,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_n_19320 = ioArgument_ioConversionCount ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_19601 ;
+  GGS_u_33__32_ var_n_19100 = ioArgument_ioConversionCount ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_19381 ;
   const GGS_pic_31__38_BitTestTerminator temp_0 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_19601, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 575)) ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_19891 ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_19381, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 570)) ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_19671 ;
   const GGS_pic_31__38_BitTestTerminator temp_1 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_19891, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 584)) ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_19671, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 579)) ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_19320)).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_19100)).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_pic_31__38_BitTestTerminator temp_3 = this ;
       outArgument_outModifiedTerminator = temp_3 ;
@@ -4947,19 +4240,19 @@ void cPtr_pic_31__38_BitTestTerminator::method_performTerminatorRelativeBranchRe
   if (GalgasBool::boolFalse == test_2) {
     const GGS_pic_31__38_BitTestTerminator temp_4 = this ;
     GGS_ipic_31__38_SingleInstructionTerminator temp_5 ;
-    if (var_outModifiedTrueTerminator_19601.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_19601.ptr ())) {
-        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_19601.ptr () ;
+    if (var_outModifiedTrueTerminator_19381.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_19381.ptr ())) {
+        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_19381.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_19601.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 598)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_19381.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 593)) ;
       }
     }
     GGS_ipic_31__38_SingleInstructionTerminator temp_6 ;
-    if (var_outModifiedFalseTerminator_19891.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_19891.ptr ())) {
-        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_19891.ptr () ;
+    if (var_outModifiedFalseTerminator_19671.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_19671.ptr ())) {
+        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_19671.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_19891.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 599)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_19671.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 594)) ;
       }
     }
     const GGS_pic_31__38_BitTestTerminator temp_7 = this ;
@@ -4981,68 +4274,68 @@ void cPtr_pic_31__38_BitTestTerminator::method_generateTerminatorCode (const GGS
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_pic_31__38_BitTestTerminator temp_1 = this ;
-    test_0 = GGS_bool (ComparisonKind::equal, callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 613)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_0 = GGS_bool (ComparisonKind::equal, callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 608)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_u_33__32_ var_binCode_20742 = GGS_u_33__32_ (uint32_t (45056U)) ;
+      GGS_u_33__32_ var_binCode_20518 = GGS_u_33__32_ (uint32_t (45056U)) ;
       const GGS_pic_31__38_BitTestTerminator temp_2 = this ;
       const GGS_pic_31__38_BitTestTerminator temp_3 = this ;
-      GGS_string var_assemblyCode_20775 = GGS_string ("    BTFSC ").add_operation (temp_2.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 616)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 616)).add_operation (temp_3.readProperty_mBitNumber ().getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 616)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 616)) ;
+      GGS_string var_assemblyCode_20551 = GGS_string ("    BTFSC ").add_operation (temp_2.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 611)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 611)).add_operation (temp_3.readProperty_mBitNumber ().getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 611)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 611)) ;
       const GGS_pic_31__38_BitTestTerminator temp_4 = this ;
-      var_binCode_20742 = var_binCode_20742.operator_or (temp_4.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 617)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 617)) ;
+      var_binCode_20518 = var_binCode_20518.operator_or (temp_4.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 612)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 612)) ;
       const GGS_pic_31__38_BitTestTerminator temp_5 = this ;
-      var_binCode_20742 = var_binCode_20742.operator_or (temp_5.readProperty_mBitNumber ().left_shift_operation (GGS_bigint ("9", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 618)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 618)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 618)) ;
+      var_binCode_20518 = var_binCode_20518.operator_or (temp_5.readProperty_mBitNumber ().left_shift_operation (GGS_bigint::bigintFromU64 (9UL), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 613)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 613)) ;
       GalgasBool test_6 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_6) {
         const GGS_pic_31__38_BitTestTerminator temp_7 = this ;
         test_6 = temp_7.readProperty_mRegisterDescription ().readProperty_mNeedsBSR ().boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
-          var_binCode_20742 = var_binCode_20742.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 620)) ;
-          var_assemblyCode_20775.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 621)) ;
+          var_binCode_20518 = var_binCode_20518.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 615)) ;
+          var_assemblyCode_20551.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 616)) ;
         }
       }
-      GGS__5B_code_5D_ temp_8 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 626)) ;
-      GGS__5B_u_33__32__5D_ temp_9 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 625)) ;
-      temp_9.plusPlusAssignOperation (var_binCode_20742  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 625)) ;
-      temp_8.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_20775, temp_9, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 626)) ;
+      GGS__5B_code_5D_ temp_8 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 621)) ;
+      GGS__5B_u_33__32__5D_ temp_9 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 620)) ;
+      temp_9.plusPlusAssignOperation (var_binCode_20518  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 620)) ;
+      temp_8.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_20551, temp_9, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 621)) ;
       outArgument_outCode = temp_8 ;
-      GGS__5B_code_5D_ var_falseTerminatorCode_21359 ;
+      GGS__5B_code_5D_ var_falseTerminatorCode_21135 ;
       const GGS_pic_31__38_BitTestTerminator temp_10 = this ;
-      callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_10.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 628)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_21359, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 627)) ;
-      outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_21359, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 633)) ;
+      callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_10.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 623)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_21135, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 622)) ;
+      outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_21135, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 628)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_u_33__32_ var_binCode_21513 = GGS_u_33__32_ (uint32_t (40960U)) ;
+    GGS_u_33__32_ var_binCode_21289 = GGS_u_33__32_ (uint32_t (40960U)) ;
     const GGS_pic_31__38_BitTestTerminator temp_11 = this ;
     const GGS_pic_31__38_BitTestTerminator temp_12 = this ;
-    GGS_string var_assemblyCode_21546 = GGS_string ("    BTFSS ").add_operation (temp_11.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 637)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 637)).add_operation (temp_12.readProperty_mBitNumber ().getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 637)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 637)) ;
+    GGS_string var_assemblyCode_21322 = GGS_string ("    BTFSS ").add_operation (temp_11.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 632)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 632)).add_operation (temp_12.readProperty_mBitNumber ().getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 632)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 632)) ;
     const GGS_pic_31__38_BitTestTerminator temp_13 = this ;
-    var_binCode_21513 = var_binCode_21513.operator_or (temp_13.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 638)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 638)) ;
+    var_binCode_21289 = var_binCode_21289.operator_or (temp_13.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 633)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 633)) ;
     const GGS_pic_31__38_BitTestTerminator temp_14 = this ;
-    var_binCode_21513 = var_binCode_21513.operator_or (temp_14.readProperty_mBitNumber ().left_shift_operation (GGS_bigint ("9", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 639)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 639)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 639)) ;
+    var_binCode_21289 = var_binCode_21289.operator_or (temp_14.readProperty_mBitNumber ().left_shift_operation (GGS_bigint::bigintFromU64 (9UL), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 634)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 634)) ;
     GalgasBool test_15 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_15) {
       const GGS_pic_31__38_BitTestTerminator temp_16 = this ;
       test_15 = temp_16.readProperty_mRegisterDescription ().readProperty_mNeedsBSR ().boolEnum () ;
       if (GalgasBool::boolTrue == test_15) {
-        var_binCode_21513 = var_binCode_21513.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 641)) ;
-        var_assemblyCode_21546.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 642)) ;
+        var_binCode_21289 = var_binCode_21289.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 636)) ;
+        var_assemblyCode_21322.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 637)) ;
       }
     }
-    GGS__5B_code_5D_ temp_17 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 644)) ;
-    GGS__5B_u_33__32__5D_ temp_18 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 644)) ;
-    temp_18.plusPlusAssignOperation (var_binCode_21513  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 644)) ;
-    temp_17.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_21546, temp_18, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 644)) ;
+    GGS__5B_code_5D_ temp_17 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 639)) ;
+    GGS__5B_u_33__32__5D_ temp_18 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 639)) ;
+    temp_18.plusPlusAssignOperation (var_binCode_21289  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 639)) ;
+    temp_17.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_21322, temp_18, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 639)) ;
     outArgument_outCode = temp_17 ;
-    GGS__5B_code_5D_ var_trueTerminatorCode_22091 ;
+    GGS__5B_code_5D_ var_trueTerminatorCode_21867 ;
     const GGS_pic_31__38_BitTestTerminator temp_19 = this ;
-    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_19.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 646)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_trueTerminatorCode_22091, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 645)) ;
-    outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_22091, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 651)) ;
-    GGS__5B_code_5D_ var_falseTerminatorCode_22400 ;
+    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_19.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 641)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_trueTerminatorCode_21867, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 640)) ;
+    outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_21867, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 646)) ;
+    GGS__5B_code_5D_ var_falseTerminatorCode_22176 ;
     const GGS_pic_31__38_BitTestTerminator temp_20 = this ;
     const GGS_pic_31__38_BitTestTerminator temp_21 = this ;
-    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_20.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 653)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_21.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 653)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 653)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_22400, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 652)) ;
-    outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_22400, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 658)) ;
+    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_20.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 648)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_21.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 648)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 648)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_22176, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 647)) ;
+    outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_22176, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 653)) ;
   }
 }
 
@@ -5064,18 +4357,18 @@ GGS_bool cPtr_pic_31__38_BitTestTerminator::getter_isEqualToTerminator (const GG
         if (nullptr != dynamic_cast <const cPtr_pic_31__38_BitTestTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_pic_31__38_BitTestTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("pic_31__38_BitTestTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 669)) ;
+          inCompiler->castError ("@pic_31__38_BitTestTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 664)) ;
         }
       }
-      GGS_pic_31__38_BitTestTerminator var_t_22780 = temp_1 ;
+      GGS_pic_31__38_BitTestTerminator var_t_22556 = temp_1 ;
       const GGS_pic_31__38_BitTestTerminator temp_2 = this ;
-      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_22780.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 670)) ;
+      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_22556.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 665)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
           const GGS_pic_31__38_BitTestTerminator temp_4 = this ;
-          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_22780.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 672)) ;
+          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_22556.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 667)) ;
         }
       }
       GalgasBool test_5 = GalgasBool::boolTrue ;
@@ -5083,7 +4376,7 @@ GGS_bool cPtr_pic_31__38_BitTestTerminator::getter_isEqualToTerminator (const GG
         test_5 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           const GGS_pic_31__38_BitTestTerminator temp_6 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mBitNumber ().objectCompare (var_t_22780.readProperty_mBitNumber ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mBitNumber ().objectCompare (var_t_22556.readProperty_mBitNumber ())) ;
         }
       }
       GalgasBool test_7 = GalgasBool::boolTrue ;
@@ -5091,7 +4384,7 @@ GGS_bool cPtr_pic_31__38_BitTestTerminator::getter_isEqualToTerminator (const GG
         test_7 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           const GGS_pic_31__38_BitTestTerminator temp_8 = this ;
-          result = extensionGetter_isEqualToRegister (temp_8.readProperty_mRegisterDescription (), var_t_22780.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 678)) ;
+          result = extensionGetter_isEqualToRegister (temp_8.readProperty_mRegisterDescription (), var_t_22556.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 673)) ;
         }
       }
     }
@@ -5121,24 +4414,24 @@ GGS_string cPtr_ipic_31__38_IncDecRegisterTerminator::getter_terminatorDisplay (
     result = GGS_string ("DECF ") ;
   }
   const GGS_ipic_31__38_IncDecRegisterTerminator temp_2 = this ;
-  result.plusAssignOperation(temp_2.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 697)) ;
+  result.plusAssignOperation(temp_2.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 692)) ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_4 = this ;
     test_3 = temp_4.readProperty_m_5F_W_5F_isDestination ().boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
-      result.plusAssignOperation(GGS_string (", W"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 699)) ;
+      result.plusAssignOperation(GGS_string (", W"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 694)) ;
     }
   }
   if (GalgasBool::boolFalse == test_3) {
-    result.plusAssignOperation(GGS_string (", F"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 701)) ;
+    result.plusAssignOperation(GGS_string (", F"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 696)) ;
   }
-  result.plusAssignOperation(GGS_string (" Z \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 703)) ;
+  result.plusAssignOperation(GGS_string (" Z \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 698)) ;
   const GGS_ipic_31__38_IncDecRegisterTerminator temp_5 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_5.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 704)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 704)) ;
-  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 705)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_5.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 699)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 699)) ;
+  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 700)) ;
   const GGS_ipic_31__38_IncDecRegisterTerminator temp_6 = this ;
-  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_6.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 706)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 706)) ;
+  result.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_6.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 701)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 701)) ;
 //---
   return result ;
 }
@@ -5157,16 +4450,16 @@ void cPtr_ipic_31__38_IncDecRegisterTerminator::method_performTerminatorRelative
                                                                                                   GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outModifiedTerminator,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_n_24532 = ioArgument_ioConversionCount ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_24813 ;
+  GGS_u_33__32_ var_n_24306 = ioArgument_ioConversionCount ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedTrueTerminator_24587 ;
   const GGS_ipic_31__38_IncDecRegisterTerminator temp_0 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_24813, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 720)) ;
-  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_25103 ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_0.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedTrueTerminator_24587, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 715)) ;
+  GGS_ipic_31__38_AbstractBlockTerminator var_outModifiedFalseTerminator_24877 ;
   const GGS_ipic_31__38_IncDecRegisterTerminator temp_1 = this ;
-  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_25103, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 729)) ;
+  callExtensionMethod_performTerminatorRelativeBranchResolution ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress, constinArgument_inBlockLabel, constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, ioArgument_ioConversionCount, ioArgument_ioListFileContents, var_outModifiedFalseTerminator_24877, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 724)) ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_24532)).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::equal, ioArgument_ioConversionCount.objectCompare (var_n_24306)).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_3 = this ;
       outArgument_outModifiedTerminator = temp_3 ;
@@ -5175,19 +4468,19 @@ void cPtr_ipic_31__38_IncDecRegisterTerminator::method_performTerminatorRelative
   if (GalgasBool::boolFalse == test_2) {
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_4 = this ;
     GGS_ipic_31__38_SingleInstructionTerminator temp_5 ;
-    if (var_outModifiedTrueTerminator_24813.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_24813.ptr ())) {
-        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_24813.ptr () ;
+    if (var_outModifiedTrueTerminator_24587.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedTrueTerminator_24587.ptr ())) {
+        temp_5 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedTrueTerminator_24587.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_24813.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 743)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedTrueTerminator_24587.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 738)) ;
       }
     }
     GGS_ipic_31__38_SingleInstructionTerminator temp_6 ;
-    if (var_outModifiedFalseTerminator_25103.isValid ()) {
-      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_25103.ptr ())) {
-        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_25103.ptr () ;
+    if (var_outModifiedFalseTerminator_24877.isValid ()) {
+      if (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_outModifiedFalseTerminator_24877.ptr ())) {
+        temp_6 = (cPtr_ipic_31__38_SingleInstructionTerminator *) var_outModifiedFalseTerminator_24877.ptr () ;
       }else{
-        inCompiler->castError ("ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_25103.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 744)) ;
+        inCompiler->castError ("@ipic_31__38_SingleInstructionTerminator", var_outModifiedFalseTerminator_24877.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 739)) ;
       }
     }
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_7 = this ;
@@ -5210,17 +4503,17 @@ void cPtr_ipic_31__38_IncDecRegisterTerminator::method_generateTerminatorCode (c
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_1 = this ;
-    test_0 = GGS_bool (ComparisonKind::equal, callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 758)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_0 = GGS_bool (ComparisonKind::equal, callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_1.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 753)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_2 = this ;
       GGS_bigint temp_3 ;
       const GalgasBool test_4 = temp_2.readProperty_mIncrement ().boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
-        temp_3 = GGS_bigint ("15360", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 760)) ;
+        temp_3 = GGS_bigint::bigintFromU64 (15360UL) ;
       }else if (GalgasBool::boolFalse == test_4) {
-        temp_3 = GGS_bigint ("11264", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 760)) ;
+        temp_3 = GGS_bigint::bigintFromU64 (11264UL) ;
       }
-      GGS_u_33__32_ var_binCode_26000 = temp_3.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 760)) ;
+      GGS_u_33__32_ var_binCode_25770 = temp_3.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 755)) ;
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_5 = this ;
       GGS_string temp_6 ;
       const GalgasBool test_7 = temp_5.readProperty_mIncrement ().boolEnum () ;
@@ -5229,41 +4522,41 @@ void cPtr_ipic_31__38_IncDecRegisterTerminator::method_generateTerminatorCode (c
       }else if (GalgasBool::boolFalse == test_7) {
         temp_6 = GGS_string ("    DECFSZ") ;
       }
-      GGS_string var_assemblyCode_26082 = temp_6 ;
+      GGS_string var_assemblyCode_25852 = temp_6 ;
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_8 = this ;
-      var_assemblyCode_26082.plusAssignOperation(GGS_string (" ").add_operation (temp_8.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 762)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 762)) ;
+      var_assemblyCode_25852.plusAssignOperation(GGS_string (" ").add_operation (temp_8.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 757)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 757)) ;
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_9 = this ;
-      var_binCode_26000 = var_binCode_26000.operator_or (temp_9.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 763)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 763)) ;
+      var_binCode_25770 = var_binCode_25770.operator_or (temp_9.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 758)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 758)) ;
       GalgasBool test_10 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_10) {
         const GGS_ipic_31__38_IncDecRegisterTerminator temp_11 = this ;
         test_10 = temp_11.readProperty_m_5F_W_5F_isDestination ().boolEnum () ;
         if (GalgasBool::boolTrue == test_10) {
-          var_assemblyCode_26082.plusAssignOperation(GGS_string (", W"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 765)) ;
+          var_assemblyCode_25852.plusAssignOperation(GGS_string (", W"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 760)) ;
         }
       }
       if (GalgasBool::boolFalse == test_10) {
-        var_binCode_26000 = var_binCode_26000.operator_or (GGS_u_33__32_ (uint32_t (512U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 767)) ;
-        var_assemblyCode_26082.plusAssignOperation(GGS_string (", F"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 768)) ;
+        var_binCode_25770 = var_binCode_25770.operator_or (GGS_u_33__32_ (uint32_t (512U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 762)) ;
+        var_assemblyCode_25852.plusAssignOperation(GGS_string (", F"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 763)) ;
       }
       GalgasBool test_12 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_12) {
         const GGS_ipic_31__38_IncDecRegisterTerminator temp_13 = this ;
         test_12 = temp_13.readProperty_mRegisterDescription ().readProperty_mNeedsBSR ().boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
-          var_binCode_26000 = var_binCode_26000.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 771)) ;
-          var_assemblyCode_26082.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 772)) ;
+          var_binCode_25770 = var_binCode_25770.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 766)) ;
+          var_assemblyCode_25852.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 767)) ;
         }
       }
-      GGS__5B_code_5D_ temp_14 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 774)) ;
-      GGS__5B_u_33__32__5D_ temp_15 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 774)) ;
-      temp_15.plusPlusAssignOperation (var_binCode_26000  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 774)) ;
-      temp_14.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_26082, temp_15, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 774)) ;
+      GGS__5B_code_5D_ temp_14 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 769)) ;
+      GGS__5B_u_33__32__5D_ temp_15 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 769)) ;
+      temp_15.plusPlusAssignOperation (var_binCode_25770  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 769)) ;
+      temp_14.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_25852, temp_15, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 769)) ;
       outArgument_outCode = temp_14 ;
-      GGS__5B_code_5D_ var_falseTerminatorCode_26780 ;
+      GGS__5B_code_5D_ var_falseTerminatorCode_26550 ;
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_16 = this ;
-      callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_16.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 776)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_26780, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 775)) ;
-      outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_26780, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 781)) ;
+      callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_16.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 771)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_26550, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 770)) ;
+      outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_26550, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 776)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
@@ -5271,11 +4564,11 @@ void cPtr_ipic_31__38_IncDecRegisterTerminator::method_generateTerminatorCode (c
     GGS_bigint temp_18 ;
     const GalgasBool test_19 = temp_17.readProperty_mIncrement ().boolEnum () ;
     if (GalgasBool::boolTrue == test_19) {
-      temp_18 = GGS_bigint ("18432", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 784)) ;
+      temp_18 = GGS_bigint::bigintFromU64 (18432UL) ;
     }else if (GalgasBool::boolFalse == test_19) {
-      temp_18 = GGS_bigint ("19456", inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 784)) ;
+      temp_18 = GGS_bigint::bigintFromU64 (19456UL) ;
     }
-    GGS_u_33__32_ var_binCode_26934 = temp_18.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 784)) ;
+    GGS_u_33__32_ var_binCode_26704 = temp_18.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 779)) ;
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_20 = this ;
     GGS_string temp_21 ;
     const GalgasBool test_22 = temp_20.readProperty_mIncrement ().boolEnum () ;
@@ -5284,46 +4577,46 @@ void cPtr_ipic_31__38_IncDecRegisterTerminator::method_generateTerminatorCode (c
     }else if (GalgasBool::boolFalse == test_22) {
       temp_21 = GGS_string ("    DCFSNZ") ;
     }
-    GGS_string var_assemblyCode_27016 = temp_21 ;
+    GGS_string var_assemblyCode_26786 = temp_21 ;
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_23 = this ;
-    var_assemblyCode_27016.plusAssignOperation(GGS_string (" ").add_operation (temp_23.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 786)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 786)) ;
+    var_assemblyCode_26786.plusAssignOperation(GGS_string (" ").add_operation (temp_23.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 781)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 781)) ;
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_24 = this ;
-    var_binCode_26934 = var_binCode_26934.operator_or (temp_24.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 787)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 787)) ;
+    var_binCode_26704 = var_binCode_26704.operator_or (temp_24.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 782)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 782)) ;
     GalgasBool test_25 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_25) {
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_26 = this ;
       test_25 = temp_26.readProperty_m_5F_W_5F_isDestination ().boolEnum () ;
       if (GalgasBool::boolTrue == test_25) {
-        var_assemblyCode_27016.plusAssignOperation(GGS_string (", W"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 789)) ;
+        var_assemblyCode_26786.plusAssignOperation(GGS_string (", W"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 784)) ;
       }
     }
     if (GalgasBool::boolFalse == test_25) {
-      var_binCode_26934 = var_binCode_26934.operator_or (GGS_u_33__32_ (uint32_t (512U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 791)) ;
-      var_assemblyCode_27016.plusAssignOperation(GGS_string (", F"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 792)) ;
+      var_binCode_26704 = var_binCode_26704.operator_or (GGS_u_33__32_ (uint32_t (512U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 786)) ;
+      var_assemblyCode_26786.plusAssignOperation(GGS_string (", F"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 787)) ;
     }
     GalgasBool test_27 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_27) {
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_28 = this ;
       test_27 = temp_28.readProperty_mRegisterDescription ().readProperty_mNeedsBSR ().boolEnum () ;
       if (GalgasBool::boolTrue == test_27) {
-        var_binCode_26934 = var_binCode_26934.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 795)) ;
-        var_assemblyCode_27016.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 796)) ;
+        var_binCode_26704 = var_binCode_26704.operator_or (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 790)) ;
+        var_assemblyCode_26786.plusAssignOperation(GGS_string (", BSR_ACCESS"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 791)) ;
       }
     }
-    GGS__5B_code_5D_ temp_29 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 798)) ;
-    GGS__5B_u_33__32__5D_ temp_30 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 798)) ;
-    temp_30.plusPlusAssignOperation (var_binCode_26934  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 798)) ;
-    temp_29.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_27016, temp_30, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 798)) ;
+    GGS__5B_code_5D_ temp_29 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 793)) ;
+    GGS__5B_u_33__32__5D_ temp_30 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 793)) ;
+    temp_30.plusPlusAssignOperation (var_binCode_26704  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 793)) ;
+    temp_29.plusPlusAssignOperation (GGS_code::init_21__21_ (var_assemblyCode_26786, temp_30, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 793)) ;
     outArgument_outCode = temp_29 ;
-    GGS__5B_code_5D_ var_trueTerminatorCode_27699 ;
+    GGS__5B_code_5D_ var_trueTerminatorCode_27469 ;
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_31 = this ;
-    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_31.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 800)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_trueTerminatorCode_27699, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 799)) ;
-    outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_27699, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 805)) ;
-    GGS__5B_code_5D_ var_falseTerminatorCode_28008 ;
+    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_31.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 795)), constinArgument_inSymbolTable, GGS_string::makeEmptyString (), var_trueTerminatorCode_27469, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 794)) ;
+    outArgument_outCode.plusAssignOperation(var_trueTerminatorCode_27469, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 800)) ;
+    GGS__5B_code_5D_ var_falseTerminatorCode_27778 ;
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_32 = this ;
     const GGS_ipic_31__38_IncDecRegisterTerminator temp_33 = this ;
-    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_32.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 807)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_33.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 807)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 807)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_28008, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 806)) ;
-    outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_28008, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 812)) ;
+    callExtensionMethod_generateTerminatorCode ((cPtr_ipic_31__38_SingleInstructionTerminator *) temp_32.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 802)).add_operation (callExtensionGetter_terminatorSize ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_33.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), constinArgument_inNextBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 802)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 802)), constinArgument_inSymbolTable, constinArgument_inNextBlockLabel, var_falseTerminatorCode_27778, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 801)) ;
+    outArgument_outCode.plusAssignOperation(var_falseTerminatorCode_27778, inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 807)) ;
   }
 }
 
@@ -5345,18 +4638,18 @@ GGS_bool cPtr_ipic_31__38_IncDecRegisterTerminator::getter_isEqualToTerminator (
         if (nullptr != dynamic_cast <const cPtr_ipic_31__38_IncDecRegisterTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_ipic_31__38_IncDecRegisterTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("ipic_31__38_IncDecRegisterTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 823)) ;
+          inCompiler->castError ("@ipic_31__38_IncDecRegisterTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 818)) ;
         }
       }
-      GGS_ipic_31__38_IncDecRegisterTerminator var_t_28412 = temp_1 ;
+      GGS_ipic_31__38_IncDecRegisterTerminator var_t_28182 = temp_1 ;
       const GGS_ipic_31__38_IncDecRegisterTerminator temp_2 = this ;
-      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_28412.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 824)) ;
+      result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_2.readProperty_mSingleInstructionTerminatorIfConditionTrue ().ptr (), var_t_28182.readProperty_mSingleInstructionTerminatorIfConditionTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 819)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
           const GGS_ipic_31__38_IncDecRegisterTerminator temp_4 = this ;
-          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_28412.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 826)) ;
+          result = callExtensionGetter_isEqualToTerminator ((const cPtr_ipic_31__38_SingleInstructionTerminator *) temp_4.readProperty_mSingleInstructionTerminatorIfConditionFalse ().ptr (), var_t_28182.readProperty_mSingleInstructionTerminatorIfConditionFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 821)) ;
         }
       }
       GalgasBool test_5 = GalgasBool::boolTrue ;
@@ -5364,7 +4657,7 @@ GGS_bool cPtr_ipic_31__38_IncDecRegisterTerminator::getter_isEqualToTerminator (
         test_5 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           const GGS_ipic_31__38_IncDecRegisterTerminator temp_6 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mIncrement ().objectCompare (var_t_28412.readProperty_mIncrement ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mIncrement ().objectCompare (var_t_28182.readProperty_mIncrement ())) ;
         }
       }
       GalgasBool test_7 = GalgasBool::boolTrue ;
@@ -5372,7 +4665,7 @@ GGS_bool cPtr_ipic_31__38_IncDecRegisterTerminator::getter_isEqualToTerminator (
         test_7 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           const GGS_ipic_31__38_IncDecRegisterTerminator temp_8 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_8.readProperty_m_5F_W_5F_isDestination ().objectCompare (var_t_28412.readProperty_m_5F_W_5F_isDestination ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_8.readProperty_m_5F_W_5F_isDestination ().objectCompare (var_t_28182.readProperty_m_5F_W_5F_isDestination ())) ;
         }
       }
       GalgasBool test_9 = GalgasBool::boolTrue ;
@@ -5380,7 +4673,7 @@ GGS_bool cPtr_ipic_31__38_IncDecRegisterTerminator::getter_isEqualToTerminator (
         test_9 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_9) {
           const GGS_ipic_31__38_IncDecRegisterTerminator temp_10 = this ;
-          result = extensionGetter_isEqualToRegister (temp_10.readProperty_mRegisterDescription (), var_t_28412.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 835)) ;
+          result = extensionGetter_isEqualToRegister (temp_10.readProperty_mRegisterDescription (), var_t_28182.readProperty_mRegisterDescription (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 830)) ;
         }
       }
     }
@@ -5410,7 +4703,7 @@ GGS_u_33__32_ cPtr_ipic_31__38_ComputedRETLWTerminator::getter_terminatorSize (c
     result = GGS_u_33__32_ (uint32_t (4U)) ;
   }
   const GGS_ipic_31__38_ComputedRETLWTerminator temp_2 = this ;
-  result = result.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (temp_2.readProperty_mLiteralValues ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 854)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 854)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 854)) ;
+  result = result.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (temp_2.readProperty_mLiteralValues ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 849)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 849)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 849)) ;
 //---
   return result ;
 }
@@ -5426,10 +4719,10 @@ GGS_string cPtr_ipic_31__38_ComputedRETLWTerminator::getter_terminatorDisplay (c
   GGS_string result ; // Returned variable
   result = GGS_string ("COMPUTED RETLW") ;
   const GGS_ipic_31__38_ComputedRETLWTerminator temp_0 = this ;
-  UpEnumerator__5B_u_33__32__5D_ enumerator_29721 (temp_0.readProperty_mLiteralValues ()) ;
-  while (enumerator_29721.hasCurrentObject ()) {
-    result.plusAssignOperation(GGS_string (" ").add_operation (enumerator_29721.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_terminators.galgas4", 864)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 864)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 864)) ;
-    enumerator_29721.gotoNextObject () ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_29489 (temp_0.readProperty_mLiteralValues ()) ;
+  while (enumerator_29489.hasCurrentObject ()) {
+    result.plusAssignOperation(GGS_string (" ").add_operation (enumerator_29489.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_terminators.galgas4", 859)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 859)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 859)) ;
+    enumerator_29489.gotoNextObject () ;
   }
 //---
   return result ;
@@ -5458,10 +4751,10 @@ void cPtr_ipic_31__38_ComputedRETLWTerminator::method_performTerminatorRelativeB
     if (GalgasBool::boolTrue == test_1) {
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
-        test_3 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 880)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 880)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 880)).boolEnum () ;
+        test_3 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 875)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 875)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 875)).boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
-          ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 881)) ;
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 882)).add_operation (GGS_string (": computed RETLW needs CALL _computed_goto_2\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 882)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 882)) ;
+          ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 876)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 877)).add_operation (GGS_string (": computed RETLW needs CALL _computed_goto_2\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 877)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 877)) ;
           const GGS_ipic_31__38_ComputedRETLWTerminator temp_4 = this ;
           const GGS_ipic_31__38_ComputedRETLWTerminator temp_5 = this ;
           outArgument_outModifiedTerminator = GGS_ipic_31__38_ComputedRETLWTerminator::init_21__21__21_ (temp_4.readProperty_mInstructionLocation (), temp_5.readProperty_mLiteralValues (), GGS_bool (false), inCompiler COMMA_HERE) ;
@@ -5489,10 +4782,10 @@ void cPtr_ipic_31__38_ComputedRETLWTerminator::method_terminatorRelativeBranchOv
     if (GalgasBool::boolTrue == test_0) {
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 897)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 897)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 897)).boolEnum () ;
+        test_2 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 892)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 892)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 892)).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           {
-          extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, GGS_string ("_computed_goto_2"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 898)) ;
+          extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, GGS_string ("_computed_goto_2"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 893)) ;
           }
         }
       }
@@ -5510,27 +4803,27 @@ void cPtr_ipic_31__38_ComputedRETLWTerminator::method_generateTerminatorCode (co
                                                                               GGS__5B_code_5D_ & outArgument_outCode,
                                                                               Compiler * inCompiler
                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lstring var_goto_32_label_31465 = GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 910)) ;
-  GGS_u_33__32_ var_targetAddress_31554 ;
-  constinArgument_inSymbolTable.method_searchKey (var_goto_32_label_31465, var_targetAddress_31554, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 911)) ;
+  GGS_lstring var_goto_32_label_31233 = GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 905)) ;
+  GGS_u_33__32_ var_targetAddress_31322 ;
+  constinArgument_inSymbolTable.method_searchKey (var_goto_32_label_31233, var_targetAddress_31322, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 906)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_ipic_31__38_ComputedRETLWTerminator temp_1 = this ;
     test_0 = temp_1.readProperty_mUsesRCALL ().boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      outArgument_outCode = function_pic_31__38__5F_RCALL_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_31554, var_goto_32_label_31465, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 913)) ;
+      outArgument_outCode = function_pic_31__38__5F_RCALL_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_31322, var_goto_32_label_31233, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 908)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    outArgument_outCode = function_pic_31__38__5F_CALL_5F_instruction_5F_code (var_targetAddress_31554, var_goto_32_label_31465, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 915)) ;
+    outArgument_outCode = function_pic_31__38__5F_CALL_5F_instruction_5F_code (var_targetAddress_31322, var_goto_32_label_31233, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 910)) ;
   }
   const GGS_ipic_31__38_ComputedRETLWTerminator temp_2 = this ;
-  UpEnumerator__5B_u_33__32__5D_ enumerator_31781 (temp_2.readProperty_mLiteralValues ()) ;
-  while (enumerator_31781.hasCurrentObject ()) {
-    GGS__5B_u_33__32__5D_ temp_3 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 920)) ;
-    temp_3.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (3072U)).operator_or (enumerator_31781.current (HERE) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 920))  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 920)) ;
-    outArgument_outCode.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    RETLW ").add_operation (enumerator_31781.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_terminators.galgas4", 919)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 919)), temp_3, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 918)) ;
-    enumerator_31781.gotoNextObject () ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_31549 (temp_2.readProperty_mLiteralValues ()) ;
+  while (enumerator_31549.hasCurrentObject ()) {
+    GGS__5B_u_33__32__5D_ temp_3 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_terminators.galgas4", 915)) ;
+    temp_3.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (3072U)).operator_or (enumerator_31549.current (HERE) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 915))  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 915)) ;
+    outArgument_outCode.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    RETLW ").add_operation (enumerator_31549.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_terminators.galgas4", 914)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 914)), temp_3, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 913)) ;
+    enumerator_31549.gotoNextObject () ;
   }
 }
 
@@ -5552,22 +4845,22 @@ GGS_bool cPtr_ipic_31__38_ComputedRETLWTerminator::getter_isEqualToTerminator (c
         if (nullptr != dynamic_cast <const cPtr_ipic_31__38_ComputedRETLWTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_ipic_31__38_ComputedRETLWTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("ipic_31__38_ComputedRETLWTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 932)) ;
+          inCompiler->castError ("@ipic_31__38_ComputedRETLWTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 927)) ;
         }
       }
-      GGS_ipic_31__38_ComputedRETLWTerminator var_t_32223 = temp_1 ;
+      GGS_ipic_31__38_ComputedRETLWTerminator var_t_31991 = temp_1 ;
       const GGS_ipic_31__38_ComputedRETLWTerminator temp_2 = this ;
-      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mLiteralValues ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 933)).objectCompare (var_t_32223.readProperty_mLiteralValues ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 933)))) ;
+      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mLiteralValues ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 928)).objectCompare (var_t_31991.readProperty_mLiteralValues ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 928)))) ;
       const GGS_ipic_31__38_ComputedRETLWTerminator temp_3 = this ;
-      UpEnumerator__5B_u_33__32__5D_ enumerator_32365 (temp_3.readProperty_mLiteralValues ()) ;
-      UpEnumerator__5B_u_33__32__5D_ enumerator_32393 (var_t_32223.readProperty_mLiteralValues ()) ;
+      UpEnumerator__5B_u_33__32__5D_ enumerator_32132 (temp_3.readProperty_mLiteralValues ()) ;
+      UpEnumerator__5B_u_33__32__5D_ enumerator_32160 (var_t_31991.readProperty_mLiteralValues ()) ;
       bool bool_4 = result.isValidAndTrue () ;
-      if (enumerator_32365.hasCurrentObject () && enumerator_32393.hasCurrentObject () && bool_4) {
-        while (enumerator_32365.hasCurrentObject () && enumerator_32393.hasCurrentObject () && bool_4) {
-          result = GGS_bool (ComparisonKind::equal, enumerator_32365.current (HERE).objectCompare (enumerator_32393.current (HERE))) ;
-          enumerator_32365.gotoNextObject () ;
-          enumerator_32393.gotoNextObject () ;
-          if (enumerator_32365.hasCurrentObject () && enumerator_32393.hasCurrentObject ()) {
+      if (enumerator_32132.hasCurrentObject () && enumerator_32160.hasCurrentObject () && bool_4) {
+        while (enumerator_32132.hasCurrentObject () && enumerator_32160.hasCurrentObject () && bool_4) {
+          result = GGS_bool (ComparisonKind::equal, enumerator_32132.current (HERE).objectCompare (enumerator_32160.current (HERE))) ;
+          enumerator_32132.gotoNextObject () ;
+          enumerator_32160.gotoNextObject () ;
+          if (enumerator_32132.hasCurrentObject () && enumerator_32160.hasCurrentObject ()) {
             bool_4 = result.isValidAndTrue () ;
           }
         }
@@ -5593,17 +4886,17 @@ GGS_string cPtr_ipic_31__38_ComputedGotoTerminator::getter_terminatorDisplay (co
     const GGS_ipic_31__38_ComputedGotoTerminator temp_1 = this ;
     test_0 = temp_1.readProperty_mUsesRCALL ().boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      result.plusAssignOperation(GGS_string (" (uses RCALL)"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 951)) ;
+      result.plusAssignOperation(GGS_string (" (uses RCALL)"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 946)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    result.plusAssignOperation(GGS_string (" (uses CALL)"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 953)) ;
+    result.plusAssignOperation(GGS_string (" (uses CALL)"), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 948)) ;
   }
   const GGS_ipic_31__38_ComputedGotoTerminator temp_2 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_32939 (temp_2.readProperty_mTargetLabels ()) ;
-  while (enumerator_32939.hasCurrentObject ()) {
-    result.plusAssignOperation(GGS_string (" ").add_operation (enumerator_32939.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 956)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 956)) ;
-    enumerator_32939.gotoNextObject () ;
+  UpEnumerator__5B_lstring_5D_ enumerator_32706 (temp_2.readProperty_mTargetLabels ()) ;
+  while (enumerator_32706.hasCurrentObject ()) {
+    result.plusAssignOperation(GGS_string (" ").add_operation (enumerator_32706.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 951)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 951)) ;
+    enumerator_32706.gotoNextObject () ;
   }
 //---
   return result ;
@@ -5630,7 +4923,7 @@ GGS_u_33__32_ cPtr_ipic_31__38_ComputedGotoTerminator::getter_terminatorSize (co
     result = GGS_u_33__32_ (uint32_t (4U)) ;
   }
   const GGS_ipic_31__38_ComputedGotoTerminator temp_2 = this ;
-  result = result.add_operation (GGS_u_33__32_ (uint32_t (4U)).multiply_operation (temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 970)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 970)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 970)) ;
+  result = result.add_operation (GGS_u_33__32_ (uint32_t (4U)).multiply_operation (temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 965)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 965)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 965)) ;
 //---
   return result ;
 }
@@ -5658,10 +4951,10 @@ void cPtr_ipic_31__38_ComputedGotoTerminator::method_performTerminatorRelativeBr
     if (GalgasBool::boolTrue == test_1) {
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
-        test_3 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 985)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 985)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 985)).boolEnum () ;
+        test_3 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 980)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 980)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 980)).boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
-          ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 986)) ;
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 987)).add_operation (GGS_string (": computed GOTO needs CALL _computed_goto_4\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 987)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 987)) ;
+          ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 981)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 982)).add_operation (GGS_string (": computed GOTO needs CALL _computed_goto_4\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 982)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 982)) ;
           const GGS_ipic_31__38_ComputedGotoTerminator temp_4 = this ;
           const GGS_ipic_31__38_ComputedGotoTerminator temp_5 = this ;
           outArgument_outModifiedTerminator = GGS_ipic_31__38_ComputedGotoTerminator::init_21__21__21_ (temp_4.readProperty_mInstructionLocation (), temp_5.readProperty_mTargetLabels (), GGS_bool (false), inCompiler COMMA_HERE) ;
@@ -5689,10 +4982,10 @@ void cPtr_ipic_31__38_ComputedGotoTerminator::method_terminatorRelativeBranchOve
     if (GalgasBool::boolTrue == test_0) {
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_4").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1002)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1002)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1002)).boolEnum () ;
+        test_2 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_4").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 997)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 997)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 997)).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           {
-          extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, GGS_string ("_computed_goto_4"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1003)) ;
+          extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, GGS_string ("_computed_goto_4"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 998)) ;
           }
         }
       }
@@ -5710,27 +5003,27 @@ void cPtr_ipic_31__38_ComputedGotoTerminator::method_generateTerminatorCode (con
                                                                              GGS__5B_code_5D_ & outArgument_outCode,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lstring var_goto_34_label_34975 = GGS_string ("_computed_goto_4").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1015)) ;
-  GGS_u_33__32_ var_targetAddress_35064 ;
-  constinArgument_inSymbolTable.method_searchKey (var_goto_34_label_34975, var_targetAddress_35064, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1016)) ;
+  GGS_lstring var_goto_34_label_34742 = GGS_string ("_computed_goto_4").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1010)) ;
+  GGS_u_33__32_ var_targetAddress_34831 ;
+  constinArgument_inSymbolTable.method_searchKey (var_goto_34_label_34742, var_targetAddress_34831, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1011)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_ipic_31__38_ComputedGotoTerminator temp_1 = this ;
     test_0 = temp_1.readProperty_mUsesRCALL ().boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      outArgument_outCode = function_pic_31__38__5F_RCALL_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_35064, var_goto_34_label_34975, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1018)) ;
+      outArgument_outCode = function_pic_31__38__5F_RCALL_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_34831, var_goto_34_label_34742, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1013)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    outArgument_outCode = function_pic_31__38__5F_CALL_5F_instruction_5F_code (var_targetAddress_35064, var_goto_34_label_34975, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1020)) ;
+    outArgument_outCode = function_pic_31__38__5F_CALL_5F_instruction_5F_code (var_targetAddress_34831, var_goto_34_label_34742, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1015)) ;
   }
   const GGS_ipic_31__38_ComputedGotoTerminator temp_2 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_35291 (temp_2.readProperty_mTargetLabels ()) ;
-  while (enumerator_35291.hasCurrentObject ()) {
-    GGS_u_33__32_ var_targetLabelAddress_35354 ;
-    constinArgument_inSymbolTable.method_searchKey (enumerator_35291.current (HERE), var_targetLabelAddress_35354, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1023)) ;
-    outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_targetLabelAddress_35354, enumerator_35291.current (HERE), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1024)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1024)) ;
-    enumerator_35291.gotoNextObject () ;
+  UpEnumerator__5B_lstring_5D_ enumerator_35058 (temp_2.readProperty_mTargetLabels ()) ;
+  while (enumerator_35058.hasCurrentObject ()) {
+    GGS_u_33__32_ var_targetLabelAddress_35121 ;
+    constinArgument_inSymbolTable.method_searchKey (enumerator_35058.current (HERE), var_targetLabelAddress_35121, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1018)) ;
+    outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_targetLabelAddress_35121, enumerator_35058.current (HERE), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1019)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1019)) ;
+    enumerator_35058.gotoNextObject () ;
   }
 }
 
@@ -5752,22 +5045,22 @@ GGS_bool cPtr_ipic_31__38_ComputedGotoTerminator::getter_isEqualToTerminator (co
         if (nullptr != dynamic_cast <const cPtr_ipic_31__38_ComputedGotoTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_ipic_31__38_ComputedGotoTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("ipic_31__38_ComputedGotoTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1035)) ;
+          inCompiler->castError ("@ipic_31__38_ComputedGotoTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1030)) ;
         }
       }
-      GGS_ipic_31__38_ComputedGotoTerminator var_t_35780 = temp_1 ;
+      GGS_ipic_31__38_ComputedGotoTerminator var_t_35547 = temp_1 ;
       const GGS_ipic_31__38_ComputedGotoTerminator temp_2 = this ;
-      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1036)).objectCompare (var_t_35780.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1036)))) ;
+      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1031)).objectCompare (var_t_35547.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1031)))) ;
       const GGS_ipic_31__38_ComputedGotoTerminator temp_3 = this ;
-      UpEnumerator__5B_lstring_5D_ enumerator_35918 (temp_3.readProperty_mTargetLabels ()) ;
-      UpEnumerator__5B_lstring_5D_ enumerator_35944 (var_t_35780.readProperty_mTargetLabels ()) ;
+      UpEnumerator__5B_lstring_5D_ enumerator_35683 (temp_3.readProperty_mTargetLabels ()) ;
+      UpEnumerator__5B_lstring_5D_ enumerator_35709 (var_t_35547.readProperty_mTargetLabels ()) ;
       bool bool_4 = result.isValidAndTrue () ;
-      if (enumerator_35918.hasCurrentObject () && enumerator_35944.hasCurrentObject () && bool_4) {
-        while (enumerator_35918.hasCurrentObject () && enumerator_35944.hasCurrentObject () && bool_4) {
-          result = GGS_bool (ComparisonKind::equal, enumerator_35918.current (HERE).readProperty_string ().objectCompare (enumerator_35944.current (HERE).readProperty_string ())) ;
-          enumerator_35918.gotoNextObject () ;
-          enumerator_35944.gotoNextObject () ;
-          if (enumerator_35918.hasCurrentObject () && enumerator_35944.hasCurrentObject ()) {
+      if (enumerator_35683.hasCurrentObject () && enumerator_35709.hasCurrentObject () && bool_4) {
+        while (enumerator_35683.hasCurrentObject () && enumerator_35709.hasCurrentObject () && bool_4) {
+          result = GGS_bool (ComparisonKind::equal, enumerator_35683.current (HERE).readProperty_string ().objectCompare (enumerator_35709.current (HERE).readProperty_string ())) ;
+          enumerator_35683.gotoNextObject () ;
+          enumerator_35709.gotoNextObject () ;
+          if (enumerator_35683.hasCurrentObject () && enumerator_35709.hasCurrentObject ()) {
             bool_4 = result.isValidAndTrue () ;
           }
         }
@@ -5799,7 +5092,7 @@ GGS_u_33__32_ cPtr_ipic_31__38_ComputedBraTerminator::getter_terminatorSize (con
     result = GGS_u_33__32_ (uint32_t (4U)) ;
   }
   const GGS_ipic_31__38_ComputedBraTerminator temp_2 = this ;
-  result = result.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1057)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1057)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1057)) ;
+  result = result.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1052)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1052)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1052)) ;
 //---
   return result ;
 }
@@ -5815,10 +5108,10 @@ GGS_string cPtr_ipic_31__38_ComputedBraTerminator::getter_terminatorDisplay (con
   GGS_string result ; // Returned variable
   result = GGS_string ("COMPUTED BRA") ;
   const GGS_ipic_31__38_ComputedBraTerminator temp_0 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_36707 (temp_0.readProperty_mTargetLabels ()) ;
-  while (enumerator_36707.hasCurrentObject ()) {
-    result.plusAssignOperation(GGS_string (" ").add_operation (enumerator_36707.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1067)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1067)) ;
-    enumerator_36707.gotoNextObject () ;
+  UpEnumerator__5B_lstring_5D_ enumerator_36472 (temp_0.readProperty_mTargetLabels ()) ;
+  while (enumerator_36472.hasCurrentObject ()) {
+    result.plusAssignOperation(GGS_string (" ").add_operation (enumerator_36472.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1062)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1062)) ;
+    enumerator_36472.gotoNextObject () ;
   }
 //---
   return result ;
@@ -5839,18 +5132,18 @@ void cPtr_ipic_31__38_ComputedBraTerminator::method_performTerminatorRelativeBra
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_ipic_31__38_ComputedBraTerminator temp_0 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_37205 (temp_0.readProperty_mTargetLabels ()) ;
-  while (enumerator_37205.hasCurrentObject ()) {
+  UpEnumerator__5B_lstring_5D_ enumerator_36970 (temp_0.readProperty_mTargetLabels ()) ;
+  while (enumerator_36970.hasCurrentObject ()) {
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, enumerator_37205.current (HERE), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1082)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1082)).boolEnum () ;
+      test_1 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, enumerator_36970.current (HERE), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1077)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1077)).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
         const GGS_ipic_31__38_ComputedBraTerminator temp_2 = this ;
         GenericArray <FixItDescription> fixItArray3 ;
-        inCompiler->emitSemanticError (temp_2.readProperty_mInstructionLocation (), GGS_string ("displacement (").add_operation (function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (constinArgument_inSymbolTable, enumerator_37205.current (HERE), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1084)).getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 1083)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1083)).add_operation (GGS_string (") too large for rcall "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1084)).add_operation (enumerator_37205.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1084)).add_operation (GGS_string (" instruction (limited to [-1024, 1023])"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1085)), fixItArray3  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1083)) ;
+        inCompiler->emitSemanticError (temp_2.readProperty_mInstructionLocation (), GGS_string ("displacement (").add_operation (function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (constinArgument_inSymbolTable, enumerator_36970.current (HERE), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1079)).getter_string (SOURCE_FILE ("ipic18_terminators.galgas4", 1078)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1078)).add_operation (GGS_string (") too large for rcall "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1079)).add_operation (enumerator_36970.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1079)).add_operation (GGS_string (" instruction (limited to [-1024, 1023])"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1080)), fixItArray3  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1078)) ;
       }
     }
-    enumerator_37205.gotoNextObject () ;
+    enumerator_36970.gotoNextObject () ;
   }
   const GGS_ipic_31__38_ComputedBraTerminator temp_4 = this ;
   outArgument_outModifiedTerminator = temp_4 ;
@@ -5861,10 +5154,10 @@ void cPtr_ipic_31__38_ComputedBraTerminator::method_performTerminatorRelativeBra
     if (GalgasBool::boolTrue == test_5) {
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1090)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1090)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1090)).boolEnum () ;
+        test_7 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1085)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1085)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1085)).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1091)) ;
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1092)).add_operation (GGS_string (": computed RETLW needs CALL _computed_goto_2\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1092)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1092)) ;
+          ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1086)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1087)).add_operation (GGS_string (": computed RETLW needs CALL _computed_goto_2\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1087)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1087)) ;
           const GGS_ipic_31__38_ComputedBraTerminator temp_8 = this ;
           const GGS_ipic_31__38_ComputedBraTerminator temp_9 = this ;
           outArgument_outModifiedTerminator = GGS_ipic_31__38_ComputedBraTerminator::init_21__21__21_ (temp_8.readProperty_mInstructionLocation (), temp_9.readProperty_mTargetLabels (), GGS_bool (false), inCompiler COMMA_HERE) ;
@@ -5885,7 +5178,7 @@ void cPtr_ipic_31__38_ComputedBraTerminator::method_terminatorRelativeBranchOver
                                                                                       GGS_branchOverflowMap & ioArgument_ioOverflowMap,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_address_38278 ;
+  GGS_u_33__32_ var_address_38043 ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_ipic_31__38_ComputedBraTerminator temp_1 = this ;
@@ -5893,33 +5186,33 @@ void cPtr_ipic_31__38_ComputedBraTerminator::method_terminatorRelativeBranchOver
     if (GalgasBool::boolTrue == test_0) {
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        test_2 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1108)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1108)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1108)).boolEnum () ;
+        test_2 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1103)), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1103)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1103)).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           {
-          extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, GGS_string ("_computed_goto_2"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1109)) ;
+          extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, GGS_string ("_computed_goto_2"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1104)) ;
           }
         }
       }
-      var_address_38278 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1111)) ;
+      var_address_38043 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1106)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    var_address_38278 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1113)) ;
+    var_address_38043 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1108)) ;
   }
   const GGS_ipic_31__38_ComputedBraTerminator temp_3 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_38568 (temp_3.readProperty_mTargetLabels ()) ;
-  while (enumerator_38568.hasCurrentObject ()) {
+  UpEnumerator__5B_lstring_5D_ enumerator_38333 (temp_3.readProperty_mTargetLabels ()) ;
+  while (enumerator_38333.hasCurrentObject ()) {
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, enumerator_38568.current (HERE), var_address_38278, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1116)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1116)).boolEnum () ;
+      test_4 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, enumerator_38333.current (HERE), var_address_38043, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1111)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1111)).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
         {
-        extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, enumerator_38568.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1117)) ;
+        extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, enumerator_38333.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1112)) ;
         }
       }
     }
-    var_address_38278 = var_address_38278.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1119)) ;
-    enumerator_38568.gotoNextObject () ;
+    var_address_38043 = var_address_38043.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1114)) ;
+    enumerator_38333.gotoNextObject () ;
   }
 }
 
@@ -5933,31 +5226,31 @@ void cPtr_ipic_31__38_ComputedBraTerminator::method_generateTerminatorCode (cons
                                                                             GGS__5B_code_5D_ & outArgument_outCode,
                                                                             Compiler * inCompiler
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_lstring var_goto_32_label_39055 = GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1130)) ;
-  GGS_u_33__32_ var_targetAddress_39144 ;
-  constinArgument_inSymbolTable.method_searchKey (var_goto_32_label_39055, var_targetAddress_39144, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1131)) ;
-  GGS_u_33__32_ var_address_39170 ;
+  GGS_lstring var_goto_32_label_38820 = GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_terminators.galgas4", 1125)) ;
+  GGS_u_33__32_ var_targetAddress_38909 ;
+  constinArgument_inSymbolTable.method_searchKey (var_goto_32_label_38820, var_targetAddress_38909, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1126)) ;
+  GGS_u_33__32_ var_address_38935 ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_ipic_31__38_ComputedBraTerminator temp_1 = this ;
     test_0 = temp_1.readProperty_mUsesRCALL ().boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      outArgument_outCode = function_pic_31__38__5F_RCALL_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_39144, var_goto_32_label_39055, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1134)) ;
-      var_address_39170 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1135)) ;
+      outArgument_outCode = function_pic_31__38__5F_RCALL_5F_instruction_5F_code (constinArgument_inAddress, var_targetAddress_38909, var_goto_32_label_38820, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1129)) ;
+      var_address_38935 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1130)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    outArgument_outCode = function_pic_31__38__5F_CALL_5F_instruction_5F_code (var_targetAddress_39144, var_goto_32_label_39055, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1137)) ;
-    var_address_39170 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1138)) ;
+    outArgument_outCode = function_pic_31__38__5F_CALL_5F_instruction_5F_code (var_targetAddress_38909, var_goto_32_label_38820, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1132)) ;
+    var_address_38935 = constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1133)) ;
   }
   const GGS_ipic_31__38_ComputedBraTerminator temp_2 = this ;
-  UpEnumerator__5B_lstring_5D_ enumerator_39446 (temp_2.readProperty_mTargetLabels ()) ;
-  while (enumerator_39446.hasCurrentObject ()) {
-    GGS_u_33__32_ var_labelAddress_39509 ;
-    constinArgument_inSymbolTable.method_searchKey (enumerator_39446.current (HERE), var_labelAddress_39509, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1141)) ;
-    outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (var_address_39170, var_labelAddress_39509, enumerator_39446.current (HERE), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1142)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1142)) ;
-    var_address_39170 = var_address_39170.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1143)) ;
-    enumerator_39446.gotoNextObject () ;
+  UpEnumerator__5B_lstring_5D_ enumerator_39211 (temp_2.readProperty_mTargetLabels ()) ;
+  while (enumerator_39211.hasCurrentObject ()) {
+    GGS_u_33__32_ var_labelAddress_39274 ;
+    constinArgument_inSymbolTable.method_searchKey (enumerator_39211.current (HERE), var_labelAddress_39274, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1136)) ;
+    outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (var_address_38935, var_labelAddress_39274, enumerator_39211.current (HERE), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1137)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1137)) ;
+    var_address_38935 = var_address_38935.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1138)) ;
+    enumerator_39211.gotoNextObject () ;
   }
 }
 
@@ -5979,22 +5272,22 @@ GGS_bool cPtr_ipic_31__38_ComputedBraTerminator::getter_isEqualToTerminator (con
         if (nullptr != dynamic_cast <const cPtr_ipic_31__38_ComputedBraTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_ipic_31__38_ComputedBraTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("ipic_31__38_ComputedBraTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1154)) ;
+          inCompiler->castError ("@ipic_31__38_ComputedBraTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1149)) ;
         }
       }
-      GGS_ipic_31__38_ComputedBraTerminator var_t_39954 = temp_1 ;
+      GGS_ipic_31__38_ComputedBraTerminator var_t_39719 = temp_1 ;
       const GGS_ipic_31__38_ComputedBraTerminator temp_2 = this ;
-      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1155)).objectCompare (var_t_39954.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1155)))) ;
+      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1150)).objectCompare (var_t_39719.readProperty_mTargetLabels ().getter_count (SOURCE_FILE ("ipic18_terminators.galgas4", 1150)))) ;
       const GGS_ipic_31__38_ComputedBraTerminator temp_3 = this ;
-      UpEnumerator__5B_lstring_5D_ enumerator_40091 (temp_3.readProperty_mTargetLabels ()) ;
-      UpEnumerator__5B_lstring_5D_ enumerator_40117 (var_t_39954.readProperty_mTargetLabels ()) ;
+      UpEnumerator__5B_lstring_5D_ enumerator_39854 (temp_3.readProperty_mTargetLabels ()) ;
+      UpEnumerator__5B_lstring_5D_ enumerator_39880 (var_t_39719.readProperty_mTargetLabels ()) ;
       bool bool_4 = result.isValidAndTrue () ;
-      if (enumerator_40091.hasCurrentObject () && enumerator_40117.hasCurrentObject () && bool_4) {
-        while (enumerator_40091.hasCurrentObject () && enumerator_40117.hasCurrentObject () && bool_4) {
-          result = GGS_bool (ComparisonKind::equal, enumerator_40091.current (HERE).readProperty_string ().objectCompare (enumerator_40117.current (HERE).readProperty_string ())) ;
-          enumerator_40091.gotoNextObject () ;
-          enumerator_40117.gotoNextObject () ;
-          if (enumerator_40091.hasCurrentObject () && enumerator_40117.hasCurrentObject ()) {
+      if (enumerator_39854.hasCurrentObject () && enumerator_39880.hasCurrentObject () && bool_4) {
+        while (enumerator_39854.hasCurrentObject () && enumerator_39880.hasCurrentObject () && bool_4) {
+          result = GGS_bool (ComparisonKind::equal, enumerator_39854.current (HERE).readProperty_string ().objectCompare (enumerator_39880.current (HERE).readProperty_string ())) ;
+          enumerator_39854.gotoNextObject () ;
+          enumerator_39880.gotoNextObject () ;
+          if (enumerator_39854.hasCurrentObject () && enumerator_39880.hasCurrentObject ()) {
             bool_4 = result.isValidAndTrue () ;
           }
         }
@@ -6059,33 +5352,33 @@ GGS_string cPtr_ipic_31__38_ConditionalJumpTerminator::getter_terminatorDisplay 
     }
     break ;
   }
-  result.plusAssignOperation(GGS_string (" \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1186)) ;
+  result.plusAssignOperation(GGS_string (" \? "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1181)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_2 = this ;
     test_1 = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mTargetLabelWhenTrue ().readProperty_string ().objectCompare (constinArgument_inNextBlockLabel)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_ipic_31__38_ConditionalJumpTerminator temp_3 = this ;
-      result.plusAssignOperation(GGS_string ("(").add_operation (temp_3.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1188)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1188)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1188)) ;
+      result.plusAssignOperation(GGS_string ("(").add_operation (temp_3.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1183)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1183)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1183)) ;
     }
   }
   if (GalgasBool::boolFalse == test_1) {
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_4 = this ;
-    result.plusAssignOperation(temp_4.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1190)) ;
+    result.plusAssignOperation(temp_4.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1185)) ;
   }
-  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1192)) ;
+  result.plusAssignOperation(GGS_string (" : "), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1187)) ;
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_6 = this ;
     test_5 = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mTargetLabelWhenFalse ().readProperty_string ().objectCompare (constinArgument_inNextBlockLabel)).boolEnum () ;
     if (GalgasBool::boolTrue == test_5) {
       const GGS_ipic_31__38_ConditionalJumpTerminator temp_7 = this ;
-      result.plusAssignOperation(GGS_string ("(").add_operation (temp_7.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1194)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1194)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1194)) ;
+      result.plusAssignOperation(GGS_string ("(").add_operation (temp_7.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1189)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1189)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1189)) ;
     }
   }
   if (GalgasBool::boolFalse == test_5) {
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_8 = this ;
-    result.plusAssignOperation(temp_8.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1196)) ;
+    result.plusAssignOperation(temp_8.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1191)) ;
   }
 //---
   return result ;
@@ -6106,9 +5399,9 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_ipic_31__38_ConditionalJumpTerminator temp_0 = this ;
-  GGS_conditionalBranchMode var_branchModeOnFalseLabel_41785 = temp_0.readProperty_mBranchModeOnFalseLabel () ;
+  GGS_conditionalBranchMode var_branchModeOnFalseLabel_41548 = temp_0.readProperty_mBranchModeOnFalseLabel () ;
   const GGS_ipic_31__38_ConditionalJumpTerminator temp_1 = this ;
-  GGS_conditionalBranchMode var_branchModeOnTrueLabel_41868 = temp_1.readProperty_mBranchModeOnTrueLabel () ;
+  GGS_conditionalBranchMode var_branchModeOnTrueLabel_41631 = temp_1.readProperty_mBranchModeOnTrueLabel () ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_3 = this ;
@@ -6123,11 +5416,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
           GalgasBool test_5 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_5) {
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_6 = this ;
-            test_5 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_6.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1215)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1215)).boolEnum () ;
+            test_5 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_6.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1210)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1210)).boolEnum () ;
             if (GalgasBool::boolTrue == test_5) {
-              var_branchModeOnFalseLabel_41785 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1216)) ;
+              var_branchModeOnFalseLabel_41548 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1211)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_7 = this ;
-              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)).add_operation (temp_7.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1212)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1212)).add_operation (temp_7.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1212)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1212)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1212)) ;
             }
           }
         }
@@ -6137,11 +5430,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
           GalgasBool test_8 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_8) {
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_9 = this ;
-            test_8 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_9.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1220)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1220)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1220)).boolEnum () ;
+            test_8 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_9.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1215)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1215)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1215)).boolEnum () ;
             if (GalgasBool::boolTrue == test_8) {
-              var_branchModeOnFalseLabel_41785 = GGS_conditionalBranchMode::class_func_ipicGOTO (SOURCE_FILE ("ipic18_terminators.galgas4", 1221)) ;
+              var_branchModeOnFalseLabel_41548 = GGS_conditionalBranchMode::class_func_ipicGOTO (SOURCE_FILE ("ipic18_terminators.galgas4", 1216)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_10 = this ;
-              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1222)).add_operation (GGS_string (", terminator will use GOTO "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1222)).add_operation (temp_10.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1222)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1222)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1222)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)).add_operation (GGS_string (", terminator will use GOTO "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)).add_operation (temp_10.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1217)) ;
             }
           }
         }
@@ -6166,11 +5459,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
             GalgasBool test_14 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_14) {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_15 = this ;
-              test_14 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_15.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1229)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1229)).boolEnum () ;
+              test_14 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_15.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1224)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1224)).boolEnum () ;
               if (GalgasBool::boolTrue == test_14) {
-                var_branchModeOnTrueLabel_41868 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1230)) ;
+                var_branchModeOnTrueLabel_41631 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1225)) ;
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_16 = this ;
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)).add_operation (temp_16.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)) ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1226)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1226)).add_operation (temp_16.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1226)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1226)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1226)) ;
               }
             }
           }
@@ -6180,11 +5473,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
             GalgasBool test_17 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_17) {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_18 = this ;
-              test_17 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_18.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1234)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1234)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1234)).boolEnum () ;
+              test_17 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_18.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1229)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1229)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1229)).boolEnum () ;
               if (GalgasBool::boolTrue == test_17) {
-                var_branchModeOnTrueLabel_41868 = GGS_conditionalBranchMode::class_func_ipicGOTO (SOURCE_FILE ("ipic18_terminators.galgas4", 1235)) ;
+                var_branchModeOnTrueLabel_41631 = GGS_conditionalBranchMode::class_func_ipicGOTO (SOURCE_FILE ("ipic18_terminators.galgas4", 1230)) ;
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_19 = this ;
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1236)).add_operation (GGS_string (", terminator will use GOTO "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1236)).add_operation (temp_19.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1236)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1236)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1236)) ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)).add_operation (GGS_string (", terminator will use GOTO "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)).add_operation (temp_19.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1231)) ;
               }
             }
           }
@@ -6211,21 +5504,21 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
               GalgasBool test_22 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_22) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_23 = this ;
-                test_22 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_23.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1245)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1245)).boolEnum () ;
+                test_22 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_23.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1240)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1240)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_22) {
-                  var_branchModeOnFalseLabel_41785 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1246)) ;
+                  var_branchModeOnFalseLabel_41548 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1241)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_24 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1247)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1247)).add_operation (temp_24.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1247)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1247)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1247)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1242)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1242)).add_operation (temp_24.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1242)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1242)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1242)) ;
                 }
               }
               GalgasBool test_25 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_25) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_26 = this ;
-                test_25 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_26.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1249)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1249)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1249)).boolEnum () ;
+                test_25 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_26.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1244)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1244)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1244)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_25) {
-                  var_branchModeOnTrueLabel_41868 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1250)) ;
+                  var_branchModeOnTrueLabel_41631 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1245)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_27 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1251)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1251)).add_operation (temp_27.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1251)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1251)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1251)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1246)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1246)).add_operation (temp_27.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1246)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1246)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1246)) ;
                 }
               }
             }
@@ -6246,21 +5539,21 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
               GalgasBool test_29 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_29) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_30 = this ;
-                test_29 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_30.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1258)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1258)).boolEnum () ;
+                test_29 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_30.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1253)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1253)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_29) {
-                  var_branchModeOnTrueLabel_41868 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1259)) ;
+                  var_branchModeOnTrueLabel_41631 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1254)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_31 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1260)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1260)).add_operation (temp_31.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1260)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1260)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1260)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1255)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1255)).add_operation (temp_31.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1255)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1255)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1255)) ;
                 }
               }
               GalgasBool test_32 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_32) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_33 = this ;
-                test_32 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_33.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1262)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1262)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1262)).boolEnum () ;
+                test_32 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_33.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1257)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1257)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1257)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_32) {
-                  var_branchModeOnFalseLabel_41785 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1263)) ;
+                  var_branchModeOnFalseLabel_41548 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1258)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_34 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)).add_operation (temp_34.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1259)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1259)).add_operation (temp_34.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1259)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1259)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1259)) ;
                 }
               }
             }
@@ -6270,21 +5563,21 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
               GalgasBool test_35 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_35) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_36 = this ;
-                test_35 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_36.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1267)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1267)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1267)).boolEnum () ;
+                test_35 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_36.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1262)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1262)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1262)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_35) {
-                  var_branchModeOnFalseLabel_41785 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1268)) ;
+                  var_branchModeOnFalseLabel_41548 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1263)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_37 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1269)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1269)).add_operation (temp_37.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1269)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1269)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1269)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)).add_operation (temp_37.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1264)) ;
                 }
               }
               GalgasBool test_38 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_38) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_39 = this ;
-                test_38 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_39.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1271)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1271)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1271)).boolEnum () ;
+                test_38 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_39.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1266)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1266)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1266)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_38) {
-                  var_branchModeOnTrueLabel_41868 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1272)) ;
+                  var_branchModeOnTrueLabel_41631 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1267)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_40 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)).add_operation (temp_40.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1268)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1268)).add_operation (temp_40.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1268)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1268)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1268)) ;
                 }
               }
             }
@@ -6294,11 +5587,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
               GalgasBool test_41 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_41) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_42 = this ;
-                test_41 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_42.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1276)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1276)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1276)).boolEnum () ;
+                test_41 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_42.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1271)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1271)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1271)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_41) {
-                  var_branchModeOnFalseLabel_41785 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1277)) ;
+                  var_branchModeOnFalseLabel_41548 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1272)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_43 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1278)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1278)).add_operation (temp_43.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1278)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1278)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1278)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)).add_operation (temp_43.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1273)) ;
                 }
               }
             }
@@ -6317,11 +5610,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
               GalgasBool test_45 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_45) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_46 = this ;
-                test_45 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_46.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1284)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1284)).boolEnum () ;
+                test_45 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_46.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1279)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1279)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_45) {
-                  var_branchModeOnTrueLabel_41868 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1285)) ;
+                  var_branchModeOnTrueLabel_41631 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1280)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_47 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)).add_operation (temp_47.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1281)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1281)).add_operation (temp_47.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1281)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1281)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1281)) ;
                 }
               }
             }
@@ -6331,11 +5624,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
               GalgasBool test_48 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_48) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_49 = this ;
-                test_48 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_49.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1289)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1289)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1289)).boolEnum () ;
+                test_48 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_49.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1284)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1284)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1284)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_48) {
-                  var_branchModeOnTrueLabel_41868 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1290)) ;
+                  var_branchModeOnTrueLabel_41631 = GGS_conditionalBranchMode::class_func_ipicBRA (SOURCE_FILE ("ipic18_terminators.galgas4", 1285)) ;
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_50 = this ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1291)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1291)).add_operation (temp_50.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1291)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1291)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1291)) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)).add_operation (GGS_string (", terminator will use BRA "), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)).add_operation (temp_50.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1286)) ;
                 }
               }
             }
@@ -6352,7 +5645,7 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
   if (GalgasBool::boolTrue == test_51) {
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_52 = this ;
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_53 = this ;
-    test_51 = GGS_bool (ComparisonKind::equal, var_branchModeOnFalseLabel_41785.objectCompare (temp_52.readProperty_mBranchModeOnFalseLabel ())).operator_and (GGS_bool (ComparisonKind::equal, var_branchModeOnTrueLabel_41868.objectCompare (temp_53.readProperty_mBranchModeOnTrueLabel ())) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1297)).boolEnum () ;
+    test_51 = GGS_bool (ComparisonKind::equal, var_branchModeOnFalseLabel_41548.objectCompare (temp_52.readProperty_mBranchModeOnFalseLabel ())).operator_and (GGS_bool (ComparisonKind::equal, var_branchModeOnTrueLabel_41631.objectCompare (temp_53.readProperty_mBranchModeOnTrueLabel ())) COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1292)).boolEnum () ;
     if (GalgasBool::boolTrue == test_51) {
       const GGS_ipic_31__38_ConditionalJumpTerminator temp_54 = this ;
       outArgument_outModifiedTerminator = temp_54 ;
@@ -6363,8 +5656,8 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_performTerminatorRelativ
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_56 = this ;
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_57 = this ;
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_58 = this ;
-    outArgument_outModifiedTerminator = GGS_ipic_31__38_ConditionalJumpTerminator::init_21__21__21__21__21__21_ (temp_55.readProperty_mInstructionLocation (), temp_56.readProperty_mConditionalBranch (), temp_57.readProperty_mTargetLabelWhenTrue (), var_branchModeOnTrueLabel_41868, temp_58.readProperty_mTargetLabelWhenFalse (), var_branchModeOnFalseLabel_41785, inCompiler COMMA_HERE) ;
-    ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1307)) ;
+    outArgument_outModifiedTerminator = GGS_ipic_31__38_ConditionalJumpTerminator::init_21__21__21__21__21__21_ (temp_55.readProperty_mInstructionLocation (), temp_56.readProperty_mConditionalBranch (), temp_57.readProperty_mTargetLabelWhenTrue (), var_branchModeOnTrueLabel_41631, temp_58.readProperty_mTargetLabelWhenFalse (), var_branchModeOnFalseLabel_41548, inCompiler COMMA_HERE) ;
+    ioArgument_ioConversionCount.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1302)) ;
   }
 }
 
@@ -6393,11 +5686,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
           GalgasBool test_3 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_3) {
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_4 = this ;
-            test_3 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_4.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1322)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1322)).boolEnum () ;
+            test_3 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_4.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1317)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1317)).boolEnum () ;
             if (GalgasBool::boolTrue == test_3) {
               {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_5 = this ;
-              extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_5.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1323)) ;
+              extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_5.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1318)) ;
               }
             }
           }
@@ -6408,11 +5701,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
           GalgasBool test_6 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_6) {
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_7 = this ;
-            test_6 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_7.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1326)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1326)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1326)).boolEnum () ;
+            test_6 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_7.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1321)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1321)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1321)).boolEnum () ;
             if (GalgasBool::boolTrue == test_6) {
               {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_8 = this ;
-              extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_8.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1327)) ;
+              extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_8.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1322)) ;
               }
             }
           }
@@ -6438,11 +5731,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
             GalgasBool test_12 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_12) {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_13 = this ;
-              test_12 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_13.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1334)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1334)).boolEnum () ;
+              test_12 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_13.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1329)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1329)).boolEnum () ;
               if (GalgasBool::boolTrue == test_12) {
                 {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_14 = this ;
-                extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_14.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1335)) ;
+                extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_14.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1330)) ;
                 }
               }
             }
@@ -6453,11 +5746,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
             GalgasBool test_15 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_15) {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_16 = this ;
-              test_15 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_16.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1338)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1338)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1338)).boolEnum () ;
+              test_15 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_16.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1333)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1333)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1333)).boolEnum () ;
               if (GalgasBool::boolTrue == test_15) {
                 {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_17 = this ;
-                extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_17.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1339)) ;
+                extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_17.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1334)) ;
                 }
               }
             }
@@ -6485,22 +5778,22 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
               GalgasBool test_20 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_20) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_21 = this ;
-                test_20 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_21.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1348)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1348)).boolEnum () ;
+                test_20 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_21.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1343)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1343)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_20) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_22 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_22.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1349)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_22.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1344)) ;
                   }
                 }
               }
               GalgasBool test_23 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_23) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_24 = this ;
-                test_23 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_24.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1351)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1351)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1351)).boolEnum () ;
+                test_23 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_24.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1346)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1346)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1346)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_23) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_25 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_25.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1352)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_25.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1347)) ;
                   }
                 }
               }
@@ -6522,22 +5815,22 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
               GalgasBool test_27 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_27) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_28 = this ;
-                test_27 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_28.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1359)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1359)).boolEnum () ;
+                test_27 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_28.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1354)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1354)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_27) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_29 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_29.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1360)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_29.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1355)) ;
                   }
                 }
               }
               GalgasBool test_30 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_30) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_31 = this ;
-                test_30 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_31.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1362)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1362)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1362)).boolEnum () ;
+                test_30 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_31.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1357)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1357)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1357)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_30) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_32 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_32.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1363)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_32.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1358)) ;
                   }
                 }
               }
@@ -6548,22 +5841,22 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
               GalgasBool test_33 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_33) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_34 = this ;
-                test_33 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_34.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1366)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1366)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1366)).boolEnum () ;
+                test_33 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_34.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1361)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1361)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1361)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_33) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_35 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_35.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1367)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_35.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1362)) ;
                   }
                 }
               }
               GalgasBool test_36 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_36) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_37 = this ;
-                test_36 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_37.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1369)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1369)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1369)).boolEnum () ;
+                test_36 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_37.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1364)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1364)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1364)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_36) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_38 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_38.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1370)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_38.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1365)) ;
                   }
                 }
               }
@@ -6574,11 +5867,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
               GalgasBool test_39 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_39) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_40 = this ;
-                test_39 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_40.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1373)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1373)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1373)).boolEnum () ;
+                test_39 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_40.readProperty_mTargetLabelWhenFalse (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1368)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1368)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1368)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_39) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_41 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_41.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1374)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_41.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1369)) ;
                   }
                 }
               }
@@ -6598,11 +5891,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
               GalgasBool test_43 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_43) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_44 = this ;
-                test_43 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_44.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1380)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1380)).boolEnum () ;
+                test_43 = function_pic_31__38__5F_checkBCC (constinArgument_inSymbolTable, temp_44.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1375)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1375)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_43) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_45 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_45.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1382)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_45.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1377)) ;
                   }
                 }
               }
@@ -6613,11 +5906,11 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_terminatorRelativeBranch
               GalgasBool test_46 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_46) {
                 const GGS_ipic_31__38_ConditionalJumpTerminator temp_47 = this ;
-                test_46 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_47.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1385)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1385)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1385)).boolEnum () ;
+                test_46 = function_pic_31__38__5F_checkBRA_5F_RCALL (constinArgument_inSymbolTable, temp_47.readProperty_mTargetLabelWhenTrue (), constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1380)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1380)).operator_not (SOURCE_FILE ("ipic18_terminators.galgas4", 1380)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_46) {
                   {
                   const GGS_ipic_31__38_ConditionalJumpTerminator temp_48 = this ;
-                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_48.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1387)) ;
+                  extensionSetter_insertKey (ioArgument_ioOverflowMap, constinArgument_inBlockLabel, temp_48.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1382)) ;
                   }
                 }
               }
@@ -6787,14 +6080,14 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_generateTerminatorCode (
                                                                                 GGS__5B_code_5D_ & outArgument_outCode,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_trueTargetAddress_53088 ;
+  GGS_u_33__32_ var_trueTargetAddress_52851 ;
   const GGS_ipic_31__38_ConditionalJumpTerminator temp_0 = this ;
-  constinArgument_inSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabelWhenTrue (), var_trueTargetAddress_53088, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1442)) ;
-  GGS_u_33__32_ var_falseTargetAddress_53172 ;
+  constinArgument_inSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabelWhenTrue (), var_trueTargetAddress_52851, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1437)) ;
+  GGS_u_33__32_ var_falseTargetAddress_52935 ;
   const GGS_ipic_31__38_ConditionalJumpTerminator temp_1 = this ;
-  constinArgument_inSymbolTable.method_searchKey (temp_1.readProperty_mTargetLabelWhenFalse (), var_falseTargetAddress_53172, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1443)) ;
+  constinArgument_inSymbolTable.method_searchKey (temp_1.readProperty_mTargetLabelWhenFalse (), var_falseTargetAddress_52935, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1438)) ;
   const GGS_ipic_31__38_ConditionalJumpTerminator temp_2 = this ;
-  GGS_lstring var_Zlabel_53198 = GGS_lstring::init_21__21_ (GGS_string ("_Bcc_").add_operation (constinArgument_inAddress.getter_xString (SOURCE_FILE ("ipic18_terminators.galgas4", 1444)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1444)), temp_2.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
+  GGS_lstring var_zlabel_52961 = GGS_lstring::init_21__21_ (GGS_string ("_Bcc_").add_operation (constinArgument_inAddress.getter_xString (SOURCE_FILE ("ipic18_terminators.galgas4", 1439)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1439)), temp_2.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
     const GGS_ipic_31__38_ConditionalJumpTerminator temp_4 = this ;
@@ -6808,25 +6101,25 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_generateTerminatorCode (
         {
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_6 = this ;
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_7 = this ;
-          outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_falseTargetAddress_53172, temp_6.readProperty_mTargetLabelWhenFalse (), temp_7.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1448)) ;
+          outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_falseTargetAddress_52935, temp_6.readProperty_mTargetLabelWhenFalse (), temp_7.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1443)) ;
         }
         break ;
       case GGS_conditionalBranchMode::Enumeration::enum_ipicBRA:
         {
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_8 = this ;
-          outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1450)), var_Zlabel_53198, temp_8.readProperty_mConditionalBranch (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1450)) ;
+          outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1445)), var_zlabel_52961, temp_8.readProperty_mConditionalBranch (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1445)) ;
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_9 = this ;
-          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1451)), var_falseTargetAddress_53172, temp_9.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1451)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1451)) ;
-          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1452)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1452)) ;
+          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1446)), var_falseTargetAddress_52935, temp_9.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1446)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1446)) ;
+          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1447)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1447)) ;
         }
         break ;
       case GGS_conditionalBranchMode::Enumeration::enum_ipicGOTO:
         {
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_10 = this ;
-          outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1454)), var_Zlabel_53198, temp_10.readProperty_mConditionalBranch (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1454)) ;
+          outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1449)), var_zlabel_52961, temp_10.readProperty_mConditionalBranch (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1449)) ;
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_11 = this ;
-          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_53172, temp_11.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1455)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1455)) ;
-          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1456)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1456)) ;
+          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_52935, temp_11.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1450)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1450)) ;
+          outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1451)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1451)) ;
         }
         break ;
       }
@@ -6846,25 +6139,25 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_generateTerminatorCode (
           {
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_15 = this ;
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_16 = this ;
-            outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_53088, temp_15.readProperty_mTargetLabelWhenTrue (), temp_16.readProperty_mConditionalBranch (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1461)) ;
+            outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_52851, temp_15.readProperty_mTargetLabelWhenTrue (), temp_16.readProperty_mConditionalBranch (), GGS_bool (false), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1456)) ;
           }
           break ;
         case GGS_conditionalBranchMode::Enumeration::enum_ipicBRA:
           {
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_17 = this ;
-            outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1463)), var_Zlabel_53198, temp_17.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1463)) ;
+            outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1458)), var_zlabel_52961, temp_17.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1458)) ;
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_18 = this ;
-            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1464)), var_trueTargetAddress_53088, temp_18.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1464)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1464)) ;
-            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1465)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1465)) ;
+            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1459)), var_trueTargetAddress_52851, temp_18.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1459)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1459)) ;
+            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1460)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1460)) ;
           }
           break ;
         case GGS_conditionalBranchMode::Enumeration::enum_ipicGOTO:
           {
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_19 = this ;
-            outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1467)), var_Zlabel_53198, temp_19.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1467)) ;
+            outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1462)), var_zlabel_52961, temp_19.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1462)) ;
             const GGS_ipic_31__38_ConditionalJumpTerminator temp_20 = this ;
-            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_53088, temp_20.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1468)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1468)) ;
-            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1469)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1469)) ;
+            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_52851, temp_20.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1463)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1463)) ;
+            outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1464)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1464)) ;
           }
           break ;
         }
@@ -6886,18 +6179,18 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_generateTerminatorCode (
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_23 = this ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_24 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_falseTargetAddress_53172, temp_23.readProperty_mTargetLabelWhenFalse (), temp_24.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1476)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_falseTargetAddress_52935, temp_23.readProperty_mTargetLabelWhenFalse (), temp_24.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1471)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_25 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1477)), var_trueTargetAddress_53088, temp_25.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1477)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1477)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1472)), var_trueTargetAddress_52851, temp_25.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1472)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1472)) ;
             }
             break ;
           case GGS_conditionalBranchMode::Enumeration::enum_ipicGOTO:
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_26 = this ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_27 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_falseTargetAddress_53172, temp_26.readProperty_mTargetLabelWhenFalse (), temp_27.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1479)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_falseTargetAddress_52935, temp_26.readProperty_mTargetLabelWhenFalse (), temp_27.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1474)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_28 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_53088, temp_28.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1480)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1480)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_52851, temp_28.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1475)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1475)) ;
             }
             break ;
           }
@@ -6913,31 +6206,31 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_generateTerminatorCode (
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_30 = this ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_31 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_53088, temp_30.readProperty_mTargetLabelWhenTrue (), temp_31.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1485)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_52851, temp_30.readProperty_mTargetLabelWhenTrue (), temp_31.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1480)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_32 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1486)), var_falseTargetAddress_53172, temp_32.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1486)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1486)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1481)), var_falseTargetAddress_52935, temp_32.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1481)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1481)) ;
             }
             break ;
           case GGS_conditionalBranchMode::Enumeration::enum_ipicBRA:
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_33 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1488)), var_Zlabel_53198, temp_33.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1488)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1483)), var_zlabel_52961, temp_33.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1483)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_34 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1489)), var_falseTargetAddress_53172, temp_34.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1489)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1489)) ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1490)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1490)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1484)), var_falseTargetAddress_52935, temp_34.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1484)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1484)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1485)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1485)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_35 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_53088, temp_35.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1491)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1491)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_52851, temp_35.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1486)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1486)) ;
             }
             break ;
           case GGS_conditionalBranchMode::Enumeration::enum_ipicGOTO:
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_36 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1493)), var_Zlabel_53198, temp_36.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1493)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1488)), var_zlabel_52961, temp_36.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1488)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_37 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1494)), var_falseTargetAddress_53172, temp_37.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1494)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1494)) ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1495)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1495)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1489)), var_falseTargetAddress_52935, temp_37.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1489)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1489)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1490)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1490)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_38 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_53088, temp_38.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1496)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1496)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_52851, temp_38.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1491)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1491)) ;
             }
             break ;
           }
@@ -6953,31 +6246,31 @@ void cPtr_ipic_31__38_ConditionalJumpTerminator::method_generateTerminatorCode (
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_40 = this ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_41 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_53088, temp_40.readProperty_mTargetLabelWhenTrue (), temp_41.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1501)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, var_trueTargetAddress_52851, temp_40.readProperty_mTargetLabelWhenTrue (), temp_41.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1496)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_42 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_53172, temp_42.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1502)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1502)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_52935, temp_42.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1497)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1497)) ;
             }
             break ;
           case GGS_conditionalBranchMode::Enumeration::enum_ipicBRA:
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_43 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1504)), var_Zlabel_53198, temp_43.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1504)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1499)), var_zlabel_52961, temp_43.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1499)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_44 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_53172, temp_44.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1505)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1505)) ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1506)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1506)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_52935, temp_44.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1500)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1500)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1501)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1501)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_45 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1507)), var_trueTargetAddress_53088, temp_45.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1507)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1507)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_BRA_5F_instruction_5F_code (constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1502)), var_trueTargetAddress_52851, temp_45.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1502)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1502)) ;
             }
             break ;
           case GGS_conditionalBranchMode::Enumeration::enum_ipicGOTO:
             {
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_46 = this ;
-              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1509)), var_Zlabel_53198, temp_46.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1509)) ;
+              outArgument_outCode = function_pic_31__38__5F_Bcc_5F_instruction_5F_code (constinArgument_inAddress, constinArgument_inAddress.add_operation (GGS_u_33__32_ (uint32_t (6U)), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1504)), var_zlabel_52961, temp_46.readProperty_mConditionalBranch (), GGS_bool (true), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1504)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_47 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_53172, temp_47.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1510)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1510)) ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_Zlabel_53198, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1511)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1511)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_falseTargetAddress_52935, temp_47.readProperty_mTargetLabelWhenFalse (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1505)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1505)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_definition_5F_label (var_zlabel_52961, inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1506)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1506)) ;
               const GGS_ipic_31__38_ConditionalJumpTerminator temp_48 = this ;
-              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_53088, temp_48.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1512)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1512)) ;
+              outArgument_outCode.plusAssignOperation(function_pic_31__38__5F_GOTO_5F_instruction_5F_code (var_trueTargetAddress_52851, temp_48.readProperty_mTargetLabelWhenTrue (), inCompiler COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1507)), inCompiler  COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1507)) ;
             }
             break ;
           }
@@ -7006,18 +6299,18 @@ GGS_bool cPtr_ipic_31__38_ConditionalJumpTerminator::getter_isEqualToTerminator 
         if (nullptr != dynamic_cast <const cPtr_ipic_31__38_ConditionalJumpTerminator *> (constinArgument_inTerminator.ptr ())) {
           temp_1 = (cPtr_ipic_31__38_ConditionalJumpTerminator *) constinArgument_inTerminator.ptr () ;
         }else{
-          inCompiler->castError ("ipic_31__38_ConditionalJumpTerminator", constinArgument_inTerminator.ptr ()->classDescriptor () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1525)) ;
+          inCompiler->castError ("@ipic_31__38_ConditionalJumpTerminator", constinArgument_inTerminator.ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_terminators.galgas4", 1520)) ;
         }
       }
-      GGS_ipic_31__38_ConditionalJumpTerminator var_t_58399 = temp_1 ;
+      GGS_ipic_31__38_ConditionalJumpTerminator var_t_58162 = temp_1 ;
       const GGS_ipic_31__38_ConditionalJumpTerminator temp_2 = this ;
-      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mConditionalBranch ().objectCompare (var_t_58399.readProperty_mConditionalBranch ())) ;
+      result = GGS_bool (ComparisonKind::equal, temp_2.readProperty_mConditionalBranch ().objectCompare (var_t_58162.readProperty_mConditionalBranch ())) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_4 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_4.readProperty_mTargetLabelWhenTrue ().readProperty_string ().objectCompare (var_t_58399.readProperty_mTargetLabelWhenTrue ().readProperty_string ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_4.readProperty_mTargetLabelWhenTrue ().readProperty_string ().objectCompare (var_t_58162.readProperty_mTargetLabelWhenTrue ().readProperty_string ())) ;
         }
       }
       GalgasBool test_5 = GalgasBool::boolTrue ;
@@ -7025,7 +6318,7 @@ GGS_bool cPtr_ipic_31__38_ConditionalJumpTerminator::getter_isEqualToTerminator 
         test_5 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_6 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mBranchModeOnTrueLabel ().objectCompare (var_t_58399.readProperty_mBranchModeOnTrueLabel ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_6.readProperty_mBranchModeOnTrueLabel ().objectCompare (var_t_58162.readProperty_mBranchModeOnTrueLabel ())) ;
         }
       }
       GalgasBool test_7 = GalgasBool::boolTrue ;
@@ -7033,7 +6326,7 @@ GGS_bool cPtr_ipic_31__38_ConditionalJumpTerminator::getter_isEqualToTerminator 
         test_7 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_8 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_8.readProperty_mTargetLabelWhenFalse ().readProperty_string ().objectCompare (var_t_58399.readProperty_mTargetLabelWhenFalse ().readProperty_string ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_8.readProperty_mTargetLabelWhenFalse ().readProperty_string ().objectCompare (var_t_58162.readProperty_mTargetLabelWhenFalse ().readProperty_string ())) ;
         }
       }
       GalgasBool test_9 = GalgasBool::boolTrue ;
@@ -7041,7 +6334,7 @@ GGS_bool cPtr_ipic_31__38_ConditionalJumpTerminator::getter_isEqualToTerminator 
         test_9 = result.boolEnum () ;
         if (GalgasBool::boolTrue == test_9) {
           const GGS_ipic_31__38_ConditionalJumpTerminator temp_10 = this ;
-          result = GGS_bool (ComparisonKind::equal, temp_10.readProperty_mBranchModeOnFalseLabel ().objectCompare (var_t_58399.readProperty_mBranchModeOnFalseLabel ())) ;
+          result = GGS_bool (ComparisonKind::equal, temp_10.readProperty_mBranchModeOnFalseLabel ().objectCompare (var_t_58162.readProperty_mBranchModeOnFalseLabel ())) ;
         }
       }
     }
@@ -7072,7 +6365,7 @@ void cPtr_pic_31__38_Instruction_5F_switch::method_analyze (const GGS_u_33__32_ 
                                                             GGS_stringset & ioArgument_ioUsedRegisters,
                                                             Compiler * inCompiler
                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_caseConstantMap var_caseConstantMap_2244 = GGS_caseConstantMap::init (inCompiler COMMA_HERE) ;
+  GGS_caseConstantMap var_caseConstantMap_2244 = GGS_caseConstantMap::init (HERE) ;
   const GGS_pic_31__38_Instruction_5F_switch temp_0 = this ;
   GGS_lstring var_exitLabel_2300 = GGS_lstring::init_21__21_ (GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 57)), inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 57)), temp_0.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
   ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 58)) ;
@@ -7140,7 +6433,7 @@ void cPtr_pic_31__38_Instruction_5F_switch::method_analyze (const GGS_u_33__32_ 
       var_finalBankSettingDefined_2653 = GGS_bool (true) ;
       var_finalBankSetting_2610 = var_branchFinalBank_3455 ;
     }
-    ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (inCompiler COMMA_HERE) ;
+    ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (HERE) ;
     ioArgument_ioBlockLabel = var_conditionFalseLabel_3369 ;
     enumerator_2711.gotoNextObject () ;
   }
@@ -7158,7 +6451,7 @@ void cPtr_pic_31__38_Instruction_5F_switch::method_analyze (const GGS_u_33__32_ 
       ioArgument_ioGeneratedBlockList.plusPlusAssignOperation (GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 159)), ioArgument_ioBlockLabel, ioArgument_ioGeneratedInstructionList, GGS_ipic_31__38_JumpTerminator::init_21__21__21_ (temp_14.readProperty_mInstructionLocation (), var_exitLabel_2300, GGS_jumpInstructionKind::class_func_ipicRelative (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 162)), inCompiler COMMA_HERE), GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 163)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 158)) ;
     }
   }
-  ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (inCompiler COMMA_HERE) ;
+  ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (HERE) ;
   GalgasBool test_15 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_15) {
     test_15 = GGS_bool (ComparisonKind::notEqual, var_finalBankSetting_2610.objectCompare (var_branchFinalBank_5003)).boolEnum () ;
@@ -7241,14 +6534,14 @@ void cPtr_pic_31__38_SimpleConstantCaseItem::method_analyzeCaseItem (const GGS_r
     }
   }
   const GGS_pic_31__38_SimpleConstantCaseItem temp_9 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_9.readProperty_mCaseExpressionLocation (), GGS_literal_5F_instruction_5F_opcode::class_func_ADDLW (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 221)), ioArgument_ioLastComparisonValue.subtract_operation (var_result_7279, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 222)).operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 222)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 222)), inCompiler COMMA_HERE), GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 224)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 218)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_9.readProperty_mCaseExpressionLocation (), GGS_literal_5F_instruction_5F_opcode::class_func_addlw (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 221)), ioArgument_ioLastComparisonValue.subtract_operation (var_result_7279, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 222)).operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 222)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 222)), inCompiler COMMA_HERE), GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 224)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 218)) ;
   ioArgument_ioLastComparisonValue = var_result_7279 ;
   const GGS_pic_31__38_SimpleConstantCaseItem temp_10 = this ;
   GGS_lstring var_conditionFalseLabel_8225 = GGS_lstring::init_21__21_ (GGS_string (".L.value.rejected.").add_operation (constinArgument_inIndexForLabels, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 230)), temp_10.readProperty_mCaseExpressionLocation (), inCompiler COMMA_HERE) ;
   const GGS_pic_31__38_SimpleConstantCaseItem temp_11 = this ;
   GGS_ipic_31__38_AbstractBlockTerminator var_t_8418 = GGS_ipic_31__38_ConditionalJumpTerminator::init_21__21__21__21__21__21_ (temp_11.readProperty_mCaseExpressionLocation (), GGS_conditional_5F_branch::class_func_bz (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 234)), constinArgument_inConditionTrueLabel, GGS_conditionalBranchMode::class_func_native (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 236)), var_conditionFalseLabel_8225, GGS_conditionalBranchMode::class_func_native (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 238)), inCompiler COMMA_HERE) ;
   ioArgument_ioGeneratedBlockList.plusPlusAssignOperation (GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 242)), ioArgument_ioBlockLabel, ioArgument_ioGeneratedInstructionList, var_t_8418, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 246)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 241)) ;
-  ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (inCompiler COMMA_HERE) ;
+  ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (HERE) ;
   ioArgument_ioBlockLabel = var_conditionFalseLabel_8225 ;
 }
 
@@ -7349,22 +6642,22 @@ void cPtr_pic_31__38_IntervalCaseItem::method_analyzeCaseItem (const GGS_registe
       const GGS_pic_31__38_IntervalCaseItem temp_22 = this ;
       GGS_lstring var_intervalRejectedLabel_11137 = GGS_lstring::init_21__21_ (GGS_string (".L.interval.rejected.").add_operation (constinArgument_inIndexForLabels, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 300)), temp_22.readProperty_mCaseExpressionLocation (), inCompiler COMMA_HERE) ;
       const GGS_pic_31__38_IntervalCaseItem temp_23 = this ;
-      GGS_ipic_31__38_SequentialInstruction var_secondTestInstruction_11316 = GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_23.readProperty_mCaseExpressionLocation (), GGS_literal_5F_instruction_5F_opcode::class_func_ADDLW (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 304)), var_maxBound_9614.subtract_operation (var_minBound_9515, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 305)).add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 305)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 305)), inCompiler COMMA_HERE) ;
+      GGS_ipic_31__38_SequentialInstruction var_secondTestInstruction_11316 = GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_23.readProperty_mCaseExpressionLocation (), GGS_literal_5F_instruction_5F_opcode::class_func_addlw (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 304)), var_maxBound_9614.subtract_operation (var_minBound_9515, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 305)).add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 305)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 305)), inCompiler COMMA_HERE) ;
       const GGS_pic_31__38_IntervalCaseItem temp_24 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_24.readProperty_mCaseExpressionLocation (), GGS_literal_5F_instruction_5F_opcode::class_func_ADDLW (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 310)), ioArgument_ioLastComparisonValue.add_operation (GGS_s_36__34_ (int64_t (255LL)), inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)).subtract_operation (var_maxBound_9614, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)).operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)), inCompiler COMMA_HERE), GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 313)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 308)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (GGS_ipic_31__38__5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_24.readProperty_mCaseExpressionLocation (), GGS_literal_5F_instruction_5F_opcode::class_func_addlw (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 310)), ioArgument_ioLastComparisonValue.add_operation (GGS_s_36__34_ (int64_t (255LL)), inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)).subtract_operation (var_maxBound_9614, inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)).operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 311)), inCompiler COMMA_HERE), GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 313)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 308)) ;
       const GGS_pic_31__38_IntervalCaseItem temp_25 = this ;
       GGS_ipic_31__38_AbstractBlockTerminator var_t_11855 = GGS_ipic_31__38_ConditionalJumpTerminator::init_21__21__21__21__21__21_ (temp_25.readProperty_mCaseExpressionLocation (), GGS_conditional_5F_branch::class_func_bnc (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 319)), var_firstConditionAcceptedLabel_10897, GGS_conditionalBranchMode::class_func_native (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 321)), var_firstConditionRejectedLabel_11017, GGS_conditionalBranchMode::class_func_native (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 323)), inCompiler COMMA_HERE) ;
       ioArgument_ioGeneratedBlockList.plusPlusAssignOperation (GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 327)), ioArgument_ioBlockLabel, ioArgument_ioGeneratedInstructionList, var_t_11855, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 331)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 326)) ;
-      GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ temp_26 = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 338)) ;
+      GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ temp_26 = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 338)) ;
       temp_26.plusPlusAssignOperation (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (var_secondTestInstruction_11316, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 338)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 338)) ;
       const GGS_pic_31__38_IntervalCaseItem temp_27 = this ;
       ioArgument_ioGeneratedBlockList.plusPlusAssignOperation (GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 336)), var_firstConditionRejectedLabel_11017, temp_26, GGS_ipic_31__38_JumpTerminator::init_21__21__21_ (temp_27.readProperty_mCaseExpressionLocation (), var_intervalRejectedLabel_11137, GGS_jumpInstructionKind::class_func_relative (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 339)), inCompiler COMMA_HERE), GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 340)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 335)) ;
       const GGS_pic_31__38_IntervalCaseItem temp_28 = this ;
       GGS_ipic_31__38_AbstractBlockTerminator var_t_32__12638 = GGS_ipic_31__38_ConditionalJumpTerminator::init_21__21__21__21__21__21_ (temp_28.readProperty_mCaseExpressionLocation (), GGS_conditional_5F_branch::class_func_bc (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 346)), constinArgument_inConditionTrueLabel, GGS_conditionalBranchMode::class_func_native (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 348)), var_intervalRejectedLabel_11137, GGS_conditionalBranchMode::class_func_native (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 350)), inCompiler COMMA_HERE) ;
-      GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ temp_29 = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 356)) ;
+      GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ temp_29 = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 356)) ;
       temp_29.plusPlusAssignOperation (GGS_ipic_31__38_SequentialInstructionWithMinMax::init_21__21__21_ (var_secondTestInstruction_11316, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 356)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 356)) ;
       ioArgument_ioGeneratedBlockList.plusPlusAssignOperation (GGS_ipic_31__38_Block::init_21__21__21__21__21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 354)), var_firstConditionAcceptedLabel_10897, temp_29, var_t_32__12638, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18-switch-instruction.galgas4", 358)), GGS_u_33__32_ (uint32_t (0U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18-switch-instruction.galgas4", 353)) ;
-      ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (inCompiler COMMA_HERE) ;
+      ioArgument_ioGeneratedInstructionList = GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_::init (HERE) ;
       ioArgument_ioBlockLabel = var_intervalRejectedLabel_11137 ;
       ioArgument_ioLastComparisonValue = var_minBound_9515 ;
     }
@@ -7438,7 +6731,7 @@ GGS_bool function_pic_31__38__5F_checkBCC (const GGS_symbolTableForRelativesReso
   GGS_bool result ; // Returned variable
   GGS_u_33__32_ var_targetAddress_20103 ;
   constinArgument_inSymbolTable.method_searchKey (constinArgument_inTargetLabel, var_targetAddress_20103, inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 527)) ;
-  GGS_s_33__32_ var_displacement_20129 = var_targetAddress_20103.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)).subtract_operation (constinArgument_inCurrentAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)).right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)) ;
+  GGS_s_33__32_ var_displacement_20129 = var_targetAddress_20103.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)).subtract_operation (constinArgument_inCurrentAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)).right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 528)) ;
   result = GGS_bool (ComparisonKind::lowerOrEqual, var_displacement_20129.objectCompare (GGS_s_33__32_ (int32_t (127L)))).operator_and (GGS_bool (ComparisonKind::greaterOrEqual, var_displacement_20129.objectCompare (GGS_s_33__32_ (int32_t (-128L)))) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 529)) ;
 //---
   return result ;
@@ -7457,7 +6750,7 @@ GGS_bool function_pic_31__38__5F_checkBRA_5F_RCALL (const GGS_symbolTableForRela
   GGS_bool result ; // Returned variable
   GGS_u_33__32_ var_targetAddress_20608 ;
   constinArgument_inSymbolTable.method_searchKey (constinArgument_inTargetLabel, var_targetAddress_20608, inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 540)) ;
-  GGS_s_33__32_ var_displacement_20634 = var_targetAddress_20608.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)).subtract_operation (constinArgument_inCurrentAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)).right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)) ;
+  GGS_s_33__32_ var_displacement_20634 = var_targetAddress_20608.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)).subtract_operation (constinArgument_inCurrentAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)).right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 541)) ;
   result = GGS_bool (ComparisonKind::lowerOrEqual, var_displacement_20634.objectCompare (GGS_s_33__32_ (int32_t (1023L)))).operator_and (GGS_bool (ComparisonKind::greaterOrEqual, var_displacement_20634.objectCompare (GGS_s_33__32_ (int32_t (-1024L)))) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 542)) ;
 //---
   return result ;
@@ -7476,7 +6769,7 @@ GGS_s_33__32_ function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (const GGS_sy
   GGS_s_33__32_ result ; // Returned variable
   GGS_u_33__32_ var_targetAddress_21081 ;
   constinArgument_inSymbolTable.method_searchKey (constinArgument_inTargetLabel, var_targetAddress_21081, inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 552)) ;
-  result = var_targetAddress_21081.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)).subtract_operation (constinArgument_inCurrentAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)).right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)) ;
+  result = var_targetAddress_21081.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)).subtract_operation (constinArgument_inCurrentAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)).right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 553)) ;
 //---
   return result ;
 }
@@ -7494,7 +6787,7 @@ GGS__5B_code_5D_ function_pic_31__38__5F_Bcc_5F_instruction_5F_code (const GGS_u
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_code_5D_ result ; // Returned variable
-  GGS_s_33__32_ var_displacement_21638 = constinArgument_inTargetAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)).subtract_operation (constinArgument_inConditionalBranchInstructionAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)).right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)) ;
+  GGS_s_33__32_ var_displacement_21638 = constinArgument_inTargetAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)).subtract_operation (constinArgument_inConditionalBranchInstructionAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)).right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 569)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     test_0 = GGS_bool (ComparisonKind::greaterThan, var_displacement_21638.objectCompare (GGS_s_33__32_ (int32_t (127L)))).operator_or (GGS_bool (ComparisonKind::lowerThan, var_displacement_21638.objectCompare (GGS_s_33__32_ (int32_t (-128L)))) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 570)).boolEnum () ;
@@ -7611,8 +6904,8 @@ GGS__5B_code_5D_ function_pic_31__38__5F_Bcc_5F_instruction_5F_code (const GGS_u
     }
     break ;
   }
-  GGS__5B_code_5D_ temp_3 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 605)) ;
-  GGS__5B_u_33__32__5D_ temp_4 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 604)) ;
+  GGS__5B_code_5D_ temp_3 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 605)) ;
+  GGS__5B_u_33__32__5D_ temp_4 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 604)) ;
   temp_4.plusPlusAssignOperation (var_baseCode_22558.operator_or (var_displacement_21638.operator_and (GGS_s_33__32_ (int32_t (255L)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 604)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 604)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 604))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 604)) ;
   temp_3.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    ").add_operation (var_mnemonic_22581, inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 603)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 603)).add_operation (constinArgument_inTargetLabel.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 603)), temp_4, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 605)) ;
   result = temp_3 ;
@@ -7631,7 +6924,7 @@ GGS__5B_code_5D_ function_pic_31__38__5F_RCALL_5F_instruction_5F_code (const GGS
                                                                        Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_code_5D_ result ; // Returned variable
-  GGS_s_33__32_ var_displacement_23407 = constinArgument_inTargetAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)).subtract_operation (constinArgument_inRCALLinstructionAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)).right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)) ;
+  GGS_s_33__32_ var_displacement_23407 = constinArgument_inTargetAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)).subtract_operation (constinArgument_inRCALLinstructionAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)).right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 615)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     test_0 = GGS_bool (ComparisonKind::greaterThan, var_displacement_23407.objectCompare (GGS_s_33__32_ (int32_t (1023L)))).operator_or (GGS_bool (ComparisonKind::lowerThan, var_displacement_23407.objectCompare (GGS_s_33__32_ (int32_t (-1024L)))) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 616)).boolEnum () ;
@@ -7640,8 +6933,8 @@ GGS__5B_code_5D_ function_pic_31__38__5F_RCALL_5F_instruction_5F_code (const GGS
       inCompiler->emitSemanticError (constinArgument_inTargetLabel.readProperty_location (), GGS_string ("** INTERNAL ERROR ** displacement too large (").add_operation (var_displacement_23407.getter_string (SOURCE_FILE ("ipic18_block_representation.galgas4", 617)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 617)).add_operation (GGS_string (") for RCALL instruction to '"), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 617)).add_operation (constinArgument_inTargetLabel.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 618)).add_operation (GGS_string ("' (should be between -1024 and 1023)"), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 618)), fixItArray1  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 617)) ;
     }
   }
-  GGS__5B_code_5D_ temp_2 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 623)) ;
-  GGS__5B_u_33__32__5D_ temp_3 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 622)) ;
+  GGS__5B_code_5D_ temp_2 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 623)) ;
+  GGS__5B_u_33__32__5D_ temp_3 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 622)) ;
   temp_3.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (55296U)).operator_or (var_displacement_23407.operator_and (GGS_s_33__32_ (int32_t (2047L)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 622)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 622)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 622))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 622)) ;
   temp_2.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    RCALL ").add_operation (constinArgument_inTargetLabel.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 621)), temp_3, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 623)) ;
   result = temp_2 ;
@@ -7660,7 +6953,7 @@ GGS__5B_code_5D_ function_pic_31__38__5F_BRA_5F_instruction_5F_code (const GGS_u
                                                                      Compiler * inCompiler
                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_code_5D_ result ; // Returned variable
-  GGS_s_33__32_ var_displacement_24101 = constinArgument_inTargetAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)).subtract_operation (constinArgument_inRCALLinstructionAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)).right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)) ;
+  GGS_s_33__32_ var_displacement_24101 = constinArgument_inTargetAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)).subtract_operation (GGS_s_33__32_ (int32_t (2L)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)).subtract_operation (constinArgument_inRCALLinstructionAddress.getter_s_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)).right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 633)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     test_0 = GGS_bool (ComparisonKind::greaterThan, var_displacement_24101.objectCompare (GGS_s_33__32_ (int32_t (1023L)))).operator_or (GGS_bool (ComparisonKind::lowerThan, var_displacement_24101.objectCompare (GGS_s_33__32_ (int32_t (-1024L)))) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 634)).boolEnum () ;
@@ -7669,8 +6962,8 @@ GGS__5B_code_5D_ function_pic_31__38__5F_BRA_5F_instruction_5F_code (const GGS_u
       inCompiler->emitSemanticError (constinArgument_inTargetLabel.readProperty_location (), GGS_string ("** INTERNAL ERROR ** displacement too large (").add_operation (var_displacement_24101.getter_string (SOURCE_FILE ("ipic18_block_representation.galgas4", 635)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 635)).add_operation (GGS_string (") for BRA instruction to '"), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 635)).add_operation (constinArgument_inTargetLabel.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 636)).add_operation (GGS_string ("' (should be between -1024 and 1023)"), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 636)), fixItArray1  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 635)) ;
     }
   }
-  GGS__5B_code_5D_ temp_2 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 641)) ;
-  GGS__5B_u_33__32__5D_ temp_3 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 640)) ;
+  GGS__5B_code_5D_ temp_2 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 641)) ;
+  GGS__5B_u_33__32__5D_ temp_3 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 640)) ;
   temp_3.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (53248U)).operator_or (var_displacement_24101.operator_and (GGS_s_33__32_ (int32_t (2047L)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 640)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 640)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 640))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 640)) ;
   temp_2.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    BRA ").add_operation (constinArgument_inTargetLabel.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 639)), temp_3, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 641)) ;
   result = temp_2 ;
@@ -7688,10 +6981,10 @@ GGS__5B_code_5D_ function_pic_31__38__5F_CALL_5F_instruction_5F_code (const GGS_
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_code_5D_ result ; // Returned variable
-  GGS__5B_u_33__32__5D_ var_binaryCode_24755 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_HERE) ;
-  var_binaryCode_24755.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (60416U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651)).operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651)) ;
-  var_binaryCode_24755.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (61440U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint ("9", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 652)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 652)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 652))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 652)) ;
-  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 653)) ;
+  GGS__5B_u_33__32__5D_ var_binaryCode_24755 = GGS__5B_u_33__32__5D_::init (HERE) ;
+  var_binaryCode_24755.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (60416U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651)).operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 651)) ;
+  var_binaryCode_24755.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (61440U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint::bigintFromU64 (9UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 652)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 652))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 652)) ;
+  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 653)) ;
   temp_0.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    CALL ").add_operation (constinArgument_inTargetLabel.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 653)), var_binaryCode_24755, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 653)) ;
   result = temp_0 ;
 //---
@@ -7708,10 +7001,10 @@ GGS__5B_code_5D_ function_pic_31__38__5F_GOTO_5F_instruction_5F_code (const GGS_
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_code_5D_ result ; // Returned variable
-  GGS__5B_u_33__32__5D_ var_binaryCode_25163 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_HERE) ;
-  var_binaryCode_25163.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (61184U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663)).operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663)) ;
-  var_binaryCode_25163.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (61440U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint ("9", inCompiler  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 664)), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 664)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 664))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 664)) ;
-  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 665)) ;
+  GGS__5B_u_33__32__5D_ var_binaryCode_25163 = GGS__5B_u_33__32__5D_::init (HERE) ;
+  var_binaryCode_25163.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (61184U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663)).operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 663)) ;
+  var_binaryCode_25163.plusPlusAssignOperation (GGS_u_33__32_ (uint32_t (61440U)).operator_or (constinArgument_inTargetAddress.right_shift_operation (GGS_bigint::bigintFromU64 (9UL), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 664)) COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 664))  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 664)) ;
+  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 665)) ;
   temp_0.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    GOTO ").add_operation (constinArgument_inTargetLabel.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 665)), var_binaryCode_25163, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 665)) ;
   result = temp_0 ;
 //---
@@ -7727,8 +7020,8 @@ GGS__5B_code_5D_ function_pic_31__38__5F_definition_5F_label (const GGS_lstring 
                                                               Compiler * inCompiler
                                                               COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_code_5D_ result ; // Returned variable
-  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 671)) ;
-  GGS__5B_u_33__32__5D_ temp_1 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 671)) ;
+  GGS__5B_code_5D_ temp_0 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 671)) ;
+  GGS__5B_u_33__32__5D_ temp_1 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_block_representation.galgas4", 671)) ;
   temp_0.plusPlusAssignOperation (GGS_code::init_21__21_ (constinArgument_inTargetLabel.readProperty_string ().add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 671)), temp_1, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_block_representation.galgas4", 671)) ;
   result = temp_0 ;
 //---
@@ -8204,7 +7497,7 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
   {
   routine_print_3F_ (GGS_string ("Block ordering optimization... "), inCompiler  COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 359)) ;
   }
-  GGS_symbolTableForBlockOptimization var_symbolTable_12456 = GGS_symbolTableForBlockOptimization::init (inCompiler COMMA_HERE) ;
+  GGS_symbolTableForBlockOptimization var_symbolTable_12456 = GGS_symbolTableForBlockOptimization::init (HERE) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_12516 (ioArgument_ioBlockList) ;
   GGS_u_33__32_ index_12507 (uint32_t (0)) ;
   while (enumerator_12516.hasCurrentObject ()) {
@@ -8214,7 +7507,7 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
     enumerator_12516.gotoNextObject () ;
     index_12507.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 362)) ;
   }
-  GGS_blockInvocationGraph var_g_12612 = GGS_blockInvocationGraph::init (inCompiler COMMA_HERE) ;
+  GGS_blockInvocationGraph var_g_12612 = GGS_blockInvocationGraph::init (HERE) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_12653 (ioArgument_ioBlockList) ;
   while (enumerator_12653.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
@@ -8232,12 +7525,12 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
   GGS__5B_lstring_5D_ var_nodeList_12898 ;
   GGS__5B_string_5D_ joker_12889 ; // Joker input parameter
   var_g_12612.method_nodesWithNoPredecessor (joker_12889, var_nodeList_12898 COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 374)) ;
-  GGS__5B_string_5D_ var_newOrderedLabelList_12914 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
-  GGS_stringset var_visitedNodeSet_12955 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  GGS__5B_cluster_5D_ var_clusterList_12992 = GGS__5B_cluster_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_string_5D_ var_newOrderedLabelList_12914 = GGS__5B_string_5D_::init (HERE) ;
+  GGS_stringset var_visitedNodeSet_12955 = GGS_stringset::init (HERE) ;
+  GGS__5B_cluster_5D_ var_clusterList_12992 = GGS__5B_cluster_5D_::init (HERE) ;
   UpEnumerator__5B_lstring_5D_ enumerator_13034 (var_nodeList_12898) ;
   while (enumerator_13034.hasCurrentObject ()) {
-    GGS__5B_lstring_5D_ temp_1 = GGS__5B_lstring_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 380)) ;
+    GGS__5B_lstring_5D_ temp_1 = GGS__5B_lstring_5D_::init (SOURCE_FILE ("ipic18_block_ordering.galgas4", 380)) ;
     temp_1.plusPlusAssignOperation (enumerator_13034.current (HERE)  COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 380)) ;
     GGS_blockInvocationGraph var_gg_13076 = var_g_12612.getter_subgraphFromNodes (temp_1, var_visitedNodeSet_12955, inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 379)) ;
     UpEnumerator__5B_string_5D_ enumerator_13160 (var_gg_13076.getter_keyList (SOURCE_FILE ("ipic18_block_ordering.galgas4", 383))) ;
@@ -8254,7 +7547,7 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
     GGS__5B_lstring_5D_ joker_13333_1 ; // Joker input parameter
     var_gg_13076.getter_reversedGraph (SOURCE_FILE ("ipic18_block_ordering.galgas4", 387)).method_depthFirstTopologicalSort (var_partialOrderedLabelList_13302, joker_13333_3, joker_13333_2, joker_13333_1, inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 387)) ;
     var_newOrderedLabelList_12914.plusAssignOperation(var_partialOrderedLabelList_13302, inCompiler  COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 391)) ;
-    GGS__5B_ipic_31__38_Block_5D_ var_cluster_13402 = GGS__5B_ipic_31__38_Block_5D_::init (inCompiler COMMA_HERE) ;
+    GGS__5B_ipic_31__38_Block_5D_ var_cluster_13402 = GGS__5B_ipic_31__38_Block_5D_::init (HERE) ;
     UpEnumerator__5B_string_5D_ enumerator_13451 (var_partialOrderedLabelList_13302) ;
     while (enumerator_13451.hasCurrentObject ()) {
       GGS_u_33__32_ var_blockIndex_13536 ;
@@ -8272,7 +7565,7 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
     if (GalgasBool::boolTrue == test_2) {
       test_2 = GGS_bool (ComparisonKind::equal, enumerator_13755.current (HERE).readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_block_ordering.galgas4", 402)))).operator_and (var_visitedNodeSet_12955.getter_contains (enumerator_13755.current (HERE).readProperty_mLabel ().readProperty_string () COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 403)).operator_not (SOURCE_FILE ("ipic18_block_ordering.galgas4", 403)) COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 402)).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
-        GGS__5B_lstring_5D_ temp_3 = GGS__5B_lstring_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 405)) ;
+        GGS__5B_lstring_5D_ temp_3 = GGS__5B_lstring_5D_::init (SOURCE_FILE ("ipic18_block_ordering.galgas4", 405)) ;
         temp_3.plusPlusAssignOperation (enumerator_13755.current (HERE).readProperty_mLabel ()  COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 405)) ;
         GGS_blockInvocationGraph var_gg_13918 = var_g_12612.getter_subgraphFromNodes (temp_3, var_visitedNodeSet_12955, inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 404)) ;
         UpEnumerator__5B_string_5D_ enumerator_14014 (var_gg_13918.getter_keyList (SOURCE_FILE ("ipic18_block_ordering.galgas4", 408))) ;
@@ -8292,7 +7585,7 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
         GGS__5B_lstring_5D_ joker_14246_1 ; // Joker input parameter
         var_gg_13918.getter_reversedGraph (SOURCE_FILE ("ipic18_block_ordering.galgas4", 413)).method_depthFirstTopologicalSort (var_partialOrderedLabelList_14213, joker_14246_3, joker_14246_2, joker_14246_1, inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 413)) ;
         var_newOrderedLabelList_12914.plusAssignOperation(var_partialOrderedLabelList_14213, inCompiler  COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 417)) ;
-        GGS__5B_ipic_31__38_Block_5D_ var_cluster_14321 = GGS__5B_ipic_31__38_Block_5D_::init (inCompiler COMMA_HERE) ;
+        GGS__5B_ipic_31__38_Block_5D_ var_cluster_14321 = GGS__5B_ipic_31__38_Block_5D_::init (HERE) ;
         UpEnumerator__5B_string_5D_ enumerator_14372 (var_partialOrderedLabelList_14213) ;
         while (enumerator_14372.hasCurrentObject ()) {
           GGS_u_33__32_ var_blockIndex_14459 ;
@@ -8306,7 +7599,7 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
     }
     enumerator_13755.gotoNextObject () ;
   }
-  GGS__5B_ipic_31__38_Block_5D_ var_orderedBlockList_14660 = GGS__5B_ipic_31__38_Block_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_ipic_31__38_Block_5D_ var_orderedBlockList_14660 = GGS__5B_ipic_31__38_Block_5D_::init (HERE) ;
   GGS_bool var_continue_14750 = GGS_bool (true) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_14777 (ioArgument_ioBlockList) ;
   bool bool_4 = var_continue_14750.isValidAndTrue () ;
@@ -8369,7 +7662,7 @@ void routine_buildOrderedGraph_26__3F__26_ (GGS__5B_ipic_31__38_Block_5D_ & ioAr
       var_g_12612.getter_graphviz (SOURCE_FILE ("ipic18_block_ordering.galgas4", 458)).method_writeToFileWhenDifferentContents (constinArgument_inSourceFileName.add_operation (GGS_string (".blockOrderingConstraints.dot"), inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 458)), joker_15796, inCompiler COMMA_SOURCE_FILE ("ipic18_block_ordering.galgas4", 458)) ;
     }
   }
-  GGS_stringset var_newSymbolSet_15841 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_newSymbolSet_15841 = GGS_stringset::init (HERE) ;
   GGS_bool var_ok_15881 = GGS_bool (true) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_15903 (var_orderedBlockList_14660) ;
   while (enumerator_15903.hasCurrentObject ()) {
@@ -8555,7 +7848,7 @@ void routine_performRelativesResolution_3F__26__26__26_ (const GGS_symbolTableFo
                                                          GGS_string & ioArgument_ioListFileContents,
                                                          Compiler * inCompiler
                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_ipic_31__38_Block_5D_ var_modifiedBlockList_1593 = GGS__5B_ipic_31__38_Block_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_ipic_31__38_Block_5D_ var_modifiedBlockList_1593 = GGS__5B_ipic_31__38_Block_5D_::init (HERE) ;
   GGS_u_33__32_ var_blockStartAddress_1641 = GGS_u_33__32_ (uint32_t (0U)) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_1674 (ioArgument_ioBlockList) ;
   GGS_u_33__32_ index_1665 (uint32_t (0)) ;
@@ -8602,7 +7895,7 @@ void routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (const GGS__5B_ipic_
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outSymbolTable.drop () ; // Release 'out' argument
   outArgument_outFreeAddress.drop () ; // Release 'out' argument
-  outArgument_outSymbolTable = GGS_symbolTableForRelativesResolution::init (inCompiler COMMA_HERE) ;
+  outArgument_outSymbolTable = GGS_symbolTableForRelativesResolution::init (HERE) ;
   outArgument_outFreeAddress = GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 106)) ;
   GGS_u_33__32_ var_blockStartAddress_3245 = GGS_u_33__32_ (uint32_t (0U)) ;
   UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_3278 (constinArgument_inGeneratedBlockList) ;
@@ -8679,61 +7972,54 @@ void routine_ipic_31__38_RelativesResolution_26__26_ (GGS_string & ioArgument_io
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 145)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 145)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 145)) ;
   GGS_bool var_resolutionDone_4624 = GGS_bool (false) ;
   GGS_u_33__32_ var_pass_4658 = GGS_u_33__32_ (uint32_t (0U)) ;
-  if (ioArgument_ioGeneratedBlockList.getter_count (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)).isValid ()) {
-    uint32_t variant_4669 = ioArgument_ioGeneratedBlockList.getter_count (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)).u32 () ;
-    bool loop_4669 = true ;
-    while (loop_4669) {
-      loop_4669 = var_resolutionDone_4624.operator_not (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 150)).operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 150)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 150)).isValid () ;
+  bool loop_4669 = true ;
+  while (loop_4669) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = var_resolutionDone_4624.operator_not (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)).operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)).boolEnum () ;
+      loop_4669 = test_0 == GalgasBool::boolTrue ;
       if (loop_4669) {
-        loop_4669 = var_resolutionDone_4624.operator_not (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 150)).operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 150)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 150)).boolValue () ;
-      }
-      if (loop_4669 && (0 == variant_4669)) {
-        loop_4669 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 149)) ;
-      }
-      if (loop_4669) {
-        variant_4669 -= 1 ;
-        var_pass_4658.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 151)) ;
-        GGS_symbolTableForRelativesResolution var_symbolTable_4922 ;
+        var_pass_4658.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 150)) ;
+        GGS_symbolTableForRelativesResolution var_symbolTable_4887 ;
         {
-        GGS_u_33__32_ joker_4941 ; // Joker input parameter
-        routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (ioArgument_ioGeneratedBlockList, GGS__5B_ipic_31__38_Block_5D_::init (inCompiler COMMA_HERE), var_symbolTable_4922, joker_4941, inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 152)) ;
+        GGS_u_33__32_ joker_4906 ; // Joker input parameter
+        routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (ioArgument_ioGeneratedBlockList, GGS__5B_ipic_31__38_Block_5D_::init (HERE), var_symbolTable_4887, joker_4906, inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 151)) ;
         }
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\nPass ").add_operation (var_pass_4658.getter_string (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 158)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 158)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 158)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 158)) ;
-        GGS_u_33__32_ var_conversionCount_5014 = GGS_u_33__32_ (uint32_t (0U)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\nPass ").add_operation (var_pass_4658.getter_string (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 157)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 157)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 157)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 157)) ;
+        GGS_u_33__32_ var_conversionCount_4979 = GGS_u_33__32_ (uint32_t (0U)) ;
         {
-        routine_performRelativesResolution_3F__26__26__26_ (var_symbolTable_4922, ioArgument_ioGeneratedBlockList, var_conversionCount_5014, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 160)) ;
+        routine_performRelativesResolution_3F__26__26__26_ (var_symbolTable_4887, ioArgument_ioGeneratedBlockList, var_conversionCount_4979, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 159)) ;
         }
-        var_resolutionDone_4624 = GGS_bool (ComparisonKind::equal, var_conversionCount_5014.objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
-        GGS_string var_s_5232 = GGS_string ("  Pass ").add_operation (var_pass_4658.getter_string (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 167)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 167)).add_operation (GGS_string (": "), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 167)) ;
-        GalgasBool test_0 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_0) {
-          test_0 = GGS_bool (ComparisonKind::equal, var_conversionCount_5014.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-          if (GalgasBool::boolTrue == test_0) {
-            var_s_5232.plusAssignOperation(GGS_string ("none."), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 169)) ;
+        var_resolutionDone_4624 = GGS_bool (ComparisonKind::equal, var_conversionCount_4979.objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
+        GGS_string var_s_5197 = GGS_string ("  Pass ").add_operation (var_pass_4658.getter_string (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 166)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 166)).add_operation (GGS_string (": "), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 166)) ;
+        GalgasBool test_1 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_1) {
+          test_1 = GGS_bool (ComparisonKind::equal, var_conversionCount_4979.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          if (GalgasBool::boolTrue == test_1) {
+            var_s_5197.plusAssignOperation(GGS_string ("none."), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 168)) ;
           }
         }
-        if (GalgasBool::boolFalse == test_0) {
-          GalgasBool test_1 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_1) {
-            test_1 = GGS_bool (ComparisonKind::equal, var_conversionCount_5014.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
-            if (GalgasBool::boolTrue == test_1) {
-              var_s_5232.plusAssignOperation(GGS_string ("1 conversion"), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 171)) ;
+        if (GalgasBool::boolFalse == test_1) {
+          GalgasBool test_2 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_2) {
+            test_2 = GGS_bool (ComparisonKind::equal, var_conversionCount_4979.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+            if (GalgasBool::boolTrue == test_2) {
+              var_s_5197.plusAssignOperation(GGS_string ("1 conversion"), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 170)) ;
             }
           }
-          if (GalgasBool::boolFalse == test_1) {
-            var_s_5232.plusAssignOperation(var_conversionCount_5014.getter_string (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 173)).add_operation (GGS_string (" conversions"), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 173)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 173)) ;
+          if (GalgasBool::boolFalse == test_2) {
+            var_s_5197.plusAssignOperation(var_conversionCount_4979.getter_string (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 172)).add_operation (GGS_string (" conversions"), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 172)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 172)) ;
           }
         }
         {
-        routine_print_3F_ (var_s_5232.add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 175)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 175)) ;
+        routine_print_3F_ (var_s_5197.add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 174)), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 174)) ;
         }
       }
     }
   }
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No conversion.\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 177)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No conversion.\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 176)) ;
   {
-  routine_print_3F_ (GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 178)) ;
+  routine_print_3F_ (GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 177)) ;
   }
 }
 
@@ -8748,39 +8034,39 @@ void routine_ipic_31__38_RelativeBranchOverflow_3F__3F__21_ (const GGS__5B_ipic_
                                                              Compiler * inCompiler
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outOverflowMap.drop () ; // Release 'out' argument
-  GGS_symbolTableForRelativesResolution var_symbolTable_6844 ;
+  GGS_symbolTableForRelativesResolution var_symbolTable_6809 ;
   {
-  GGS_u_33__32_ joker_6861 ; // Joker input parameter
-  routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (constinArgument_inBlockList, constinArgument_inInitialBlockList, var_symbolTable_6844, joker_6861, inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 220)) ;
+  GGS_u_33__32_ joker_6826 ; // Joker input parameter
+  routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (constinArgument_inBlockList, constinArgument_inInitialBlockList, var_symbolTable_6809, joker_6826, inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 219)) ;
   }
   outArgument_outOverflowMap = GGS_branchOverflowMap::init (inCompiler COMMA_HERE) ;
-  GGS_u_33__32_ var_blockStartAddress_6926 = GGS_u_33__32_ (uint32_t (0U)) ;
-  UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_6959 (constinArgument_inBlockList) ;
-  GGS_u_33__32_ index_6950 (uint32_t (0)) ;
-  while (enumerator_6959.hasCurrentObject ()) {
-    GGS_string var_nextBlockLabel_7002 ;
+  GGS_u_33__32_ var_blockStartAddress_6891 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_6924 (constinArgument_inBlockList) ;
+  GGS_u_33__32_ index_6915 (uint32_t (0)) ;
+  while (enumerator_6924.hasCurrentObject ()) {
+    GGS_string var_nextBlockLabel_6967 ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::lowerThan, index_6950.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 231)).objectCompare (constinArgument_inBlockList.getter_count (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 231)))).boolEnum () ;
+      test_0 = GGS_bool (ComparisonKind::lowerThan, index_6915.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 230)).objectCompare (constinArgument_inBlockList.getter_count (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 230)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        var_nextBlockLabel_7002 = constinArgument_inBlockList.readSubscript__3F_ (index_6950.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 232)), inCompiler COMMA_HERE).readProperty_mLabel ().readProperty_string () ;
+        var_nextBlockLabel_6967 = constinArgument_inBlockList.readSubscript__3F_ (index_6915.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 231)), inCompiler COMMA_HERE).readProperty_mLabel ().readProperty_string () ;
       }
     }
     if (GalgasBool::boolFalse == test_0) {
-      var_nextBlockLabel_7002 = GGS_string::makeEmptyString () ;
+      var_nextBlockLabel_6967 = GGS_string::makeEmptyString () ;
     }
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = GGS_bool (ComparisonKind::notEqual, enumerator_6959.current (HERE).readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 236)))).boolEnum () ;
+      test_1 = GGS_bool (ComparisonKind::notEqual, enumerator_6924.current (HERE).readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 235)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
-        var_blockStartAddress_6926 = enumerator_6959.current (HERE).readProperty_mAddress () ;
+        var_blockStartAddress_6891 = enumerator_6924.current (HERE).readProperty_mAddress () ;
       }
     }
-    extensionMethod_relativeBranchOverflow (enumerator_6959.current (HERE), var_symbolTable_6844, var_nextBlockLabel_7002, var_blockStartAddress_6926, outArgument_outOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 239)) ;
-    GGS_u_33__32_ var_blockSize_7409 = extensionGetter_blockSize (enumerator_6959.current (HERE), var_nextBlockLabel_7002, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 245)) ;
-    var_blockStartAddress_6926 = var_blockStartAddress_6926.add_operation (var_blockSize_7409, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 246)) ;
-    enumerator_6959.gotoNextObject () ;
-    index_6950.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 229)) ;
+    extensionMethod_relativeBranchOverflow (enumerator_6924.current (HERE), var_symbolTable_6809, var_nextBlockLabel_6967, var_blockStartAddress_6891, outArgument_outOverflowMap, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 238)) ;
+    GGS_u_33__32_ var_blockSize_7374 = extensionGetter_blockSize (enumerator_6924.current (HERE), var_nextBlockLabel_6967, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 244)) ;
+    var_blockStartAddress_6891 = var_blockStartAddress_6891.add_operation (var_blockSize_7374, inCompiler COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 245)) ;
+    enumerator_6924.gotoNextObject () ;
+    index_6915.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("ipic18_relatives_resolution.galgas4", 228)) ;
   }
 }
 
@@ -8798,87 +8084,80 @@ void routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (const GGS_u_33__32_ c
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
   GGS__5B_string_5D_ var_ipicText_1356 = constinArgument_inIpicText ;
-  if (constinArgument_inCode.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 41)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 41)).isValid ()) {
-    uint32_t variant_1380 = constinArgument_inCode.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 41)).add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 41)).u32 () ;
-    bool loop_1380 = true ;
-    while (loop_1380) {
-      loop_1380 = GGS_bool (ComparisonKind::lowerThan, var_ipicText_1356.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 42)).objectCompare (constinArgument_inCode.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 42)))).isValid () ;
+  bool loop_1380 = true ;
+  while (loop_1380) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = GGS_bool (ComparisonKind::lowerThan, var_ipicText_1356.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 41)).objectCompare (constinArgument_inCode.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 41)))).boolEnum () ;
+      loop_1380 = test_0 == GalgasBool::boolTrue ;
       if (loop_1380) {
-        loop_1380 = GGS_bool (ComparisonKind::lowerThan, var_ipicText_1356.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 42)).objectCompare (constinArgument_inCode.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 42)))).boolValue () ;
-      }
-      if (loop_1380 && (0 == variant_1380)) {
-        loop_1380 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("ipic18_code_generation.galgas4", 41)) ;
-      }
-      if (loop_1380) {
-        variant_1380 -= 1 ;
-        var_ipicText_1356.plusPlusAssignOperation (GGS_string::makeEmptyString ()  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 43)) ;
+        var_ipicText_1356.plusPlusAssignOperation (GGS_string::makeEmptyString ()  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 42)) ;
       }
     }
   }
-  GGS_u_33__32_ var_address_1488 = constinArgument_inAddress ;
-  GGS_bool var_first_1514 = GGS_bool (true) ;
-  UpEnumerator__5B_string_5D_ enumerator_1538 (var_ipicText_1356) ;
-  UpEnumerator__5B_code_5D_ enumerator_1553 (constinArgument_inCode) ;
-  while (enumerator_1538.hasCurrentObject () && enumerator_1553.hasCurrentObject ()) {
-    ioArgument_ioListFileContents.plusAssignOperation(extensionGetter_x_36_string (var_address_1488, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 49)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 49)) ;
-    var_address_1488 = var_address_1488.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (enumerator_1553.current (HERE).readProperty_mBinaryCode ().getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 50)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 50)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 50)) ;
-    GGS_string var_s_1670 = GGS_string (" ") ;
-    UpEnumerator__5B_u_33__32__5D_ enumerator_1695 (enumerator_1553.current (HERE).readProperty_mBinaryCode ()) ;
-    while (enumerator_1695.hasCurrentObject ()) {
-      var_s_1670.plusAssignOperation(GGS_string (" ").add_operation (extensionGetter_x_34_string (enumerator_1695.current (HERE), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 53)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 53)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 53)) ;
-      enumerator_1695.gotoNextObject () ;
+  GGS_u_33__32_ var_address_1467 = constinArgument_inAddress ;
+  GGS_bool var_first_1493 = GGS_bool (true) ;
+  UpEnumerator__5B_string_5D_ enumerator_1517 (var_ipicText_1356) ;
+  UpEnumerator__5B_code_5D_ enumerator_1532 (constinArgument_inCode) ;
+  while (enumerator_1517.hasCurrentObject () && enumerator_1532.hasCurrentObject ()) {
+    ioArgument_ioListFileContents.plusAssignOperation(extensionGetter_x_36_string (var_address_1467, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 48)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 48)) ;
+    var_address_1467 = var_address_1467.add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (enumerator_1532.current (HERE).readProperty_mBinaryCode ().getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 49)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 49)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 49)) ;
+    GGS_string var_s_1649 = GGS_string (" ") ;
+    UpEnumerator__5B_u_33__32__5D_ enumerator_1674 (enumerator_1532.current (HERE).readProperty_mBinaryCode ()) ;
+    while (enumerator_1674.hasCurrentObject ()) {
+      var_s_1649.plusAssignOperation(GGS_string (" ").add_operation (extensionGetter_x_34_string (enumerator_1674.current (HERE), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 52)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 52)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 52)) ;
+      enumerator_1674.gotoNextObject () ;
     }
-    ioArgument_ioListFileContents.plusAssignOperation(var_s_1670.getter_rightPadding (GGS_u_33__32_ (uint32_t (13U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 55)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 55)) ;
-    var_s_1670 = GGS_string::makeEmptyString () ;
-    GalgasBool test_0 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_0) {
-      GGS_bool test_1 = var_first_1514 ;
-      if (GalgasBool::boolTrue == test_1.boolEnum ()) {
-        test_1 = GGS_bool (ComparisonKind::lowerOrEqual, constinArgument_inMin.objectCompare (constinArgument_inMax)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(var_s_1649.getter_rightPadding (GGS_u_33__32_ (uint32_t (13U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 54)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 54)) ;
+    var_s_1649 = GGS_string::makeEmptyString () ;
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      GGS_bool test_2 = var_first_1493 ;
+      if (GalgasBool::boolTrue == test_2.boolEnum ()) {
+        test_2 = GGS_bool (ComparisonKind::lowerOrEqual, constinArgument_inMin.objectCompare (constinArgument_inMax)) ;
       }
-      test_0 = test_1.boolEnum () ;
-      if (GalgasBool::boolTrue == test_0) {
-        GalgasBool test_2 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_2) {
-          test_2 = GGS_bool (ComparisonKind::lowerOrEqual, constinArgument_inMin.objectCompare (GGS_u_33__32_ (uint32_t (99999U)))).boolEnum () ;
-          if (GalgasBool::boolTrue == test_2) {
-            var_s_1670.plusAssignOperation(constinArgument_inMin.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 59)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 59)) ;
-          }
-        }
-        if (GalgasBool::boolFalse == test_2) {
-          var_s_1670.plusAssignOperation(GGS_string ("*****"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 61)) ;
-        }
-        var_s_1670.plusAssignOperation(GGS_string ("-"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 63)) ;
+      test_1 = test_2.boolEnum () ;
+      if (GalgasBool::boolTrue == test_1) {
         GalgasBool test_3 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_3) {
-          test_3 = GGS_bool (ComparisonKind::lowerOrEqual, constinArgument_inMax.objectCompare (GGS_u_33__32_ (uint32_t (99999U)))).boolEnum () ;
+          test_3 = GGS_bool (ComparisonKind::lowerOrEqual, constinArgument_inMin.objectCompare (GGS_u_33__32_ (uint32_t (99999U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_3) {
-            var_s_1670.plusAssignOperation(constinArgument_inMax.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 65)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 65)) ;
+            var_s_1649.plusAssignOperation(constinArgument_inMin.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 58)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 58)) ;
           }
         }
         if (GalgasBool::boolFalse == test_3) {
-          var_s_1670.plusAssignOperation(GGS_string ("*****"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 67)) ;
+          var_s_1649.plusAssignOperation(GGS_string ("*****"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 60)) ;
         }
-        var_s_1670.plusAssignOperation(GGS_string (" "), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 69)) ;
+        var_s_1649.plusAssignOperation(GGS_string ("-"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 62)) ;
+        GalgasBool test_4 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_4) {
+          test_4 = GGS_bool (ComparisonKind::lowerOrEqual, constinArgument_inMax.objectCompare (GGS_u_33__32_ (uint32_t (99999U)))).boolEnum () ;
+          if (GalgasBool::boolTrue == test_4) {
+            var_s_1649.plusAssignOperation(constinArgument_inMax.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 64)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 64)) ;
+          }
+        }
+        if (GalgasBool::boolFalse == test_4) {
+          var_s_1649.plusAssignOperation(GGS_string ("*****"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 66)) ;
+        }
+        var_s_1649.plusAssignOperation(GGS_string (" "), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 68)) ;
       }
     }
-    ioArgument_ioListFileContents.plusAssignOperation(var_s_1670.getter_rightPadding (GGS_u_33__32_ (uint32_t (12U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 71)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 71)) ;
-    ioArgument_ioListFileContents.plusAssignOperation(enumerator_1553.current (HERE).readProperty_mAssemblyCode ().getter_rightPadding (GGS_u_33__32_ (uint32_t (50U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 72)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 72)) ;
-    ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" "), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 73)) ;
-    ioArgument_ioListFileContents.plusAssignOperation(enumerator_1538.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 74)) ;
-    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 75)) ;
-    var_first_1514 = GGS_bool (false) ;
-    enumerator_1538.gotoNextObject () ;
-    enumerator_1553.gotoNextObject () ;
+    ioArgument_ioListFileContents.plusAssignOperation(var_s_1649.getter_rightPadding (GGS_u_33__32_ (uint32_t (12U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 70)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 70)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(enumerator_1532.current (HERE).readProperty_mAssemblyCode ().getter_rightPadding (GGS_u_33__32_ (uint32_t (50U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 71)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 71)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" "), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 72)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(enumerator_1517.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 73)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 74)) ;
+    var_first_1493 = GGS_bool (false) ;
+    enumerator_1517.gotoNextObject () ;
+    enumerator_1532.gotoNextObject () ;
   }
-  UpEnumerator__5B_string_5D_ enumerator_2394 (var_ipicText_1356.getter_removingFirst (constinArgument_inCode.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 79)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 79))) ;
-  while (enumerator_2394.hasCurrentObject ()) {
-    ioArgument_ioListFileContents.plusAssignOperation(extensionGetter_x_36_string (var_address_1488, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 80)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 80)) ;
-    ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_rightPadding (GGS_u_33__32_ (uint32_t (76U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 81)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 81)) ;
-    ioArgument_ioListFileContents.plusAssignOperation(enumerator_2394.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 82)) ;
-    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 83)) ;
-    enumerator_2394.gotoNextObject () ;
+  UpEnumerator__5B_string_5D_ enumerator_2373 (var_ipicText_1356.getter_removingFirst (constinArgument_inCode.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 78)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 78))) ;
+  while (enumerator_2373.hasCurrentObject ()) {
+    ioArgument_ioListFileContents.plusAssignOperation(extensionGetter_x_36_string (var_address_1467, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 79)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 79)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_rightPadding (GGS_u_33__32_ (uint32_t (76U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 80)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 80)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(enumerator_2373.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 81)) ;
+    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 82)) ;
+    enumerator_2373.gotoNextObject () ;
   }
 }
 
@@ -8904,121 +8183,121 @@ void routine_ipic_31__38_GenerateCode_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__3F
                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outUsedROMsize.drop () ; // Release 'out' argument
   outArgument_outGeneratedCodeMap.drop () ; // Release 'out' argument
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 219)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 219)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 219)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("CODE GENERATION").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 220)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 220)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 220)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 220)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 221)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 221)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 221)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 218)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 218)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 218)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("CODE GENERATION").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 219)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 219)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 219)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 219)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 220)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 220)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 220)) ;
   {
-  routine_print_3F_ (GGS_string ("Code generation:\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 222)) ;
+  routine_print_3F_ (GGS_string ("Code generation:\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 221)) ;
   }
-  GGS_symbolTableForRelativesResolution var_symbolTable_7264 ;
-  GGS_u_33__32_ var_firstDataAddress_7291 ;
+  GGS_symbolTableForRelativesResolution var_symbolTable_7243 ;
+  GGS_u_33__32_ var_firstDataAddress_7270 ;
   {
-  routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (constinArgument_inGeneratedBlockList, GGS__5B_ipic_31__38_Block_5D_::init (inCompiler COMMA_HERE), var_symbolTable_7264, var_firstDataAddress_7291, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 224)) ;
+  routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (constinArgument_inGeneratedBlockList, GGS__5B_ipic_31__38_Block_5D_::init (HERE), var_symbolTable_7243, var_firstDataAddress_7270, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 223)) ;
   }
-  GGS_u_33__32_ var_dataAddress_7382 = var_firstDataAddress_7291 ;
-  GGS_pic_31__38__5F_dataAddressMap var_dataAddressMap_7441 = GGS_pic_31__38__5F_dataAddressMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator_pic_31__38__5F_dataMap enumerator_7473 (constinArgument_inDataMap) ;
-  while (enumerator_7473.hasCurrentObject ()) {
+  GGS_u_33__32_ var_dataAddress_7361 = var_firstDataAddress_7270 ;
+  GGS_pic_31__38__5F_dataAddressMap var_dataAddressMap_7420 = GGS_pic_31__38__5F_dataAddressMap::init (HERE) ;
+  UpEnumerator_pic_31__38__5F_dataMap enumerator_7452 (constinArgument_inDataMap) ;
+  while (enumerator_7452.hasCurrentObject ()) {
     {
-    var_dataAddressMap_7441.setter_insertKey (enumerator_7473.current (HERE).readProperty_lkey (), var_dataAddress_7382, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 234)) ;
+    var_dataAddressMap_7420.setter_insertKey (enumerator_7452.current (HERE).readProperty_lkey (), var_dataAddress_7361, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 233)) ;
     }
-    var_dataAddress_7382 = var_dataAddress_7382.add_operation (enumerator_7473.current (HERE).readProperty_mData ().getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 235)).multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 235)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 235)) ;
-    enumerator_7473.gotoNextObject () ;
+    var_dataAddress_7361 = var_dataAddress_7361.add_operation (enumerator_7452.current (HERE).readProperty_mData ().getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 234)).multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 234)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 234)) ;
+    enumerator_7452.gotoNextObject () ;
   }
   {
-  routine_initCodeGenerator (inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 238)) ;
+  routine_initCodeGenerator (inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 237)) ;
   }
-  GGS_string var_assemblyString_7676 = GGS_string::makeEmptyString () ;
-  GGS_bigint var_relocatableCodeSize_7702 = GGS_bigint ("0", inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 240)) ;
-  GGS_bigint var_blockStartAddress_7732 = GGS_bigint ("0", inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 241)) ;
-  outArgument_outGeneratedCodeMap = GGS_generatedCodeMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_7793 (constinArgument_inGeneratedBlockList) ;
-  GGS_u_33__32_ index_7784 (uint32_t (0)) ;
-  while (enumerator_7793.hasCurrentObject ()) {
-    GGS_string var_nextBlockLabel_7845 ;
+  GGS_string var_assemblyString_7655 = GGS_string::makeEmptyString () ;
+  GGS_bigint var_relocatableCodeSize_7681 = GGS_bigint::bigintFromU64 (0UL) ;
+  GGS_bigint var_blockStartAddress_7711 = GGS_bigint::bigintFromU64 (0UL) ;
+  outArgument_outGeneratedCodeMap = GGS_generatedCodeMap::init (HERE) ;
+  UpEnumerator__5B_ipic_31__38_Block_5D_ enumerator_7772 (constinArgument_inGeneratedBlockList) ;
+  GGS_u_33__32_ index_7763 (uint32_t (0)) ;
+  while (enumerator_7772.hasCurrentObject ()) {
+    GGS_string var_nextBlockLabel_7824 ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::lowerThan, index_7784.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 245)).objectCompare (constinArgument_inGeneratedBlockList.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 245)))).boolEnum () ;
+      test_0 = GGS_bool (ComparisonKind::lowerThan, index_7763.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 244)).objectCompare (constinArgument_inGeneratedBlockList.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 244)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        var_nextBlockLabel_7845 = constinArgument_inGeneratedBlockList.readSubscript__3F_ (index_7784.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 246)), inCompiler COMMA_HERE).readProperty_mLabel ().readProperty_string () ;
+        var_nextBlockLabel_7824 = constinArgument_inGeneratedBlockList.readSubscript__3F_ (index_7763.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 245)), inCompiler COMMA_HERE).readProperty_mLabel ().readProperty_string () ;
       }
     }
     if (GalgasBool::boolFalse == test_0) {
-      var_nextBlockLabel_7845 = GGS_string::makeEmptyString () ;
+      var_nextBlockLabel_7824 = GGS_string::makeEmptyString () ;
     }
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = GGS_bool (ComparisonKind::notEqual, enumerator_7793.current (HERE).readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 250)))).boolEnum () ;
+      test_1 = GGS_bool (ComparisonKind::notEqual, enumerator_7772.current (HERE).readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 249)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
-        var_blockStartAddress_7732 = enumerator_7793.current (HERE).readProperty_mAddress ().getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 251)) ;
+        var_blockStartAddress_7711 = enumerator_7772.current (HERE).readProperty_mAddress ().getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 250)) ;
         {
-        routine_setEmitAddress_3F_ (var_blockStartAddress_7732.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 252)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 252)) ;
+        routine_setEmitAddress_3F_ (var_blockStartAddress_7711.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 251)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 251)) ;
         }
       }
     }
-    extensionMethod_generateCodeForBlock (enumerator_7793.current (HERE), var_symbolTable_7264, var_dataAddressMap_7441, var_blockStartAddress_7732.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 257)), var_nextBlockLabel_7845, ioArgument_ioListFileContents, var_assemblyString_7676, outArgument_outGeneratedCodeMap, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 254)) ;
-    GGS_u_33__32_ var_blockSize_8382 = extensionGetter_blockSize (enumerator_7793.current (HERE), var_nextBlockLabel_7845, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 263)) ;
-    var_blockStartAddress_7732 = var_blockStartAddress_7732.add_operation (var_blockSize_8382.getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 264)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 264)) ;
+    extensionMethod_generateCodeForBlock (enumerator_7772.current (HERE), var_symbolTable_7243, var_dataAddressMap_7420, var_blockStartAddress_7711.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 256)), var_nextBlockLabel_7824, ioArgument_ioListFileContents, var_assemblyString_7655, outArgument_outGeneratedCodeMap, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 253)) ;
+    GGS_u_33__32_ var_blockSize_8361 = extensionGetter_blockSize (enumerator_7772.current (HERE), var_nextBlockLabel_7824, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 262)) ;
+    var_blockStartAddress_7711 = var_blockStartAddress_7711.add_operation (var_blockSize_8361.getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 263)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 263)) ;
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = GGS_bool (ComparisonKind::equal, enumerator_7793.current (HERE).readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 265)))).boolEnum () ;
+      test_2 = GGS_bool (ComparisonKind::equal, enumerator_7772.current (HERE).readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 264)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
-        var_relocatableCodeSize_7702 = var_relocatableCodeSize_7702.add_operation (var_blockSize_8382.getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 266)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 266)) ;
+        var_relocatableCodeSize_7681 = var_relocatableCodeSize_7681.add_operation (var_blockSize_8361.getter_bigint (SOURCE_FILE ("ipic18_code_generation.galgas4", 265)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 265)) ;
       }
     }
-    enumerator_7793.gotoNextObject () ;
-    index_7784.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 243)) ;
+    enumerator_7772.gotoNextObject () ;
+    index_7763.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 242)) ;
   }
-  var_dataAddress_7382 = var_firstDataAddress_7291 ;
-  UpEnumerator_pic_31__38__5F_dataMap enumerator_8637 (constinArgument_inDataMap) ;
+  var_dataAddress_7361 = var_firstDataAddress_7270 ;
+  UpEnumerator_pic_31__38__5F_dataMap enumerator_8616 (constinArgument_inDataMap) ;
   const bool bool_3 = true ;
-  if (enumerator_8637.hasCurrentObject () && bool_3) {
+  if (enumerator_8616.hasCurrentObject () && bool_3) {
     {
-    routine_setEmitAddress_3F_ (var_dataAddress_7382, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 273)) ;
+    routine_setEmitAddress_3F_ (var_dataAddress_7361, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 272)) ;
     }
     {
-    GGS__5B_code_5D_ temp_4 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 276)) ;
-    temp_4.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    ORG ").add_operation (var_dataAddress_7382.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 276)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 276)), GGS__5B_u_33__32__5D_::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 276)) ;
-    GGS__5B_string_5D_ temp_5 = GGS__5B_string_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 277)) ;
-    temp_5.plusPlusAssignOperation (GGS_string ("    ORG ").add_operation (var_dataAddress_7382.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 277)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 277))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 277)) ;
-    routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_dataAddress_7382, temp_4, temp_5, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 278)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 274)) ;
+    GGS__5B_code_5D_ temp_4 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 275)) ;
+    temp_4.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    ORG ").add_operation (var_dataAddress_7361.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 275)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 275)), GGS__5B_u_33__32__5D_::init (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 275)) ;
+    GGS__5B_string_5D_ temp_5 = GGS__5B_string_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 276)) ;
+    temp_5.plusPlusAssignOperation (GGS_string ("    ORG ").add_operation (var_dataAddress_7361.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 276)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 276))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 276)) ;
+    routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_dataAddress_7361, temp_4, temp_5, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 277)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 273)) ;
     }
-    var_assemblyString_7676.plusAssignOperation(GGS_string ("    ORG ").add_operation (var_dataAddress_7382.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 282)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 282)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 282)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 282)) ;
-    while (enumerator_8637.hasCurrentObject () && bool_3) {
+    var_assemblyString_7655.plusAssignOperation(GGS_string ("    ORG ").add_operation (var_dataAddress_7361.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 281)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 281)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 281)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 281)) ;
+    while (enumerator_8616.hasCurrentObject () && bool_3) {
       {
-      GGS__5B_code_5D_ temp_6 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 286)) ;
-      temp_6.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("_data_").add_operation (enumerator_8637.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 286)).add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 286)), GGS__5B_u_33__32__5D_::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 286)) ;
-      GGS__5B_string_5D_ temp_7 = GGS__5B_string_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 287)) ;
-      temp_7.plusPlusAssignOperation (GGS_string ("_data_").add_operation (enumerator_8637.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 287)).add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 287))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 287)) ;
-      routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_dataAddress_7382, temp_6, temp_7, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 288)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 284)) ;
+      GGS__5B_code_5D_ temp_6 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 285)) ;
+      temp_6.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("_data_").add_operation (enumerator_8616.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 285)).add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 285)), GGS__5B_u_33__32__5D_::init (HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 285)) ;
+      GGS__5B_string_5D_ temp_7 = GGS__5B_string_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 286)) ;
+      temp_7.plusPlusAssignOperation (GGS_string ("_data_").add_operation (enumerator_8616.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 286)).add_operation (GGS_string (":"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 286))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 286)) ;
+      routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_dataAddress_7361, temp_6, temp_7, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 287)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 283)) ;
       }
-      var_assemblyString_7676.plusAssignOperation(GGS_string ("_data_").add_operation (enumerator_8637.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 292)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 292)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 292)) ;
-      UpEnumerator__5B_u_33__32__5D_ enumerator_9202 (enumerator_8637.current (HERE).readProperty_mData ()) ;
-      while (enumerator_9202.hasCurrentObject ()) {
-        var_assemblyString_7676.plusAssignOperation(GGS_string ("    DW ").add_operation (enumerator_9202.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 294)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 294)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 294)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 294)) ;
+      var_assemblyString_7655.plusAssignOperation(GGS_string ("_data_").add_operation (enumerator_8616.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 291)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 291)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 291)) ;
+      UpEnumerator__5B_u_33__32__5D_ enumerator_9181 (enumerator_8616.current (HERE).readProperty_mData ()) ;
+      while (enumerator_9181.hasCurrentObject ()) {
+        var_assemblyString_7655.plusAssignOperation(GGS_string ("    DW ").add_operation (enumerator_9181.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 293)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 293)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 293)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 293)) ;
         {
-        routine_emitCode_3F_ (enumerator_9202.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 295)) ;
+        routine_emitCode_3F_ (enumerator_9181.current (HERE), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 294)) ;
         }
         {
-        GGS__5B_code_5D_ temp_8 = GGS__5B_code_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 298)) ;
-        GGS__5B_u_33__32__5D_ temp_9 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 298)) ;
-        temp_9.plusPlusAssignOperation (enumerator_9202.current (HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 298)) ;
-        temp_8.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    DW ").add_operation (enumerator_9202.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 298)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 298)), temp_9, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 298)) ;
-        GGS__5B_string_5D_ temp_10 = GGS__5B_string_5D_::init (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 299)) ;
-        temp_10.plusPlusAssignOperation (GGS_string ("    DW ").add_operation (enumerator_9202.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 299)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 299))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 299)) ;
-        routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_dataAddress_7382, temp_8, temp_10, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 300)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 296)) ;
+        GGS__5B_code_5D_ temp_8 = GGS__5B_code_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 297)) ;
+        GGS__5B_u_33__32__5D_ temp_9 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 297)) ;
+        temp_9.plusPlusAssignOperation (enumerator_9181.current (HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 297)) ;
+        temp_8.plusPlusAssignOperation (GGS_code::init_21__21_ (GGS_string ("    DW ").add_operation (enumerator_9181.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 297)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 297)), temp_9, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 297)) ;
+        GGS__5B_string_5D_ temp_10 = GGS__5B_string_5D_::init (SOURCE_FILE ("ipic18_code_generation.galgas4", 298)) ;
+        temp_10.plusPlusAssignOperation (GGS_string ("    DW ").add_operation (enumerator_9181.current (HERE).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 298)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 298))  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 298)) ;
+        routine_generateLineWithCode_3F__3F__3F__3F__3F__26_ (var_dataAddress_7361, temp_8, temp_10, GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_code_generation.galgas4", 299)), GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 295)) ;
         }
-        var_dataAddress_7382 = var_dataAddress_7382.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 304)) ;
-        enumerator_9202.gotoNextObject () ;
+        var_dataAddress_7361 = var_dataAddress_7361.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 303)) ;
+        enumerator_9181.gotoNextObject () ;
       }
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 306)) ;
-      enumerator_8637.gotoNextObject () ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 305)) ;
+      enumerator_8616.gotoNextObject () ;
     }
   }
   {
-  routine_print_3F_ (GGS_string ("  Relocatable code size: ").add_operation (var_relocatableCodeSize_7702.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 308)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 308)).add_operation (GGS_string (" bytes.\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 308)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 308)) ;
+  routine_print_3F_ (GGS_string ("  Relocatable code size: ").add_operation (var_relocatableCodeSize_7681.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 307)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 307)).add_operation (GGS_string (" bytes.\n\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 307)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 307)) ;
   }
-  outArgument_outUsedROMsize = var_dataAddress_7382 ;
+  outArgument_outUsedROMsize = var_dataAddress_7361 ;
   switch (constinArgument_inProgramKind.enumValue ()) {
   case GGS_programKind::Enumeration::invalid:
     break ;
@@ -9030,7 +8309,7 @@ void routine_ipic_31__38_GenerateCode_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__3F
         test_11 = GGS_bool (ComparisonKind::greaterThan, outArgument_outUsedROMsize.objectCompare (constinArgument_inROMsize)).boolEnum () ;
         if (GalgasBool::boolTrue == test_11) {
           GenericArray <FixItDescription> fixItArray12 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 314)), GGS_string ("the program uses ").add_operation (outArgument_outUsedROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 314)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 314)).add_operation (GGS_string (" bytes, greater than reserved size ("), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 314)).add_operation (constinArgument_inROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 314)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 314)).add_operation (GGS_string (" bytes)"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 314)), fixItArray12  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 314)) ;
+          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 313)), GGS_string ("the program uses ").add_operation (outArgument_outUsedROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 313)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 313)).add_operation (GGS_string (" bytes, greater than reserved size ("), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 313)).add_operation (constinArgument_inROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 313)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 313)).add_operation (GGS_string (" bytes)"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 313)), fixItArray12  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 313)) ;
         }
       }
     }
@@ -9042,56 +8321,56 @@ void routine_ipic_31__38_GenerateCode_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__3F
         test_13 = GGS_bool (ComparisonKind::greaterThan, outArgument_outUsedROMsize.objectCompare (constinArgument_inBootloaderReservedROMsize)).boolEnum () ;
         if (GalgasBool::boolTrue == test_13) {
           GenericArray <FixItDescription> fixItArray14 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 318)), GGS_string ("the bootloader uses ").add_operation (outArgument_outUsedROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 318)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 318)).add_operation (GGS_string (" bytes, greater than reserved size ("), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 318)).add_operation (constinArgument_inBootloaderReservedROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 318)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 318)).add_operation (GGS_string (" bytes)"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 318)), fixItArray14  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 318)) ;
+          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 317)), GGS_string ("the bootloader uses ").add_operation (outArgument_outUsedROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 317)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 317)).add_operation (GGS_string (" bytes, greater than reserved size ("), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 317)).add_operation (constinArgument_inBootloaderReservedROMsize.getter_string (SOURCE_FILE ("ipic18_code_generation.galgas4", 317)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 317)).add_operation (GGS_string (" bytes)"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 317)), fixItArray14  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 317)) ;
         }
       }
     }
     break ;
   }
-  UpEnumerator_actualConfigurationMap enumerator_10287 (constinArgument_inActualConfigurationMap) ;
-  while (enumerator_10287.hasCurrentObject ()) {
+  UpEnumerator_actualConfigurationMap enumerator_10266 (constinArgument_inActualConfigurationMap) ;
+  while (enumerator_10266.hasCurrentObject ()) {
     {
-    routine_setEmitAddress_3F_ (enumerator_10287.current (HERE).readProperty_mRegisterAddress (), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 324)) ;
+    routine_setEmitAddress_3F_ (enumerator_10266.current (HERE).readProperty_mRegisterAddress (), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 323)) ;
     }
     {
-    routine_emitByte_3F_ (enumerator_10287.current (HERE).readProperty_mRegisterValue (), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 325)) ;
+    routine_emitByte_3F_ (enumerator_10266.current (HERE).readProperty_mRegisterValue (), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 324)) ;
     }
-    enumerator_10287.gotoNextObject () ;
+    enumerator_10266.gotoNextObject () ;
   }
-  GGS_string var_contents_10450 ;
+  GGS_string var_contents_10429 ;
   {
-  routine_getGeneratedContents_21_ (var_contents_10450, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 328)) ;
+  routine_getGeneratedContents_21_ (var_contents_10429, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 327)) ;
   }
-  GGS_string var_destinationFile_10466 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 329)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 329)) ;
-  GGS_bool joker_10594 ; // Joker input parameter
-  var_contents_10450.method_writeToFileWhenDifferentContents (var_destinationFile_10466, joker_10594, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 330)) ;
+  GGS_string var_destinationFile_10445 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 328)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 328)) ;
+  GGS_bool joker_10573 ; // Joker input parameter
+  var_contents_10429.method_writeToFileWhenDifferentContents (var_destinationFile_10445, joker_10573, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 329)) ;
   GalgasBool test_15 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_15) {
-    test_15 = GGS_buildOptionValue::class_func_output_5F_C_5F_Array (SOURCE_FILE ("ipic18_code_generation.galgas4", 332)).boolEnum () ;
+    test_15 = GGS_buildOptionValue::class_func_output_5F_C_5F_Array (SOURCE_FILE ("ipic18_code_generation.galgas4", 331)).boolEnum () ;
     if (GalgasBool::boolTrue == test_15) {
-      GGS_string var_baseName_10685 = constinArgument_inSourceFileName.getter_lastPathComponent (SOURCE_FILE ("ipic18_code_generation.galgas4", 333)).getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 333)) ;
-      GGS_string var_cContents_10807 ;
+      GGS_string var_baseName_10664 = constinArgument_inSourceFileName.getter_lastPathComponent (SOURCE_FILE ("ipic18_code_generation.galgas4", 332)).getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 332)) ;
+      GGS_string var_cContents_10786 ;
       {
-      routine_get_5F_C_5F_ArrayImplementation_3F__21_ (var_baseName_10685, var_cContents_10807, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 334)) ;
+      routine_get_5F_C_5F_ArrayImplementation_3F__21_ (var_baseName_10664, var_cContents_10786, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 333)) ;
       }
-      var_destinationFile_10466 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 335)).add_operation (GGS_string (".c"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 335)) ;
-      GGS_bool joker_10951 ; // Joker input parameter
-      var_cContents_10807.method_writeToFileWhenDifferentContents (var_destinationFile_10466, joker_10951, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 336)) ;
-      GGS_string var_hContents_11001 ;
+      var_destinationFile_10445 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 334)).add_operation (GGS_string (".c"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 334)) ;
+      GGS_bool joker_10930 ; // Joker input parameter
+      var_cContents_10786.method_writeToFileWhenDifferentContents (var_destinationFile_10445, joker_10930, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 335)) ;
+      GGS_string var_hContents_10980 ;
       {
-      routine_get_5F_C_5F_ArrayHeader_3F__21_ (var_baseName_10685, var_hContents_11001, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 337)) ;
+      routine_get_5F_C_5F_ArrayHeader_3F__21_ (var_baseName_10664, var_hContents_10980, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 336)) ;
       }
-      var_destinationFile_10466 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 338)).add_operation (GGS_string (".h"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 338)) ;
-      GGS_bool joker_11145 ; // Joker input parameter
-      var_hContents_11001.method_writeToFileWhenDifferentContents (var_destinationFile_10466, joker_11145, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 339)) ;
+      var_destinationFile_10445 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 337)).add_operation (GGS_string (".h"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 337)) ;
+      GGS_bool joker_11124 ; // Joker input parameter
+      var_hContents_10980.method_writeToFileWhenDifferentContents (var_destinationFile_10445, joker_11124, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 338)) ;
     }
   }
   GalgasBool test_16 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_16) {
-    test_16 = GGS_buildOptionValue::class_func_generateAssembly (SOURCE_FILE ("ipic18_code_generation.galgas4", 342)).operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("ipic18_code_generation.galgas4", 342)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 342)).boolEnum () ;
+    test_16 = GGS_buildOptionValue::class_func_generateAssembly (SOURCE_FILE ("ipic18_code_generation.galgas4", 341)).operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("ipic18_code_generation.galgas4", 341)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 341)).boolEnum () ;
     if (GalgasBool::boolTrue == test_16) {
       {
-      routine_pic_31__38_GenerateAssemblyFile_3F__3F__3F__3F__3F__3F_ (constinArgument_inSourceFileName, constinArgument_inProcessorName, constinArgument_inPredefinedRegisters, constinArgument_inAllRegisters, constinArgument_inActualConfigurationMap, var_assemblyString_7676, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 343)) ;
+      routine_pic_31__38_GenerateAssemblyFile_3F__3F__3F__3F__3F__3F_ (constinArgument_inSourceFileName, constinArgument_inProcessorName, constinArgument_inPredefinedRegisters, constinArgument_inAllRegisters, constinArgument_inActualConfigurationMap, var_assemblyString_7655, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 342)) ;
       }
     }
   }
@@ -9110,52 +8389,704 @@ void routine_pic_31__38_GenerateAssemblyFile_3F__3F__3F__3F__3F__3F_ (const GGS_
                                                                       const GGS_string constinArgument_inAssemblyCode,
                                                                       Compiler * inCompiler
                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_assemblyString_12168 = GGS_string ("  PROCESSOR ").add_operation (constinArgument_inProcessorName, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 367)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 367)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string (";--- Code\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 369)) ;
-  var_assemblyString_12168.plusAssignOperation(constinArgument_inAssemblyCode, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 370)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string (";--- Prefefined registers\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 372)) ;
-  UpEnumerator_registerTable enumerator_12391 (constinArgument_inPredefinedRegisters) ;
-  while (enumerator_12391.hasCurrentObject ()) {
-    GGS_u_33__32_ var_firstRegister_12429 = enumerator_12391.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 374)) ;
-    var_assemblyString_12168.plusAssignOperation(enumerator_12391.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 375)).add_operation (var_firstRegister_12429.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 375)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 375)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 375)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 375)) ;
-    enumerator_12391.gotoNextObject () ;
+  GGS_string var_assemblyString_12147 = GGS_string ("  PROCESSOR ").add_operation (constinArgument_inProcessorName, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 366)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 366)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string (";--- Code\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 368)) ;
+  var_assemblyString_12147.plusAssignOperation(constinArgument_inAssemblyCode, inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 369)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string (";--- Prefefined registers\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 371)) ;
+  UpEnumerator_registerTable enumerator_12370 (constinArgument_inPredefinedRegisters) ;
+  while (enumerator_12370.hasCurrentObject ()) {
+    GGS_u_33__32_ var_firstRegister_12408 = enumerator_12370.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 373)) ;
+    var_assemblyString_12147.plusAssignOperation(enumerator_12370.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 374)).add_operation (var_firstRegister_12408.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 374)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 374)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 374)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 374)) ;
+    enumerator_12370.gotoNextObject () ;
   }
-  var_assemblyString_12168.plusAssignOperation(GGS_string ("\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 377)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string (";--- User defined registers (in RAM)\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 379)) ;
-  UpEnumerator_registerTable enumerator_12694 (constinArgument_inAllRegisters) ;
-  while (enumerator_12694.hasCurrentObject ()) {
+  var_assemblyString_12147.plusAssignOperation(GGS_string ("\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 376)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string (";--- User defined registers (in RAM)\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 378)) ;
+  UpEnumerator_registerTable enumerator_12673 (constinArgument_inAllRegisters) ;
+  while (enumerator_12673.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = constinArgument_inPredefinedRegisters.getter_contains (enumerator_12694.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 381)).operator_not (SOURCE_FILE ("ipic18_code_generation.galgas4", 381)).boolEnum () ;
+      test_0 = constinArgument_inPredefinedRegisters.getter_contains (enumerator_12673.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 380)).operator_not (SOURCE_FILE ("ipic18_code_generation.galgas4", 380)).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        GGS_u_33__32_ var_firstRegister_12790 = enumerator_12694.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 382)) ;
-        var_assemblyString_12168.plusAssignOperation(enumerator_12694.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 383)).add_operation (var_firstRegister_12790.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 383)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 383)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 383)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 383)) ;
+        GGS_u_33__32_ var_firstRegister_12769 = enumerator_12673.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 381)) ;
+        var_assemblyString_12147.plusAssignOperation(enumerator_12673.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 382)).add_operation (var_firstRegister_12769.getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 382)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 382)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 382)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 382)) ;
       }
     }
-    enumerator_12694.gotoNextObject () ;
+    enumerator_12673.gotoNextObject () ;
   }
-  var_assemblyString_12168.plusAssignOperation(GGS_string ("\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 386)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string (";--- Piccolo defined symbols\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 388)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string ("W EQU 1\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 389)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string ("FAST EQU 1\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 390)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string ("BSR_ACCESS EQU 1\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 391)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string ("\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 385)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string (";--- Piccolo defined symbols\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 387)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string ("W EQU 1\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 388)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string ("FAST EQU 1\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 389)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string ("BSR_ACCESS EQU 1\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 390)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::greaterThan, constinArgument_inActualConfigurationMap.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 393)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::greaterThan, constinArgument_inActualConfigurationMap.getter_count (SOURCE_FILE ("ipic18_code_generation.galgas4", 392)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
-      var_assemblyString_12168.plusAssignOperation(GGS_string (";--- Configuration\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 394)) ;
-      UpEnumerator_actualConfigurationMap enumerator_13308 (constinArgument_inActualConfigurationMap) ;
-      while (enumerator_13308.hasCurrentObject ()) {
-        var_assemblyString_12168.plusAssignOperation(GGS_string ("  __config ").add_operation (enumerator_13308.current (HERE).readProperty_mRegisterAddress ().getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 396)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 396)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 396)).add_operation (enumerator_13308.current (HERE).readProperty_mRegisterValue ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 396)).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 396)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 396)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 396)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 396)) ;
-        enumerator_13308.gotoNextObject () ;
+      var_assemblyString_12147.plusAssignOperation(GGS_string (";--- Configuration\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 393)) ;
+      UpEnumerator_actualConfigurationMap enumerator_13287 (constinArgument_inActualConfigurationMap) ;
+      while (enumerator_13287.hasCurrentObject ()) {
+        var_assemblyString_12147.plusAssignOperation(GGS_string ("  __config ").add_operation (enumerator_13287.current (HERE).readProperty_mRegisterAddress ().getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 395)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 395)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 395)).add_operation (enumerator_13287.current (HERE).readProperty_mRegisterValue ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 395)).getter_hexString (SOURCE_FILE ("ipic18_code_generation.galgas4", 395)), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 395)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 395)), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 395)) ;
+        enumerator_13287.gotoNextObject () ;
       }
     }
   }
-  var_assemblyString_12168.plusAssignOperation(GGS_string (";---\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 400)) ;
-  var_assemblyString_12168.plusAssignOperation(GGS_string ("  END\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 401)) ;
-  GGS_string var_asmDestinationFile_13635 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 403)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 403)) ;
-  GGS_bool joker_13774 ; // Joker input parameter
-  var_assemblyString_12168.method_writeToFileWhenDifferentContents (var_asmDestinationFile_13635, joker_13774, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 404)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string (";---\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 399)) ;
+  var_assemblyString_12147.plusAssignOperation(GGS_string ("  END\n\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 400)) ;
+  GGS_string var_asmDestinationFile_13614 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("ipic18_code_generation.galgas4", 402)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 402)) ;
+  GGS_bool joker_13753 ; // Joker input parameter
+  var_assemblyString_12147.method_writeToFileWhenDifferentContents (var_asmDestinationFile_13614, joker_13753, inCompiler COMMA_SOURCE_FILE ("ipic18_code_generation.galgas4", 403)) ;
 }
 
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ComputedBraTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ComputedBraTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization /* constinArgument__5F_inSymbolTable */,
+                                                                        const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                        const GGS__5B_ipic_31__38_Block_5D_ /* constinArgument__5F_inBlockList */,
+                                                                        const GGS_string /* constinArgument__5F_inBlockLabel */,
+                                                                        GGS_bool & /* ioArgument__5F_ioOptimizationDone */,
+                                                                        GGS_string & /* ioArgument__5F_ioListFileContents */,
+                                                                        GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                        Compiler * /* inCompiler */
+                                                                        COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_ComputedBraTerminator temp_0 = this ;
+  outArgument_outOptimizedTerminator = temp_0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ComputedGotoTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ComputedGotoTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization /* constinArgument__5F_inSymbolTable */,
+                                                                         const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                         const GGS__5B_ipic_31__38_Block_5D_ /* constinArgument__5F_inBlockList */,
+                                                                         const GGS_string /* constinArgument__5F_inBlockLabel */,
+                                                                         GGS_bool & /* ioArgument__5F_ioOptimizationDone */,
+                                                                         GGS_string & /* ioArgument__5F_ioListFileContents */,
+                                                                         GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                         Compiler * /* inCompiler */
+                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_ComputedGotoTerminator temp_0 = this ;
+  outArgument_outOptimizedTerminator = temp_0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18JumpTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_JumpTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                 const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                 const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                 const GGS_string constinArgument_inBlockLabel,
+                                                                 GGS_bool & ioArgument_ioOptimizationDone,
+                                                                 GGS_string & ioArgument_ioListFileContents,
+                                                                 GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                 Compiler * inCompiler
+                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_JumpTerminator temp_0 = this ;
+  outArgument_outOptimizedTerminator = temp_0 ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    const GGS_ipic_31__38_JumpTerminator temp_2 = this ;
+    test_1 = GGS_bool (ComparisonKind::notEqual, constinArgument_inBlockLabel.objectCompare (temp_2.readProperty_mLabel ().readProperty_string ())).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      GGS_u_33__32_ var_targetBlockIndex_1499 ;
+      const GGS_ipic_31__38_JumpTerminator temp_3 = this ;
+      constinArgument_inSymbolTable.method_searchKey (temp_3.readProperty_mLabel (), var_targetBlockIndex_1499, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 39)) ;
+      GGS_ipic_31__38_Block var_targetBlock_1538 = constinArgument_inBlockList.readSubscript__3F_ (var_targetBlockIndex_1499, inCompiler COMMA_HERE) ;
+      GalgasBool test_4 = GalgasBool::boolTrue ;
+      if (GalgasBool::boolTrue == test_4) {
+        test_4 = GGS_bool (ComparisonKind::equal, var_targetBlock_1538.readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_optimize_block.galgas4", 41)))).operator_and (GGS_bool (ComparisonKind::equal, var_targetBlock_1538.readProperty_mInstructionList ().getter_count (SOURCE_FILE ("ipic18_optimize_block.galgas4", 42)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 41)).operator_and (GGS_bool (nullptr != dynamic_cast <const cPtr_ipic_31__38_SingleInstructionTerminator *> (var_targetBlock_1538.readProperty_mTerminator ().ptr ())) COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 42)).boolEnum () ;
+        if (GalgasBool::boolTrue == test_4) {
+          GGS_bool var_optimize_1796 ;
+          GalgasBool test_5 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_5) {
+            test_5 = GGS_bool (nullptr != dynamic_cast <const cPtr_ipic_31__38_JumpTerminator *> (var_targetBlock_1538.readProperty_mTerminator ().ptr ())).boolEnum () ;
+            if (GalgasBool::boolTrue == test_5) {
+              GGS_ipic_31__38_JumpTerminator temp_6 ;
+              if (var_targetBlock_1538.readProperty_mTerminator ().isValid ()) {
+                if (nullptr != dynamic_cast <const cPtr_ipic_31__38_JumpTerminator *> (var_targetBlock_1538.readProperty_mTerminator ().ptr ())) {
+                  temp_6 = (cPtr_ipic_31__38_JumpTerminator *) var_targetBlock_1538.readProperty_mTerminator ().ptr () ;
+                }else{
+                  inCompiler->castError ("@ipic_31__38_JumpTerminator", var_targetBlock_1538.readProperty_mTerminator ().ptr ()->internalDescription () COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 46)) ;
+                }
+              }
+              GGS_ipic_31__38_JumpTerminator var_candidate_1904 = temp_6 ;
+              const GGS_ipic_31__38_JumpTerminator temp_7 = this ;
+              var_optimize_1796 = GGS_bool (ComparisonKind::notEqual, temp_7.readProperty_mLabel ().readProperty_string ().objectCompare (var_candidate_1904.readProperty_mLabel ().readProperty_string ())) ;
+            }
+          }
+          if (GalgasBool::boolFalse == test_5) {
+            var_optimize_1796 = GGS_bool (true) ;
+          }
+          GalgasBool test_8 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_8) {
+            test_8 = var_optimize_1796.boolEnum () ;
+            if (GalgasBool::boolTrue == test_8) {
+              outArgument_outOptimizedTerminator = var_targetBlock_1538.readProperty_mTerminator () ;
+              ioArgument_ioOptimizationDone = GGS_bool (true) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [P] ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 54)).add_operation (GGS_string (": "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 54)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 54)) ;
+              const GGS_ipic_31__38_JumpTerminator temp_9 = this ;
+              ioArgument_ioListFileContents.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_JumpTerminator *) temp_9.ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 55)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 55)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" -> "), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 56)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_AbstractBlockTerminator *) outArgument_outOptimizedTerminator.ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 57)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 57)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 58)) ;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ConditionalJumpTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ConditionalJumpTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                            const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                            const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                            const GGS_string constinArgument_inBlockLabel,
+                                                                            GGS_bool & ioArgument_ioOptimizationDone,
+                                                                            GGS_string & ioArgument_ioListFileContents,
+                                                                            GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_ipic_31__38_ConditionalJumpTerminator temp_1 = this ;
+    const GGS_ipic_31__38_ConditionalJumpTerminator temp_2 = this ;
+    test_0 = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mTargetLabelWhenTrue ().readProperty_string ().objectCompare (temp_2.readProperty_mTargetLabelWhenFalse ().readProperty_string ())).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      const GGS_ipic_31__38_ConditionalJumpTerminator temp_3 = this ;
+      const GGS_ipic_31__38_ConditionalJumpTerminator temp_4 = this ;
+      outArgument_outOptimizedTerminator = GGS_ipic_31__38_JumpTerminator::init_21__21__21_ (temp_3.readProperty_mInstructionLocation (), temp_4.readProperty_mTargetLabelWhenFalse (), GGS_jumpInstructionKind::class_func_ipicRelative (SOURCE_FILE ("ipic18_optimize_block.galgas4", 80)), inCompiler COMMA_HERE) ;
+      ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      const GGS_ipic_31__38_ConditionalJumpTerminator temp_5 = this ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [U] ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 83)).add_operation (GGS_string (", useless terminator condition: replaced by JUMP "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 83)).add_operation (temp_5.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 83)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 83)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 83)) ;
+      const GGS_ipic_31__38_ConditionalJumpTerminator temp_6 = this ;
+      GenericArray <FixItDescription> fixItArray7 ;
+      inCompiler->emitSemanticWarning (temp_6.readProperty_mInstructionLocation (), GGS_string ("useless condition deleted"), fixItArray7  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 84)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GGS_bool var_optimized_3452 = GGS_bool (false) ;
+    const GGS_ipic_31__38_ConditionalJumpTerminator temp_8 = this ;
+    GGS_lstring var_targetLabelWhenTrue_3515 = temp_8.readProperty_mTargetLabelWhenTrue () ;
+    GalgasBool test_9 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_9) {
+      const GGS_ipic_31__38_ConditionalJumpTerminator temp_10 = this ;
+      test_9 = GGS_bool (ComparisonKind::notEqual, constinArgument_inBlockLabel.objectCompare (temp_10.readProperty_mTargetLabelWhenTrue ().readProperty_string ())).boolEnum () ;
+      if (GalgasBool::boolTrue == test_9) {
+        GGS_u_33__32_ var_targetBlockIndex_3692 ;
+        const GGS_ipic_31__38_ConditionalJumpTerminator temp_11 = this ;
+        constinArgument_inSymbolTable.method_searchKey (temp_11.readProperty_mTargetLabelWhenTrue (), var_targetBlockIndex_3692, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 90)) ;
+        GGS_ipic_31__38_Block var_targetBlock_3733 = constinArgument_inBlockList.readSubscript__3F_ (var_targetBlockIndex_3692, inCompiler COMMA_HERE) ;
+        GalgasBool test_12 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_12) {
+          test_12 = GGS_bool (ComparisonKind::equal, var_targetBlock_3733.readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_optimize_block.galgas4", 92)))).boolEnum () ;
+          if (GalgasBool::boolTrue == test_12) {
+            test_12 = GGS_bool (ComparisonKind::equal, var_targetBlock_3733.readProperty_mInstructionList ().getter_count (SOURCE_FILE ("ipic18_optimize_block.galgas4", 93)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+            if (GalgasBool::boolTrue == test_12) {
+              GGS_ipic_31__38_JumpTerminator var_targetBlockJumpTerminator_3922 (dynamic_cast <const cPtr_ipic_31__38_JumpTerminator *> (var_targetBlock_3733.readProperty_mTerminator ().ptr ())) ;
+              if (nullptr == var_targetBlockJumpTerminator_3922.ptr ()) {
+                test_12 = GalgasBool::boolFalse ;
+              }
+              if (GalgasBool::boolTrue == test_12) {
+                var_targetLabelWhenTrue_3515 = var_targetBlockJumpTerminator_3922.readProperty_mLabel () ;
+                GalgasBool test_13 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_13) {
+                  const GGS_ipic_31__38_ConditionalJumpTerminator temp_14 = this ;
+                  test_13 = GGS_bool (ComparisonKind::notEqual, temp_14.readProperty_mTargetLabelWhenTrue ().readProperty_string ().objectCompare (var_targetLabelWhenTrue_3515.readProperty_string ())).boolEnum () ;
+                  if (GalgasBool::boolTrue == test_13) {
+                    var_optimized_3452 = GGS_bool (true) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [P] ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 98)).add_operation (GGS_string (", jump optimization: "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 98)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 98)) ;
+                    const GGS_ipic_31__38_ConditionalJumpTerminator temp_15 = this ;
+                    ioArgument_ioListFileContents.plusAssignOperation(temp_15.readProperty_mTargetLabelWhenTrue ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 99)) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" -> "), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 100)) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(var_targetLabelWhenTrue_3515.readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 101)) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 102)) ;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    const GGS_ipic_31__38_ConditionalJumpTerminator temp_16 = this ;
+    GGS_lstring var_targetLabelWhenFalse_4532 = temp_16.readProperty_mTargetLabelWhenFalse () ;
+    GalgasBool test_17 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_17) {
+      const GGS_ipic_31__38_ConditionalJumpTerminator temp_18 = this ;
+      test_17 = GGS_bool (ComparisonKind::notEqual, constinArgument_inBlockLabel.objectCompare (temp_18.readProperty_mTargetLabelWhenFalse ().readProperty_string ())).boolEnum () ;
+      if (GalgasBool::boolTrue == test_17) {
+        GGS_u_33__32_ var_targetBlockIndex_4713 ;
+        const GGS_ipic_31__38_ConditionalJumpTerminator temp_19 = this ;
+        constinArgument_inSymbolTable.method_searchKey (temp_19.readProperty_mTargetLabelWhenFalse (), var_targetBlockIndex_4713, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 109)) ;
+        GGS_ipic_31__38_Block var_targetBlock_4754 = constinArgument_inBlockList.readSubscript__3F_ (var_targetBlockIndex_4713, inCompiler COMMA_HERE) ;
+        GalgasBool test_20 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_20) {
+          test_20 = GGS_bool (ComparisonKind::equal, var_targetBlock_4754.readProperty_mAddress ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("ipic18_optimize_block.galgas4", 111)))).boolEnum () ;
+          if (GalgasBool::boolTrue == test_20) {
+            test_20 = GGS_bool (ComparisonKind::equal, var_targetBlock_4754.readProperty_mInstructionList ().getter_count (SOURCE_FILE ("ipic18_optimize_block.galgas4", 112)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+            if (GalgasBool::boolTrue == test_20) {
+              GGS_ipic_31__38_JumpTerminator var_targetBlockJumpTerminator_4941 (dynamic_cast <const cPtr_ipic_31__38_JumpTerminator *> (var_targetBlock_4754.readProperty_mTerminator ().ptr ())) ;
+              if (nullptr == var_targetBlockJumpTerminator_4941.ptr ()) {
+                test_20 = GalgasBool::boolFalse ;
+              }
+              if (GalgasBool::boolTrue == test_20) {
+                var_targetLabelWhenFalse_4532 = var_targetBlockJumpTerminator_4941.readProperty_mLabel () ;
+                GalgasBool test_21 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_21) {
+                  const GGS_ipic_31__38_ConditionalJumpTerminator temp_22 = this ;
+                  test_21 = GGS_bool (ComparisonKind::notEqual, temp_22.readProperty_mTargetLabelWhenFalse ().readProperty_string ().objectCompare (var_targetLabelWhenFalse_4532.readProperty_string ())).boolEnum () ;
+                  if (GalgasBool::boolTrue == test_21) {
+                    var_optimized_3452 = GGS_bool (true) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [P] ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 117)).add_operation (GGS_string (", jump optimization: "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 117)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 117)) ;
+                    const GGS_ipic_31__38_ConditionalJumpTerminator temp_23 = this ;
+                    ioArgument_ioListFileContents.plusAssignOperation(temp_23.readProperty_mTargetLabelWhenFalse ().readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 118)) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" -> "), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 119)) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(var_targetLabelWhenFalse_4532.readProperty_string (), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 120)) ;
+                    ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 121)) ;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    GalgasBool test_24 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_24) {
+      test_24 = var_optimized_3452.boolEnum () ;
+      if (GalgasBool::boolTrue == test_24) {
+        ioArgument_ioOptimizationDone = GGS_bool (true) ;
+        const GGS_ipic_31__38_ConditionalJumpTerminator temp_25 = this ;
+        const GGS_ipic_31__38_ConditionalJumpTerminator temp_26 = this ;
+        const GGS_ipic_31__38_ConditionalJumpTerminator temp_27 = this ;
+        const GGS_ipic_31__38_ConditionalJumpTerminator temp_28 = this ;
+        outArgument_outOptimizedTerminator = GGS_ipic_31__38_ConditionalJumpTerminator::init_21__21__21__21__21__21_ (temp_25.readProperty_mInstructionLocation (), temp_26.readProperty_mConditionalBranch (), var_targetLabelWhenTrue_3515, temp_27.readProperty_mBranchModeOnTrueLabel (), var_targetLabelWhenFalse_4532, temp_28.readProperty_mBranchModeOnFalseLabel (), inCompiler COMMA_HERE) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_24) {
+      const GGS_ipic_31__38_ConditionalJumpTerminator temp_29 = this ;
+      outArgument_outOptimizedTerminator = temp_29 ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18IncDecRegisterTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_IncDecRegisterTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                           const GGS_optimizeFlagStruct constinArgument_inOptimizeFlagStruct,
+                                                                           const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                           const GGS_string constinArgument_inBlockLabel,
+                                                                           GGS_bool & ioArgument_ioOptimizationDone,
+                                                                           GGS_string & ioArgument_ioListFileContents,
+                                                                           GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                           Compiler * inCompiler
+                                                                           COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_bool var_optimization_8609 = GGS_bool (false) ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedTrueTerminator_8838 ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedFalseTerminator_8907 ;
+  GGS_bool var_identicalTerminators_8948 ;
+  const GGS_ipic_31__38_IncDecRegisterTerminator temp_0 = this ;
+  callExtensionMethod_getOptimizedTerminators ((cPtr_ipic_31__38_IncDecRegisterTerminator *) temp_0.ptr (), constinArgument_inSymbolTable, constinArgument_inOptimizeFlagStruct, constinArgument_inBlockList, constinArgument_inBlockLabel, var_optimization_8609, ioArgument_ioListFileContents, var_optimizedTrueTerminator_8838, var_optimizedFalseTerminator_8907, var_identicalTerminators_8948, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 204)) ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = var_identicalTerminators_8948.boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      const GGS_ipic_31__38_IncDecRegisterTerminator temp_2 = this ;
+      outArgument_outOptimizedTerminator = temp_2 ;
+      const GGS_ipic_31__38_IncDecRegisterTerminator temp_3 = this ;
+      GenericArray <FixItDescription> fixItArray4 ;
+      inCompiler->emitSemanticError (temp_3.readProperty_mInstructionLocation (), GGS_string ("useless decf/incf condition should be replaced by decf/incf instruction"), fixItArray4  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 217)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_1) {
+    GalgasBool test_5 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_5) {
+      test_5 = var_optimization_8609.boolEnum () ;
+      if (GalgasBool::boolTrue == test_5) {
+        const GGS_ipic_31__38_IncDecRegisterTerminator temp_6 = this ;
+        const GGS_ipic_31__38_IncDecRegisterTerminator temp_7 = this ;
+        const GGS_ipic_31__38_IncDecRegisterTerminator temp_8 = this ;
+        const GGS_ipic_31__38_IncDecRegisterTerminator temp_9 = this ;
+        outArgument_outOptimizedTerminator = GGS_ipic_31__38_IncDecRegisterTerminator::init_21__21__21__21__21__21_ (temp_6.readProperty_mInstructionLocation (), var_optimizedTrueTerminator_8838, var_optimizedFalseTerminator_8907, temp_7.readProperty_mRegisterDescription (), temp_8.readProperty_mIncrement (), temp_9.readProperty_m_5F_W_5F_isDestination (), inCompiler COMMA_HERE) ;
+        ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_5) {
+      const GGS_ipic_31__38_IncDecRegisterTerminator temp_10 = this ;
+      outArgument_outOptimizedTerminator = temp_10 ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @pic18BitTestTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_pic_31__38_BitTestTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                   const GGS_optimizeFlagStruct constinArgument_inOptimizeFlagStruct,
+                                                                   const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                   const GGS_string constinArgument_inBlockLabel,
+                                                                   GGS_bool & ioArgument_ioOptimizationDone,
+                                                                   GGS_string & ioArgument_ioListFileContents,
+                                                                   GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                   Compiler * inCompiler
+                                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_bool var_optimization_9939 = GGS_bool (false) ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedTrueTerminator_10168 ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedFalseTerminator_10237 ;
+  GGS_bool var_identicalTerminators_10278 ;
+  const GGS_pic_31__38_BitTestTerminator temp_0 = this ;
+  callExtensionMethod_getOptimizedTerminators ((cPtr_pic_31__38_BitTestTerminator *) temp_0.ptr (), constinArgument_inSymbolTable, constinArgument_inOptimizeFlagStruct, constinArgument_inBlockList, constinArgument_inBlockLabel, var_optimization_9939, ioArgument_ioListFileContents, var_optimizedTrueTerminator_10168, var_optimizedFalseTerminator_10237, var_identicalTerminators_10278, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 244)) ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = var_identicalTerminators_10278.boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      outArgument_outOptimizedTerminator = var_optimizedTrueTerminator_10168 ;
+      ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [U] ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 258)).add_operation (GGS_string (", useless terminator condition: replaced by "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 258)).add_operation (callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) var_optimizedTrueTerminator_10168.ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 258)), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 258)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 258)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 258)) ;
+      const GGS_pic_31__38_BitTestTerminator temp_2 = this ;
+      GenericArray <FixItDescription> fixItArray3 ;
+      inCompiler->emitSemanticWarning (temp_2.readProperty_mInstructionLocation (), GGS_string ("useless condition deleted"), fixItArray3  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 259)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_1) {
+    GalgasBool test_4 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_4) {
+      test_4 = var_optimization_9939.boolEnum () ;
+      if (GalgasBool::boolTrue == test_4) {
+        const GGS_pic_31__38_BitTestTerminator temp_5 = this ;
+        const GGS_pic_31__38_BitTestTerminator temp_6 = this ;
+        const GGS_pic_31__38_BitTestTerminator temp_7 = this ;
+        outArgument_outOptimizedTerminator = GGS_pic_31__38_BitTestTerminator::init_21__21__21__21__21_ (temp_5.readProperty_mInstructionLocation (), var_optimizedTrueTerminator_10168, var_optimizedFalseTerminator_10237, temp_6.readProperty_mRegisterDescription (), temp_7.readProperty_mBitNumber (), inCompiler COMMA_HERE) ;
+        ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_4) {
+      const GGS_pic_31__38_BitTestTerminator temp_8 = this ;
+      outArgument_outOptimizedTerminator = temp_8 ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @pic18RegisterComparisonTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_pic_31__38_RegisterComparisonTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                              const GGS_optimizeFlagStruct constinArgument_inOptimizeFlagStruct,
+                                                                              const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                              const GGS_string constinArgument_inBlockLabel,
+                                                                              GGS_bool & ioArgument_ioOptimizationDone,
+                                                                              GGS_string & ioArgument_ioListFileContents,
+                                                                              GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_bool var_optimization_11402 = GGS_bool (false) ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedTrueTerminator_11625 ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedFalseTerminator_11694 ;
+  GGS_bool var_identicalTerminators_11735 ;
+  const GGS_pic_31__38_RegisterComparisonTerminator temp_0 = this ;
+  callExtensionMethod_getOptimizedTerminators ((cPtr_pic_31__38_RegisterComparisonTerminator *) temp_0.ptr (), constinArgument_inSymbolTable, constinArgument_inOptimizeFlagStruct, constinArgument_inBlockList, constinArgument_inBlockLabel, var_optimization_11402, ioArgument_ioListFileContents, var_optimizedTrueTerminator_11625, var_optimizedFalseTerminator_11694, var_identicalTerminators_11735, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 284)) ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = var_identicalTerminators_11735.boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      outArgument_outOptimizedTerminator = var_optimizedTrueTerminator_11625 ;
+      ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [U] ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 298)).add_operation (GGS_string (", useless terminator condition: replaced by "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 298)).add_operation (callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) var_optimizedTrueTerminator_11625.ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 298)), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 298)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 298)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 298)) ;
+      const GGS_pic_31__38_RegisterComparisonTerminator temp_2 = this ;
+      GenericArray <FixItDescription> fixItArray3 ;
+      inCompiler->emitSemanticWarning (temp_2.readProperty_mInstructionLocation (), GGS_string ("useless condition deleted"), fixItArray3  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 299)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_1) {
+    GalgasBool test_4 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_4) {
+      test_4 = var_optimization_11402.boolEnum () ;
+      if (GalgasBool::boolTrue == test_4) {
+        const GGS_pic_31__38_RegisterComparisonTerminator temp_5 = this ;
+        const GGS_pic_31__38_RegisterComparisonTerminator temp_6 = this ;
+        const GGS_pic_31__38_RegisterComparisonTerminator temp_7 = this ;
+        outArgument_outOptimizedTerminator = GGS_pic_31__38_RegisterComparisonTerminator::init_21__21__21__21__21_ (temp_5.readProperty_mInstructionLocation (), var_optimizedTrueTerminator_11625, var_optimizedFalseTerminator_11694, temp_6.readProperty_mRegisterDescription (), temp_7.readProperty_mComparison (), inCompiler COMMA_HERE) ;
+        ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_4) {
+      const GGS_pic_31__38_RegisterComparisonTerminator temp_8 = this ;
+      outArgument_outOptimizedTerminator = temp_8 ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @pic18TestRegisterTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_pic_31__38_TestRegisterTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                        const GGS_optimizeFlagStruct constinArgument_inOptimizeFlagStruct,
+                                                                        const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                        const GGS_string constinArgument_inBlockLabel,
+                                                                        GGS_bool & ioArgument_ioOptimizationDone,
+                                                                        GGS_string & ioArgument_ioListFileContents,
+                                                                        GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                        Compiler * inCompiler
+                                                                        COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_bool var_optimization_12865 = GGS_bool (false) ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedTrueTerminator_13088 ;
+  GGS_ipic_31__38_SingleInstructionTerminator var_optimizedFalseTerminator_13157 ;
+  GGS_bool var_identicalTerminators_13198 ;
+  const GGS_pic_31__38_TestRegisterTerminator temp_0 = this ;
+  callExtensionMethod_getOptimizedTerminators ((cPtr_pic_31__38_TestRegisterTerminator *) temp_0.ptr (), constinArgument_inSymbolTable, constinArgument_inOptimizeFlagStruct, constinArgument_inBlockList, constinArgument_inBlockLabel, var_optimization_12865, ioArgument_ioListFileContents, var_optimizedTrueTerminator_13088, var_optimizedFalseTerminator_13157, var_identicalTerminators_13198, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 324)) ;
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    test_1 = var_identicalTerminators_13198.boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      outArgument_outOptimizedTerminator = var_optimizedTrueTerminator_13088 ;
+      ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  [U] ").add_operation (constinArgument_inBlockLabel, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 338)).add_operation (GGS_string (", useless terminator condition: replaced by "), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 338)).add_operation (callExtensionGetter_terminatorDisplay ((const cPtr_ipic_31__38_SingleInstructionTerminator *) var_optimizedTrueTerminator_13088.ptr (), GGS_string::makeEmptyString (), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 338)), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 338)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 338)), inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 338)) ;
+      const GGS_pic_31__38_TestRegisterTerminator temp_2 = this ;
+      GenericArray <FixItDescription> fixItArray3 ;
+      inCompiler->emitSemanticWarning (temp_2.readProperty_mInstructionLocation (), GGS_string ("useless condition deleted"), fixItArray3  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 339)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_1) {
+    GalgasBool test_4 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_4) {
+      test_4 = var_optimization_12865.boolEnum () ;
+      if (GalgasBool::boolTrue == test_4) {
+        const GGS_pic_31__38_TestRegisterTerminator temp_5 = this ;
+        const GGS_pic_31__38_TestRegisterTerminator temp_6 = this ;
+        outArgument_outOptimizedTerminator = GGS_pic_31__38_TestRegisterTerminator::init_21__21__21__21_ (temp_5.readProperty_mInstructionLocation (), var_optimizedTrueTerminator_13088, var_optimizedFalseTerminator_13157, temp_6.readProperty_mRegisterDescription (), inCompiler COMMA_HERE) ;
+        ioArgument_ioOptimizationDone = GGS_bool (true) ;
+      }
+    }
+    if (GalgasBool::boolFalse == test_4) {
+      const GGS_pic_31__38_TestRegisterTerminator temp_7 = this ;
+      outArgument_outOptimizedTerminator = temp_7 ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18RetfieTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_RetfieTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization /* constinArgument__5F_inSymbolTable */,
+                                                                   const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                   const GGS__5B_ipic_31__38_Block_5D_ /* constinArgument__5F_inBlockList */,
+                                                                   const GGS_string /* constinArgument__5F_inBlockLabel */,
+                                                                   GGS_bool & /* ioArgument__5F_ioOptimizationDone */,
+                                                                   GGS_string & /* ioArgument__5F_ioListFileContents */,
+                                                                   GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                   Compiler * /* inCompiler */
+                                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_RetfieTerminator temp_0 = this ;
+  outArgument_outOptimizedTerminator = temp_0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18RetlwTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_RetlwTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization /* constinArgument__5F_inSymbolTable */,
+                                                                  const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                  const GGS__5B_ipic_31__38_Block_5D_ /* constinArgument__5F_inBlockList */,
+                                                                  const GGS_string /* constinArgument__5F_inBlockLabel */,
+                                                                  GGS_bool & /* ioArgument__5F_ioOptimizationDone */,
+                                                                  GGS_string & /* ioArgument__5F_ioListFileContents */,
+                                                                  GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                  Compiler * /* inCompiler */
+                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_RetlwTerminator temp_0 = this ;
+  outArgument_outOptimizedTerminator = temp_0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ReturnTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ReturnTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization /* constinArgument__5F_inSymbolTable */,
+                                                                   const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                   const GGS__5B_ipic_31__38_Block_5D_ /* constinArgument__5F_inBlockList */,
+                                                                   const GGS_string /* constinArgument__5F_inBlockLabel */,
+                                                                   GGS_bool & /* ioArgument__5F_ioOptimizationDone */,
+                                                                   GGS_string & /* ioArgument__5F_ioListFileContents */,
+                                                                   GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                   Compiler * /* inCompiler */
+                                                                   COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_ReturnTerminator temp_0 = this ;
+  outArgument_outOptimizedTerminator = temp_0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ComputedRETLWTerminator.optimizeTerminator
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ComputedRETLWTerminator::method_optimizeTerminator (const GGS_symbolTableForBlockOptimization /* constinArgument__5F_inSymbolTable */,
+                                                                          const GGS_optimizeFlagStruct /* constinArgument__5F_inOptimizeFlagStruct */,
+                                                                          const GGS__5B_ipic_31__38_Block_5D_ /* constinArgument__5F_inBlockList */,
+                                                                          const GGS_string /* constinArgument__5F_inBlockLabel */,
+                                                                          GGS_bool & /* ioArgument__5F_ioOptimizationDone */,
+                                                                          GGS_string & /* ioArgument__5F_ioListFileContents */,
+                                                                          GGS_ipic_31__38_AbstractBlockTerminator & outArgument_outOptimizedTerminator,
+                                                                          Compiler * /* inCompiler */
+                                                                          COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_ipic_31__38_ComputedRETLWTerminator temp_0 = this ;
+  outArgument_outOptimizedTerminator = temp_0 ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterGoto2block??&
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterGoto_32_block_3F__3F__26_ (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                             const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                             GGS_stringset & ioArgument_ioReferencedBlockSet,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = ioArgument_ioReferencedBlockSet.getter_contains (GGS_string ("_computed_goto_2") COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 414)).operator_not (SOURCE_FILE ("ipic18_optimize_block.galgas4", 414)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      ioArgument_ioReferencedBlockSet.plusPlusAssignOperation (GGS_string ("_computed_goto_2")  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 415)) ;
+      GGS_u_33__32_ var_blockIndex_16268 ;
+      constinArgument_inSymbolTable.method_searchKey (GGS_string ("_computed_goto_2").getter_nowhere (SOURCE_FILE ("ipic18_optimize_block.galgas4", 416)), var_blockIndex_16268, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 416)) ;
+      GGS_ipic_31__38_Block var_b_16301 = constinArgument_inBlockList.readSubscript__3F_ (var_blockIndex_16268, inCompiler COMMA_HERE) ;
+      extensionMethod_enterReferencedLabels (var_b_16301, constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 418)) ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Routine enterGoto4block??&
+//--------------------------------------------------------------------------------------------------
+
+void routine_enterGoto_34_block_3F__3F__26_ (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                             const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                             GGS_stringset & ioArgument_ioReferencedBlockSet,
+                                             Compiler * inCompiler
+                                             COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = ioArgument_ioReferencedBlockSet.getter_contains (GGS_string ("_computed_goto_4") COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 432)).operator_not (SOURCE_FILE ("ipic18_optimize_block.galgas4", 432)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      ioArgument_ioReferencedBlockSet.plusPlusAssignOperation (GGS_string ("_computed_goto_4")  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 433)) ;
+      GGS_u_33__32_ var_blockIndex_16854 ;
+      constinArgument_inSymbolTable.method_searchKey (GGS_string ("_computed_goto_4").getter_nowhere (SOURCE_FILE ("ipic18_optimize_block.galgas4", 434)), var_blockIndex_16854, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 434)) ;
+      GGS_ipic_31__38_Block var_b_16887 = constinArgument_inBlockList.readSubscript__3F_ (var_blockIndex_16854, inCompiler COMMA_HERE) ;
+      extensionMethod_enterReferencedLabels (var_b_16887, constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 436)) ;
+    }
+  }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ComputedRETLWTerminator.enterTerminatorReferencedLabels
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ComputedRETLWTerminator::method_enterTerminatorReferencedLabels (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                                       const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                                       GGS_stringset & ioArgument_ioReferencedBlockSet,
+                                                                                       Compiler * inCompiler
+                                                                                       COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  routine_enterGoto_32_block_3F__3F__26_ (constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 450)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ComputedBraTerminator.enterTerminatorReferencedLabels
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ComputedBraTerminator::method_enterTerminatorReferencedLabels (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                                     const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                                     GGS_stringset & ioArgument_ioReferencedBlockSet,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  routine_enterGoto_32_block_3F__3F__26_ (constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 463)) ;
+  }
+  const GGS_ipic_31__38_ComputedBraTerminator temp_0 = this ;
+  UpEnumerator__5B_lstring_5D_ enumerator_17794 (temp_0.readProperty_mTargetLabels ()) ;
+  while (enumerator_17794.hasCurrentObject ()) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      test_1 = ioArgument_ioReferencedBlockSet.getter_contains (enumerator_17794.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 469)).operator_not (SOURCE_FILE ("ipic18_optimize_block.galgas4", 469)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_1) {
+        ioArgument_ioReferencedBlockSet.plusPlusAssignOperation (enumerator_17794.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 470)) ;
+        GGS_u_33__32_ var_blockIndex_17952 ;
+        constinArgument_inSymbolTable.method_searchKey (enumerator_17794.current (HERE), var_blockIndex_17952, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 471)) ;
+        GGS_ipic_31__38_Block var_b_17987 = constinArgument_inBlockList.readSubscript__3F_ (var_blockIndex_17952, inCompiler COMMA_HERE) ;
+        extensionMethod_enterReferencedLabels (var_b_17987, constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 473)) ;
+      }
+    }
+    enumerator_17794.gotoNextObject () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18ComputedGotoTerminator.enterTerminatorReferencedLabels
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_ComputedGotoTerminator::method_enterTerminatorReferencedLabels (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                                      const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                                      GGS_stringset & ioArgument_ioReferencedBlockSet,
+                                                                                      Compiler * inCompiler
+                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  routine_enterGoto_34_block_3F__3F__26_ (constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 488)) ;
+  }
+  const GGS_ipic_31__38_ComputedGotoTerminator temp_0 = this ;
+  UpEnumerator__5B_lstring_5D_ enumerator_18537 (temp_0.readProperty_mTargetLabels ()) ;
+  while (enumerator_18537.hasCurrentObject ()) {
+    GalgasBool test_1 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_1) {
+      test_1 = ioArgument_ioReferencedBlockSet.getter_contains (enumerator_18537.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 494)).operator_not (SOURCE_FILE ("ipic18_optimize_block.galgas4", 494)).boolEnum () ;
+      if (GalgasBool::boolTrue == test_1) {
+        ioArgument_ioReferencedBlockSet.plusPlusAssignOperation (enumerator_18537.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 495)) ;
+        GGS_u_33__32_ var_blockIndex_18695 ;
+        constinArgument_inSymbolTable.method_searchKey (enumerator_18537.current (HERE), var_blockIndex_18695, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 496)) ;
+        GGS_ipic_31__38_Block var_b_18730 = constinArgument_inBlockList.readSubscript__3F_ (var_blockIndex_18695, inCompiler COMMA_HERE) ;
+        extensionMethod_enterReferencedLabels (var_b_18730, constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 498)) ;
+      }
+    }
+    enumerator_18537.gotoNextObject () ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @ipic18JumpTerminator.enterTerminatorReferencedLabels
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_ipic_31__38_JumpTerminator::method_enterTerminatorReferencedLabels (const GGS_symbolTableForBlockOptimization constinArgument_inSymbolTable,
+                                                                              const GGS__5B_ipic_31__38_Block_5D_ constinArgument_inBlockList,
+                                                                              GGS_stringset & ioArgument_ioReferencedBlockSet,
+                                                                              Compiler * inCompiler
+                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_ipic_31__38_JumpTerminator temp_1 = this ;
+    test_0 = ioArgument_ioReferencedBlockSet.getter_contains (temp_1.readProperty_mLabel ().readProperty_string () COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 513)).operator_not (SOURCE_FILE ("ipic18_optimize_block.galgas4", 513)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      const GGS_ipic_31__38_JumpTerminator temp_2 = this ;
+      ioArgument_ioReferencedBlockSet.plusPlusAssignOperation (temp_2.readProperty_mLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 514)) ;
+      GGS_u_33__32_ var_blockIndex_19334 ;
+      const GGS_ipic_31__38_JumpTerminator temp_3 = this ;
+      constinArgument_inSymbolTable.method_searchKey (temp_3.readProperty_mLabel (), var_blockIndex_19334, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 515)) ;
+      GGS_ipic_31__38_Block var_b_19367 = constinArgument_inBlockList.readSubscript__3F_ (var_blockIndex_19334, inCompiler COMMA_HERE) ;
+      extensionMethod_enterReferencedLabels (var_b_19367, constinArgument_inSymbolTable, constinArgument_inBlockList, ioArgument_ioReferencedBlockSet, inCompiler COMMA_SOURCE_FILE ("ipic18_optimize_block.galgas4", 517)) ;
+    }
+  }
+}
 

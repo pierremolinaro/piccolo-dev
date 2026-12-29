@@ -20755,7 +20755,7 @@ void cGrammar_pic_31__38__5F_include_5F_grammar::performOnlySyntaxAnalysis (Comp
 //
 //--------------------------------------------------------------------------------------------------
 
-void cGrammar_pic_31__38__5F_include_5F_grammar::_performSourceFileParsing_ (Compiler * inCompiler,
+void cGrammar_pic_31__38__5F_include_5F_grammar::performSourceFileParsing_ (Compiler * inCompiler,
                                 GGS_lstring inFilePath,
                                 GGS__5B_pic_31__38_InterruptDefinition_5D_ &  parameter_1,
                                 GGS__5B_pic_31__38_RoutineDefinition_5D_ &  parameter_2,

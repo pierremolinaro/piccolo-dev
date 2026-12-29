@@ -1,496 +1,5 @@
 #include "all-declarations-9.h"
 //--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_JUMP.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_JUMP::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                   Compiler * /* inCompiler */
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_midrange_5F_instruction_5F_JUMP temp_0 = this ;
-  ioArgument_ioUsedRoutines.plusPlusAssignOperation (temp_0.readProperty_mTargetLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 26)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_GOTO.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_GOTO::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                   Compiler * /* inCompiler */
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_midrange_5F_instruction_5F_GOTO temp_0 = this ;
-  ioArgument_ioUsedRoutines.plusPlusAssignOperation (temp_0.readProperty_mTargetLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 33)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_CALL.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_CALL::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                   Compiler * /* inCompiler */
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_midrange_5F_instruction_5F_CALL temp_0 = this ;
-  ioArgument_ioUsedRoutines.plusPlusAssignOperation (temp_0.readProperty_mTargetLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 40)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_FOREVER.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_FOREVER::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_midrange_5F_instruction_5F_FOREVER temp_0 = this ;
-  routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (temp_0.readProperty_mInstructionList (), ioArgument_ioUsedRoutines, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 47)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_STATIC_REPEAT.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_0 = this ;
-  routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (temp_0.readProperty_mInstructionList (), ioArgument_ioUsedRoutines, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 54)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_MNOP.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_MNOP::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                   Compiler * /* inCompiler */
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_F.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_F::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                Compiler * /* inCompiler */
-                                                                COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_CLRW.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_CLRW::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                   Compiler * /* inCompiler */
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_CLRWDT.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_CLRWDT::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                     Compiler * /* inCompiler */
-                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_SLEEP.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_SLEEP::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                    Compiler * /* inCompiler */
-                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_FB.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_FB::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                 Compiler * /* inCompiler */
-                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_NOP.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_NOP::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                  Compiler * /* inCompiler */
-                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_banksel.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_banksel::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                      Compiler * /* inCompiler */
-                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrangeInstruction_checkbank.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrangeInstruction_5F_checkbank::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                    Compiler * /* inCompiler */
-                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrangeInstruction_checknobank.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrangeInstruction_5F_checknobank::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                      Compiler * /* inCompiler */
-                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_banksel_register.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_banksel_5F_register::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                                  Compiler * /* inCompiler */
-                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_do_while.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_do_5F_while::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_midrange_5F_instruction_5F_do_5F_while temp_0 = this ;
-  routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (temp_0.readProperty_mRepeatedInstructionList (), ioArgument_ioUsedRoutines, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 127)) ;
-  }
-  const GGS_midrange_5F_instruction_5F_do_5F_while temp_1 = this ;
-  UpEnumerator__5B_midrange_5F_part_5D_ enumerator_4161 (temp_1.readProperty_mWhilePartList ()) ;
-  while (enumerator_4161.hasCurrentObject ()) {
-    {
-    routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (enumerator_4161.current (HERE).readProperty_mInstructionList (), ioArgument_ioUsedRoutines, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 129)) ;
-    }
-    enumerator_4161.gotoNextObject () ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_nobanksel.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_nobanksel::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                        Compiler * /* inCompiler */
-                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_savebank.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_savebank::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                       Compiler * inCompiler
-                                                                       COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_midrange_5F_instruction_5F_savebank temp_0 = this ;
-  routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (temp_0.readProperty_mInstructionList (), ioArgument_ioUsedRoutines, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 143)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_structured_if.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_structured_5F_if::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                               Compiler * inCompiler
-                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_midrange_5F_instruction_5F_structured_5F_if temp_0 = this ;
-  routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (temp_0.readProperty_mThenInstructionList (), ioArgument_ioUsedRoutines, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 150)) ;
-  }
-  {
-  const GGS_midrange_5F_instruction_5F_structured_5F_if temp_1 = this ;
-  routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (temp_1.readProperty_mElseInstructionList (), ioArgument_ioUsedRoutines, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 151)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_FD.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_FD::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                 Compiler * /* inCompiler */
-                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_JSR.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_JSR::method_addUsedRoutines (GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                  Compiler * /* inCompiler */
-                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_midrange_5F_instruction_5F_JSR temp_0 = this ;
-  ioArgument_ioUsedRoutines.plusPlusAssignOperation (temp_0.readProperty_mTargetLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 164)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_instruction_literalOperation.addUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_instruction_5F_literalOperation::method_addUsedRoutines (GGS_stringset & /* ioArgument__5F_ioUsedRoutines */,
-                                                                               Compiler * /* inCompiler */
-                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Routine addMidRangeUsedRoutinesFromInstructionList?&
-//--------------------------------------------------------------------------------------------------
-
-void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const GGS__5B_midrange_5F_instruction_5D_ constinArgument_inInstructionList,
-                                                                 GGS_stringset & ioArgument_ioUsedRoutines,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  UpEnumerator__5B_midrange_5F_instruction_5D_ enumerator_5900 (constinArgument_inInstructionList) ;
-  while (enumerator_5900.hasCurrentObject ()) {
-    callExtensionMethod_addUsedRoutines ((cPtr_midrange_5F_instruction *) enumerator_5900.current (HERE).ptr (), ioArgument_ioUsedRoutines, inCompiler COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 179)) ;
-    enumerator_5900.gotoNextObject () ;
-  }
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Function midrange_computeUsedRoutines
-//--------------------------------------------------------------------------------------------------
-
-GGS_stringset function_midrange_5F_computeUsedRoutines (const GGS__5B_midrange_5F_interruptDefinition_5D_ & constinArgument_inInterruptDefinitionList,
-                                                        const GGS__5B_midrange_5F_routineDefinition_5D_ & constinArgument_inRoutineDefinitionList,
-                                                        Compiler * inCompiler
-                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringset result ; // Returned variable
-  result = GGS_stringset::class_func_setWithString (GGS_string ("main")  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 190)) ;
-  UpEnumerator__5B_midrange_5F_interruptDefinition_5D_ enumerator_6372 (constinArgument_inInterruptDefinitionList) ;
-  while (enumerator_6372.hasCurrentObject ()) {
-    {
-    routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (enumerator_6372.current (HERE).readProperty_mInstructionList (), result, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 193)) ;
-    }
-    enumerator_6372.gotoNextObject () ;
-  }
-  GGS_stringset var_s_6551 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  if (constinArgument_inRoutineDefinitionList.getter_count (SOURCE_FILE ("midrange_used_routines.galgas4", 200)).isValid ()) {
-    uint32_t variant_6571 = constinArgument_inRoutineDefinitionList.getter_count (SOURCE_FILE ("midrange_used_routines.galgas4", 200)).u32 () ;
-    bool loop_6571 = true ;
-    while (loop_6571) {
-      loop_6571 = GGS_bool (ComparisonKind::notEqual, var_s_6551.objectCompare (result)).isValid () ;
-      if (loop_6571) {
-        loop_6571 = GGS_bool (ComparisonKind::notEqual, var_s_6551.objectCompare (result)).boolValue () ;
-      }
-      if (loop_6571 && (0 == variant_6571)) {
-        loop_6571 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_used_routines.galgas4", 200)) ;
-      }
-      if (loop_6571) {
-        variant_6571 -= 1 ;
-        var_s_6551 = result ;
-        UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_6659 (constinArgument_inRoutineDefinitionList) ;
-        while (enumerator_6659.hasCurrentObject ()) {
-          GalgasBool test_0 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_0) {
-            test_0 = result.getter_contains (enumerator_6659.current (HERE).readProperty_mRoutineName ().readProperty_string () COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 204)).boolEnum () ;
-            if (GalgasBool::boolTrue == test_0) {
-              {
-              routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (enumerator_6659.current (HERE).readProperty_mInstructionList (), result, inCompiler  COMMA_SOURCE_FILE ("midrange_used_routines.galgas4", 205)) ;
-              }
-            }
-          }
-          enumerator_6659.gotoNextObject () ;
-        }
-      }
-    }
-  }
-//---
-  return result ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_intermediate_pseudo_LABEL.defineLabelAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_intermediate_5F_pseudo_5F_LABEL::method_defineLabelAtAddress (GGS_midrange_5F_symbolTableForConvertingRelatives & ioArgument_ioRoutineSymbolTable,
-                                                                                    GGS_u_33__32_ & ioArgument_ioAddress,
-                                                                                    Compiler * inCompiler
-                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  {
-  const GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL temp_0 = this ;
-  ioArgument_ioRoutineSymbolTable.setter_insertKey (temp_0.readProperty_mLabel (), ioArgument_ioAddress, inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 26)) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_intermediate_pseudo_ORG.defineLabelAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_intermediate_5F_pseudo_5F_ORG::method_defineLabelAtAddress (GGS_midrange_5F_symbolTableForConvertingRelatives & /* ioArgument__5F_ioRoutineSymbolTable */,
-                                                                                  GGS_u_33__32_ & ioArgument_ioAddress,
-                                                                                  Compiler * inCompiler
-                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    const GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG temp_1 = this ;
-    test_0 = GGS_bool (ComparisonKind::greaterThan, ioArgument_ioAddress.objectCompare (temp_1.readProperty_mOrigin ())).boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      const GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG temp_2 = this ;
-      GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 36)), GGS_string ("internal error: current address (").add_operation (ioArgument_ioAddress.getter_hexString (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 37)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 36)).add_operation (GGS_string (") is greater than origin ("), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 37)).add_operation (temp_2.readProperty_mOrigin ().getter_hexString (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 37)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 37)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 37)), fixItArray3  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 36)) ;
-    }
-  }
-  const GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG temp_4 = this ;
-  ioArgument_ioAddress = temp_4.readProperty_mOrigin () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_intermediate_actualInstruction.defineLabelAtAddress
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_intermediate_5F_actualInstruction::method_defineLabelAtAddress (GGS_midrange_5F_symbolTableForConvertingRelatives & /* ioArgument__5F_ioRoutineSymbolTable */,
-                                                                                      GGS_u_33__32_ & ioArgument_ioAddress,
-                                                                                      Compiler * inCompiler
-                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_midrange_5F_intermediate_5F_actualInstruction temp_0 = this ;
-  GGS_u_33__32_ var_nextAddress_1926 = ioArgument_ioAddress.add_operation (callExtensionGetter_instructionLength ((const cPtr_midrange_5F_intermediate_5F_actualInstruction *) temp_0.ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 48)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 48)) ;
-  GalgasBool test_1 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::notEqual, var_nextAddress_1926.operator_xor (ioArgument_ioAddress COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 49)).operator_and (GGS_u_33__32_ (uint32_t (63488U)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 49)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_1) {
-      const GGS_midrange_5F_intermediate_5F_actualInstruction temp_2 = this ;
-      GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (temp_2.readProperty_mInstructionLocation (), GGS_string ("Routine too long, crosses page boundary at this instruction"), fixItArray3  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 50)) ;
-    }
-  }
-  ioArgument_ioAddress = var_nextAddress_1926 ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_intermediate_NULL.compute
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_intermediate_5F_NULL::method_compute (const GGS_midrange_5F_symbolTableForConvertingRelatives /* constinArgument__5F_inRoutineSymbolTable */,
-                                                            GGS_u_33__32_ & /* ioArgument__5F_ioAddress */,
-                                                            GGS_bool & /* ioArgument__5F_ioJUMP_5F_or_5F_JSR_5F_fixed */,
-                                                            GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & /* ioArgument__5F_ioGeneratedInstructionList */,
-                                                            const GGS_u_33__32_ /* constinArgument__5F_inIndex */,
-                                                            GGS_string & /* ioArgument__5F_ioListFileContents */,
-                                                            Compiler * /* inCompiler */
-                                                            COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_intermediate_actualInstruction.compute
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_intermediate_5F_actualInstruction::method_compute (const GGS_midrange_5F_symbolTableForConvertingRelatives /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                         GGS_u_33__32_ & /* ioArgument__5F_ioAddress */,
-                                                                         GGS_bool & /* ioArgument__5F_ioJUMP_5F_or_5F_JSR_5F_fixed */,
-                                                                         GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & /* ioArgument__5F_ioGeneratedInstructionList */,
-                                                                         const GGS_u_33__32_ /* constinArgument__5F_inIndex */,
-                                                                         GGS_string & /* ioArgument__5F_ioListFileContents */,
-                                                                         Compiler * /* inCompiler */
-                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_intermediate_pseudo_ORG.compute
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_intermediate_5F_pseudo_5F_ORG::method_compute (const GGS_midrange_5F_symbolTableForConvertingRelatives /* constinArgument__5F_inRoutineSymbolTable */,
-                                                                     GGS_u_33__32_ & ioArgument_ioAddress,
-                                                                     GGS_bool & /* ioArgument__5F_ioJUMP_5F_or_5F_JSR_5F_fixed */,
-                                                                     GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & /* ioArgument__5F_ioGeneratedInstructionList */,
-                                                                     const GGS_u_33__32_ /* constinArgument__5F_inIndex */,
-                                                                     GGS_string & /* ioArgument__5F_ioListFileContents */,
-                                                                     Compiler * /* inCompiler */
-                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG temp_0 = this ;
-  ioArgument_ioAddress = temp_0.readProperty_mOrigin () ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @midrange_intermediate_JUMP.compute
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_midrange_5F_intermediate_5F_JUMP::method_compute (const GGS_midrange_5F_symbolTableForConvertingRelatives constinArgument_inRoutineSymbolTable,
-                                                            GGS_u_33__32_ & ioArgument_ioAddress,
-                                                            GGS_bool & ioArgument_ioJUMP_5F_or_5F_JSR_5F_fixed,
-                                                            GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                            const GGS_u_33__32_ constinArgument_inIndex,
-                                                            GGS_string & ioArgument_ioListFileContents,
-                                                            Compiler * inCompiler
-                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_targetAddress_3834 ;
-  const GGS_midrange_5F_intermediate_5F_JUMP temp_0 = this ;
-  constinArgument_inRoutineSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabel (), var_targetAddress_3834, inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 100)) ;
-  GGS_u_33__32_ var_flags_3883 = ioArgument_ioAddress.operator_xor (var_targetAddress_3834 COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 102)) ;
-  GGS_midrange_5F_call_5F_goto_5F_bit var_bit_31__31__3948 ;
-  GalgasBool test_1 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::equal, var_flags_3883.operator_and (GGS_u_33__32_ (uint32_t (2048U)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 104)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_1) {
-      var_bit_31__31__3948 = GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 105)) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_1) {
-    GalgasBool test_2 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_2) {
-      test_2 = GGS_bool (ComparisonKind::equal, var_targetAddress_3834.operator_and (GGS_u_33__32_ (uint32_t (2048U)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 106)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-      if (GalgasBool::boolTrue == test_2) {
-        var_bit_31__31__3948 = GGS_midrange_5F_call_5F_goto_5F_bit::class_func_clear (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 107)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_2) {
-      var_bit_31__31__3948 = GGS_midrange_5F_call_5F_goto_5F_bit::class_func_set (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 109)) ;
-    }
-  }
-  GGS_midrange_5F_call_5F_goto_5F_bit var_bit_31__32__4230 ;
-  GalgasBool test_3 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_3) {
-    test_3 = GGS_bool (ComparisonKind::equal, var_flags_3883.operator_and (GGS_u_33__32_ (uint32_t (4096U)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 113)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_3) {
-      var_bit_31__32__4230 = GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 114)) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_3) {
-    GalgasBool test_4 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_4) {
-      test_4 = GGS_bool (ComparisonKind::equal, var_targetAddress_3834.operator_and (GGS_u_33__32_ (uint32_t (4096U)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 115)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-      if (GalgasBool::boolTrue == test_4) {
-        var_bit_31__32__4230 = GGS_midrange_5F_call_5F_goto_5F_bit::class_func_clear (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 116)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_4) {
-      var_bit_31__32__4230 = GGS_midrange_5F_call_5F_goto_5F_bit::class_func_set (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 118)) ;
-    }
-  }
-  GalgasBool test_5 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_5) {
-    const GGS_midrange_5F_intermediate_5F_JUMP temp_6 = this ;
-    const GGS_midrange_5F_intermediate_5F_JUMP temp_7 = this ;
-    test_5 = GGS_bool (ComparisonKind::notEqual, var_bit_31__31__3948.objectCompare (temp_6.readProperty_mBit_31__31_ ())).operator_or (GGS_bool (ComparisonKind::notEqual, var_bit_31__32__4230.objectCompare (temp_7.readProperty_mBit_31__32_ ())) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 121)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_5) {
-      const GGS_midrange_5F_intermediate_5F_JUMP temp_8 = this ;
-      const GGS_midrange_5F_intermediate_5F_JUMP temp_9 = this ;
-      GGS_midrange_5F_intermediate_5F_actualInstruction var_instruction_4583 = GGS_midrange_5F_intermediate_5F_JUMP::init_21__21__21__21_ (temp_8.readProperty_mInstructionLocation (), temp_9.readProperty_mTargetLabel (), var_bit_31__31__3948, var_bit_31__32__4230, inCompiler COMMA_HERE) ;
-      ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inIndex, var_instruction_4583, inCompiler COMMA_HERE) ; 
-      ioArgument_ioJUMP_5F_or_5F_JSR_5F_fixed = GGS_bool (true) ;
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inIndex.getter_string (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 130)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 130)).add_operation (GGS_string (":  JUMP to other page fixed\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 130)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 130)) ;
-    }
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
 //   Overriding extension proc @midrange_intermediate_JSR.compute
 //--------------------------------------------------------------------------------------------------
 
@@ -600,56 +109,49 @@ void routine_midrange_5F_compute_5F_JSR_5F_JUMP_26__26_ (GGS__5B_midrange_5F_int
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 204)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 204)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 204)) ;
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("COMPUTE JSR and JUMP").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 205)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 205)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 205)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 205)) ;
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 206)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 206)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 206)) ;
-  GGS_bool var_JUMP_5F_or_5F_JSR_5F_fixed_7910 = GGS_bool (true) ;
+  GGS_bool var_jump_5F_or_5F_jsr_5F_fixed_7910 = GGS_bool (true) ;
   GGS_u_33__32_ var_iteration_7946 = GGS_u_33__32_ (uint32_t (0U)) ;
-  if (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 209)).isValid ()) {
-    uint32_t variant_7962 = ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 209)).u32 () ;
-    bool loop_7962 = true ;
-    while (loop_7962) {
-      loop_7962 = var_JUMP_5F_or_5F_JSR_5F_fixed_7910.operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 210)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 210)).isValid () ;
+  bool loop_7962 = true ;
+  while (loop_7962) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = var_jump_5F_or_5F_jsr_5F_fixed_7910.operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 209)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 209)).boolEnum () ;
+      loop_7962 = test_0 == GalgasBool::boolTrue ;
       if (loop_7962) {
-        loop_7962 = var_JUMP_5F_or_5F_JSR_5F_fixed_7910.operator_and (GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 210)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 210)).boolValue () ;
-      }
-      if (loop_7962 && (0 == variant_7962)) {
-        loop_7962 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 209)) ;
-      }
-      if (loop_7962) {
-        variant_7962 -= 1 ;
-        var_JUMP_5F_or_5F_JSR_5F_fixed_7910 = GGS_bool (false) ;
-        var_iteration_7946.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 213)) ;
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Pass ").add_operation (var_iteration_7946.getter_string (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 214)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 214)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 214)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 214)) ;
-        GGS_midrange_5F_symbolTableForConvertingRelatives var_symbolTable_8249 = GGS_midrange_5F_symbolTableForConvertingRelatives::init (inCompiler COMMA_HERE) ;
-        GGS_u_33__32_ var_currentAddress_8322 = GGS_u_33__32_ (uint32_t (0U)) ;
-        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_8354 (ioArgument_ioGeneratedInstructionList) ;
-        while (enumerator_8354.hasCurrentObject ()) {
-          callExtensionMethod_defineLabelAtAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_8354.current (HERE).ptr (), var_symbolTable_8249, var_currentAddress_8322, inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 219)) ;
-          enumerator_8354.gotoNextObject () ;
+        var_jump_5F_or_5F_jsr_5F_fixed_7910 = GGS_bool (false) ;
+        var_iteration_7946.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 212)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Pass ").add_operation (var_iteration_7946.getter_string (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 213)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 213)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 213)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 213)) ;
+        GGS_midrange_5F_symbolTableForConvertingRelatives var_symbolTable_8212 = GGS_midrange_5F_symbolTableForConvertingRelatives::init (HERE) ;
+        GGS_u_33__32_ var_currentAddress_8285 = GGS_u_33__32_ (uint32_t (0U)) ;
+        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_8317 (ioArgument_ioGeneratedInstructionList) ;
+        while (enumerator_8317.hasCurrentObject ()) {
+          callExtensionMethod_defineLabelAtAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_8317.current (HERE).ptr (), var_symbolTable_8212, var_currentAddress_8285, inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 218)) ;
+          enumerator_8317.gotoNextObject () ;
         }
-        GGS_u_33__32_ var_lastAddressForFirstPass_8468 = var_currentAddress_8322 ;
-        var_currentAddress_8322 = GGS_u_33__32_ (uint32_t (0U)) ;
-        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_8609 (ioArgument_ioGeneratedInstructionList) ;
-        GGS_u_33__32_ index_8600 (uint32_t (0)) ;
-        while (enumerator_8609.hasCurrentObject ()) {
-          callExtensionMethod_compute ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_8609.current (HERE).ptr (), var_symbolTable_8249, var_currentAddress_8322, var_JUMP_5F_or_5F_JSR_5F_fixed_7910, ioArgument_ioGeneratedInstructionList, index_8600, ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 225)) ;
-          var_currentAddress_8322 = var_currentAddress_8322.add_operation (callExtensionGetter_instructionLength ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_8609.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 226)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 226)) ;
-          enumerator_8609.gotoNextObject () ;
-          index_8600.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 224)) ;
+        GGS_u_33__32_ var_lastAddressForFirstPass_8431 = var_currentAddress_8285 ;
+        var_currentAddress_8285 = GGS_u_33__32_ (uint32_t (0U)) ;
+        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_8572 (ioArgument_ioGeneratedInstructionList) ;
+        GGS_u_33__32_ index_8563 (uint32_t (0)) ;
+        while (enumerator_8572.hasCurrentObject ()) {
+          callExtensionMethod_compute ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_8572.current (HERE).ptr (), var_symbolTable_8212, var_currentAddress_8285, var_jump_5F_or_5F_jsr_5F_fixed_7910, ioArgument_ioGeneratedInstructionList, index_8563, ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 224)) ;
+          var_currentAddress_8285 = var_currentAddress_8285.add_operation (callExtensionGetter_instructionLength ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_8572.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 225)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 225)) ;
+          enumerator_8572.gotoNextObject () ;
+          index_8563.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 223)) ;
         }
-        GalgasBool test_0 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_0) {
-          test_0 = GGS_bool (ComparisonKind::notEqual, var_lastAddressForFirstPass_8468.objectCompare (var_currentAddress_8322)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_0) {
-            GenericArray <FixItDescription> fixItArray1 ;
-            inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 229)), GGS_string ("Internal second pass error: the last address gets ").add_operation (var_currentAddress_8322.getter_hexString (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 229)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 229)).add_operation (GGS_string (" value when checking relative branches, while it gets "), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 229)).add_operation (var_lastAddressForFirstPass_8468.getter_hexString (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 231)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 230)).add_operation (GGS_string (" value when computing routine map"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 231)), fixItArray1  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 229)) ;
+        GalgasBool test_1 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_1) {
+          test_1 = GGS_bool (ComparisonKind::notEqual, var_lastAddressForFirstPass_8431.objectCompare (var_currentAddress_8285)).boolEnum () ;
+          if (GalgasBool::boolTrue == test_1) {
+            GenericArray <FixItDescription> fixItArray2 ;
+            inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 228)), GGS_string ("Internal second pass error: the last address gets ").add_operation (var_currentAddress_8285.getter_hexString (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 228)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 228)).add_operation (GGS_string (" value when checking relative branches, while it gets "), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 228)).add_operation (var_lastAddressForFirstPass_8431.getter_hexString (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 230)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 229)).add_operation (GGS_string (" value when computing routine map"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 230)), fixItArray2  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 228)) ;
           }
         }
-        GalgasBool test_2 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_2) {
-          test_2 = var_JUMP_5F_or_5F_JSR_5F_fixed_7910.operator_not (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 233)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_2) {
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No JUMP, no JSR to fix\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 234)) ;
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Program size: ").add_operation (var_currentAddress_8322.getter_string (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 235)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 235)).add_operation (GGS_string (" instructions\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 235)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 235)) ;
+        GalgasBool test_3 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_3) {
+          test_3 = var_jump_5F_or_5F_jsr_5F_fixed_7910.operator_not (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 232)).boolEnum () ;
+          if (GalgasBool::boolTrue == test_3) {
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No JUMP, no JSR to fix\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 233)) ;
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Program size: ").add_operation (var_currentAddress_8285.getter_string (SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 234)), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 234)).add_operation (GGS_string (" instructions\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 234)), inCompiler  COMMA_SOURCE_FILE ("midrange_compute_JSR_JUMP.galgas4", 234)) ;
           }
         }
       }
@@ -861,7 +363,7 @@ void cPtr_midrange_5F_intermediate_5F_instruction_5F_FB::method_generateBinaryCo
   const GGS_midrange_5F_intermediate_5F_instruction_5F_FB temp_1 = this ;
   var_code_6875 = var_code_6875.operator_or (temp_1.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 201)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 201)) ;
   const GGS_midrange_5F_intermediate_5F_instruction_5F_FB temp_2 = this ;
-  var_code_6875 = var_code_6875.operator_or (temp_2.readProperty_mBitNumber ().left_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 202)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 202)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 202)) ;
+  var_code_6875 = var_code_6875.operator_or (temp_2.readProperty_mBitNumber ().left_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 202)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 202)) ;
   {
   const GGS_midrange_5F_intermediate_5F_instruction_5F_FB temp_3 = this ;
   routine_emitMidrangeCodeAtWordAddress_3F__26__3F__26_ (var_code_6875, ioArgument_ioAddress, temp_3, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 203)) ;
@@ -895,7 +397,7 @@ void cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::method_generat
   const GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip temp_2 = this ;
   var_code_7510 = var_code_7510.operator_or (temp_2.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 222)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 222)) ;
   const GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip temp_3 = this ;
-  var_code_7510 = var_code_7510.operator_or (temp_3.readProperty_mBitNumber ().left_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 223)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 223)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 223)) ;
+  var_code_7510 = var_code_7510.operator_or (temp_3.readProperty_mBitNumber ().left_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 223)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 223)) ;
   {
   const GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip temp_4 = this ;
   routine_emitMidrangeCodeAtWordAddress_3F__26__3F__26_ (var_code_7510, ioArgument_ioAddress, temp_4, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 224)) ;
@@ -998,14 +500,14 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_generateBinaryCodeAtAddress (
                                                                                 GGS_u_33__32_ & ioArgument_ioAddress,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringset var_usedRegisters_10121 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_usedRegisters_10121 = GGS_stringset::init (HERE) ;
   GGS_u_33__32_ var_targetAddress_10208 ;
   const GGS_midrange_5F_intermediate_5F_JUMP temp_0 = this ;
   constinArgument_inRoutineSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabel (), var_targetAddress_10208, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 288)) ;
-  GGS_registerExpression var_PCLATH_5F_register_10266 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 291)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 292)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 293)), inCompiler COMMA_HERE) ;
-  GGS_midrange_5F_intermediate_5F_registerExpression var_PCLATH_5F_IPICregisterDescription_10546 ;
+  GGS_registerExpression var_pclath_5F_register_10266 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 291)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 292)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 293)), inCompiler COMMA_HERE) ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_pclath_5F_ipicregisterdescription_10546 ;
   GGS_bitSliceTable joker_10582 ; // Joker input parameter
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_PCLATH_5F_register_10266.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_build_binary_code.galgas4", 297)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_PCLATH_5F_IPICregisterDescription_10546, joker_10582, var_usedRegisters_10121, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 295)) ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_pclath_5F_register_10266.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_build_binary_code.galgas4", 297)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_pclath_5F_ipicregisterdescription_10546, joker_10582, var_usedRegisters_10121, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 295)) ;
   const GGS_midrange_5F_intermediate_5F_JUMP temp_1 = this ;
   switch (temp_1.readProperty_mBit_31__31_ ().enumValue ()) {
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::invalid:
@@ -1013,14 +515,14 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_generateBinaryCodeAtAddress (
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_set:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("5120", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)).operator_or (GGS_bigint ("384", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)).operator_or (var_PCLATH_5F_IPICregisterDescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 307)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (5120UL).operator_or (GGS_bigint::bigintFromU64 (384UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)).operator_or (var_pclath_5F_ipicregisterdescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 308)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 307)) ;
       }
     }
     break ;
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_clear:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("4096", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)).operator_or (GGS_bigint ("384", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)).operator_or (var_PCLATH_5F_IPICregisterDescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 314)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (4096UL).operator_or (GGS_bigint::bigintFromU64 (384UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)).operator_or (var_pclath_5F_ipicregisterdescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 315)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 314)) ;
       }
     }
     break ;
@@ -1034,14 +536,14 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_generateBinaryCodeAtAddress (
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_set:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("5120", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)).operator_or (GGS_bigint ("512", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)).operator_or (var_PCLATH_5F_IPICregisterDescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 324)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (5120UL).operator_or (GGS_bigint::bigintFromU64 (512UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)).operator_or (var_pclath_5F_ipicregisterdescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 325)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 324)) ;
       }
     }
     break ;
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_clear:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("4096", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)).operator_or (GGS_bigint ("512", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)).operator_or (var_PCLATH_5F_IPICregisterDescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 331)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (4096UL).operator_or (GGS_bigint::bigintFromU64 (512UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)).operator_or (var_pclath_5F_ipicregisterdescription_10546.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 332)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 331)) ;
       }
     }
     break ;
@@ -1088,14 +590,14 @@ void cPtr_midrange_5F_intermediate_5F_JSR::method_generateBinaryCodeAtAddress (c
                                                                                GGS_u_33__32_ & ioArgument_ioAddress,
                                                                                Compiler * inCompiler
                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringset var_usedRegisters_12656 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_usedRegisters_12656 = GGS_stringset::init (HERE) ;
   GGS_u_33__32_ var_targetAddress_12749 ;
   const GGS_midrange_5F_intermediate_5F_JSR temp_0 = this ;
   constinArgument_inRoutineSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabel (), var_targetAddress_12749, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 369)) ;
-  GGS_registerExpression var_PCLATH_5F_register_12807 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 372)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 373)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 374)), inCompiler COMMA_HERE) ;
-  GGS_midrange_5F_intermediate_5F_registerExpression var_PCLATH_5F_IPICregisterDescription_13096 ;
+  GGS_registerExpression var_pclath_5F_register_12807 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 372)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 373)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 374)), inCompiler COMMA_HERE) ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_pclath_5F_ipicregisterdescription_13096 ;
   GGS_bitSliceTable joker_13132 ; // Joker input parameter
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_PCLATH_5F_register_12807.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_build_binary_code.galgas4", 378)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_PCLATH_5F_IPICregisterDescription_13096, joker_13132, var_usedRegisters_12656, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 376)) ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_pclath_5F_register_12807.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_build_binary_code.galgas4", 378)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_pclath_5F_ipicregisterdescription_13096, joker_13132, var_usedRegisters_12656, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 376)) ;
   const GGS_midrange_5F_intermediate_5F_JSR temp_1 = this ;
   switch (temp_1.readProperty_mBit_31__31_ ().enumValue ()) {
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::invalid:
@@ -1103,14 +605,14 @@ void cPtr_midrange_5F_intermediate_5F_JSR::method_generateBinaryCodeAtAddress (c
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_set:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("5120", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)).operator_or (GGS_bigint ("384", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 388)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (5120UL).operator_or (GGS_bigint::bigintFromU64 (384UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 389)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 388)) ;
       }
     }
     break ;
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_clear:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("4096", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)).operator_or (GGS_bigint ("384", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 395)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (4096UL).operator_or (GGS_bigint::bigintFromU64 (384UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 396)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 395)) ;
       }
     }
     break ;
@@ -1124,14 +626,14 @@ void cPtr_midrange_5F_intermediate_5F_JSR::method_generateBinaryCodeAtAddress (c
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_set:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("5120", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)).operator_or (GGS_bigint ("512", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 405)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (5120UL).operator_or (GGS_bigint::bigintFromU64 (512UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 406)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 405)) ;
       }
     }
     break ;
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_clear:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("4096", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)).operator_or (GGS_bigint ("512", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 412)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (4096UL).operator_or (GGS_bigint::bigintFromU64 (512UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 413)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 412)) ;
       }
     }
     break ;
@@ -1149,14 +651,14 @@ void cPtr_midrange_5F_intermediate_5F_JSR::method_generateBinaryCodeAtAddress (c
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_set:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("4096", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)).operator_or (GGS_bigint ("384", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 423)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (4096UL).operator_or (GGS_bigint::bigintFromU64 (384UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 424)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 423)) ;
       }
     }
     break ;
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_clear:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("5120", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)).operator_or (GGS_bigint ("384", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 430)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (5120UL).operator_or (GGS_bigint::bigintFromU64 (384UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 431)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 3"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 430)) ;
       }
     }
     break ;
@@ -1170,14 +672,14 @@ void cPtr_midrange_5F_intermediate_5F_JSR::method_generateBinaryCodeAtAddress (c
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_set:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("4096", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)).operator_or (GGS_bigint ("512", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 440)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (4096UL).operator_or (GGS_bigint::bigintFromU64 (512UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 441)), ioArgument_ioAddress, GGS_string ("BCF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 440)) ;
       }
     }
     break ;
   case GGS_midrange_5F_call_5F_goto_5F_bit::Enumeration::enum_clear:
     {
       {
-      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint ("5120", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)).operator_or (GGS_bigint ("512", inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)).operator_or (var_PCLATH_5F_IPICregisterDescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 447)) ;
+      routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_bigint::bigintFromU64 (5120UL).operator_or (GGS_bigint::bigintFromU64 (512UL) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)).operator_or (var_pclath_5F_ipicregisterdescription_13096.readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)).getter_bigint (SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 448)), ioArgument_ioAddress, GGS_string ("BSF PCLATH, 4"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 447)) ;
       }
     }
     break ;
@@ -1455,26 +957,18 @@ void cPtr_midrange_5F_intermediate_5F_instruction_5F_MNOP::method_generateBinary
     }
   }
   GGS_u_33__32_ var_idx_21961 = GGS_u_33__32_ (uint32_t (0U)) ;
-  const GGS_midrange_5F_intermediate_5F_instruction_5F_MNOP temp_4 = this ;
-  if (temp_4.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ().isValid ()) {
-    uint32_t variant_21971 = temp_4.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ().u32 () ;
-    bool loop_21971 = true ;
-    while (loop_21971) {
+  bool loop_21971 = true ;
+  while (loop_21971) {
+    GalgasBool test_4 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_4) {
       const GGS_midrange_5F_intermediate_5F_instruction_5F_MNOP temp_5 = this ;
-      loop_21971 = GGS_bool (ComparisonKind::lowerThan, var_idx_21961.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).isValid () ;
+      test_4 = GGS_bool (ComparisonKind::lowerThan, var_idx_21961.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).boolEnum () ;
+      loop_21971 = test_4 == GalgasBool::boolTrue ;
       if (loop_21971) {
-        loop_21971 = GGS_bool (ComparisonKind::lowerThan, var_idx_21961.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).boolValue () ;
-      }
-      if (loop_21971 && (0 == variant_21971)) {
-        loop_21971 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_build_binary_code.galgas4", 635)) ;
-      }
-      if (loop_21971) {
-        variant_21971 -= 1 ;
         {
-        routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioAddress, GGS_string ("NOP"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 638)) ;
+        routine_emitMidrangeDirectCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (0U)), ioArgument_ioAddress, GGS_string ("NOP"), ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 637)) ;
         }
-        var_idx_21961.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 639)) ;
+        var_idx_21961.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 638)) ;
       }
     }
   }
@@ -1495,61 +989,61 @@ void routine_build_5F_midrange_5F_ipic_5F_binary_5F_code_3F__3F__3F__3F__3F__3F_
                                                                                           Compiler * inCompiler
                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outUsedROMsize.drop () ; // Release 'out' argument
-  GGS_midrange_5F_symbolTable var_symbolTable_22983 = GGS_midrange_5F_symbolTable::init (inCompiler COMMA_HERE) ;
-  GGS_u_33__32_ var_currentAddress_23032 = GGS_u_33__32_ (uint32_t (0U)) ;
-  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_23063 (constinArgument_inGeneratedInstructionList) ;
-  while (enumerator_23063.hasCurrentObject ()) {
-    callExtensionMethod_enterLabelAtAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23063.current (HERE).ptr (), var_symbolTable_22983, var_currentAddress_23032, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 662)) ;
-    enumerator_23063.gotoNextObject () ;
+  GGS_midrange_5F_symbolTable var_symbolTable_22952 = GGS_midrange_5F_symbolTable::init (HERE) ;
+  GGS_u_33__32_ var_currentAddress_23001 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_23032 (constinArgument_inGeneratedInstructionList) ;
+  while (enumerator_23032.hasCurrentObject ()) {
+    callExtensionMethod_enterLabelAtAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23032.current (HERE).ptr (), var_symbolTable_22952, var_currentAddress_23001, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 661)) ;
+    enumerator_23032.gotoNextObject () ;
   }
-  GGS_u_33__32_ var_lastAddressForFirstPass_23170 = var_currentAddress_23032 ;
-  outArgument_outUsedROMsize = var_currentAddress_23032 ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 667)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 667)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 667)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("GENERATED CODE").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 668)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 668)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 668)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 668)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 669)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 669)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 669)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Address Code Mnemonic\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 670)) ;
+  GGS_u_33__32_ var_lastAddressForFirstPass_23139 = var_currentAddress_23001 ;
+  outArgument_outUsedROMsize = var_currentAddress_23001 ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 666)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 666)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 666)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("GENERATED CODE").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 667)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 667)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 667)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 667)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 668)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 668)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 668)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Address Code Mnemonic\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 669)) ;
   {
-  routine_initCodeGenerator (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 671)) ;
+  routine_initCodeGenerator (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 670)) ;
   }
-  var_currentAddress_23032 = GGS_u_33__32_ (uint32_t (0U)) ;
+  var_currentAddress_23001 = GGS_u_33__32_ (uint32_t (0U)) ;
   {
-  routine_setEmitAddress_3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 673)) ;
+  routine_setEmitAddress_3F_ (GGS_u_33__32_ (uint32_t (0U)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 672)) ;
   }
-  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_23654 (constinArgument_inGeneratedInstructionList) ;
-  while (enumerator_23654.hasCurrentObject ()) {
-    callExtensionMethod_generateBinaryCodeAtAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23654.current (HERE).ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, constinArgument_inTotalBankCount, var_symbolTable_22983, ioArgument_ioListFileContents, var_currentAddress_23032, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 675)) ;
+  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_23623 (constinArgument_inGeneratedInstructionList) ;
+  while (enumerator_23623.hasCurrentObject ()) {
+    callExtensionMethod_generateBinaryCodeAtAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23623.current (HERE).ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, constinArgument_inTotalBankCount, var_symbolTable_22952, ioArgument_ioListFileContents, var_currentAddress_23001, inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 674)) ;
     {
-    routine_checkCurrentEmitAddress_3F_ (var_currentAddress_23032.multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 683)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 683)) ;
+    routine_checkCurrentEmitAddress_3F_ (var_currentAddress_23001.multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 682)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 682)) ;
     }
-    enumerator_23654.gotoNextObject () ;
+    enumerator_23623.gotoNextObject () ;
   }
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::notEqual, var_lastAddressForFirstPass_23170.objectCompare (var_currentAddress_23032)).boolEnum () ;
+    test_0 = GGS_bool (ComparisonKind::notEqual, var_lastAddressForFirstPass_23139.objectCompare (var_currentAddress_23001)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       GenericArray <FixItDescription> fixItArray1 ;
-      inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 686)), GGS_string ("Internal second pass error: the last address gets ").add_operation (var_currentAddress_23032.getter_hexString (SOURCE_FILE ("midrange_build_binary_code.galgas4", 686)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 686)).add_operation (GGS_string (" value in second pass, while it gets "), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 686)).add_operation (var_lastAddressForFirstPass_23170.getter_hexString (SOURCE_FILE ("midrange_build_binary_code.galgas4", 688)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 687)).add_operation (GGS_string (" value in first pass"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 688)), fixItArray1  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 686)) ;
+      inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 685)), GGS_string ("Internal second pass error: the last address gets ").add_operation (var_currentAddress_23001.getter_hexString (SOURCE_FILE ("midrange_build_binary_code.galgas4", 685)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 685)).add_operation (GGS_string (" value in second pass, while it gets "), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 685)).add_operation (var_lastAddressForFirstPass_23139.getter_hexString (SOURCE_FILE ("midrange_build_binary_code.galgas4", 687)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 686)).add_operation (GGS_string (" value in first pass"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 687)), fixItArray1  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 685)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = GGS_bool (ComparisonKind::greaterThan, var_lastAddressForFirstPass_23170.objectCompare (constinArgument_inROMsize)).boolEnum () ;
+      test_2 = GGS_bool (ComparisonKind::greaterThan, var_lastAddressForFirstPass_23139.objectCompare (constinArgument_inROMsize)).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
         GenericArray <FixItDescription> fixItArray3 ;
-        inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 690)), GGS_string ("Program too large: ").add_operation (var_lastAddressForFirstPass_23170.getter_string (SOURCE_FILE ("midrange_build_binary_code.galgas4", 690)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 690)).add_operation (GGS_string (" bytes (rom size is "), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 690)).add_operation (constinArgument_inROMsize.getter_string (SOURCE_FILE ("midrange_build_binary_code.galgas4", 692)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 691)).add_operation (GGS_string (" bytes)"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 692)), fixItArray3  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 690)) ;
+        inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 689)), GGS_string ("Program too large: ").add_operation (var_lastAddressForFirstPass_23139.getter_string (SOURCE_FILE ("midrange_build_binary_code.galgas4", 689)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 689)).add_operation (GGS_string (" bytes (rom size is "), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 689)).add_operation (constinArgument_inROMsize.getter_string (SOURCE_FILE ("midrange_build_binary_code.galgas4", 691)), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 690)).add_operation (GGS_string (" bytes)"), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 691)), fixItArray3  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 689)) ;
       }
     }
   }
-  UpEnumerator_actualConfigurationMap enumerator_24453 (constinArgument_inActualConfigurationMap) ;
-  while (enumerator_24453.hasCurrentObject ()) {
+  UpEnumerator_actualConfigurationMap enumerator_24422 (constinArgument_inActualConfigurationMap) ;
+  while (enumerator_24422.hasCurrentObject ()) {
     {
-    routine_setEmitAddress_3F_ (enumerator_24453.current (HERE).readProperty_mRegisterAddress ().add_operation (enumerator_24453.current (HERE).readProperty_mRegisterAddress (), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 696)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 696)) ;
+    routine_setEmitAddress_3F_ (enumerator_24422.current (HERE).readProperty_mRegisterAddress ().add_operation (enumerator_24422.current (HERE).readProperty_mRegisterAddress (), inCompiler COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 695)), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 695)) ;
     }
     {
-    routine_emitCode_3F_ (enumerator_24453.current (HERE).readProperty_mRegisterValue (), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 697)) ;
+    routine_emitCode_3F_ (enumerator_24422.current (HERE).readProperty_mRegisterValue (), inCompiler  COMMA_SOURCE_FILE ("midrange_build_binary_code.galgas4", 696)) ;
     }
-    enumerator_24453.gotoNextObject () ;
+    enumerator_24422.gotoNextObject () ;
   }
 }
 
@@ -1847,18 +1341,18 @@ void cPtr_midrange_5F_instruction_5F_savebank::method_build_5F_midrange_5F_ipic_
                                                                                                     GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_registerExpression var_STATUS_5F_register_4289 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 130)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 131)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 132)), inCompiler COMMA_HERE) ;
-  GGS_midrange_5F_intermediate_5F_registerExpression var_STATUS_5F_IPICregisterDescription_4453 ;
+  GGS_registerExpression var_status_5F_register_4289 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 130)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 131)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 132)), inCompiler COMMA_HERE) ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_status_5F_ipicregisterdescription_4453 ;
   GGS_bitSliceTable joker_4662 ; // Joker input parameter
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_STATUS_5F_register_4289.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 137)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_STATUS_5F_IPICregisterDescription_4453, joker_4662, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 135)) ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_status_5F_register_4289.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 137)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_status_5F_ipicregisterdescription_4453, joker_4662, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 135)) ;
   GGS_midrange_5F_intermediate_5F_registerExpression var_save_5F_IPICregisterDescription_4786 ;
   const GGS_midrange_5F_instruction_5F_savebank temp_0 = this ;
   GGS_bitSliceTable joker_4990 ; // Joker input parameter
   callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegister ().ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 148)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_save_5F_IPICregisterDescription_4786, joker_4990, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 146)) ;
   const GGS_midrange_5F_instruction_5F_savebank temp_1 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_1.readProperty_mInstructionLocation (), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 158)), var_STATUS_5F_IPICregisterDescription_4453, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 156)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_1.readProperty_mInstructionLocation (), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 158)), var_status_5F_ipicregisterdescription_4453, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 156)) ;
   const GGS_midrange_5F_instruction_5F_savebank temp_2 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (temp_2.readProperty_mInstructionLocation (), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 165)), var_save_5F_IPICregisterDescription_4786, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 163)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (temp_2.readProperty_mInstructionLocation (), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 165)), var_save_5F_IPICregisterDescription_4786, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 163)) ;
   GGS_u_33__32_ var_finalBank_5539 = ioArgument_ioCurrentBank ;
   {
   const GGS_midrange_5F_instruction_5F_savebank temp_3 = this ;
@@ -1874,9 +1368,9 @@ void cPtr_midrange_5F_instruction_5F_savebank::method_build_5F_midrange_5F_ipic_
     }
   }
   const GGS_midrange_5F_instruction_5F_savebank temp_7 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_7.readProperty_mInstructionLocation (), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 191)), var_save_5F_IPICregisterDescription_4786, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 189)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_7.readProperty_mInstructionLocation (), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 191)), var_save_5F_IPICregisterDescription_4786, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 189)) ;
   const GGS_midrange_5F_instruction_5F_savebank temp_8 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (temp_8.readProperty_mInstructionLocation (), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 198)), var_STATUS_5F_IPICregisterDescription_4453, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 196)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (temp_8.readProperty_mInstructionLocation (), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 198)), var_status_5F_ipicregisterdescription_4453, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 196)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1906,15 +1400,15 @@ void cPtr_midrange_5F_instruction_5F_banksel::method_build_5F_midrange_5F_ipic_5
       inCompiler->emitSemanticError (temp_1.readProperty_mInstructionLocation (), GGS_string ("cannot use \"banksel\" here: bank selection should be preserved (use \"banksave\" instruction)"), fixItArray2  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 219)) ;
     }
   }
-  GGS_registerExpression var_STATUS_5F_register_7332 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 223)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 224)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 225)), inCompiler COMMA_HERE) ;
-  GGS_midrange_5F_intermediate_5F_registerExpression var_STATUS_5F_IPICregisterDescription_7497 ;
+  GGS_registerExpression var_status_5F_register_7332 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 223)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 224)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 225)), inCompiler COMMA_HERE) ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_status_5F_ipicregisterdescription_7497 ;
   GGS_bitSliceTable var_bitSliceTable_7549 ;
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_STATUS_5F_register_7332.ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_STATUS_5F_IPICregisterDescription_7497, var_bitSliceTable_7549, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 229)) ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_status_5F_register_7332.ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_status_5F_ipicregisterdescription_7497, var_bitSliceTable_7549, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 229)) ;
   const GGS_midrange_5F_instruction_5F_banksel temp_3 = this ;
-  GGS_lstring var_RP_7774 = GGS_lstring::init_21__21_ (GGS_string ("RP"), temp_3.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
+  GGS_lstring var_rp_7774 = GGS_lstring::init_21__21_ (GGS_string ("RP"), temp_3.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
   GGS_u_33__32_ var_rpIndex_7864 ;
   GGS_u_33__32_ var_sliceSize_7883 ;
-  var_bitSliceTable_7549.method_searchKey (var_RP_7774, var_rpIndex_7864, var_sliceSize_7883, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 239)) ;
+  var_bitSliceTable_7549.method_searchKey (var_rp_7774, var_rpIndex_7864, var_sliceSize_7883, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 239)) ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
     test_4 = GGS_bool (ComparisonKind::lowerThan, var_sliceSize_7883.objectCompare (constinArgument_inTotalBankCount.subtract_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 240)).getter_significantBitCount (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 240)))).boolEnum () ;
@@ -1961,95 +1455,81 @@ void cPtr_midrange_5F_instruction_5F_banksel::method_build_5F_midrange_5F_ipic_5
           const GGS_midrange_5F_instruction_5F_banksel temp_19 = this ;
           GGS_u_33__32_ var_shiftedBank_8614 = temp_19.readProperty_mBankIndex ().readProperty_u_33__32_ () ;
           GGS_u_33__32_ var_idx_8661 = GGS_u_33__32_ (uint32_t (0U)) ;
-          if (var_sliceSize_7883.isValid ()) {
-            uint32_t variant_8673 = var_sliceSize_7883.u32 () ;
-            bool loop_8673 = true ;
-            while (loop_8673) {
-              loop_8673 = GGS_bool (ComparisonKind::lowerThan, var_idx_8661.objectCompare (var_sliceSize_7883)).isValid () ;
+          bool loop_8673 = true ;
+          while (loop_8673) {
+            GalgasBool test_20 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_20) {
+              test_20 = GGS_bool (ComparisonKind::lowerThan, var_idx_8661.objectCompare (var_sliceSize_7883)).boolEnum () ;
+              loop_8673 = test_20 == GalgasBool::boolTrue ;
               if (loop_8673) {
-                loop_8673 = GGS_bool (ComparisonKind::lowerThan, var_idx_8661.objectCompare (var_sliceSize_7883)).boolValue () ;
-              }
-              if (loop_8673 && (0 == variant_8673)) {
-                loop_8673 = false ;
-                inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 253)) ;
-              }
-              if (loop_8673) {
-                variant_8673 -= 1 ;
-                GGS_midrange_5F_bit_5F_oriented_5F_op var_op_8751 ;
-                GalgasBool test_20 = GalgasBool::boolTrue ;
-                if (GalgasBool::boolTrue == test_20) {
-                  test_20 = GGS_bool (ComparisonKind::equal, var_shiftedBank_8614.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 255)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-                  if (GalgasBool::boolTrue == test_20) {
-                    var_op_8751 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 256)) ;
+                GGS_midrange_5F_bit_5F_oriented_5F_op var_op_8739 ;
+                GalgasBool test_21 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_21) {
+                  test_21 = GGS_bool (ComparisonKind::equal, var_shiftedBank_8614.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 255)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+                  if (GalgasBool::boolTrue == test_21) {
+                    var_op_8739 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 256)) ;
                   }
                 }
-                if (GalgasBool::boolFalse == test_20) {
-                  var_op_8751 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 258)) ;
+                if (GalgasBool::boolFalse == test_21) {
+                  var_op_8739 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 258)) ;
                 }
-                const GGS_midrange_5F_instruction_5F_banksel temp_21 = this ;
-                ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_21.readProperty_mInstructionLocation (), var_op_8751, var_STATUS_5F_IPICregisterDescription_7497, var_rpIndex_7864.add_operation (var_idx_8661, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 264)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 260)) ;
+                const GGS_midrange_5F_instruction_5F_banksel temp_22 = this ;
+                ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_22.readProperty_mInstructionLocation (), var_op_8739, var_status_5F_ipicregisterdescription_7497, var_rpIndex_7864.add_operation (var_idx_8661, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 264)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 260)) ;
                 var_idx_8661.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 266)) ;
-                var_shiftedBank_8614 = var_shiftedBank_8614.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 267)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 267)) ;
+                var_shiftedBank_8614 = var_shiftedBank_8614.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 267)) ;
               }
             }
           }
-          const GGS_midrange_5F_instruction_5F_banksel temp_22 = this ;
-          ioArgument_ioCurrentBank = temp_22.readProperty_mBankIndex ().readProperty_u_33__32_ () ;
+          const GGS_midrange_5F_instruction_5F_banksel temp_23 = this ;
+          ioArgument_ioCurrentBank = temp_23.readProperty_mBankIndex ().readProperty_u_33__32_ () ;
         }
       }
       if (GalgasBool::boolFalse == test_18) {
-        GGS_bool var_optimize_9215 = GGS_buildOptionValue::class_func_performOptimizations (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 271)) ;
-        const GGS_midrange_5F_instruction_5F_banksel temp_23 = this ;
-        GGS_u_33__32_ var_shiftedBank_9278 = temp_23.readProperty_mBankIndex ().readProperty_u_33__32_ () ;
+        GGS_bool var_optimize_9203 = GGS_buildOptionValue::class_func_performOptimizations (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 271)) ;
         const GGS_midrange_5F_instruction_5F_banksel temp_24 = this ;
-        GGS_u_33__32_ var_shiftedXorBank_9325 = temp_24.readProperty_mBankIndex ().readProperty_u_33__32_ ().operator_xor (ioArgument_ioCurrentBank COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 273)) ;
-        GGS_u_33__32_ var_idx_9391 = GGS_u_33__32_ (uint32_t (0U)) ;
-        if (var_sliceSize_7883.isValid ()) {
-          uint32_t variant_9403 = var_sliceSize_7883.u32 () ;
-          bool loop_9403 = true ;
-          while (loop_9403) {
-            loop_9403 = GGS_bool (ComparisonKind::lowerThan, var_idx_9391.objectCompare (var_sliceSize_7883)).isValid () ;
-            if (loop_9403) {
-              loop_9403 = GGS_bool (ComparisonKind::lowerThan, var_idx_9391.objectCompare (var_sliceSize_7883)).boolValue () ;
-            }
-            if (loop_9403 && (0 == variant_9403)) {
-              loop_9403 = false ;
-              inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 275)) ;
-            }
-            if (loop_9403) {
-              variant_9403 -= 1 ;
-              GGS_midrange_5F_bit_5F_oriented_5F_op var_op_9481 ;
-              GalgasBool test_25 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_25) {
-                test_25 = GGS_bool (ComparisonKind::equal, var_shiftedBank_9278.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 277)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-                if (GalgasBool::boolTrue == test_25) {
-                  var_op_9481 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 278)) ;
+        GGS_u_33__32_ var_shiftedBank_9266 = temp_24.readProperty_mBankIndex ().readProperty_u_33__32_ () ;
+        const GGS_midrange_5F_instruction_5F_banksel temp_25 = this ;
+        GGS_u_33__32_ var_shiftedXorBank_9313 = temp_25.readProperty_mBankIndex ().readProperty_u_33__32_ ().operator_xor (ioArgument_ioCurrentBank COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 273)) ;
+        GGS_u_33__32_ var_idx_9379 = GGS_u_33__32_ (uint32_t (0U)) ;
+        bool loop_9391 = true ;
+        while (loop_9391) {
+          GalgasBool test_26 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_26) {
+            test_26 = GGS_bool (ComparisonKind::lowerThan, var_idx_9379.objectCompare (var_sliceSize_7883)).boolEnum () ;
+            loop_9391 = test_26 == GalgasBool::boolTrue ;
+            if (loop_9391) {
+              GGS_midrange_5F_bit_5F_oriented_5F_op var_op_9457 ;
+              GalgasBool test_27 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_27) {
+                test_27 = GGS_bool (ComparisonKind::equal, var_shiftedBank_9266.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 277)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+                if (GalgasBool::boolTrue == test_27) {
+                  var_op_9457 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 278)) ;
                 }
               }
-              if (GalgasBool::boolFalse == test_25) {
-                var_op_9481 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 280)) ;
+              if (GalgasBool::boolFalse == test_27) {
+                var_op_9457 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 280)) ;
               }
-              GalgasBool test_26 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_26) {
-                test_26 = GGS_bool (ComparisonKind::notEqual, var_shiftedXorBank_9325.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 282)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_or (var_optimize_9215.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 282)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 282)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_26) {
-                  const GGS_midrange_5F_instruction_5F_banksel temp_27 = this ;
-                  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_27.readProperty_mInstructionLocation (), var_op_9481, var_STATUS_5F_IPICregisterDescription_7497, var_rpIndex_7864.add_operation (var_idx_9391, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 287)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 283)) ;
+              GalgasBool test_28 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_28) {
+                test_28 = GGS_bool (ComparisonKind::notEqual, var_shiftedXorBank_9313.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 282)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_or (var_optimize_9203.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 282)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 282)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_28) {
+                  const GGS_midrange_5F_instruction_5F_banksel temp_29 = this ;
+                  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_29.readProperty_mInstructionLocation (), var_op_9457, var_status_5F_ipicregisterdescription_7497, var_rpIndex_7864.add_operation (var_idx_9379, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 287)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 283)) ;
                 }
               }
-              if (GalgasBool::boolFalse == test_26) {
+              if (GalgasBool::boolFalse == test_28) {
                 ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 290)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 290)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 290)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 290)) ;
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string (": useless '").add_operation (extensionGetter_mnemonic (var_op_9481, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)).add_operation (GGS_string (" STATUS, "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)) ;
-                ioArgument_ioListFileContents.plusAssignOperation(var_rpIndex_7864.add_operation (var_idx_9391, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)).add_operation (GGS_string ("' not generated\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)) ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_string (": useless '").add_operation (extensionGetter_mnemonic (var_op_9457, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)).add_operation (GGS_string (" STATUS, "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 291)) ;
+                ioArgument_ioListFileContents.plusAssignOperation(var_rpIndex_7864.add_operation (var_idx_9379, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)).add_operation (GGS_string ("' not generated\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 292)) ;
               }
-              var_idx_9391.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 294)) ;
-              var_shiftedBank_9278 = var_shiftedBank_9278.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 295)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 295)) ;
-              var_shiftedXorBank_9325 = var_shiftedXorBank_9325.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 296)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 296)) ;
+              var_idx_9379.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 294)) ;
+              var_shiftedBank_9266 = var_shiftedBank_9266.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 295)) ;
+              var_shiftedXorBank_9313 = var_shiftedXorBank_9313.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 296)) ;
             }
           }
         }
-        const GGS_midrange_5F_instruction_5F_banksel temp_28 = this ;
-        ioArgument_ioCurrentBank = temp_28.readProperty_mBankIndex ().readProperty_u_33__32_ () ;
+        const GGS_midrange_5F_instruction_5F_banksel temp_30 = this ;
+        ioArgument_ioCurrentBank = temp_30.readProperty_mBankIndex ().readProperty_u_33__32_ () ;
       }
     }
   }
@@ -2082,61 +1562,61 @@ void cPtr_midrange_5F_instruction_5F_banksel_5F_register::method_build_5F_midran
       inCompiler->emitSemanticError (temp_1.readProperty_mInstructionLocation (), GGS_string ("cannot use \"banksel\" here: bank selection should be preserved (use \"banksave\" instruction)"), fixItArray2  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 318)) ;
     }
   }
-  GGS_registerExpression var_STATUS_5F_register_11077 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 322)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 323)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 324)), inCompiler COMMA_HERE) ;
-  GGS_midrange_5F_intermediate_5F_registerExpression var_STATUS_5F_IPICregisterDescription_11367 ;
-  GGS_bitSliceTable var_bitSliceTable_11423 ;
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_STATUS_5F_register_11077.ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_STATUS_5F_IPICregisterDescription_11367, var_bitSliceTable_11423, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 326)) ;
+  GGS_registerExpression var_status_5F_register_11053 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 322)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 323)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 324)), inCompiler COMMA_HERE) ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_status_5F_ipicregisterdescription_11343 ;
+  GGS_bitSliceTable var_bitSliceTable_11399 ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_status_5F_register_11053.ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_status_5F_ipicregisterdescription_11343, var_bitSliceTable_11399, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 326)) ;
   const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_3 = this ;
-  GGS_lstring var_RP_11470 = GGS_lstring::init_21__21_ (GGS_string ("RP"), temp_3.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
-  GGS_u_33__32_ var_rpIndex_11560 ;
-  GGS_u_33__32_ var_sliceSize_11579 ;
-  var_bitSliceTable_11423.method_searchKey (var_RP_11470, var_rpIndex_11560, var_sliceSize_11579, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 336)) ;
+  GGS_lstring var_rp_11446 = GGS_lstring::init_21__21_ (GGS_string ("RP"), temp_3.readProperty_mInstructionLocation (), inCompiler COMMA_HERE) ;
+  GGS_u_33__32_ var_rpIndex_11536 ;
+  GGS_u_33__32_ var_sliceSize_11555 ;
+  var_bitSliceTable_11399.method_searchKey (var_rp_11446, var_rpIndex_11536, var_sliceSize_11555, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 336)) ;
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = GGS_bool (ComparisonKind::lowerThan, var_sliceSize_11579.objectCompare (constinArgument_inTotalBankCount.subtract_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 337)).getter_significantBitCount (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 337)))).boolEnum () ;
+    test_4 = GGS_bool (ComparisonKind::lowerThan, var_sliceSize_11555.objectCompare (constinArgument_inTotalBankCount.subtract_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 337)).getter_significantBitCount (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 337)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_5 = this ;
       GenericArray <FixItDescription> fixItArray6 ;
-      inCompiler->emitSemanticError (temp_5.readProperty_mInstructionLocation (), GGS_string ("internal error: sliceSize == ").add_operation (var_sliceSize_11579.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)).add_operation (GGS_string (", total bank count == "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)).add_operation (constinArgument_inTotalBankCount.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)), fixItArray6  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)) ;
+      inCompiler->emitSemanticError (temp_5.readProperty_mInstructionLocation (), GGS_string ("internal error: sliceSize == ").add_operation (var_sliceSize_11555.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)).add_operation (GGS_string (", total bank count == "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)).add_operation (constinArgument_inTotalBankCount.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)), fixItArray6  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 338)) ;
     }
   }
-  GGS__5B_u_33__32__5D_ var_registerAddressList_11887 ;
-  GGS_u_33__32_ var_size_11922 ;
-  GGS_registerProtection var_protection_11946 ;
+  GGS__5B_u_33__32__5D_ var_registerAddressList_11863 ;
+  GGS_u_33__32_ var_size_11898 ;
+  GGS_registerProtection var_protection_11922 ;
   const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_7 = this ;
-  GGS_bitSliceTable joker_11932_2 ; // Joker input parameter
-  GGS_string joker_11932_1 ; // Joker input parameter
-  constinArgument_inRegisterTable.method_searchKey (temp_7.readProperty_mRegister ().readProperty_mRegisterName (), var_registerAddressList_11887, var_size_11922, joker_11932_2, joker_11932_1, var_protection_11946, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 341)) ;
+  GGS_bitSliceTable joker_11908_2 ; // Joker input parameter
+  GGS_string joker_11908_1 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (temp_7.readProperty_mRegister ().readProperty_mRegisterName (), var_registerAddressList_11863, var_size_11898, joker_11908_2, joker_11908_1, var_protection_11922, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 341)) ;
   const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_8 = this ;
-  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, temp_8.readProperty_mRegister ().readProperty_mRegisterName (), GGS_bool (false), var_protection_11946, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 348)) ;
-  GGS_u_33__32_ var_address_12066 = var_registerAddressList_11887.getter_first (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 349)) ;
-  GGS_u_33__32_ var_newBank_12113 = var_address_12066.right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 350)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 350)) ;
-  GGS_s_36__34_ var_offset_12215 ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, temp_8.readProperty_mRegister ().readProperty_mRegisterName (), GGS_bool (false), var_protection_11922, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 348)) ;
+  GGS_u_33__32_ var_address_12042 = var_registerAddressList_11863.getter_first (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 349)) ;
+  GGS_u_33__32_ var_newBank_12089 = var_address_12042.right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 350)) ;
+  GGS_s_36__34_ var_offset_12191 ;
   const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_9 = this ;
-  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_9.readProperty_mRegister ().readProperty_mOffset ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_offset_12215, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 352)) ;
+  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_9.readProperty_mRegister ().readProperty_mOffset ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_offset_12191, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 352)) ;
   GalgasBool test_10 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_10) {
-    test_10 = GGS_bool (ComparisonKind::lowerThan, var_offset_12215.objectCompare (GGS_s_36__34_ (int64_t (0LL)))).boolEnum () ;
+    test_10 = GGS_bool (ComparisonKind::lowerThan, var_offset_12191.objectCompare (GGS_s_36__34_ (int64_t (0LL)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_10) {
       const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_11 = this ;
       GenericArray <FixItDescription> fixItArray12 ;
-      inCompiler->emitSemanticError (temp_11.readProperty_mRegister ().readProperty_mEndOfOffsetExpression (), GGS_string ("index value (").add_operation (var_offset_12215.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)).add_operation (GGS_string (") should be <= 0 "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)), fixItArray12  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)) ;
+      inCompiler->emitSemanticError (temp_11.readProperty_mRegister ().readProperty_mEndOfOffsetExpression (), GGS_string ("index value (").add_operation (var_offset_12191.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)).add_operation (GGS_string (") should be <= 0 "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)), fixItArray12  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 354)) ;
     }
   }
   if (GalgasBool::boolFalse == test_10) {
     GalgasBool test_13 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_13) {
-      test_13 = GGS_bool (ComparisonKind::greaterOrEqual, var_offset_12215.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 355)).objectCompare (var_size_11922)).boolEnum () ;
+      test_13 = GGS_bool (ComparisonKind::greaterOrEqual, var_offset_12191.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 355)).objectCompare (var_size_11898)).boolEnum () ;
       if (GalgasBool::boolTrue == test_13) {
         const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_14 = this ;
         GenericArray <FixItDescription> fixItArray15 ;
-        inCompiler->emitSemanticError (temp_14.readProperty_mRegister ().readProperty_mEndOfOffsetExpression (), GGS_string ("maximum index value is ").add_operation (var_size_11922.subtract_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)), fixItArray15  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)) ;
+        inCompiler->emitSemanticError (temp_14.readProperty_mRegister ().readProperty_mEndOfOffsetExpression (), GGS_string ("maximum index value is ").add_operation (var_size_11898.subtract_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)), fixItArray15  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 356)) ;
       }
     }
   }
   GalgasBool test_16 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_16) {
-    test_16 = GGS_bool (ComparisonKind::equal, var_newBank_12113.objectCompare (ioArgument_ioCurrentBank)).boolEnum () ;
+    test_16 = GGS_bool (ComparisonKind::equal, var_newBank_12089.objectCompare (ioArgument_ioCurrentBank)).boolEnum () ;
     if (GalgasBool::boolTrue == test_16) {
       GalgasBool test_17 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_17) {
@@ -2153,11 +1633,11 @@ void cPtr_midrange_5F_instruction_5F_banksel_5F_register::method_build_5F_midran
   if (GalgasBool::boolFalse == test_16) {
     GalgasBool test_21 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_21) {
-      test_21 = GGS_bool (ComparisonKind::greaterOrEqual, var_newBank_12113.objectCompare (constinArgument_inTotalBankCount)).boolEnum () ;
+      test_21 = GGS_bool (ComparisonKind::greaterOrEqual, var_newBank_12089.objectCompare (constinArgument_inTotalBankCount)).boolEnum () ;
       if (GalgasBool::boolTrue == test_21) {
         const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_22 = this ;
         GenericArray <FixItDescription> fixItArray23 ;
-        inCompiler->emitSemanticError (temp_22.readProperty_mRegister ().readProperty_mRegisterName ().readProperty_location (), GGS_string ("the bank ").add_operation (var_newBank_12113.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)).add_operation (GGS_string (" does not exist (the device has "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)).add_operation (constinArgument_inTotalBankCount.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)).add_operation (GGS_string (" bank(s))"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)), fixItArray23  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)) ;
+        inCompiler->emitSemanticError (temp_22.readProperty_mRegister ().readProperty_mRegisterName ().readProperty_location (), GGS_string ("the bank ").add_operation (var_newBank_12089.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)).add_operation (GGS_string (" does not exist (the device has "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)).add_operation (constinArgument_inTotalBankCount.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)).add_operation (GGS_string (" bank(s))"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)), fixItArray23  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 364)) ;
       }
     }
     if (GalgasBool::boolFalse == test_21) {
@@ -2165,93 +1645,79 @@ void cPtr_midrange_5F_instruction_5F_banksel_5F_register::method_build_5F_midran
       if (GalgasBool::boolTrue == test_24) {
         test_24 = GGS_bool (ComparisonKind::equal, ioArgument_ioCurrentBank.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 365)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_24) {
-          GGS_u_33__32_ var_shiftedBank_12985 = var_newBank_12113 ;
-          GGS_u_33__32_ var_idx_13020 = GGS_u_33__32_ (uint32_t (0U)) ;
-          if (var_sliceSize_11579.isValid ()) {
-            uint32_t variant_13032 = var_sliceSize_11579.u32 () ;
-            bool loop_13032 = true ;
-            while (loop_13032) {
-              loop_13032 = GGS_bool (ComparisonKind::lowerThan, var_idx_13020.objectCompare (var_sliceSize_11579)).isValid () ;
-              if (loop_13032) {
-                loop_13032 = GGS_bool (ComparisonKind::lowerThan, var_idx_13020.objectCompare (var_sliceSize_11579)).boolValue () ;
-              }
-              if (loop_13032 && (0 == variant_13032)) {
-                loop_13032 = false ;
-                inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 368)) ;
-              }
-              if (loop_13032) {
-                variant_13032 -= 1 ;
-                GGS_midrange_5F_bit_5F_oriented_5F_op var_op_13110 ;
-                GalgasBool test_25 = GalgasBool::boolTrue ;
-                if (GalgasBool::boolTrue == test_25) {
-                  test_25 = GGS_bool (ComparisonKind::equal, var_shiftedBank_12985.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 370)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-                  if (GalgasBool::boolTrue == test_25) {
-                    var_op_13110 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 371)) ;
+          GGS_u_33__32_ var_shiftedBank_12961 = var_newBank_12089 ;
+          GGS_u_33__32_ var_idx_12996 = GGS_u_33__32_ (uint32_t (0U)) ;
+          bool loop_13008 = true ;
+          while (loop_13008) {
+            GalgasBool test_25 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_25) {
+              test_25 = GGS_bool (ComparisonKind::lowerThan, var_idx_12996.objectCompare (var_sliceSize_11555)).boolEnum () ;
+              loop_13008 = test_25 == GalgasBool::boolTrue ;
+              if (loop_13008) {
+                GGS_midrange_5F_bit_5F_oriented_5F_op var_op_13074 ;
+                GalgasBool test_26 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_26) {
+                  test_26 = GGS_bool (ComparisonKind::equal, var_shiftedBank_12961.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 370)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+                  if (GalgasBool::boolTrue == test_26) {
+                    var_op_13074 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 371)) ;
                   }
                 }
-                if (GalgasBool::boolFalse == test_25) {
-                  var_op_13110 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 373)) ;
+                if (GalgasBool::boolFalse == test_26) {
+                  var_op_13074 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 373)) ;
                 }
-                const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_26 = this ;
-                ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_26.readProperty_mInstructionLocation (), var_op_13110, var_STATUS_5F_IPICregisterDescription_11367, var_rpIndex_11560.add_operation (var_idx_13020, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 379)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 375)) ;
-                var_idx_13020.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 381)) ;
-                var_shiftedBank_12985 = var_shiftedBank_12985.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 382)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 382)) ;
+                const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_27 = this ;
+                ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_27.readProperty_mInstructionLocation (), var_op_13074, var_status_5F_ipicregisterdescription_11343, var_rpIndex_11536.add_operation (var_idx_12996, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 379)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 375)) ;
+                var_idx_12996.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 381)) ;
+                var_shiftedBank_12961 = var_shiftedBank_12961.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 382)) ;
               }
             }
           }
-          ioArgument_ioCurrentBank = var_newBank_12113 ;
+          ioArgument_ioCurrentBank = var_newBank_12089 ;
         }
       }
       if (GalgasBool::boolFalse == test_24) {
-        GGS_bool var_optimize_13564 = GGS_buildOptionValue::class_func_performOptimizations (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 386)) ;
-        GGS_u_33__32_ var_shiftedBank_13627 = var_newBank_12113 ;
-        GGS_u_33__32_ var_shiftedXorBank_13662 = var_newBank_12113.operator_xor (ioArgument_ioCurrentBank COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 388)) ;
-        GGS_u_33__32_ var_idx_13716 = GGS_u_33__32_ (uint32_t (0U)) ;
-        if (var_sliceSize_11579.isValid ()) {
-          uint32_t variant_13728 = var_sliceSize_11579.u32 () ;
-          bool loop_13728 = true ;
-          while (loop_13728) {
-            loop_13728 = GGS_bool (ComparisonKind::lowerThan, var_idx_13716.objectCompare (var_sliceSize_11579)).isValid () ;
-            if (loop_13728) {
-              loop_13728 = GGS_bool (ComparisonKind::lowerThan, var_idx_13716.objectCompare (var_sliceSize_11579)).boolValue () ;
-            }
-            if (loop_13728 && (0 == variant_13728)) {
-              loop_13728 = false ;
-              inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 390)) ;
-            }
-            if (loop_13728) {
-              variant_13728 -= 1 ;
-              GGS_midrange_5F_bit_5F_oriented_5F_op var_op_13806 ;
-              GalgasBool test_27 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_27) {
-                test_27 = GGS_bool (ComparisonKind::equal, var_shiftedBank_13627.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 392)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
-                if (GalgasBool::boolTrue == test_27) {
-                  var_op_13806 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BCF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 393)) ;
+        GGS_bool var_optimize_13528 = GGS_buildOptionValue::class_func_performOptimizations (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 386)) ;
+        GGS_u_33__32_ var_shiftedBank_13591 = var_newBank_12089 ;
+        GGS_u_33__32_ var_shiftedXorBank_13626 = var_newBank_12089.operator_xor (ioArgument_ioCurrentBank COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 388)) ;
+        GGS_u_33__32_ var_idx_13680 = GGS_u_33__32_ (uint32_t (0U)) ;
+        bool loop_13692 = true ;
+        while (loop_13692) {
+          GalgasBool test_28 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_28) {
+            test_28 = GGS_bool (ComparisonKind::lowerThan, var_idx_13680.objectCompare (var_sliceSize_11555)).boolEnum () ;
+            loop_13692 = test_28 == GalgasBool::boolTrue ;
+            if (loop_13692) {
+              GGS_midrange_5F_bit_5F_oriented_5F_op var_op_13758 ;
+              GalgasBool test_29 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_29) {
+                test_29 = GGS_bool (ComparisonKind::equal, var_shiftedBank_13591.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 392)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+                if (GalgasBool::boolTrue == test_29) {
+                  var_op_13758 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 393)) ;
                 }
               }
-              if (GalgasBool::boolFalse == test_27) {
-                var_op_13806 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_BSF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 395)) ;
+              if (GalgasBool::boolFalse == test_29) {
+                var_op_13758 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 395)) ;
               }
-              GalgasBool test_28 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_28) {
-                test_28 = GGS_bool (ComparisonKind::notEqual, var_shiftedXorBank_13662.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 397)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_or (var_optimize_13564.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 397)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 397)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_28) {
-                  const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_29 = this ;
-                  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_29.readProperty_mInstructionLocation (), var_op_13806, var_STATUS_5F_IPICregisterDescription_11367, var_rpIndex_11560.add_operation (var_idx_13716, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 402)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 398)) ;
+              GalgasBool test_30 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_30) {
+                test_30 = GGS_bool (ComparisonKind::notEqual, var_shiftedXorBank_13626.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 397)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_or (var_optimize_13528.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 397)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 397)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_30) {
+                  const GGS_midrange_5F_instruction_5F_banksel_5F_register temp_31 = this ;
+                  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_31.readProperty_mInstructionLocation (), var_op_13758, var_status_5F_ipicregisterdescription_11343, var_rpIndex_11536.add_operation (var_idx_13680, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 402)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 398)) ;
                 }
               }
-              if (GalgasBool::boolFalse == test_28) {
+              if (GalgasBool::boolFalse == test_30) {
                 ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 405)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 405)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 405)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 405)) ;
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string (": useless '").add_operation (extensionGetter_mnemonic (var_op_13806, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)).add_operation (GGS_string (" STATUS, "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)) ;
-                ioArgument_ioListFileContents.plusAssignOperation(var_rpIndex_11560.add_operation (var_idx_13716, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)).add_operation (GGS_string ("' not generated\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)) ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_string (": useless '").add_operation (extensionGetter_mnemonic (var_op_13758, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)).add_operation (GGS_string (" STATUS, "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 406)) ;
+                ioArgument_ioListFileContents.plusAssignOperation(var_rpIndex_11536.add_operation (var_idx_13680, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)).add_operation (GGS_string ("' not generated\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 407)) ;
               }
-              var_idx_13716.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 409)) ;
-              var_shiftedBank_13627 = var_shiftedBank_13627.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 410)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 410)) ;
-              var_shiftedXorBank_13662 = var_shiftedXorBank_13662.right_shift_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 411)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 411)) ;
+              var_idx_13680.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 409)) ;
+              var_shiftedBank_13591 = var_shiftedBank_13591.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 410)) ;
+              var_shiftedXorBank_13626 = var_shiftedXorBank_13626.right_shift_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 411)) ;
             }
           }
         }
-        ioArgument_ioCurrentBank = var_newBank_12113 ;
+        ioArgument_ioCurrentBank = var_newBank_12089 ;
       }
     }
   }
@@ -2275,14 +1741,14 @@ void cPtr_midrange_5F_instruction_5F_FD::method_build_5F_midrange_5F_ipic_5F_ins
                                                                                               GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_intermediate_5F_registerExpression var_IPICregisterDescription_15377 ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_ipicregisterdescription_15329 ;
   const GGS_midrange_5F_instruction_5F_FD temp_0 = this ;
-  GGS_bitSliceTable joker_15406 ; // Joker input parameter
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_IPICregisterDescription_15377, joker_15406, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 432)) ;
+  GGS_bitSliceTable joker_15358 ; // Joker input parameter
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_ipicregisterdescription_15329, joker_15358, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 432)) ;
   const GGS_midrange_5F_instruction_5F_FD temp_1 = this ;
   const GGS_midrange_5F_instruction_5F_FD temp_2 = this ;
   const GGS_midrange_5F_instruction_5F_FD temp_3 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_1.readProperty_mInstructionLocation (), temp_2.readProperty_mInstruction_5F_FD_5F_base_5F_code (), var_IPICregisterDescription_15377, temp_3.readProperty_m_5F_W_5F_isDestination (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 441)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_1.readProperty_mInstructionLocation (), temp_2.readProperty_mInstruction_5F_FD_5F_base_5F_code (), var_ipicregisterdescription_15329, temp_3.readProperty_m_5F_W_5F_isDestination (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 441)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2303,13 +1769,13 @@ void cPtr_midrange_5F_instruction_5F_F::method_build_5F_midrange_5F_ipic_5F_inst
                                                                                              GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_intermediate_5F_registerExpression var_IPICregisterDescription_16271 ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_ipicregisterdescription_16223 ;
   const GGS_midrange_5F_instruction_5F_F temp_0 = this ;
-  GGS_bitSliceTable joker_16460 ; // Joker input parameter
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_IPICregisterDescription_16271, joker_16460, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 465)) ;
+  GGS_bitSliceTable joker_16412 ; // Joker input parameter
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_ipicregisterdescription_16223, joker_16412, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 465)) ;
   const GGS_midrange_5F_instruction_5F_F temp_1 = this ;
   const GGS_midrange_5F_instruction_5F_F temp_2 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (temp_1.readProperty_mInstructionLocation (), temp_2.readProperty_mFAinstruction (), var_IPICregisterDescription_16271, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 474)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (temp_1.readProperty_mInstructionLocation (), temp_2.readProperty_mFAinstruction (), var_ipicregisterdescription_16223, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 474)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2330,16 +1796,16 @@ void cPtr_midrange_5F_instruction_5F_FB::method_build_5F_midrange_5F_ipic_5F_ins
                                                                                               GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_intermediate_5F_registerExpression var_IPICregisterDescription_17378 ;
-  GGS_bitSliceTable var_bitSliceTable_17412 ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_ipicregisterdescription_17330 ;
+  GGS_bitSliceTable var_bitSliceTable_17364 ;
   const GGS_midrange_5F_instruction_5F_FB temp_0 = this ;
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_IPICregisterDescription_17378, var_bitSliceTable_17412, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 497)) ;
-  GGS_u_33__32_ var_bitNumber_17576 ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_ipicregisterdescription_17330, var_bitSliceTable_17364, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 497)) ;
+  GGS_u_33__32_ var_bitNumber_17528 ;
   const GGS_midrange_5F_instruction_5F_FB temp_1 = this ;
-  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_17412, var_bitNumber_17576, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 506)) ;
+  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_17364, var_bitNumber_17528, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 506)) ;
   const GGS_midrange_5F_instruction_5F_FB temp_2 = this ;
   const GGS_midrange_5F_instruction_5F_FB temp_3 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), temp_3.readProperty_mBitOrientedOp (), var_IPICregisterDescription_17378, var_bitNumber_17576, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 513)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FB::init_21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), temp_3.readProperty_mBitOrientedOp (), var_ipicregisterdescription_17330, var_bitNumber_17528, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 513)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2360,37 +1826,37 @@ void cPtr_midrange_5F_instruction_5F_JSR::method_build_5F_midrange_5F_ipic_5F_in
                                                                                                GGS_stringset & /* ioArgument__5F_ioUsedRegisters */,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bool var_isNoReturn_18432 ;
-  GGS_u_33__32_ var_requiredBank_18449 ;
-  GGS_u_33__32_ var_returnedBank_18468 ;
-  GGS_bool var_preservesBank_18487 ;
+  GGS_bool var_isNoReturn_18384 ;
+  GGS_u_33__32_ var_requiredBank_18401 ;
+  GGS_u_33__32_ var_returnedBank_18420 ;
+  GGS_bool var_preservesBank_18439 ;
   const GGS_midrange_5F_instruction_5F_JSR temp_0 = this ;
-  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_18432, var_requiredBank_18449, var_returnedBank_18468, var_preservesBank_18487, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 537)) ;
+  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_18384, var_requiredBank_18401, var_returnedBank_18420, var_preservesBank_18439, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 537)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_18449.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 538)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_18449.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 538)).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_18401.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 538)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_18401.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 538)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_midrange_5F_instruction_5F_JSR temp_2 = this ;
-      GGS_string var_errorMessage_18590 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)).add_operation (var_requiredBank_18449.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)) ;
-      var_errorMessage_18590.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 540)) ;
+      GGS_string var_errorMessage_18542 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)).add_operation (var_requiredBank_18401.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 539)) ;
+      var_errorMessage_18542.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 540)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = GGS_bool (ComparisonKind::equal, ioArgument_ioCurrentBank.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 541)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
-          var_errorMessage_18590.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 542)) ;
+          var_errorMessage_18542.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 542)) ;
         }
       }
       if (GalgasBool::boolFalse == test_3) {
-        var_errorMessage_18590.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 544)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 544)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 544)) ;
+        var_errorMessage_18542.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 544)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 544)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 544)) ;
       }
       const GGS_midrange_5F_instruction_5F_JSR temp_4 = this ;
       GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_18590, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 546)) ;
+      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_18542, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 546)) ;
     }
   }
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = var_isNoReturn_18432.boolEnum () ;
+    test_6 = var_isNoReturn_18384.boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
       const GGS_midrange_5F_instruction_5F_JSR temp_7 = this ;
       GenericArray <FixItDescription> fixItArray8 ;
@@ -2399,9 +1865,9 @@ void cPtr_midrange_5F_instruction_5F_JSR::method_build_5F_midrange_5F_ipic_5F_in
   }
   GalgasBool test_9 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_9) {
-    test_9 = var_preservesBank_18487.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 551)).boolEnum () ;
+    test_9 = var_preservesBank_18439.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 551)).boolEnum () ;
     if (GalgasBool::boolTrue == test_9) {
-      ioArgument_ioCurrentBank = var_returnedBank_18468 ;
+      ioArgument_ioCurrentBank = var_returnedBank_18420 ;
     }
   }
   const GGS_midrange_5F_instruction_5F_JSR temp_10 = this ;
@@ -2513,37 +1979,37 @@ void cPtr_midrange_5F_instruction_5F_CALL::method_build_5F_midrange_5F_ipic_5F_i
                                                                                                 GGS_stringset & /* ioArgument__5F_ioUsedRegisters */,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bool var_isNoReturn_21843 ;
-  GGS_u_33__32_ var_requiredBank_21860 ;
-  GGS_u_33__32_ var_returnedBank_21879 ;
-  GGS_bool var_preservesBank_21898 ;
+  GGS_bool var_isNoReturn_21795 ;
+  GGS_u_33__32_ var_requiredBank_21812 ;
+  GGS_u_33__32_ var_returnedBank_21831 ;
+  GGS_bool var_preservesBank_21850 ;
   const GGS_midrange_5F_instruction_5F_CALL temp_0 = this ;
-  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_21843, var_requiredBank_21860, var_returnedBank_21879, var_preservesBank_21898, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 627)) ;
+  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_21795, var_requiredBank_21812, var_returnedBank_21831, var_preservesBank_21850, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 627)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_21860.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 628)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_21860.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 628)).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_21812.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 628)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_21812.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 628)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_midrange_5F_instruction_5F_CALL temp_2 = this ;
-      GGS_string var_errorMessage_22001 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)).add_operation (var_requiredBank_21860.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)) ;
-      var_errorMessage_22001.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 630)) ;
+      GGS_string var_errorMessage_21953 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)).add_operation (var_requiredBank_21812.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 629)) ;
+      var_errorMessage_21953.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 630)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = GGS_bool (ComparisonKind::equal, ioArgument_ioCurrentBank.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 631)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
-          var_errorMessage_22001.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 632)) ;
+          var_errorMessage_21953.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 632)) ;
         }
       }
       if (GalgasBool::boolFalse == test_3) {
-        var_errorMessage_22001.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 634)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 634)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 634)) ;
+        var_errorMessage_21953.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 634)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 634)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 634)) ;
       }
       const GGS_midrange_5F_instruction_5F_CALL temp_4 = this ;
       GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_22001, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 636)) ;
+      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_21953, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 636)) ;
     }
   }
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = var_isNoReturn_21843.boolEnum () ;
+    test_6 = var_isNoReturn_21795.boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
       const GGS_midrange_5F_instruction_5F_CALL temp_7 = this ;
       GenericArray <FixItDescription> fixItArray8 ;
@@ -2552,9 +2018,9 @@ void cPtr_midrange_5F_instruction_5F_CALL::method_build_5F_midrange_5F_ipic_5F_i
   }
   GalgasBool test_9 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_9) {
-    test_9 = var_preservesBank_21898.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 641)).boolEnum () ;
+    test_9 = var_preservesBank_21850.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 641)).boolEnum () ;
     if (GalgasBool::boolTrue == test_9) {
-      ioArgument_ioCurrentBank = var_returnedBank_21879 ;
+      ioArgument_ioCurrentBank = var_returnedBank_21831 ;
     }
   }
   const GGS_midrange_5F_instruction_5F_CALL temp_10 = this ;
@@ -2580,37 +2046,37 @@ void cPtr_midrange_5F_instruction_5F_JUMP::method_build_5F_midrange_5F_ipic_5F_i
                                                                                                 GGS_stringset & /* ioArgument__5F_ioUsedRegisters */,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bool var_isNoReturn_23367 ;
-  GGS_u_33__32_ var_requiredBank_23384 ;
+  GGS_bool var_isNoReturn_23319 ;
+  GGS_u_33__32_ var_requiredBank_23336 ;
   const GGS_midrange_5F_instruction_5F_JUMP temp_0 = this ;
-  GGS_u_33__32_ joker_23398 ; // Joker input parameter
-  GGS_bool joker_23402 ; // Joker input parameter
-  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_23367, var_requiredBank_23384, joker_23398, joker_23402, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 667)) ;
+  GGS_u_33__32_ joker_23350 ; // Joker input parameter
+  GGS_bool joker_23354 ; // Joker input parameter
+  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_23319, var_requiredBank_23336, joker_23350, joker_23354, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 667)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_23384.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 668)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_23384.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 668)).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_23336.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 668)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_23336.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 668)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_midrange_5F_instruction_5F_JUMP temp_2 = this ;
-      GGS_string var_errorMessage_23494 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)).add_operation (var_requiredBank_23384.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)) ;
-      var_errorMessage_23494.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 670)) ;
+      GGS_string var_errorMessage_23446 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)).add_operation (var_requiredBank_23336.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 669)) ;
+      var_errorMessage_23446.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 670)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = GGS_bool (ComparisonKind::equal, ioArgument_ioCurrentBank.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 671)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
-          var_errorMessage_23494.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 672)) ;
+          var_errorMessage_23446.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 672)) ;
         }
       }
       if (GalgasBool::boolFalse == test_3) {
-        var_errorMessage_23494.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 674)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 674)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 674)) ;
+        var_errorMessage_23446.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 674)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 674)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 674)) ;
       }
       const GGS_midrange_5F_instruction_5F_JUMP temp_4 = this ;
       GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_23494, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 676)) ;
+      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_23446, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 676)) ;
     }
   }
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = var_isNoReturn_23367.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 678)).boolEnum () ;
+    test_6 = var_isNoReturn_23319.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 678)).boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
       const GGS_midrange_5F_instruction_5F_JUMP temp_7 = this ;
       GenericArray <FixItDescription> fixItArray8 ;
@@ -2641,37 +2107,37 @@ void cPtr_midrange_5F_instruction_5F_GOTO::method_build_5F_midrange_5F_ipic_5F_i
                                                                                                 GGS_stringset & /* ioArgument__5F_ioUsedRegisters */,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bool var_isNoReturn_24901 ;
-  GGS_u_33__32_ var_requiredBank_24918 ;
+  GGS_bool var_isNoReturn_24853 ;
+  GGS_u_33__32_ var_requiredBank_24870 ;
   const GGS_midrange_5F_instruction_5F_GOTO temp_0 = this ;
-  GGS_u_33__32_ joker_24932 ; // Joker input parameter
-  GGS_bool joker_24936 ; // Joker input parameter
-  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_24901, var_requiredBank_24918, joker_24932, joker_24936, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 707)) ;
+  GGS_u_33__32_ joker_24884 ; // Joker input parameter
+  GGS_bool joker_24888 ; // Joker input parameter
+  constinArgument_inRoutineMap.method_searchKey (temp_0.readProperty_mTargetLabel (), var_isNoReturn_24853, var_requiredBank_24870, joker_24884, joker_24888, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 707)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_24918.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 708)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_24918.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 708)).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_24870.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 708)))).operator_and (GGS_bool (ComparisonKind::notEqual, var_requiredBank_24870.objectCompare (ioArgument_ioCurrentBank)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 708)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_midrange_5F_instruction_5F_GOTO temp_2 = this ;
-      GGS_string var_errorMessage_25028 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)).add_operation (var_requiredBank_24918.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)) ;
-      var_errorMessage_25028.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 710)) ;
+      GGS_string var_errorMessage_24980 = GGS_string ("the routine '").add_operation (temp_2.readProperty_mTargetLabel ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)).add_operation (GGS_string ("' requires bank selection to be set to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)).add_operation (var_requiredBank_24870.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 709)) ;
+      var_errorMessage_24980.plusAssignOperation(GGS_string (", but bank selection "), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 710)) ;
       GalgasBool test_3 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_3) {
         test_3 = GGS_bool (ComparisonKind::equal, ioArgument_ioCurrentBank.objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 711)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_3) {
-          var_errorMessage_25028.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 712)) ;
+          var_errorMessage_24980.plusAssignOperation(GGS_string ("does contain any reliable value"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 712)) ;
         }
       }
       if (GalgasBool::boolFalse == test_3) {
-        var_errorMessage_25028.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 714)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 714)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 714)) ;
+        var_errorMessage_24980.plusAssignOperation(GGS_string ("is set to ").add_operation (ioArgument_ioCurrentBank.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 714)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 714)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 714)) ;
       }
       const GGS_midrange_5F_instruction_5F_GOTO temp_4 = this ;
       GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_25028, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 716)) ;
+      inCompiler->emitSemanticError (temp_4.readProperty_mTargetLabel ().readProperty_location (), var_errorMessage_24980, fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 716)) ;
     }
   }
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = var_isNoReturn_24901.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 718)).boolEnum () ;
+    test_6 = var_isNoReturn_24853.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 718)).boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
       const GGS_midrange_5F_instruction_5F_GOTO temp_7 = this ;
       GenericArray <FixItDescription> fixItArray8 ;
@@ -2790,21 +2256,21 @@ void cPtr_midrange_5F_instruction_5F_literalOperation::method_build_5F_midrange_
                                                                                                             GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                             Compiler * inCompiler
                                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_s_36__34_ var_result_29173 ;
+  GGS_s_36__34_ var_result_29125 ;
   const GGS_midrange_5F_instruction_5F_literalOperation temp_0 = this ;
-  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_0.readProperty_mImmediatExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_result_29173, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 819)) ;
+  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_0.readProperty_mImmediatExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_result_29125, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 819)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::greaterThan, var_result_29173.objectCompare (GGS_s_36__34_ (int64_t (255LL)))).operator_or (GGS_bool (ComparisonKind::lowerThan, var_result_29173.objectCompare (GGS_s_36__34_ (int64_t (-128LL)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 821)).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::greaterThan, var_result_29125.objectCompare (GGS_s_36__34_ (int64_t (255LL)))).operator_or (GGS_bool (ComparisonKind::lowerThan, var_result_29125.objectCompare (GGS_s_36__34_ (int64_t (-128LL)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 821)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       const GGS_midrange_5F_instruction_5F_literalOperation temp_2 = this ;
       GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (temp_2.readProperty_mInstructionLocation (), GGS_string ("immediate value is evaluated as ").add_operation (var_result_29173.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)).add_operation (GGS_string (" (should be betwween -128 and 255)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)), fixItArray3  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)) ;
+      inCompiler->emitSemanticError (temp_2.readProperty_mInstructionLocation (), GGS_string ("immediate value is evaluated as ").add_operation (var_result_29125.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)).add_operation (GGS_string (" (should be betwween -128 and 255)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)), fixItArray3  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 822)) ;
     }
   }
   const GGS_midrange_5F_instruction_5F_literalOperation temp_4 = this ;
   const GGS_midrange_5F_instruction_5F_literalOperation temp_5 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_4.readProperty_mInstructionLocation (), temp_5.readProperty_mLiteralInstruction (), var_result_29173.operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 828)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 828)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 825)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_4.readProperty_mInstructionLocation (), temp_5.readProperty_mLiteralInstruction (), var_result_29125.operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 828)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 828)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 825)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2878,18 +2344,18 @@ void cPtr_midrange_5F_instruction_5F_FOREVER::method_build_5F_midrange_5F_ipic_5
     }
     break ;
   }
-  GGS_u_33__32_ var_finalBank_31409 = ioArgument_ioCurrentBank ;
-  GGS_string var_label_30__31449 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 882)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 882)) ;
+  GGS_u_33__32_ var_finalBank_31361 = ioArgument_ioCurrentBank ;
+  GGS_string var_label_30__31401 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 882)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 882)) ;
   ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 883)) ;
   const GGS_midrange_5F_instruction_5F_FOREVER temp_4 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_30__31449, temp_4.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 884)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_30__31401, temp_4.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 884)) ;
   {
   const GGS_midrange_5F_instruction_5F_FOREVER temp_5 = this ;
-  routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_5.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_finalBank_31409, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 885)) ;
+  routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_5.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_finalBank_31361, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 885)) ;
   }
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_finalBank_31409)).boolEnum () ;
+    test_6 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_finalBank_31361)).boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
       const GGS_midrange_5F_instruction_5F_FOREVER temp_7 = this ;
       GenericArray <FixItDescription> fixItArray8 ;
@@ -2898,7 +2364,7 @@ void cPtr_midrange_5F_instruction_5F_FOREVER::method_build_5F_midrange_5F_ipic_5
   }
   const GGS_midrange_5F_instruction_5F_FOREVER temp_9 = this ;
   const GGS_midrange_5F_instruction_5F_FOREVER temp_10 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_9.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_30__31449, temp_10.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 904)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_9.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_30__31401, temp_10.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 904)) ;
   ioArgument_ioContinuesInSequence = GGS_bool (false) ;
 }
 
@@ -2920,45 +2386,45 @@ void cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT::method_build_5F_midrange_
                                                                                                             GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                             Compiler * inCompiler
                                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_s_36__34_ var_lowerBound_33031 ;
+  GGS_s_36__34_ var_lowerBound_32983 ;
   const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_0 = this ;
-  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_0.readProperty_mLowerBoundExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_lowerBound_33031, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 928)) ;
-  GGS_s_36__34_ var_upperBound_33139 ;
+  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_0.readProperty_mLowerBoundExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_lowerBound_32983, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 928)) ;
+  GGS_s_36__34_ var_upperBound_33091 ;
   const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_1 = this ;
-  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_1.readProperty_mUpperBoundExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_upperBound_33139, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 929)) ;
+  callExtensionMethod_eval ((cPtr_immediatExpression *) temp_1.readProperty_mUpperBoundExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_upperBound_33091, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 929)) ;
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::greaterThan, var_lowerBound_33031.objectCompare (var_upperBound_33139)).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::greaterThan, var_lowerBound_32983.objectCompare (var_upperBound_33091)).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_3 = this ;
       GenericArray <FixItDescription> fixItArray4 ;
-      inCompiler->emitSemanticError (temp_3.readProperty_mInstructionLocation (), GGS_string ("lower bound (").add_operation (var_lowerBound_33031.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)).add_operation (GGS_string (") greater then upper bound ("), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)).add_operation (var_upperBound_33139.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)), fixItArray4  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)) ;
+      inCompiler->emitSemanticError (temp_3.readProperty_mInstructionLocation (), GGS_string ("lower bound (").add_operation (var_lowerBound_32983.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)).add_operation (GGS_string (") greater then upper bound ("), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)).add_operation (var_upperBound_33091.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)).add_operation (GGS_string (")"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)), fixItArray4  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 932)) ;
     }
   }
   if (GalgasBool::boolFalse == test_2) {
     GalgasBool test_5 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_5) {
-      test_5 = GGS_bool (ComparisonKind::greaterThan, var_upperBound_33139.subtract_operation (var_lowerBound_33031, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 933)).objectCompare (GGS_s_36__34_ (int64_t (65535LL)))).boolEnum () ;
+      test_5 = GGS_bool (ComparisonKind::greaterThan, var_upperBound_33091.subtract_operation (var_lowerBound_32983, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 933)).objectCompare (GGS_s_36__34_ (int64_t (65535LL)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_5) {
         const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_6 = this ;
         GenericArray <FixItDescription> fixItArray7 ;
-        inCompiler->emitSemanticError (temp_6.readProperty_mInstructionLocation (), GGS_string ("repeat count (").add_operation (var_upperBound_33139.subtract_operation (var_lowerBound_33031, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)).add_operation (GGS_string (") too large (should be <= 0xFFFF)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)), fixItArray7  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)) ;
+        inCompiler->emitSemanticError (temp_6.readProperty_mInstructionLocation (), GGS_string ("repeat count (").add_operation (var_upperBound_33091.subtract_operation (var_lowerBound_32983, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)).add_operation (GGS_string (") too large (should be <= 0xFFFF)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)), fixItArray7  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 934)) ;
       }
     }
   }
-  GGS_u_33__32_ var_finalBank_33546 = ioArgument_ioCurrentBank ;
-  GGS_constantMap var_tempConstantMap_33578 = constinArgument_inConstantMap ;
+  GGS_u_33__32_ var_finalBank_33498 = ioArgument_ioCurrentBank ;
+  GGS_constantMap var_tempConstantMap_33530 = constinArgument_inConstantMap ;
   {
   const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_8 = this ;
-  var_tempConstantMap_33578.setter_insertKey (temp_8.readProperty_mConstantName (), var_lowerBound_33031, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 939)) ;
+  var_tempConstantMap_33530.setter_insertKey (temp_8.readProperty_mConstantName (), var_lowerBound_32983, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 939)) ;
   }
   {
   const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_9 = this ;
-  routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_9.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, var_tempConstantMap_33578, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_finalBank_33546, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 940)) ;
+  routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_9.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, var_tempConstantMap_33530, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_finalBank_33498, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 940)) ;
   }
   GalgasBool test_10 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_10) {
-    test_10 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_finalBank_33546)).boolEnum () ;
+    test_10 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_finalBank_33498)).boolEnum () ;
     if (GalgasBool::boolTrue == test_10) {
       const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_11 = this ;
       GenericArray <FixItDescription> fixItArray12 ;
@@ -2974,35 +2440,28 @@ void cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT::method_build_5F_midrange_
       inCompiler->emitSemanticError (temp_14.readProperty_mEndOfInstruction (), GGS_string ("enclosed instruction list contains an endless loop"), fixItArray15  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 959)) ;
     }
   }
-  GGS_s_36__34_ var_idx_34314 = var_lowerBound_33031.add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 962)) ;
-  if (var_upperBound_33139.subtract_operation (var_lowerBound_33031, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).isValid ()) {
-    uint32_t variant_34337 = var_upperBound_33139.subtract_operation (var_lowerBound_33031, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).u32 () ;
-    bool loop_34337 = true ;
-    while (loop_34337) {
-      GGS_bool test_16 = GGS_bool (ComparisonKind::lowerOrEqual, var_idx_34314.objectCompare (var_upperBound_33139)) ;
-      if (GalgasBool::boolTrue == test_16.boolEnum ()) {
-        test_16 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
+  GGS_s_36__34_ var_idx_34266 = var_lowerBound_32983.add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 962)) ;
+  bool loop_34289 = true ;
+  while (loop_34289) {
+    GalgasBool test_16 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_16) {
+      GGS_bool test_17 = GGS_bool (ComparisonKind::lowerOrEqual, var_idx_34266.objectCompare (var_upperBound_33091)) ;
+      if (GalgasBool::boolTrue == test_17.boolEnum ()) {
+        test_17 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
       }
-      loop_34337 = test_16.isValid () ;
-      if (loop_34337) {
-        loop_34337 = test_16.boolValue () ;
-      }
-      if (loop_34337 && (0 == variant_34337)) {
-        loop_34337 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 963)) ;
-      }
-      if (loop_34337) {
-        variant_34337 -= 1 ;
-        GGS_constantMap var_constantMap_34449 = constinArgument_inConstantMap ;
-        {
-        const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_17 = this ;
-        var_constantMap_34449.setter_insertKey (temp_17.readProperty_mConstantName (), var_idx_34314, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 965)) ;
-        }
+      test_16 = test_17.boolEnum () ;
+      loop_34289 = test_16 == GalgasBool::boolTrue ;
+      if (loop_34289) {
+        GGS_constantMap var_constantMap_34365 = constinArgument_inConstantMap ;
         {
         const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_18 = this ;
-        routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_18.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, var_constantMap_34449, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 966)) ;
+        var_constantMap_34365.setter_insertKey (temp_18.readProperty_mConstantName (), var_idx_34266, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 965)) ;
         }
-        var_idx_34314.plusAssignOperation(GGS_s_36__34_ (int64_t (1LL)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 981)) ;
+        {
+        const GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT temp_19 = this ;
+        routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_19.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, var_constantMap_34365, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 966)) ;
+        }
+        var_idx_34266.plusAssignOperation(GGS_s_36__34_ (int64_t (1LL)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 981)) ;
       }
     }
   }
@@ -3026,19 +2485,19 @@ void cPtr_midrange_5F_instruction_5F_IF_5F_BitTest::method_build_5F_midrange_5F_
                                                                                                          GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                          Compiler * inCompiler
                                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_intermediate_5F_registerExpression var_IPICregisterDescription_35655 ;
-  GGS_bitSliceTable var_bitSliceTable_35689 ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_ipicregisterdescription_35571 ;
+  GGS_bitSliceTable var_bitSliceTable_35605 ;
   const GGS_midrange_5F_instruction_5F_IF_5F_BitTest temp_0 = this ;
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_IPICregisterDescription_35655, var_bitSliceTable_35689, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1000)) ;
-  GGS_u_33__32_ var_bitNumber_35853 ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_ipicregisterdescription_35571, var_bitSliceTable_35605, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1000)) ;
+  GGS_u_33__32_ var_bitNumber_35769 ;
   const GGS_midrange_5F_instruction_5F_IF_5F_BitTest temp_1 = this ;
-  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_35689, var_bitNumber_35853, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1009)) ;
+  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_35605, var_bitNumber_35769, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1009)) ;
   const GGS_midrange_5F_instruction_5F_IF_5F_BitTest temp_2 = this ;
   const GGS_midrange_5F_instruction_5F_IF_5F_BitTest temp_3 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::init_21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), temp_3.readProperty_mSkipIfSet (), var_IPICregisterDescription_35655, var_bitNumber_35853, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1016)) ;
-  GGS_bool var_unusedContinuesInSequence_36085 = GGS_bool (true) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::init_21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), temp_3.readProperty_mSkipIfSet (), var_ipicregisterdescription_35571, var_bitNumber_35769, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1016)) ;
+  GGS_bool var_unusedContinuesInSequence_36001 = GGS_bool (true) ;
   const GGS_midrange_5F_instruction_5F_IF_5F_BitTest temp_4 = this ;
-  callExtensionMethod_build_5F_midrange_5F_ipic_5F_instructionList ((cPtr_midrange_5F_instruction *) temp_4.readProperty_mInstruction ().ptr (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inShouldPreserveBank, var_unusedContinuesInSequence_36085, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1024)) ;
+  callExtensionMethod_build_5F_midrange_5F_ipic_5F_instructionList ((cPtr_midrange_5F_instruction *) temp_4.readProperty_mInstruction ().ptr (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inShouldPreserveBank, var_unusedContinuesInSequence_36001, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1024)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3058,14 +2517,14 @@ void cPtr_midrange_5F_incDecRegisterInCondition::method_buildIPICinstructionForC
                                                                                           GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_intermediate_5F_registerExpression var_IPICregisterDescription_37169 ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_ipicregisterdescription_37085 ;
   const GGS_midrange_5F_incDecRegisterInCondition temp_0 = this ;
-  GGS_bitSliceTable joker_37198 ; // Joker input parameter
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, constinArgument_inCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_IPICregisterDescription_37169, joker_37198, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1055)) ;
+  GGS_bitSliceTable joker_37114 ; // Joker input parameter
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, constinArgument_inCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_ipicregisterdescription_37085, joker_37114, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1055)) ;
   const GGS_midrange_5F_incDecRegisterInCondition temp_1 = this ;
   const GGS_midrange_5F_incDecRegisterInCondition temp_2 = this ;
   const GGS_midrange_5F_incDecRegisterInCondition temp_3 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (constinArgument_inInstructionLocation, var_IPICregisterDescription_37169, constinArgument_inTargetLabel, temp_1.readProperty_mIncrement (), temp_2.readProperty_m_5F_W_5F_isDestination (), temp_3.readProperty_mBranchIfZero ().operator_xor (constinArgument_inComplementaryBranch COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1071)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1065)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (constinArgument_inInstructionLocation, var_ipicregisterdescription_37085, constinArgument_inTargetLabel, temp_1.readProperty_mIncrement (), temp_2.readProperty_m_5F_W_5F_isDestination (), temp_3.readProperty_mBranchIfZero ().operator_xor (constinArgument_inComplementaryBranch COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1071)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1065)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3150,13 +2609,13 @@ void cPtr_midrange_5F_andCondition::method_buildIPICinstructionForCondition (con
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_string var_label_30__40336 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1169)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1169)) ;
+    GGS_string var_label_30__40252 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1169)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1169)) ;
     ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1169)) ;
     const GGS_midrange_5F_andCondition temp_3 = this ;
-    callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) temp_3.readProperty_mLeftExpression ().ptr (), constinArgument_inTotalBankCount, constinArgument_inCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, var_label_30__40336, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1170)) ;
+    callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) temp_3.readProperty_mLeftExpression ().ptr (), constinArgument_inTotalBankCount, constinArgument_inCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, var_label_30__40252, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1170)) ;
     const GGS_midrange_5F_andCondition temp_4 = this ;
     callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) temp_4.readProperty_mRightExpression ().ptr (), constinArgument_inTotalBankCount, constinArgument_inCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1183)) ;
-    ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_30__40336, constinArgument_inInstructionLocation, inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1196)) ;
+    ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_30__40252, constinArgument_inInstructionLocation, inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1196)) ;
   }
 }
 
@@ -3168,13 +2627,13 @@ void cPtr_midrange_5F_andCondition::method_computeInstructionCountForCondition (
                                                                                 GGS_u_33__32_ & outArgument_outInstructionCount,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_countLeft_41507 ;
+  GGS_u_33__32_ var_countLeft_41423 ;
   const GGS_midrange_5F_andCondition temp_0 = this ;
-  callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_0.readProperty_mLeftExpression ().ptr (), constinArgument_inComplementaryBranch, var_countLeft_41507, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1205)) ;
-  GGS_u_33__32_ var_countRight_41617 ;
+  callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_0.readProperty_mLeftExpression ().ptr (), constinArgument_inComplementaryBranch, var_countLeft_41423, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1205)) ;
+  GGS_u_33__32_ var_countRight_41533 ;
   const GGS_midrange_5F_andCondition temp_1 = this ;
-  callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_1.readProperty_mLeftExpression ().ptr (), constinArgument_inComplementaryBranch, var_countRight_41617, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1209)) ;
-  outArgument_outInstructionCount = var_countLeft_41507.add_operation (var_countRight_41617, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1213)) ;
+  callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_1.readProperty_mLeftExpression ().ptr (), constinArgument_inComplementaryBranch, var_countRight_41533, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1209)) ;
+  outArgument_outInstructionCount = var_countLeft_41423.add_operation (var_countRight_41533, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1213)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3194,14 +2653,14 @@ void cPtr_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::method_bui
                                                                                                                GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_intermediate_5F_registerExpression var_IPICregisterDescription_42392 ;
-  GGS_bitSliceTable var_bitSliceTable_42426 ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_ipicregisterdescription_42308 ;
+  GGS_bitSliceTable var_bitSliceTable_42342 ;
   const GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition temp_0 = this ;
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, constinArgument_inCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_IPICregisterDescription_42392, var_bitSliceTable_42426, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1230)) ;
-  GGS_u_33__32_ var_bitNumber_42590 ;
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, constinArgument_inCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_ipicregisterdescription_42308, var_bitSliceTable_42342, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1230)) ;
+  GGS_u_33__32_ var_bitNumber_42506 ;
   const GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition temp_1 = this ;
-  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_42426, var_bitNumber_42590, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1239)) ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::init_21__21__21__21_ (constinArgument_inInstructionLocation, constinArgument_inComplementaryBranch, var_IPICregisterDescription_42392, var_bitNumber_42590, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1246)) ;
+  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_42342, var_bitNumber_42506, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1239)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::init_21__21__21__21_ (constinArgument_inInstructionLocation, constinArgument_inComplementaryBranch, var_ipicregisterdescription_42308, var_bitNumber_42506, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1246)) ;
   ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_JUMP::init_21__21__21__21_ (constinArgument_inInstructionLocation, GGS_lstring::init_21__21_ (constinArgument_inTargetLabel, constinArgument_inInstructionLocation, inCompiler COMMA_HERE), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1255)), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1256)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1252)) ;
 }
 
@@ -3234,42 +2693,42 @@ void cPtr_midrange_5F_instruction_5F_structured_5F_if::method_build_5F_midrange_
                                                                                                             GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                             Compiler * inCompiler
                                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_bool var_generateComplementaryCondition_43888 = GGS_bool (false) ;
+  GGS_bool var_generateComplementaryCondition_43804 = GGS_bool (false) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     test_0 = GGS_buildOptionValue::class_func_performOptimizations (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1285)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_u_33__32_ var_directCount_44025 ;
+      GGS_u_33__32_ var_directCount_43941 ;
       const GGS_midrange_5F_instruction_5F_structured_5F_if temp_1 = this ;
-      callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_1.readProperty_mIfCondition ().ptr (), GGS_bool (true), var_directCount_44025, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1286)) ;
+      callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_1.readProperty_mIfCondition ().ptr (), GGS_bool (true), var_directCount_43941, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1286)) ;
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
         const GGS_midrange_5F_instruction_5F_structured_5F_if temp_3 = this ;
         test_2 = GGS_bool (ComparisonKind::greaterThan, temp_3.readProperty_mElseInstructionList ().getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1287)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
-          var_directCount_44025.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1288)) ;
+          var_directCount_43941.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1288)) ;
         }
       }
-      GGS_u_33__32_ var_complementaryCount_44206 ;
+      GGS_u_33__32_ var_complementaryCount_44122 ;
       const GGS_midrange_5F_instruction_5F_structured_5F_if temp_4 = this ;
-      callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_4.readProperty_mIfCondition ().ptr (), GGS_bool (false), var_complementaryCount_44206, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1290)) ;
+      callExtensionMethod_computeInstructionCountForCondition ((cPtr_midrange_5F_conditionExpression *) temp_4.readProperty_mIfCondition ().ptr (), GGS_bool (false), var_complementaryCount_44122, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1290)) ;
       GalgasBool test_5 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_5) {
         const GGS_midrange_5F_instruction_5F_structured_5F_if temp_6 = this ;
         test_5 = GGS_bool (ComparisonKind::greaterThan, temp_6.readProperty_mThenInstructionList ().getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1291)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_5) {
-          var_complementaryCount_44206.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1292)) ;
+          var_complementaryCount_44122.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1292)) ;
         }
       }
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_bool (ComparisonKind::lowerThan, var_complementaryCount_44206.objectCompare (var_directCount_44025)).boolEnum () ;
+        test_7 = GGS_bool (ComparisonKind::lowerThan, var_complementaryCount_44122.objectCompare (var_directCount_43941)).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          var_generateComplementaryCondition_43888 = GGS_bool (true) ;
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).add_operation (GGS_string (": generates complementary test (saves "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).add_operation (var_directCount_44025.subtract_operation (var_complementaryCount_44206, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1297)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1297)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).add_operation (GGS_string (" instruction"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1297)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)) ;
+          var_generateComplementaryCondition_43804 = GGS_bool (true) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).add_operation (GGS_string (": generates complementary test (saves "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).add_operation (var_directCount_43941.subtract_operation (var_complementaryCount_44122, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1297)).getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1297)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)).add_operation (GGS_string (" instruction"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1297)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1296)) ;
           GalgasBool test_8 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_8) {
-            test_8 = GGS_bool (ComparisonKind::greaterThan, var_directCount_44025.subtract_operation (var_complementaryCount_44206, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1298)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+            test_8 = GGS_bool (ComparisonKind::greaterThan, var_directCount_43941.subtract_operation (var_complementaryCount_44122, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1298)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_8) {
               ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("s"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1299)) ;
             }
@@ -3279,24 +2738,24 @@ void cPtr_midrange_5F_instruction_5F_structured_5F_if::method_build_5F_midrange_
       }
     }
   }
-  GGS_u_33__32_ var_elseBranchFinalBank_44833 = ioArgument_ioCurrentBank ;
-  GGS_u_33__32_ var_thenBranchFinalBank_44880 = ioArgument_ioCurrentBank ;
-  GGS_bool var_elseContinuesInSequence_44928 ;
-  GGS_bool var_thenContinuesInSequence_44964 ;
+  GGS_u_33__32_ var_elseBranchFinalBank_44749 = ioArgument_ioCurrentBank ;
+  GGS_u_33__32_ var_thenBranchFinalBank_44796 = ioArgument_ioCurrentBank ;
+  GGS_bool var_elseContinuesInSequence_44844 ;
+  GGS_bool var_thenContinuesInSequence_44880 ;
   GalgasBool test_9 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_9) {
-    test_9 = var_generateComplementaryCondition_43888.boolEnum () ;
+    test_9 = var_generateComplementaryCondition_43804.boolEnum () ;
     if (GalgasBool::boolTrue == test_9) {
-      GGS_string var_label_5F_nextCondition_45053 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1310)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1310)) ;
+      GGS_string var_label_5F_nextCondition_44969 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1310)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1310)) ;
       ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1310)) ;
-      GGS_string var_label_5F_endOfIfinstruction_45148 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1311)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1311)) ;
+      GGS_string var_label_5F_endOfIfinstruction_45064 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1311)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1311)) ;
       ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1311)) ;
       const GGS_midrange_5F_instruction_5F_structured_5F_if temp_10 = this ;
       const GGS_midrange_5F_instruction_5F_structured_5F_if temp_11 = this ;
-      callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) temp_10.readProperty_mIfCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), temp_11.readProperty_mInstructionLocation (), var_label_5F_nextCondition_45053, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1313)) ;
+      callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) temp_10.readProperty_mIfCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), temp_11.readProperty_mInstructionLocation (), var_label_5F_nextCondition_44969, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1313)) ;
       {
       const GGS_midrange_5F_instruction_5F_structured_5F_if temp_12 = this ;
-      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_12.readProperty_mElseInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_elseBranchFinalBank_44833, constinArgument_inShouldPreserveBank, var_elseContinuesInSequence_44928, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1327)) ;
+      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_12.readProperty_mElseInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_elseBranchFinalBank_44749, constinArgument_inShouldPreserveBank, var_elseContinuesInSequence_44844, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1327)) ;
       }
       GalgasBool test_13 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_13) {
@@ -3305,14 +2764,14 @@ void cPtr_midrange_5F_instruction_5F_structured_5F_if::method_build_5F_midrange_
         if (GalgasBool::boolTrue == test_13) {
           const GGS_midrange_5F_instruction_5F_structured_5F_if temp_15 = this ;
           const GGS_midrange_5F_instruction_5F_structured_5F_if temp_16 = this ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_15.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_45148, temp_16.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1344)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_15.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_45064, temp_16.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1344)) ;
         }
       }
       const GGS_midrange_5F_instruction_5F_structured_5F_if temp_17 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_nextCondition_45053, temp_17.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1346)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_nextCondition_44969, temp_17.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1346)) ;
       {
       const GGS_midrange_5F_instruction_5F_structured_5F_if temp_18 = this ;
-      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_18.readProperty_mThenInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_thenBranchFinalBank_44880, constinArgument_inShouldPreserveBank, var_thenContinuesInSequence_44964, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1347)) ;
+      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_18.readProperty_mThenInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_thenBranchFinalBank_44796, constinArgument_inShouldPreserveBank, var_thenContinuesInSequence_44880, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1347)) ;
       }
       GalgasBool test_19 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_19) {
@@ -3320,22 +2779,22 @@ void cPtr_midrange_5F_instruction_5F_structured_5F_if::method_build_5F_midrange_
         test_19 = GGS_bool (ComparisonKind::greaterThan, temp_20.readProperty_mThenInstructionList ().getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1362)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_19) {
           const GGS_midrange_5F_instruction_5F_structured_5F_if temp_21 = this ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_45148, temp_21.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1363)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_45064, temp_21.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1363)) ;
         }
       }
     }
   }
   if (GalgasBool::boolFalse == test_9) {
-    GGS_string var_label_5F_nextCondition_47006 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1367)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1367)) ;
+    GGS_string var_label_5F_nextCondition_46922 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1367)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1367)) ;
     ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1367)) ;
-    GGS_string var_label_5F_endOfIfinstruction_47101 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1368)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1368)) ;
+    GGS_string var_label_5F_endOfIfinstruction_47017 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1368)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1368)) ;
     ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1368)) ;
     const GGS_midrange_5F_instruction_5F_structured_5F_if temp_22 = this ;
     const GGS_midrange_5F_instruction_5F_structured_5F_if temp_23 = this ;
-    callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) temp_22.readProperty_mIfCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_23.readProperty_mInstructionLocation (), var_label_5F_nextCondition_47006, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1370)) ;
+    callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) temp_22.readProperty_mIfCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_23.readProperty_mInstructionLocation (), var_label_5F_nextCondition_46922, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1370)) ;
     {
     const GGS_midrange_5F_instruction_5F_structured_5F_if temp_24 = this ;
-    routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_24.readProperty_mThenInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_thenBranchFinalBank_44880, constinArgument_inShouldPreserveBank, var_thenContinuesInSequence_44964, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1384)) ;
+    routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_24.readProperty_mThenInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_thenBranchFinalBank_44796, constinArgument_inShouldPreserveBank, var_thenContinuesInSequence_44880, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1384)) ;
     }
     GalgasBool test_25 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_25) {
@@ -3344,14 +2803,14 @@ void cPtr_midrange_5F_instruction_5F_structured_5F_if::method_build_5F_midrange_
       if (GalgasBool::boolTrue == test_25) {
         const GGS_midrange_5F_instruction_5F_structured_5F_if temp_27 = this ;
         const GGS_midrange_5F_instruction_5F_structured_5F_if temp_28 = this ;
-        ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_27.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_47101, temp_28.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1401)) ;
+        ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_27.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_47017, temp_28.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1401)) ;
       }
     }
     const GGS_midrange_5F_instruction_5F_structured_5F_if temp_29 = this ;
-    ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_nextCondition_47006, temp_29.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1403)) ;
+    ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_nextCondition_46922, temp_29.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1403)) ;
     {
     const GGS_midrange_5F_instruction_5F_structured_5F_if temp_30 = this ;
-    routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_30.readProperty_mElseInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_elseBranchFinalBank_44833, constinArgument_inShouldPreserveBank, var_elseContinuesInSequence_44928, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1404)) ;
+    routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_30.readProperty_mElseInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_elseBranchFinalBank_44749, constinArgument_inShouldPreserveBank, var_elseContinuesInSequence_44844, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1404)) ;
     }
     GalgasBool test_31 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_31) {
@@ -3359,24 +2818,24 @@ void cPtr_midrange_5F_instruction_5F_structured_5F_if::method_build_5F_midrange_
       test_31 = GGS_bool (ComparisonKind::greaterThan, temp_32.readProperty_mElseInstructionList ().getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1419)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_31) {
         const GGS_midrange_5F_instruction_5F_structured_5F_if temp_33 = this ;
-        ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_47101, temp_33.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1420)) ;
+        ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_47017, temp_33.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1420)) ;
       }
     }
   }
   GalgasBool test_34 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_34) {
-    test_34 = GGS_bool (ComparisonKind::equal, var_elseBranchFinalBank_44833.objectCompare (var_thenBranchFinalBank_44880)).boolEnum () ;
+    test_34 = GGS_bool (ComparisonKind::equal, var_elseBranchFinalBank_44749.objectCompare (var_thenBranchFinalBank_44796)).boolEnum () ;
     if (GalgasBool::boolTrue == test_34) {
-      ioArgument_ioCurrentBank = var_elseBranchFinalBank_44833 ;
+      ioArgument_ioCurrentBank = var_elseBranchFinalBank_44749 ;
     }
   }
   if (GalgasBool::boolFalse == test_34) {
     const GGS_midrange_5F_instruction_5F_structured_5F_if temp_35 = this ;
     GenericArray <FixItDescription> fixItArray36 ;
     inCompiler->emitSemanticError (temp_35.readProperty_mEndOfElsePartLocation (), GGS_string ("This branch does not leave bank selection value as the first one does"), fixItArray36  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1426)) ;
-    var_elseBranchFinalBank_44833 = GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1427)) ;
+    var_elseBranchFinalBank_44749 = GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1427)) ;
   }
-  ioArgument_ioContinuesInSequence = var_thenContinuesInSequence_44964.operator_or (var_elseContinuesInSequence_44928 COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1430)) ;
+  ioArgument_ioContinuesInSequence = var_thenContinuesInSequence_44880.operator_or (var_elseContinuesInSequence_44844 COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1430)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3397,18 +2856,18 @@ void cPtr_midrange_5F_instruction_5F_do_5F_while::method_build_5F_midrange_5F_ip
                                                                                                        GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_labelInstructionBegin_49933 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1449)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1449)) ;
+  GGS_string var_labelInstructionBegin_49849 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1449)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1449)) ;
   ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1449)) ;
   const GGS_midrange_5F_instruction_5F_do_5F_while temp_0 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_labelInstructionBegin_49933, temp_0.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1451)) ;
-  GGS_u_33__32_ var_finalBank_50201 = ioArgument_ioCurrentBank ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_labelInstructionBegin_49849, temp_0.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1451)) ;
+  GGS_u_33__32_ var_finalBank_50117 = ioArgument_ioCurrentBank ;
   {
   const GGS_midrange_5F_instruction_5F_do_5F_while temp_1 = this ;
-  routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_1.readProperty_mRepeatedInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_finalBank_50201, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1454)) ;
+  routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (temp_1.readProperty_mRepeatedInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_finalBank_50117, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1454)) ;
   }
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_finalBank_50201)).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_finalBank_50117)).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       const GGS_midrange_5F_instruction_5F_do_5F_while temp_3 = this ;
       GenericArray <FixItDescription> fixItArray4 ;
@@ -3416,40 +2875,40 @@ void cPtr_midrange_5F_instruction_5F_do_5F_while::method_build_5F_midrange_5F_ip
     }
   }
   const GGS_midrange_5F_instruction_5F_do_5F_while temp_5 = this ;
-  UpEnumerator__5B_midrange_5F_part_5D_ enumerator_50759 (temp_5.readProperty_mWhilePartList ()) ;
-  while (enumerator_50759.hasCurrentObject ()) {
+  UpEnumerator__5B_midrange_5F_part_5D_ enumerator_50675 (temp_5.readProperty_mWhilePartList ()) ;
+  while (enumerator_50675.hasCurrentObject ()) {
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
-      test_6 = GGS_bool (ComparisonKind::equal, enumerator_50759.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1474)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_6 = GGS_bool (ComparisonKind::equal, enumerator_50675.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1474)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_6) {
         const GGS_midrange_5F_instruction_5F_do_5F_while temp_7 = this ;
-        callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) enumerator_50759.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), temp_7.readProperty_mInstructionLocation (), var_labelInstructionBegin_49933, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1475)) ;
+        callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) enumerator_50675.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), temp_7.readProperty_mInstructionLocation (), var_labelInstructionBegin_49849, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1475)) ;
       }
     }
     if (GalgasBool::boolFalse == test_6) {
-      GGS_string var_nextBranchLabel_51208 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1489)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1489)) ;
+      GGS_string var_nextBranchLabel_51124 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1489)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1489)) ;
       ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1489)) ;
       const GGS_midrange_5F_instruction_5F_do_5F_while temp_8 = this ;
-      callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) enumerator_50759.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_8.readProperty_mInstructionLocation (), var_nextBranchLabel_51208, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1490)) ;
-      GGS_u_33__32_ var_bank_51653 = ioArgument_ioCurrentBank ;
+      callExtensionMethod_buildIPICinstructionForCondition ((cPtr_midrange_5F_conditionExpression *) enumerator_50675.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_8.readProperty_mInstructionLocation (), var_nextBranchLabel_51124, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1490)) ;
+      GGS_u_33__32_ var_bank_51569 = ioArgument_ioCurrentBank ;
       {
-      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (enumerator_50759.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_bank_51653, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1504)) ;
+      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (enumerator_50675.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, var_bank_51569, constinArgument_inShouldPreserveBank, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1504)) ;
       }
       GalgasBool test_9 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_9) {
-        test_9 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_bank_51653)).boolEnum () ;
+        test_9 = GGS_bool (ComparisonKind::notEqual, ioArgument_ioCurrentBank.objectCompare (var_bank_51569)).boolEnum () ;
         if (GalgasBool::boolTrue == test_9) {
           GenericArray <FixItDescription> fixItArray10 ;
-          inCompiler->emitSemanticError (enumerator_50759.current (HERE).readProperty_mEndOfPartLocation (), GGS_string ("This branch does not leave bank selection value unchanged"), fixItArray10  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1520)) ;
+          inCompiler->emitSemanticError (enumerator_50675.current (HERE).readProperty_mEndOfPartLocation (), GGS_string ("This branch does not leave bank selection value unchanged"), fixItArray10  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1520)) ;
         }
       }
       const GGS_midrange_5F_instruction_5F_do_5F_while temp_11 = this ;
       const GGS_midrange_5F_instruction_5F_do_5F_while temp_12 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_11.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_labelInstructionBegin_49933, temp_12.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1522)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_11.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_labelInstructionBegin_49849, temp_12.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1522)) ;
       const GGS_midrange_5F_instruction_5F_do_5F_while temp_13 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_nextBranchLabel_51208, temp_13.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1523)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (GGS_lstring::init_21__21_ (var_nextBranchLabel_51124, temp_13.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1523)) ;
     }
-    enumerator_50759.gotoNextObject () ;
+    enumerator_50675.gotoNextObject () ;
   }
 }
 
@@ -3471,28 +2930,28 @@ void cPtr_midrange_5F_instruction_5F_IF_5F_IncDec::method_build_5F_midrange_5F_i
                                                                                                         GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code var_baseCode_53153 ;
+  GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code var_baseCode_53069 ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_midrange_5F_instruction_5F_IF_5F_IncDec temp_1 = this ;
     test_0 = temp_1.readProperty_mIncrement ().boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      var_baseCode_53153 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_INCFSZ (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1546)) ;
+      var_baseCode_53069 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_incfsz (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1546)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    var_baseCode_53153 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_DECFSZ (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1548)) ;
+    var_baseCode_53069 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_decfsz (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1548)) ;
   }
-  GGS_midrange_5F_intermediate_5F_registerExpression var_IPICregisterDescription_53463 ;
+  GGS_midrange_5F_intermediate_5F_registerExpression var_ipicregisterdescription_53379 ;
   const GGS_midrange_5F_instruction_5F_IF_5F_IncDec temp_2 = this ;
-  GGS_bitSliceTable joker_53492 ; // Joker input parameter
-  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_2.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_IPICregisterDescription_53463, joker_53492, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1551)) ;
+  GGS_bitSliceTable joker_53408 ; // Joker input parameter
+  callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) temp_2.readProperty_mRegisterExpression ().ptr (), constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_ipicregisterdescription_53379, joker_53408, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1551)) ;
   const GGS_midrange_5F_instruction_5F_IF_5F_IncDec temp_3 = this ;
   const GGS_midrange_5F_instruction_5F_IF_5F_IncDec temp_4 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_3.readProperty_mInstructionLocation (), var_baseCode_53153, var_IPICregisterDescription_53463, temp_4.readProperty_m_5F_W_5F_isDestination (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1561)) ;
-  GGS_bool var_unusedContinuesInSequence_53724 = GGS_bool (true) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (temp_3.readProperty_mInstructionLocation (), var_baseCode_53069, var_ipicregisterdescription_53379, temp_4.readProperty_m_5F_W_5F_isDestination (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1561)) ;
+  GGS_bool var_unusedContinuesInSequence_53640 = GGS_bool (true) ;
   const GGS_midrange_5F_instruction_5F_IF_5F_IncDec temp_5 = this ;
-  callExtensionMethod_build_5F_midrange_5F_ipic_5F_instructionList ((cPtr_midrange_5F_instruction *) temp_5.readProperty_mInstruction ().ptr (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inShouldPreserveBank, var_unusedContinuesInSequence_53724, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1569)) ;
+  callExtensionMethod_build_5F_midrange_5F_ipic_5F_instructionList ((cPtr_midrange_5F_instruction *) temp_5.readProperty_mInstruction ().ptr (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, constinArgument_inTotalBankCount, ioArgument_ioCurrentBank, constinArgument_inShouldPreserveBank, var_unusedContinuesInSequence_53640, constinArgument_inRoutineKind, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1569)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3512,30 +2971,30 @@ void routine_build_5F_midrange_5F_assembly_5F_instruction_5F_list_3F__3F__3F__3F
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outGeneratedInstructionList.drop () ; // Release 'out' argument
-  GGS_string var_generationOptimizationMessages_54616 = GGS_string::makeEmptyString () ;
-  GGS_routineMap var_routineMap_54711 = GGS_routineMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_54764 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
-  while (enumerator_54764.hasCurrentObject ()) {
+  GGS_string var_generationOptimizationMessages_54532 = GGS_string::makeEmptyString () ;
+  GGS_routineMap var_routineMap_54627 = GGS_routineMap::init (HERE) ;
+  UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_54680 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
+  while (enumerator_54680.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::notEqual, enumerator_54764.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1602)))).operator_and (GGS_bool (ComparisonKind::greaterThan, enumerator_54764.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (15U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1602)).boolEnum () ;
+      test_0 = GGS_bool (ComparisonKind::notEqual, enumerator_54680.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1602)))).operator_and (GGS_bool (ComparisonKind::greaterThan, enumerator_54680.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (15U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1602)).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
         GenericArray <FixItDescription> fixItArray1 ;
-        inCompiler->emitSemanticError (enumerator_54764.current (HERE).readProperty_mRequiredBank ().readProperty_location (), GGS_string ("the required bank value should be lower or equal to 15"), fixItArray1  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1603)) ;
+        inCompiler->emitSemanticError (enumerator_54680.current (HERE).readProperty_mRequiredBank ().readProperty_location (), GGS_string ("the required bank value should be lower or equal to 15"), fixItArray1  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1603)) ;
       }
     }
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = GGS_bool (ComparisonKind::notEqual, enumerator_54764.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1605)))).operator_and (GGS_bool (ComparisonKind::greaterThan, enumerator_54764.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (15U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1605)).boolEnum () ;
+      test_2 = GGS_bool (ComparisonKind::notEqual, enumerator_54680.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1605)))).operator_and (GGS_bool (ComparisonKind::greaterThan, enumerator_54680.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (15U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1605)).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
         GenericArray <FixItDescription> fixItArray3 ;
-        inCompiler->emitSemanticError (enumerator_54764.current (HERE).readProperty_mReturnedBank ().readProperty_location (), GGS_string ("the returned bank value should be lower or equal to 15"), fixItArray3  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1606)) ;
+        inCompiler->emitSemanticError (enumerator_54680.current (HERE).readProperty_mReturnedBank ().readProperty_location (), GGS_string ("the returned bank value should be lower or equal to 15"), fixItArray3  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1606)) ;
       }
     }
     {
-    var_routineMap_54711.setter_insertKey (enumerator_54764.current (HERE).readProperty_mRoutineName (), enumerator_54764.current (HERE).readProperty_mIsNoReturn (), enumerator_54764.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ (), enumerator_54764.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ (), enumerator_54764.current (HERE).readProperty_mPreservesBank (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1608)) ;
+    var_routineMap_54627.setter_insertKey (enumerator_54680.current (HERE).readProperty_mRoutineName (), enumerator_54680.current (HERE).readProperty_mIsNoReturn (), enumerator_54680.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ (), enumerator_54680.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ (), enumerator_54680.current (HERE).readProperty_mPreservesBank (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1608)) ;
     }
-    enumerator_54764.gotoNextObject () ;
+    enumerator_54680.gotoNextObject () ;
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
@@ -3548,28 +3007,28 @@ void routine_build_5F_midrange_5F_assembly_5F_instruction_5F_list_3F__3F__3F__3F
   }
   GalgasBool test_5 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_5) {
-    test_5 = var_routineMap_54711.getter_contains (GGS_string ("main") COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1618)).boolEnum () ;
+    test_5 = var_routineMap_54627.getter_contains (GGS_string ("main") COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1618)).boolEnum () ;
     if (GalgasBool::boolTrue == test_5) {
-      GGS_bool var_isNoReturn_55627 ;
-      GGS_u_33__32_ var_requiredBank_55649 ;
-      GGS_u_33__32_ joker_55663 ; // Joker input parameter
-      GGS_bool joker_55667 ; // Joker input parameter
-      var_routineMap_54711.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("main"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1619)), inCompiler COMMA_HERE), var_isNoReturn_55627, var_requiredBank_55649, joker_55663, joker_55667, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1619)) ;
-      GGS_location var_mainDeclarationLocation_55689 = var_routineMap_54711.getter_locationForKey (GGS_string ("main"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1620)) ;
+      GGS_bool var_isNoReturn_55543 ;
+      GGS_u_33__32_ var_requiredBank_55565 ;
+      GGS_u_33__32_ joker_55579 ; // Joker input parameter
+      GGS_bool joker_55583 ; // Joker input parameter
+      var_routineMap_54627.method_searchKey (GGS_lstring::init_21__21_ (GGS_string ("main"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1619)), inCompiler COMMA_HERE), var_isNoReturn_55543, var_requiredBank_55565, joker_55579, joker_55583, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1619)) ;
+      GGS_location var_mainDeclarationLocation_55605 = var_routineMap_54627.getter_locationForKey (GGS_string ("main"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1620)) ;
       GalgasBool test_6 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_6) {
-        test_6 = var_isNoReturn_55627.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1621)).boolEnum () ;
+        test_6 = var_isNoReturn_55543.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1621)).boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
           GenericArray <FixItDescription> fixItArray7 ;
-          inCompiler->emitSemanticError (var_mainDeclarationLocation_55689, GGS_string ("the \"main\" should be declared with \"noreturn\" qualifier: \"noreturn main bank:requires 0\""), fixItArray7  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1622)) ;
+          inCompiler->emitSemanticError (var_mainDeclarationLocation_55605, GGS_string ("the \"main\" should be declared with \"noreturn\" qualifier: \"noreturn main bank:requires 0\""), fixItArray7  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1622)) ;
         }
       }
       GalgasBool test_8 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_8) {
-        test_8 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_55649.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+        test_8 = GGS_bool (ComparisonKind::notEqual, var_requiredBank_55565.objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_8) {
           GenericArray <FixItDescription> fixItArray9 ;
-          inCompiler->emitSemanticError (var_mainDeclarationLocation_55689, GGS_string ("the \"main\" should be declared with \"requires:bank 0\" qualifier: \"noreturn main bank:requires 0\""), fixItArray9  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1625)) ;
+          inCompiler->emitSemanticError (var_mainDeclarationLocation_55605, GGS_string ("the \"main\" should be declared with \"requires:bank 0\" qualifier: \"noreturn main bank:requires 0\""), fixItArray9  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1625)) ;
         }
       }
     }
@@ -3578,109 +3037,102 @@ void routine_build_5F_midrange_5F_assembly_5F_instruction_5F_list_3F__3F__3F__3F
     GenericArray <FixItDescription> fixItArray10 ;
     inCompiler->emitSemanticError (constinArgument_inPiccoloModel.readProperty_mEndOfProgram (), GGS_string ("the program should declare the \"main\" routine"), fixItArray10  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1628)) ;
   }
-  GGS_u_33__32_ var_localLabelIndex_56271 = GGS_u_33__32_ (uint32_t (0U)) ;
+  GGS_u_33__32_ var_localLabelIndex_56187 = GGS_u_33__32_ (uint32_t (0U)) ;
   {
-  routine_handleInterruptRoutine_3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__21__26_ (constinArgument_inPiccoloModel, constinArgument_inHasInterrupt, constinArgument_inRegisterTable, constinArgument_inSharedRAMBankName, var_routineMap_54711, constinArgument_inTotalBankCount, constinArgument_inConstantMap, constinArgument_inTotalPageCount, var_generationOptimizationMessages_54616, var_localLabelIndex_56271, ioArgument_ioListFileContents, outArgument_outGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1632)) ;
+  routine_handleInterruptRoutine_3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__21__26_ (constinArgument_inPiccoloModel, constinArgument_inHasInterrupt, constinArgument_inRegisterTable, constinArgument_inSharedRAMBankName, var_routineMap_54627, constinArgument_inTotalBankCount, constinArgument_inConstantMap, constinArgument_inTotalPageCount, var_generationOptimizationMessages_54532, var_localLabelIndex_56187, ioArgument_ioListFileContents, outArgument_outGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1632)) ;
   }
-  GGS_u_33__32_ var_currentPage_56705 = GGS_u_33__32_ (uint32_t (0U)) ;
-  if (constinArgument_inTotalPageCount.isValid ()) {
-    uint32_t variant_56723 = constinArgument_inTotalPageCount.u32 () ;
-    bool loop_56723 = true ;
-    while (loop_56723) {
-      loop_56723 = GGS_bool (ComparisonKind::lowerThan, var_currentPage_56705.objectCompare (constinArgument_inTotalPageCount)).isValid () ;
-      if (loop_56723) {
-        loop_56723 = GGS_bool (ComparisonKind::lowerThan, var_currentPage_56705.objectCompare (constinArgument_inTotalPageCount)).boolValue () ;
-      }
-      if (loop_56723 && (0 == variant_56723)) {
-        loop_56723 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1649)) ;
-      }
-      if (loop_56723) {
-        variant_56723 -= 1 ;
-        GGS_bool var_orgGenerated_56801 = GGS_bool (ComparisonKind::equal, var_currentPage_56705.objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
-        UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_56886 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
-        while (enumerator_56886.hasCurrentObject ()) {
-          GalgasBool test_11 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_11) {
-            test_11 = GGS_bool (ComparisonKind::equal, enumerator_56886.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (var_currentPage_56705)).boolEnum () ;
-            if (GalgasBool::boolTrue == test_11) {
-              GalgasBool test_12 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_12) {
-                test_12 = var_orgGenerated_56801.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1653)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_12) {
-                  outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG::init_21_ (var_currentPage_56705.multiply_operation (GGS_u_33__32_ (uint32_t (2048U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1654)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1654)) ;
-                  var_orgGenerated_56801 = GGS_bool (true) ;
-                }
-              }
-              GGS_u_33__32_ var_currentBank_57142 = enumerator_56886.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ () ;
-              GGS_routineKind var_routineKind_57201 ;
+  GGS_u_33__32_ var_currentPage_56621 = GGS_u_33__32_ (uint32_t (0U)) ;
+  bool loop_56639 = true ;
+  while (loop_56639) {
+    GalgasBool test_11 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_11) {
+      test_11 = GGS_bool (ComparisonKind::lowerThan, var_currentPage_56621.objectCompare (constinArgument_inTotalPageCount)).boolEnum () ;
+      loop_56639 = test_11 == GalgasBool::boolTrue ;
+      if (loop_56639) {
+        GGS_bool var_orgGenerated_56698 = GGS_bool (ComparisonKind::equal, var_currentPage_56621.objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
+        UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_56783 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
+        while (enumerator_56783.hasCurrentObject ()) {
+          GalgasBool test_12 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_12) {
+            test_12 = GGS_bool (ComparisonKind::equal, enumerator_56783.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (var_currentPage_56621)).boolEnum () ;
+            if (GalgasBool::boolTrue == test_12) {
               GalgasBool test_13 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_13) {
-                test_13 = enumerator_56886.current (HERE).readProperty_mIsNoReturn ().boolEnum () ;
+                test_13 = var_orgGenerated_56698.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1653)).boolEnum () ;
                 if (GalgasBool::boolTrue == test_13) {
-                  var_routineKind_57201 = GGS_routineKind::class_func_noReturnRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1660)) ;
+                  outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG::init_21_ (var_currentPage_56621.multiply_operation (GGS_u_33__32_ (uint32_t (2048U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1654)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1654)) ;
+                  var_orgGenerated_56698 = GGS_bool (true) ;
                 }
               }
-              if (GalgasBool::boolFalse == test_13) {
-                var_routineKind_57201 = GGS_routineKind::class_func_regularRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1662)) ;
-              }
-              outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (enumerator_56886.current (HERE).readProperty_mRoutineName (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1664)) ;
-              GGS_bool var_continuesInSequence_57828 ;
-              {
-              routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (enumerator_56886.current (HERE).readProperty_mInstructionList (), var_routineMap_54711, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_localLabelIndex_56271, outArgument_outGeneratedInstructionList, var_generationOptimizationMessages_54616, constinArgument_inTotalBankCount, var_currentBank_57142, enumerator_56886.current (HERE).readProperty_mPreservesBank (), var_continuesInSequence_57828, var_routineKind_57201, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1665)) ;
-              }
+              GGS_u_33__32_ var_currentBank_57039 = enumerator_56783.current (HERE).readProperty_mRequiredBank ().readProperty_u_33__32_ () ;
+              GGS_routineKind var_routineKind_57098 ;
               GalgasBool test_14 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_14) {
-                test_14 = enumerator_56886.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)).operator_and (GGS_bool (ComparisonKind::notEqual, enumerator_56886.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)).operator_and (GGS_bool (ComparisonKind::notEqual, var_currentBank_57142.objectCompare (enumerator_56886.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ())) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)).boolEnum () ;
+                test_14 = enumerator_56783.current (HERE).readProperty_mIsNoReturn ().boolEnum () ;
                 if (GalgasBool::boolTrue == test_14) {
-                  GenericArray <FixItDescription> fixItArray15 ;
-                  inCompiler->emitSemanticError (enumerator_56886.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("execution will not set bank selection to ").add_operation (enumerator_56886.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1681)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1681)), fixItArray15  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1681)) ;
+                  var_routineKind_57098 = GGS_routineKind::class_func_noReturnRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1660)) ;
                 }
               }
-              GalgasBool test_16 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_16) {
-                test_16 = enumerator_56886.current (HERE).readProperty_mIsNoReturn ().operator_and (var_continuesInSequence_57828 COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1683)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_16) {
-                  GenericArray <FixItDescription> fixItArray17 ;
-                  inCompiler->emitSemanticError (enumerator_56886.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("execution should not reach the end of a \"noreturn\" routine"), fixItArray17  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1684)) ;
+              if (GalgasBool::boolFalse == test_14) {
+                var_routineKind_57098 = GGS_routineKind::class_func_regularRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1662)) ;
+              }
+              outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL::init_21__21_ (enumerator_56783.current (HERE).readProperty_mRoutineName (), GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1664)) ;
+              GGS_bool var_continuesInSequence_57725 ;
+              {
+              routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (enumerator_56783.current (HERE).readProperty_mInstructionList (), var_routineMap_54627, constinArgument_inRegisterTable, constinArgument_inConstantMap, var_localLabelIndex_56187, outArgument_outGeneratedInstructionList, var_generationOptimizationMessages_54532, constinArgument_inTotalBankCount, var_currentBank_57039, enumerator_56783.current (HERE).readProperty_mPreservesBank (), var_continuesInSequence_57725, var_routineKind_57098, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1665)) ;
+              }
+              GalgasBool test_15 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_15) {
+                test_15 = enumerator_56783.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)).operator_and (GGS_bool (ComparisonKind::notEqual, enumerator_56783.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)).operator_and (GGS_bool (ComparisonKind::notEqual, var_currentBank_57039.objectCompare (enumerator_56783.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ())) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1680)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_15) {
+                  GenericArray <FixItDescription> fixItArray16 ;
+                  inCompiler->emitSemanticError (enumerator_56783.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("execution will not set bank selection to ").add_operation (enumerator_56783.current (HERE).readProperty_mReturnedBank ().readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1681)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1681)), fixItArray16  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1681)) ;
                 }
               }
-              GalgasBool test_18 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_18) {
-                test_18 = enumerator_56886.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1687)).boolEnum () ;
-                if (GalgasBool::boolTrue == test_18) {
-                  outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_RETURN::init_21_ (enumerator_56886.current (HERE).readProperty_mRoutineName ().readProperty_location (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1688)) ;
+              GalgasBool test_17 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_17) {
+                test_17 = enumerator_56783.current (HERE).readProperty_mIsNoReturn ().operator_and (var_continuesInSequence_57725 COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1683)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_17) {
+                  GenericArray <FixItDescription> fixItArray18 ;
+                  inCompiler->emitSemanticError (enumerator_56783.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("execution should not reach the end of a \"noreturn\" routine"), fixItArray18  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1684)) ;
+                }
+              }
+              GalgasBool test_19 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_19) {
+                test_19 = enumerator_56783.current (HERE).readProperty_mIsNoReturn ().operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1687)).boolEnum () ;
+                if (GalgasBool::boolTrue == test_19) {
+                  outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_RETURN::init_21_ (enumerator_56783.current (HERE).readProperty_mRoutineName ().readProperty_location (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1688)) ;
                 }
               }
             }
           }
-          enumerator_56886.gotoNextObject () ;
+          enumerator_56783.gotoNextObject () ;
         }
-        var_currentPage_56705.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1692)) ;
+        var_currentPage_56621.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1692)) ;
       }
     }
   }
-  GalgasBool test_19 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_19) {
-    test_19 = GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1695)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_19) {
+  GalgasBool test_20 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_20) {
+    test_20 = GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1695)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_20) {
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1696)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1696)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1696)) ;
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("IPIC INSTRUCTION LIST").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1697)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1697)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1697)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1697)) ;
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1698)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1698)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1698)) ;
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Generated intermediate code:\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1699)) ;
-      GGS_u_33__32_ var_idx_58936 = GGS_u_33__32_ (uint32_t (0U)) ;
-      GGS_u_33__32_ var_currentAddress_58957 = GGS_u_33__32_ (uint32_t (0U)) ;
-      UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_58989 (outArgument_outGeneratedInstructionList) ;
-      while (enumerator_58989.hasCurrentObject ()) {
-        callExtensionMethod_setCurrentAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_58989.current (HERE).ptr (), var_currentAddress_58957, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1703)) ;
-        ioArgument_ioListFileContents.plusAssignOperation(var_idx_58936.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)).getter_leftPadding (GGS_u_33__32_ (uint32_t (5U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)).add_operation (GGS_string (": "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)) ;
-        callExtensionMethod_print ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_58989.current (HERE).ptr (), ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1705)) ;
+      GGS_u_33__32_ var_idx_58833 = GGS_u_33__32_ (uint32_t (0U)) ;
+      GGS_u_33__32_ var_currentAddress_58854 = GGS_u_33__32_ (uint32_t (0U)) ;
+      UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_58886 (outArgument_outGeneratedInstructionList) ;
+      while (enumerator_58886.hasCurrentObject ()) {
+        callExtensionMethod_setCurrentAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_58886.current (HERE).ptr (), var_currentAddress_58854, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1703)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(var_idx_58833.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)).getter_leftPadding (GGS_u_33__32_ (uint32_t (5U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)).add_operation (GGS_string (": "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1704)) ;
+        callExtensionMethod_print ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_58886.current (HERE).ptr (), ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1705)) ;
         ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1706)) ;
-        var_idx_58936.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1707)) ;
-        enumerator_58989.gotoNextObject () ;
+        var_idx_58833.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1707)) ;
+        enumerator_58886.gotoNextObject () ;
       }
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1709)) ;
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Minimum code size without optimization: ").add_operation (var_currentAddress_58957.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)).add_operation (GGS_string (" instructions.\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Minimum code size without optimization: ").add_operation (var_currentAddress_58854.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)).add_operation (GGS_string (" instructions.\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1710)) ;
     }
   }
 }
@@ -3699,24 +3151,24 @@ void routine_interruptRoutineShouldSavePCLATH_3F__3F__26__21_ (const GGS_midrang
   outArgument_outShouldSavePCLATH.drop () ; // Release 'out' argument
   ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("PCLATH should be saved \?\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1721)) ;
   outArgument_outShouldSavePCLATH = GGS_bool (false) ;
-  UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_59778 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
-  while (enumerator_59778.hasCurrentObject ()) {
+  UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_59675 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
+  while (enumerator_59675.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::greaterThan, enumerator_59778.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_0 = GGS_bool (ComparisonKind::greaterThan, enumerator_59675.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
         outArgument_outShouldSavePCLATH = GGS_bool (true) ;
       }
     }
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = GGS_bool (ComparisonKind::greaterOrEqual, enumerator_59778.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (constinArgument_inTotalPageCount)).boolEnum () ;
+      test_1 = GGS_bool (ComparisonKind::greaterOrEqual, enumerator_59675.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().objectCompare (constinArgument_inTotalPageCount)).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
         GenericArray <FixItDescription> fixItArray2 ;
-        inCompiler->emitSemanticError (enumerator_59778.current (HERE).readProperty_mPage ().readProperty_location (), GGS_string ("invalid value (").add_operation (enumerator_59778.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)).add_operation (GGS_string ("); the device has "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)).add_operation (constinArgument_inTotalPageCount.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)).add_operation (GGS_string (" 2k page(s) on rom"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)), fixItArray2  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)) ;
+        inCompiler->emitSemanticError (enumerator_59675.current (HERE).readProperty_mPage ().readProperty_location (), GGS_string ("invalid value (").add_operation (enumerator_59675.current (HERE).readProperty_mPage ().readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)).add_operation (GGS_string ("); the device has "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)).add_operation (constinArgument_inTotalPageCount.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)).add_operation (GGS_string (" 2k page(s) on rom"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)), fixItArray2  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1729)) ;
       }
     }
-    enumerator_59778.gotoNextObject () ;
+    enumerator_59675.gotoNextObject () ;
   }
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
@@ -3730,23 +3182,23 @@ void routine_interruptRoutineShouldSavePCLATH_3F__3F__26__21_ (const GGS_midrang
     test_4 = outArgument_outShouldSavePCLATH.boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       outArgument_outShouldSavePCLATH = GGS_bool (false) ;
-      UpEnumerator__5B_midrange_5F_interruptDefinition_5D_ enumerator_60333 (constinArgument_inPiccoloModel.readProperty_mInterruptDefinitionList ()) ;
+      UpEnumerator__5B_midrange_5F_interruptDefinition_5D_ enumerator_60230 (constinArgument_inPiccoloModel.readProperty_mInterruptDefinitionList ()) ;
       bool bool_5 = outArgument_outShouldSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1738)).isValidAndTrue () ;
-      if (enumerator_60333.hasCurrentObject () && bool_5) {
-        while (enumerator_60333.hasCurrentObject () && bool_5) {
-          UpEnumerator__5B_midrange_5F_instruction_5D_ enumerator_60409 (enumerator_60333.current (HERE).readProperty_mInstructionList ()) ;
+      if (enumerator_60230.hasCurrentObject () && bool_5) {
+        while (enumerator_60230.hasCurrentObject () && bool_5) {
+          UpEnumerator__5B_midrange_5F_instruction_5D_ enumerator_60306 (enumerator_60230.current (HERE).readProperty_mInstructionList ()) ;
           bool bool_6 = outArgument_outShouldSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1739)).isValidAndTrue () ;
-          if (enumerator_60409.hasCurrentObject () && bool_6) {
-            while (enumerator_60409.hasCurrentObject () && bool_6) {
-              callExtensionMethod_instructionUsesGOTOorCALL ((cPtr_midrange_5F_instruction *) enumerator_60409.current (HERE).ptr (), outArgument_outShouldSavePCLATH, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1740)) ;
-              enumerator_60409.gotoNextObject () ;
-              if (enumerator_60409.hasCurrentObject ()) {
+          if (enumerator_60306.hasCurrentObject () && bool_6) {
+            while (enumerator_60306.hasCurrentObject () && bool_6) {
+              callExtensionMethod_instructionUsesGOTOorCALL ((cPtr_midrange_5F_instruction *) enumerator_60306.current (HERE).ptr (), outArgument_outShouldSavePCLATH, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1740)) ;
+              enumerator_60306.gotoNextObject () ;
+              if (enumerator_60306.hasCurrentObject ()) {
                 bool_6 = outArgument_outShouldSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1739)).isValidAndTrue () ;
               }
             }
           }
-          enumerator_60333.gotoNextObject () ;
-          if (enumerator_60333.hasCurrentObject ()) {
+          enumerator_60230.gotoNextObject () ;
+          if (enumerator_60230.hasCurrentObject ()) {
             bool_5 = outArgument_outShouldSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1738)).isValidAndTrue () ;
           }
         }
@@ -3787,7 +3239,7 @@ void routine_handleInterruptRoutine_3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__
                                                                                          Compiler * inCompiler
                                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outGeneratedInstructionList.drop () ; // Release 'out' argument
-  outArgument_outGeneratedInstructionList = GGS__5B_midrange_5F_intermediate_5F_instruction_5D_::init (inCompiler COMMA_HERE) ;
+  outArgument_outGeneratedInstructionList = GGS__5B_midrange_5F_intermediate_5F_instruction_5D_::init (HERE) ;
   outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_JUMP::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1776)), GGS_lstring::init_21__21_ (GGS_string ("main"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1777)), inCompiler COMMA_HERE), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1778)), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1779)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1775)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
@@ -3796,28 +3248,28 @@ void routine_handleInterruptRoutine_3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1783)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1783)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1783)) ;
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("INTERRUPT ROUTINE").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1784)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1784)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1784)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1784)) ;
       ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1785)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1785)), inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1785)) ;
-      GGS_bool var_shouldSavePCLATH_62616 ;
+      GGS_bool var_shouldSavePCLATH_62513 ;
       {
-      routine_interruptRoutineShouldSavePCLATH_3F__3F__26__21_ (constinArgument_inPiccoloModel, constinArgument_inTotalPageCount, ioArgument_ioListFileContents, var_shouldSavePCLATH_62616, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1787)) ;
+      routine_interruptRoutineShouldSavePCLATH_3F__3F__26__21_ (constinArgument_inPiccoloModel, constinArgument_inTotalPageCount, ioArgument_ioListFileContents, var_shouldSavePCLATH_62513, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1787)) ;
       }
       outArgument_outGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG::init_21_ (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1794)) ;
-      UpEnumerator__5B_midrange_5F_interruptDefinition_5D_ enumerator_62751 (constinArgument_inPiccoloModel.readProperty_mInterruptDefinitionList ()) ;
-      while (enumerator_62751.hasCurrentObject ()) {
+      UpEnumerator__5B_midrange_5F_interruptDefinition_5D_ enumerator_62648 (constinArgument_inPiccoloModel.readProperty_mInterruptDefinitionList ()) ;
+      while (enumerator_62648.hasCurrentObject ()) {
         GalgasBool test_1 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_1) {
           test_1 = GGS_bool (ComparisonKind::notEqual, constinArgument_inSharedRAMBankName.objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
           if (GalgasBool::boolTrue == test_1) {
             {
-            routine_generateInterruptRoutineForControllerWithSharedRAM_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__26_ (constinArgument_inTotalBankCount, constinArgument_inRegisterTable, enumerator_62751.current (HERE).readProperty_mFirstSaveRegister (), enumerator_62751.current (HERE).readProperty_mSecondSaveRegister (), var_shouldSavePCLATH_62616, enumerator_62751.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inConstantMap, enumerator_62751.current (HERE).readProperty_mEndOfInterruptLocation (), outArgument_outGeneratedInstructionList, ioArgument_ioLocalLabelIndex, ioArgument_ioGenerationOptimizationMessages, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1797)) ;
+            routine_generateInterruptRoutineForControllerWithSharedRAM_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__26_ (constinArgument_inTotalBankCount, constinArgument_inRegisterTable, enumerator_62648.current (HERE).readProperty_mFirstSaveRegister (), enumerator_62648.current (HERE).readProperty_mSecondSaveRegister (), var_shouldSavePCLATH_62513, enumerator_62648.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inConstantMap, enumerator_62648.current (HERE).readProperty_mEndOfInterruptLocation (), outArgument_outGeneratedInstructionList, ioArgument_ioLocalLabelIndex, ioArgument_ioGenerationOptimizationMessages, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1797)) ;
             }
           }
         }
         if (GalgasBool::boolFalse == test_1) {
           {
-          routine_generateInterruptRoutineForControllerWithoutSharedRAM_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__26_ (constinArgument_inTotalBankCount, constinArgument_inRegisterTable, enumerator_62751.current (HERE).readProperty_mFirstSaveRegister (), enumerator_62751.current (HERE).readProperty_mSecondSaveRegister (), var_shouldSavePCLATH_62616, enumerator_62751.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inConstantMap, enumerator_62751.current (HERE).readProperty_mEndOfInterruptLocation (), outArgument_outGeneratedInstructionList, ioArgument_ioLocalLabelIndex, ioArgument_ioGenerationOptimizationMessages, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1813)) ;
+          routine_generateInterruptRoutineForControllerWithoutSharedRAM_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__26__26__26_ (constinArgument_inTotalBankCount, constinArgument_inRegisterTable, enumerator_62648.current (HERE).readProperty_mFirstSaveRegister (), enumerator_62648.current (HERE).readProperty_mSecondSaveRegister (), var_shouldSavePCLATH_62513, enumerator_62648.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inConstantMap, enumerator_62648.current (HERE).readProperty_mEndOfInterruptLocation (), outArgument_outGeneratedInstructionList, ioArgument_ioLocalLabelIndex, ioArgument_ioGenerationOptimizationMessages, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1813)) ;
           }
         }
-        enumerator_62751.gotoNextObject () ;
+        enumerator_62648.gotoNextObject () ;
       }
     }
   }
@@ -3843,22 +3295,22 @@ void routine_generateInterruptRoutineForControllerWithSharedRAM_3F__3F__3F__3F__
                                                                                                                      GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                                      Compiler * inCompiler
                                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_u_33__32__5D_ var_registerAddressList_64649 ;
-  GGS_u_33__32_ var_size_64676 ;
-  GGS_registerProtection var_firstProtection_64692 ;
-  GGS_bitSliceTable joker_64682_2 ; // Joker input parameter
-  GGS_string joker_64682_1 ; // Joker input parameter
-  constinArgument_inRegisterTable.method_searchKey (constinArgument_inFirstSaveRegister, var_registerAddressList_64649, var_size_64676, joker_64682_2, joker_64682_1, var_firstProtection_64692, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1850)) ;
-  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inFirstSaveRegister, GGS_bool (true), var_firstProtection_64692, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1851)) ;
-  GGS_u_33__32_ var_bankAccessibility_64809 = GGS_u_33__32_ (uint32_t (0U)) ;
-  UpEnumerator__5B_u_33__32__5D_ enumerator_64846 (var_registerAddressList_64649) ;
-  while (enumerator_64846.hasCurrentObject ()) {
-    var_bankAccessibility_64809 = var_bankAccessibility_64809.operator_or (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)).left_shift_operation (enumerator_64846.current (HERE).right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)) ;
-    enumerator_64846.gotoNextObject () ;
+  GGS__5B_u_33__32__5D_ var_registerAddressList_64546 ;
+  GGS_u_33__32_ var_size_64573 ;
+  GGS_registerProtection var_firstProtection_64589 ;
+  GGS_bitSliceTable joker_64579_2 ; // Joker input parameter
+  GGS_string joker_64579_1 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (constinArgument_inFirstSaveRegister, var_registerAddressList_64546, var_size_64573, joker_64579_2, joker_64579_1, var_firstProtection_64589, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1850)) ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inFirstSaveRegister, GGS_bool (true), var_firstProtection_64589, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1851)) ;
+  GGS_u_33__32_ var_bankAccessibility_64706 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_64743 (var_registerAddressList_64546) ;
+  while (enumerator_64743.hasCurrentObject ()) {
+    var_bankAccessibility_64706 = var_bankAccessibility_64706.operator_or (GGS_bigint::bigintFromU64 (1UL).left_shift_operation (enumerator_64743.current (HERE).right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1854)) ;
+    enumerator_64743.gotoNextObject () ;
   }
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::notEqual, var_bankAccessibility_64809.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1856)).objectCompare (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1856)).left_shift_operation (constinArgument_inTotalBankCount, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1856)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1856)))).boolEnum () ;
+    test_0 = GGS_bool (ComparisonKind::notEqual, var_bankAccessibility_64706.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1856)).objectCompare (GGS_bigint::bigintFromU64 (1UL).left_shift_operation (constinArgument_inTotalBankCount, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1856)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1856)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       GenericArray <FixItDescription> fixItArray1 ;
       inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1857)).add_operation (GGS_string ("' variable cannot be accessed from any bank"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1857)), fixItArray1  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1857)) ;
@@ -3866,26 +3318,26 @@ void routine_generateInterruptRoutineForControllerWithSharedRAM_3F__3F__3F__3F__
   }
   GalgasBool test_2 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_2) {
-    test_2 = GGS_bool (ComparisonKind::notEqual, var_size_64676.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+    test_2 = GGS_bool (ComparisonKind::notEqual, var_size_64573.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_2) {
       GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)).add_operation (var_size_64676.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)).add_operation (GGS_string (" (it should be 1)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)), fixItArray3  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)) ;
+      inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)).add_operation (var_size_64573.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)).add_operation (GGS_string (" (it should be 1)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)), fixItArray3  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1860)) ;
     }
   }
-  GGS_registerProtection var_secondProtection_65461 ;
-  GGS_bitSliceTable joker_65451_2 ; // Joker input parameter
-  GGS_string joker_65451_1 ; // Joker input parameter
-  constinArgument_inRegisterTable.method_searchKey (constinArgument_inSecondSaveRegister, var_registerAddressList_64649, var_size_64676, joker_65451_2, joker_65451_1, var_secondProtection_65461, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1863)) ;
-  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inSecondSaveRegister, GGS_bool (true), var_secondProtection_65461, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1864)) ;
-  var_bankAccessibility_64809 = GGS_u_33__32_ (uint32_t (0U)) ;
-  UpEnumerator__5B_u_33__32__5D_ enumerator_65610 (var_registerAddressList_64649) ;
-  while (enumerator_65610.hasCurrentObject ()) {
-    var_bankAccessibility_64809 = var_bankAccessibility_64809.operator_or (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)).left_shift_operation (enumerator_65610.current (HERE).right_shift_operation (GGS_bigint ("7", inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)) ;
-    enumerator_65610.gotoNextObject () ;
+  GGS_registerProtection var_secondProtection_65358 ;
+  GGS_bitSliceTable joker_65348_2 ; // Joker input parameter
+  GGS_string joker_65348_1 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (constinArgument_inSecondSaveRegister, var_registerAddressList_64546, var_size_64573, joker_65348_2, joker_65348_1, var_secondProtection_65358, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1863)) ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inSecondSaveRegister, GGS_bool (true), var_secondProtection_65358, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1864)) ;
+  var_bankAccessibility_64706 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_65507 (var_registerAddressList_64546) ;
+  while (enumerator_65507.hasCurrentObject ()) {
+    var_bankAccessibility_64706 = var_bankAccessibility_64706.operator_or (GGS_bigint::bigintFromU64 (1UL).left_shift_operation (enumerator_65507.current (HERE).right_shift_operation (GGS_bigint::bigintFromU64 (7UL), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1867)) ;
+    enumerator_65507.gotoNextObject () ;
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = GGS_bool (ComparisonKind::equal, var_bankAccessibility_64809.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1869)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_4 = GGS_bool (ComparisonKind::equal, var_bankAccessibility_64706.operator_and (GGS_u_33__32_ (uint32_t (1U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1869)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       GenericArray <FixItDescription> fixItArray5 ;
       inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1870)).add_operation (GGS_string ("' variable cannot be accessed from bank 0"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1870)), fixItArray5  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1870)) ;
@@ -3893,19 +3345,19 @@ void routine_generateInterruptRoutineForControllerWithSharedRAM_3F__3F__3F__3F__
   }
   GalgasBool test_6 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_6) {
-    test_6 = constinArgument_inNeedsToSavePCLATH.operator_and (GGS_bool (ComparisonKind::notEqual, var_size_64676.objectCompare (GGS_u_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1872)).boolEnum () ;
+    test_6 = constinArgument_inNeedsToSavePCLATH.operator_and (GGS_bool (ComparisonKind::notEqual, var_size_64573.objectCompare (GGS_u_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1872)).boolEnum () ;
     if (GalgasBool::boolTrue == test_6) {
       GenericArray <FixItDescription> fixItArray7 ;
-      inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)).add_operation (var_size_64676.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)).add_operation (GGS_string (" (it should be 2)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)), fixItArray7  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)) ;
+      inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)).add_operation (var_size_64573.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)).add_operation (GGS_string (" (it should be 2)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)), fixItArray7  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1873)) ;
     }
   }
   if (GalgasBool::boolFalse == test_6) {
     GalgasBool test_8 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_8) {
-      test_8 = constinArgument_inNeedsToSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1874)).operator_and (GGS_bool (ComparisonKind::notEqual, var_size_64676.objectCompare (GGS_u_33__32_ (uint32_t (1U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1874)).boolEnum () ;
+      test_8 = constinArgument_inNeedsToSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1874)).operator_and (GGS_bool (ComparisonKind::notEqual, var_size_64573.objectCompare (GGS_u_33__32_ (uint32_t (1U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1874)).boolEnum () ;
       if (GalgasBool::boolTrue == test_8) {
         GenericArray <FixItDescription> fixItArray9 ;
-        inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)).add_operation (var_size_64676.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)).add_operation (GGS_string (" (it should be 1)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)), fixItArray9  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)) ;
+        inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)).add_operation (var_size_64573.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)).add_operation (GGS_string (" (it should be 1)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)), fixItArray9  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1875)) ;
       }
     }
   }
@@ -3913,47 +3365,47 @@ void routine_generateInterruptRoutineForControllerWithSharedRAM_3F__3F__3F__3F__
   if (GalgasBool::boolTrue == test_10) {
     test_10 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1878)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_10) {
-      GGS_registerExpression var_first_5F_register_66294 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1881)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1882)), inCompiler COMMA_HERE) ;
-      GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_IPICregisterDescription_66547 ;
-      GGS_bitSliceTable joker_66584 ; // Joker input parameter
-      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_66294.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_IPICregisterDescription_66547, joker_66584, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1884)) ;
-      GGS_registerExpression var_second_5F_register_66626 = GGS_registerExpression::init_21__21__21_ (constinArgument_inSecondSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1895)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1896)), inCompiler COMMA_HERE) ;
-      GGS_midrange_5F_intermediate_5F_registerExpression var_second_5F_IPICregisterDescription_66914 ;
-      GGS_bitSliceTable joker_66952 ; // Joker input parameter
-      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_second_5F_register_66626.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_second_5F_IPICregisterDescription_66914, joker_66952, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1898)) ;
-      GGS_registerExpression var_STATUS_5F_register_67033 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1909)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1910)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1911)), inCompiler COMMA_HERE) ;
-      GGS_midrange_5F_intermediate_5F_registerExpression var_STATUS_5F_IPICregisterDescription_67303 ;
-      GGS_bitSliceTable joker_67341 ; // Joker input parameter
-      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_STATUS_5F_register_67033.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1915)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_STATUS_5F_IPICregisterDescription_67303, joker_67341, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1913)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1922)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1922)), var_first_5F_IPICregisterDescription_66547, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1922)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1923)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1923)), var_STATUS_5F_IPICregisterDescription_67303, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1923)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1924)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_CLRF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1924)), var_STATUS_5F_IPICregisterDescription_67303, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1924)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1925)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1925)), var_second_5F_IPICregisterDescription_66914, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1925)) ;
+      GGS_registerExpression var_first_5F_register_66191 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1881)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1882)), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_IPICregisterDescription_66444 ;
+      GGS_bitSliceTable joker_66481 ; // Joker input parameter
+      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_66191.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_IPICregisterDescription_66444, joker_66481, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1884)) ;
+      GGS_registerExpression var_second_5F_register_66523 = GGS_registerExpression::init_21__21__21_ (constinArgument_inSecondSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1895)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1896)), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_intermediate_5F_registerExpression var_second_5F_IPICregisterDescription_66811 ;
+      GGS_bitSliceTable joker_66849 ; // Joker input parameter
+      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_second_5F_register_66523.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_second_5F_IPICregisterDescription_66811, joker_66849, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1898)) ;
+      GGS_registerExpression var_status_5F_register_66930 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1909)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1910)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1911)), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_intermediate_5F_registerExpression var_status_5F_ipicregisterdescription_67200 ;
+      GGS_bitSliceTable joker_67238 ; // Joker input parameter
+      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_status_5F_register_66930.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1915)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_status_5F_ipicregisterdescription_67200, joker_67238, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1913)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1922)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1922)), var_first_5F_IPICregisterDescription_66444, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1922)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1923)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1923)), var_status_5F_ipicregisterdescription_67200, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1923)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1924)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1924)), var_status_5F_ipicregisterdescription_67200, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1924)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1925)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1925)), var_second_5F_IPICregisterDescription_66811, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1925)) ;
       GalgasBool test_11 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_11) {
         test_11 = constinArgument_inNeedsToSavePCLATH.boolEnum () ;
         if (GalgasBool::boolTrue == test_11) {
-          GGS_registerExpression var_reg_68079 = GGS_registerExpression::init_21__21__21_ (constinArgument_inSecondSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1929)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1930)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_register_5F_for_5F_saving_5F_PCLATH_5F_description_68373 ;
-          GGS_bitSliceTable joker_68421 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_reg_68079.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_register_5F_for_5F_saving_5F_PCLATH_5F_description_68373, joker_68421, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1932)) ;
-          GGS_registerExpression var_PCLATH_5F_register_68510 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1943)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1944)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1945)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_PCLATH_5F_IPICregisterDescription_68811 ;
-          GGS_bitSliceTable joker_68851 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_PCLATH_5F_register_68510.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1949)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_PCLATH_5F_IPICregisterDescription_68811, joker_68851, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1947)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1956)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_MOVF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1956)), var_PCLATH_5F_IPICregisterDescription_68811, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1956)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1957)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1957)), var_register_5F_for_5F_saving_5F_PCLATH_5F_description_68373, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1957)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1958)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_CLRF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1958)), var_PCLATH_5F_IPICregisterDescription_68811, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1958)) ;
+          GGS_registerExpression var_reg_67976 = GGS_registerExpression::init_21__21__21_ (constinArgument_inSecondSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1929)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1930)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_register_5F_for_5F_saving_5F_PCLATH_5F_description_68270 ;
+          GGS_bitSliceTable joker_68318 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_reg_67976.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_register_5F_for_5F_saving_5F_PCLATH_5F_description_68270, joker_68318, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1932)) ;
+          GGS_registerExpression var_pclath_5F_register_68407 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1943)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1944)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1945)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_pclath_5F_ipicregisterdescription_68708 ;
+          GGS_bitSliceTable joker_68748 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_pclath_5F_register_68407.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1949)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_pclath_5F_ipicregisterdescription_68708, joker_68748, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1947)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1956)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1956)), var_pclath_5F_ipicregisterdescription_68708, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1956)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1957)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1957)), var_register_5F_for_5F_saving_5F_PCLATH_5F_description_68270, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1957)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1958)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1958)), var_pclath_5F_ipicregisterdescription_68708, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1958)) ;
         }
       }
-      GGS_u_33__32_ var_currentBank_69453 = GGS_u_33__32_ (uint32_t (0U)) ;
-      GGS_bool var_continuesInSequence_69839 ;
+      GGS_u_33__32_ var_currentBank_69350 = GGS_u_33__32_ (uint32_t (0U)) ;
+      GGS_bool var_continuesInSequence_69736 ;
       {
-      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (constinArgument_inInterruptRoutineInstructionList, constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioGenerationOptimizationMessages, constinArgument_inTotalBankCount, var_currentBank_69453, GGS_bool (false), var_continuesInSequence_69839, GGS_routineKind::class_func_interruptRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1974)), ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1962)) ;
+      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (constinArgument_inInterruptRoutineInstructionList, constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioGenerationOptimizationMessages, constinArgument_inTotalBankCount, var_currentBank_69350, GGS_bool (false), var_continuesInSequence_69736, GGS_routineKind::class_func_interruptRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1974)), ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1962)) ;
       }
       GalgasBool test_12 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_12) {
-        test_12 = var_continuesInSequence_69839.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1977)).boolEnum () ;
+        test_12 = var_continuesInSequence_69736.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1977)).boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
           GenericArray <FixItDescription> fixItArray13 ;
           inCompiler->emitSemanticError (constinArgument_inEndOfInterruptLocation, GGS_string ("execution cannot reach the end of the interrupt routine"), fixItArray13  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1978)) ;
@@ -3963,22 +3415,22 @@ void routine_generateInterruptRoutineForControllerWithSharedRAM_3F__3F__3F__3F__
       if (GalgasBool::boolTrue == test_14) {
         test_14 = constinArgument_inNeedsToSavePCLATH.boolEnum () ;
         if (GalgasBool::boolTrue == test_14) {
-          GGS_registerExpression var_reg_70109 = GGS_registerExpression::init_21__21__21_ (constinArgument_inSecondSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1983)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1984)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_register_5F_for_5F_saving_5F_PCLATH_5F_description_70404 ;
-          GGS_bitSliceTable joker_70452 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_reg_70109.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_register_5F_for_5F_saving_5F_PCLATH_5F_description_70404, joker_70452, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1986)) ;
-          GGS_registerExpression var_PCLATH_5F_register_70541 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1997)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1998)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1999)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_PCLATH_5F_IPICregisterDescription_70841 ;
-          GGS_bitSliceTable joker_70881 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_PCLATH_5F_register_70541.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2003)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_PCLATH_5F_IPICregisterDescription_70841, joker_70881, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2001)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2010)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_MOVF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2010)), var_register_5F_for_5F_saving_5F_PCLATH_5F_description_70404, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2010)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2011)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2011)), var_PCLATH_5F_IPICregisterDescription_70841, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2011)) ;
+          GGS_registerExpression var_reg_70006 = GGS_registerExpression::init_21__21__21_ (constinArgument_inSecondSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1983)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1984)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_register_5F_for_5F_saving_5F_PCLATH_5F_description_70301 ;
+          GGS_bitSliceTable joker_70349 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_reg_70006.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_register_5F_for_5F_saving_5F_PCLATH_5F_description_70301, joker_70349, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1986)) ;
+          GGS_registerExpression var_pclath_5F_register_70438 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1997)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1998)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 1999)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_pclath_5F_ipicregisterdescription_70738 ;
+          GGS_bitSliceTable joker_70778 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_pclath_5F_register_70438.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2003)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_pclath_5F_ipicregisterdescription_70738, joker_70778, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2001)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2010)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2010)), var_register_5F_for_5F_saving_5F_PCLATH_5F_description_70301, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2010)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2011)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2011)), var_pclath_5F_ipicregisterdescription_70738, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2011)) ;
         }
       }
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2014)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2014)), var_second_5F_IPICregisterDescription_66914, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2014)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2015)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2015)), var_STATUS_5F_IPICregisterDescription_67303, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2015)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2016)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2016)), var_first_5F_IPICregisterDescription_66547, GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2016)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2017)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2017)), var_first_5F_IPICregisterDescription_66547, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2017)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2014)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2014)), var_second_5F_IPICregisterDescription_66811, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2014)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2015)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2015)), var_status_5F_ipicregisterdescription_67200, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2015)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2016)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2016)), var_first_5F_IPICregisterDescription_66444, GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2016)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2017)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2017)), var_first_5F_IPICregisterDescription_66444, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2017)) ;
       ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_RETFIE::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2019)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2019)) ;
     }
   }
@@ -4005,30 +3457,30 @@ void routine_generateInterruptRoutineForControllerWithoutSharedRAM_3F__3F__3F__3
                                                                                                                         Compiler * inCompiler
                                                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
   ioArgument_ioUsedRegisters.plusPlusAssignOperation (constinArgument_inFirstSaveRegister.readProperty_string ()  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2041)) ;
-  GGS__5B_u_33__32__5D_ var_registerAddressList_72974 ;
-  GGS_u_33__32_ var_size_73001 ;
-  GGS_registerProtection var_firstProtection_73017 ;
-  GGS_bitSliceTable joker_73007_2 ; // Joker input parameter
-  GGS_string joker_73007_1 ; // Joker input parameter
-  constinArgument_inRegisterTable.method_searchKey (constinArgument_inFirstSaveRegister, var_registerAddressList_72974, var_size_73001, joker_73007_2, joker_73007_1, var_firstProtection_73017, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2042)) ;
-  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inFirstSaveRegister, GGS_bool (true), var_firstProtection_73017, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2043)) ;
-  GGS_bool var_accessibleFromBank_30__73135 = GGS_bool (false) ;
-  GGS_u_33__32_ var_offset_73174 = GGS_u_33__32_ (uint32_t (0U)) ;
-  UpEnumerator__5B_u_33__32__5D_ enumerator_73214 (var_registerAddressList_72974) ;
-  bool bool_0 = var_accessibleFromBank_30__73135.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2046)).isValidAndTrue () ;
-  if (enumerator_73214.hasCurrentObject () && bool_0) {
-    while (enumerator_73214.hasCurrentObject () && bool_0) {
-      var_offset_73174 = enumerator_73214.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2047)) ;
-      var_accessibleFromBank_30__73135 = GGS_bool (ComparisonKind::equal, enumerator_73214.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (3968U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2048)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
-      enumerator_73214.gotoNextObject () ;
-      if (enumerator_73214.hasCurrentObject ()) {
-        bool_0 = var_accessibleFromBank_30__73135.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2046)).isValidAndTrue () ;
+  GGS__5B_u_33__32__5D_ var_registerAddressList_72871 ;
+  GGS_u_33__32_ var_size_72898 ;
+  GGS_registerProtection var_firstProtection_72914 ;
+  GGS_bitSliceTable joker_72904_2 ; // Joker input parameter
+  GGS_string joker_72904_1 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (constinArgument_inFirstSaveRegister, var_registerAddressList_72871, var_size_72898, joker_72904_2, joker_72904_1, var_firstProtection_72914, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2042)) ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inFirstSaveRegister, GGS_bool (true), var_firstProtection_72914, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2043)) ;
+  GGS_bool var_accessibleFromBank_30__73032 = GGS_bool (false) ;
+  GGS_u_33__32_ var_offset_73071 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_73111 (var_registerAddressList_72871) ;
+  bool bool_0 = var_accessibleFromBank_30__73032.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2046)).isValidAndTrue () ;
+  if (enumerator_73111.hasCurrentObject () && bool_0) {
+    while (enumerator_73111.hasCurrentObject () && bool_0) {
+      var_offset_73071 = enumerator_73111.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2047)) ;
+      var_accessibleFromBank_30__73032 = GGS_bool (ComparisonKind::equal, enumerator_73111.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (3968U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2048)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
+      enumerator_73111.gotoNextObject () ;
+      if (enumerator_73111.hasCurrentObject ()) {
+        bool_0 = var_accessibleFromBank_30__73032.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2046)).isValidAndTrue () ;
       }
     }
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = var_accessibleFromBank_30__73135.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2050)).boolEnum () ;
+    test_1 = var_accessibleFromBank_30__73032.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2050)).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GenericArray <FixItDescription> fixItArray2 ;
       inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2051)).add_operation (GGS_string ("' variable cannot be accessed from bank 0"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2051)), fixItArray2  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2051)) ;
@@ -4036,75 +3488,75 @@ void routine_generateInterruptRoutineForControllerWithoutSharedRAM_3F__3F__3F__3
   }
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = constinArgument_inNeedsToSavePCLATH.operator_and (GGS_bool (ComparisonKind::notEqual, var_size_73001.objectCompare (GGS_u_33__32_ (uint32_t (3U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2053)).boolEnum () ;
+    test_3 = constinArgument_inNeedsToSavePCLATH.operator_and (GGS_bool (ComparisonKind::notEqual, var_size_72898.objectCompare (GGS_u_33__32_ (uint32_t (3U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2053)).boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
       GenericArray <FixItDescription> fixItArray4 ;
-      inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)).add_operation (var_size_73001.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)).add_operation (GGS_string (" (it should be 3)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)), fixItArray4  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)) ;
+      inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)).add_operation (var_size_72898.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)).add_operation (GGS_string (" (it should be 3)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)), fixItArray4  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2054)) ;
     }
   }
   if (GalgasBool::boolFalse == test_3) {
     GalgasBool test_5 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_5) {
-      test_5 = constinArgument_inNeedsToSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2055)).operator_and (GGS_bool (ComparisonKind::notEqual, var_size_73001.objectCompare (GGS_u_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2055)).boolEnum () ;
+      test_5 = constinArgument_inNeedsToSavePCLATH.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2055)).operator_and (GGS_bool (ComparisonKind::notEqual, var_size_72898.objectCompare (GGS_u_33__32_ (uint32_t (2U)))) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2055)).boolEnum () ;
       if (GalgasBool::boolTrue == test_5) {
         GenericArray <FixItDescription> fixItArray6 ;
-        inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)).add_operation (var_size_73001.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)).add_operation (GGS_string (" (it should be 2)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)), fixItArray6  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)) ;
+        inCompiler->emitSemanticError (constinArgument_inFirstSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)).add_operation (var_size_72898.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)).add_operation (GGS_string (" (it should be 2)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)), fixItArray6  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2056)) ;
       }
     }
   }
-  GGS__5B_u_33__32__5D_ var_saveStatusRegisterAddressList_73957 = var_registerAddressList_72974 ;
+  GGS__5B_u_33__32__5D_ var_saveStatusRegisterAddressList_73854 = var_registerAddressList_72871 ;
   ioArgument_ioUsedRegisters.plusPlusAssignOperation (constinArgument_inSecondSaveRegister.readProperty_string ()  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2060)) ;
-  GGS_registerProtection var_secondProtection_74149 ;
-  GGS_bitSliceTable joker_74139_2 ; // Joker input parameter
-  GGS_string joker_74139_1 ; // Joker input parameter
-  constinArgument_inRegisterTable.method_searchKey (constinArgument_inSecondSaveRegister, var_registerAddressList_72974, var_size_73001, joker_74139_2, joker_74139_1, var_secondProtection_74149, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2061)) ;
-  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inSecondSaveRegister, GGS_bool (true), var_secondProtection_74149, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2062)) ;
-  var_saveStatusRegisterAddressList_73957 = var_saveStatusRegisterAddressList_73957.add_operation (var_registerAddressList_72974, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2063)) ;
+  GGS_registerProtection var_secondProtection_74046 ;
+  GGS_bitSliceTable joker_74036_2 ; // Joker input parameter
+  GGS_string joker_74036_1 ; // Joker input parameter
+  constinArgument_inRegisterTable.method_searchKey (constinArgument_inSecondSaveRegister, var_registerAddressList_72871, var_size_72898, joker_74036_2, joker_74036_1, var_secondProtection_74046, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2061)) ;
+  extensionMethod_checkPrivateAccess (constinArgument_inRegisterTable, constinArgument_inSecondSaveRegister, GGS_bool (true), var_secondProtection_74046, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2062)) ;
+  var_saveStatusRegisterAddressList_73854 = var_saveStatusRegisterAddressList_73854.add_operation (var_registerAddressList_72871, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2063)) ;
   GalgasBool test_7 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_7) {
-    test_7 = GGS_bool (ComparisonKind::notEqual, var_size_73001.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
+    test_7 = GGS_bool (ComparisonKind::notEqual, var_size_72898.objectCompare (GGS_u_33__32_ (uint32_t (1U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_7) {
       GenericArray <FixItDescription> fixItArray8 ;
-      inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)).add_operation (var_size_73001.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)).add_operation (GGS_string (" (it should be 1)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)), fixItArray8  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)) ;
+      inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)).add_operation (GGS_string ("' variable size is "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)).add_operation (var_size_72898.getter_string (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)).add_operation (GGS_string (" (it should be 1)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)), fixItArray8  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2065)) ;
     }
   }
-  GGS_bool var_accessibleFromBank_31__74555 = GGS_bool (false) ;
-  UpEnumerator__5B_u_33__32__5D_ enumerator_74598 (var_registerAddressList_72974) ;
-  bool bool_9 = var_accessibleFromBank_31__74555.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2069)).isValidAndTrue () ;
-  if (enumerator_74598.hasCurrentObject () && bool_9) {
-    while (enumerator_74598.hasCurrentObject () && bool_9) {
-      var_accessibleFromBank_31__74555 = GGS_bool (ComparisonKind::equal, enumerator_74598.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (3968U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2070)).objectCompare (GGS_u_33__32_ (uint32_t (128U)))) ;
-      enumerator_74598.gotoNextObject () ;
-      if (enumerator_74598.hasCurrentObject ()) {
-        bool_9 = var_accessibleFromBank_31__74555.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2069)).isValidAndTrue () ;
+  GGS_bool var_accessibleFromBank_31__74452 = GGS_bool (false) ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_74495 (var_registerAddressList_72871) ;
+  bool bool_9 = var_accessibleFromBank_31__74452.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2069)).isValidAndTrue () ;
+  if (enumerator_74495.hasCurrentObject () && bool_9) {
+    while (enumerator_74495.hasCurrentObject () && bool_9) {
+      var_accessibleFromBank_31__74452 = GGS_bool (ComparisonKind::equal, enumerator_74495.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (3968U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2070)).objectCompare (GGS_u_33__32_ (uint32_t (128U)))) ;
+      enumerator_74495.gotoNextObject () ;
+      if (enumerator_74495.hasCurrentObject ()) {
+        bool_9 = var_accessibleFromBank_31__74452.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2069)).isValidAndTrue () ;
       }
     }
   }
   GalgasBool test_10 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_10) {
-    test_10 = var_accessibleFromBank_31__74555.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2072)).boolEnum () ;
+    test_10 = var_accessibleFromBank_31__74452.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2072)).boolEnum () ;
     if (GalgasBool::boolTrue == test_10) {
       GenericArray <FixItDescription> fixItArray11 ;
       inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2073)).add_operation (GGS_string ("' variable cannot be accessed from bank 1"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2073)), fixItArray11  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2073)) ;
     }
   }
-  GGS_bool var_offsetOk_74964 = GGS_bool (true) ;
-  UpEnumerator__5B_u_33__32__5D_ enumerator_74996 (var_registerAddressList_72974) ;
-  bool bool_12 = var_offsetOk_74964.isValidAndTrue () ;
-  if (enumerator_74996.hasCurrentObject () && bool_12) {
-    while (enumerator_74996.hasCurrentObject () && bool_12) {
-      var_offsetOk_74964 = GGS_bool (ComparisonKind::equal, var_offset_73174.objectCompare (enumerator_74996.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2078)))) ;
+  GGS_bool var_offsetOk_74861 = GGS_bool (true) ;
+  UpEnumerator__5B_u_33__32__5D_ enumerator_74893 (var_registerAddressList_72871) ;
+  bool bool_12 = var_offsetOk_74861.isValidAndTrue () ;
+  if (enumerator_74893.hasCurrentObject () && bool_12) {
+    while (enumerator_74893.hasCurrentObject () && bool_12) {
+      var_offsetOk_74861 = GGS_bool (ComparisonKind::equal, var_offset_73071.objectCompare (enumerator_74893.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2078)))) ;
       GalgasBool test_13 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_13) {
-        test_13 = var_offsetOk_74964.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2079)).boolEnum () ;
+        test_13 = var_offsetOk_74861.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2079)).boolEnum () ;
         if (GalgasBool::boolTrue == test_13) {
           GenericArray <FixItDescription> fixItArray14 ;
-          inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)).add_operation (GGS_string ("' variable has an offset equal to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)).add_operation (enumerator_74996.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).getter_hexString (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)).add_operation (GGS_string (", while '"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (GGS_string ("' has an offset equal to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (var_offset_73174.getter_hexString (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2082)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (GGS_string (" (tthe two offsets should be equal)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2082)), fixItArray14  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)) ;
+          inCompiler->emitSemanticError (constinArgument_inSecondSaveRegister.readProperty_location (), GGS_string ("the '").add_operation (constinArgument_inSecondSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)).add_operation (GGS_string ("' variable has an offset equal to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)).add_operation (enumerator_74893.current (HERE).operator_and (GGS_u_33__32_ (uint32_t (127U)) COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).getter_hexString (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)).add_operation (GGS_string (", while '"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (constinArgument_inFirstSaveRegister.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (GGS_string ("' has an offset equal to "), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (var_offset_73071.getter_hexString (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2082)), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2081)).add_operation (GGS_string (" (tthe two offsets should be equal)"), inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2082)), fixItArray14  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2080)) ;
         }
       }
-      enumerator_74996.gotoNextObject () ;
-      if (enumerator_74996.hasCurrentObject ()) {
-        bool_12 = var_offsetOk_74964.isValidAndTrue () ;
+      enumerator_74893.gotoNextObject () ;
+      if (enumerator_74893.hasCurrentObject ()) {
+        bool_12 = var_offsetOk_74861.isValidAndTrue () ;
       }
     }
   }
@@ -4112,47 +3564,47 @@ void routine_generateInterruptRoutineForControllerWithoutSharedRAM_3F__3F__3F__3
   if (GalgasBool::boolTrue == test_15) {
     test_15 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2086)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_15) {
-      GGS_registerExpression var_first_5F_register_75469 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2089)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2090)), inCompiler COMMA_HERE) ;
-      GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_IPICregisterDescription_75722 ;
-      GGS_bitSliceTable joker_75759 ; // Joker input parameter
-      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_75469.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_IPICregisterDescription_75722, joker_75759, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2092)) ;
-      GGS_registerExpression var_first_5F_register_5F_second_5F_byte_75801 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2103)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2104)), inCompiler COMMA_HERE) ;
-      GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_76087 ;
-      GGS_bitSliceTable joker_76140 ; // Joker input parameter
-      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_5F_second_5F_byte_75801.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_76087, joker_76140, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2106)) ;
-      GGS_registerExpression var_STATUS_5F_register_76221 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2117)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2118)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2119)), inCompiler COMMA_HERE) ;
-      GGS_midrange_5F_intermediate_5F_registerExpression var_STATUS_5F_IPICregisterDescription_76510 ;
-      GGS_bitSliceTable joker_76548 ; // Joker input parameter
-      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_STATUS_5F_register_76221.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2123)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_STATUS_5F_IPICregisterDescription_76510, joker_76548, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2121)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2130)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2130)), var_first_5F_IPICregisterDescription_75722, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2130)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2131)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2131)), var_STATUS_5F_IPICregisterDescription_76510, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2131)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2132)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_CLRF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2132)), var_STATUS_5F_IPICregisterDescription_76510, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2132)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2133)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2133)), var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_76087, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2133)) ;
+      GGS_registerExpression var_first_5F_register_75366 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2089)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2090)), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_IPICregisterDescription_75619 ;
+      GGS_bitSliceTable joker_75656 ; // Joker input parameter
+      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_75366.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_IPICregisterDescription_75619, joker_75656, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2092)) ;
+      GGS_registerExpression var_first_5F_register_5F_second_5F_byte_75698 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (1U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2103)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2104)), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_75984 ;
+      GGS_bitSliceTable joker_76037 ; // Joker input parameter
+      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_5F_second_5F_byte_75698.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_75984, joker_76037, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2106)) ;
+      GGS_registerExpression var_status_5F_register_76118 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("STATUS"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2117)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2118)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2119)), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_intermediate_5F_registerExpression var_status_5F_ipicregisterdescription_76407 ;
+      GGS_bitSliceTable joker_76445 ; // Joker input parameter
+      callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_status_5F_register_76118.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2123)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_status_5F_ipicregisterdescription_76407, joker_76445, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2121)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2130)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2130)), var_first_5F_IPICregisterDescription_75619, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2130)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2131)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2131)), var_status_5F_ipicregisterdescription_76407, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2131)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2132)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2132)), var_status_5F_ipicregisterdescription_76407, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2132)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2133)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2133)), var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_75984, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2133)) ;
       GalgasBool test_16 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_16) {
         test_16 = constinArgument_inNeedsToSavePCLATH.boolEnum () ;
         if (GalgasBool::boolTrue == test_16) {
-          GGS_registerExpression var_first_5F_register_5F_third_5F_byte_77303 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2137)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2138)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_var_5F_third_5F_byte_5F_IPICregisterDescription_77607 ;
-          GGS_bitSliceTable joker_77661 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_5F_third_5F_byte_77303.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_var_5F_third_5F_byte_5F_IPICregisterDescription_77607, joker_77661, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2140)) ;
-          GGS_registerExpression var_PCLATH_5F_register_77750 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2151)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2152)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2153)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_PCLATH_5F_IPICregisterDescription_78058 ;
-          GGS_bitSliceTable joker_78098 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_PCLATH_5F_register_77750.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2157)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_PCLATH_5F_IPICregisterDescription_78058, joker_78098, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2155)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2164)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_MOVF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2164)), var_PCLATH_5F_IPICregisterDescription_78058, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2164)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2165)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2165)), var_first_5F_var_5F_third_5F_byte_5F_IPICregisterDescription_77607, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2165)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2166)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_CLRF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2166)), var_PCLATH_5F_IPICregisterDescription_78058, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2166)) ;
+          GGS_registerExpression var_first_5F_register_5F_third_5F_byte_77200 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2137)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2138)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_var_5F_third_5F_byte_5F_IPICregisterDescription_77504 ;
+          GGS_bitSliceTable joker_77558 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_5F_third_5F_byte_77200.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_var_5F_third_5F_byte_5F_IPICregisterDescription_77504, joker_77558, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2140)) ;
+          GGS_registerExpression var_pclath_5F_register_77647 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2151)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2152)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2153)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_pclath_5F_ipicregisterdescription_77955 ;
+          GGS_bitSliceTable joker_77995 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_pclath_5F_register_77647.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2157)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_pclath_5F_ipicregisterdescription_77955, joker_77995, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2155)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2164)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2164)), var_pclath_5F_ipicregisterdescription_77955, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2164)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2165)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2165)), var_first_5F_var_5F_third_5F_byte_5F_IPICregisterDescription_77504, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2165)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2166)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2166)), var_pclath_5F_ipicregisterdescription_77955, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2166)) ;
         }
       }
-      GGS_u_33__32_ var_currentBank_78573 = GGS_u_33__32_ (uint32_t (0U)) ;
-      GGS_bool var_continuesInSequence_78942 ;
+      GGS_u_33__32_ var_currentBank_78470 = GGS_u_33__32_ (uint32_t (0U)) ;
+      GGS_bool var_continuesInSequence_78839 ;
       {
-      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (constinArgument_inInterruptRoutineInstructionList, constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioGenerationOptimizationMessages, constinArgument_inTotalBankCount, var_currentBank_78573, GGS_bool (true), var_continuesInSequence_78942, GGS_routineKind::class_func_interruptRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2182)), ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2170)) ;
+      routine_handleMidrangeInstructionList_3F__3F__3F__3F__26__26__26__3F__26__3F__21__3F__26_ (constinArgument_inInterruptRoutineInstructionList, constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioGenerationOptimizationMessages, constinArgument_inTotalBankCount, var_currentBank_78470, GGS_bool (true), var_continuesInSequence_78839, GGS_routineKind::class_func_interruptRoutine (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2182)), ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2170)) ;
       }
       GalgasBool test_17 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_17) {
-        test_17 = var_continuesInSequence_78942.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2185)).boolEnum () ;
+        test_17 = var_continuesInSequence_78839.operator_not (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2185)).boolEnum () ;
         if (GalgasBool::boolTrue == test_17) {
           GenericArray <FixItDescription> fixItArray18 ;
           inCompiler->emitSemanticError (constinArgument_inEndOfInterruptLocation, GGS_string ("execution cannot reach the end of the interrupt routine"), fixItArray18  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2186)) ;
@@ -4162,22 +3614,22 @@ void routine_generateInterruptRoutineForControllerWithoutSharedRAM_3F__3F__3F__3
       if (GalgasBool::boolTrue == test_19) {
         test_19 = constinArgument_inNeedsToSavePCLATH.boolEnum () ;
         if (GalgasBool::boolTrue == test_19) {
-          GGS_registerExpression var_first_5F_register_5F_third_5F_byte_79212 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (2U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2191)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2192)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_var_5F_second_5F_byte_5F_IPICregisterDescription_79558 ;
-          GGS_bitSliceTable joker_79613 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_5F_third_5F_byte_79212.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_var_5F_second_5F_byte_5F_IPICregisterDescription_79558, joker_79613, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2194)) ;
-          GGS_registerExpression var_PCLATH_5F_register_79702 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2205)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2206)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2207)), inCompiler COMMA_HERE) ;
-          GGS_midrange_5F_intermediate_5F_registerExpression var_PCLATH_5F_IPICregisterDescription_79911 ;
-          GGS_bitSliceTable joker_80129 ; // Joker input parameter
-          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_PCLATH_5F_register_79702.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2212)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_PCLATH_5F_IPICregisterDescription_79911, joker_80129, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2210)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2219)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_MOVF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2219)), var_first_5F_var_5F_second_5F_byte_5F_IPICregisterDescription_79558, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2219)) ;
-          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2220)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2220)), var_PCLATH_5F_IPICregisterDescription_79911, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2220)) ;
+          GGS_registerExpression var_first_5F_register_5F_third_5F_byte_79109 = GGS_registerExpression::init_21__21__21_ (constinArgument_inFirstSaveRegister, GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (2U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2191)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2192)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_first_5F_var_5F_second_5F_byte_5F_IPICregisterDescription_79455 ;
+          GGS_bitSliceTable joker_79510 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_first_5F_register_5F_third_5F_byte_79109.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_ (uint32_t (0U)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_first_5F_var_5F_second_5F_byte_5F_IPICregisterDescription_79455, joker_79510, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2194)) ;
+          GGS_registerExpression var_pclath_5F_register_79599 = GGS_registerExpression::init_21__21__21_ (GGS_lstring::init_21__21_ (GGS_string ("PCLATH"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2205)), inCompiler COMMA_HERE), GGS_immediatInteger::init_21_ (GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2206)), inCompiler COMMA_HERE), inCompiler COMMA_HERE), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2207)), inCompiler COMMA_HERE) ;
+          GGS_midrange_5F_intermediate_5F_registerExpression var_pclath_5F_ipicregisterdescription_79808 ;
+          GGS_bitSliceTable joker_80026 ; // Joker input parameter
+          callExtensionMethod_resolveMidrangeAccess ((cPtr_registerExpression *) var_pclath_5F_register_79599.ptr (), constinArgument_inTotalBankCount, GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2212)), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_pclath_5F_ipicregisterdescription_79808, joker_80026, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2210)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2219)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2219)), var_first_5F_var_5F_second_5F_byte_5F_IPICregisterDescription_79455, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2219)) ;
+          ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2220)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2220)), var_pclath_5F_ipicregisterdescription_79808, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2220)) ;
         }
       }
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2223)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2223)), var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_76087, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2223)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2224)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_MOVWF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2224)), var_STATUS_5F_IPICregisterDescription_76510, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2224)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2225)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2225)), var_first_5F_IPICregisterDescription_75722, GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2225)) ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2226)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_SWAPF (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2226)), var_first_5F_IPICregisterDescription_75722, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2226)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2223)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2223)), var_first_5F_reg_5F_second_5F_byte_5F_IPICregisterDescription_75984, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2223)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_F::init_21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2224)), GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2224)), var_status_5F_ipicregisterdescription_76407, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2224)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2225)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2225)), var_first_5F_IPICregisterDescription_75619, GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2225)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_FD::init_21__21__21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2226)), GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2226)), var_first_5F_IPICregisterDescription_75619, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2226)) ;
       ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_midrange_5F_intermediate_5F_instruction_5F_RETFIE::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2228)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_checkingAndBuildIPIC.galgas4", 2228)) ;
     }
   }
@@ -4243,8 +3695,8 @@ void routine_midrange_5F_analyze_3F__3F_ (const GGS_midrange_5F_model constinArg
   {
   routine_buildConfig_3F__3F__26__21_ (var_piccoloDeviceModel_1248.readProperty_mConfigRegisterMap (), constinArgument_inPiccoloModel.readProperty_mConfigDefinitionList (), var_listFileContents_1118, var_actualConfigurationMap_2049, inCompiler  COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 37)) ;
   }
-  GGS_constantMap var_constantMap_2149 = GGS_constantMap::init (inCompiler COMMA_HERE) ;
-  GGS_stringset var_usedRegisters_2184 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_constantMap var_constantMap_2149 = GGS_constantMap::init (HERE) ;
+  GGS_stringset var_usedRegisters_2184 = GGS_stringset::init (HERE) ;
   GGS_registerTable var_registerTable_2225 = var_piccoloDeviceModel_1248.readProperty_mRegisterTable () ;
   GGS_lstring var_romSizeString_2311 = GGS_lstring::init_21__21_ (GGS_string ("ROM_SIZE"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 48)), inCompiler COMMA_HERE) ;
   {
@@ -4279,7 +3731,7 @@ void routine_midrange_5F_analyze_3F__3F_ (const GGS_midrange_5F_model constinArg
   routine_build_5F_midrange_5F_assembly_5F_instruction_5F_list_3F__3F__3F__3F__3F__3F__3F__21__26__26_ (var_piccoloDeviceModel_1248.readProperty_mRomSize ().readProperty_u_33__32_ ().add_operation (GGS_u_33__32_ (uint32_t (2047U)), inCompiler COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 74)).divide_operation (GGS_u_33__32_ (uint32_t (2048U)), inCompiler COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 74)), var_piccoloDeviceModel_1248.readProperty_mBankCount ().readProperty_u_33__32_ (), var_constantMap_2149, var_piccoloDeviceModel_1248.readProperty_mSharedBankName (), var_registerTable_2225, constinArgument_inPiccoloModel, var_hasInterrupt_1646, var_generatedInstructionList_3611, var_listFileContents_1118, var_usedRegisters_2184, inCompiler  COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 73)) ;
   }
   GGS_stringset var_usedRoutineSet_3762 = function_midrange_5F_computeUsedRoutines (constinArgument_inPiccoloModel.readProperty_mInterruptDefinitionList (), constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList (), inCompiler COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 86)) ;
-  GGS_midrange_5F_declaredRoutineMap var_declaredRoutineMap_3907 = GGS_midrange_5F_declaredRoutineMap::init (inCompiler COMMA_HERE) ;
+  GGS_midrange_5F_declaredRoutineMap var_declaredRoutineMap_3907 = GGS_midrange_5F_declaredRoutineMap::init (HERE) ;
   UpEnumerator__5B_midrange_5F_routineDefinition_5D_ enumerator_3986 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
   while (enumerator_3986.hasCurrentObject ()) {
     {
@@ -4287,7 +3739,7 @@ void routine_midrange_5F_analyze_3F__3F_ (const GGS_midrange_5F_model constinArg
     }
     enumerator_3986.gotoNextObject () ;
   }
-  GGS_stringset var_unusedRoutineDeclarationUnicity_4131 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_unusedRoutineDeclarationUnicity_4131 = GGS_stringset::init (HERE) ;
   UpEnumerator__5B_lstring_5D_ enumerator_4204 (constinArgument_inPiccoloModel.readProperty_mUnusedRoutineList ()) ;
   while (enumerator_4204.hasCurrentObject ()) {
     GalgasBool test_8 = GalgasBool::boolTrue ;
@@ -4333,7 +3785,7 @@ void routine_midrange_5F_analyze_3F__3F_ (const GGS_midrange_5F_model constinArg
     }
     enumerator_4683.gotoNextObject () ;
   }
-  GGS_stringset var_unusedByteDeclarationUnicity_5004 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_unusedByteDeclarationUnicity_5004 = GGS_stringset::init (HERE) ;
   UpEnumerator__5B_lstring_5D_ enumerator_5074 (constinArgument_inPiccoloModel.readProperty_mUnusedRegisterList ()) ;
   while (enumerator_5074.hasCurrentObject ()) {
     GalgasBool test_16 = GalgasBool::boolTrue ;
@@ -4403,7 +3855,7 @@ void routine_midrange_5F_analyze_3F__3F_ (const GGS_midrange_5F_model constinArg
     if (GalgasBool::boolTrue == test_26) {
       GGS_u_33__32_ var_usedROMsize_6583 ;
       {
-      routine_build_5F_midrange_5F_ipic_5F_binary_5F_code_3F__3F__3F__3F__3F__3F__26__21_ (var_registerTable_2225, GGS_constantMap::init (inCompiler COMMA_HERE), var_piccoloDeviceModel_1248.readProperty_mBankCount ().readProperty_u_33__32_ (), var_generatedInstructionList_3611, var_piccoloDeviceModel_1248.readProperty_mRomSize ().readProperty_u_33__32_ (), var_actualConfigurationMap_2049, var_listFileContents_1118, var_usedROMsize_6583, inCompiler  COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 140)) ;
+      routine_build_5F_midrange_5F_ipic_5F_binary_5F_code_3F__3F__3F__3F__3F__3F__26__21_ (var_registerTable_2225, GGS_constantMap::init (HERE), var_piccoloDeviceModel_1248.readProperty_mBankCount ().readProperty_u_33__32_ (), var_generatedInstructionList_3611, var_piccoloDeviceModel_1248.readProperty_mRomSize ().readProperty_u_33__32_ (), var_actualConfigurationMap_2049, var_listFileContents_1118, var_usedROMsize_6583, inCompiler  COMMA_SOURCE_FILE ("midrange_semantics.galgas4", 140)) ;
       }
       GGS_string var_contents_6617 ;
       {
@@ -5184,24 +4636,16 @@ void cPtr_midrange_5F_intermediate_5F_instruction_5F_MNOP::method_buildAssemblyC
     }
   }
   GGS_u_33__32_ var_idx_6677 = GGS_u_33__32_ (uint32_t (0U)) ;
-  const GGS_midrange_5F_intermediate_5F_instruction_5F_MNOP temp_4 = this ;
-  if (temp_4.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ().isValid ()) {
-    uint32_t variant_6687 = temp_4.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ().u32 () ;
-    bool loop_6687 = true ;
-    while (loop_6687) {
+  bool loop_6687 = true ;
+  while (loop_6687) {
+    GalgasBool test_4 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_4) {
       const GGS_midrange_5F_intermediate_5F_instruction_5F_MNOP temp_5 = this ;
-      loop_6687 = GGS_bool (ComparisonKind::lowerThan, var_idx_6677.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).isValid () ;
+      test_4 = GGS_bool (ComparisonKind::lowerThan, var_idx_6677.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).boolEnum () ;
+      loop_6687 = test_4 == GalgasBool::boolTrue ;
       if (loop_6687) {
-        loop_6687 = GGS_bool (ComparisonKind::lowerThan, var_idx_6677.objectCompare (temp_5.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ ())).boolValue () ;
-      }
-      if (loop_6687 && (0 == variant_6687)) {
-        loop_6687 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 230)) ;
-      }
-      if (loop_6687) {
-        variant_6687 -= 1 ;
-        ioArgument_ioString.plusAssignOperation(GGS_string ("  NOP\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 233)) ;
-        var_idx_6677.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 234)) ;
+        ioArgument_ioString.plusAssignOperation(GGS_string ("  NOP\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 232)) ;
+        var_idx_6677.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 233)) ;
       }
     }
   }
@@ -5221,55 +4665,55 @@ void routine_midrange_5F_build_5F_assembly_5F_code_3F__3F__3F__3F__3F__21_ (cons
                                                                             COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outAssemblyCode.drop () ; // Release 'out' argument
   outArgument_outAssemblyCode = GGS_string ("  errorlevel -302 ; No Warning on registers not in bank 0\n") ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  errorlevel -306 ; No Warning on crossing page boundary\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 248)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  PROCESSOR ").add_operation (constinArgument_inProcessorName, inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 249)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 249)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 249)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Code\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 251)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  ORG 0\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 252)) ;
-  GGS_u_33__32_ var_bccLabelIndex_7487 = GGS_u_33__32_ (uint32_t (0U)) ;
-  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_7516 (constinArgument_inInstructionList) ;
-  while (enumerator_7516.hasCurrentObject ()) {
-    callExtensionMethod_buildAssemblyCode ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_7516.current (HERE).ptr (), outArgument_outAssemblyCode, var_bccLabelIndex_7487, inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 255)) ;
-    enumerator_7516.gotoNextObject () ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  errorlevel -306 ; No Warning on crossing page boundary\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 247)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  PROCESSOR ").add_operation (constinArgument_inProcessorName, inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 248)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 248)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 248)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Code\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 250)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  ORG 0\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 251)) ;
+  GGS_u_33__32_ var_bccLabelIndex_7456 = GGS_u_33__32_ (uint32_t (0U)) ;
+  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_7485 (constinArgument_inInstructionList) ;
+  while (enumerator_7485.hasCurrentObject ()) {
+    callExtensionMethod_buildAssemblyCode ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_7485.current (HERE).ptr (), outArgument_outAssemblyCode, var_bccLabelIndex_7456, inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 254)) ;
+    enumerator_7485.gotoNextObject () ;
   }
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 257)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Prefefined registers\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 259)) ;
-  UpEnumerator_registerTable enumerator_7717 (constinArgument_inPredefinedRegisters) ;
-  while (enumerator_7717.hasCurrentObject ()) {
-    GGS_u_33__32_ var_firstRegister_7755 = enumerator_7717.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 261)) ;
-    outArgument_outAssemblyCode.plusAssignOperation(enumerator_7717.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 262)).add_operation (var_firstRegister_7755.getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 262)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 262)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 262)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 262)) ;
-    enumerator_7717.gotoNextObject () ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 256)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Prefefined registers\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 258)) ;
+  UpEnumerator_registerTable enumerator_7686 (constinArgument_inPredefinedRegisters) ;
+  while (enumerator_7686.hasCurrentObject ()) {
+    GGS_u_33__32_ var_firstRegister_7724 = enumerator_7686.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 260)) ;
+    outArgument_outAssemblyCode.plusAssignOperation(enumerator_7686.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 261)).add_operation (var_firstRegister_7724.getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 261)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 261)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 261)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 261)) ;
+    enumerator_7686.gotoNextObject () ;
   }
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 264)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- User defined registers (in RAM)\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 266)) ;
-  UpEnumerator_registerTable enumerator_8021 (constinArgument_inAllRegisters) ;
-  while (enumerator_8021.hasCurrentObject ()) {
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 263)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- User defined registers (in RAM)\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 265)) ;
+  UpEnumerator_registerTable enumerator_7990 (constinArgument_inAllRegisters) ;
+  while (enumerator_7990.hasCurrentObject ()) {
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = constinArgument_inPredefinedRegisters.getter_contains (enumerator_8021.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 268)).operator_not (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 268)).boolEnum () ;
+      test_0 = constinArgument_inPredefinedRegisters.getter_contains (enumerator_7990.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 267)).operator_not (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 267)).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        GGS_u_33__32_ var_firstRegister_8117 = enumerator_8021.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 269)) ;
-        outArgument_outAssemblyCode.plusAssignOperation(enumerator_8021.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 270)).add_operation (var_firstRegister_8117.getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 270)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 270)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 270)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 270)) ;
+        GGS_u_33__32_ var_firstRegister_8086 = enumerator_7990.current (HERE).readProperty_mRegisterAddressList ().getter_first (inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 268)) ;
+        outArgument_outAssemblyCode.plusAssignOperation(enumerator_7990.current (HERE).readProperty_lkey ().readProperty_string ().add_operation (GGS_string (" EQU "), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 269)).add_operation (var_firstRegister_8086.getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 269)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 269)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 269)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 269)) ;
       }
     }
-    enumerator_8021.gotoNextObject () ;
+    enumerator_7990.gotoNextObject () ;
   }
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 273)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Piccolo defined symbol\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 275)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("W EQU 1\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 276)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 272)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Piccolo defined symbol\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 274)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("W EQU 1\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 275)) ;
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::greaterThan, constinArgument_inActualConfigurationMap.getter_count (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 278)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_1 = GGS_bool (ComparisonKind::greaterThan, constinArgument_inActualConfigurationMap.getter_count (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 277)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
-      outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Configuration\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 279)) ;
-      UpEnumerator_actualConfigurationMap enumerator_8561 (constinArgument_inActualConfigurationMap) ;
-      while (enumerator_8561.hasCurrentObject ()) {
-        outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  __config ").add_operation (enumerator_8561.current (HERE).readProperty_mRegisterAddress ().getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)).add_operation (enumerator_8561.current (HERE).readProperty_mRegisterValue ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)).getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 281)) ;
-        enumerator_8561.gotoNextObject () ;
+      outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";--- Configuration\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 278)) ;
+      UpEnumerator_actualConfigurationMap enumerator_8530 (constinArgument_inActualConfigurationMap) ;
+      while (enumerator_8530.hasCurrentObject ()) {
+        outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  __config ").add_operation (enumerator_8530.current (HERE).readProperty_mRegisterAddress ().getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)).add_operation (GGS_string (", "), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)).add_operation (enumerator_8530.current (HERE).readProperty_mRegisterValue ().operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)).getter_hexString (SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 280)) ;
+        enumerator_8530.gotoNextObject () ;
       }
     }
   }
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";---\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 285)) ;
-  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  END\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 286)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string (";---\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 284)) ;
+  outArgument_outAssemblyCode.plusAssignOperation(GGS_string ("  END\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_ipic_build_assembly_code.galgas4", 285)) ;
 }
 
 
@@ -5440,7 +4884,7 @@ GGS_bool cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation::gette
                                                                                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ; // Returned variable
   const GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation temp_0 = this ;
-  result = GGS_bool (ComparisonKind::notEqual, temp_0.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_RETLW (SOURCE_FILE ("midrange_optimizations.galgas4", 133)))) ;
+  result = GGS_bool (ComparisonKind::notEqual, temp_0.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("midrange_optimizations.galgas4", 133)))) ;
 //---
   return result ;
 }
@@ -5474,33 +4918,26 @@ void routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (const GGS_u_33
   GGS_u_33__32_ var_currentAddress_6590 = constinArgument_inLineIndex ;
   outArgument_outFirstInstruction = GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE) ;
   GGS_bool var_found_6756 = GGS_bool (false) ;
-  if (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 167)).isValid ()) {
-    uint32_t variant_6772 = constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 167)).u32 () ;
-    bool loop_6772 = true ;
-    while (loop_6772) {
-      loop_6772 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_6590.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 168)))).operator_and (var_found_6756.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 168)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 168)).isValid () ;
+  bool loop_6772 = true ;
+  while (loop_6772) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_6590.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 167)))).operator_and (var_found_6756.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 167)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 167)).boolEnum () ;
+      loop_6772 = test_0 == GalgasBool::boolTrue ;
       if (loop_6772) {
-        loop_6772 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_6590.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 168)))).operator_and (var_found_6756.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 168)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 168)).boolValue () ;
-      }
-      if (loop_6772 && (0 == variant_6772)) {
-        loop_6772 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_optimizations.galgas4", 167)) ;
-      }
-      if (loop_6772) {
-        variant_6772 -= 1 ;
-        GalgasBool test_0 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_0) {
-          GGS_midrange_5F_intermediate_5F_actualInstruction var_instr_6900 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_actualInstruction *> (constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_6590, inCompiler COMMA_HERE).ptr ())) ;
-          if (nullptr == var_instr_6900.ptr ()) {
-            test_0 = GalgasBool::boolFalse ;
+        GalgasBool test_1 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_1) {
+          GGS_midrange_5F_intermediate_5F_actualInstruction var_instr_6863 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_actualInstruction *> (constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_6590, inCompiler COMMA_HERE).ptr ())) ;
+          if (nullptr == var_instr_6863.ptr ()) {
+            test_1 = GalgasBool::boolFalse ;
           }
-          if (GalgasBool::boolTrue == test_0) {
-            outArgument_outFirstInstruction = var_instr_6900 ;
+          if (GalgasBool::boolTrue == test_1) {
+            outArgument_outFirstInstruction = var_instr_6863 ;
             var_found_6756 = GGS_bool (true) ;
           }
         }
-        if (GalgasBool::boolFalse == test_0) {
-          var_currentAddress_6590.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 174)) ;
+        if (GalgasBool::boolFalse == test_1) {
+          var_currentAddress_6590.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 173)) ;
         }
       }
     }
@@ -5520,63 +4957,56 @@ void routine_findMidRangeFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (con
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFirstInstruction.drop () ; // Release 'out' argument
   outArgument_outReachedLabelSet.drop () ; // Release 'out' argument
-  outArgument_outReachedLabelSet = GGS_stringset::class_func_emptySet (SOURCE_FILE ("midrange_optimizations.galgas4", 186)) ;
-  GGS_u_33__32_ var_currentAddress_7503 = constinArgument_inLineIndex ;
+  outArgument_outReachedLabelSet = GGS_stringset::init (HERE) ;
+  GGS_u_33__32_ var_currentAddress_7460 = constinArgument_inLineIndex ;
   outArgument_outFirstInstruction = GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE) ;
-  GGS_bool var_found_7669 = GGS_bool (false) ;
-  if (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 192)).isValid ()) {
-    uint32_t variant_7685 = constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 192)).u32 () ;
-    bool loop_7685 = true ;
-    while (loop_7685) {
-      loop_7685 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_7503.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 193)))).operator_and (var_found_7669.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 193)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 193)).isValid () ;
-      if (loop_7685) {
-        loop_7685 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_7503.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 193)))).operator_and (var_found_7669.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 193)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 193)).boolValue () ;
-      }
-      if (loop_7685 && (0 == variant_7685)) {
-        loop_7685 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_optimizations.galgas4", 192)) ;
-      }
-      if (loop_7685) {
-        variant_7685 -= 1 ;
-        GGS_midrange_5F_intermediate_5F_instruction var_instruction_7810 = constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_7503, inCompiler COMMA_HERE) ;
-        GalgasBool test_0 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_0) {
-          GGS_midrange_5F_intermediate_5F_actualInstruction var_instr_7879 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_actualInstruction *> (var_instruction_7810.ptr ())) ;
-          if (nullptr == var_instr_7879.ptr ()) {
-            test_0 = GalgasBool::boolFalse ;
+  GGS_bool var_found_7626 = GGS_bool (false) ;
+  bool loop_7642 = true ;
+  while (loop_7642) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_7460.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 191)))).operator_and (var_found_7626.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 191)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 191)).boolEnum () ;
+      loop_7642 = test_0 == GalgasBool::boolTrue ;
+      if (loop_7642) {
+        GGS_midrange_5F_intermediate_5F_instruction var_instruction_7728 = constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_7460, inCompiler COMMA_HERE) ;
+        GalgasBool test_1 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_1) {
+          GGS_midrange_5F_intermediate_5F_actualInstruction var_instr_7797 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_actualInstruction *> (var_instruction_7728.ptr ())) ;
+          if (nullptr == var_instr_7797.ptr ()) {
+            test_1 = GalgasBool::boolFalse ;
           }
-          if (GalgasBool::boolTrue == test_0) {
-            outArgument_outFirstInstruction = var_instr_7879 ;
-            var_found_7669 = GGS_bool (true) ;
+          if (GalgasBool::boolTrue == test_1) {
+            outArgument_outFirstInstruction = var_instr_7797 ;
+            var_found_7626 = GGS_bool (true) ;
           }
         }
-        if (GalgasBool::boolFalse == test_0) {
-          GalgasBool test_1 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_1) {
-            GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG var_instr_8015 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_pseudo_5F_ORG *> (var_instruction_7810.ptr ())) ;
-            if (nullptr == var_instr_8015.ptr ()) {
-              test_1 = GalgasBool::boolFalse ;
+        if (GalgasBool::boolFalse == test_1) {
+          GalgasBool test_2 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_2) {
+            GGS_midrange_5F_intermediate_5F_pseudo_5F_ORG var_instr_7934 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_pseudo_5F_ORG *> (var_instruction_7728.ptr ())) ;
+            if (nullptr == var_instr_7934.ptr ()) {
+              test_2 = GalgasBool::boolFalse ;
             }
-            if (GalgasBool::boolTrue == test_1) {
-              outArgument_outFirstInstruction = var_instr_8015 ;
-              var_found_7669 = GGS_bool (true) ;
+            if (GalgasBool::boolTrue == test_2) {
+              outArgument_outFirstInstruction = var_instr_7934 ;
+              var_found_7626 = GGS_bool (true) ;
             }
           }
-          if (GalgasBool::boolFalse == test_1) {
-            GalgasBool test_2 = GalgasBool::boolTrue ;
-            if (GalgasBool::boolTrue == test_2) {
-              GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL var_instr_8144 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_pseudo_5F_LABEL *> (var_instruction_7810.ptr ())) ;
-              if (nullptr == var_instr_8144.ptr ()) {
-                test_2 = GalgasBool::boolFalse ;
+          if (GalgasBool::boolFalse == test_2) {
+            GalgasBool test_3 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_3) {
+              GGS_midrange_5F_intermediate_5F_pseudo_5F_LABEL var_instr_8064 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_pseudo_5F_LABEL *> (var_instruction_7728.ptr ())) ;
+              if (nullptr == var_instr_8064.ptr ()) {
+                test_3 = GalgasBool::boolFalse ;
               }
-              if (GalgasBool::boolTrue == test_2) {
-                outArgument_outFirstInstruction = var_instr_8144 ;
-                outArgument_outReachedLabelSet.plusPlusAssignOperation (var_instr_8144.readProperty_mLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 204)) ;
-                var_currentAddress_7503.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 205)) ;
+              if (GalgasBool::boolTrue == test_3) {
+                outArgument_outFirstInstruction = var_instr_8064 ;
+                outArgument_outReachedLabelSet.plusPlusAssignOperation (var_instr_8064.readProperty_mLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 201)) ;
+                var_currentAddress_7460.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 202)) ;
               }
             }
-            if (GalgasBool::boolFalse == test_2) {
-              var_currentAddress_7503.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 207)) ;
+            if (GalgasBool::boolFalse == test_3) {
+              var_currentAddress_7460.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 204)) ;
             }
           }
         }
@@ -5594,192 +5024,178 @@ void routine_perform_5F_midrange_5F_optimizations_26__26_ (GGS__5B_midrange_5F_i
                                                            GGS_string & ioArgument_ioListFileContents,
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 474)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 474)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 474)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("CODE OPTIMIZATION").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 475)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 475)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 475)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 475)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 476)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 476)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 476)) ;
-  GGS_symbolTableForOptimizations var_symbolTable_21193 = GGS_symbolTableForOptimizations::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_21249 (ioArgument_ioGeneratedInstructionList) ;
-  GGS_u_33__32_ index_21240 (uint32_t (0)) ;
-  while (enumerator_21249.hasCurrentObject ()) {
-    callExtensionMethod_defineLabel ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_21249.current (HERE).ptr (), var_symbolTable_21193, index_21240, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 480)) ;
-    enumerator_21249.gotoNextObject () ;
-    index_21240.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 479)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 471)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 471)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 471)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("CODE OPTIMIZATION").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 472)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 472)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 472)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 472)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 473)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 473)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 473)) ;
+  GGS_symbolTableForOptimizations var_symbolTable_21117 = GGS_symbolTableForOptimizations::init (HERE) ;
+  UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_21173 (ioArgument_ioGeneratedInstructionList) ;
+  GGS_u_33__32_ index_21164 (uint32_t (0)) ;
+  while (enumerator_21173.hasCurrentObject ()) {
+    callExtensionMethod_defineLabel ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_21173.current (HERE).ptr (), var_symbolTable_21117, index_21164, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 477)) ;
+    enumerator_21173.gotoNextObject () ;
+    index_21164.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 476)) ;
   }
-  GGS_bool var_optimizationsDone_21412 = GGS_bool (true) ;
-  GGS_u_33__32_ var_iteration_21448 = GGS_u_33__32_ (uint32_t (0U)) ;
-  if (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 485)).isValid ()) {
-    uint32_t variant_21464 = ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 485)).u32 () ;
-    bool loop_21464 = true ;
-    while (loop_21464) {
-      loop_21464 = var_optimizationsDone_21412.isValid () ;
-      if (loop_21464) {
-        loop_21464 = var_optimizationsDone_21412.boolValue () ;
-      }
-      if (loop_21464 && (0 == variant_21464)) {
-        loop_21464 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_optimizations.galgas4", 485)) ;
-      }
-      if (loop_21464) {
-        variant_21464 -= 1 ;
-        var_optimizationsDone_21412 = GGS_bool (false) ;
-        var_iteration_21448.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 489)) ;
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Pass ").add_operation (var_iteration_21448.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 490)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 490)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 490)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 490)) ;
-        GGS_bigint var_idx_21679 = GGS_bigint ("0", inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 492)) ;
-        if (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 493)).isValid ()) {
-          uint32_t variant_21691 = ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 493)).u32 () ;
-          bool loop_21691 = true ;
-          while (loop_21691) {
-            loop_21691 = GGS_bool (ComparisonKind::lowerThan, var_idx_21679.objectCompare (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 493)).getter_bigint (SOURCE_FILE ("midrange_optimizations.galgas4", 493)))).isValid () ;
-            if (loop_21691) {
-              loop_21691 = GGS_bool (ComparisonKind::lowerThan, var_idx_21679.objectCompare (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 493)).getter_bigint (SOURCE_FILE ("midrange_optimizations.galgas4", 493)))).boolValue () ;
-            }
-            if (loop_21691 && (0 == variant_21691)) {
-              loop_21691 = false ;
-              inCompiler->loopRunTimeVariantError (SOURCE_FILE ("midrange_optimizations.galgas4", 493)) ;
-            }
-            if (loop_21691) {
-              variant_21691 -= 1 ;
-              GGS_midrange_5F_intermediate_5F_instruction var_instruction_21841 = ioArgument_ioGeneratedInstructionList.readSubscript__3F_ (var_idx_21679.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 495)), inCompiler COMMA_HERE) ;
-              GalgasBool test_0 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_0) {
-                GGS_midrange_5F_intermediate_5F_GOTO var_ipic_5F_GOTO_21901 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_GOTO *> (var_instruction_21841.ptr ())) ;
-                if (nullptr == var_ipic_5F_GOTO_21901.ptr ()) {
-                  test_0 = GalgasBool::boolFalse ;
+  GGS_bool var_optimizationsDone_21336 = GGS_bool (true) ;
+  GGS_u_33__32_ var_iteration_21372 = GGS_u_33__32_ (uint32_t (0U)) ;
+  bool loop_21388 = true ;
+  while (loop_21388) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = var_optimizationsDone_21336.boolEnum () ;
+      loop_21388 = test_0 == GalgasBool::boolTrue ;
+      if (loop_21388) {
+        var_optimizationsDone_21336 = GGS_bool (false) ;
+        var_iteration_21372.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 484)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Pass ").add_operation (var_iteration_21372.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 485)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 485)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 485)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 485)) ;
+        GGS_bigint var_idx_21564 = GGS_bigint::bigintFromU64 (0UL) ;
+        bool loop_21576 = true ;
+        while (loop_21576) {
+          GalgasBool test_1 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_1) {
+            test_1 = GGS_bool (ComparisonKind::lowerThan, var_idx_21564.objectCompare (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("midrange_optimizations.galgas4", 488)).getter_bigint (SOURCE_FILE ("midrange_optimizations.galgas4", 488)))).boolEnum () ;
+            loop_21576 = test_1 == GalgasBool::boolTrue ;
+            if (loop_21576) {
+              GGS_midrange_5F_intermediate_5F_instruction var_instruction_21639 = ioArgument_ioGeneratedInstructionList.readSubscript__3F_ (var_idx_21564.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 489)), inCompiler COMMA_HERE) ;
+              GalgasBool test_2 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_2) {
+                GGS_midrange_5F_intermediate_5F_GOTO var_ipic_5F_GOTO_21699 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_GOTO *> (var_instruction_21639.ptr ())) ;
+                if (nullptr == var_ipic_5F_GOTO_21699.ptr ()) {
+                  test_2 = GalgasBool::boolFalse ;
                 }
-                if (GalgasBool::boolTrue == test_0) {
-                  callExtensionMethod_optimizeGOTO ((cPtr_midrange_5F_intermediate_5F_GOTO *) var_ipic_5F_GOTO_21901.ptr (), var_symbolTable_21193, var_idx_21679.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 498)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21412, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 498)) ;
+                if (GalgasBool::boolTrue == test_2) {
+                  callExtensionMethod_optimizeGOTO ((cPtr_midrange_5F_intermediate_5F_GOTO *) var_ipic_5F_GOTO_21699.ptr (), var_symbolTable_21117, var_idx_21564.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 491)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21336, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 491)) ;
                 }
               }
-              if (GalgasBool::boolFalse == test_0) {
-                GalgasBool test_1 = GalgasBool::boolTrue ;
-                if (GalgasBool::boolTrue == test_1) {
-                  GGS_midrange_5F_intermediate_5F_JUMP var_ipic_5F_JUMP_22156 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_JUMP *> (var_instruction_21841.ptr ())) ;
-                  if (nullptr == var_ipic_5F_JUMP_22156.ptr ()) {
-                    test_1 = GalgasBool::boolFalse ;
+              if (GalgasBool::boolFalse == test_2) {
+                GalgasBool test_3 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_3) {
+                  GGS_midrange_5F_intermediate_5F_JUMP var_ipic_5F_JUMP_21899 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_JUMP *> (var_instruction_21639.ptr ())) ;
+                  if (nullptr == var_ipic_5F_JUMP_21899.ptr ()) {
+                    test_3 = GalgasBool::boolFalse ;
                   }
-                  if (GalgasBool::boolTrue == test_1) {
-                    callExtensionMethod_optimizeJUMP ((cPtr_midrange_5F_intermediate_5F_JUMP *) var_ipic_5F_JUMP_22156.ptr (), var_symbolTable_21193, var_idx_21679.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 501)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21412, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 501)) ;
+                  if (GalgasBool::boolTrue == test_3) {
+                    callExtensionMethod_optimizeJUMP ((cPtr_midrange_5F_intermediate_5F_JUMP *) var_ipic_5F_JUMP_21899.ptr (), var_symbolTable_21117, var_idx_21564.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 493)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21336, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 493)) ;
                   }
                 }
-                if (GalgasBool::boolFalse == test_1) {
-                  GalgasBool test_2 = GalgasBool::boolTrue ;
-                  if (GalgasBool::boolTrue == test_2) {
-                    GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation var_ipic_5F_literal_22579 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation *> (var_instruction_21841.ptr ())) ;
-                    if (nullptr == var_ipic_5F_literal_22579.ptr ()) {
-                      test_2 = GalgasBool::boolFalse ;
+                if (GalgasBool::boolFalse == test_3) {
+                  GalgasBool test_4 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_4) {
+                    GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation var_ipic_5F_literal_22099 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation *> (var_instruction_21639.ptr ())) ;
+                    if (nullptr == var_ipic_5F_literal_22099.ptr ()) {
+                      test_4 = GalgasBool::boolFalse ;
                     }
-                    if (GalgasBool::boolTrue == test_2) {
-                      callExtensionMethod_optimizeMOVLW ((cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation *) var_ipic_5F_literal_22579.ptr (), var_idx_21679.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 506)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21412, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 506)) ;
+                    if (GalgasBool::boolTrue == test_4) {
+                      callExtensionMethod_optimizeMOVLW ((cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation *) var_ipic_5F_literal_22099.ptr (), var_idx_21564.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 495)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21336, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 495)) ;
                     }
                   }
-                  if (GalgasBool::boolFalse == test_2) {
-                    GalgasBool test_3 = GalgasBool::boolTrue ;
-                    if (GalgasBool::boolTrue == test_3) {
-                      GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition var_ipic_5F_decInc_22879 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition *> (var_instruction_21841.ptr ())) ;
-                      if (nullptr == var_ipic_5F_decInc_22879.ptr ()) {
-                        test_3 = GalgasBool::boolFalse ;
+                  if (GalgasBool::boolFalse == test_4) {
+                    GalgasBool test_5 = GalgasBool::boolTrue ;
+                    if (GalgasBool::boolTrue == test_5) {
+                      GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition var_ipic_5F_decInc_22317 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition *> (var_instruction_21639.ptr ())) ;
+                      if (nullptr == var_ipic_5F_decInc_22317.ptr ()) {
+                        test_5 = GalgasBool::boolFalse ;
                       }
-                      if (GalgasBool::boolTrue == test_3) {
-                        callExtensionMethod_optimizeTestDecInc ((cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition *) var_ipic_5F_decInc_22879.ptr (), var_symbolTable_21193, var_idx_21679.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 509)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21412, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 509)) ;
+                      if (GalgasBool::boolTrue == test_5) {
+                        callExtensionMethod_optimizeTestDecInc ((cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition *) var_ipic_5F_decInc_22317.ptr (), var_symbolTable_21117, var_idx_21564.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 497)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21336, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 497)) ;
                       }
                     }
-                    if (GalgasBool::boolFalse == test_3) {
-                      GalgasBool test_4 = GalgasBool::boolTrue ;
-                      if (GalgasBool::boolTrue == test_4) {
-                        GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip var_ipic_5F_bitTestSkip_23188 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip *> (var_instruction_21841.ptr ())) ;
-                        if (nullptr == var_ipic_5F_bitTestSkip_23188.ptr ()) {
-                          test_4 = GalgasBool::boolFalse ;
+                    if (GalgasBool::boolFalse == test_5) {
+                      GalgasBool test_6 = GalgasBool::boolTrue ;
+                      if (GalgasBool::boolTrue == test_6) {
+                        GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip var_ipic_5F_bitTestSkip_22548 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip *> (var_instruction_21639.ptr ())) ;
+                        if (nullptr == var_ipic_5F_bitTestSkip_22548.ptr ()) {
+                          test_6 = GalgasBool::boolFalse ;
                         }
-                        if (GalgasBool::boolTrue == test_4) {
-                          callExtensionMethod_optimizeBitTestSkip ((cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip *) var_ipic_5F_bitTestSkip_23188.ptr (), var_idx_21679.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 512)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21412, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 512)) ;
+                        if (GalgasBool::boolTrue == test_6) {
+                          callExtensionMethod_optimizeBitTestSkip ((cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip *) var_ipic_5F_bitTestSkip_22548.ptr (), var_idx_21564.getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 499)), ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21336, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 499)) ;
                         }
                       }
                     }
                   }
                 }
               }
-              var_idx_21679 = var_idx_21679.add_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 515)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 515)) ;
+              var_idx_21564 = var_idx_21564.add_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 501)) ;
             }
           }
         }
-        GGS_stringset var_referencedLabels_23576 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_23621 (ioArgument_ioGeneratedInstructionList) ;
-        while (enumerator_23621.hasCurrentObject ()) {
-          callExtensionMethod_enterReferencedLabel ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23621.current (HERE).ptr (), var_referencedLabels_23576, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 520)) ;
-          enumerator_23621.gotoNextObject () ;
+        GGS_stringset var_referencedLabels_22842 = GGS_stringset::init (HERE) ;
+        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_22887 (ioArgument_ioGeneratedInstructionList) ;
+        while (enumerator_22887.hasCurrentObject ()) {
+          callExtensionMethod_enterReferencedLabel ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_22887.current (HERE).ptr (), var_referencedLabels_22842, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 506)) ;
+          enumerator_22887.gotoNextObject () ;
         }
-        UpEnumerator_symbolTableForOptimizations enumerator_23722 (var_symbolTable_21193) ;
-        while (enumerator_23722.hasCurrentObject ()) {
-          GalgasBool test_5 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_5) {
-            test_5 = var_referencedLabels_23576.getter_contains (enumerator_23722.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 523)).operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 523)).boolEnum () ;
-            if (GalgasBool::boolTrue == test_5) {
-              GGS_u_33__32_ var_definitionLine_23846 ;
-              GGS_bool joker_23862 ; // Joker input parameter
-              var_symbolTable_21193.method_searchKey (enumerator_23722.current (HERE).readProperty_lkey (), var_definitionLine_23846, joker_23862, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 524)) ;
-              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (var_definitionLine_23846.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 525)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 525)).add_operation (GGS_string (": unreferenced label '"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 525)).add_operation (enumerator_23722.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 525)).add_operation (GGS_string ("' is deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 525)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 525)) ;
-              ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (var_definitionLine_23846, GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-              {
-              GGS_u_33__32_ joker_24111 ; // Joker input parameter
-              GGS_bool joker_24115 ; // Joker input parameter
-              var_symbolTable_21193.setter_removeKey (enumerator_23722.current (HERE).readProperty_lkey (), joker_24111, joker_24115, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 527)) ;
-              }
-            }
-          }
-          enumerator_23722.gotoNextObject () ;
-        }
-        GGS_bool var_reachable_24181 = GGS_bool (true) ;
-        GGS_bool var_skippingInstruction_24212 = GGS_bool (false) ;
-        GGS_bool var_previousWasSkippingInstruction_24254 = GGS_bool (false) ;
-        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_24306 (ioArgument_ioGeneratedInstructionList) ;
-        GGS_u_33__32_ index_24297 (uint32_t (0)) ;
-        while (enumerator_24306.hasCurrentObject ()) {
-          GalgasBool test_6 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_6) {
-            test_6 = var_reachable_24181.operator_or (var_previousWasSkippingInstruction_24254 COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 535)).boolEnum () ;
-            if (GalgasBool::boolTrue == test_6) {
-              var_reachable_24181 = callExtensionGetter_nextInstructionIsReachable ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_24306.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 536)) ;
-              var_previousWasSkippingInstruction_24254 = var_skippingInstruction_24212 ;
-              var_skippingInstruction_24212 = callExtensionGetter_isSkippingInstruction ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_24306.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 538)) ;
-            }
-          }
-          if (GalgasBool::boolFalse == test_6) {
-            GGS_bool var_isLABELorORG_24597 = callExtensionGetter_isLABELorORG ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_24306.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 540)) ;
-            GalgasBool test_7 = GalgasBool::boolTrue ;
+        UpEnumerator_symbolTableForOptimizations enumerator_22988 (var_symbolTable_21117) ;
+        while (enumerator_22988.hasCurrentObject ()) {
+          GalgasBool test_7 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_7) {
+            test_7 = var_referencedLabels_22842.getter_contains (enumerator_22988.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 509)).operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 509)).boolEnum () ;
             if (GalgasBool::boolTrue == test_7) {
-              test_7 = var_isLABELorORG_24597.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 541)).operator_and (callExtensionGetter_isNULL ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_24306.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 541)).operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 541)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 541)).boolEnum () ;
-              if (GalgasBool::boolTrue == test_7) {
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (index_24297.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 542)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 542)).add_operation (GGS_string (": unreachable instruction is deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 542)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 542)) ;
-                ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (index_24297, GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+              GGS_u_33__32_ var_definitionLine_23112 ;
+              GGS_bool joker_23128 ; // Joker input parameter
+              var_symbolTable_21117.method_searchKey (enumerator_22988.current (HERE).readProperty_lkey (), var_definitionLine_23112, joker_23128, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 510)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (var_definitionLine_23112.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 511)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 511)).add_operation (GGS_string (": unreferenced label '"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 511)).add_operation (enumerator_22988.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 511)).add_operation (GGS_string ("' is deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 511)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 511)) ;
+              ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (var_definitionLine_23112, GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+              {
+              GGS_u_33__32_ joker_23377 ; // Joker input parameter
+              GGS_bool joker_23381 ; // Joker input parameter
+              var_symbolTable_21117.setter_removeKey (enumerator_22988.current (HERE).readProperty_lkey (), joker_23377, joker_23381, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 513)) ;
               }
             }
-            if (GalgasBool::boolFalse == test_7) {
-              GalgasBool test_8 = GalgasBool::boolTrue ;
-              if (GalgasBool::boolTrue == test_8) {
-                test_8 = var_isLABELorORG_24597.boolEnum () ;
-                if (GalgasBool::boolTrue == test_8) {
-                  var_reachable_24181 = GGS_bool (true) ;
-                  var_previousWasSkippingInstruction_24254 = GGS_bool (false) ;
-                  var_skippingInstruction_24212 = GGS_bool (false) ;
+          }
+          enumerator_22988.gotoNextObject () ;
+        }
+        GGS_bool var_reachable_23447 = GGS_bool (true) ;
+        GGS_bool var_skippingInstruction_23478 = GGS_bool (false) ;
+        GGS_bool var_previousWasSkippingInstruction_23520 = GGS_bool (false) ;
+        UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_23572 (ioArgument_ioGeneratedInstructionList) ;
+        GGS_u_33__32_ index_23563 (uint32_t (0)) ;
+        while (enumerator_23572.hasCurrentObject ()) {
+          GalgasBool test_8 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_8) {
+            test_8 = var_reachable_23447.operator_or (var_previousWasSkippingInstruction_23520 COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 521)).boolEnum () ;
+            if (GalgasBool::boolTrue == test_8) {
+              var_reachable_23447 = callExtensionGetter_nextInstructionIsReachable ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23572.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 522)) ;
+              var_previousWasSkippingInstruction_23520 = var_skippingInstruction_23478 ;
+              var_skippingInstruction_23478 = callExtensionGetter_isSkippingInstruction ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23572.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 524)) ;
+            }
+          }
+          if (GalgasBool::boolFalse == test_8) {
+            GGS_bool var_isLABELorORG_23863 = callExtensionGetter_isLABELorORG ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23572.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 526)) ;
+            GalgasBool test_9 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_9) {
+              test_9 = var_isLABELorORG_23863.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 527)).operator_and (callExtensionGetter_isNULL ((const cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_23572.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 527)).operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 527)) COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 527)).boolEnum () ;
+              if (GalgasBool::boolTrue == test_9) {
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (index_23563.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 528)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 528)).add_operation (GGS_string (": unreachable instruction is deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 528)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 528)) ;
+                ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (index_23563, GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+              }
+            }
+            if (GalgasBool::boolFalse == test_9) {
+              GalgasBool test_10 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_10) {
+                test_10 = var_isLABELorORG_23863.boolEnum () ;
+                if (GalgasBool::boolTrue == test_10) {
+                  var_reachable_23447 = GGS_bool (true) ;
+                  var_previousWasSkippingInstruction_23520 = GGS_bool (false) ;
+                  var_skippingInstruction_23478 = GGS_bool (false) ;
                 }
               }
             }
           }
-          enumerator_24306.gotoNextObject () ;
-          index_24297.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 534)) ;
+          enumerator_23572.gotoNextObject () ;
+          index_23563.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 520)) ;
         }
-        GalgasBool test_9 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_9) {
-          test_9 = var_optimizationsDone_21412.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 551)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_9) {
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No optimization\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 552)) ;
-            GGS_u_33__32_ var_currentAddress_25167 = GGS_u_33__32_ (uint32_t (0U)) ;
-            UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_25201 (ioArgument_ioGeneratedInstructionList) ;
-            while (enumerator_25201.hasCurrentObject ()) {
-              callExtensionMethod_setCurrentAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_25201.current (HERE).ptr (), var_currentAddress_25167, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 556)) ;
-              enumerator_25201.gotoNextObject () ;
+        GalgasBool test_11 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_11) {
+          test_11 = var_optimizationsDone_21336.operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 537)).boolEnum () ;
+          if (GalgasBool::boolTrue == test_11) {
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No optimization\n\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 538)) ;
+            GGS_u_33__32_ var_currentAddress_24433 = GGS_u_33__32_ (uint32_t (0U)) ;
+            UpEnumerator__5B_midrange_5F_intermediate_5F_instruction_5D_ enumerator_24467 (ioArgument_ioGeneratedInstructionList) ;
+            while (enumerator_24467.hasCurrentObject ()) {
+              callExtensionMethod_setCurrentAddress ((cPtr_midrange_5F_intermediate_5F_instruction *) enumerator_24467.current (HERE).ptr (), var_currentAddress_24433, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 542)) ;
+              enumerator_24467.gotoNextObject () ;
             }
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Minimum code size: ").add_operation (var_currentAddress_25167.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 558)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 558)).add_operation (GGS_string (" instructions\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 558)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 558)) ;
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Minimum code size: ").add_operation (var_currentAddress_24433.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 544)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 544)).add_operation (GGS_string (" instructions\n\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 544)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 544)) ;
           }
         }
       }
@@ -5799,11 +5215,11 @@ void routine_actualBuildConfig_3F__3F__26__21_ (const GGS_configRegisterMap cons
                                                 Compiler * inCompiler
                                                 COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outActualConfigurationMap.drop () ; // Release 'out' argument
-  outArgument_outActualConfigurationMap = GGS_actualConfigurationMap::init (inCompiler COMMA_HERE) ;
-  GGS_configFieldMap var_configFieldMap_969 = GGS_configFieldMap::init (inCompiler COMMA_HERE) ;
+  outArgument_outActualConfigurationMap = GGS_actualConfigurationMap::init (HERE) ;
+  GGS_configFieldMap var_configFieldMap_969 = GGS_configFieldMap::init (HERE) ;
   UpEnumerator_configRegisterMap enumerator_1015 (constinArgument_inConfigRegisterMap) ;
   while (enumerator_1015.hasCurrentObject ()) {
-    GGS_u_33__32_ var_defaultValue_1051 = GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)).left_shift_operation (enumerator_1015.current (HERE).readProperty_mRegisterWidth ().readProperty_u_33__32_ (), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)).subtract_operation (GGS_bigint ("1", inCompiler  COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)) ;
+    GGS_u_33__32_ var_defaultValue_1051 = GGS_bigint::bigintFromU64 (1UL).left_shift_operation (enumerator_1015.current (HERE).readProperty_mRegisterWidth ().readProperty_u_33__32_ (), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)).subtract_operation (GGS_bigint::bigintFromU64 (1UL), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 25)) ;
     {
     outArgument_outActualConfigurationMap.setter_insertKey (enumerator_1015.current (HERE).readProperty_lkey (), enumerator_1015.current (HERE).readProperty_mRegisterAddress ().readProperty_u_33__32_ (), var_defaultValue_1051, inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 26)) ;
     }
@@ -5817,7 +5233,7 @@ void routine_actualBuildConfig_3F__3F__26__21_ (const GGS_configRegisterMap cons
     }
     enumerator_1015.gotoNextObject () ;
   }
-  GGS_stringset var_actualSettingNameSet_1441 = GGS_stringset::init (inCompiler COMMA_HERE) ;
+  GGS_stringset var_actualSettingNameSet_1441 = GGS_stringset::init (HERE) ;
   UpEnumerator__5B_configDefinition_5D_ enumerator_1488 (constinArgument_inConfigDefinitionList) ;
   while (enumerator_1488.hasCurrentObject ()) {
     UpEnumerator__5B_configSetting_5D_ enumerator_1529 (enumerator_1488.current (HERE).readProperty_mSettingList ()) ;
@@ -5858,7 +5274,7 @@ void routine_actualBuildConfig_3F__3F__26__21_ (const GGS_configRegisterMap cons
           test_3 = GGS_bool (ComparisonKind::greaterThan, var_fieldSettingMap_1841.getter_count (SOURCE_FILE ("piccolo_config.galgas4", 47)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_3) {
             GGS_string var_errorMessage_2344 = GGS_string ("the '").add_operation (enumerator_1529.current (HERE).readProperty_mSettingValue ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 48)).add_operation (GGS_string ("' value is not defined for configuration setting '"), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 48)).add_operation (enumerator_1529.current (HERE).readProperty_mSettingName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 48)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 49)) ;
-            GGS__5B_string_5D_ var_replacementSuggestions_2493 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+            GGS__5B_string_5D_ var_replacementSuggestions_2493 = GGS__5B_string_5D_::init (HERE) ;
             UpEnumerator_fieldSettingMap enumerator_2544 (var_fieldSettingMap_1841) ;
             while (enumerator_2544.hasCurrentObject ()) {
               var_replacementSuggestions_2493.plusPlusAssignOperation (GGS_string ("\"").add_operation (enumerator_2544.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 52)).add_operation (GGS_string ("\""), inCompiler COMMA_SOURCE_FILE ("piccolo_config.galgas4", 52))  COMMA_SOURCE_FILE ("piccolo_config.galgas4", 52)) ;
@@ -5966,7 +5382,7 @@ void routine_buildConfig_3F__3F__26__21_ (const GGS_configRegisterMap constinArg
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    outArgument_outActualConfigurationMap = GGS_actualConfigurationMap::init (inCompiler COMMA_HERE) ;
+    outArgument_outActualConfigurationMap = GGS_actualConfigurationMap::init (HERE) ;
     ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("No configuration.\n\n"), inCompiler  COMMA_SOURCE_FILE ("piccolo_config.galgas4", 114)) ;
   }
 }
@@ -6160,7 +5576,7 @@ GGS_bool cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation::gette
                                                                                                               COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bool result ; // Returned variable
   const GGS_baseline_5F_intermediate_5F_instruction_5F_literalOperation temp_0 = this ;
-  result = GGS_bool (ComparisonKind::notEqual, temp_0.readProperty_mInstruction ().objectCompare (GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_RETLW (SOURCE_FILE ("baseline_optimizations.galgas4", 124)))) ;
+  result = GGS_bool (ComparisonKind::notEqual, temp_0.readProperty_mInstruction ().objectCompare (GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("baseline_optimizations.galgas4", 124)))) ;
 //---
   return result ;
 }
@@ -6248,33 +5664,26 @@ void routine_findBaselineFirstInstructionFromAddress_3F__3F__21_ (const GGS_u_33
   GGS_u_33__32_ var_currentAddress_7742 = constinArgument_inLineIndex ;
   outArgument_outFirstInstruction = GGS_baseline_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE) ;
   GGS_bool var_found_7908 = GGS_bool (false) ;
-  if (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 203)).isValid ()) {
-    uint32_t variant_7924 = constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 203)).u32 () ;
-    bool loop_7924 = true ;
-    while (loop_7924) {
-      loop_7924 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_7742.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 204)))).operator_and (var_found_7908.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 204)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 204)).isValid () ;
+  bool loop_7924 = true ;
+  while (loop_7924) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_7742.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 203)))).operator_and (var_found_7908.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 203)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 203)).boolEnum () ;
+      loop_7924 = test_0 == GalgasBool::boolTrue ;
       if (loop_7924) {
-        loop_7924 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_7742.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 204)))).operator_and (var_found_7908.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 204)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 204)).boolValue () ;
-      }
-      if (loop_7924 && (0 == variant_7924)) {
-        loop_7924 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_optimizations.galgas4", 203)) ;
-      }
-      if (loop_7924) {
-        variant_7924 -= 1 ;
-        GalgasBool test_0 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_0) {
-          GGS_baseline_5F_intermediate_5F_actualInstruction var_instr_8052 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_actualInstruction *> (constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_7742, inCompiler COMMA_HERE).ptr ())) ;
-          if (nullptr == var_instr_8052.ptr ()) {
-            test_0 = GalgasBool::boolFalse ;
+        GalgasBool test_1 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_1) {
+          GGS_baseline_5F_intermediate_5F_actualInstruction var_instr_8015 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_actualInstruction *> (constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_7742, inCompiler COMMA_HERE).ptr ())) ;
+          if (nullptr == var_instr_8015.ptr ()) {
+            test_1 = GalgasBool::boolFalse ;
           }
-          if (GalgasBool::boolTrue == test_0) {
-            outArgument_outFirstInstruction = var_instr_8052 ;
+          if (GalgasBool::boolTrue == test_1) {
+            outArgument_outFirstInstruction = var_instr_8015 ;
             var_found_7908 = GGS_bool (true) ;
           }
         }
-        if (GalgasBool::boolFalse == test_0) {
-          var_currentAddress_7742.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 210)) ;
+        if (GalgasBool::boolFalse == test_1) {
+          var_currentAddress_7742.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 209)) ;
         }
       }
     }
@@ -6294,63 +5703,56 @@ void routine_findBaselineFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (con
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outFirstInstruction.drop () ; // Release 'out' argument
   outArgument_outReachedLabelSet.drop () ; // Release 'out' argument
-  outArgument_outReachedLabelSet = GGS_stringset::class_func_emptySet (SOURCE_FILE ("baseline_optimizations.galgas4", 222)) ;
-  GGS_u_33__32_ var_currentAddress_8655 = constinArgument_inLineIndex ;
+  outArgument_outReachedLabelSet = GGS_stringset::init (HERE) ;
+  GGS_u_33__32_ var_currentAddress_8612 = constinArgument_inLineIndex ;
   outArgument_outFirstInstruction = GGS_baseline_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE) ;
-  GGS_bool var_found_8821 = GGS_bool (false) ;
-  if (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 228)).isValid ()) {
-    uint32_t variant_8837 = constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 228)).u32 () ;
-    bool loop_8837 = true ;
-    while (loop_8837) {
-      loop_8837 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_8655.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 229)))).operator_and (var_found_8821.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 229)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 229)).isValid () ;
-      if (loop_8837) {
-        loop_8837 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_8655.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 229)))).operator_and (var_found_8821.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 229)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 229)).boolValue () ;
-      }
-      if (loop_8837 && (0 == variant_8837)) {
-        loop_8837 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_optimizations.galgas4", 228)) ;
-      }
-      if (loop_8837) {
-        variant_8837 -= 1 ;
-        GGS_baseline_5F_intermediate_5F_instruction var_instruction_8962 = constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_8655, inCompiler COMMA_HERE) ;
-        GalgasBool test_0 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_0) {
-          GGS_baseline_5F_intermediate_5F_actualInstruction var_instr_9031 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_actualInstruction *> (var_instruction_8962.ptr ())) ;
-          if (nullptr == var_instr_9031.ptr ()) {
-            test_0 = GalgasBool::boolFalse ;
+  GGS_bool var_found_8778 = GGS_bool (false) ;
+  bool loop_8794 = true ;
+  while (loop_8794) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = GGS_bool (ComparisonKind::lowerThan, var_currentAddress_8612.objectCompare (constinArgument_inGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 227)))).operator_and (var_found_8778.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 227)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 227)).boolEnum () ;
+      loop_8794 = test_0 == GalgasBool::boolTrue ;
+      if (loop_8794) {
+        GGS_baseline_5F_intermediate_5F_instruction var_instruction_8880 = constinArgument_inGeneratedInstructionList.readSubscript__3F_ (var_currentAddress_8612, inCompiler COMMA_HERE) ;
+        GalgasBool test_1 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_1) {
+          GGS_baseline_5F_intermediate_5F_actualInstruction var_instr_8949 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_actualInstruction *> (var_instruction_8880.ptr ())) ;
+          if (nullptr == var_instr_8949.ptr ()) {
+            test_1 = GalgasBool::boolFalse ;
           }
-          if (GalgasBool::boolTrue == test_0) {
-            outArgument_outFirstInstruction = var_instr_9031 ;
-            var_found_8821 = GGS_bool (true) ;
+          if (GalgasBool::boolTrue == test_1) {
+            outArgument_outFirstInstruction = var_instr_8949 ;
+            var_found_8778 = GGS_bool (true) ;
           }
         }
-        if (GalgasBool::boolFalse == test_0) {
-          GalgasBool test_1 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_1) {
-            GGS_baseline_5F_intermediate_5F_pseudo_5F_PAGE var_instr_9306 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE *> (var_instruction_8962.ptr ())) ;
-            if (nullptr == var_instr_9306.ptr ()) {
-              test_1 = GalgasBool::boolFalse ;
+        if (GalgasBool::boolFalse == test_1) {
+          GalgasBool test_2 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_2) {
+            GGS_baseline_5F_intermediate_5F_pseudo_5F_PAGE var_instr_9086 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE *> (var_instruction_8880.ptr ())) ;
+            if (nullptr == var_instr_9086.ptr ()) {
+              test_2 = GalgasBool::boolFalse ;
             }
-            if (GalgasBool::boolTrue == test_1) {
-              outArgument_outFirstInstruction = var_instr_9306 ;
-              var_found_8821 = GGS_bool (true) ;
+            if (GalgasBool::boolTrue == test_2) {
+              outArgument_outFirstInstruction = var_instr_9086 ;
+              var_found_8778 = GGS_bool (true) ;
             }
           }
-          if (GalgasBool::boolFalse == test_1) {
-            GalgasBool test_2 = GalgasBool::boolTrue ;
-            if (GalgasBool::boolTrue == test_2) {
-              GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL var_instr_9493 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL *> (var_instruction_8962.ptr ())) ;
-              if (nullptr == var_instr_9493.ptr ()) {
-                test_2 = GalgasBool::boolFalse ;
+          if (GalgasBool::boolFalse == test_2) {
+            GalgasBool test_3 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_3) {
+              GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL var_instr_9217 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL *> (var_instruction_8880.ptr ())) ;
+              if (nullptr == var_instr_9217.ptr ()) {
+                test_3 = GalgasBool::boolFalse ;
               }
-              if (GalgasBool::boolTrue == test_2) {
-                outArgument_outFirstInstruction = var_instr_9493 ;
-                outArgument_outReachedLabelSet.plusPlusAssignOperation (var_instr_9493.readProperty_mLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 244)) ;
-                var_currentAddress_8655.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 245)) ;
+              if (GalgasBool::boolTrue == test_3) {
+                outArgument_outFirstInstruction = var_instr_9217 ;
+                outArgument_outReachedLabelSet.plusPlusAssignOperation (var_instr_9217.readProperty_mLabel ().readProperty_string ()  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 237)) ;
+                var_currentAddress_8612.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 238)) ;
               }
             }
-            if (GalgasBool::boolFalse == test_2) {
-              var_currentAddress_8655.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 247)) ;
+            if (GalgasBool::boolFalse == test_3) {
+              var_currentAddress_8612.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 240)) ;
             }
           }
         }
@@ -6368,102 +5770,95 @@ void routine_perform_5F_baseline_5F_optimizations_26__26_ (GGS__5B_baseline_5F_i
                                                            GGS_string & ioArgument_ioListFileContents,
                                                            Compiler * inCompiler
                                                            COMMA_UNUSED_LOCATION_ARGS) {
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 505)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 505)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 505)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("CODE OPTIMIZATION").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 506)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 506)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 506)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 506)) ;
-  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 507)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 507)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 507)) ;
-  GGS_baselineSymbolTableForOptimizations var_symbolTable_21001 = GGS_baselineSymbolTableForOptimizations::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_21067 (ioArgument_ioGeneratedInstructionList) ;
-  GGS_u_33__32_ index_21057 (uint32_t (0)) ;
-  while (enumerator_21067.hasCurrentObject ()) {
-    callExtensionMethod_defineLabel ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_21067.current (HERE).ptr (), var_symbolTable_21001, index_21057, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 511)) ;
-    enumerator_21067.gotoNextObject () ;
-    index_21057.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 510)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 498)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 498)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 498)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("CODE OPTIMIZATION").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 499)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 499)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 499)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 499)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 500)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 500)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 500)) ;
+  GGS_baselineSymbolTableForOptimizations var_symbolTable_20677 = GGS_baselineSymbolTableForOptimizations::init (HERE) ;
+  UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_20743 (ioArgument_ioGeneratedInstructionList) ;
+  GGS_u_33__32_ index_20733 (uint32_t (0)) ;
+  while (enumerator_20743.hasCurrentObject ()) {
+    callExtensionMethod_defineLabel ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_20743.current (HERE).ptr (), var_symbolTable_20677, index_20733, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 504)) ;
+    enumerator_20743.gotoNextObject () ;
+    index_20733.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 503)) ;
   }
-  GGS_bool var_optimizationsDone_21230 = GGS_bool (true) ;
-  GGS_u_33__32_ var_iteration_21266 = GGS_u_33__32_ (uint32_t (0U)) ;
-  if (ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 516)).isValid ()) {
-    uint32_t variant_21282 = ioArgument_ioGeneratedInstructionList.getter_count (SOURCE_FILE ("baseline_optimizations.galgas4", 516)).u32 () ;
-    bool loop_21282 = true ;
-    while (loop_21282) {
-      loop_21282 = var_optimizationsDone_21230.isValid () ;
-      if (loop_21282) {
-        loop_21282 = var_optimizationsDone_21230.boolValue () ;
-      }
-      if (loop_21282 && (0 == variant_21282)) {
-        loop_21282 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_optimizations.galgas4", 516)) ;
-      }
-      if (loop_21282) {
-        variant_21282 -= 1 ;
-        var_optimizationsDone_21230 = GGS_bool (false) ;
-        var_iteration_21266.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 520)) ;
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Pass ").add_operation (var_iteration_21266.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 521)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 521)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 521)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 521)) ;
-        UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_21513 (ioArgument_ioGeneratedInstructionList) ;
-        GGS_u_33__32_ index_21493 (uint32_t (0)) ;
-        while (enumerator_21513.hasCurrentObject ()) {
-          GalgasBool test_0 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_0) {
-            GGS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE var_inst_21562 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE *> (enumerator_21513.current (HERE).ptr ())) ;
-            if (nullptr == var_inst_21562.ptr ()) {
-              test_0 = GalgasBool::boolFalse ;
+  GGS_bool var_optimizationsDone_20906 = GGS_bool (true) ;
+  GGS_u_33__32_ var_iteration_20942 = GGS_u_33__32_ (uint32_t (0U)) ;
+  bool loop_20958 = true ;
+  while (loop_20958) {
+    GalgasBool test_0 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_0) {
+      test_0 = var_optimizationsDone_20906.boolEnum () ;
+      loop_20958 = test_0 == GalgasBool::boolTrue ;
+      if (loop_20958) {
+        var_optimizationsDone_20906 = GGS_bool (false) ;
+        var_iteration_20942.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 511)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Pass ").add_operation (var_iteration_20942.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 512)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 512)).add_operation (GGS_string (":\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 512)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 512)) ;
+        UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_21150 (ioArgument_ioGeneratedInstructionList) ;
+        GGS_u_33__32_ index_21130 (uint32_t (0)) ;
+        while (enumerator_21150.hasCurrentObject ()) {
+          GalgasBool test_1 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_1) {
+            GGS_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE var_inst_21199 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE *> (enumerator_21150.current (HERE).ptr ())) ;
+            if (nullptr == var_inst_21199.ptr ()) {
+              test_1 = GalgasBool::boolFalse ;
             }
-            if (GalgasBool::boolTrue == test_0) {
-              callExtensionMethod_optimizeBEGIN_5F_ROUTINE ((cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE *) var_inst_21562.ptr (), index_21493, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21230, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 527)) ;
-            }
-          }
-          if (GalgasBool::boolFalse == test_0) {
-            GalgasBool test_1 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_1) {
-              GGS_baseline_5F_intermediate_5F_GOTO var_inst_21855 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_GOTO *> (enumerator_21513.current (HERE).ptr ())) ;
-              if (nullptr == var_inst_21855.ptr ()) {
-                test_1 = GalgasBool::boolFalse ;
-              }
-              if (GalgasBool::boolTrue == test_1) {
-                callExtensionMethod_optimizeGOTO ((cPtr_baseline_5F_intermediate_5F_GOTO *) var_inst_21855.ptr (), var_symbolTable_21001, index_21493, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21230, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 530)) ;
-              }
+              callExtensionMethod_optimizeBEGIN_5F_ROUTINE ((cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE *) var_inst_21199.ptr (), index_21130, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_20906, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 516)) ;
             }
-            if (GalgasBool::boolFalse == test_1) {
-              GalgasBool test_2 = GalgasBool::boolTrue ;
+          }
+          if (GalgasBool::boolFalse == test_1) {
+            GalgasBool test_2 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_2) {
+              GGS_baseline_5F_intermediate_5F_GOTO var_inst_21401 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_GOTO *> (enumerator_21150.current (HERE).ptr ())) ;
+              if (nullptr == var_inst_21401.ptr ()) {
+                test_2 = GalgasBool::boolFalse ;
+              }
               if (GalgasBool::boolTrue == test_2) {
-                GGS_baseline_5F_intermediate_5F_JUMP var_inst_22095 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_JUMP *> (enumerator_21513.current (HERE).ptr ())) ;
-                if (nullptr == var_inst_22095.ptr ()) {
-                  test_2 = GalgasBool::boolFalse ;
-                }
-                if (GalgasBool::boolTrue == test_2) {
-                  callExtensionMethod_optimizeJUMP ((cPtr_baseline_5F_intermediate_5F_JUMP *) var_inst_22095.ptr (), var_symbolTable_21001, index_21493, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21230, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 533)) ;
-                }
+                callExtensionMethod_optimizeGOTO ((cPtr_baseline_5F_intermediate_5F_GOTO *) var_inst_21401.ptr (), var_symbolTable_20677, index_21130, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_20906, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 518)) ;
               }
-              if (GalgasBool::boolFalse == test_2) {
-                GalgasBool test_3 = GalgasBool::boolTrue ;
+            }
+            if (GalgasBool::boolFalse == test_2) {
+              GalgasBool test_3 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_3) {
+                GGS_baseline_5F_intermediate_5F_JUMP var_inst_21591 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_JUMP *> (enumerator_21150.current (HERE).ptr ())) ;
+                if (nullptr == var_inst_21591.ptr ()) {
+                  test_3 = GalgasBool::boolFalse ;
+                }
                 if (GalgasBool::boolTrue == test_3) {
-                  GGS_baseline_5F_intermediate_5F_CALL var_inst_22335 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_CALL *> (enumerator_21513.current (HERE).ptr ())) ;
-                  if (nullptr == var_inst_22335.ptr ()) {
-                    test_3 = GalgasBool::boolFalse ;
-                  }
-                  if (GalgasBool::boolTrue == test_3) {
-                    callExtensionMethod_optimizeCALL ((cPtr_baseline_5F_intermediate_5F_CALL *) var_inst_22335.ptr (), var_symbolTable_21001, index_21493, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21230, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 536)) ;
-                  }
+                  callExtensionMethod_optimizeJUMP ((cPtr_baseline_5F_intermediate_5F_JUMP *) var_inst_21591.ptr (), var_symbolTable_20677, index_21130, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_20906, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 520)) ;
                 }
-                if (GalgasBool::boolFalse == test_3) {
-                  GalgasBool test_4 = GalgasBool::boolTrue ;
+              }
+              if (GalgasBool::boolFalse == test_3) {
+                GalgasBool test_4 = GalgasBool::boolTrue ;
+                if (GalgasBool::boolTrue == test_4) {
+                  GGS_baseline_5F_intermediate_5F_CALL var_inst_21781 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_CALL *> (enumerator_21150.current (HERE).ptr ())) ;
+                  if (nullptr == var_inst_21781.ptr ()) {
+                    test_4 = GalgasBool::boolFalse ;
+                  }
                   if (GalgasBool::boolTrue == test_4) {
-                    GGS_baseline_5F_intermediate_5F_JSR var_inst_22575 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_JSR *> (enumerator_21513.current (HERE).ptr ())) ;
-                    if (nullptr == var_inst_22575.ptr ()) {
-                      test_4 = GalgasBool::boolFalse ;
+                    callExtensionMethod_optimizeCALL ((cPtr_baseline_5F_intermediate_5F_CALL *) var_inst_21781.ptr (), var_symbolTable_20677, index_21130, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_20906, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 522)) ;
+                  }
+                }
+                if (GalgasBool::boolFalse == test_4) {
+                  GalgasBool test_5 = GalgasBool::boolTrue ;
+                  if (GalgasBool::boolTrue == test_5) {
+                    GGS_baseline_5F_intermediate_5F_JSR var_inst_21971 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_JSR *> (enumerator_21150.current (HERE).ptr ())) ;
+                    if (nullptr == var_inst_21971.ptr ()) {
+                      test_5 = GalgasBool::boolFalse ;
                     }
-                    if (GalgasBool::boolTrue == test_4) {
-                      callExtensionMethod_optimizeJSR ((cPtr_baseline_5F_intermediate_5F_JSR *) var_inst_22575.ptr (), var_symbolTable_21001, index_21493, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21230, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 539)) ;
+                    if (GalgasBool::boolTrue == test_5) {
+                      callExtensionMethod_optimizeJSR ((cPtr_baseline_5F_intermediate_5F_JSR *) var_inst_21971.ptr (), var_symbolTable_20677, index_21130, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_20906, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 524)) ;
                     }
                   }
-                  if (GalgasBool::boolFalse == test_4) {
-                    GalgasBool test_5 = GalgasBool::boolTrue ;
-                    if (GalgasBool::boolTrue == test_5) {
-                      GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition var_inst_22812 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition *> (enumerator_21513.current (HERE).ptr ())) ;
-                      if (nullptr == var_inst_22812.ptr ()) {
-                        test_5 = GalgasBool::boolFalse ;
+                  if (GalgasBool::boolFalse == test_5) {
+                    GalgasBool test_6 = GalgasBool::boolTrue ;
+                    if (GalgasBool::boolTrue == test_6) {
+                      GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition var_inst_22159 (dynamic_cast <const cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition *> (enumerator_21150.current (HERE).ptr ())) ;
+                      if (nullptr == var_inst_22159.ptr ()) {
+                        test_6 = GalgasBool::boolFalse ;
                       }
-                      if (GalgasBool::boolTrue == test_5) {
-                        callExtensionMethod_optimizeTestDecInc ((cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition *) var_inst_22812.ptr (), var_symbolTable_21001, index_21493, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_21230, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 542)) ;
+                      if (GalgasBool::boolTrue == test_6) {
+                        callExtensionMethod_optimizeTestDecInc ((cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition *) var_inst_22159.ptr (), var_symbolTable_20677, index_21130, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_optimizationsDone_20906, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 526)) ;
                       }
                     }
                   }
@@ -6471,85 +5866,85 @@ void routine_perform_5F_baseline_5F_optimizations_26__26_ (GGS__5B_baseline_5F_i
               }
             }
           }
-          enumerator_21513.gotoNextObject () ;
-          index_21493.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 523)) ;
+          enumerator_21150.gotoNextObject () ;
+          index_21130.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 514)) ;
         }
-        GGS_stringset var_referencedLabels_23160 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-        UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_23205 (ioArgument_ioGeneratedInstructionList) ;
-        while (enumerator_23205.hasCurrentObject ()) {
-          callExtensionMethod_enterReferencedLabel ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23205.current (HERE).ptr (), var_referencedLabels_23160, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 549)) ;
-          enumerator_23205.gotoNextObject () ;
+        GGS_stringset var_referencedLabels_22423 = GGS_stringset::init (HERE) ;
+        UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_22468 (ioArgument_ioGeneratedInstructionList) ;
+        while (enumerator_22468.hasCurrentObject ()) {
+          callExtensionMethod_enterReferencedLabel ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_22468.current (HERE).ptr (), var_referencedLabels_22423, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 532)) ;
+          enumerator_22468.gotoNextObject () ;
         }
-        UpEnumerator_baselineSymbolTableForOptimizations enumerator_23311 (var_symbolTable_21001) ;
-        while (enumerator_23311.hasCurrentObject ()) {
-          GalgasBool test_6 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_6) {
-            test_6 = var_referencedLabels_23160.getter_contains (enumerator_23311.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 552)).operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 552)).boolEnum () ;
-            if (GalgasBool::boolTrue == test_6) {
-              GGS_u_33__32_ var_definitionLine_23445 ;
-              var_symbolTable_21001.method_searchKey (enumerator_23311.current (HERE).readProperty_lkey (), var_definitionLine_23445, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 553)) ;
-              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (var_definitionLine_23445.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 554)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)).add_operation (GGS_string (": unreferenced label '"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)).add_operation (enumerator_23311.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)).add_operation (GGS_string ("' is deleted\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)) ;
-              ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (var_definitionLine_23445, GGS_baseline_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-              {
-              GGS_u_33__32_ joker_23716 ; // Joker input parameter
-              var_symbolTable_21001.setter_removeKey (enumerator_23311.current (HERE).readProperty_lkey (), joker_23716, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 556)) ;
-              }
-            }
-          }
-          enumerator_23311.gotoNextObject () ;
-        }
-        GGS_bool var_reachable_23782 = GGS_bool (true) ;
-        GGS_bool var_skippingInstruction_23813 = GGS_bool (false) ;
-        GGS_bool var_previousWasSkippingInstruction_23855 = GGS_bool (false) ;
-        UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_23907 (ioArgument_ioGeneratedInstructionList) ;
-        GGS_u_33__32_ index_23898 (uint32_t (0)) ;
-        while (enumerator_23907.hasCurrentObject ()) {
+        UpEnumerator_baselineSymbolTableForOptimizations enumerator_22574 (var_symbolTable_20677) ;
+        while (enumerator_22574.hasCurrentObject ()) {
           GalgasBool test_7 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_7) {
-            test_7 = var_reachable_23782.operator_or (var_previousWasSkippingInstruction_23855 COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 564)).boolEnum () ;
+            test_7 = var_referencedLabels_22423.getter_contains (enumerator_22574.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 535)).operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 535)).boolEnum () ;
             if (GalgasBool::boolTrue == test_7) {
-              var_reachable_23782 = callExtensionGetter_nextInstructionIsReachable ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23907.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 565)) ;
-              var_previousWasSkippingInstruction_23855 = var_skippingInstruction_23813 ;
-              var_skippingInstruction_23813 = callExtensionGetter_isSkippingInstruction ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23907.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 567)) ;
-            }
-          }
-          if (GalgasBool::boolFalse == test_7) {
-            GGS_bool var_isLABEL_24198 = callExtensionGetter_isLABEL ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23907.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 569)) ;
-            GalgasBool test_8 = GalgasBool::boolTrue ;
-            if (GalgasBool::boolTrue == test_8) {
-              test_8 = var_isLABEL_24198.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 570)).operator_and (callExtensionGetter_isNULL ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23907.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 570)).operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 570)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 570)).boolEnum () ;
-              if (GalgasBool::boolTrue == test_8) {
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (index_23898.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 571)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 571)).add_operation (GGS_string (": dead code is deleted\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 571)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 571)) ;
-                ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (index_23898, GGS_baseline_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+              GGS_u_33__32_ var_definitionLine_22708 ;
+              var_symbolTable_20677.method_searchKey (enumerator_22574.current (HERE).readProperty_lkey (), var_definitionLine_22708, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 536)) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (var_definitionLine_22708.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 537)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 537)).add_operation (GGS_string (": unreferenced label '"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 537)).add_operation (enumerator_22574.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 537)).add_operation (GGS_string ("' is deleted\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 537)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 537)) ;
+              ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (var_definitionLine_22708, GGS_baseline_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+              {
+              GGS_u_33__32_ joker_22979 ; // Joker input parameter
+              var_symbolTable_20677.setter_removeKey (enumerator_22574.current (HERE).readProperty_lkey (), joker_22979, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 539)) ;
               }
             }
-            if (GalgasBool::boolFalse == test_8) {
-              GalgasBool test_9 = GalgasBool::boolTrue ;
+          }
+          enumerator_22574.gotoNextObject () ;
+        }
+        GGS_bool var_reachable_23045 = GGS_bool (true) ;
+        GGS_bool var_skippingInstruction_23076 = GGS_bool (false) ;
+        GGS_bool var_previousWasSkippingInstruction_23118 = GGS_bool (false) ;
+        UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_23170 (ioArgument_ioGeneratedInstructionList) ;
+        GGS_u_33__32_ index_23161 (uint32_t (0)) ;
+        while (enumerator_23170.hasCurrentObject ()) {
+          GalgasBool test_8 = GalgasBool::boolTrue ;
+          if (GalgasBool::boolTrue == test_8) {
+            test_8 = var_reachable_23045.operator_or (var_previousWasSkippingInstruction_23118 COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 547)).boolEnum () ;
+            if (GalgasBool::boolTrue == test_8) {
+              var_reachable_23045 = callExtensionGetter_nextInstructionIsReachable ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23170.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 548)) ;
+              var_previousWasSkippingInstruction_23118 = var_skippingInstruction_23076 ;
+              var_skippingInstruction_23076 = callExtensionGetter_isSkippingInstruction ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23170.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 550)) ;
+            }
+          }
+          if (GalgasBool::boolFalse == test_8) {
+            GGS_bool var_isLABEL_23461 = callExtensionGetter_isLABEL ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23170.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 552)) ;
+            GalgasBool test_9 = GalgasBool::boolTrue ;
+            if (GalgasBool::boolTrue == test_9) {
+              test_9 = var_isLABEL_23461.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 553)).operator_and (callExtensionGetter_isNULL ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23170.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 553)).operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 553)) COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 553)).boolEnum () ;
               if (GalgasBool::boolTrue == test_9) {
-                test_9 = var_isLABEL_24198.boolEnum () ;
-                if (GalgasBool::boolTrue == test_9) {
-                  var_reachable_23782 = callExtensionGetter_nextInstructionIsReachable ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23907.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 574)) ;
-                  var_previousWasSkippingInstruction_23855 = GGS_bool (false) ;
-                  var_skippingInstruction_23813 = GGS_bool (false) ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (index_23161.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 554)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)).add_operation (GGS_string (": dead code is deleted\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 554)) ;
+                ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (index_23161, GGS_baseline_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+              }
+            }
+            if (GalgasBool::boolFalse == test_9) {
+              GalgasBool test_10 = GalgasBool::boolTrue ;
+              if (GalgasBool::boolTrue == test_10) {
+                test_10 = var_isLABEL_23461.boolEnum () ;
+                if (GalgasBool::boolTrue == test_10) {
+                  var_reachable_23045 = callExtensionGetter_nextInstructionIsReachable ((const cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_23170.current (HERE).ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 557)) ;
+                  var_previousWasSkippingInstruction_23118 = GGS_bool (false) ;
+                  var_skippingInstruction_23076 = GGS_bool (false) ;
                 }
               }
             }
           }
-          enumerator_23907.gotoNextObject () ;
-          index_23898.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 563)) ;
+          enumerator_23170.gotoNextObject () ;
+          index_23161.plusAssignOperation (GGS_u_33__32_ (1), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 546)) ;
         }
-        GalgasBool test_10 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_10) {
-          test_10 = var_optimizationsDone_21230.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 580)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_10) {
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No optimization\n\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 581)) ;
-            GGS_u_33__32_ var_currentAddress_24751 = GGS_u_33__32_ (uint32_t (0U)) ;
-            UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_24785 (ioArgument_ioGeneratedInstructionList) ;
-            while (enumerator_24785.hasCurrentObject ()) {
-              callExtensionMethod_setCurrentAddress ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_24785.current (HERE).ptr (), var_currentAddress_24751, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 585)) ;
-              enumerator_24785.gotoNextObject () ;
+        GalgasBool test_11 = GalgasBool::boolTrue ;
+        if (GalgasBool::boolTrue == test_11) {
+          test_11 = var_optimizationsDone_20906.operator_not (SOURCE_FILE ("baseline_optimizations.galgas4", 563)).boolEnum () ;
+          if (GalgasBool::boolTrue == test_11) {
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  No optimization\n\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 564)) ;
+            GGS_u_33__32_ var_currentAddress_24014 = GGS_u_33__32_ (uint32_t (0U)) ;
+            UpEnumerator__5B_baseline_5F_intermediate_5F_instruction_5D_ enumerator_24048 (ioArgument_ioGeneratedInstructionList) ;
+            while (enumerator_24048.hasCurrentObject ()) {
+              callExtensionMethod_setCurrentAddress ((cPtr_baseline_5F_intermediate_5F_instruction *) enumerator_24048.current (HERE).ptr (), var_currentAddress_24014, inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 568)) ;
+              enumerator_24048.gotoNextObject () ;
             }
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Minimum code size: ").add_operation (var_currentAddress_24751.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 587)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 587)).add_operation (GGS_string (" words\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 587)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 587)) ;
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Minimum code size: ").add_operation (var_currentAddress_24014.getter_string (SOURCE_FILE ("baseline_optimizations.galgas4", 570)), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 570)).add_operation (GGS_string (" words\n\n"), inCompiler COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 570)), inCompiler  COMMA_SOURCE_FILE ("baseline_optimizations.galgas4", 570)) ;
           }
         }
       }
@@ -6897,10 +6292,10 @@ void cPtr_baseline_5F_instruction_5F_WO_5F_OPERAND::method_build_5F_baseline_5F_
 //
 //--------------------------------------------------------------------------------------------------
 
-static GGS_stringset onceFunction_gAcceptableTRISoperand (Compiler * inCompiler
+static GGS_stringset onceFunction_gAcceptableTRISoperand (Compiler * /* inCompiler */
                                                           COMMA_UNUSED_LOCATION_ARGS) {
   GGS_stringset result ; // Returned variable
-  GGS_stringset temp_0 = GGS_stringset::init (inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 124)) ;
+  GGS_stringset temp_0 = GGS_stringset::init (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 124)) ;
   temp_0.plusPlusAssignOperation (GGS_string ("GPIO")  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 124)) ;
   temp_0.plusPlusAssignOperation (GGS_string ("PORTA")  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 124)) ;
   temp_0.plusPlusAssignOperation (GGS_string ("PORTB")  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 124)) ;
@@ -7054,7 +6449,7 @@ void cPtr_baseline_5F_instruction_5F_literalOperation::method_build_5F_baseline_
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_baseline_5F_instruction_5F_literalOperation temp_1 = this ;
-    test_0 = constinArgument_inLastInstructionShouldReturn.operator_and (GGS_bool (ComparisonKind::notEqual, temp_1.readProperty_mLiteralInstruction ().objectCompare (GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_MOVLW (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 194)))) COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 194)).boolEnum () ;
+    test_0 = constinArgument_inLastInstructionShouldReturn.operator_and (GGS_bool (ComparisonKind::notEqual, temp_1.readProperty_mLiteralInstruction ().objectCompare (GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 194)))) COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 194)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       const GGS_baseline_5F_instruction_5F_literalOperation temp_2 = this ;
       GenericArray <FixItDescription> fixItArray3 ;
@@ -7078,7 +6473,7 @@ void cPtr_baseline_5F_instruction_5F_literalOperation::method_build_5F_baseline_
     test_8 = constinArgument_inLastInstructionShouldReturn.boolEnum () ;
     if (GalgasBool::boolTrue == test_8) {
       const GGS_baseline_5F_instruction_5F_literalOperation temp_9 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_9.readProperty_mInstructionLocation (), GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_RETLW (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 206)), var_immediatValue_7552.operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 207)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 207)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 204)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_9.readProperty_mInstructionLocation (), GGS_baseline_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 206)), var_immediatValue_7552.operator_and (GGS_s_36__34_ (int64_t (255LL)) COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 207)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 207)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 204)) ;
     }
   }
   if (GalgasBool::boolFalse == test_8) {
@@ -7452,11 +6847,11 @@ void cPtr_baseline_5F_instruction_5F_IF_5F_IncDec::method_build_5F_baseline_5F_i
     const GGS_baseline_5F_instruction_5F_IF_5F_IncDec temp_1 = this ;
     test_0 = temp_1.readProperty_mIncrement ().boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      var_baseCode_19218 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_INCFSZ (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 525)) ;
+      var_baseCode_19218 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_incfsz (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 525)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    var_baseCode_19218 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_DECFSZ (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 527)) ;
+    var_baseCode_19218 = GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::class_func_decfsz (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 527)) ;
   }
   GGS_baseline_5F_intermediate_5F_registerExpression var_intermediateRegisterDescription_19529 ;
   GGS_bitSliceTable var__5F_bitSliceTable_19586 ;
@@ -7583,32 +6978,25 @@ void cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT::method_build_5F_baseline_
     }
   }
   GGS_s_36__34_ var_idx_23782 = var_lowerBound_22680.add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 654)) ;
-  if (var_upperBound_22788.subtract_operation (var_lowerBound_22680, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).isValid ()) {
-    uint32_t variant_23805 = var_upperBound_22788.subtract_operation (var_lowerBound_22680, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).add_operation (GGS_s_36__34_ (int64_t (1LL)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).getter_u_33__32_ (inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).u32 () ;
-    bool loop_23805 = true ;
-    while (loop_23805) {
-      GGS_bool test_13 = GGS_bool (ComparisonKind::lowerOrEqual, var_idx_23782.objectCompare (var_upperBound_22788)) ;
-      if (GalgasBool::boolTrue == test_13.boolEnum ()) {
-        test_13 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
+  bool loop_23805 = true ;
+  while (loop_23805) {
+    GalgasBool test_13 = GalgasBool::boolTrue ;
+    if (GalgasBool::boolTrue == test_13) {
+      GGS_bool test_14 = GGS_bool (ComparisonKind::lowerOrEqual, var_idx_23782.objectCompare (var_upperBound_22788)) ;
+      if (GalgasBool::boolTrue == test_14.boolEnum ()) {
+        test_14 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) ;
       }
-      loop_23805 = test_13.isValid () ;
+      test_13 = test_14.boolEnum () ;
+      loop_23805 = test_13 == GalgasBool::boolTrue ;
       if (loop_23805) {
-        loop_23805 = test_13.boolValue () ;
-      }
-      if (loop_23805 && (0 == variant_23805)) {
-        loop_23805 = false ;
-        inCompiler->loopRunTimeVariantError (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 655)) ;
-      }
-      if (loop_23805) {
-        variant_23805 -= 1 ;
-        GGS_constantMap var_constantMap_23917 = constinArgument_inConstantMap ;
-        {
-        const GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT temp_14 = this ;
-        var_constantMap_23917.setter_insertKey (temp_14.readProperty_mConstantName (), var_idx_23782, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 657)) ;
-        }
+        GGS_constantMap var_constantMap_23881 = constinArgument_inConstantMap ;
         {
         const GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT temp_15 = this ;
-        routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, temp_15.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, var_constantMap_23917, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, GGS_bool (false), ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 658)) ;
+        var_constantMap_23881.setter_insertKey (temp_15.readProperty_mConstantName (), var_idx_23782, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 657)) ;
+        }
+        {
+        const GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT temp_16 = this ;
+        routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, temp_16.readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, var_constantMap_23881, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, GGS_bool (false), ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 658)) ;
         }
         var_idx_23782.plusAssignOperation(GGS_s_36__34_ (int64_t (1LL)), inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 672)) ;
       }
@@ -7633,40 +7021,40 @@ void cPtr_baseline_5F_instruction_5F_do_5F_while::method_build_5F_baseline_5F_in
                                                                                                                GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                                Compiler * inCompiler
                                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_labelInstructionBegin_25046 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 691)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 691)) ;
+  GGS_string var_labelInstructionBegin_25010 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 691)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 691)) ;
   ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 691)) ;
   const GGS_baseline_5F_instruction_5F_do_5F_while temp_0 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_labelInstructionBegin_25046, temp_0.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 693)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_labelInstructionBegin_25010, temp_0.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 693)) ;
   {
   const GGS_baseline_5F_instruction_5F_do_5F_while temp_1 = this ;
   routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, temp_1.readProperty_mRepeatedInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, constinArgument_inLastInstructionShouldReturn, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 695)) ;
   }
   const GGS_baseline_5F_instruction_5F_do_5F_while temp_2 = this ;
-  UpEnumerator__5B_baseline_5F_part_5D_ enumerator_25671 (temp_2.readProperty_mWhilePartList ()) ;
-  while (enumerator_25671.hasCurrentObject ()) {
+  UpEnumerator__5B_baseline_5F_part_5D_ enumerator_25635 (temp_2.readProperty_mWhilePartList ()) ;
+  while (enumerator_25635.hasCurrentObject ()) {
     GalgasBool test_3 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_3) {
-      test_3 = GGS_bool (ComparisonKind::equal, enumerator_25671.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 711)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+      test_3 = GGS_bool (ComparisonKind::equal, enumerator_25635.current (HERE).readProperty_mInstructionList ().getter_count (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 711)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
       if (GalgasBool::boolTrue == test_3) {
         const GGS_baseline_5F_instruction_5F_do_5F_while temp_4 = this ;
-        callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) enumerator_25671.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), temp_4.readProperty_mInstructionLocation (), var_labelInstructionBegin_25046, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 712)) ;
+        callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) enumerator_25635.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), temp_4.readProperty_mInstructionLocation (), var_labelInstructionBegin_25010, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 712)) ;
       }
     }
     if (GalgasBool::boolFalse == test_3) {
-      GGS_string var_nextBranchLabel_26073 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 724)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 724)) ;
+      GGS_string var_nextBranchLabel_26037 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 724)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 724)) ;
       ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 724)) ;
       const GGS_baseline_5F_instruction_5F_do_5F_while temp_5 = this ;
-      callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) enumerator_25671.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_5.readProperty_mInstructionLocation (), var_nextBranchLabel_26073, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 725)) ;
+      callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) enumerator_25635.current (HERE).readProperty_mCondition ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_5.readProperty_mInstructionLocation (), var_nextBranchLabel_26037, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 725)) ;
       {
-      routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, enumerator_25671.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, constinArgument_inLastInstructionShouldReturn, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 736)) ;
+      routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, enumerator_25635.current (HERE).readProperty_mInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, ioArgument_ioContinuesInSequence, constinArgument_inRoutineKind, constinArgument_inLastInstructionShouldReturn, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 736)) ;
       }
       const GGS_baseline_5F_instruction_5F_do_5F_while temp_6 = this ;
       const GGS_baseline_5F_instruction_5F_do_5F_while temp_7 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_GOTO::init_21__21_ (temp_6.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_labelInstructionBegin_25046, temp_7.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 750)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_GOTO::init_21__21_ (temp_6.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_labelInstructionBegin_25010, temp_7.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 750)) ;
       const GGS_baseline_5F_instruction_5F_do_5F_while temp_8 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_nextBranchLabel_26073, temp_8.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 754)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_nextBranchLabel_26037, temp_8.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 754)) ;
     }
-    enumerator_25671.gotoNextObject () ;
+    enumerator_25635.gotoNextObject () ;
   }
 }
 
@@ -7687,17 +7075,17 @@ void cPtr_baseline_5F_instruction_5F_structured_5F_if::method_build_5F_baseline_
                                                                                                                     GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                                     Compiler * inCompiler
                                                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_label_5F_nextCondition_27778 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 774)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 774)) ;
+  GGS_string var_label_5F_nextCondition_27742 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 774)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 774)) ;
   ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 774)) ;
-  GGS_string var_label_5F_endOfIfinstruction_27871 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 775)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 775)) ;
+  GGS_string var_label_5F_endOfIfinstruction_27835 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 775)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 775)) ;
   ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 775)) ;
   const GGS_baseline_5F_instruction_5F_structured_5F_if temp_0 = this ;
   const GGS_baseline_5F_instruction_5F_structured_5F_if temp_1 = this ;
-  callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_0.readProperty_mIfCondition ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_1.readProperty_mInstructionLocation (), var_label_5F_nextCondition_27778, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 777)) ;
-  GGS_bool var_thenContinuesInSequence_28522 ;
+  callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_0.readProperty_mIfCondition ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), temp_1.readProperty_mInstructionLocation (), var_label_5F_nextCondition_27742, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 777)) ;
+  GGS_bool var_thenContinuesInSequence_28486 ;
   {
   const GGS_baseline_5F_instruction_5F_structured_5F_if temp_2 = this ;
-  routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, temp_2.readProperty_mThenInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_thenContinuesInSequence_28522, constinArgument_inRoutineKind, constinArgument_inLastInstructionShouldReturn, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 789)) ;
+  routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, temp_2.readProperty_mThenInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_thenContinuesInSequence_28486, constinArgument_inRoutineKind, constinArgument_inLastInstructionShouldReturn, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 789)) ;
   }
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
@@ -7706,15 +7094,15 @@ void cPtr_baseline_5F_instruction_5F_structured_5F_if::method_build_5F_baseline_
     if (GalgasBool::boolTrue == test_3) {
       const GGS_baseline_5F_instruction_5F_structured_5F_if temp_5 = this ;
       const GGS_baseline_5F_instruction_5F_structured_5F_if temp_6 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_GOTO::init_21__21_ (temp_5.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_27871, temp_6.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 805)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_GOTO::init_21__21_ (temp_5.readProperty_mInstructionLocation (), GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_27835, temp_6.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 805)) ;
     }
   }
   const GGS_baseline_5F_instruction_5F_structured_5F_if temp_7 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_label_5F_nextCondition_27778, temp_7.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 810)) ;
-  GGS_bool var_elseContinuesInSequence_29271 ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_label_5F_nextCondition_27742, temp_7.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 810)) ;
+  GGS_bool var_elseContinuesInSequence_29235 ;
   {
   const GGS_baseline_5F_instruction_5F_structured_5F_if temp_8 = this ;
-  routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, temp_8.readProperty_mElseInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_elseContinuesInSequence_29271, constinArgument_inRoutineKind, constinArgument_inLastInstructionShouldReturn, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 811)) ;
+  routine_handleBaselineInstructionList_3F__3F__3F__3F__3F__26__26__26__21__3F__3F__26_ (constinArgument_inCurrentPage, temp_8.readProperty_mElseInstructionList (), constinArgument_inRoutineMap, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, ioArgument_ioGeneratedInstructionList, ioArgument_ioListFileContents, var_elseContinuesInSequence_29235, constinArgument_inRoutineKind, constinArgument_inLastInstructionShouldReturn, ioArgument_ioUsedRegisters, inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 811)) ;
   }
   GalgasBool test_9 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_9) {
@@ -7722,10 +7110,10 @@ void cPtr_baseline_5F_instruction_5F_structured_5F_if::method_build_5F_baseline_
     test_9 = GGS_bool (ComparisonKind::greaterThan, temp_10.readProperty_mElseInstructionList ().getter_count (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 825)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (constinArgument_inLastInstructionShouldReturn.operator_not (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 825)) COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 825)).boolEnum () ;
     if (GalgasBool::boolTrue == test_9) {
       const GGS_baseline_5F_instruction_5F_structured_5F_if temp_11 = this ;
-      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_27871, temp_11.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 826)) ;
+      ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_label_5F_endOfIfinstruction_27835, temp_11.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 826)) ;
     }
   }
-  ioArgument_ioContinuesInSequence = var_thenContinuesInSequence_28522.operator_or (var_elseContinuesInSequence_29271 COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 829)) ;
+  ioArgument_ioContinuesInSequence = var_thenContinuesInSequence_28486.operator_or (var_elseContinuesInSequence_29235 COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 829)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7743,14 +7131,14 @@ void cPtr_baseline_5F_incDecRegisterInCondition::method_build_5F_intermediate_5F
                                                                                                             GGS_stringset & ioArgument_ioUsedRegisters,
                                                                                                             Compiler * inCompiler
                                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_baseline_5F_intermediate_5F_registerExpression var_intermediateRegisterDescription_30352 ;
-  GGS_bitSliceTable var__5F_bitSliceTable_30409 ;
+  GGS_baseline_5F_intermediate_5F_registerExpression var_intermediateRegisterDescription_30316 ;
+  GGS_bitSliceTable var__5F_bitSliceTable_30373 ;
   const GGS_baseline_5F_incDecRegisterInCondition temp_0 = this ;
-  callExtensionMethod_resolveBaselineAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_intermediateRegisterDescription_30352, var__5F_bitSliceTable_30409, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 845)) ;
+  callExtensionMethod_resolveBaselineAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_intermediateRegisterDescription_30316, var__5F_bitSliceTable_30373, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 845)) ;
   const GGS_baseline_5F_incDecRegisterInCondition temp_1 = this ;
   const GGS_baseline_5F_incDecRegisterInCondition temp_2 = this ;
   const GGS_baseline_5F_incDecRegisterInCondition temp_3 = this ;
-  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (constinArgument_inInstructionLocation, var_intermediateRegisterDescription_30352, constinArgument_inTargetLabel, temp_1.readProperty_mIncrement (), temp_2.readProperty_m_5F_W_5F_isDestination (), temp_3.readProperty_mBranchIfZero ().operator_xor (constinArgument_inComplementaryBranch COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 859)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 853)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (constinArgument_inInstructionLocation, var_intermediateRegisterDescription_30316, constinArgument_inTargetLabel, temp_1.readProperty_mIncrement (), temp_2.readProperty_m_5F_W_5F_isDestination (), temp_3.readProperty_mBranchIfZero ().operator_xor (constinArgument_inComplementaryBranch COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 859)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 853)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7770,5 +7158,648 @@ void cPtr_baseline_5F_negateCondition::method_build_5F_intermediate_5F_condition
                                                                                                   COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_baseline_5F_negateCondition temp_0 = this ;
   callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_0.readProperty_mCondition ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, constinArgument_inComplementaryBranch.operator_not (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 879)), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 875)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_andCondition.build_intermediate_condition_instructions
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_andCondition::method_build_5F_intermediate_5F_condition_5F_instructions (const GGS_u_33__32_ constinArgument_inCurrentPage,
+                                                                                               const GGS_registerTable constinArgument_inRegisterTable,
+                                                                                               const GGS_constantMap constinArgument_inConstantMap,
+                                                                                               GGS_u_33__32_ & ioArgument_ioLocalLabelIndex,
+                                                                                               const GGS_bool constinArgument_inComplementaryBranch,
+                                                                                               const GGS_location constinArgument_inInstructionLocation,
+                                                                                               const GGS_string constinArgument_inTargetLabel,
+                                                                                               GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
+                                                                                               GGS_stringset & ioArgument_ioUsedRegisters,
+                                                                                               Compiler * inCompiler
+                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    test_0 = constinArgument_inComplementaryBranch.boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      const GGS_baseline_5F_andCondition temp_1 = this ;
+      callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_1.readProperty_mLeftExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 901)) ;
+      const GGS_baseline_5F_andCondition temp_2 = this ;
+      callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_2.readProperty_mRightExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 912)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    GGS_string var_label_30__32643 = GGS_string (".L").add_operation (ioArgument_ioLocalLabelIndex.getter_string (SOURCE_FILE ("baseline_semantic_analysis.galgas4", 924)), inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 924)) ;
+    ioArgument_ioLocalLabelIndex.plusAssignOperation(GGS_u_33__32_ (uint32_t (1U)), inCompiler  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 924)) ;
+    const GGS_baseline_5F_andCondition temp_3 = this ;
+    callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_3.readProperty_mLeftExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (true), constinArgument_inInstructionLocation, var_label_30__32643, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 925)) ;
+    const GGS_baseline_5F_andCondition temp_4 = this ;
+    callExtensionMethod_build_5F_intermediate_5F_condition_5F_instructions ((cPtr_baseline_5F_conditionExpression *) temp_4.readProperty_mRightExpression ().ptr (), constinArgument_inCurrentPage, constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioLocalLabelIndex, GGS_bool (false), constinArgument_inInstructionLocation, constinArgument_inTargetLabel, ioArgument_ioGeneratedInstructionList, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 936)) ;
+    ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::init_21_ (GGS_lstring::init_21__21_ (var_label_30__32643, constinArgument_inInstructionLocation, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 947)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_bitTest_in_structured_if_condition.build_intermediate_condition_instructions
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::method_build_5F_intermediate_5F_condition_5F_instructions (const GGS_u_33__32_ /* constinArgument__5F_inCurrentPage */,
+                                                                                                                                 const GGS_registerTable constinArgument_inRegisterTable,
+                                                                                                                                 const GGS_constantMap constinArgument_inConstantMap,
+                                                                                                                                 GGS_u_33__32_ & /* ioArgument__5F_ioLocalLabelIndex */,
+                                                                                                                                 const GGS_bool constinArgument_inComplementaryBranch,
+                                                                                                                                 const GGS_location constinArgument_inInstructionLocation,
+                                                                                                                                 const GGS_string constinArgument_inTargetLabel,
+                                                                                                                                 GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
+                                                                                                                                 GGS_stringset & ioArgument_ioUsedRegisters,
+                                                                                                                                 Compiler * inCompiler
+                                                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_baseline_5F_intermediate_5F_registerExpression var_intermediateRegisterDescription_34076 ;
+  GGS_bitSliceTable var_bitSliceTable_34133 ;
+  const GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition temp_0 = this ;
+  callExtensionMethod_resolveBaselineAccess ((cPtr_registerExpression *) temp_0.readProperty_mRegisterExpression ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, var_intermediateRegisterDescription_34076, var_bitSliceTable_34133, ioArgument_ioUsedRegisters, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 964)) ;
+  GGS_u_33__32_ var_bitNumber_34297 ;
+  const GGS_baseline_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition temp_1 = this ;
+  callExtensionMethod_getBitNumber ((cPtr_bitNumberExpression *) temp_1.readProperty_mBitNumber ().ptr (), constinArgument_inRegisterTable, constinArgument_inConstantMap, ioArgument_ioUsedRegisters, var_bitSliceTable_34133, var_bitNumber_34297, inCompiler COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 971)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::init_21__21__21__21_ (constinArgument_inInstructionLocation, constinArgument_inComplementaryBranch, var_intermediateRegisterDescription_34076, var_bitNumber_34297, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 978)) ;
+  ioArgument_ioGeneratedInstructionList.plusPlusAssignOperation (GGS_baseline_5F_intermediate_5F_GOTO::init_21__21_ (constinArgument_inInstructionLocation, GGS_lstring::init_21__21_ (constinArgument_inTargetLabel, constinArgument_inInstructionLocation, inCompiler COMMA_HERE), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("baseline_semantic_analysis.galgas4", 984)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_NULL.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_NULL::getter_length (Compiler */* inCompiler */
+                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  result = GGS_u_33__32_ (uint32_t (0U)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_pseudo_PAGE.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE::getter_length (Compiler */* inCompiler */
+                                                                              COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  result = GGS_u_33__32_ (uint32_t (0U)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_pseudo_BEGIN_ROUTINE.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE::getter_length (Compiler */* inCompiler */
+                                                                                          COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  result = GGS_u_33__32_ (uint32_t (0U)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_pseudo_END_ROUTINE.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::getter_length (Compiler */* inCompiler */
+                                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  result = GGS_u_33__32_ (uint32_t (0U)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_pseudo_LABEL.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL::getter_length (Compiler */* inCompiler */
+                                                                               COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  result = GGS_u_33__32_ (uint32_t (0U)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_actualInstruction.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_actualInstruction::getter_length (Compiler */* inCompiler */
+                                                                                 COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  result = GGS_u_33__32_ (uint32_t (1U)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_JUMP.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_JUMP::getter_length (Compiler * inCompiler
+                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  const GGS_baseline_5F_intermediate_5F_JUMP temp_0 = this ;
+  const GGS_baseline_5F_intermediate_5F_JUMP temp_1 = this ;
+  result = GGS_u_33__32_ (uint32_t (1U)).add_operation (temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 40)).getter_oneBitCount (SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 40)), inCompiler COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 40)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_JSR.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_JSR::getter_length (Compiler * inCompiler
+                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  const GGS_baseline_5F_intermediate_5F_JSR temp_0 = this ;
+  const GGS_baseline_5F_intermediate_5F_JSR temp_1 = this ;
+  result = GGS_u_33__32_ (uint32_t (1U)).add_operation (GGS_u_33__32_ (uint32_t (2U)).multiply_operation (temp_0.readProperty_mCurrentPage ().operator_xor (temp_1.readProperty_mTargetPage () COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)).getter_oneBitCount (SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)), inCompiler COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)), inCompiler COMMA_SOURCE_FILE ("baseline_intermediate_instruction_length.galgas4", 46)) ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_instruction_MNOP.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP::getter_length (Compiler */* inCompiler */
+                                                                                   COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  const GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP temp_0 = this ;
+  result = temp_0.readProperty_mOccurrenceFactor ().readProperty_u_33__32_ () ;
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension func @baseline_intermediate_incDecRegisterInCondition.length
+//--------------------------------------------------------------------------------------------------
+
+GGS_u_33__32_ cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition::getter_length (Compiler */* inCompiler */
+                                                                                         COMMA_UNUSED_LOCATION_ARGS) const {
+  GGS_u_33__32_ result ; // Returned variable
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_baseline_5F_intermediate_5F_incDecRegisterInCondition temp_1 = this ;
+    test_0 = temp_1.readProperty_mBranchIfZero ().boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      result = GGS_u_33__32_ (uint32_t (3U)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    result = GGS_u_33__32_ (uint32_t (2U)) ;
+  }
+//---
+  return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Routine emitBaselineCodeAtWordAddress?&?&
+//--------------------------------------------------------------------------------------------------
+
+void routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (const GGS_u_33__32_ constinArgument_inCode,
+                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                            const GGS_baseline_5F_assembly_5F_instruction constinArgument_inInstruction,
+                                                            GGS_string & ioArgument_ioListFileContents,
+                                                            Compiler * inCompiler
+                                                            COMMA_UNUSED_LOCATION_ARGS) {
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("   ").add_operation (extensionGetter_x_34_String (ioArgument_ioWordAddress.multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 8)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" ").add_operation (extensionGetter_x_34_String (constinArgument_inCode, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 9)) ;
+  callExtensionMethod_print ((cPtr_baseline_5F_assembly_5F_instruction *) constinArgument_inInstruction.ptr (), ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 10)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 11)) ;
+  {
+  routine_emitCode_3F_ (constinArgument_inCode, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 12)) ;
+  }
+  ioArgument_ioWordAddress = ioArgument_ioWordAddress.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 13)) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Routine emitNoBaselineCodeAtWordAddress??&
+//--------------------------------------------------------------------------------------------------
+
+void routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (const GGS_u_33__32_ constinArgument_inWordAddress,
+                                                          const GGS_baseline_5F_assembly_5F_instruction constinArgument_inInstruction,
+                                                          GGS_string & ioArgument_ioListFileContents,
+                                                          Compiler * inCompiler
+                                                          COMMA_UNUSED_LOCATION_ARGS) {
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("   ").add_operation (extensionGetter_x_34_String (constinArgument_inWordAddress.multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 22)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("      "), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 23)) ;
+  callExtensionMethod_print ((cPtr_baseline_5F_assembly_5F_instruction *) constinArgument_inInstruction.ptr (), ioArgument_ioListFileContents, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 24)) ;
+  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 25)) ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_pseudo_LABEL.enterLabelAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL::method_enterLabelAtAddress (GGS_baseline_5F_symbolTable & ioArgument_ioRoutineSymbolTable,
+                                                                               GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                               Compiler * inCompiler
+                                                                               COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  const GGS_baseline_5F_assembly_5F_pseudo_5F_LABEL temp_0 = this ;
+  ioArgument_ioRoutineSymbolTable.setter_insertKey (temp_0.readProperty_mLabel (), ioArgument_ioWordAddress, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 52)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_pseudo_ORG.enterLabelAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG::method_enterLabelAtAddress (GGS_baseline_5F_symbolTable & /* ioArgument__5F_ioRoutineSymbolTable */,
+                                                                             GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                             Compiler * /* inCompiler */
+                                                                             COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_0 = this ;
+  ioArgument_ioWordAddress = temp_0.readProperty_mOrigin () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_actualInstruction.enterLabelAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_actualInstruction::method_enterLabelAtAddress (GGS_baseline_5F_symbolTable & /* ioArgument__5F_ioRoutineSymbolTable */,
+                                                                                 GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                 Compiler * inCompiler
+                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_baseline_5F_assembly_5F_actualInstruction temp_0 = this ;
+  ioArgument_ioWordAddress = ioArgument_ioWordAddress.add_operation (callExtensionGetter_length ((const cPtr_baseline_5F_assembly_5F_actualInstruction *) temp_0.ptr (), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 68)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 68)) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_pseudo_BEGINOFROUTINE.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                                GGS_string & ioArgument_ioListFileContents,
+                                                                                                GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                                Compiler * inCompiler
+                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE temp_1 = this ;
+    test_0 = temp_1.readProperty_mIsRegular ().operator_and (GGS_bool (ComparisonKind::notEqual, ioArgument_ioWordAddress.operator_and (GGS_u_33__32_ (uint32_t (256U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 81)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 81)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      const GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE temp_2 = this ;
+      GenericArray <FixItDescription> fixItArray3 ;
+      inCompiler->emitSemanticError (temp_2.readProperty_mRoutineName ().readProperty_location (), GGS_string ("the 8th bit of the routine address is not 0; a regular routine should be begin in the first half of a page"), fixItArray3  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 82)) ;
+    }
+  }
+  {
+  const GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE temp_4 = this ;
+  routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (ioArgument_ioWordAddress, temp_4, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 84)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_pseudo_ENDOFROUTINE.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                              GGS_string & ioArgument_ioListFileContents,
+                                                                                              GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                              Compiler * inCompiler
+                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_1 = this ;
+    test_0 = GGS_bool (ComparisonKind::greaterThan, ioArgument_ioWordAddress.objectCompare (temp_1.readProperty_mPage ().multiply_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 93)).add_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 93)))).boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_2 = this ;
+      const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_3 = this ;
+      const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_4 = this ;
+      GenericArray <FixItDescription> fixItArray5 ;
+      inCompiler->emitSemanticError (temp_2.readProperty_mRoutineName ().readProperty_location (), GGS_string ("the routine is too large, it does not lie in page ").add_operation (temp_3.readProperty_mPage ().getter_string (SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (GGS_string (" ("), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (ioArgument_ioWordAddress.subtract_operation (temp_4.readProperty_mPage ().multiply_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (GGS_u_33__32_ (uint32_t (512U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).getter_string (SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)).add_operation (GGS_string (" word(s) in excess)"), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)), fixItArray5  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 94)) ;
+    }
+  }
+  {
+  const GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE temp_6 = this ;
+  routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (ioArgument_ioWordAddress, temp_6, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 96)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_pseudo_ORG.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                     GGS_string & ioArgument_ioListFileContents,
+                                                                                     GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                     Compiler * inCompiler
+                                                                                     COMMA_UNUSED_LOCATION_ARGS) {
+  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_0 = this ;
+  ioArgument_ioWordAddress = temp_0.readProperty_mOrigin () ;
+  {
+  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_1 = this ;
+  routine_setEmitAddress_3F_ (temp_1.readProperty_mOrigin ().multiply_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 106)), inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 106)) ;
+  }
+  {
+  const GGS_baseline_5F_assembly_5F_pseudo_5F_ORG temp_2 = this ;
+  routine_emitNoBaselineCodeAtWordAddress_3F__3F__26_ (ioArgument_ioWordAddress, temp_2, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 107)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_instruction_FD.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_instruction_5F_FD::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                         GGS_string & ioArgument_ioListFileContents,
+                                                                                         GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_code_4742 ;
+  const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_0 = this ;
+  switch (temp_0.readProperty_mInstruction ().enumValue ()) {
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::invalid:
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_addwf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (448U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_andwf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (320U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_comf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (576U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (192U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decfsz:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (704U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (640U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incfsz:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (15360U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_iorwf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (256U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_movf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (512U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rlf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (832U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rrf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (768U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_subwf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (128U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_swapf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (896U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_xorwf:
+    {
+      var_code_4742 = GGS_u_33__32_ (uint32_t (384U)) ;
+    }
+    break ;
+  }
+  GalgasBool test_1 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_1) {
+    const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_2 = this ;
+    test_1 = temp_2.readProperty_m_5F_W_5F_isDestination ().operator_not (SOURCE_FILE ("baseline_build_binary_code.galgas4", 134)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_1) {
+      var_code_4742 = var_code_4742.operator_or (GGS_u_33__32_ (uint32_t (32U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 135)) ;
+    }
+  }
+  const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_3 = this ;
+  var_code_4742 = var_code_4742.operator_or (temp_3.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 137)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 137)) ;
+  {
+  const GGS_baseline_5F_assembly_5F_instruction_5F_FD temp_4 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_4742, ioArgument_ioWordAddress, temp_4, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 138)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_instruction_F.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_instruction_5F_F::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                        GGS_string & ioArgument_ioListFileContents,
+                                                                                        GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                        Compiler * inCompiler
+                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_code_5701 ;
+  const GGS_baseline_5F_assembly_5F_instruction_5F_F temp_0 = this ;
+  switch (temp_0.readProperty_mInstruction ().enumValue ()) {
+  case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::invalid:
+    break ;
+  case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_clrf:
+    {
+      var_code_5701 = GGS_u_33__32_ (uint32_t (96U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_movwf:
+    {
+      var_code_5701 = GGS_u_33__32_ (uint32_t (32U)) ;
+    }
+    break ;
+  }
+  const GGS_baseline_5F_assembly_5F_instruction_5F_F temp_1 = this ;
+  var_code_5701 = var_code_5701.operator_or (temp_1.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 152)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 152)) ;
+  {
+  const GGS_baseline_5F_assembly_5F_instruction_5F_F temp_2 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_5701, ioArgument_ioWordAddress, temp_2, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 153)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_instruction_FB.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_instruction_5F_FB::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                         GGS_string & ioArgument_ioListFileContents,
+                                                                                         GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                         Compiler * inCompiler
+                                                                                         COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_code_6239 ;
+  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_0 = this ;
+  switch (temp_0.readProperty_mInstruction ().enumValue ()) {
+  case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::invalid:
+    break ;
+  case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::enum_bcf:
+    {
+      var_code_6239 = GGS_u_33__32_ (uint32_t (1024U)) ;
+    }
+    break ;
+  case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::enum_bsf:
+    {
+      var_code_6239 = GGS_u_33__32_ (uint32_t (1280U)) ;
+    }
+    break ;
+  }
+  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_1 = this ;
+  var_code_6239 = var_code_6239.operator_or (temp_1.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 167)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 167)) ;
+  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_2 = this ;
+  var_code_6239 = var_code_6239.operator_or (temp_2.readProperty_mBitNumber ().left_shift_operation (GGS_bigint::bigintFromU64 (5UL), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 168)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 168)) ;
+  {
+  const GGS_baseline_5F_assembly_5F_instruction_5F_FB temp_3 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_6239, ioArgument_ioWordAddress, temp_3, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 169)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_instruction_BitTestSkip.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                                  GGS_string & ioArgument_ioListFileContents,
+                                                                                                  GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                                  Compiler * inCompiler
+                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_code_6835 ;
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_1 = this ;
+    test_0 = temp_1.readProperty_mSkipIfSet ().boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      var_code_6835 = GGS_u_33__32_ (uint32_t (1792U)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    var_code_6835 = GGS_u_33__32_ (uint32_t (1536U)) ;
+  }
+  const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_2 = this ;
+  var_code_6835 = var_code_6835.operator_or (temp_2.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 185)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 185)) ;
+  const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_3 = this ;
+  var_code_6835 = var_code_6835.operator_or (temp_3.readProperty_mBitNumber ().left_shift_operation (GGS_bigint::bigintFromU64 (5UL), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 186)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 186)) ;
+  {
+  const GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip temp_4 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_6835, ioArgument_ioWordAddress, temp_4, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 187)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_GOTO.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_GOTO::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable constinArgument_inRoutineSymbolTable,
+                                                                            GGS_string & ioArgument_ioListFileContents,
+                                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_targetAddress_7457 ;
+  const GGS_baseline_5F_assembly_5F_GOTO temp_0 = this ;
+  constinArgument_inRoutineSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabel (), var_targetAddress_7457, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 197)) ;
+  {
+  const GGS_baseline_5F_assembly_5F_GOTO temp_1 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (2560U)).operator_or (var_targetAddress_7457.operator_and (GGS_u_33__32_ (uint32_t (511U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 199)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 199)), ioArgument_ioWordAddress, temp_1, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 199)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_SKIP.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_SKIP::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                            GGS_string & ioArgument_ioListFileContents,
+                                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_UNUSED_LOCATION_ARGS) {
+  {
+  const GGS_baseline_5F_assembly_5F_SKIP temp_0 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (2560U)).operator_or (ioArgument_ioWordAddress.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)).operator_and (GGS_u_33__32_ (uint32_t (511U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)), ioArgument_ioWordAddress, temp_0, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 208)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_CALL.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_CALL::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable constinArgument_inRoutineSymbolTable,
+                                                                            GGS_string & ioArgument_ioListFileContents,
+                                                                            GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                            Compiler * inCompiler
+                                                                            COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_targetAddress_8297 ;
+  const GGS_baseline_5F_assembly_5F_CALL temp_0 = this ;
+  constinArgument_inRoutineSymbolTable.method_searchKey (temp_0.readProperty_mTargetLabel (), var_targetAddress_8297, inCompiler COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 218)) ;
+  {
+  const GGS_baseline_5F_assembly_5F_CALL temp_1 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (GGS_u_33__32_ (uint32_t (2304U)).operator_or (var_targetAddress_8297.operator_and (GGS_u_33__32_ (uint32_t (255U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 220)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 220)), ioArgument_ioWordAddress, temp_1, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 220)) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//   Overriding extension proc @baseline_assembly_incDecRegisterInCondition.generateBinaryCodeAtAddress
+//--------------------------------------------------------------------------------------------------
+
+void cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition::method_generateBinaryCodeAtAddress (const GGS_baseline_5F_symbolTable /* constinArgument__5F_inRoutineSymbolTable */,
+                                                                                                 GGS_string & ioArgument_ioListFileContents,
+                                                                                                 GGS_u_33__32_ & ioArgument_ioWordAddress,
+                                                                                                 Compiler * inCompiler
+                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
+  GGS_u_33__32_ var_code_8700 ;
+  GalgasBool test_0 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_0) {
+    const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_1 = this ;
+    test_0 = temp_1.readProperty_mIncrement ().boolEnum () ;
+    if (GalgasBool::boolTrue == test_0) {
+      var_code_8700 = GGS_u_33__32_ (uint32_t (960U)) ;
+    }
+  }
+  if (GalgasBool::boolFalse == test_0) {
+    var_code_8700 = GGS_u_33__32_ (uint32_t (704U)) ;
+  }
+  GalgasBool test_2 = GalgasBool::boolTrue ;
+  if (GalgasBool::boolTrue == test_2) {
+    const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_3 = this ;
+    test_2 = temp_3.readProperty_m_5F_W_5F_isDestination ().operator_not (SOURCE_FILE ("baseline_build_binary_code.galgas4", 235)).boolEnum () ;
+    if (GalgasBool::boolTrue == test_2) {
+      var_code_8700 = var_code_8700.operator_or (GGS_u_33__32_ (uint32_t (32U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 236)) ;
+    }
+  }
+  const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_4 = this ;
+  var_code_8700 = var_code_8700.operator_or (temp_4.readProperty_mRegisterDescription ().readProperty_mRegisterAddress ().operator_and (GGS_u_33__32_ (uint32_t (31U)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 238)) COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 238)) ;
+  {
+  const GGS_baseline_5F_assembly_5F_incDecRegisterInCondition temp_5 = this ;
+  routine_emitBaselineCodeAtWordAddress_3F__26__3F__26_ (var_code_8700, ioArgument_ioWordAddress, temp_5, ioArgument_ioListFileContents, inCompiler  COMMA_SOURCE_FILE ("baseline_build_binary_code.galgas4", 239)) ;
+  }
 }
 

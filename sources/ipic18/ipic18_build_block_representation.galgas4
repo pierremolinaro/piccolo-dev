@@ -158,14 +158,14 @@ override proc @pic18Instruction_FDA.analyzeSimpleInstruction
     inRegisterTable,
     inConstantMap,
     !writeAccess:not self.m_W_isDestination,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?*,
     !?ioUsedRegisters
   )
   outInstruction = @ipic18_intermediate_instruction_FDA (
     self.mInstructionLocation,
     self.mInstruction_FDA_base_code,
-    IPICregisterDescription,
+    ipicregisterdescription,
     self.m_W_isDestination
   )
 }
@@ -188,24 +188,24 @@ override proc @pic18Instruction_FA.analyzeSimpleInstruction
     inRegisterTable,
     inConstantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?*,
     !?ioUsedRegisters
   )
   let @FA_sequential_instruction_base_code code
   switch self.mFAinstruction
-  case CLRF : code = @FA_sequential_instruction_base_code. CLRF
-  case MOVWF : code = @FA_sequential_instruction_base_code. MOVWF
-  case MULWF : code = @FA_sequential_instruction_base_code. MULWF
-  case NEGF : code = @FA_sequential_instruction_base_code. NEGF
-  case SETF : code = @FA_sequential_instruction_base_code. SETF
-  case CPFSEQ, CPFSGT, CPFSLT, TSTFSZ :
+  case clrf : code = @FA_sequential_instruction_base_code. clrf
+  case movwf : code = @FA_sequential_instruction_base_code. movwf
+  case mulwf : code = @FA_sequential_instruction_base_code. mulwf
+  case negf : code = @FA_sequential_instruction_base_code. negf
+  case setf : code = @FA_sequential_instruction_base_code. setf
+  case cpfseq, cpfsgt, cpfslt, tstfsz :
     error @location. nowhere : "*** INTERNAL ERROR ***" spoil code
   end
   outInstruction = @ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
     code,
-    IPICregisterDescription)
+    ipicregisterdescription)
 }
 
 //----------------------------------------------------------------------------*
@@ -258,7 +258,7 @@ override proc @pic18Instruction_FBA.analyzeSimpleInstruction
     inRegisterTable,
     inConstantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?let @bitSliceTable bitSliceTable,
     !?ioUsedRegisters
   )
@@ -272,7 +272,7 @@ override proc @pic18Instruction_FBA.analyzeSimpleInstruction
   outInstruction = @ipic18_intermediate_instruction_FBA (
     self.mInstructionLocation,
     self.mBitOrientedOp,
-    IPICregisterDescription,
+    ipicregisterdescription,
     bitNumber)
 }
 
@@ -602,16 +602,16 @@ override proc @pic18Instruction_savebank.analyze
   ?!@stringset ioUsedRegisters
 ) {
 //--- Get values for BSR register
-  let BSRregister = @registerExpression (
+  let bsrregister = @registerExpression (
      @( "BSR", .here),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  BSRregister.analyzeRegisterExpressionWithoutCheckingBank
+  bsrregister.analyzeRegisterExpressionWithoutCheckingBank
     (inRegisterTable,
     inConstantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpressionWithoutBSRIndication BSR_IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpressionWithoutBSRIndication bsr_ipicregisterdescription,
     !?ioUsedRegisters
   )
 //--- Get values for register used for saving
@@ -625,7 +625,7 @@ override proc @pic18Instruction_savebank.analyze
 //--- Generate "MOVFF BSR, save_register" instruction
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_MOVFF (
     self.mInstructionLocation,
-    BSR_IPICregisterDescription,
+    bsr_ipicregisterdescription,
     save_IPICregisterDescription
   ),
   @u32.max,
@@ -658,7 +658,7 @@ override proc @pic18Instruction_savebank.analyze
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_MOVFF (
     self.mInstructionLocation,
     save_IPICregisterDescription,
-    BSR_IPICregisterDescription
+    bsr_ipicregisterdescription
   ),
   @u32.max,
   0)
@@ -721,7 +721,7 @@ override proc @pic18Instruction_repetitionStatique.analyze
   end
 //--- Generate instruction list (other passes)
   var idx = lowerBound + 1
-  loop ((upperBound - lowerBound + 1).u32) while (idx <= upperBound) && (@application.errorCount == 0) do
+  loop while (idx <= upperBound) && (@application.errorCount == 0) do
     var constantMap = inConstantMap
     !?constantMap.insertKey (self.mConstantName, idx)
     analyzeInstructionList (
@@ -945,12 +945,12 @@ override proc @pic18Instruction_LTBLPTR.analyze
   end
   let @u32 address = result.u32
 //--- Upper byte
-  let TBLPTRU = @registerExpression (
+  let tblptru = @registerExpression (
     @lstring ( "TBLPTRU", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRU.analyzeRegisterExpression
+  tblptru.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -964,7 +964,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
   if upper == 0 then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. CLRF,
+      @FA_sequential_instruction_base_code. clrf,
       outIPICregisterDescription
     ),
     @u32.max,
@@ -972,7 +972,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
   elsif upper == 0xFF then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. SETF,
+      @FA_sequential_instruction_base_code. setf,
       outIPICregisterDescription
     ),
     @u32.max,
@@ -980,26 +980,26 @@ override proc @pic18Instruction_LTBLPTR.analyze
   else
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
-      @literal_instruction_opcode. MOVLW,
+      @literal_instruction_opcode. movlw,
       upper
     ),
     @u32.max,
     0)
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. MOVWF,
+      @FA_sequential_instruction_base_code. movwf,
       outIPICregisterDescription
     ),
     @u32.max,
     0)
   end
 //--- High byte
-  let TBLPTRH = @registerExpression (
+  let tblptrh = @registerExpression (
     @lstring ( "TBLPTRH", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRH.analyzeRegisterExpression
+  tblptrh.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1013,7 +1013,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
   if high == 0 then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. CLRF,
+      @FA_sequential_instruction_base_code. clrf,
       outIPICregisterDescription
     ),
     @u32.max,
@@ -1021,7 +1021,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
   elsif high == 0xFF then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. SETF,
+      @FA_sequential_instruction_base_code. setf,
       outIPICregisterDescription
     ),
     @u32.max,
@@ -1029,26 +1029,26 @@ override proc @pic18Instruction_LTBLPTR.analyze
   else
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
-      @literal_instruction_opcode. MOVLW,
+      @literal_instruction_opcode. movlw,
       high
     ),
     @u32.max,
     0)
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. MOVWF,
+      @FA_sequential_instruction_base_code. movwf,
       outIPICregisterDescription
     ),
     @u32.max,
     0)
   end
 //--- Low byte
-  let TBLPTRL = @registerExpression (
+  let tblptrl = @registerExpression (
     @lstring ("TBLPTRL", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRL.analyzeRegisterExpression
+  tblptrl.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1062,7 +1062,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
   if low == 0 then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. CLRF,
+      @FA_sequential_instruction_base_code. clrf,
       outIPICregisterDescription
     ),
     @u32.max,
@@ -1070,7 +1070,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
   elsif low == 0xFF then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. SETF,
+      @FA_sequential_instruction_base_code. setf,
       outIPICregisterDescription
     ),
     @u32.max,
@@ -1078,14 +1078,14 @@ override proc @pic18Instruction_LTBLPTR.analyze
   else
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
-      @literal_instruction_opcode. MOVLW,
+      @literal_instruction_opcode. movlw,
       low
     ),
     @u32.max,
     0)
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
-      @FA_sequential_instruction_base_code. MOVWF,
+      @FA_sequential_instruction_base_code. movwf,
       outIPICregisterDescription
     ),
     @u32.max,
@@ -1121,12 +1121,12 @@ override proc @pic18Instruction_LDATA16PTR.analyze
     error self.mDataIndex: "index should be < " + data.count
   end
 //--- Upper byte
-  let TBLPTRU = @registerExpression (
+  let tblptru = @registerExpression (
     @lstring ( "TBLPTRU", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRU.analyzeRegisterExpression
+  tblptru.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1146,19 +1146,19 @@ override proc @pic18Instruction_LDATA16PTR.analyze
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
-    @FA_sequential_instruction_base_code. MOVWF,
+    @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
   @u32.max,
   0
   )
 //--- High byte
-  let TBLPTRH = @registerExpression (
+  let tblptrh = @registerExpression (
     @lstring ("TBLPTRH", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRH.analyzeRegisterExpression
+  tblptrh.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1178,19 +1178,19 @@ override proc @pic18Instruction_LDATA16PTR.analyze
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
-    @FA_sequential_instruction_base_code. MOVWF,
+    @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
   @u32.max,
   0
   )
 //--- Low byte
-  let TBLPTRL = @registerExpression (
+  let tblptrl = @registerExpression (
     @lstring ( "TBLPTRL", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRL.analyzeRegisterExpression
+  tblptrl.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1210,7 +1210,7 @@ override proc @pic18Instruction_LDATA16PTR.analyze
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
-    @FA_sequential_instruction_base_code. MOVWF,
+    @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
   @u32.max,
@@ -1245,12 +1245,12 @@ override proc @pic18Instruction_LDATA8PTR.analyze
     error self.mDataIndex: "index should be < " + (data.count * 2)
   end
 //--- Upper byte
-  let TBLPTRU = @registerExpression (
+  let tblptru = @registerExpression (
     @lstring ( "TBLPTRU", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRU.analyzeRegisterExpression
+  tblptru.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1270,19 +1270,19 @@ override proc @pic18Instruction_LDATA8PTR.analyze
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
-    @FA_sequential_instruction_base_code. MOVWF,
+    @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
   @u32.max,
   0
   )
 //--- High byte
-  let TBLPTRH = @registerExpression (
+  let tblptrh = @registerExpression (
     @lstring ("TBLPTRH", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRH.analyzeRegisterExpression
+  tblptrh.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1302,19 +1302,19 @@ override proc @pic18Instruction_LDATA8PTR.analyze
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
-    @FA_sequential_instruction_base_code. MOVWF,
+    @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
   @u32.max,
   0
   )
 //--- Low byte
-  let TBLPTRL = @registerExpression (
+  let tblptrl = @registerExpression (
     @lstring ( "TBLPTRL", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TBLPTRL.analyzeRegisterExpression
+  tblptrl.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     ioCurrentBank,
     inRegisterTable,
@@ -1334,7 +1334,7 @@ override proc @pic18Instruction_LDATA8PTR.analyze
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
-    @FA_sequential_instruction_base_code. MOVWF,
+    @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
   @u32.max,
@@ -1779,7 +1779,7 @@ override proc @pic18Instruction_IF_BitTest.analyze
     inRegisterTable,
     inConstantMap,
     !writeAccess:false,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?let @bitSliceTable bitSliceTable,
     !?ioUsedRegisters
   )
@@ -1812,7 +1812,7 @@ override proc @pic18Instruction_IF_BitTest.analyze
     self.mInstructionLocation,
     embeddedInstruction,
     self.mSkipIfSet,
-    IPICregisterDescription,
+    ipicregisterdescription,
     bitNumber
   ),
   @u32.max,
@@ -1839,10 +1839,10 @@ override proc @pic18Instruction_IF_FA_SEMI_COLON.analyze
   ?!@stringset ioUsedRegisters ) {
   let @ipic18_compare_register_instruction_base_code baseCode
   switch self.mOpCode
-    case CPFSEQ : baseCode = @ipic18_compare_register_instruction_base_code. CPFSEQ
-    case CPFSGT : baseCode = @ipic18_compare_register_instruction_base_code. CPFSGT
-    case CPFSLT : baseCode = @ipic18_compare_register_instruction_base_code. CPFSLT
-    case TSTFSZ : baseCode = @ipic18_compare_register_instruction_base_code. TSTFSZ
+    case cpfseq : baseCode = @ipic18_compare_register_instruction_base_code. cpfseq
+    case cpfsgt : baseCode = @ipic18_compare_register_instruction_base_code. cpfsgt
+    case cpfslt : baseCode = @ipic18_compare_register_instruction_base_code. cpfslt
+    case tstfsz : baseCode = @ipic18_compare_register_instruction_base_code. tstfsz
   end
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -1850,7 +1850,7 @@ override proc @pic18Instruction_IF_FA_SEMI_COLON.analyze
     inRegisterTable,
     inConstantMap,
     !writeAccess:false,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?*,
     !?ioUsedRegisters
   )
@@ -1876,7 +1876,7 @@ override proc @pic18Instruction_IF_FA_SEMI_COLON.analyze
     self.mInstructionLocation,
     embeddedInstruction,
     baseCode,
-    IPICregisterDescription
+    ipicregisterdescription
   ),
   @u32.max,
   0)
@@ -1903,13 +1903,13 @@ override proc @pic18Instruction_IF_IncDec.analyze
 //---
   let @skip_instruction_FDA_base_code baseCode
   if self.mIncrement & self.mSkipIfZero then
-    baseCode = @skip_instruction_FDA_base_code. INCFSZ
+    baseCode = @skip_instruction_FDA_base_code. incfsz
   elsif self.mIncrement & not self.mSkipIfZero then
-    baseCode = @skip_instruction_FDA_base_code. INFSNZ
+    baseCode = @skip_instruction_FDA_base_code. infsnz
   elsif (not self.mIncrement) & self.mSkipIfZero then
-    baseCode = @skip_instruction_FDA_base_code. DECFSZ
+    baseCode = @skip_instruction_FDA_base_code. decfsz
   else
-    baseCode = @skip_instruction_FDA_base_code. DCFSNZ
+    baseCode = @skip_instruction_FDA_base_code. dcfsnz
   end
 //---
   self.mRegisterExpression.analyzeRegisterExpression
@@ -1918,7 +1918,7 @@ override proc @pic18Instruction_IF_IncDec.analyze
     inRegisterTable,
     inConstantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?*,
     !?ioUsedRegisters
   )
@@ -1944,7 +1944,7 @@ override proc @pic18Instruction_IF_IncDec.analyze
     self.mInstructionLocation,
     embeddedInstruction,
     baseCode,
-    IPICregisterDescription,
+    ipicregisterdescription,
     self.m_W_isDestination
   ),
   @u32.max,
@@ -2519,11 +2519,11 @@ override proc @pic18Instruction_block.analyze
   var blockInitialBankSelectionMap =@blockInitialBankSelectionMap ()
   !?blockInitialBankSelectionMap.insertKey (self.mStartBlockName, ioCurrentBank, "")
 //--- Compute block accessiblity
-  var accessibleBlockSet =@stringset.setWithString( self.mStartBlockName.string)
-  var handledBlockSet =@stringset ()
+  var accessibleBlockSet = @stringset (!string: self.mStartBlockName.string)
+  var handledBlockSet = @stringset ()
   var @bool continueAccessibilityExploration = true
   var @bool continuesInSequence = false
-  loop( self.mBlockList.count + 1) while continueAccessibilityExploration do
+  loop while continueAccessibilityExploration do
     continueAccessibilityExploration = false
     for currentBlockName in accessibleBlockSet - handledBlockSet do
       handledBlockSet ++= currentBlockName
@@ -2638,7 +2638,7 @@ override proc @pic18RegisterComparisonCondition.analyzeCondition
     inRegisterTable,
     inConstantMap,
     !writeAccess:false,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?*,
     !?ioUsedRegisters
   )
@@ -2672,14 +2672,14 @@ override proc @pic18RegisterComparisonCondition.analyzeCondition
       location,
       @ipic18JumpTerminator ( location, inConditionFalseLabel, @jumpInstructionKind. ipicRelative),
       @ipic18JumpTerminator ( location, inConditionTrueLabel, @jumpInstructionKind. ipicRelative),
-      IPICregisterDescription,
+      ipicregisterdescription,
       ipicComparison)
   else
     outCurrentBlockTerminator = @pic18RegisterComparisonTerminator (
       location,
       @ipic18JumpTerminator ( location, inConditionTrueLabel, @jumpInstructionKind. ipicRelative),
       @ipic18JumpTerminator ( location, inConditionFalseLabel, @jumpInstructionKind. ipicRelative),
-      IPICregisterDescription,
+      ipicregisterdescription,
       ipicComparison)
   end
 }
@@ -2703,7 +2703,7 @@ override proc @pic18IncDecRegisterInCondition.analyzeCondition
     inRegisterTable,
     inConstantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?*,
     !?ioUsedRegisters
   )
@@ -2714,7 +2714,7 @@ override proc @pic18IncDecRegisterInCondition.analyzeCondition
       location,
       @ipic18JumpTerminator ( location, inConditionTrueLabel, @jumpInstructionKind. ipicRelative),
       @ipic18JumpTerminator ( location, inConditionFalseLabel, @jumpInstructionKind. ipicRelative),
-      IPICregisterDescription,
+      ipicregisterdescription,
       self.mIncrement,
       self.m_W_isDestination)
   else
@@ -2722,7 +2722,7 @@ override proc @pic18IncDecRegisterInCondition.analyzeCondition
       location,
       @ipic18JumpTerminator ( location, inConditionFalseLabel, @jumpInstructionKind. ipicRelative),
       @ipic18JumpTerminator ( location, inConditionTrueLabel, @jumpInstructionKind. ipicRelative),
-      IPICregisterDescription,
+      ipicregisterdescription,
       self.mIncrement,
       self.m_W_isDestination)
   end
@@ -2747,7 +2747,7 @@ override proc @pic18RegisterTestCondition.analyzeCondition
     inRegisterTable,
     inConstantMap,
     !writeAccess:false,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?*,
     !?ioUsedRegisters
   )
@@ -2758,13 +2758,13 @@ override proc @pic18RegisterTestCondition.analyzeCondition
       location,
       @ipic18JumpTerminator ( location, inConditionTrueLabel, @jumpInstructionKind. ipicRelative),
       @ipic18JumpTerminator ( location, inConditionFalseLabel, @jumpInstructionKind. ipicRelative),
-      IPICregisterDescription)
+      ipicregisterdescription)
   else
     outCurrentBlockTerminator = @pic18TestRegisterTerminator (
       location,
       @ipic18JumpTerminator ( location, inConditionFalseLabel, @jumpInstructionKind. ipicRelative),
       @ipic18JumpTerminator ( location, inConditionTrueLabel, @jumpInstructionKind. ipicRelative),
-      IPICregisterDescription)
+      ipicregisterdescription)
   end
 }
 
@@ -2787,7 +2787,7 @@ override proc @pic18BitTestInStructuredCondition.analyzeCondition
     inRegisterTable,
     inConstantMap,
     !writeAccess:false,
-    ?let @ipic18_intermediate_registerExpression IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression ipicregisterdescription,
     ?let @bitSliceTable bitSliceTable,
     !?ioUsedRegisters
   )
@@ -2804,7 +2804,7 @@ override proc @pic18BitTestInStructuredCondition.analyzeCondition
     location,
     @ipic18JumpTerminator (location, inConditionFalseLabel, @jumpInstructionKind.ipicRelative),
     @ipic18JumpTerminator (location, inConditionTrueLabel, @jumpInstructionKind.ipicRelative),
-    IPICregisterDescription,
+    ipicregisterdescription,
     bitNumber
   )
 }
@@ -3147,8 +3147,7 @@ proc build_ipic18_block_representation_list
   end
 //-------------------------------- At 0x0C, 0x10, 0x14, generate the bootloader entry points (if they exists)
   entryPoint = 0x0C
-  loop( tempBootloaderRoutineDeclarationList.count)
-  while (tempBootloaderRoutineDeclarationList.count > 0) & (entryPoint < 0x18)
+  loop while (tempBootloaderRoutineDeclarationList.count > 0) & (entryPoint < 0x18)
   do
     !?tempBootloaderRoutineDeclarationList.removeFirst (?let r)
     let @lstring routineName = r.mRoutineName
@@ -3320,74 +3319,74 @@ proc build_ipic18_block_representation_list
 //-------------------------------- Add computed goto, rcall, ... utility routines
 //  They wil be removed by optimizer if there are useless
 //--- Description of register WREG
-  let WREGregister = @registerExpression (
+  let wregregister = @registerExpression (
     @lstring ("WREG", .here),
     @immediatInteger ( @(0, .here)),
     .here
    )
-  WREGregister.analyzeRegisterExpression
+  wregregister.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     0, // Current bank
     inRegisterTable,
     constantMap,
     !writeAccess:false,
-    ?let @ipic18_intermediate_registerExpression WREG_IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression wreg_ipicregisterdescription,
     ?*,
     !?usedRegisters
   )
 //--- Description of register TOSL
-  let TOSLregister = @registerExpression (
+  let toslregister = @registerExpression (
     @lstring ( "TOSL", .here),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TOSLregister.analyzeRegisterExpression
+  toslregister.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     0, // Current bank
     inRegisterTable,
     constantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpression TOSL_IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression tosl_ipicregisterdescription,
     ?*,
     !?usedRegisters
   )
 //--- Description of register TOSH
-  let TOSHregister = @registerExpression (
+  let toshregister = @registerExpression (
     @lstring ("TOSH", .here),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TOSHregister.analyzeRegisterExpression
+  toshregister.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     0, // Current bank
     inRegisterTable,
     constantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpression TOSH_IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression tosh_ipicregisterdescription,
     ?*,
     !?usedRegisters
   )
 //--- Description of register TOSU
-  let TOSUregister = @registerExpression (
+  let tosuregister = @registerExpression (
     @lstring ("TOSU", .here),
     @immediatInteger ( @(0, .here)),
     .here
   )
-  TOSUregister.analyzeRegisterExpression
+  tosuregister.analyzeRegisterExpression
     (inAccessBankSplitOffset,
     0, // Current bank
     inRegisterTable,
     constantMap,
     !writeAccess:true,
-    ?let @ipic18_intermediate_registerExpression TOSU_IPICregisterDescription,
+    ?let @ipic18_intermediate_registerExpression tosu_ipicregisterdescription,
     ?*,
     !?usedRegisters
   )
 //---
-  let @ipic18SequentialInstruction ADDWF_WREG = @ipic18_intermediate_instruction_FDA (
+  let @ipic18SequentialInstruction addwf_wreg = @ipic18_intermediate_instruction_FDA (
     @location.here,
-    @pic18Instruction_FDA_base_code_AST. ADDWF,
-    WREG_IPICregisterDescription,
+    @pic18Instruction_FDA_base_code_AST. addwf,
+    wreg_ipicregisterdescription,
     true
   ) // ADDWF WREG, W
 
@@ -3395,7 +3394,7 @@ proc build_ipic18_block_representation_list
   let goto4Block = @ipic18Block (
     @u32.max, // Relocatable
     "_computed_goto_4".nowhere,
-    [@ipic18SequentialInstructionWithMinMax] [@(ADDWF_WREG, @u32.max, 0)],
+    [@ipic18SequentialInstructionWithMinMax] [@(addwf_wreg, @u32.max, 0)],
     @ipic18JumpTerminator ( @location. nowhere, "_computed_goto_2".nowhere, @jumpInstructionKind. ipicRelative),
     @u32.max,
     0
@@ -3403,25 +3402,25 @@ proc build_ipic18_block_representation_list
   generatedBlockList ++= goto4Block
 //--- computed_goto2
   var goto2InstructionList =[@ipic18SequentialInstructionWithMinMax] ()
-  goto2InstructionList ++= @(ADDWF_WREG, @u32.max, 0)
+  goto2InstructionList ++= @(addwf_wreg, @u32.max, 0)
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_FDA (
     @location.here,
-    @pic18Instruction_FDA_base_code_AST. ADDWF,
-    TOSL_IPICregisterDescription,
+    @pic18Instruction_FDA_base_code_AST. addwf,
+    tosl_ipicregisterdescription,
     false), @u32.max, 0) // ADDWF TOSL, F)
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
     @location.here,
-    @literal_instruction_opcode. MOVLW,
+    @literal_instruction_opcode. movlw,
     0), @u32.max, 0) // MOVLW 0
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_FDA (
     @location.here,
-    @pic18Instruction_FDA_base_code_AST. ADDWFC,
-    TOSH_IPICregisterDescription,
+    @pic18Instruction_FDA_base_code_AST. addwfc,
+    tosh_ipicregisterdescription,
     false), @u32.max, 0) // ADDWFC TOSH, F
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_FDA (
     @location.here,
-    @pic18Instruction_FDA_base_code_AST. ADDWFC,
-    TOSU_IPICregisterDescription,
+    @pic18Instruction_FDA_base_code_AST. addwfc,
+    tosu_ipicregisterdescription,
     false
     ),
     @u32.max,

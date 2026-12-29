@@ -248,7 +248,7 @@ class @ipic18_intermediate_instruction_FDA : @ipic18SequentialInstruction {
 //----------------------------------------------------*
 
 enum @FA_sequential_instruction_base_code {
-  case CLRF  case MOVWF  case MULWF  case NEGF  case SETF
+  case clrf  case movwf  case mulwf  case negf  case setf
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
@@ -374,7 +374,7 @@ class @ipic18_skip_instruction_BitTestSkip : @ipic18_condition_skip_instruction 
 //----------------------------------------------------*
 
 enum @ipic18_compare_register_instruction_base_code {
-  case CPFSEQ  case CPFSGT  case CPFSLT  case TSTFSZ
+  case cpfseq  case cpfsgt  case cpfslt  case tstfsz
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
@@ -387,7 +387,7 @@ class @ipic18_skip_instruction_compare_register : @ipic18_condition_skip_instruc
 //----------------------------------------------------*
 
 enum @skip_instruction_FDA_base_code {
-  case DECFSZ  case DCFSNZ  case INCFSZ  case INFSNZ
+  case decfsz  case dcfsnz  case incfsz  case infsnz
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————

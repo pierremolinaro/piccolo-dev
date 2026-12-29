@@ -227,8 +227,7 @@ override proc @midrange_intermediate_instruction_MNOP.buildAssemblyCode
     warning self.mOccurrenceFactor: "No generated code"
   end
   var @u32 idx = 0
-  loop( self.mOccurrenceFactor.u32)
-  while idx < self.mOccurrenceFactor.u32
+  loop while idx < self.mOccurrenceFactor.u32
   do
     ioString += "  NOP\n"
     idx += 1

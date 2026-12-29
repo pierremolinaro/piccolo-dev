@@ -118,20 +118,20 @@ proc @midrange_intermediate_pseudo_ORG.generateBinaryCodeAtAddress
 
 func @midrange_instruction_FD_base_code.basecode () -> @u32 {
   switch self
-  case ADDWF : result = 0x0700
-  case ANDWF : result = 0x0500
-  case COMF : result = 0x0900
-  case DECF : result = 0x0300
-  case DECFSZ : result = 0x0B00
-  case INCF : result = 0x0A00
-  case INCFSZ : result = 0x0F00
-  case IORWF : result = 0x0400
-  case MOVF : result = 0x0800
-  case RLF : result = 0x0D00
-  case RRF : result = 0x0C00
-  case SUBWF : result = 0x0200
-  case SWAPF : result = 0x0E00
-  case XORWF : result = 0x0600
+  case addwf : result = 0x0700
+  case andwf : result = 0x0500
+  case comf : result = 0x0900
+  case decf : result = 0x0300
+  case decfsz : result = 0x0B00
+  case incf : result = 0x0A00
+  case incfsz : result = 0x0F00
+  case iorwf : result = 0x0400
+  case movf : result = 0x0800
+  case rlf : result = 0x0D00
+  case rrf : result = 0x0C00
+  case subwf : result = 0x0200
+  case swapf : result = 0x0E00
+  case xorwf : result = 0x0600
   end
 }
 
@@ -157,8 +157,8 @@ override proc @midrange_intermediate_instruction_FD.generateBinaryCodeAtAddress
 
 func @midrange_F_instruction_base_code.baseCode () -> @u32 {
   switch self
-  case CLRF   : result = 0x0180
-  case MOVWF  : result = 0x0080
+  case clrf   : result = 0x0180
+  case movwf  : result = 0x0080
   end
 }
 
@@ -181,8 +181,8 @@ override proc @midrange_intermediate_instruction_F.generateBinaryCodeAtAddress
 
 func @midrange_bit_oriented_op.baseCode () -> @u32 {
   switch self
-  case BCF : result = 0x1000
-  case BSF : result = 0x1400
+  case bcf : result = 0x1000
+  case bsf : result = 0x1400
   end
 }
 
@@ -287,17 +287,17 @@ override proc @midrange_intermediate_JUMP.generateBinaryCodeAtAddress
   var usedRegisters =@stringset ()
   inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //--- Get values for PCLATH register
-  let PCLATH_register = @registerExpression (
+  let pclath_register = @registerExpression (
     @lstring ("PCLATH", .here),
     @immediatInteger ( @(0, @location.here)),
     .here
   )
-  PCLATH_register.resolveMidrangeAccess
+  pclath_register.resolveMidrangeAccess
     (inTotalBankCount,
     @u32.max, // Means unknown bank
     inRegisterTable,
     inConstantMap,
-    ?let PCLATH_IPICregisterDescription,
+    ?let pclath_ipicregisterdescription,
     ?*,
     !?usedRegisters
   )
@@ -305,14 +305,14 @@ override proc @midrange_intermediate_JUMP.generateBinaryCodeAtAddress
   switch self.mBit11
   case set   :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1400 | (3 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1400 | (3 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BSF PCLATH, 3",
       !?ioListFileContents
      )
   case clear :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1000 | (3 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1000 | (3 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BCF PCLATH, 3",
       !?ioListFileContents
@@ -322,14 +322,14 @@ override proc @midrange_intermediate_JUMP.generateBinaryCodeAtAddress
   switch self.mBit12
   case set   :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1400 | (4 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1400 | (4 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BSF PCLATH, 4",
       !?ioListFileContents
      )
   case clear :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1000 | (4 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1000 | (4 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BCF PCLATH, 4",
       !?ioListFileContents
@@ -368,17 +368,17 @@ override proc @midrange_intermediate_JSR.generateBinaryCodeAtAddress
 //---
   inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //--- Get values for PCLATH register
-  let PCLATH_register = @registerExpression (
+  let pclath_register = @registerExpression (
     @lstring ("PCLATH", @location.here),
     @immediatInteger ( @(0, @location.here)),
     .here
   )
-  PCLATH_register.resolveMidrangeAccess
+  pclath_register.resolveMidrangeAccess
     (inTotalBankCount,
     @u32.max, // Means unknown bank
     inRegisterTable,
     inConstantMap,
-    ?let PCLATH_IPICregisterDescription,
+    ?let pclath_ipicregisterdescription,
     ?*,
     !?usedRegisters
   )
@@ -386,14 +386,14 @@ override proc @midrange_intermediate_JSR.generateBinaryCodeAtAddress
   switch self.mBit11
   case set :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1400 | (3 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1400 | (3 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BSF PCLATH, 3",
       !?ioListFileContents
      )
   case clear :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1000 | (3 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1000 | (3 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BCF PCLATH, 3",
       !?ioListFileContents
@@ -403,14 +403,14 @@ override proc @midrange_intermediate_JSR.generateBinaryCodeAtAddress
   switch self.mBit12
   case set :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1400 | (4 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1400 | (4 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BSF PCLATH, 4",
       !?ioListFileContents
      )
   case clear :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1000 | (4 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1000 | (4 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BCF PCLATH, 4",
       !?ioListFileContents
@@ -421,14 +421,14 @@ override proc @midrange_intermediate_JSR.generateBinaryCodeAtAddress
   switch self.mBit11
   case set :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1000 | (3 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1000 | (3 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BCF PCLATH, 3",
       !?ioListFileContents
      )
   case clear :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1400 | (3 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1400 | (3 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BSF PCLATH, 3",
       !?ioListFileContents
@@ -438,14 +438,14 @@ override proc @midrange_intermediate_JSR.generateBinaryCodeAtAddress
   switch self.mBit12
   case set :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1000 | (4 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1000 | (4 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BCF PCLATH, 4",
       !?ioListFileContents
      )
   case clear :
     emitMidrangeDirectCodeAtWordAddress (
-       0x1400 | (4 << 7) | (PCLATH_IPICregisterDescription.mRegisterAddress & 0x7F),
+       0x1400 | (4 << 7) | (pclath_ipicregisterdescription.mRegisterAddress & 0x7F),
       !?ioAddress,
       "BSF PCLATH, 4",
       !?ioListFileContents
@@ -576,13 +576,13 @@ override proc @midrange_intermediate_instruction_SLEEP.generateBinaryCodeAtAddre
 
 func @midrange_literal_instruction_opcode.baseCode () -> @u32 {
   switch self
-  case ADDLW : result = 0x3E00
-  case ANDLW : result = 0x3900
-  case IORLW : result = 0x3800
-  case MOVLW : result = 0x3000
-  case RETLW : result = 0x3400
-  case SUBLW : result = 0x3C00
-  case XORLW : result = 0x3A00
+  case addlw : result = 0x3E00
+  case andlw : result = 0x3900
+  case iorlw : result = 0x3800
+  case movlw : result = 0x3000
+  case retlw : result = 0x3400
+  case sublw : result = 0x3C00
+  case xorlw : result = 0x3A00
   end
 }
 
@@ -632,8 +632,7 @@ override proc @midrange_intermediate_instruction_MNOP.generateBinaryCodeAtAddres
     warning self.mOccurrenceFactor: "No generated code"
   end
   var @u32 idx = 0
-  loop( self.mOccurrenceFactor.u32)
-  while idx < self.mOccurrenceFactor.u32
+  loop while idx < self.mOccurrenceFactor.u32
   do
     emitMidrangeDirectCodeAtWordAddress ( 0x0000, !?ioAddress, "NOP", !?ioListFileContents )
     idx += 1

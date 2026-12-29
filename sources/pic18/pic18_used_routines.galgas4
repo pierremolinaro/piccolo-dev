@@ -345,7 +345,7 @@ func pic18_computeUsedRoutines
   ?let [@routineDeclaration] inUserRoutineDeclarationListForUserProgramImplementation
   ) -> @stringset {
 //--- Main routine is used
-  result = @stringset. setWithString ( "main")
+  result = @stringset (!string: "main")
 //--- Routines called by interrupt routines are used
   for it in  inInterruptDefinitionList do
     addPic18UsedRoutinesFromInstructionList (
@@ -364,8 +364,7 @@ func pic18_computeUsedRoutines
   end
 //--- Loop for accumulating used routines
   var s = @stringset ()
-  loop (inRoutineDefinitionList.count)
-  while s != result do
+  loop while s != result do
     s = result
     for r in inRoutineDefinitionList do
       if result.contains (r.mRoutineName.string) then

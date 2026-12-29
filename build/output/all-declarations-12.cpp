@@ -1,644 +1,6 @@
 #include "all-declarations-12.h"
 
 //--------------------------------------------------------------------------------------------------
-//   Routine pic18BootloaderSpecificationAnalysis????????!!!!!
-//--------------------------------------------------------------------------------------------------
-
-void routine_pic_31__38_BootloaderSpecificationAnalysis_3F__3F__3F__3F__3F__3F__3F__3F__21__21__21__21__21_ (const GGS_string constinArgument_inSourceFileName,
-                                                                                                             const GGS_lstring constinArgument_inBootloaderName,
-                                                                                                             const GGS_lstring constinArgument_inDeviceName,
-                                                                                                             const GGS__5B_routineDeclaration_5D_ constinArgument_inBootloaderRoutineDeclarationList,
-                                                                                                             const GGS_bootloaderReservedRAMmap constinArgument_inBootloaderReservedRAMmap,
-                                                                                                             const GGS_lu_33__32_ constinArgument_inReservedRomSize,
-                                                                                                             const GGS__5B_routineDeclaration_5D_ constinArgument_inUserRoutineDeclarationList,
-                                                                                                             const GGS__5B_ramDefinition_5D_ constinArgument_inSharedRamDefinitionList,
-                                                                                                             GGS_string & outArgument_outListFileContents,
-                                                                                                             GGS_piccoloDeviceModel & outArgument_outPiccoloDeviceModel,
-                                                                                                             GGS_u_33__32_ & outArgument_outAccessBankSplitOffset,
-                                                                                                             GGS_ramBankTable & outArgument_outRamBank,
-                                                                                                             GGS_registerTable & outArgument_outRegisterTable,
-                                                                                                             Compiler * inCompiler
-                                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  outArgument_outListFileContents.drop () ; // Release 'out' argument
-  outArgument_outPiccoloDeviceModel.drop () ; // Release 'out' argument
-  outArgument_outAccessBankSplitOffset.drop () ; // Release 'out' argument
-  outArgument_outRamBank.drop () ; // Release 'out' argument
-  outArgument_outRegisterTable.drop () ; // Release 'out' argument
-  GGS_string var_sourceFileBaseName_733 = constinArgument_inSourceFileName.getter_lastPathComponent (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 18)).getter_deletingPathExtension (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 18)) ;
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::notEqual, var_sourceFileBaseName_733.objectCompare (constinArgument_inBootloaderName.readProperty_string ())).boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      GenericArray <FixItDescription> fixItArray1 ;
-      inCompiler->emitSemanticError (constinArgument_inBootloaderName.readProperty_location (), GGS_string ("the bootloader name ('").add_operation (constinArgument_inBootloaderName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 20)).add_operation (GGS_string ("') should be identical to the file base name '"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 20)).add_operation (var_sourceFileBaseName_733, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 21)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 21)), fixItArray1  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 20)) ;
-    }
-  }
-  outArgument_outListFileContents = GGS_string::makeEmptyString () ;
-  {
-  routine_parseDeviceDefinition_3F__21_ (constinArgument_inDeviceName, outArgument_outPiccoloDeviceModel, inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 25)) ;
-  }
-  switch (outArgument_outPiccoloDeviceModel.readProperty_mProcessorType ().enumValue ()) {
-  case GGS_processorType::Enumeration::invalid:
-    break ;
-  case GGS_processorType::Enumeration::enum_pic_31__38__5F__36__30_:
-    {
-      outArgument_outAccessBankSplitOffset = GGS_u_33__32_ (uint32_t (96U)) ;
-    }
-    break ;
-  case GGS_processorType::Enumeration::enum_pic_31__38__5F__38__30_:
-    {
-      outArgument_outAccessBankSplitOffset = GGS_u_33__32_ (uint32_t (128U)) ;
-    }
-    break ;
-  case GGS_processorType::Enumeration::enum_midrange:
-    {
-      GenericArray <FixItDescription> fixItArray2 ;
-      inCompiler->emitSemanticError (constinArgument_inDeviceName.readProperty_location (), GGS_string ("a midrange device is not accepted here"), fixItArray2  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 29)) ;
-      outArgument_outAccessBankSplitOffset.drop () ; // Release error dropped variable
-    }
-    break ;
-  case GGS_processorType::Enumeration::enum_baseline:
-    {
-      GenericArray <FixItDescription> fixItArray3 ;
-      inCompiler->emitSemanticError (constinArgument_inDeviceName.readProperty_location (), GGS_string ("a baseline device is not accepted here"), fixItArray3  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 30)) ;
-      outArgument_outAccessBankSplitOffset.drop () ; // Release error dropped variable
-    }
-    break ;
-  }
-  outArgument_outListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 33)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 33)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 33)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("BOOTLOADER FOOTPRINT").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 34)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 34)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 34)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 34)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 35)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 35)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 35)) ;
-  GalgasBool test_4 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_4) {
-    test_4 = GGS_bool (ComparisonKind::greaterOrEqual, constinArgument_inReservedRomSize.readProperty_u_33__32_ ().objectCompare (outArgument_outPiccoloDeviceModel.readProperty_mRomSize ().readProperty_u_33__32_ ())).boolEnum () ;
-    if (GalgasBool::boolTrue == test_4) {
-      GenericArray <FixItDescription> fixItArray5 ;
-      inCompiler->emitSemanticError (constinArgument_inReservedRomSize.readProperty_location (), GGS_string ("reserved size for bootloader (").add_operation (constinArgument_inReservedRomSize.readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 38)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 37)).add_operation (GGS_string (" bytes) is greater than ROM size ("), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 38)).add_operation (outArgument_outPiccoloDeviceModel.readProperty_mRomSize ().readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 39)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 38)).add_operation (GGS_string (" bytes) of "), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 39)).add_operation (constinArgument_inDeviceName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 39)).add_operation (GGS_string (" micro controller"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 40)), fixItArray5  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 37)) ;
-    }
-  }
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("ROM size : ").add_operation (constinArgument_inReservedRomSize.readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 42)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 42)).add_operation (GGS_string (" bytes.\n\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 42)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 42)) ;
-  outArgument_outRamBank = outArgument_outPiccoloDeviceModel.readProperty_mRamBankTable () ;
-  UpEnumerator_bootloaderReservedRAMmap enumerator_2431 (constinArgument_inBootloaderReservedRAMmap) ;
-  while (enumerator_2431.hasCurrentObject ()) {
-    GGS_u_33__32_ var_firstAddress_2500 ;
-    GGS_u_33__32_ var_firstFreeAddress_2519 ;
-    GGS_u_33__32_ var_lastAddressPlusOne_2542 ;
-    GGS__5B_u_33__32__5D_ var__5F_mirrorOffsetList_2567 ;
-    outArgument_outRamBank.method_searchKey (enumerator_2431.current (HERE).readProperty_lkey (), var_firstAddress_2500, var_firstFreeAddress_2519, var_lastAddressPlusOne_2542, var__5F_mirrorOffsetList_2567, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 46)) ;
-    var_firstFreeAddress_2519 = var_firstFreeAddress_2519.add_operation (enumerator_2431.current (HERE).readProperty_mReservedSize ().readProperty_u_33__32_ (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 47)) ;
-    GalgasBool test_6 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_6) {
-      test_6 = GGS_bool (ComparisonKind::greaterThan, var_firstFreeAddress_2519.objectCompare (var_lastAddressPlusOne_2542)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_6) {
-        GenericArray <FixItDescription> fixItArray7 ;
-        inCompiler->emitSemanticError (enumerator_2431.current (HERE).readProperty_mReservedSize ().readProperty_location (), GGS_string ("reserved size is greater than size of '").add_operation (enumerator_2431.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 49)).add_operation (GGS_string ("' bank ("), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 49)).add_operation (var_lastAddressPlusOne_2542.subtract_operation (var_firstAddress_2500, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 50)).getter_string (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 50)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 49)).add_operation (GGS_string (" bytes)"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 50)), fixItArray7  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 49)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_6) {
-      {
-      outArgument_outRamBank.setter_setMFirstFreeAddressForKey (var_firstFreeAddress_2519, enumerator_2431.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 52)) ;
-      }
-      outArgument_outListFileContents.plusAssignOperation(GGS_string ("'").add_operation (enumerator_2431.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 53)).add_operation (GGS_string ("' RAM size : "), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 53)).add_operation (enumerator_2431.current (HERE).readProperty_mReservedSize ().readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 53)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 53)).add_operation (GGS_string (" bytes (from "), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 53)).add_operation (var_firstAddress_2500.getter_hexString (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 54)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 53)).add_operation (GGS_string (" to "), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 54)).add_operation (var_firstFreeAddress_2519.subtract_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 54)).getter_hexString (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 54)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 54)).add_operation (GGS_string (").\n\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 54)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 53)) ;
-    }
-    enumerator_2431.gotoNextObject () ;
-  }
-  outArgument_outListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 58)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 58)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 58)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("BOOTLOADER ROUTINES").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 59)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 59)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 59)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 59)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 60)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 60)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 60)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("Routine").getter_leftPadding (GGS_u_33__32_ (uint32_t (40U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 61)).add_operation (GGS_string (" Entry point address\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 61)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 61)) ;
-  GGS_stringset var_routineNameSet_3529 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  GGS_u_33__32_ var_entryPointAddress_3570 = GGS_u_33__32_ (uint32_t (4U)) ;
-  UpEnumerator__5B_routineDeclaration_5D_ enumerator_3605 (constinArgument_inBootloaderRoutineDeclarationList) ;
-  while (enumerator_3605.hasCurrentObject ()) {
-    GalgasBool test_8 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_8) {
-      test_8 = var_routineNameSet_3529.getter_contains (enumerator_3605.current (HERE).readProperty_mRoutineName ().readProperty_string () COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 65)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_8) {
-        GenericArray <FixItDescription> fixItArray9 ;
-        inCompiler->emitSemanticError (enumerator_3605.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("This routine is already declared"), fixItArray9  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 66)) ;
-      }
-    }
-    var_routineNameSet_3529.plusPlusAssignOperation (enumerator_3605.current (HERE).readProperty_mRoutineName ().readProperty_string ()  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 68)) ;
-    outArgument_outListFileContents.plusAssignOperation(enumerator_3605.current (HERE).readProperty_mRoutineName ().readProperty_string ().getter_leftPadding (GGS_u_33__32_ (uint32_t (40U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 69)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 69)).add_operation (var_entryPointAddress_3570.getter_hexString (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 69)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 69)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 69)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 69)) ;
-    var_entryPointAddress_3570 = var_entryPointAddress_3570.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 70)) ;
-    GalgasBool test_10 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_10) {
-      test_10 = GGS_bool (ComparisonKind::equal, var_entryPointAddress_3570.objectCompare (GGS_u_33__32_ (uint32_t (8U)))).boolEnum () ;
-      if (GalgasBool::boolTrue == test_10) {
-        var_entryPointAddress_3570 = GGS_u_33__32_ (uint32_t (12U)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_10) {
-      GalgasBool test_11 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_11) {
-        test_11 = GGS_bool (ComparisonKind::equal, var_entryPointAddress_3570.objectCompare (GGS_u_33__32_ (uint32_t (24U)))).boolEnum () ;
-        if (GalgasBool::boolTrue == test_11) {
-          var_entryPointAddress_3570 = GGS_u_33__32_ (uint32_t (28U)) ;
-        }
-      }
-    }
-    enumerator_3605.gotoNextObject () ;
-  }
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 77)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 79)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 79)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 79)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("*").add_operation (GGS_string ("USER PROGRAM ROUTINES").getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (117U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 80)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 80)).add_operation (GGS_string ("*\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 80)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 80)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 81)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 81)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 81)) ;
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("Routine").getter_leftPadding (GGS_u_33__32_ (uint32_t (40U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 82)).add_operation (GGS_string (" Entry point address\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 82)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 82)) ;
-  var_entryPointAddress_3570 = constinArgument_inReservedRomSize.readProperty_u_33__32_ () ;
-  UpEnumerator__5B_routineDeclaration_5D_ enumerator_4593 (constinArgument_inUserRoutineDeclarationList) ;
-  while (enumerator_4593.hasCurrentObject ()) {
-    GalgasBool test_12 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_12) {
-      test_12 = var_routineNameSet_3529.getter_contains (enumerator_4593.current (HERE).readProperty_mRoutineName ().readProperty_string () COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 85)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_12) {
-        GenericArray <FixItDescription> fixItArray13 ;
-        inCompiler->emitSemanticError (enumerator_4593.current (HERE).readProperty_mRoutineName ().readProperty_location (), GGS_string ("This routine is already declared"), fixItArray13  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 86)) ;
-      }
-    }
-    var_routineNameSet_3529.plusPlusAssignOperation (enumerator_4593.current (HERE).readProperty_mRoutineName ().readProperty_string ()  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 88)) ;
-    outArgument_outListFileContents.plusAssignOperation(enumerator_4593.current (HERE).readProperty_mRoutineName ().readProperty_string ().getter_leftPadding (GGS_u_33__32_ (uint32_t (40U)), GGS_char (utf32 (32)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 89)).add_operation (GGS_string (" "), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 89)).add_operation (var_entryPointAddress_3570.getter_hexString (SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 89)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 89)).add_operation (GGS_string ("\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 89)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 89)) ;
-    var_entryPointAddress_3570 = var_entryPointAddress_3570.add_operation (GGS_u_33__32_ (uint32_t (4U)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 90)) ;
-    enumerator_4593.gotoNextObject () ;
-  }
-  outArgument_outListFileContents.plusAssignOperation(GGS_string ("\n"), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 92)) ;
-  outArgument_outRegisterTable = outArgument_outPiccoloDeviceModel.readProperty_mRegisterTable () ;
-  GGS_stringset joker_5199 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  {
-  GGS_declaredByteMap joker_5328 ; // Joker input parameter
-  routine_analyze_5F_ram_5F_sections_3F__3F__3F__26__26__3F__26__26__21_ (GGS_string ("SHARED VARIABLES"), constinArgument_inSharedRamDefinitionList, GGS_constantMap::init (inCompiler COMMA_HERE), joker_5199, outArgument_outRamBank, outArgument_outPiccoloDeviceModel.readProperty_mRegisterTable (), outArgument_outListFileContents, outArgument_outRegisterTable, joker_5328, inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 95)) ;
-  }
-  outArgument_outListFileContents.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 106)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 106)), inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_specification_semantics.galgas4", 106)) ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Routine pic18_analyze??
-//--------------------------------------------------------------------------------------------------
-
-void routine_pic_31__38__5F_analyze_3F__3F_ (const GGS_pic_31__38_AST constinArgument_inPiccoloModel,
-                                             const GGS_string constinArgument_inSourceFileName,
-                                             Compiler * inCompiler
-                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_sourceFileBaseName_560 = constinArgument_inSourceFileName.getter_lastPathComponent (SOURCE_FILE ("pic18_semantics.galgas4", 12)).getter_deletingPathExtension (SOURCE_FILE ("pic18_semantics.galgas4", 12)) ;
-  GalgasBool test_0 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::notEqual, var_sourceFileBaseName_560.objectCompare (constinArgument_inPiccoloModel.readProperty_mProgramName ().readProperty_string ())).boolEnum () ;
-    if (GalgasBool::boolTrue == test_0) {
-      GenericArray <FixItDescription> fixItArray1 ;
-      inCompiler->emitSemanticError (constinArgument_inPiccoloModel.readProperty_mProgramName ().readProperty_location (), GGS_string ("the program name ('").add_operation (constinArgument_inPiccoloModel.readProperty_mProgramName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 14)).add_operation (GGS_string ("') should be identical to the file base name '"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 14)).add_operation (var_sourceFileBaseName_560, inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 15)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 15)), fixItArray1  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 14)) ;
-    }
-  }
-  GGS_string var_listFileContents_898 = GGS_string::makeEmptyString () ;
-  GGS_piccoloDeviceModel var_piccoloDeviceModel_996 ;
-  GGS_u_33__32_ var_accessBankSplitOffset_1026 ;
-  GGS_ramBankTable var_ramBank_1068 ;
-  GGS_bootloaderReservedRAMmap var_bootloaderReservedRAMmap_1108 ;
-  GGS__5B_routineDeclaration_5D_ var_bootloaderRoutineDeclarationListForBootloaderImplementation_1204 ;
-  GGS__5B_routineDeclaration_5D_ var_userRoutineDeclarationListForBootloaderImplementation_1292 ;
-  GGS__5B_routineDeclaration_5D_ var_bootloaderRoutineDeclarationListForUserProgramImplementation_1374 ;
-  GGS__5B_routineDeclaration_5D_ var_userRoutineDeclarationListForUserProgramImplementation_1463 ;
-  GGS_lu_33__32_ var_bootloaderReservedROMsize_1530 ;
-  GGS_registerTable var_registerTable_1677 ;
-  GGS_string var_piccoloDeviceName_1705 ;
-  switch (constinArgument_inPiccoloModel.readProperty_mProgramKind ().enumValue ()) {
-  case GGS_programKind::Enumeration::invalid:
-    break ;
-  case GGS_programKind::Enumeration::enum_regularProgram:
-    {
-      var_piccoloDeviceName_1705 = constinArgument_inPiccoloModel.readProperty_mDeviceNameOrBootLoaderReference ().readProperty_string () ;
-      {
-      routine_parseDeviceDefinition_3F__21_ (constinArgument_inPiccoloModel.readProperty_mDeviceNameOrBootLoaderReference (), var_piccoloDeviceModel_996, inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 33)) ;
-      }
-      switch (var_piccoloDeviceModel_996.readProperty_mProcessorType ().enumValue ()) {
-      case GGS_processorType::Enumeration::invalid:
-        break ;
-      case GGS_processorType::Enumeration::enum_pic_31__38__5F__36__30_:
-        {
-          var_accessBankSplitOffset_1026 = GGS_u_33__32_ (uint32_t (96U)) ;
-        }
-        break ;
-      case GGS_processorType::Enumeration::enum_pic_31__38__5F__38__30_:
-        {
-          var_accessBankSplitOffset_1026 = GGS_u_33__32_ (uint32_t (128U)) ;
-        }
-        break ;
-      case GGS_processorType::Enumeration::enum_midrange:
-        {
-          GenericArray <FixItDescription> fixItArray2 ;
-          inCompiler->emitSemanticError (constinArgument_inPiccoloModel.readProperty_mDeviceNameOrBootLoaderReference ().readProperty_location (), GGS_string ("a midrange device is not accepted here"), fixItArray2  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 37)) ;
-          var_accessBankSplitOffset_1026.drop () ; // Release error dropped variable
-        }
-        break ;
-      case GGS_processorType::Enumeration::enum_baseline:
-        {
-          GenericArray <FixItDescription> fixItArray3 ;
-          inCompiler->emitSemanticError (constinArgument_inPiccoloModel.readProperty_mDeviceNameOrBootLoaderReference ().readProperty_location (), GGS_string ("a baseline device is not accepted here"), fixItArray3  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 38)) ;
-          var_accessBankSplitOffset_1026.drop () ; // Release error dropped variable
-        }
-        break ;
-      }
-      var_ramBank_1068 = var_piccoloDeviceModel_996.readProperty_mRamBankTable () ;
-      var_bootloaderReservedRAMmap_1108 = GGS_bootloaderReservedRAMmap::init (inCompiler COMMA_HERE) ;
-      var_registerTable_1677 = var_piccoloDeviceModel_996.readProperty_mRegisterTable () ;
-      var_bootloaderRoutineDeclarationListForBootloaderImplementation_1204 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-      var_userRoutineDeclarationListForBootloaderImplementation_1292 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-      var_bootloaderRoutineDeclarationListForUserProgramImplementation_1374 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-      var_userRoutineDeclarationListForUserProgramImplementation_1463 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-      var_bootloaderReservedROMsize_1530 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 47)), inCompiler COMMA_HERE) ;
-    }
-    break ;
-  case GGS_programKind::Enumeration::enum_bootloaderProgram:
-    {
-      var_bootloaderRoutineDeclarationListForUserProgramImplementation_1374 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-      var_userRoutineDeclarationListForUserProgramImplementation_1463 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-      var_piccoloDeviceModel_996.drop () ;
-      var_piccoloDeviceName_1705.drop () ;
-      var_accessBankSplitOffset_1026.drop () ;
-      var_ramBank_1068.drop () ;
-      var_registerTable_1677.drop () ;
-      var_bootloaderReservedRAMmap_1108.drop () ;
-      var_bootloaderRoutineDeclarationListForBootloaderImplementation_1204.drop () ;
-      var_userRoutineDeclarationListForBootloaderImplementation_1292.drop () ;
-      var_bootloaderReservedROMsize_1530.drop () ;
-      cGrammar_pic_31__38__5F_grammar::_performSourceFileParsing_importBootloaderSpecification (inCompiler, constinArgument_inPiccoloModel.readProperty_mDeviceNameOrBootLoaderReference (), var_piccoloDeviceModel_996, var_piccoloDeviceName_1705, var_accessBankSplitOffset_1026, var_ramBank_1068, var_registerTable_1677, var_bootloaderReservedRAMmap_1108, var_bootloaderRoutineDeclarationListForBootloaderImplementation_1204, var_userRoutineDeclarationListForBootloaderImplementation_1292, var_bootloaderReservedROMsize_1530  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 51)) ;
-      UpEnumerator_ramBankTable enumerator_3639 (var_ramBank_1068) ;
-      while (enumerator_3639.hasCurrentObject ()) {
-        {
-        var_ramBank_1068.setter_setMFirstFreeAddressForKey (enumerator_3639.current (HERE).readProperty_mFirstAddress (), enumerator_3639.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 63)) ;
-        }
-        enumerator_3639.gotoNextObject () ;
-      }
-    }
-    break ;
-  case GGS_programKind::Enumeration::enum_userProgram:
-    {
-      var_piccoloDeviceModel_996.drop () ;
-      var_piccoloDeviceName_1705.drop () ;
-      var_accessBankSplitOffset_1026.drop () ;
-      var_ramBank_1068.drop () ;
-      var_registerTable_1677.drop () ;
-      var_bootloaderReservedRAMmap_1108.drop () ;
-      var_bootloaderRoutineDeclarationListForUserProgramImplementation_1374.drop () ;
-      var_userRoutineDeclarationListForUserProgramImplementation_1463.drop () ;
-      var_bootloaderReservedROMsize_1530.drop () ;
-      cGrammar_pic_31__38__5F_grammar::_performSourceFileParsing_importBootloaderSpecification (inCompiler, constinArgument_inPiccoloModel.readProperty_mDeviceNameOrBootLoaderReference (), var_piccoloDeviceModel_996, var_piccoloDeviceName_1705, var_accessBankSplitOffset_1026, var_ramBank_1068, var_registerTable_1677, var_bootloaderReservedRAMmap_1108, var_bootloaderRoutineDeclarationListForUserProgramImplementation_1374, var_userRoutineDeclarationListForUserProgramImplementation_1463, var_bootloaderReservedROMsize_1530  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 66)) ;
-      var_bootloaderRoutineDeclarationListForBootloaderImplementation_1204 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-      var_userRoutineDeclarationListForBootloaderImplementation_1292 = GGS__5B_routineDeclaration_5D_::init (inCompiler COMMA_HERE) ;
-    }
-    break ;
-  }
-  GGS_pic_31__38_MacroMap var_macroMap_4496 = GGS_pic_31__38_MacroMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_pic_31__38_MacroDefinition_5D_ enumerator_4537 (constinArgument_inPiccoloModel.readProperty_mMacroDefinitionList ()) ;
-  while (enumerator_4537.hasCurrentObject ()) {
-    {
-    var_macroMap_4496.setter_insertKey (enumerator_4537.current (HERE).readProperty_mMacroName (), enumerator_4537.current (HERE).readProperty_mConstantNameList (), enumerator_4537.current (HERE).readProperty_mInstructionList (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 83)) ;
-    }
-    enumerator_4537.gotoNextObject () ;
-  }
-  GGS_stringset var_usedRoutineSet_4725 = function_pic_31__38__5F_computeUsedRoutines (constinArgument_inPiccoloModel.readProperty_mInterruptDefinitionList (), constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList (), var_macroMap_4496, var_bootloaderRoutineDeclarationListForBootloaderImplementation_1204, var_userRoutineDeclarationListForUserProgramImplementation_1463, inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 86)) ;
-  GGS_declaredRoutineMap var_declaredRoutineMap_5006 = GGS_declaredRoutineMap::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_pic_31__38_RoutineDefinition_5D_ enumerator_5075 (constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList ()) ;
-  while (enumerator_5075.hasCurrentObject ()) {
-    {
-    var_declaredRoutineMap_5006.setter_insertKey (enumerator_5075.current (HERE).readProperty_mRoutineName (), enumerator_5075.current (HERE).readProperty_mRequiredBank (), enumerator_5075.current (HERE).readProperty_mReturnedBank (), enumerator_5075.current (HERE).readProperty_mPreservesBank (), enumerator_5075.current (HERE).readProperty_mIsNoReturn (), enumerator_5075.current (HERE).readProperty_mInstructionList (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 95)) ;
-    }
-    enumerator_5075.gotoNextObject () ;
-  }
-  GGS_stringset var_unusedDeclarationUnicity_5349 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_lstring_5D_ enumerator_5415 (constinArgument_inPiccoloModel.readProperty_mUnusedRoutineList ()) ;
-  while (enumerator_5415.hasCurrentObject ()) {
-    GalgasBool test_4 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_4) {
-      test_4 = var_declaredRoutineMap_5006.getter_contains (enumerator_5415.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 107)).operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 107)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_4) {
-        GenericArray <FixItDescription> fixItArray5 ;
-        inCompiler->emitSemanticError (enumerator_5415.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_5415.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 108)).add_operation (GGS_string ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 108)), fixItArray5  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 108)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_4) {
-      GalgasBool test_6 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_6) {
-        test_6 = var_unusedDeclarationUnicity_5349.getter_contains (enumerator_5415.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 109)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_6) {
-          GenericArray <FixItDescription> fixItArray7 ;
-          inCompiler->emitSemanticWarning (enumerator_5415.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_5415.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 110)).add_operation (GGS_string ("' routine is already declared as unused"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 110)), fixItArray7  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 110)) ;
-        }
-      }
-      if (GalgasBool::boolFalse == test_6) {
-        GalgasBool test_8 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_8) {
-          test_8 = var_usedRoutineSet_4725.getter_contains (enumerator_5415.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 111)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_8) {
-            GenericArray <FixItDescription> fixItArray9 ;
-            inCompiler->emitSemanticWarning (enumerator_5415.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_5415.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 112)).add_operation (GGS_string ("' routine is declared as unused, but is used"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 112)), fixItArray9  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 112)) ;
-          }
-        }
-      }
-    }
-    var_unusedDeclarationUnicity_5349.plusPlusAssignOperation (enumerator_5415.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 114)) ;
-    enumerator_5415.gotoNextObject () ;
-  }
-  UpEnumerator_declaredRoutineMap enumerator_5880 (var_declaredRoutineMap_5006) ;
-  while (enumerator_5880.hasCurrentObject ()) {
-    GalgasBool test_10 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_10) {
-      test_10 = var_usedRoutineSet_4725.getter_contains (enumerator_5880.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 117)).operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 117)).operator_and (var_unusedDeclarationUnicity_5349.getter_contains (enumerator_5880.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 117)).operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 117)) COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 117)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_10) {
-        GenericArray <FixItDescription> fixItArray11 ;
-        inCompiler->emitSemanticWarning (enumerator_5880.current (HERE).readProperty_lkey ().readProperty_location (), GGS_string ("the '").add_operation (enumerator_5880.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 118)).add_operation (GGS_string ("' routine is unused"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 118)), fixItArray11  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 118)) ;
-      }
-    }
-    enumerator_5880.gotoNextObject () ;
-  }
-  GGS_stringset var_inlinedRoutineSet_6153 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_lstring_5D_ enumerator_6213 (constinArgument_inPiccoloModel.readProperty_mInlinedRoutineList ()) ;
-  while (enumerator_6213.hasCurrentObject ()) {
-    GalgasBool test_12 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_12) {
-      test_12 = var_declaredRoutineMap_5006.getter_contains (enumerator_6213.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 124)).operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 124)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_12) {
-        GenericArray <FixItDescription> fixItArray13 ;
-        inCompiler->emitSemanticError (enumerator_6213.current (HERE).readProperty_location (), GGS_string ("the '").add_operation (enumerator_6213.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 125)).add_operation (GGS_string ("' routine is not declared"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 125)), fixItArray13  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 125)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_12) {
-      GalgasBool test_14 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_14) {
-        test_14 = var_usedRoutineSet_4725.getter_contains (enumerator_6213.current (HERE).readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 126)).operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 126)).boolEnum () ;
-        if (GalgasBool::boolTrue == test_14) {
-          GenericArray <FixItDescription> fixItArray15 ;
-          inCompiler->emitSemanticWarning (enumerator_6213.current (HERE).readProperty_location (), GGS_string ("useless declaration, the '").add_operation (enumerator_6213.current (HERE).readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 127)).add_operation (GGS_string ("' routine is unused"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 127)), fixItArray15  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 127)) ;
-        }
-      }
-      if (GalgasBool::boolFalse == test_14) {
-        var_inlinedRoutineSet_6153.plusPlusAssignOperation (enumerator_6213.current (HERE).readProperty_string ()  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 129)) ;
-      }
-    }
-    enumerator_6213.gotoNextObject () ;
-  }
-  GGS__5B_pic_31__38_InterruptDefinition_5D_ var_interruptDefinitionList_6572 = constinArgument_inPiccoloModel.readProperty_mInterruptDefinitionList () ;
-  GGS__5B_pic_31__38_RoutineDefinition_5D_ var_routineDefinitionList_6670 = constinArgument_inPiccoloModel.readProperty_mRoutineDefinitionList () ;
-  {
-  routine_pic_31__38_PerformRoutineInline_3F__3F__26__26_ (var_inlinedRoutineSet_6153, var_declaredRoutineMap_5006, var_interruptDefinitionList_6572, var_routineDefinitionList_6670, inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 134)) ;
-  }
-  UpEnumerator__5B_checkpic_5D_ enumerator_6963 (constinArgument_inPiccoloModel.readProperty_mCheckpicList ()) ;
-  while (enumerator_6963.hasCurrentObject ()) {
-    GGS_bool var_found_6994 = GGS_bool (false) ;
-    UpEnumerator__5B_lstring_5D_ enumerator_7023 (enumerator_6963.current (HERE).readProperty_mValueList ()) ;
-    bool bool_16 = var_found_6994.operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 143)).isValidAndTrue () ;
-    if (enumerator_7023.hasCurrentObject () && bool_16) {
-      while (enumerator_7023.hasCurrentObject () && bool_16) {
-        var_found_6994 = GGS_bool (ComparisonKind::equal, enumerator_7023.current (HERE).readProperty_string ().objectCompare (var_piccoloDeviceName_1705)) ;
-        enumerator_7023.gotoNextObject () ;
-        if (enumerator_7023.hasCurrentObject ()) {
-          bool_16 = var_found_6994.operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 143)).isValidAndTrue () ;
-        }
-      }
-    }
-    GalgasBool test_17 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_17) {
-      test_17 = var_found_6994.operator_not (SOURCE_FILE ("pic18_semantics.galgas4", 146)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_17) {
-        GenericArray <FixItDescription> fixItArray18 ;
-        inCompiler->emitSemanticError (enumerator_6963.current (HERE).readProperty_mErrorLocation (), GGS_string ("this code is not available for '").add_operation (var_piccoloDeviceName_1705, inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 147)).add_operation (GGS_string ("'"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 147)), fixItArray18  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 147)) ;
-      }
-    }
-    enumerator_6963.gotoNextObject () ;
-  }
-  GGS_bool var_hasHighInterrupt_7292 = GGS_bool (false) ;
-  GGS_bool var_highInterruptIsFast_7329 = GGS_bool (false) ;
-  GGS_bool var_hasLowInterrupt_7369 = GGS_bool (false) ;
-  GGS_bool var_lowInterruptIsFast_7405 = GGS_bool (false) ;
-  UpEnumerator__5B_pic_31__38_InterruptDefinition_5D_ enumerator_7443 (var_interruptDefinitionList_6572) ;
-  while (enumerator_7443.hasCurrentObject ()) {
-    GalgasBool test_19 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_19) {
-      test_19 = GGS_bool (ComparisonKind::equal, constinArgument_inPiccoloModel.readProperty_mProgramKind ().objectCompare (GGS_programKind::class_func_userProgram (SOURCE_FILE ("pic18_semantics.galgas4", 156)))).boolEnum () ;
-      if (GalgasBool::boolTrue == test_19) {
-        GenericArray <FixItDescription> fixItArray20 ;
-        inCompiler->emitSemanticError (enumerator_7443.current (HERE).readProperty_mInterruptName ().readProperty_location (), GGS_string ("interrupt routine is not allowed for a bootloader user program"), fixItArray20  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 157)) ;
-      }
-    }
-    GalgasBool test_21 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_21) {
-      test_21 = GGS_bool (ComparisonKind::equal, enumerator_7443.current (HERE).readProperty_mInterruptName ().readProperty_string ().objectCompare (GGS_string ("high"))).boolEnum () ;
-      if (GalgasBool::boolTrue == test_21) {
-        var_highInterruptIsFast_7329 = enumerator_7443.current (HERE).readProperty_mFastReturn () ;
-        GalgasBool test_22 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_22) {
-          test_22 = var_hasHighInterrupt_7292.boolEnum () ;
-          if (GalgasBool::boolTrue == test_22) {
-            GenericArray <FixItDescription> fixItArray23 ;
-            inCompiler->emitSemanticError (enumerator_7443.current (HERE).readProperty_mInterruptName ().readProperty_location (), GGS_string ("Only one 'high' interrupt routine is allowed"), fixItArray23  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 162)) ;
-          }
-        }
-        var_hasHighInterrupt_7292 = GGS_bool (true) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_21) {
-      GalgasBool test_24 = GalgasBool::boolTrue ;
-      if (GalgasBool::boolTrue == test_24) {
-        test_24 = GGS_bool (ComparisonKind::equal, enumerator_7443.current (HERE).readProperty_mInterruptName ().readProperty_string ().objectCompare (GGS_string ("low"))).boolEnum () ;
-        if (GalgasBool::boolTrue == test_24) {
-          var_lowInterruptIsFast_7405 = enumerator_7443.current (HERE).readProperty_mFastReturn () ;
-          GalgasBool test_25 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_25) {
-            test_25 = var_hasLowInterrupt_7369.boolEnum () ;
-            if (GalgasBool::boolTrue == test_25) {
-              GenericArray <FixItDescription> fixItArray26 ;
-              inCompiler->emitSemanticError (enumerator_7443.current (HERE).readProperty_mInterruptName ().readProperty_location (), GGS_string ("Only one 'low' interrupt routine is allowed"), fixItArray26  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 168)) ;
-            }
-          }
-          var_hasLowInterrupt_7369 = GGS_bool (true) ;
-        }
-      }
-      if (GalgasBool::boolFalse == test_24) {
-        GenericArray <FixItDescription> fixItArray27 ;
-        inCompiler->emitSemanticError (enumerator_7443.current (HERE).readProperty_mInterruptName ().readProperty_location (), GGS_string ("An interrupt routine should be named 'low' or 'high'"), fixItArray27  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 172)) ;
-      }
-    }
-    GalgasBool test_28 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_28) {
-      test_28 = var_highInterruptIsFast_7329.operator_and (var_lowInterruptIsFast_7405 COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 174)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_28) {
-        GenericArray <FixItDescription> fixItArray29 ;
-        inCompiler->emitSemanticError (enumerator_7443.current (HERE).readProperty_mInterruptName ().readProperty_location (), GGS_string ("either low interrupt or high interrupt can be \"fast\", not both"), fixItArray29  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 175)) ;
-      }
-    }
-    enumerator_7443.gotoNextObject () ;
-  }
-  GGS_actualConfigurationMap var_actualConfigurationMap_8464 ;
-  GalgasBool test_30 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_30) {
-    test_30 = GGS_bool (ComparisonKind::equal, constinArgument_inPiccoloModel.readProperty_mProgramKind ().objectCompare (GGS_programKind::class_func_userProgram (SOURCE_FILE ("pic18_semantics.galgas4", 180)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_30) {
-      UpEnumerator__5B_configDefinition_5D_ enumerator_8582 (constinArgument_inPiccoloModel.readProperty_mConfigDefinitionList ()) ;
-      while (enumerator_8582.hasCurrentObject ()) {
-        GenericArray <FixItDescription> fixItArray31 ;
-        inCompiler->emitSemanticError (enumerator_8582.current (HERE).readProperty_mDefinitionLocation (), GGS_string ("configuration is not allowed for a bootloader user program"), fixItArray31  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 182)) ;
-        enumerator_8582.gotoNextObject () ;
-      }
-      var_actualConfigurationMap_8464 = GGS_actualConfigurationMap::init (inCompiler COMMA_HERE) ;
-    }
-  }
-  if (GalgasBool::boolFalse == test_30) {
-    {
-    routine_buildConfig_3F__3F__26__21_ (var_piccoloDeviceModel_996.readProperty_mConfigRegisterMap (), constinArgument_inPiccoloModel.readProperty_mConfigDefinitionList (), var_listFileContents_898, var_actualConfigurationMap_8464, inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 186)) ;
-    }
-  }
-  GGS_u_33__32_ var_RAMsize_9012 = GGS_u_33__32_ (uint32_t (0U)) ;
-  UpEnumerator_ramBankTable enumerator_9035 (var_ramBank_1068) ;
-  while (enumerator_9035.hasCurrentObject ()) {
-    GalgasBool test_32 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_32) {
-      test_32 = GGS_bool (ComparisonKind::greaterThan, enumerator_9035.current (HERE).readProperty_mLastAddressPlusOne ().objectCompare (var_RAMsize_9012)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_32) {
-        var_RAMsize_9012 = enumerator_9035.current (HERE).readProperty_mLastAddressPlusOne () ;
-      }
-    }
-    enumerator_9035.gotoNextObject () ;
-  }
-  GGS_constantMap var_constantMap_9215 = GGS_constantMap::init (inCompiler COMMA_HERE) ;
-  {
-  var_constantMap_9215.setter_insertKey (GGS_lstring::init_21__21_ (GGS_string ("ROM_SIZE"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 203)), inCompiler COMMA_HERE), var_piccoloDeviceModel_996.readProperty_mRomSize ().readProperty_u_33__32_ ().getter_s_36__34_ (SOURCE_FILE ("pic18_semantics.galgas4", 203)), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 203)) ;
-  }
-  {
-  var_constantMap_9215.setter_insertKey (GGS_lstring::init_21__21_ (GGS_string ("RAM_SIZE"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 204)), inCompiler COMMA_HERE), var_RAMsize_9012.getter_s_36__34_ (SOURCE_FILE ("pic18_semantics.galgas4", 204)), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 204)) ;
-  }
-  GalgasBool test_33 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_33) {
-    test_33 = GGS_bool (ComparisonKind::notEqual, constinArgument_inPiccoloModel.readProperty_mProgramKind ().objectCompare (GGS_programKind::class_func_regularProgram (SOURCE_FILE ("pic18_semantics.galgas4", 206)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_33) {
-      GGS_lstring var_bootloaderSizeString_9587 = GGS_lstring::init_21__21_ (GGS_string ("BOOTLOADER_RESERVED_SIZE"), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 207)), inCompiler COMMA_HERE) ;
-      {
-      var_constantMap_9215.setter_insertKey (var_bootloaderSizeString_9587, var_bootloaderReservedROMsize_1530.readProperty_u_33__32_ ().getter_s_36__34_ (SOURCE_FILE ("pic18_semantics.galgas4", 208)), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 208)) ;
-      }
-    }
-  }
-  GGS_stringset var_usedRegisters_9792 = GGS_stringset::init (inCompiler COMMA_HERE) ;
-  UpEnumerator__5B_constantDefinition_5D_ enumerator_9848 (constinArgument_inPiccoloModel.readProperty_mConstantDefinitionList ()) ;
-  while (enumerator_9848.hasCurrentObject ()) {
-    GGS_s_36__34_ var_result_9957 ;
-    callExtensionMethod_eval ((cPtr_immediatExpression *) enumerator_9848.current (HERE).readProperty_mExpression ().ptr (), var_piccoloDeviceModel_996.readProperty_mRegisterTable (), var_constantMap_9215, var_result_9957, var_usedRegisters_9792, inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 213)) ;
-    GalgasBool test_34 = GalgasBool::boolTrue ;
-    if (GalgasBool::boolTrue == test_34) {
-      test_34 = var_piccoloDeviceModel_996.readProperty_mRegisterTable ().getter_contains (enumerator_9848.current (HERE).readProperty_mConstantName ().readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 214)).boolEnum () ;
-      if (GalgasBool::boolTrue == test_34) {
-        GenericArray <FixItDescription> fixItArray35 ;
-        inCompiler->emitSemanticError (enumerator_9848.current (HERE).readProperty_mConstantName ().readProperty_location (), GGS_string ("'").add_operation (enumerator_9848.current (HERE).readProperty_mConstantName ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 215)).add_operation (GGS_string ("' is already declared as ram register or special register"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 215)), fixItArray35  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 215)) ;
-      }
-    }
-    if (GalgasBool::boolFalse == test_34) {
-      {
-      var_constantMap_9215.setter_insertKey (enumerator_9848.current (HERE).readProperty_mConstantName (), var_result_9957, inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 217)) ;
-      }
-    }
-    enumerator_9848.gotoNextObject () ;
-  }
-  GGS_declaredByteMap var_declaredByteMap_10557 ;
-  {
-  routine_analyze_5F_ram_5F_sections_3F__3F__3F__26__26__3F__26__26__21_ (GGS_string ("DECLARED VARIABLES"), constinArgument_inPiccoloModel.readProperty_mRamDefinitionList (), var_constantMap_9215, var_usedRegisters_9792, var_ramBank_1068, var_piccoloDeviceModel_996.readProperty_mRegisterTable (), var_listFileContents_898, var_registerTable_1677, var_declaredByteMap_10557, inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 221)) ;
-  }
-  GalgasBool test_36 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_36) {
-    test_36 = GGS_bool (ComparisonKind::equal, constinArgument_inPiccoloModel.readProperty_mProgramKind ().objectCompare (GGS_programKind::class_func_bootloaderProgram (SOURCE_FILE ("pic18_semantics.galgas4", 233)))).boolEnum () ;
-    if (GalgasBool::boolTrue == test_36) {
-      UpEnumerator_ramBankTable enumerator_10783 (var_ramBank_1068) ;
-      while (enumerator_10783.hasCurrentObject ()) {
-        GalgasBool test_37 = GalgasBool::boolTrue ;
-        if (GalgasBool::boolTrue == test_37) {
-          test_37 = var_bootloaderReservedRAMmap_1108.getter_contains (enumerator_10783.current (HERE).readProperty_lkey ().readProperty_string () COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 235)).boolEnum () ;
-          if (GalgasBool::boolTrue == test_37) {
-            GGS_lu_33__32_ var_bootloaderReservedSize_10876 ;
-            var_bootloaderReservedRAMmap_1108.method_searchKey (enumerator_10783.current (HERE).readProperty_lkey (), var_bootloaderReservedSize_10876, inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 237)) ;
-            GalgasBool test_38 = GalgasBool::boolTrue ;
-            if (GalgasBool::boolTrue == test_38) {
-              test_38 = GGS_bool (ComparisonKind::greaterThan, enumerator_10783.current (HERE).readProperty_mFirstFreeAddress ().subtract_operation (enumerator_10783.current (HERE).readProperty_mFirstAddress (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 238)).objectCompare (var_bootloaderReservedSize_10876.readProperty_u_33__32_ ())).boolEnum () ;
-              if (GalgasBool::boolTrue == test_38) {
-                GenericArray <FixItDescription> fixItArray39 ;
-                inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 239)), GGS_string ("for '").add_operation (enumerator_10783.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 239)).add_operation (GGS_string ("' RAM bank, the bootloader implementation declares "), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 239)).add_operation (enumerator_10783.current (HERE).readProperty_mFirstFreeAddress ().subtract_operation (enumerator_10783.current (HERE).readProperty_mFirstAddress (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 240)).getter_string (SOURCE_FILE ("pic18_semantics.galgas4", 240)), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 239)).add_operation (GGS_string (" byte(s), althought the bootloader specification reserves "), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 240)).add_operation (var_bootloaderReservedSize_10876.readProperty_u_33__32_ ().getter_string (SOURCE_FILE ("pic18_semantics.galgas4", 242)), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 241)).add_operation (GGS_string (" byte(s)"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 242)), fixItArray39  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 239)) ;
-              }
-            }
-          }
-        }
-        if (GalgasBool::boolFalse == test_37) {
-          GalgasBool test_40 = GalgasBool::boolTrue ;
-          if (GalgasBool::boolTrue == test_40) {
-            test_40 = GGS_bool (ComparisonKind::greaterThan, enumerator_10783.current (HERE).readProperty_mFirstFreeAddress ().objectCompare (enumerator_10783.current (HERE).readProperty_mFirstAddress ())).boolEnum () ;
-            if (GalgasBool::boolTrue == test_40) {
-              GenericArray <FixItDescription> fixItArray41 ;
-              inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 246)), GGS_string ("for '").add_operation (enumerator_10783.current (HERE).readProperty_lkey ().readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 246)).add_operation (GGS_string ("' RAM bank, the bootloader implementation declares "), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 246)).add_operation (enumerator_10783.current (HERE).readProperty_mFirstFreeAddress ().subtract_operation (enumerator_10783.current (HERE).readProperty_mFirstAddress (), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 247)).getter_string (SOURCE_FILE ("pic18_semantics.galgas4", 247)), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 246)).add_operation (GGS_string (" byte(s), althought the bootloader specification reserves no space"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 247)), fixItArray41  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 246)) ;
-            }
-          }
-        }
-        enumerator_10783.gotoNextObject () ;
-      }
-    }
-  }
-  {
-  routine_build_5F_ipic_31__38__5F_block_5F_representation_5F_list_3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__3F__26_ (constinArgument_inSourceFileName, var_piccoloDeviceModel_996.readProperty_mRomSize ().readProperty_u_33__32_ ().getter_s_36__34_ (SOURCE_FILE ("pic18_semantics.galgas4", 255)), var_macroMap_4496, var_bootloaderRoutineDeclarationListForBootloaderImplementation_1204, var_userRoutineDeclarationListForBootloaderImplementation_1292, var_bootloaderReservedROMsize_1530, var_bootloaderRoutineDeclarationListForUserProgramImplementation_1374, var_userRoutineDeclarationListForUserProgramImplementation_1463, var_accessBankSplitOffset_1026, var_registerTable_1677, var_declaredByteMap_10557, var_routineDefinitionList_6670, constinArgument_inPiccoloModel.readProperty_mProgramKind (), var_constantMap_9215, var_usedRegisters_9792, constinArgument_inPiccoloModel.readProperty_mDataList (), var_interruptDefinitionList_6572, constinArgument_inPiccoloModel.readProperty_mUnusedRegisterList (), var_ramBank_1068, var_hasHighInterrupt_7292, var_hasLowInterrupt_7369, var_piccoloDeviceModel_996.readProperty_mDeviceName ().readProperty_string (), var_piccoloDeviceModel_996.readProperty_mRegisterTable (), var_actualConfigurationMap_8464, constinArgument_inPiccoloModel.readProperty_mEndOfProgram (), var_listFileContents_898, inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 253)) ;
-  }
-  GalgasBool test_42 = GalgasBool::boolTrue ;
-  if (GalgasBool::boolTrue == test_42) {
-    test_42 = GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("pic18_semantics.galgas4", 282)).boolEnum () ;
-    if (GalgasBool::boolTrue == test_42) {
-      var_listFileContents_898.plusAssignOperation(GGS_string::makeEmptyString ().getter_leftAndRightPadding (GGS_u_33__32_ (uint32_t (119U)), GGS_char (utf32 (42)) COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 283)).add_operation (GGS_string ("\n\n"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 283)), inCompiler  COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 283)) ;
-      GGS_string var_listFile_12889 = constinArgument_inSourceFileName.getter_deletingPathExtension (SOURCE_FILE ("pic18_semantics.galgas4", 284)).add_operation (GGS_string (".list"), inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 284)) ;
-      GGS_bool joker_13014 ; // Joker input parameter
-      var_listFileContents_898.method_writeToFileWhenDifferentContents (var_listFile_12889, joker_13014, inCompiler COMMA_SOURCE_FILE ("pic18_semantics.galgas4", 285)) ;
-    }
-  }
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @pic18Instruction_block.performInlining
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_pic_31__38_Instruction_5F_block::method_performInlining (const GGS_stringset constinArgument_inInlinedRoutineSet,
-                                                                   const GGS_declaredRoutineMap constinArgument_inDeclaredRoutineMap,
-                                                                   const GGS_stringset constinArgument_inCurrentlyInlinedRoutineSet,
-                                                                   GGS__5B_pic_31__38_PiccoloInstruction_5D_ & ioArgument_ioInstructionList,
-                                                                   Compiler * inCompiler
-                                                                   COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_pic_31__38_BlockInstructionBlock_5D_ var_inlinedBlockList_1157 = GGS__5B_pic_31__38_BlockInstructionBlock_5D_::init (inCompiler COMMA_HERE) ;
-  const GGS_pic_31__38_Instruction_5F_block temp_0 = this ;
-  UpEnumerator__5B_pic_31__38_BlockInstructionBlock_5D_ enumerator_1196 (temp_0.readProperty_mBlockList ()) ;
-  while (enumerator_1196.hasCurrentObject ()) {
-    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_1404 ;
-    {
-    routine_performInlineFromInstructionList_3F__3F__3F__3F__21_ (enumerator_1196.current (HERE).readProperty_mInstructionList (), constinArgument_inInlinedRoutineSet, constinArgument_inDeclaredRoutineMap, constinArgument_inCurrentlyInlinedRoutineSet, var_instructionList_1404, inCompiler  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 33)) ;
-    }
-    var_inlinedBlockList_1157.plusPlusAssignOperation (GGS_pic_31__38_BlockInstructionBlock::init_21__21__21__21_ (enumerator_1196.current (HERE).readProperty_mBlockName (), var_instructionList_1404, enumerator_1196.current (HERE).readProperty_mBlockTerminaisonForBlockInstruction (), enumerator_1196.current (HERE).readProperty_mEndOfBlock (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 40)) ;
-    enumerator_1196.gotoNextObject () ;
-  }
-  const GGS_pic_31__38_Instruction_5F_block temp_1 = this ;
-  const GGS_pic_31__38_Instruction_5F_block temp_2 = this ;
-  const GGS_pic_31__38_Instruction_5F_block temp_3 = this ;
-  ioArgument_ioInstructionList.plusPlusAssignOperation (GGS_pic_31__38_Instruction_5F_block::init_21__21__21__21_ (temp_1.readProperty_mInstructionLocation (), temp_2.readProperty_mStartBlockName (), var_inlinedBlockList_1157, temp_3.readProperty_mEndOfBlockInstruction (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 47)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//   Overriding extension proc @pic18Instruction_FOREVER.performInlining
-//--------------------------------------------------------------------------------------------------
-
-void cPtr_pic_31__38_Instruction_5F_FOREVER::method_performInlining (const GGS_stringset constinArgument_inInlinedRoutineSet,
-                                                                     const GGS_declaredRoutineMap constinArgument_inDeclaredRoutineMap,
-                                                                     const GGS_stringset constinArgument_inCurrentlyInlinedRoutineSet,
-                                                                     GGS__5B_pic_31__38_PiccoloInstruction_5D_ & ioArgument_ioInstructionList,
-                                                                     Compiler * inCompiler
-                                                                     COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_2251 ;
-  {
-  const GGS_pic_31__38_Instruction_5F_FOREVER temp_0 = this ;
-  routine_performInlineFromInstructionList_3F__3F__3F__3F__21_ (temp_0.readProperty_mInstructionList (), constinArgument_inInlinedRoutineSet, constinArgument_inDeclaredRoutineMap, constinArgument_inCurrentlyInlinedRoutineSet, var_instructionList_2251, inCompiler  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 63)) ;
-  }
-  const GGS_pic_31__38_Instruction_5F_FOREVER temp_1 = this ;
-  const GGS_pic_31__38_Instruction_5F_FOREVER temp_2 = this ;
-  ioArgument_ioInstructionList.plusPlusAssignOperation (GGS_pic_31__38_Instruction_5F_FOREVER::init_21__21__21_ (temp_1.readProperty_mInstructionLocation (), var_instructionList_2251, temp_2.readProperty_mEndOfInstructionList (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 70)) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //   Overriding extension proc @pic18Instruction_do_while.performInlining
 //--------------------------------------------------------------------------------------------------
 
@@ -653,7 +15,7 @@ void cPtr_pic_31__38_Instruction_5F_do_5F_while::method_performInlining (const G
   const GGS_pic_31__38_Instruction_5F_do_5F_while temp_0 = this ;
   routine_performInlineFromInstructionList_3F__3F__3F__3F__21_ (temp_0.readProperty_mRepeatedInstructionList (), constinArgument_inInlinedRoutineSet, constinArgument_inDeclaredRoutineMap, constinArgument_inCurrentlyInlinedRoutineSet, var_repeatedInstructionList_2930, inCompiler  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 84)) ;
   }
-  GGS__5B_pic_31__38_DoWhilePart_5D_ var_whilePartList_2964 = GGS__5B_pic_31__38_DoWhilePart_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_pic_31__38_DoWhilePart_5D_ var_whilePartList_2964 = GGS__5B_pic_31__38_DoWhilePart_5D_::init (HERE) ;
   const GGS_pic_31__38_Instruction_5F_do_5F_while temp_1 = this ;
   UpEnumerator__5B_pic_31__38_DoWhilePart_5D_ enumerator_3019 (temp_1.readProperty_mWhilePartList ()) ;
   while (enumerator_3019.hasCurrentObject ()) {
@@ -797,7 +159,7 @@ void routine_performInlineFromInstructionList_3F__3F__3F__3F__21_ (const GGS__5B
                                                                    Compiler * inCompiler
                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outInstructionList.drop () ; // Release 'out' argument
-  outArgument_outInstructionList = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (inCompiler COMMA_HERE) ;
+  outArgument_outInstructionList = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (HERE) ;
   UpEnumerator__5B_pic_31__38_PiccoloInstruction_5D_ enumerator_7227 (constinArgument_inInstructionList) ;
   while (enumerator_7227.hasCurrentObject ()) {
     callExtensionMethod_performInlining ((cPtr_pic_31__38_PiccoloInstruction *) enumerator_7227.current (HERE).ptr (), constinArgument_inInlinedRoutineSet, constinArgument_inDeclaredRoutineMap, constinArgument_inCurrentlyInlinedRoutineSet, outArgument_outInstructionList, inCompiler COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 217)) ;
@@ -816,24 +178,24 @@ void routine_pic_31__38_PerformRoutineInline_3F__3F__26__26_ (const GGS_stringse
                                                               GGS__5B_pic_31__38_RoutineDefinition_5D_ & ioArgument_ioRoutineDefinitionList,
                                                               Compiler * inCompiler
                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS__5B_pic_31__38_InterruptDefinition_5D_ var_interruptDefinitionList_7749 = GGS__5B_pic_31__38_InterruptDefinition_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_pic_31__38_InterruptDefinition_5D_ var_interruptDefinitionList_7749 = GGS__5B_pic_31__38_InterruptDefinition_5D_::init (HERE) ;
   UpEnumerator__5B_pic_31__38_InterruptDefinition_5D_ enumerator_7818 (ioArgument_ioInterruptDefinitionList) ;
   while (enumerator_7818.hasCurrentObject ()) {
     GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_8016 ;
     {
-    GGS_stringset temp_0 = GGS_stringset::init (inCompiler COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 241)) ;
+    GGS_stringset temp_0 = GGS_stringset::init (SOURCE_FILE ("pic18_routine_inlining.galgas4", 241)) ;
     routine_performInlineFromInstructionList_3F__3F__3F__3F__21_ (enumerator_7818.current (HERE).readProperty_mInstructionList (), constinArgument_inInlinedRoutineSet, constinArgument_inDeclaredRoutineMap, temp_0, var_instructionList_8016, inCompiler  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 237)) ;
     }
     var_interruptDefinitionList_7749.plusPlusAssignOperation (GGS_pic_31__38_InterruptDefinition::init_21__21__21__21_ (enumerator_7818.current (HERE).readProperty_mInterruptName (), enumerator_7818.current (HERE).readProperty_mFastReturn (), var_instructionList_8016, enumerator_7818.current (HERE).readProperty_mEndOfInterruptLocation (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 244)) ;
     enumerator_7818.gotoNextObject () ;
   }
   ioArgument_ioInterruptDefinitionList = var_interruptDefinitionList_7749 ;
-  GGS__5B_pic_31__38_RoutineDefinition_5D_ var_routineDefinitionList_8271 = GGS__5B_pic_31__38_RoutineDefinition_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_pic_31__38_RoutineDefinition_5D_ var_routineDefinitionList_8271 = GGS__5B_pic_31__38_RoutineDefinition_5D_::init (HERE) ;
   UpEnumerator__5B_pic_31__38_RoutineDefinition_5D_ enumerator_8335 (ioArgument_ioRoutineDefinitionList) ;
   while (enumerator_8335.hasCurrentObject ()) {
     GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_8530 ;
     {
-    GGS_stringset temp_1 = GGS_stringset::init (inCompiler COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 259)) ;
+    GGS_stringset temp_1 = GGS_stringset::init (SOURCE_FILE ("pic18_routine_inlining.galgas4", 259)) ;
     routine_performInlineFromInstructionList_3F__3F__3F__3F__21_ (enumerator_8335.current (HERE).readProperty_mInstructionList (), constinArgument_inInlinedRoutineSet, constinArgument_inDeclaredRoutineMap, temp_1, var_instructionList_8530, inCompiler  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 255)) ;
     }
     var_routineDefinitionList_8271.plusPlusAssignOperation (GGS_pic_31__38_RoutineDefinition::init_21__21__21__21__21__21__21_ (enumerator_8335.current (HERE).readProperty_mRoutineName (), enumerator_8335.current (HERE).readProperty_mRequiredBank (), enumerator_8335.current (HERE).readProperty_mReturnedBank (), enumerator_8335.current (HERE).readProperty_mPreservesBank (), enumerator_8335.current (HERE).readProperty_mIsNoReturn (), var_instructionList_8530, enumerator_8335.current (HERE).readProperty_mEndOfRoutineLocation (), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 262)) ;
@@ -868,6 +230,16 @@ void routine_parseDeviceDefinition_3F__21_ (const GGS_lstring constinArgument_in
     inCompiler->emitSemanticError (constinArgument_inDeviceName.readProperty_location (), GGS_string ("The '").add_operation (constinArgument_inDeviceName.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("piccolo_embedded_devices.galgas4", 22)).add_operation (GGS_string ("' definition file is not defined"), inCompiler COMMA_SOURCE_FILE ("piccolo_embedded_devices.galgas4", 22)), fixItArray1  COMMA_SOURCE_FILE ("piccolo_embedded_devices.galgas4", 20)) ;
     outArgument_outPiccoloDeviceModel.drop () ; // Release error dropped variable
   }
+}
+
+
+//--------------------------------------------------------------------------------------------------
+//   Routine buildProject?sourceFilePath
+//--------------------------------------------------------------------------------------------------
+
+void routine_buildProject_3F_sourceFilePath (const GGS_string /* constinArgument__5F_inSourceFile */,
+                                             Compiler * /* inCompiler */
+                                             COMMA_UNUSED_LOCATION_ARGS) {
 }
 
 
@@ -911,7 +283,7 @@ void cPtr_byteDeclarationInRam::method_handleDeclaration (const GGS_constantMap 
       }
     }
     if (GalgasBool::boolFalse == test_4) {
-      GGS__5B_u_33__32__5D_ temp_7 = GGS__5B_u_33__32__5D_::init (inCompiler COMMA_SOURCE_FILE ("ram_sections.galgas4", 25)) ;
+      GGS__5B_u_33__32__5D_ temp_7 = GGS__5B_u_33__32__5D_::init (SOURCE_FILE ("ram_sections.galgas4", 25)) ;
       temp_7.plusPlusAssignOperation (var_firstFreeAddress_704  COMMA_SOURCE_FILE ("ram_sections.galgas4", 25)) ;
       GGS__5B_u_33__32__5D_ var_addressList_1129 = temp_7 ;
       UpEnumerator__5B_u_33__32__5D_ enumerator_1176 (var_mirrorOffsetList_734) ;
@@ -981,7 +353,7 @@ void routine_analyze_5F_ram_5F_sections_3F__3F__3F__26__26__3F__26__26__21_ (con
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   outArgument_outDeclaredByteMap.drop () ; // Release 'out' argument
-  outArgument_outDeclaredByteMap = GGS_declaredByteMap::init (inCompiler COMMA_HERE) ;
+  outArgument_outDeclaredByteMap = GGS_declaredByteMap::init (HERE) ;
   UpEnumerator__5B_ramDefinition_5D_ enumerator_2980 (constinArgument_inRamDefinitionList) ;
   while (enumerator_2980.hasCurrentObject ()) {
     UpEnumerator__5B_declarationInRam_5D_ enumerator_3018 (enumerator_2980.current (HERE).readProperty_mDeclaration ()) ;
@@ -1034,7 +406,7 @@ void routine_analyze_5F_ram_5F_sections_3F__3F__3F__26__26__3F__26__26__21_ (con
 #include "F_DisplayException.h"
 
 //--------------------------------------------------------------------------------------------------
-//                      print_tool_help_message                                                  
+//                      print_tool_help_message
 //--------------------------------------------------------------------------------------------------
 
 static void print_tool_help_message (void) {
@@ -1043,17 +415,34 @@ static void print_tool_help_message (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * kSourceFileExtensions [] = {
-  "piccolo",
-  nullptr
-} ;    
+static const std::initializer_list <const char *> kSourceFileExtensions = {
+  "piccolo"
+} ;
 
 //--------------------------------------------------------------------------------------------------
 
-static const char * kSourceFileHelpMessages [] = {
-  "a source text file with the .piccolo extension",
-  nullptr
-} ;    
+static void buildRule_piccolo (const GGS_lstring & inSourceFilePath,
+                               Compiler * inCompiler
+                               COMMA_LOCATION_ARGS) {
+  switch (executionMode ()) {
+  case kExecutionModeNormal : {
+    cGrammar_pic_31__38__5F_grammar::performSourceFileParsing_ (inCompiler, inSourceFilePath COMMA_THERE) ;
+    routine_buildProject_3F_sourceFilePath (inSourceFilePath.mProperty_string, inCompiler COMMA_HERE) ;
+    }break ;
+  case kExecutionModeLexicalAnalysisOnly :
+    cGrammar_pic_31__38__5F_grammar::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeSyntaxAnalysisOnly :
+    cGrammar_pic_31__38__5F_grammar::performOnlySyntaxAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeIndexing :
+    cGrammar_pic_31__38__5F_grammar::performIndexing (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  case kExecutionModeLatex :
+    cGrammar_pic_31__38__5F_grammar::performOnlyLexicalAnalysis (inCompiler, inSourceFilePath.mProperty_string.stringValue ()) ;
+    break ;
+  }
+}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -1073,9 +462,9 @@ static void routine_before (Compiler * inCompiler
       test_0 = GGS_buildOptionValue::class_func_outputDeviceList (SOURCE_FILE ("piccolo_program.galgas4", 5)).operator_or (GGS_buildOptionValue::class_func_outputPic_31__38_DeviceList (SOURCE_FILE ("piccolo_program.galgas4", 6)) COMMA_SOURCE_FILE ("piccolo_program.galgas4", 5)).operator_or (GGS_buildOptionValue::class_func_outputBaselineDeviceList (SOURCE_FILE ("piccolo_program.galgas4", 7)) COMMA_SOURCE_FILE ("piccolo_program.galgas4", 6)).operator_or (GGS_buildOptionValue::class_func_outputMidrangeDeviceList (SOURCE_FILE ("piccolo_program.galgas4", 8)) COMMA_SOURCE_FILE ("piccolo_program.galgas4", 7)).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
         GGS__5B_string_5D_ var_allDevices_342 = GGS_embeddedDevices::class_func_contents (SOURCE_FILE ("piccolo_program.galgas4", 10)).getter_allTextFilePaths (SOURCE_FILE ("piccolo_program.galgas4", 10)) ;
-        GGS__5B_string_5D_ var_pic_31__38__5F_devices_409 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
-        GGS__5B_string_5D_ var_midrange_5F_devices_446 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
-        GGS__5B_string_5D_ var_baseline_5F_devices_486 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+        GGS__5B_string_5D_ var_pic_31__38__5F_devices_409 = GGS__5B_string_5D_::init (HERE) ;
+        GGS__5B_string_5D_ var_midrange_5F_devices_446 = GGS__5B_string_5D_::init (HERE) ;
+        GGS__5B_string_5D_ var_baseline_5F_devices_486 = GGS__5B_string_5D_::init (HERE) ;
         UpEnumerator__5B_string_5D_ enumerator_550 (var_allDevices_342) ;
         while (enumerator_550.hasCurrentObject ()) {
           GGS_string var_name_582 = enumerator_550.current (HERE).getter_lastPathComponent (SOURCE_FILE ("piccolo_program.galgas4", 16)).getter_deletingPathExtension (SOURCE_FILE ("piccolo_program.galgas4", 16)) ;
@@ -1449,39 +838,18 @@ static void routine_before (Compiler * inCompiler
 
 
 //--------------------------------------------------------------------------------------------------
-//   Routine after
-//--------------------------------------------------------------------------------------------------
-
-static void routine_after (Compiler * /* inCompiler */
-                           COMMA_UNUSED_LOCATION_ARGS) {
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//   Routine programRule_0
-//--------------------------------------------------------------------------------------------------
-
-static void routine_programRule_5F__30_ (const GGS_lstring constinArgument_inSourceFile,
-                                         Compiler * inCompiler
-                                         COMMA_UNUSED_LOCATION_ARGS) {
-  cGrammar_pic_31__38__5F_grammar::_performSourceFileParsing_ (inCompiler, constinArgument_inSourceFile  COMMA_SOURCE_FILE ("piccolo_program.galgas4", 190)) ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-//
-//                      M A I N    F O R    L I B P M                                            
-//
+//   MAIN FOR LIBPM
 //--------------------------------------------------------------------------------------------------
 
 int mainForLIBPM (int inArgc, const char * inArgv []) {
 //--- Analyze Command Line Options
   GenericUniqueArray <String> sourceFilesArray ;
-  analyzeCommandLineOptions (inArgc, inArgv,
-                             sourceFilesArray,
-                             kSourceFileExtensions,
-                             kSourceFileHelpMessages,
-                             print_tool_help_message) ;
+  analyzeCommandLineOptions (
+    inArgc, inArgv,
+    sourceFilesArray,
+    kSourceFileExtensions,
+    print_tool_help_message
+  ) ;
 //---
   int returnCode = 0 ; // No error
 //--- Set Execution mode
@@ -1505,23 +873,7 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
         const GGS_lstring sourceFilePath (sfp, location) ;
         int r = 0 ;
         if (fileExtension == "piccolo") {
-          switch (executionMode ()) {
-          case kExecutionModeNormal :
-            routine_programRule_5F__30_ (sourceFilePath, commonCompiler COMMA_HERE) ;
-            break ;
-          case kExecutionModeLexicalAnalysisOnly :
-            cGrammar_pic_31__38__5F_grammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          case kExecutionModeSyntaxAnalysisOnly :
-            cGrammar_pic_31__38__5F_grammar::performOnlySyntaxAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          case kExecutionModeIndexing :
-            cGrammar_pic_31__38__5F_grammar::performIndexing (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          case kExecutionModeLatex :
-            cGrammar_pic_31__38__5F_grammar::performOnlyLexicalAnalysis (commonCompiler, sourceFilesArray (i COMMA_HERE)) ;
-            break ;
-          }
+          buildRule_piccolo (sourceFilePath, commonCompiler COMMA_HERE) ;
         }else{
           printf ("*** Error: unhandled extension for file '%s' ***\n", sourceFilesArray (i COMMA_HERE).cString ()) ;
           r = 1 ;
@@ -1541,8 +893,6 @@ int mainForLIBPM (int inArgc, const char * inArgv []) {
           }
         }
       }
-    //--- Epilogue
-      routine_after (commonCompiler COMMA_HERE) ;
     //--- Emit JSON issue file ?
       if (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value () != "") {
         commonCompiler->writeIssueJSONFile (gBuildOption_emit_5F_issue_5F_json_5F_file.readProperty_value ()) ;

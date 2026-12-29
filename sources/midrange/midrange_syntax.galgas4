@@ -659,52 +659,52 @@ rule <midrange_simple_instruction> (!@midrange_instruction outInstruction ) {
     let @midrange_instruction_FD_base_code baseCode
     select
       $addwf$
-      baseCode = .ADDWF
+      baseCode = .addwf
     or
       $andwf$
-      baseCode = .ANDWF
+      baseCode = .andwf
     or
       $comf$
-      baseCode = .COMF
+      baseCode = .comf
     or
       $decf$
-      baseCode = .DECF
+      baseCode = .decf
     or
       $incf$
-      baseCode = .INCF
+      baseCode = .incf
     or
       $iorwf$
-      baseCode = .IORWF
+      baseCode = .iorwf
     or
       $movf$
-      baseCode = .MOVF
+      baseCode = .movf
     or
       $rlf$
-      baseCode = .RLF
+      baseCode = .rlf
     or
       $rrf$
-      baseCode = .RRF
+      baseCode = .rrf
     or
       $subwf$
-      baseCode = .SUBWF
+      baseCode = .subwf
     or
       $swapf$
-      baseCode = .SWAPF
+      baseCode = .swapf
     or
       $xorwf$
-      baseCode = .XORWF
+      baseCode = .xorwf
     end
     let instructionLocation = @location.here
     <register_parsing> (?let registerExpression)
-    <optional_w_as_dest> (?let W_isDestination)
+    <optional_w_as_dest> (?let w_isdestination)
     outInstruction = @midrange_instruction_FD (
       instructionLocation,
       baseCode,
       registerExpression,
-      W_isDestination
+      w_isdestination
     )
   //--- Emit a warning if instruction is "movf" and W is not destination
-    if (baseCode == .MOVF) && not W_isDestination then
+    if (baseCode == .movf) && not w_isdestination then
       warning instructionLocation :  "This instruction does not move data, it only sets flags. "
         "Use 'movf *, reg' instead of 'movf reg' to suppress this warning"
     end
@@ -716,31 +716,31 @@ rule <midrange_simple_instruction> (!@midrange_instruction outInstruction ) {
     <register_parsing> (?let registerName)
     outInstruction = @midrange_instruction_FD (
       instructionLocation,
-      .MOVF,
+      .movf,
       registerName,
       false // W is not destination
     )
   or
-    let @midrange_F_instruction_base_code FAinstruction
+    let @midrange_F_instruction_base_code fainstruction
     select
       $clrf$
-      FAinstruction = @midrange_F_instruction_base_code. CLRF
+      fainstruction = @midrange_F_instruction_base_code. clrf
     or
       $movwf$
-      FAinstruction = @midrange_F_instruction_base_code. MOVWF
+      fainstruction = @midrange_F_instruction_base_code. movwf
     end
     let @location instructionLocation = @location.here
     <register_parsing> (?let registerExpression)
     outInstruction = @midrange_instruction_F (
       instructionLocation,
-      FAinstruction,
+      fainstruction,
       registerExpression)
   or
     let @midrange_bit_oriented_op bitOrientedOp
     select
-      $bcf$ ; bitOrientedOp = @midrange_bit_oriented_op. BCF
+      $bcf$ ; bitOrientedOp = @midrange_bit_oriented_op. bcf
     or
-      $bsf$ ; bitOrientedOp = @midrange_bit_oriented_op. BSF
+      $bsf$ ; bitOrientedOp = @midrange_bit_oriented_op. bsf
     end
     let @location instructionLocation = @location.here
     <register_parsing> (?let registerExpression)
@@ -780,17 +780,17 @@ rule <midrange_simple_instruction> (!@midrange_instruction outInstruction ) {
   or
     let @midrange_literal_instruction_opcode literalInstruction
     select
-      $addlw$ ; literalInstruction = @midrange_literal_instruction_opcode. ADDLW
+      $addlw$ ; literalInstruction = @midrange_literal_instruction_opcode. addlw
     or
-      $andlw$ ; literalInstruction = @midrange_literal_instruction_opcode. ANDLW
+      $andlw$ ; literalInstruction = @midrange_literal_instruction_opcode. andlw
     or
-      $iorlw$ ; literalInstruction = @midrange_literal_instruction_opcode. IORLW
+      $iorlw$ ; literalInstruction = @midrange_literal_instruction_opcode. iorlw
     or
-      $movlw$ ; literalInstruction = @midrange_literal_instruction_opcode. MOVLW
+      $movlw$ ; literalInstruction = @midrange_literal_instruction_opcode. movlw
     or
-      $sublw$ ; literalInstruction = @midrange_literal_instruction_opcode. SUBLW
+      $sublw$ ; literalInstruction = @midrange_literal_instruction_opcode. sublw
     or
-      $xorlw$ ; literalInstruction = @midrange_literal_instruction_opcode. XORLW
+      $xorlw$ ; literalInstruction = @midrange_literal_instruction_opcode. xorlw
     end
     let @location instructionLocation = @location.here
     <immediate_expression> (?let expression)
@@ -829,11 +829,11 @@ rule <midrange_condition_factor>
       $decf$ ; isIncrement = false
     end
     <register_parsing> (?let registerExpression)
-    let @bool W_isDestination
+    let @bool w_isdestination
     select
-      W_isDestination = false
+      w_isdestination = false
     or
-      $,$ ; $w$ ; W_isDestination = true
+      $,$ ; $w$ ; w_isdestination = true
     end
     $identifier$ (?let @lstring conditionString)
     let @string condition = conditionString.string.uppercased
@@ -850,7 +850,7 @@ rule <midrange_condition_factor>
     outCondition = @midrange_incDecRegisterInCondition (
       registerExpression,
       isIncrement,
-      W_isDestination,
+      w_isdestination,
       branchIfZero)
   or
     <register_parsing> (?let registerExpression)

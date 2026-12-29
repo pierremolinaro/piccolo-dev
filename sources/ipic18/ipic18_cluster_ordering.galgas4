@@ -49,8 +49,7 @@ proc perform_cluster_ordering
     var neededConversionForClusterOrder =@neededConversionForClusterOrder ()
     var @bool continue = true
     var @u32 pass = 0
-    loop( clusterList.count * clusterList.count)
-    while continue do
+    loop while continue do
       pass += 1
       ioListFileContents += "Pass " + pass + ":\n"
     //--- Build working block list and symbol table

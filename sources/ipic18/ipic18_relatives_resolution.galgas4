@@ -146,8 +146,7 @@ proc ipic18RelativesResolution
 //---
   var @bool resolutionDone = false
   var @u32 pass = 0
-  loop( ioGeneratedBlockList.count + 1)
-  while (not resolutionDone) & (@application.errorCount == 0) do
+  loop while (not resolutionDone) & (@application.errorCount == 0) do
     pass += 1
     computeLabelAbsoluteAddressMap (
       ioGeneratedBlockList,
