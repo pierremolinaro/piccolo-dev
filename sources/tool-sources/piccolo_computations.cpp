@@ -306,7 +306,7 @@ PrologueEpilogue freeSparseArrayOnEpilogue (NULL, freeSparseArray) ;
 
 //---------------------------------------------------------------------------*
 
-void routine_setEmitAddress_3F_ (const GGS_u_33__32_ inAddress,
+void routine_setEmitAddress_3F_ (const GGS_U_33__32_ inAddress,
                              Compiler * /* inCompiler */
                              COMMA_UNUSED_LOCATION_ARGS) {
   gCurrentAddress = inAddress.u32 () ;
@@ -314,15 +314,15 @@ void routine_setEmitAddress_3F_ (const GGS_u_33__32_ inAddress,
 
 //---------------------------------------------------------------------------*
 
-void routine_currentEmitAddress_21_ (GGS_u_33__32_ & outAddress,
+void routine_currentEmitAddress_21_ (GGS_U_33__32_ & outAddress,
                                  Compiler * /* inCompiler */
                                  COMMA_UNUSED_LOCATION_ARGS) {
-  outAddress = GGS_u_33__32_ (gCurrentAddress) ;
+  outAddress = GGS_U_33__32_ (gCurrentAddress) ;
 }
 
 //---------------------------------------------------------------------------*
 
-void routine_emitCode_3F_ (const GGS_u_33__32_ inCode,
+void routine_emitCode_3F_ (const GGS_U_33__32_ inCode,
                        Compiler * inCompiler
                        COMMA_LOCATION_ARGS) {
   if (inCode.u32 () > 0xFFFF) {
@@ -356,7 +356,7 @@ void routine_emitCode_3F_ (const GGS_u_33__32_ inCode,
 
 //---------------------------------------------------------------------------*
 
-void routine_emitByte_3F_ (const GGS_u_33__32_ inCode,
+void routine_emitByte_3F_ (const GGS_U_33__32_ inCode,
                            Compiler * inCompiler
                            COMMA_LOCATION_ARGS) {
   if (inCode.u32 () > 0xFF) {
@@ -379,28 +379,28 @@ void routine_emitByte_3F_ (const GGS_u_33__32_ inCode,
 
 //---------------------------------------------------------------------------*
 
-void routine_getGeneratedContents_21_ (GGS_string & outHexFileContents,
+void routine_getGeneratedContents_21_ (GGS_String & outHexFileContents,
                                    Compiler * /* inCompiler */
                                    COMMA_UNUSED_LOCATION_ARGS) {
-  outHexFileContents = GGS_string (generateHexCodeFromSpareArray (gSparseArray)) ;
+  outHexFileContents = GGS_String (generateHexCodeFromSpareArray (gSparseArray)) ;
 }
 
 //---------------------------------------------------------------------------*
 
-void routine_get_5F_C_5F_ArrayImplementation_3F__21_ (const GGS_string inSourceName,
-                                              GGS_string & outHexFileContents,
+void routine_get_5F_C_5F_ArrayImplementation_3F__21_ (const GGS_String inSourceName,
+                                              GGS_String & outHexFileContents,
                                               Compiler * /* inCompiler */
                                               COMMA_UNUSED_LOCATION_ARGS) {
-  outHexFileContents = GGS_string (generate_C_ArrayImplementationFileFromSpareArray (inSourceName.stringValue (), gSparseArray)) ;
+  outHexFileContents = GGS_String (generate_C_ArrayImplementationFileFromSpareArray (inSourceName.stringValue (), gSparseArray)) ;
 }
 
 //---------------------------------------------------------------------------*
 
-void routine_get_5F_C_5F_ArrayHeader_3F__21_ (GGS_string inSourceName,
-                                      GGS_string & outHexFileContents,
+void routine_get_5F_C_5F_ArrayHeader_3F__21_ (GGS_String inSourceName,
+                                      GGS_String & outHexFileContents,
                                       Compiler * /* inCompiler */
                                       COMMA_UNUSED_LOCATION_ARGS) {
-  outHexFileContents = GGS_string (generate_C_ArrayHeaderFileFromSpareArray (inSourceName.stringValue (), gSparseArray)) ;
+  outHexFileContents = GGS_String (generate_C_ArrayHeaderFileFromSpareArray (inSourceName.stringValue (), gSparseArray)) ;
 }
 
 //---------------------------------------------------------------------------*

@@ -4,9 +4,9 @@ syntax communs
 
  <section_list> (
   ?![@baseline_routineDefinition] ioRoutineDefinitionList,
-  ?![@lstring] ioUnusedRoutineList,
+  ?![@LocatedString] ioUnusedRoutineList,
   ?![@ramDefinition] ioRamDefinitionList,
-  ?![@lstring] unusedRegisterList,
+  ?![@LocatedString] unusedRegisterList,
   ?![@configDefinition] ioConfigDefinitionList,
   ?![@constantDefinition] ioConstantDefinitionList
   )

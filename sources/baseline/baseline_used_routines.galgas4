@@ -1,93 +1,93 @@
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_IF_BitTest.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   self.mInstruction.addUsedRoutines (!?ioUsedRoutines)
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_IF_SEMI_COLON.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   self.mInstruction.addUsedRoutines (!?ioUsedRoutines)
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_IF_IncDec.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   self.mInstruction.addUsedRoutines (!?ioUsedRoutines)
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_JUMP.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   ioUsedRoutines ++= self.mTargetLabel.string
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_GOTO.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   ioUsedRoutines ++= self.mTargetLabel.string
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_CALL.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   ioUsedRoutines ++= self.mTargetLabel.string
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_FOREVER.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   addBaselineUsedRoutinesFromInstructionList ( self.mInstructionList, !?ioUsedRoutines )
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_STATIC_REPEAT.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   addBaselineUsedRoutinesFromInstructionList ( self.mInstructionList, !?ioUsedRoutines )
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_MNOP.addUsedRoutines
-  (?!@stringset _ioUsedRoutines ) {
+  (?!@StringSet _ioUsedRoutines ) {
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_TRIS.addUsedRoutines
-  (?!@stringset _ioUsedRoutines ) {
+  (?!@StringSet _ioUsedRoutines ) {
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_WO_OPERAND.addUsedRoutines
-  (?!@stringset _ioUsedRoutines ) {
+  (?!@StringSet _ioUsedRoutines ) {
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_F.addUsedRoutines
-  (?!@stringset _ioUsedRoutines ) {
+  (?!@StringSet _ioUsedRoutines ) {
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_FB.addUsedRoutines
-  (?!@stringset _ioUsedRoutines ) {
+  (?!@StringSet _ioUsedRoutines ) {
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_do_while.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   addBaselineUsedRoutinesFromInstructionList ( self.mRepeatedInstructionList, !?ioUsedRoutines )
   for w in  self.mWhilePartList do
     addBaselineUsedRoutinesFromInstructionList (w.mInstructionList, !?ioUsedRoutines )
@@ -97,7 +97,7 @@ override proc @baseline_instruction_do_while.addUsedRoutines
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_structured_if.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   addBaselineUsedRoutinesFromInstructionList ( self.mThenInstructionList, !?ioUsedRoutines )
   addBaselineUsedRoutinesFromInstructionList ( self.mElseInstructionList, !?ioUsedRoutines )
 }
@@ -105,27 +105,27 @@ override proc @baseline_instruction_structured_if.addUsedRoutines
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_FD.addUsedRoutines
-  (?!@stringset _ioUsedRoutines ) {
+  (?!@StringSet _ioUsedRoutines ) {
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_JSR.addUsedRoutines
-  (?!@stringset ioUsedRoutines ) {
+  (?!@StringSet ioUsedRoutines ) {
   ioUsedRoutines ++= self.mTargetLabel.string
 }
 
 //---------------------------------------------------------------------------*
 
 override proc @baseline_instruction_literalOperation.addUsedRoutines
-  (?!@stringset _ioUsedRoutines ) {
+  (?!@StringSet _ioUsedRoutines ) {
 }
 
 //---------------------------------------------------------------------------*
 
 proc addBaselineUsedRoutinesFromInstructionList
   (let [@baseline_instruction] inInstructionList,
-  ?!@stringset ioUsedRoutines ) {
+  ?!@StringSet ioUsedRoutines ) {
   for i in inInstructionList do
     i.addUsedRoutines (!?ioUsedRoutines)
   end
@@ -133,11 +133,11 @@ proc addBaselineUsedRoutinesFromInstructionList
 
 //---------------------------------------------------------------------------*
 
-func baseline_computeUsedRoutines (?let [@baseline_routineDefinition] inRoutineDefinitionList) -> @stringset {
+func baseline_computeUsedRoutines (?let [@baseline_routineDefinition] inRoutineDefinitionList) -> @StringSet {
 //--- Main routine is used
-  result = @stringset (!string: "main")
+  result = @StringSet (!string: "main")
 //--- Loop for accumulating used routines
-  var s = @stringset ()
+  var s = @StringSet ()
   loop while s != result do
     s = result
     for r in  inRoutineDefinitionList do

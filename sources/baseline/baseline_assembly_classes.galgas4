@@ -2,46 +2,46 @@
 
 abstract class @baseline_assembly_instruction {
 
-  abstract func length () -> @u32
+  abstract func length () -> @U32
 
-  abstract proc print (?!@string ioListFileContents)
+  abstract proc print (?!@String ioListFileContents)
 
   abstract proc generateBinaryCodeAtAddress (let @baseline_symbolTable _inRoutineSymbolTable,
-                                             ?!@string ioListFileContents,
-                                             ?!@u32 ioWordAddress)
+                                             ?!@String ioListFileContents,
+                                             ?!@U32 ioWordAddress)
 
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_pseudo_ORG : @baseline_assembly_instruction {
-  public let @u32 mOrigin
+  public let @U32 mOrigin
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_pseudo_BEGINOFROUTINE : @baseline_assembly_instruction {
-  public let @lstring mRoutineName
-  public let @bool mIsRegular
+  public let @LocatedString mRoutineName
+  public let @Bool mIsRegular
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_pseudo_ENDOFROUTINE : @baseline_assembly_instruction {
-  public let @lstring mRoutineName
-  public let @u32 mPage
+  public let @LocatedString mRoutineName
+  public let @U32 mPage
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_pseudo_LABEL : @baseline_assembly_instruction {
-  public let @lstring mLabel
+  public let @LocatedString mLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
 abstract class @baseline_assembly_actualInstruction : @baseline_assembly_instruction {
-  public let @location mInstructionLocation
+  public let @Location mInstructionLocation
 }
 
 //---------------------------------------------------------------------------------------------------
@@ -49,7 +49,7 @@ abstract class @baseline_assembly_actualInstruction : @baseline_assembly_instruc
 class @baseline_assembly_instruction_FD : @baseline_assembly_actualInstruction {
   public let @baseline_instruction_FD_base_code mInstruction
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @bool m_W_isDestination
+  public let @Bool m_W_isDestination
 }
 
 //---------------------------------------------------------------------------------------------------
@@ -64,21 +64,21 @@ class @baseline_assembly_instruction_F : @baseline_assembly_actualInstruction {
 class @baseline_assembly_instruction_FB : @baseline_assembly_actualInstruction {
   public let @baseline_bit_oriented_op mInstruction
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @u32 mBitNumber
+  public let @U32 mBitNumber
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_instruction_BitTestSkip : @baseline_assembly_actualInstruction {
-  public let @bool mSkipIfSet
+  public let @Bool mSkipIfSet
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @u32 mBitNumber
+  public let @U32 mBitNumber
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_GOTO : @baseline_assembly_actualInstruction {
-  public let @lstring mTargetLabel
+  public let @LocatedString mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
@@ -89,7 +89,7 @@ class @baseline_assembly_SKIP : @baseline_assembly_actualInstruction {
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_CALL : @baseline_assembly_actualInstruction {
-  public let @lstring mTargetLabel
+  public let @LocatedString mTargetLabel
 }
 
 //----------------------------------------------------*
@@ -101,23 +101,23 @@ class @baseline_assembly_WO_OPERAND : @baseline_assembly_actualInstruction {
 //----------------------------------------------------*
 
 class @baseline_assembly_TRIS : @baseline_assembly_actualInstruction {
-  public let @lstring mOperand
-  public let @u32 mOpcode
+  public let @LocatedString mOperand
+  public let @U32 mOpcode
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_instruction_literalOperation : @baseline_assembly_actualInstruction {
   public let @baseline_literal_instruction_opcode mInstruction
-  public let @u32 mLiteralValue
+  public let @U32 mLiteralValue
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_assembly_incDecRegisterInCondition : @baseline_assembly_actualInstruction {
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @bool mIncrement
-  public let @bool m_W_isDestination
+  public let @Bool mIncrement
+  public let @Bool m_W_isDestination
 }
 
 //---------------------------------------------------------------------------------------------------

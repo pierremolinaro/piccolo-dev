@@ -74,7 +74,7 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
   public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_ (const GGS_lstring inArgument0,
+  public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_ (const GGS_LocatedString inArgument0,
                                                                         GGS_baseline_5F_instruction & outArgument1,
                                                                         GGS_labelMap & ioArgument2,
                                                                         Lexique_piccolo_5F_lexique * inCompiler) ;
@@ -112,16 +112,16 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
   public: virtual void nt_body_ (GGS__5B_pic_31__38_InterruptDefinition_5D_ & ioArgument0,
                                  GGS__5B_pic_31__38_RoutineDefinition_5D_ & ioArgument1,
                                  GGS__5B_pic_31__38_MacroDefinition_5D_ & ioArgument2,
-                                 GGS__5B_lstring_5D_ & ioArgument3,
-                                 GGS__5B_lstring_5D_ & ioArgument4,
+                                 GGS__5B_LocatedString_5D_ & ioArgument3,
+                                 GGS__5B_LocatedString_5D_ & ioArgument4,
                                  GGS__5B_ramDefinition_5D_ & ioArgument5,
-                                 GGS__5B_lstring_5D_ & ioArgument6,
+                                 GGS__5B_LocatedString_5D_ & ioArgument6,
                                  GGS__5B_configDefinition_5D_ & ioArgument7,
                                  GGS__5B_constantDefinition_5D_ & ioArgument8,
                                  GGS__5B_checkpic_5D_ & ioArgument9,
                                  GGS__5B_dataElement_5D_ & ioArgument10,
-                                 GGS_bool & ioArgument11,
-                                 GGS_bool & ioArgument12,
+                                 GGS_Bool & ioArgument11,
+                                 GGS_Bool & ioArgument12,
                                  Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'checkpic_definition' non terminal
@@ -242,8 +242,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_instruction_5F_list_ (GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument0,
-                                                GGS_bool & ioArgument1,
-                                                GGS_bool & ioArgument2,
+                                                GGS_Bool & ioArgument1,
+                                                GGS_Bool & ioArgument2,
                                                 GGS_labelMap & ioArgument3,
                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
 
@@ -253,8 +253,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_interrupt_5F_definition_ (GGS__5B_pic_31__38_InterruptDefinition_5D_ & ioArgument0,
-                                                    GGS_bool & ioArgument1,
-                                                    GGS_bool & ioArgument2,
+                                                    GGS_Bool & ioArgument1,
+                                                    GGS_Bool & ioArgument2,
                                                     Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'midrange_condition_expression' non terminal
@@ -287,8 +287,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_midrange_5F_instruction_5F_list_ (GGS__5B_midrange_5F_instruction_5D_ & outArgument0,
-                                                            GGS_bool & ioArgument1,
-                                                            GGS_bool & ioArgument2,
+                                                            GGS_Bool & ioArgument1,
+                                                            GGS_Bool & ioArgument2,
                                                             GGS_labelMap & ioArgument3,
                                                             Lexique_piccolo_5F_lexique * inCompiler) ;
 
@@ -298,8 +298,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_midrange_5F_interrupt_5F_definition_ (GGS__5B_midrange_5F_interruptDefinition_5D_ & ioArgument0,
-                                                                GGS_bool & ioArgument1,
-                                                                GGS_bool & ioArgument2,
+                                                                GGS_Bool & ioArgument1,
+                                                                GGS_Bool & ioArgument2,
                                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'midrange_routine_definition' non terminal
@@ -308,8 +308,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_midrange_5F_routine_5F_definition_ (GGS__5B_midrange_5F_routineDefinition_5D_ & ioArgument0,
-                                                              GGS_bool & ioArgument1,
-                                                              GGS_bool & ioArgument2,
+                                                              GGS_Bool & ioArgument1,
+                                                              GGS_Bool & ioArgument2,
                                                               Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'midrange_simple_instruction' non terminal
@@ -325,10 +325,10 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
   public: virtual void nt_midrange_5F_structured_5F_if_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_midrange_5F_structured_5F_if_5F_instruction_ (const GGS_lstring inArgument0,
+  public: virtual void nt_midrange_5F_structured_5F_if_5F_instruction_ (const GGS_LocatedString inArgument0,
                                                                         GGS_midrange_5F_instruction & outArgument1,
-                                                                        GGS_bool & ioArgument2,
-                                                                        GGS_bool & ioArgument3,
+                                                                        GGS_Bool & ioArgument2,
+                                                                        GGS_Bool & ioArgument3,
                                                                         GGS_labelMap & ioArgument4,
                                                                         Lexique_piccolo_5F_lexique * inCompiler) ;
 
@@ -338,8 +338,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_midrange_5F_structured_5F_instruction_ (GGS_midrange_5F_instruction & outArgument0,
-                                                                  GGS_bool & ioArgument1,
-                                                                  GGS_bool & ioArgument2,
+                                                                  GGS_Bool & ioArgument1,
+                                                                  GGS_Bool & ioArgument2,
                                                                   GGS_labelMap & ioArgument3,
                                                                   Lexique_piccolo_5F_lexique * inCompiler) ;
 
@@ -348,7 +348,7 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
   public: virtual void nt_optional_5F_w_5F_as_5F_dest_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_optional_5F_w_5F_as_5F_dest_ (GGS_bool & outArgument0,
+  public: virtual void nt_optional_5F_w_5F_as_5F_dest_ (GGS_Bool & outArgument0,
                                                         Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'parse_bootloader' non terminal
@@ -356,16 +356,16 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
   public: virtual void nt_parse_5F_bootloader_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_parse_5F_bootloader_ (GGS_lstring & outArgument0,
-                                                GGS_lstring & outArgument1,
+  public: virtual void nt_parse_5F_bootloader_ (GGS_LocatedString & outArgument0,
+                                                GGS_LocatedString & outArgument1,
                                                 GGS__5B_routineDeclaration_5D_ & outArgument2,
                                                 GGS_bootloaderReservedRAMmap & outArgument3,
-                                                GGS_lu_33__32_ & outArgument4,
+                                                GGS_LocatedU_33__32_ & outArgument4,
                                                 GGS__5B_routineDeclaration_5D_ & outArgument5,
                                                 GGS__5B_ramDefinition_5D_ & outArgument6,
-                                                GGS_string & outArgument7,
+                                                GGS_String & outArgument7,
                                                 GGS_piccoloDeviceModel & outArgument8,
-                                                GGS_u_33__32_ & outArgument9,
+                                                GGS_U_33__32_ & outArgument9,
                                                 GGS_ramBankTable & outArgument10,
                                                 GGS_registerTable & outArgument11,
                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
@@ -400,8 +400,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_routine_5F_definition_ (GGS__5B_pic_31__38_RoutineDefinition_5D_ & ioArgument0,
-                                                  GGS_bool & ioArgument1,
-                                                  GGS_bool & ioArgument2,
+                                                  GGS_Bool & ioArgument1,
+                                                  GGS_Bool & ioArgument2,
                                                   Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'section_list' non terminal
@@ -410,9 +410,9 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_section_5F_list_ (GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
-                                            GGS__5B_lstring_5D_ & ioArgument1,
+                                            GGS__5B_LocatedString_5D_ & ioArgument1,
                                             GGS__5B_ramDefinition_5D_ & ioArgument2,
-                                            GGS__5B_lstring_5D_ & ioArgument3,
+                                            GGS__5B_LocatedString_5D_ & ioArgument3,
                                             GGS__5B_configDefinition_5D_ & ioArgument4,
                                             GGS__5B_constantDefinition_5D_ & ioArgument5,
                                             Lexique_piccolo_5F_lexique * inCompiler) ;
@@ -434,52 +434,52 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
-                                                 GGS_lstring inFileName
+                                                 GGS_LocatedString inFileName
                                                  COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
-                                                    GGS_string inSourceString,
-                                                    GGS_string inNameString
+                                                    GGS_String inSourceString,
+                                                    GGS_String inNameString
                                                     COMMA_LOCATION_ARGS) ;
 
 //----------- 'importBootloaderSpecification' label
   public: virtual void nt_start_5F_symbol_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument0,
-                                                                         GGS_string & outArgument1,
-                                                                         GGS_u_33__32_ & outArgument2,
+                                                                         GGS_String & outArgument1,
+                                                                         GGS_U_33__32_ & outArgument2,
                                                                          GGS_ramBankTable & outArgument3,
                                                                          GGS_registerTable & outArgument4,
                                                                          GGS_bootloaderReservedRAMmap & outArgument5,
                                                                          GGS__5B_routineDeclaration_5D_ & outArgument6,
                                                                          GGS__5B_routineDeclaration_5D_ & outArgument7,
-                                                                         GGS_lu_33__32_ & outArgument8,
+                                                                         GGS_LocatedU_33__32_ & outArgument8,
                                                                          Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //--- Start symbol
   public: static void performSourceFileParsing_importBootloaderSpecification (Compiler * inCompiler,
-                                                                              GGS_lstring inFileName,
+                                                                              GGS_LocatedString inFileName,
                                                                               GGS_piccoloDeviceModel & outArgument0,
-                                                                              GGS_string & outArgument1,
-                                                                              GGS_u_33__32_ & outArgument2,
+                                                                              GGS_String & outArgument1,
+                                                                              GGS_U_33__32_ & outArgument2,
                                                                               GGS_ramBankTable & outArgument3,
                                                                               GGS_registerTable & outArgument4,
                                                                               GGS_bootloaderReservedRAMmap & outArgument5,
                                                                               GGS__5B_routineDeclaration_5D_ & outArgument6,
                                                                               GGS__5B_routineDeclaration_5D_ & outArgument7,
-                                                                              GGS_lu_33__32_ & outArgument8
+                                                                              GGS_LocatedU_33__32_ & outArgument8
                                                                               COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_importBootloaderSpecification (Compiler * inCompiler,
-                                                                                 GGS_string inSourceString,
-                                                                                 GGS_string inNameString,
+                                                                                 GGS_String inSourceString,
+                                                                                 GGS_String inNameString,
                                                                                  GGS_piccoloDeviceModel & outArgument0,
-                                                                                 GGS_string & outArgument1,
-                                                                                 GGS_u_33__32_ & outArgument2,
+                                                                                 GGS_String & outArgument1,
+                                                                                 GGS_U_33__32_ & outArgument2,
                                                                                  GGS_ramBankTable & outArgument3,
                                                                                  GGS_registerTable & outArgument4,
                                                                                  GGS_bootloaderReservedRAMmap & outArgument5,
                                                                                  GGS__5B_routineDeclaration_5D_ & outArgument6,
                                                                                  GGS__5B_routineDeclaration_5D_ & outArgument7,
-                                                                                 GGS_lu_33__32_ & outArgument8
+                                                                                 GGS_LocatedU_33__32_ & outArgument8
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--- Indexing
@@ -499,10 +499,10 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
   public: virtual void nt_structured_5F_if_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_structured_5F_if_5F_instruction_ (const GGS_lstring inArgument0,
+  public: virtual void nt_structured_5F_if_5F_instruction_ (const GGS_LocatedString inArgument0,
                                                             GGS_pic_31__38_PiccoloInstruction & outArgument1,
-                                                            GGS_bool & ioArgument2,
-                                                            GGS_bool & ioArgument3,
+                                                            GGS_Bool & ioArgument2,
+                                                            GGS_Bool & ioArgument3,
                                                             GGS_labelMap & ioArgument4,
                                                             Lexique_piccolo_5F_lexique * inCompiler) ;
 
@@ -512,8 +512,8 @@ class cGrammar_pic_31__38__5F_grammar : public cParser_pic_31__38__5F_syntax,
 
 //----------- '' label
   public: virtual void nt_structured_5F_instruction_ (GGS_pic_31__38_PiccoloInstruction & outArgument0,
-                                                      GGS_bool & ioArgument1,
-                                                      GGS_bool & ioArgument2,
+                                                      GGS_Bool & ioArgument1,
+                                                      GGS_Bool & ioArgument2,
                                                       GGS_labelMap & ioArgument3,
                                                       Lexique_piccolo_5F_lexique * inCompiler) ;
 

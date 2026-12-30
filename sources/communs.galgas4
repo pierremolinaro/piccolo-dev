@@ -4,14 +4,14 @@ syntax communs : piccolo_lexique {
 
 rule <configuration_definition> (?![@configDefinition] ioConfigDefinitionList) {
   $configuration$
-  let defLocation = @location.here
+  let defLocation = @Location.here
   var settingList = [@configSetting] ()
   ${$
   repeat
   while
-    $identifier$ (?let @lstring settingName)
+    $identifier$ (?let @LocatedString settingName)
     $:$
-    let @lstring settingValue
+    let @LocatedString settingValue
     select
       $identifier$ (? settingValue)
     or
@@ -37,7 +37,7 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
     protection = .privateRegister
   end
   $byte$
-  $identifier$ (?let @lstring name )indexing (variableDeclaration)
+  $identifier$ (?let @LocatedString name )indexing (variableDeclaration)
   let @immediatExpression sizeExpression
   select
     sizeExpression = @immediatInteger ( @(1, .here))
@@ -47,22 +47,22 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
     $]$
   end
   var bitSliceTable = @bitSliceTable ()
-  var @string bitDefinitionString
+  var @String bitDefinitionString
   select
     bitDefinitionString = ""
   or
     $<$
     bitDefinitionString = " <"
-    var @s32 sliceIndex = 8
+    var @S32 sliceIndex = 8
     repeat
      select
-        var @u32 sliceWidth = 0 // Means undefined
+        var @U32 sliceWidth = 0 // Means undefined
         repeat
-          var @u32 sliceBase = 0
+          var @U32 sliceBase = 0
           if sliceIndex >= 0 then
             sliceBase = sliceIndex.u32
           end
-          $identifier$ (?let @lstring sliceName)
+          $identifier$ (?let @LocatedString sliceName)
           select
             if (sliceWidth != 0) & (sliceWidth != 1) then
               error sliceName:"a slice of 1 bit is expected for '" + sliceName + "'"
@@ -71,7 +71,7 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
             bitDefinitionString += sliceName.string
           or
             $[$
-            $integer$ (?let @lu32 sliceSize)
+            $integer$ (?let @LocatedU32 sliceSize)
             if (sliceWidth != 0) & (sliceWidth != sliceSize.u32) then
               error sliceName:"a slice of " + sliceWidth.string + " bits is expected for '" + sliceName + "'"
             end
@@ -80,7 +80,7 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
             bitDefinitionString += sliceName.string + "[" + sliceSize.u32.string + "]"
             $]$
           end
-          var @u32 base = 0
+          var @U32 base = 0
           if sliceIndex >= sliceWidth.s32 then
             base = sliceIndex.u32 - sliceWidth
           end
@@ -124,7 +124,7 @@ rule <ram_definition>
   (?![@ramDefinition] ioRamDefinitionList
 ) {
   $ram$
-  $identifier$ (?let @lstring bankName)
+  $identifier$ (?let @LocatedString bankName)
   ${$
   var declarationInRamList = [@declarationInRam] ()
   repeat
@@ -141,7 +141,7 @@ rule <ram_definition>
 rule <constant_definition>
   (?![@constantDefinition] ioConstantDefinitionList ) {
   $const$
-  $identifier$ (?let @lstring constantName )indexing (constantDeclaration)
+  $identifier$ (?let @LocatedString constantName )indexing (constantDeclaration)
   $=$
   <immediate_expression> (?let @immediatExpression expression)
   ioConstantDefinitionList ++= @(constantName, expression)
@@ -264,15 +264,15 @@ rule <immediate_primary> (!@immediatExpression outExpression ) {
     <immediate_primary> (?let expression)
     outExpression = @immediatComplement ( expression)
   or
-    $integer$ (?let @lu32 constant)
+    $integer$ (?let @LocatedU32 constant)
     outExpression = @immediatInteger ( constant)
   or
-    $literal_char$ (?let @lchar literalCharValue)
-    outExpression = @immediatInteger ( @lu32 ( literalCharValue.char.u32, literalCharValue.location))
+    $literal_char$ (?let @LocatedChar literalCharValue)
+    outExpression = @immediatInteger ( @LocatedU32 ( literalCharValue.char.u32, literalCharValue.location))
   or
-    $identifier$ (?let @lstring registerName )indexing (variableUse)
+    $identifier$ (?let @LocatedString registerName )indexing (variableUse)
     let @immediatExpression offset
-    let @location endOfOffsetExpression
+    let @Location endOfOffsetExpression
     select
       offset = @immediatInteger ( @(0, .here))
       endOfOffsetExpression = .here
@@ -293,11 +293,11 @@ rule <immediate_primary> (!@immediatExpression outExpression ) {
     <immediate_expression> (?outExpression)
     $)$
   or
-    $identifier$ (?let @lstring registerName)
+    $identifier$ (?let @LocatedString registerName)
     $($
     var sliceExpressionList = [@immediatSliceExpression] ()
     repeat
-      $identifier$ (?let @lstring sliceName)
+      $identifier$ (?let @LocatedString sliceName)
       $:$
       <immediate_expression> (?let expression)
       sliceExpressionList ++= @(sliceName, expression)
@@ -312,9 +312,9 @@ rule <immediate_primary> (!@immediatExpression outExpression ) {
 //----------------------------------------------------*
 
 rule <register_parsing> (!@registerExpression outRegisterExpression ) {
-  $identifier$ (?let @lstring registerName )indexing (variableUse)
+  $identifier$ (?let @LocatedString registerName )indexing (variableUse)
   let @immediatExpression offset
-  let @location endOfOffsetExpression
+  let @Location endOfOffsetExpression
   select
     offset = @immediatInteger ( @(0, .here))
     endOfOffsetExpression = .here
@@ -334,10 +334,10 @@ rule <register_parsing> (!@registerExpression outRegisterExpression ) {
 //----------------------------------------------------*
 
 rule <bit_number_parsing> (!@bitNumberExpression outBitNumber ) {
-  $identifier$ (?let @lstring bitNumberLabel)
-  let @lu32 bitIndex
+  $identifier$ (?let @LocatedString bitNumberLabel)
+  let @LocatedU32 bitIndex
   select
-    bitIndex = @lu32 ( 0, @location.here)
+    bitIndex = @LocatedU32 ( 0, @Location.here)
   or
     $[$
     $integer$ (? bitIndex)
@@ -358,14 +358,14 @@ rule <bit_number_parsing> (!@bitNumberExpression outBitNumber ) {
 rule <bit_number_parsing> (!@bitNumberExpression outBitNumber ) {
   $($
   <immediate_expression> (?let bitNumberExpression)
-  let endOfExpression = @location.here
+  let endOfExpression = @Location.here
   $)$
   outBitNumber = @bitNumberLiteralExpression (bitNumberExpression, endOfExpression)
 }
 
 //----------------------------------------------------*
 
-rule <optional_w_as_dest> (!@bool out_W_isDestination ) {
+rule <optional_w_as_dest> (!@Bool out_W_isDestination ) {
   select
     out_W_isDestination = false
   or

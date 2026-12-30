@@ -1,21 +1,21 @@
 //----------------------------------------------------------------------------*
 
 proc pic18BootloaderSpecificationAnalysis
-  (let @string inSourceFileName,
-  let @lstring inBootloaderName,
-  let @lstring inDeviceName,
+  (let @String inSourceFileName,
+  let @LocatedString inBootloaderName,
+  let @LocatedString inDeviceName,
   let [@routineDeclaration] inBootloaderRoutineDeclarationList,
   let @bootloaderReservedRAMmap inBootloaderReservedRAMmap,
-  let @lu32 inReservedRomSize,
+  let @LocatedU32 inReservedRomSize,
   let [@routineDeclaration] inUserRoutineDeclarationList,
   let [@ramDefinition] inSharedRamDefinitionList,
-  !@string outListFileContents,
+  !@String outListFileContents,
   !@piccoloDeviceModel outPiccoloDeviceModel,
-  !@u32 outAccessBankSplitOffset,
+  !@U32 outAccessBankSplitOffset,
   !@ramBankTable outRamBank,
   !@registerTable outRegisterTable ) {
 //-------------------------------- Check source file name
-  let @string sourceFileBaseName = inSourceFileName.lastPathComponent.deletingPathExtension
+  let @String sourceFileBaseName = inSourceFileName.lastPathComponent.deletingPathExtension
   if sourceFileBaseName != inBootloaderName.string then
     error inBootloaderName: "the bootloader name ('" + inBootloaderName
     + "') should be identical to the file base name '" + sourceFileBaseName + "'"
@@ -59,8 +59,8 @@ proc pic18BootloaderSpecificationAnalysis
   outListFileContents += "*" + "BOOTLOADER ROUTINES".leftAndRightPadding (117, ' ') + "*\n"
   outListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
   outListFileContents += "Routine".leftPadding (40, ' ') + " Entry point address\n"
-  var routineNameSet =@stringset ()
-  var @u32 entryPointAddress = 0x4
+  var routineNameSet =@StringSet ()
+  var @U32 entryPointAddress = 0x4
   for r in inBootloaderRoutineDeclarationList do
     if routineNameSet.contains (r.mRoutineName.string) then
       error r.mRoutineName:"This routine is already declared"

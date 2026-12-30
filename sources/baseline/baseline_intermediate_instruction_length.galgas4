@@ -1,62 +1,62 @@
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_NULL.length () -> @u32 {
+override func @baseline_intermediate_NULL.length () -> @U32 {
   result = 0
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_pseudo_PAGE.length () -> @u32 {
+override func @baseline_intermediate_pseudo_PAGE.length () -> @U32 {
   result = 0
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_pseudo_BEGIN_ROUTINE.length () -> @u32 {
+override func @baseline_intermediate_pseudo_BEGIN_ROUTINE.length () -> @U32 {
   result = 0
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_pseudo_END_ROUTINE.length () -> @u32 {
+override func @baseline_intermediate_pseudo_END_ROUTINE.length () -> @U32 {
   result = 0
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_pseudo_LABEL.length () -> @u32 {
+override func @baseline_intermediate_pseudo_LABEL.length () -> @U32 {
   result = 0
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_actualInstruction.length () -> @u32 {
+override func @baseline_intermediate_actualInstruction.length () -> @U32 {
   result = 1
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_JUMP.length () -> @u32 {
+override func @baseline_intermediate_JUMP.length () -> @U32 {
   result = 1 + (self.mCurrentPage ^ self.mTargetPage).oneBitCount
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override func @baseline_intermediate_JSR.length () -> @u32 {
+override func @baseline_intermediate_JSR.length () -> @U32 {
   result = 1 + 2 * (self.mCurrentPage ^ self.mTargetPage).oneBitCount
 }
 
 //---------------------------------------------------------------------------------------------------
 
 override
-func @baseline_intermediate_instruction_MNOP.length () -> @u32 {
+func @baseline_intermediate_instruction_MNOP.length () -> @U32 {
   result = self.mOccurrenceFactor.u32
 }
 
 //---------------------------------------------------------------------------------------------------
 
 
-override func @baseline_intermediate_incDecRegisterInCondition.length () -> @u32 {
+override func @baseline_intermediate_incDecRegisterInCondition.length () -> @U32 {
   if self.mBranchIfZero then
     result = 3
   else

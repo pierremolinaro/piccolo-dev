@@ -14,9 +14,9 @@
 //--------------------------------------------------------------------------------------------------
 
 void routine_build_5F_baseline_5F_binary_5F_code_3F__3F__26__21_ (const class GGS__5B_baseline_5F_assembly_5F_instruction_5D_ constinArgument0,
-                                                                  const class GGS_u_33__32_ constinArgument1,
-                                                                  class GGS_string & ioArgument2,
-                                                                  class GGS_u_33__32_ & outArgument3,
+                                                                  const class GGS_U_33__32_ constinArgument1,
+                                                                  class GGS_String & ioArgument2,
+                                                                  class GGS_U_33__32_ & outArgument3,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -24,7 +24,7 @@ void routine_build_5F_baseline_5F_binary_5F_code_3F__3F__26__21_ (const class GG
 //  Function baseline_computeUsedRoutines
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset function_baseline_5F_computeUsedRoutines (const class GGS__5B_baseline_5F_routineDefinition_5D_ & constinArgument0,
+class GGS_StringSet function_baseline_5F_computeUsedRoutines (const class GGS__5B_baseline_5F_routineDefinition_5D_ & constinArgument0,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 
@@ -45,7 +45,7 @@ void routine_build_5F_baseline_5F_assembly_5F_code_3F__3F__3F__3F__26_ (const cl
 //--------------------------------------------------------------------------------------------------
 
 void routine_addBaselineUsedRoutinesFromInstructionList_3F__26_ (const class GGS__5B_baseline_5F_instruction_5D_ constinArgument0,
-                                                                 class GGS_stringset & ioArgument1,
+                                                                 class GGS_StringSet & ioArgument1,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
@@ -53,7 +53,7 @@ void routine_addBaselineUsedRoutinesFromInstructionList_3F__26_ (const class GGS
 //   Routine ipic18StackComputations&?
 //--------------------------------------------------------------------------------------------------
 
-void routine_ipic_31__38_StackComputations_26__3F_ (class GGS_string & ioArgument0,
+void routine_ipic_31__38_StackComputations_26__3F_ (class GGS_String & ioArgument0,
                                                     const class GGS__5B_ipic_31__38_Block_5D_ constinArgument1,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) ;
@@ -71,7 +71,7 @@ void routine_ipic_31__38_DurationComputations_26__21_ (class GGS__5B_ipic_31__38
 //   Routine ipic18PrintDurations&?
 //--------------------------------------------------------------------------------------------------
 
-void routine_ipic_31__38_PrintDurations_26__3F_ (class GGS_string & ioArgument0,
+void routine_ipic_31__38_PrintDurations_26__3F_ (class GGS_String & ioArgument0,
                                                  const class GGS_blockDurationMap constinArgument1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
@@ -80,9 +80,9 @@ void routine_ipic_31__38_PrintDurations_26__3F_ (class GGS_string & ioArgument0,
 //  Function pic18_checkBRA_RCALL
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool function_pic_31__38__5F_checkBRA_5F_RCALL (const class GGS_symbolTableForRelativesResolution & constinArgument0,
-                                                          const class GGS_lstring & constinArgument1,
-                                                          const class GGS_u_33__32_ & constinArgument2,
+class GGS_Bool function_pic_31__38__5F_checkBRA_5F_RCALL (const class GGS_symbolTableForRelativesResolution & constinArgument0,
+                                                          const class GGS_LocatedString & constinArgument1,
+                                                          const class GGS_U_33__32_ & constinArgument2,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
 
@@ -90,9 +90,9 @@ class GGS_bool function_pic_31__38__5F_checkBRA_5F_RCALL (const class GGS_symbol
 //  Function pic18_BRA_RCALL_displacement
 //--------------------------------------------------------------------------------------------------
 
-class GGS_s_33__32_ function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (const class GGS_symbolTableForRelativesResolution & constinArgument0,
-                                                                          const class GGS_lstring & constinArgument1,
-                                                                          const class GGS_u_33__32_ & constinArgument2,
+class GGS_S_33__32_ function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (const class GGS_symbolTableForRelativesResolution & constinArgument0,
+                                                                          const class GGS_LocatedString & constinArgument1,
+                                                                          const class GGS_U_33__32_ & constinArgument2,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
 
@@ -100,9 +100,9 @@ class GGS_s_33__32_ function_pic_31__38__5F_BRA_5F_RCALL_5F_displacement (const 
 //  Function pic18_BRA_instruction_code
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_code_5D_ function_pic_31__38__5F_BRA_5F_instruction_5F_code (const class GGS_u_33__32_ & constinArgument0,
-                                                                           const class GGS_u_33__32_ & constinArgument1,
-                                                                           const class GGS_lstring & constinArgument2,
+class GGS__5B_code_5D_ function_pic_31__38__5F_BRA_5F_instruction_5F_code (const class GGS_U_33__32_ & constinArgument0,
+                                                                           const class GGS_U_33__32_ & constinArgument1,
+                                                                           const class GGS_LocatedString & constinArgument2,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
 
@@ -110,8 +110,8 @@ class GGS__5B_code_5D_ function_pic_31__38__5F_BRA_5F_instruction_5F_code (const
 //  Function pic18_GOTO_instruction_code
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_code_5D_ function_pic_31__38__5F_GOTO_5F_instruction_5F_code (const class GGS_u_33__32_ & constinArgument0,
-                                                                            const class GGS_lstring & constinArgument1,
+class GGS__5B_code_5D_ function_pic_31__38__5F_GOTO_5F_instruction_5F_code (const class GGS_U_33__32_ & constinArgument0,
+                                                                            const class GGS_LocatedString & constinArgument1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
@@ -119,8 +119,8 @@ class GGS__5B_code_5D_ function_pic_31__38__5F_GOTO_5F_instruction_5F_code (cons
 //  Function pic18_CALL_instruction_code
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_code_5D_ function_pic_31__38__5F_CALL_5F_instruction_5F_code (const class GGS_u_33__32_ & constinArgument0,
-                                                                            const class GGS_lstring & constinArgument1,
+class GGS__5B_code_5D_ function_pic_31__38__5F_CALL_5F_instruction_5F_code (const class GGS_U_33__32_ & constinArgument0,
+                                                                            const class GGS_LocatedString & constinArgument1,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) ;
 
@@ -128,9 +128,9 @@ class GGS__5B_code_5D_ function_pic_31__38__5F_CALL_5F_instruction_5F_code (cons
 //  Function pic18_RCALL_instruction_code
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_code_5D_ function_pic_31__38__5F_RCALL_5F_instruction_5F_code (const class GGS_u_33__32_ & constinArgument0,
-                                                                             const class GGS_u_33__32_ & constinArgument1,
-                                                                             const class GGS_lstring & constinArgument2,
+class GGS__5B_code_5D_ function_pic_31__38__5F_RCALL_5F_instruction_5F_code (const class GGS_U_33__32_ & constinArgument0,
+                                                                             const class GGS_U_33__32_ & constinArgument1,
+                                                                             const class GGS_LocatedString & constinArgument2,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
 
@@ -138,9 +138,9 @@ class GGS__5B_code_5D_ function_pic_31__38__5F_RCALL_5F_instruction_5F_code (con
 //  Function pic18_checkBCC
 //--------------------------------------------------------------------------------------------------
 
-class GGS_bool function_pic_31__38__5F_checkBCC (const class GGS_symbolTableForRelativesResolution & constinArgument0,
-                                                 const class GGS_lstring & constinArgument1,
-                                                 const class GGS_u_33__32_ & constinArgument2,
+class GGS_Bool function_pic_31__38__5F_checkBCC (const class GGS_symbolTableForRelativesResolution & constinArgument0,
+                                                 const class GGS_LocatedString & constinArgument1,
+                                                 const class GGS_U_33__32_ & constinArgument2,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
@@ -148,11 +148,11 @@ class GGS_bool function_pic_31__38__5F_checkBCC (const class GGS_symbolTableForR
 //  Function pic18_Bcc_instruction_code
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_code_5D_ function_pic_31__38__5F_Bcc_5F_instruction_5F_code (const class GGS_u_33__32_ & constinArgument0,
-                                                                           const class GGS_u_33__32_ & constinArgument1,
-                                                                           const class GGS_lstring & constinArgument2,
+class GGS__5B_code_5D_ function_pic_31__38__5F_Bcc_5F_instruction_5F_code (const class GGS_U_33__32_ & constinArgument0,
+                                                                           const class GGS_U_33__32_ & constinArgument1,
+                                                                           const class GGS_LocatedString & constinArgument2,
                                                                            const class GGS_conditional_5F_branch & constinArgument3,
-                                                                           const class GGS_bool & constinArgument4,
+                                                                           const class GGS_Bool & constinArgument4,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) ;
 
@@ -160,7 +160,7 @@ class GGS__5B_code_5D_ function_pic_31__38__5F_Bcc_5F_instruction_5F_code (const
 //  Function pic18_definition_label
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_code_5D_ function_pic_31__38__5F_definition_5F_label (const class GGS_lstring & constinArgument0,
+class GGS__5B_code_5D_ function_pic_31__38__5F_definition_5F_label (const class GGS_LocatedString & constinArgument0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
 
@@ -170,20 +170,20 @@ class GGS__5B_code_5D_ function_pic_31__38__5F_definition_5F_label (const class 
 
 void routine_analyzeInstructionList_3F__26__3F__3F__3F__3F__3F__3F__26__26__26__26__26__3F__3F__26_ (const class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument0,
                                                                                                      class GGS__5B_ipic_31__38_Block_5D_ & ioArgument1,
-                                                                                                     const class GGS_u_33__32_ constinArgument2,
+                                                                                                     const class GGS_U_33__32_ constinArgument2,
                                                                                                      const class GGS_routineMap constinArgument3,
                                                                                                      const class GGS_registerTable constinArgument4,
                                                                                                      const class GGS_pic_31__38__5F_dataMap constinArgument5,
                                                                                                      const class GGS_constantMap constinArgument6,
                                                                                                      const class GGS_pic_31__38_MacroMap constinArgument7,
-                                                                                                     class GGS_u_33__32_ & ioArgument8,
+                                                                                                     class GGS_U_33__32_ & ioArgument8,
                                                                                                      class GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ & ioArgument9,
-                                                                                                     class GGS_lstring & ioArgument10,
-                                                                                                     class GGS_string & ioArgument11,
-                                                                                                     class GGS_u_33__32_ & ioArgument12,
-                                                                                                     const class GGS_bool constinArgument13,
+                                                                                                     class GGS_LocatedString & ioArgument10,
+                                                                                                     class GGS_String & ioArgument11,
+                                                                                                     class GGS_U_33__32_ & ioArgument12,
+                                                                                                     const class GGS_Bool constinArgument13,
                                                                                                      const class GGS_routineKind constinArgument14,
-                                                                                                     class GGS_stringset & ioArgument15,
+                                                                                                     class GGS_StringSet & ioArgument15,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) ;
 
@@ -193,7 +193,7 @@ void routine_analyzeInstructionList_3F__26__3F__3F__3F__3F__3F__3F__26__26__26__
 
 void routine_addPic_31__38_UsedRoutinesFromInstructionList_3F__3F__26_ (const class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument0,
                                                                         const class GGS_pic_31__38_MacroMap constinArgument1,
-                                                                        class GGS_stringset & ioArgument2,
+                                                                        class GGS_StringSet & ioArgument2,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
 
@@ -201,8 +201,8 @@ void routine_addPic_31__38_UsedRoutinesFromInstructionList_3F__3F__26_ (const cl
 //   Routine displayBlockList?&?
 //--------------------------------------------------------------------------------------------------
 
-void routine_displayBlockList_3F__26__3F_ (const class GGS_string constinArgument0,
-                                           class GGS_string & ioArgument1,
+void routine_displayBlockList_3F__26__3F_ (const class GGS_String constinArgument0,
+                                           class GGS_String & ioArgument1,
                                            const class GGS__5B_ipic_31__38_Block_5D_ constinArgument2,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
@@ -212,8 +212,8 @@ void routine_displayBlockList_3F__26__3F_ (const class GGS_string constinArgumen
 //--------------------------------------------------------------------------------------------------
 
 void routine_buildOrderedGraph_26__3F__26_ (class GGS__5B_ipic_31__38_Block_5D_ & ioArgument0,
-                                            const class GGS_string constinArgument1,
-                                            class GGS_string & ioArgument2,
+                                            const class GGS_String constinArgument1,
+                                            class GGS_String & ioArgument2,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
@@ -221,7 +221,7 @@ void routine_buildOrderedGraph_26__3F__26_ (class GGS__5B_ipic_31__38_Block_5D_ 
 //  Function blockDiscontinuityCount
 //--------------------------------------------------------------------------------------------------
 
-class GGS_u_33__32_ function_blockDiscontinuityCount (const class GGS__5B_ipic_31__38_Block_5D_ & constinArgument0,
+class GGS_U_33__32_ function_blockDiscontinuityCount (const class GGS__5B_ipic_31__38_Block_5D_ & constinArgument0,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -231,7 +231,7 @@ class GGS_u_33__32_ function_blockDiscontinuityCount (const class GGS__5B_ipic_3
 
 void routine_perform_5F_cluster_5F_ordering_3F__26__26_ (const class GGS__5B_cluster_5D_ constinArgument0,
                                                          class GGS__5B_ipic_31__38_Block_5D_ & ioArgument1,
-                                                         class GGS_string & ioArgument2,
+                                                         class GGS_String & ioArgument2,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 
@@ -240,7 +240,7 @@ void routine_perform_5F_cluster_5F_ordering_3F__26__26_ (const class GGS__5B_clu
 //--------------------------------------------------------------------------------------------------
 
 void routine_buildInvocationGraph_3F__21_ (const class GGS__5B_ipic_31__38_Block_5D_ constinArgument0,
-                                           class GGS_string & outArgument1,
+                                           class GGS_String & outArgument1,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -248,8 +248,8 @@ void routine_buildInvocationGraph_3F__21_ (const class GGS__5B_ipic_31__38_Block
 //   Routine ipic18OptimizeBlockOrdering?&&
 //--------------------------------------------------------------------------------------------------
 
-void routine_ipic_31__38_OptimizeBlockOrdering_3F__26__26_ (const class GGS_string constinArgument0,
-                                                            class GGS_string & ioArgument1,
+void routine_ipic_31__38_OptimizeBlockOrdering_3F__26__26_ (const class GGS_String constinArgument0,
+                                                            class GGS_String & ioArgument1,
                                                             class GGS__5B_ipic_31__38_Block_5D_ & ioArgument2,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
@@ -260,8 +260,8 @@ void routine_ipic_31__38_OptimizeBlockOrdering_3F__26__26_ (const class GGS_stri
 
 void routine_performRelativesResolution_3F__26__26__26_ (const class GGS_symbolTableForRelativesResolution constinArgument0,
                                                          class GGS__5B_ipic_31__38_Block_5D_ & ioArgument1,
-                                                         class GGS_u_33__32_ & ioArgument2,
-                                                         class GGS_string & ioArgument3,
+                                                         class GGS_U_33__32_ & ioArgument2,
+                                                         class GGS_String & ioArgument3,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
 
@@ -272,7 +272,7 @@ void routine_performRelativesResolution_3F__26__26__26_ (const class GGS_symbolT
 void routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (const class GGS__5B_ipic_31__38_Block_5D_ constinArgument0,
                                                              const class GGS__5B_ipic_31__38_Block_5D_ constinArgument1,
                                                              class GGS_symbolTableForRelativesResolution & outArgument2,
-                                                             class GGS_u_33__32_ & outArgument3,
+                                                             class GGS_U_33__32_ & outArgument3,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
 
@@ -280,7 +280,7 @@ void routine_computeLabelAbsoluteAddressMap_3F__3F__21__21_ (const class GGS__5B
 //   Routine ipic18RelativesResolution&&
 //--------------------------------------------------------------------------------------------------
 
-void routine_ipic_31__38_RelativesResolution_26__26_ (class GGS_string & ioArgument0,
+void routine_ipic_31__38_RelativesResolution_26__26_ (class GGS_String & ioArgument0,
                                                       class GGS__5B_ipic_31__38_Block_5D_ & ioArgument1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
@@ -299,18 +299,18 @@ void routine_ipic_31__38_RelativeBranchOverflow_3F__3F__21_ (const class GGS__5B
 //   Routine ipic18GenerateCode?????????&?!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_ipic_31__38_GenerateCode_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__3F__21__21_ (const class GGS_string constinArgument0,
+void routine_ipic_31__38_GenerateCode_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__3F__21__21_ (const class GGS_String constinArgument0,
                                                                                            const class GGS_programKind constinArgument1,
-                                                                                           const class GGS_u_33__32_ constinArgument2,
-                                                                                           const class GGS_u_33__32_ constinArgument3,
-                                                                                           const class GGS_string constinArgument4,
+                                                                                           const class GGS_U_33__32_ constinArgument2,
+                                                                                           const class GGS_U_33__32_ constinArgument3,
+                                                                                           const class GGS_String constinArgument4,
                                                                                            const class GGS_registerTable constinArgument5,
                                                                                            const class GGS_registerTable constinArgument6,
                                                                                            const class GGS_pic_31__38__5F_dataMap constinArgument7,
                                                                                            const class GGS_actualConfigurationMap constinArgument8,
-                                                                                           class GGS_string & ioArgument9,
+                                                                                           class GGS_String & ioArgument9,
                                                                                            const class GGS__5B_ipic_31__38_Block_5D_ constinArgument10,
-                                                                                           class GGS_u_33__32_ & outArgument11,
+                                                                                           class GGS_U_33__32_ & outArgument11,
                                                                                            class GGS_generatedCodeMap & outArgument12,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) ;
@@ -319,12 +319,12 @@ void routine_ipic_31__38_GenerateCode_3F__3F__3F__3F__3F__3F__3F__3F__3F__26__3F
 //   Routine pic18GenerateAssemblyFile??????
 //--------------------------------------------------------------------------------------------------
 
-void routine_pic_31__38_GenerateAssemblyFile_3F__3F__3F__3F__3F__3F_ (const class GGS_string constinArgument0,
-                                                                      const class GGS_string constinArgument1,
+void routine_pic_31__38_GenerateAssemblyFile_3F__3F__3F__3F__3F__3F_ (const class GGS_String constinArgument0,
+                                                                      const class GGS_String constinArgument1,
                                                                       const class GGS_registerTable constinArgument2,
                                                                       const class GGS_registerTable constinArgument3,
                                                                       const class GGS_actualConfigurationMap constinArgument4,
-                                                                      const class GGS_string constinArgument5,
+                                                                      const class GGS_String constinArgument5,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
 
@@ -334,7 +334,7 @@ void routine_pic_31__38_GenerateAssemblyFile_3F__3F__3F__3F__3F__3F_ (const clas
 
 void routine_enterGoto_32_block_3F__3F__26_ (const class GGS_symbolTableForBlockOptimization constinArgument0,
                                              const class GGS__5B_ipic_31__38_Block_5D_ constinArgument1,
-                                             class GGS_stringset & ioArgument2,
+                                             class GGS_StringSet & ioArgument2,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
@@ -344,7 +344,7 @@ void routine_enterGoto_32_block_3F__3F__26_ (const class GGS_symbolTableForBlock
 
 void routine_enterGoto_34_block_3F__3F__26_ (const class GGS_symbolTableForBlockOptimization constinArgument0,
                                              const class GGS__5B_ipic_31__38_Block_5D_ constinArgument1,
-                                             class GGS_stringset & ioArgument2,
+                                             class GGS_StringSet & ioArgument2,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 

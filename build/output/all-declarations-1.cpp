@@ -56,7 +56,7 @@ void GGS__5B_ramDefinition_5D_::plusPlusAssignOperation (const GGS_ramDefinition
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_ramDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_ramDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -68,15 +68,15 @@ GGS_string GGS__5B_ramDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) 
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_ramDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_ramDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -130,7 +130,7 @@ void GGS__5B_ramDefinition_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_ramDefinition_5D_::setter_insert (const GGS_ramDefinition inValue,
-                                               const GGS_u_33__32_ inInsertionIndex,
+                                               const GGS_U_33__32_ inInsertionIndex,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -151,7 +151,7 @@ void GGS__5B_ramDefinition_5D_::setter_insert (const GGS_ramDefinition inValue,
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_ramDefinition_5D_::setter_remove (GGS_ramDefinition & outValue,
-                                               const GGS_u_33__32_ inRemoveIndex,
+                                               const GGS_U_33__32_ inRemoveIndex,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -207,7 +207,7 @@ void GGS__5B_ramDefinition_5D_::setter_removeLast (GGS_ramDefinition & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_ramDefinition_5D_ result ;
@@ -236,7 +236,7 @@ GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_removingFirst (const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const {
   GGS__5B_ramDefinition_5D_ result ;
@@ -265,8 +265,8 @@ GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_removingLast (const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                     const GGS_u_33__32_ & inLength,
+GGS__5B_ramDefinition_5D_ GGS__5B_ramDefinition_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                     const GGS_U_33__32_ & inLength,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_ramDefinition_5D_ result ;
@@ -334,7 +334,7 @@ GGS_ramDefinition GGS__5B_ramDefinition_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_ramDefinition GGS__5B_ramDefinition_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_ramDefinition GGS__5B_ramDefinition_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
   GGS_ramDefinition result ;
@@ -356,7 +356,7 @@ GGS_ramDefinition GGS__5B_ramDefinition_5D_::readSubscript__3F_ (const GGS_u_33_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_ramDefinition_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_ramDefinition_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                      const GGS_ramDefinition inValue,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
@@ -463,7 +463,7 @@ void GGS__5B_constantDefinition_5D_::plusPlusAssignOperation (const GGS_constant
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_constantDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_constantDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -475,15 +475,15 @@ GGS_string GGS__5B_constantDefinition_5D_::getter_description (UNUSED_LOCATION_A
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_constantDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_constantDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -537,7 +537,7 @@ void GGS__5B_constantDefinition_5D_::setter_removeAll (Compiler * /* inCompiler 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_constantDefinition_5D_::setter_insert (const GGS_constantDefinition inValue,
-                                                    const GGS_u_33__32_ inInsertionIndex,
+                                                    const GGS_U_33__32_ inInsertionIndex,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -558,7 +558,7 @@ void GGS__5B_constantDefinition_5D_::setter_insert (const GGS_constantDefinition
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_constantDefinition_5D_::setter_remove (GGS_constantDefinition & outValue,
-                                                    const GGS_u_33__32_ inRemoveIndex,
+                                                    const GGS_U_33__32_ inRemoveIndex,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -614,7 +614,7 @@ void GGS__5B_constantDefinition_5D_::setter_removeLast (GGS_constantDefinition &
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_constantDefinition_5D_ result ;
@@ -643,7 +643,7 @@ GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_removingFi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_constantDefinition_5D_ result ;
@@ -672,8 +672,8 @@ GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_removingLa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                               const GGS_u_33__32_ & inLength,
+GGS__5B_constantDefinition_5D_ GGS__5B_constantDefinition_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                               const GGS_U_33__32_ & inLength,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_constantDefinition_5D_ result ;
@@ -741,7 +741,7 @@ GGS_constantDefinition GGS__5B_constantDefinition_5D_::getter_last (Compiler * i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_constantDefinition GGS__5B_constantDefinition_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_constantDefinition GGS__5B_constantDefinition_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const {
   GGS_constantDefinition result ;
@@ -763,7 +763,7 @@ GGS_constantDefinition GGS__5B_constantDefinition_5D_::readSubscript__3F_ (const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_constantDefinition_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_constantDefinition_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                           const GGS_constantDefinition inValue,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
@@ -870,7 +870,7 @@ void GGS__5B_routineDeclaration_5D_::plusPlusAssignOperation (const GGS_routineD
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_routineDeclaration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_routineDeclaration_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -882,15 +882,15 @@ GGS_string GGS__5B_routineDeclaration_5D_::getter_description (UNUSED_LOCATION_A
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_routineDeclaration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_routineDeclaration_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -944,7 +944,7 @@ void GGS__5B_routineDeclaration_5D_::setter_removeAll (Compiler * /* inCompiler 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_routineDeclaration_5D_::setter_insert (const GGS_routineDeclaration inValue,
-                                                    const GGS_u_33__32_ inInsertionIndex,
+                                                    const GGS_U_33__32_ inInsertionIndex,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -965,7 +965,7 @@ void GGS__5B_routineDeclaration_5D_::setter_insert (const GGS_routineDeclaration
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_routineDeclaration_5D_::setter_remove (GGS_routineDeclaration & outValue,
-                                                    const GGS_u_33__32_ inRemoveIndex,
+                                                    const GGS_U_33__32_ inRemoveIndex,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -1021,7 +1021,7 @@ void GGS__5B_routineDeclaration_5D_::setter_removeLast (GGS_routineDeclaration &
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_routineDeclaration_5D_ result ;
@@ -1050,7 +1050,7 @@ GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_removingFi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_routineDeclaration_5D_ result ;
@@ -1079,8 +1079,8 @@ GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_removingLa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                               const GGS_u_33__32_ & inLength,
+GGS__5B_routineDeclaration_5D_ GGS__5B_routineDeclaration_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                               const GGS_U_33__32_ & inLength,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_routineDeclaration_5D_ result ;
@@ -1148,7 +1148,7 @@ GGS_routineDeclaration GGS__5B_routineDeclaration_5D_::getter_last (Compiler * i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineDeclaration GGS__5B_routineDeclaration_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_routineDeclaration GGS__5B_routineDeclaration_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const {
   GGS_routineDeclaration result ;
@@ -1170,7 +1170,7 @@ GGS_routineDeclaration GGS__5B_routineDeclaration_5D_::readSubscript__3F_ (const
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_routineDeclaration_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_routineDeclaration_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                           const GGS_routineDeclaration inValue,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
@@ -1253,11 +1253,11 @@ GGS_routineDeclaration & GGS_routineDeclaration::operator = (const GGS_routineDe
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_routineDeclaration GGS_routineDeclaration::init_21__21__21__21__21_ (const GGS_lstring & in_mRoutineName,
-                                                                         const GGS_lu_33__32_ & in_mRequiredBank,
-                                                                         const GGS_lu_33__32_ & in_mReturnedBank,
-                                                                         const GGS_bool & in_mPreservesBank,
-                                                                         const GGS_bool & in_mIsNoReturn,
+GGS_routineDeclaration GGS_routineDeclaration::init_21__21__21__21__21_ (const GGS_LocatedString & in_mRoutineName,
+                                                                         const GGS_LocatedU_33__32_ & in_mRequiredBank,
+                                                                         const GGS_LocatedU_33__32_ & in_mReturnedBank,
+                                                                         const GGS_Bool & in_mPreservesBank,
+                                                                         const GGS_Bool & in_mIsNoReturn,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_routineDeclaration result ;
@@ -1277,11 +1277,11 @@ void GGS_routineDeclaration::setInitializedProperties (Compiler * /* inCompiler 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_routineDeclaration::GGS_routineDeclaration (const GGS_lstring & inOperand0,
-                                                const GGS_lu_33__32_ & inOperand1,
-                                                const GGS_lu_33__32_ & inOperand2,
-                                                const GGS_bool & inOperand3,
-                                                const GGS_bool & inOperand4) :
+GGS_routineDeclaration::GGS_routineDeclaration (const GGS_LocatedString & inOperand0,
+                                                const GGS_LocatedU_33__32_ & inOperand1,
+                                                const GGS_LocatedU_33__32_ & inOperand2,
+                                                const GGS_Bool & inOperand3,
+                                                const GGS_Bool & inOperand4) :
 mProperty_mRoutineName (inOperand0),
 mProperty_mRequiredBank (inOperand1),
 mProperty_mReturnedBank (inOperand2),
@@ -1307,14 +1307,14 @@ void GGS_routineDeclaration::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_routineDeclaration::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_routineDeclaration::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@routineDeclaration" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1374,7 +1374,7 @@ void GGS__5B_midrange_5F_part_5D_::plusPlusAssignOperation (const GGS_midrange_5
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_midrange_5F_part_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_midrange_5F_part_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -1386,15 +1386,15 @@ GGS_string GGS__5B_midrange_5F_part_5D_::getter_description (UNUSED_LOCATION_ARG
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_midrange_5F_part_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_midrange_5F_part_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -1448,7 +1448,7 @@ void GGS__5B_midrange_5F_part_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_midrange_5F_part_5D_::setter_insert (const GGS_midrange_5F_part inValue,
-                                                  const GGS_u_33__32_ inInsertionIndex,
+                                                  const GGS_U_33__32_ inInsertionIndex,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -1469,7 +1469,7 @@ void GGS__5B_midrange_5F_part_5D_::setter_insert (const GGS_midrange_5F_part inV
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_midrange_5F_part_5D_::setter_remove (GGS_midrange_5F_part & outValue,
-                                                  const GGS_u_33__32_ inRemoveIndex,
+                                                  const GGS_U_33__32_ inRemoveIndex,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -1525,7 +1525,7 @@ void GGS__5B_midrange_5F_part_5D_::setter_removeLast (GGS_midrange_5F_part & out
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_midrange_5F_part_5D_ result ;
@@ -1554,7 +1554,7 @@ GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_removingFirst 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_midrange_5F_part_5D_ result ;
@@ -1583,8 +1583,8 @@ GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_removingLast (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                           const GGS_u_33__32_ & inLength,
+GGS__5B_midrange_5F_part_5D_ GGS__5B_midrange_5F_part_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                           const GGS_U_33__32_ & inLength,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_midrange_5F_part_5D_ result ;
@@ -1652,7 +1652,7 @@ GGS_midrange_5F_part GGS__5B_midrange_5F_part_5D_::getter_last (Compiler * inCom
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_part GGS__5B_midrange_5F_part_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_midrange_5F_part GGS__5B_midrange_5F_part_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
   GGS_midrange_5F_part result ;
@@ -1674,7 +1674,7 @@ GGS_midrange_5F_part GGS__5B_midrange_5F_part_5D_::readSubscript__3F_ (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_midrange_5F_part_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_midrange_5F_part_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                         const GGS_midrange_5F_part inValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
@@ -1732,15 +1732,15 @@ void callExtensionMethod_build_5F_midrange_5F_ipic_5F_instructionList (cPtr_midr
                                                                        const GGS_routineMap constin__5F_inRoutineMap,
                                                                        const GGS_registerTable constin_inRegisterTable,
                                                                        const GGS_constantMap constin_inConstantMap,
-                                                                       GGS_u_33__32_ & io_ioLocalLabelIndex,
+                                                                       GGS_U_33__32_ & io_ioLocalLabelIndex,
                                                                        GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                                                       GGS_string & io_ioListFileContents,
-                                                                       const GGS_u_33__32_ constin_inTotalBankCount,
-                                                                       GGS_u_33__32_ & io_ioCurrentBank,
-                                                                       const GGS_bool constin_inShouldPreserveBank,
-                                                                       GGS_bool & io_ioContinuesInSequence,
+                                                                       GGS_String & io_ioListFileContents,
+                                                                       const GGS_U_33__32_ constin_inTotalBankCount,
+                                                                       GGS_U_33__32_ & io_ioCurrentBank,
+                                                                       const GGS_Bool constin_inShouldPreserveBank,
+                                                                       GGS_Bool & io_ioContinuesInSequence,
                                                                        const GGS_routineKind constin_inRoutineKind,
-                                                                       GGS_stringset & io_ioUsedRegisters,
+                                                                       GGS_StringSet & io_ioUsedRegisters,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -1756,7 +1756,7 @@ void callExtensionMethod_build_5F_midrange_5F_ipic_5F_instructionList (cPtr_midr
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_addUsedRoutines (cPtr_midrange_5F_instruction * inObject,
-                                          GGS_stringset & io_ioUsedRoutines,
+                                          GGS_StringSet & io_ioUsedRoutines,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -1796,7 +1796,7 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_nobanksel GGS_midrange_5F_instruction_5F_nobanksel::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_nobanksel * object = nullptr ;
@@ -1810,7 +1810,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_nobanksel::
-midrange_5F_instruction_5F_nobanksel_init_21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_nobanksel_init_21_ (const GGS_Location & in_mInstructionLocation,
                                                Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -1831,7 +1831,7 @@ cPtr_midrange_5F_instruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_nobanksel::cPtr_midrange_5F_instruction_5F_nobanksel (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_nobanksel::cPtr_midrange_5F_instruction_5F_nobanksel (const GGS_Location & in_mInstructionLocation,
                                                                                       Compiler * inCompiler
                                                                                       COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -1875,9 +1875,9 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_banksel GGS_midrange_5F_instruction_5F_banksel::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lu_33__32_ & in_mBankIndex,
-                  const GGS_bool & in_mWarningOnUselessBanksel,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedU_33__32_ & in_mBankIndex,
+                  const GGS_Bool & in_mWarningOnUselessBanksel,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_banksel * object = nullptr ;
@@ -1891,9 +1891,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_banksel::
-midrange_5F_instruction_5F_banksel_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                     const GGS_lu_33__32_ & in_mBankIndex,
-                                                     const GGS_bool & in_mWarningOnUselessBanksel,
+midrange_5F_instruction_5F_banksel_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                     const GGS_LocatedU_33__32_ & in_mBankIndex,
+                                                     const GGS_Bool & in_mWarningOnUselessBanksel,
                                                      Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mBankIndex = in_mBankIndex ;
@@ -1908,9 +1908,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_midrange_5F_instruction_5F_banksel::readProperty_mBankIndex (void) const {
+GGS_LocatedU_33__32_ GGS_midrange_5F_instruction_5F_banksel::readProperty_mBankIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_midrange_5F_instruction_5F_banksel * p = (cPtr_midrange_5F_instruction_5F_banksel *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_banksel) ;
@@ -1920,9 +1920,9 @@ GGS_lu_33__32_ GGS_midrange_5F_instruction_5F_banksel::readProperty_mBankIndex (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_midrange_5F_instruction_5F_banksel::readProperty_mWarningOnUselessBanksel (void) const {
+GGS_Bool GGS_midrange_5F_instruction_5F_banksel::readProperty_mWarningOnUselessBanksel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_midrange_5F_instruction_5F_banksel * p = (cPtr_midrange_5F_instruction_5F_banksel *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_banksel) ;
@@ -1942,9 +1942,9 @@ mProperty_mWarningOnUselessBanksel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_banksel::cPtr_midrange_5F_instruction_5F_banksel (const GGS_location & in_mInstructionLocation,
-                                                                                  const GGS_lu_33__32_ & in_mBankIndex,
-                                                                                  const GGS_bool & in_mWarningOnUselessBanksel,
+cPtr_midrange_5F_instruction_5F_banksel::cPtr_midrange_5F_instruction_5F_banksel (const GGS_Location & in_mInstructionLocation,
+                                                                                  const GGS_LocatedU_33__32_ & in_mBankIndex,
+                                                                                  const GGS_Bool & in_mWarningOnUselessBanksel,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -1992,8 +1992,8 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrangeInstruction_5F_checkbank GGS_midrangeInstruction_5F_checkbank::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_u_33__32_ & in_mBankIndex,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_U_33__32_ & in_mBankIndex,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_midrangeInstruction_5F_checkbank * object = nullptr ;
@@ -2007,8 +2007,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrangeInstruction_5F_checkbank::
-midrangeInstruction_5F_checkbank_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                               const GGS_u_33__32_ & in_mBankIndex,
+midrangeInstruction_5F_checkbank_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                               const GGS_U_33__32_ & in_mBankIndex,
                                                Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mBankIndex = in_mBankIndex ;
@@ -2022,9 +2022,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_midrangeInstruction_5F_checkbank::readProperty_mBankIndex (void) const {
+GGS_U_33__32_ GGS_midrangeInstruction_5F_checkbank::readProperty_mBankIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_midrangeInstruction_5F_checkbank * p = (cPtr_midrangeInstruction_5F_checkbank *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrangeInstruction_5F_checkbank) ;
@@ -2043,8 +2043,8 @@ mProperty_mBankIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrangeInstruction_5F_checkbank::cPtr_midrangeInstruction_5F_checkbank (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS_u_33__32_ & in_mBankIndex,
+cPtr_midrangeInstruction_5F_checkbank::cPtr_midrangeInstruction_5F_checkbank (const GGS_Location & in_mInstructionLocation,
+                                                                              const GGS_U_33__32_ & in_mBankIndex,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -2090,7 +2090,7 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrangeInstruction_5F_checknobank GGS_midrangeInstruction_5F_checknobank::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_midrangeInstruction_5F_checknobank * object = nullptr ;
@@ -2104,7 +2104,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrangeInstruction_5F_checknobank::
-midrangeInstruction_5F_checknobank_init_21_ (const GGS_location & in_mInstructionLocation,
+midrangeInstruction_5F_checknobank_init_21_ (const GGS_Location & in_mInstructionLocation,
                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -2125,7 +2125,7 @@ cPtr_midrange_5F_instruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrangeInstruction_5F_checknobank::cPtr_midrangeInstruction_5F_checknobank (const GGS_location & in_mInstructionLocation,
+cPtr_midrangeInstruction_5F_checknobank::cPtr_midrangeInstruction_5F_checknobank (const GGS_Location & in_mInstructionLocation,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -2169,12 +2169,12 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT::
-init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                              const GGS_lstring & in_mConstantName,
+init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                              const GGS_LocatedString & in_mConstantName,
                               const GGS_immediatExpression & in_mLowerBoundExpression,
                               const GGS_immediatExpression & in_mUpperBoundExpression,
                               const GGS__5B_midrange_5F_instruction_5D_ & in_mInstructionList,
-                              const GGS_location & in_mEndOfInstruction,
+                              const GGS_Location & in_mEndOfInstruction,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT * object = nullptr ;
@@ -2188,12 +2188,12 @@ init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT::
-midrange_5F_instruction_5F_STATIC_5F_REPEAT_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                          const GGS_lstring & in_mConstantName,
+midrange_5F_instruction_5F_STATIC_5F_REPEAT_init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                                          const GGS_LocatedString & in_mConstantName,
                                                                           const GGS_immediatExpression & in_mLowerBoundExpression,
                                                                           const GGS_immediatExpression & in_mUpperBoundExpression,
                                                                           const GGS__5B_midrange_5F_instruction_5D_ & in_mInstructionList,
-                                                                          const GGS_location & in_mEndOfInstruction,
+                                                                          const GGS_Location & in_mEndOfInstruction,
                                                                           Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mConstantName = in_mConstantName ;
@@ -2211,9 +2211,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mConstantName (void) const {
+GGS_LocatedString GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mConstantName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT * p = (cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT) ;
@@ -2259,9 +2259,9 @@ GGS__5B_midrange_5F_instruction_5D_ GGS_midrange_5F_instruction_5F_STATIC_5F_REP
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mEndOfInstruction (void) const {
+GGS_Location GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mEndOfInstruction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT * p = (cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT) ;
@@ -2284,12 +2284,12 @@ mProperty_mEndOfInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT::cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT (const GGS_location & in_mInstructionLocation,
-                                                                                                    const GGS_lstring & in_mConstantName,
+cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT::cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT (const GGS_Location & in_mInstructionLocation,
+                                                                                                    const GGS_LocatedString & in_mConstantName,
                                                                                                     const GGS_immediatExpression & in_mLowerBoundExpression,
                                                                                                     const GGS_immediatExpression & in_mUpperBoundExpression,
                                                                                                     const GGS__5B_midrange_5F_instruction_5D_ & in_mInstructionList,
-                                                                                                    const GGS_location & in_mEndOfInstruction,
+                                                                                                    const GGS_Location & in_mEndOfInstruction,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -2318,82 +2318,82 @@ AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_STATIC_5F_REPEAT::dupli
 //  Extension Getter @midrange_instruction_FD_base_code.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::invalid:
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_addwf:
     {
-      result = GGS_string ("ADDWF") ;
+      result = GGS_String ("ADDWF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_andwf:
     {
-      result = GGS_string ("ANDWF") ;
+      result = GGS_String ("ANDWF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_comf:
     {
-      result = GGS_string ("COMF") ;
+      result = GGS_String ("COMF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decf:
     {
-      result = GGS_string ("DECF") ;
+      result = GGS_String ("DECF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decfsz:
     {
-      result = GGS_string ("DECFSZ") ;
+      result = GGS_String ("DECFSZ") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incf:
     {
-      result = GGS_string ("INCF") ;
+      result = GGS_String ("INCF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incfsz:
     {
-      result = GGS_string ("INCFSZ") ;
+      result = GGS_String ("INCFSZ") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_iorwf:
     {
-      result = GGS_string ("IORWF") ;
+      result = GGS_String ("IORWF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_movf:
     {
-      result = GGS_string ("MOVF") ;
+      result = GGS_String ("MOVF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rlf:
     {
-      result = GGS_string ("RLF") ;
+      result = GGS_String ("RLF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rrf:
     {
-      result = GGS_string ("RRF") ;
+      result = GGS_String ("RRF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_subwf:
     {
-      result = GGS_string ("SUBWF") ;
+      result = GGS_String ("SUBWF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_swapf:
     {
-      result = GGS_string ("SWAPF") ;
+      result = GGS_String ("SWAPF") ;
     }
     break ;
   case GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_xorwf:
     {
-      result = GGS_string ("XORWF") ;
+      result = GGS_String ("XORWF") ;
     }
     break ;
   }
@@ -2407,22 +2407,22 @@ GGS_string extensionGetter_mnemonic (const GGS_midrange_5F_instruction_5F_FD_5F_
 //  Extension Getter @midrange_F_instruction_base_code.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_midrange_5F_F_5F_instruction_5F_base_5F_code & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_midrange_5F_F_5F_instruction_5F_base_5F_code & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_midrange_5F_F_5F_instruction_5F_base_5F_code temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::invalid:
     break ;
   case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_clrf:
     {
-      result = GGS_string ("CLRF") ;
+      result = GGS_String ("CLRF") ;
     }
     break ;
   case GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_movwf:
     {
-      result = GGS_string ("MOVWF") ;
+      result = GGS_String ("MOVWF") ;
     }
     break ;
   }
@@ -2436,22 +2436,22 @@ GGS_string extensionGetter_mnemonic (const GGS_midrange_5F_F_5F_instruction_5F_b
 //  Extension Getter @midrange_bit_oriented_op.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_midrange_5F_bit_5F_oriented_5F_op & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_midrange_5F_bit_5F_oriented_5F_op & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_midrange_5F_bit_5F_oriented_5F_op temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::invalid:
     break ;
   case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::enum_bcf:
     {
-      result = GGS_string ("BCF") ;
+      result = GGS_String ("BCF") ;
     }
     break ;
   case GGS_midrange_5F_bit_5F_oriented_5F_op::Enumeration::enum_bsf:
     {
-      result = GGS_string ("BSF") ;
+      result = GGS_String ("BSF") ;
     }
     break ;
   }
@@ -2490,8 +2490,8 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_CALL GGS_midrange_5F_instruction_5F_CALL::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_CALL * object = nullptr ;
@@ -2505,8 +2505,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_CALL::
-midrange_5F_instruction_5F_CALL_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mTargetLabel,
+midrange_5F_instruction_5F_CALL_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedString & in_mTargetLabel,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -2520,9 +2520,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_midrange_5F_instruction_5F_CALL::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_midrange_5F_instruction_5F_CALL::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_midrange_5F_instruction_5F_CALL * p = (cPtr_midrange_5F_instruction_5F_CALL *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_CALL) ;
@@ -2541,8 +2541,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_CALL::cPtr_midrange_5F_instruction_5F_CALL (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mTargetLabel,
+cPtr_midrange_5F_instruction_5F_CALL::cPtr_midrange_5F_instruction_5F_CALL (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mTargetLabel,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -2588,8 +2588,8 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_JSR GGS_midrange_5F_instruction_5F_JSR::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_JSR * object = nullptr ;
@@ -2603,8 +2603,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_JSR::
-midrange_5F_instruction_5F_JSR_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                             const GGS_lstring & in_mTargetLabel,
+midrange_5F_instruction_5F_JSR_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                             const GGS_LocatedString & in_mTargetLabel,
                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -2618,9 +2618,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_midrange_5F_instruction_5F_JSR::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_midrange_5F_instruction_5F_JSR::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_midrange_5F_instruction_5F_JSR * p = (cPtr_midrange_5F_instruction_5F_JSR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_JSR) ;
@@ -2639,8 +2639,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_JSR::cPtr_midrange_5F_instruction_5F_JSR (const GGS_location & in_mInstructionLocation,
-                                                                          const GGS_lstring & in_mTargetLabel,
+cPtr_midrange_5F_instruction_5F_JSR::cPtr_midrange_5F_instruction_5F_JSR (const GGS_Location & in_mInstructionLocation,
+                                                                          const GGS_LocatedString & in_mTargetLabel,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -2686,8 +2686,8 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_JUMP GGS_midrange_5F_instruction_5F_JUMP::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_JUMP * object = nullptr ;
@@ -2701,8 +2701,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_JUMP::
-midrange_5F_instruction_5F_JUMP_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mTargetLabel,
+midrange_5F_instruction_5F_JUMP_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedString & in_mTargetLabel,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -2716,9 +2716,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_midrange_5F_instruction_5F_JUMP::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_midrange_5F_instruction_5F_JUMP::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_midrange_5F_instruction_5F_JUMP * p = (cPtr_midrange_5F_instruction_5F_JUMP *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_JUMP) ;
@@ -2737,8 +2737,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_JUMP::cPtr_midrange_5F_instruction_5F_JUMP (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mTargetLabel,
+cPtr_midrange_5F_instruction_5F_JUMP::cPtr_midrange_5F_instruction_5F_JUMP (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mTargetLabel,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -2784,8 +2784,8 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_GOTO GGS_midrange_5F_instruction_5F_GOTO::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_GOTO * object = nullptr ;
@@ -2799,8 +2799,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_GOTO::
-midrange_5F_instruction_5F_GOTO_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mTargetLabel,
+midrange_5F_instruction_5F_GOTO_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedString & in_mTargetLabel,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -2814,9 +2814,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_midrange_5F_instruction_5F_GOTO::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_midrange_5F_instruction_5F_GOTO::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_midrange_5F_instruction_5F_GOTO * p = (cPtr_midrange_5F_instruction_5F_GOTO *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_GOTO) ;
@@ -2835,8 +2835,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_GOTO::cPtr_midrange_5F_instruction_5F_GOTO (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mTargetLabel,
+cPtr_midrange_5F_instruction_5F_GOTO::cPtr_midrange_5F_instruction_5F_GOTO (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mTargetLabel,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -2882,7 +2882,7 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_CLRWDT GGS_midrange_5F_instruction_5F_CLRWDT::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_CLRWDT * object = nullptr ;
@@ -2896,7 +2896,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_CLRWDT::
-midrange_5F_instruction_5F_CLRWDT_init_21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_CLRWDT_init_21_ (const GGS_Location & in_mInstructionLocation,
                                             Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -2917,7 +2917,7 @@ cPtr_midrange_5F_instruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_CLRWDT::cPtr_midrange_5F_instruction_5F_CLRWDT (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_CLRWDT::cPtr_midrange_5F_instruction_5F_CLRWDT (const GGS_Location & in_mInstructionLocation,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -2961,7 +2961,7 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_CLRW GGS_midrange_5F_instruction_5F_CLRW::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_CLRW * object = nullptr ;
@@ -2975,7 +2975,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_CLRW::
-midrange_5F_instruction_5F_CLRW_init_21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_CLRW_init_21_ (const GGS_Location & in_mInstructionLocation,
                                           Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -2996,7 +2996,7 @@ cPtr_midrange_5F_instruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_CLRW::cPtr_midrange_5F_instruction_5F_CLRW (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_CLRW::cPtr_midrange_5F_instruction_5F_CLRW (const GGS_Location & in_mInstructionLocation,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -3040,7 +3040,7 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_NOP GGS_midrange_5F_instruction_5F_NOP::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_NOP * object = nullptr ;
@@ -3054,7 +3054,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_NOP::
-midrange_5F_instruction_5F_NOP_init_21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_NOP_init_21_ (const GGS_Location & in_mInstructionLocation,
                                          Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -3075,7 +3075,7 @@ cPtr_midrange_5F_instruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_NOP::cPtr_midrange_5F_instruction_5F_NOP (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_NOP::cPtr_midrange_5F_instruction_5F_NOP (const GGS_Location & in_mInstructionLocation,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -3119,7 +3119,7 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_SLEEP GGS_midrange_5F_instruction_5F_SLEEP::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_SLEEP * object = nullptr ;
@@ -3133,7 +3133,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_SLEEP::
-midrange_5F_instruction_5F_SLEEP_init_21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_SLEEP_init_21_ (const GGS_Location & in_mInstructionLocation,
                                            Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -3154,7 +3154,7 @@ cPtr_midrange_5F_instruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_SLEEP::cPtr_midrange_5F_instruction_5F_SLEEP (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_SLEEP::cPtr_midrange_5F_instruction_5F_SLEEP (const GGS_Location & in_mInstructionLocation,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -3173,47 +3173,47 @@ AbstractStrongPtrClass * cPtr_midrange_5F_instruction_5F_SLEEP::duplicate (Compi
 //  Extension Getter @midrange_literal_instruction_opcode.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_midrange_5F_literal_5F_instruction_5F_opcode & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_midrange_5F_literal_5F_instruction_5F_opcode & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_midrange_5F_literal_5F_instruction_5F_opcode temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::invalid:
     break ;
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_addlw:
     {
-      result = GGS_string ("ADDLW") ;
+      result = GGS_String ("ADDLW") ;
     }
     break ;
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_andlw:
     {
-      result = GGS_string ("ANDLW") ;
+      result = GGS_String ("ANDLW") ;
     }
     break ;
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_iorlw:
     {
-      result = GGS_string ("IORLW") ;
+      result = GGS_String ("IORLW") ;
     }
     break ;
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_movlw:
     {
-      result = GGS_string ("MOVLW") ;
+      result = GGS_String ("MOVLW") ;
     }
     break ;
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_retlw:
     {
-      result = GGS_string ("RETLW") ;
+      result = GGS_String ("RETLW") ;
     }
     break ;
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_sublw:
     {
-      result = GGS_string ("SUBLW") ;
+      result = GGS_String ("SUBLW") ;
     }
     break ;
   case GGS_midrange_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_xorlw:
     {
-      result = GGS_string ("XORLW") ;
+      result = GGS_String ("XORLW") ;
     }
     break ;
   }
@@ -3252,7 +3252,7 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_literalOperation GGS_midrange_5F_instruction_5F_literalOperation::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_midrange_5F_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                   const GGS_immediatExpression & in_mImmediatExpression,
                   Compiler * inCompiler
@@ -3268,7 +3268,7 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_literalOperation::
-midrange_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                               const GGS_midrange_5F_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                                                               const GGS_immediatExpression & in_mImmediatExpression,
                                                               Compiler * /* inCompiler */) {
@@ -3319,7 +3319,7 @@ mProperty_mImmediatExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_literalOperation::cPtr_midrange_5F_instruction_5F_literalOperation (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_literalOperation::cPtr_midrange_5F_instruction_5F_literalOperation (const GGS_Location & in_mInstructionLocation,
                                                                                                     const GGS_midrange_5F_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                                                                                                     const GGS_immediatExpression & in_mImmediatExpression,
                                                                                                     Compiler * inCompiler
@@ -3369,8 +3369,8 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_MNOP GGS_midrange_5F_instruction_5F_MNOP::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_MNOP * object = nullptr ;
@@ -3384,8 +3384,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_MNOP::
-midrange_5F_instruction_5F_MNOP_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+midrange_5F_instruction_5F_MNOP_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOccurrenceFactor = in_mOccurrenceFactor ;
@@ -3399,9 +3399,9 @@ GGS_midrange_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_midrange_5F_instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
+GGS_LocatedU_33__32_ GGS_midrange_5F_instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_midrange_5F_instruction_5F_MNOP * p = (cPtr_midrange_5F_instruction_5F_MNOP *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_MNOP) ;
@@ -3420,8 +3420,8 @@ mProperty_mOccurrenceFactor () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_MNOP::cPtr_midrange_5F_instruction_5F_MNOP (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lu_33__32_ & in_mOccurrenceFactor,
+cPtr_midrange_5F_instruction_5F_MNOP::cPtr_midrange_5F_instruction_5F_MNOP (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -3467,9 +3467,9 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_FOREVER GGS_midrange_5F_instruction_5F_FOREVER::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS__5B_midrange_5F_instruction_5D_ & in_mInstructionList,
-                  const GGS_location & in_mEndOfInstructionList,
+                  const GGS_Location & in_mEndOfInstructionList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_FOREVER * object = nullptr ;
@@ -3483,9 +3483,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_FOREVER::
-midrange_5F_instruction_5F_FOREVER_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_FOREVER_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                      const GGS__5B_midrange_5F_instruction_5D_ & in_mInstructionList,
-                                                     const GGS_location & in_mEndOfInstructionList,
+                                                     const GGS_Location & in_mEndOfInstructionList,
                                                      Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstructionList = in_mInstructionList ;
@@ -3512,9 +3512,9 @@ GGS__5B_midrange_5F_instruction_5D_ GGS_midrange_5F_instruction_5F_FOREVER::read
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_midrange_5F_instruction_5F_FOREVER::readProperty_mEndOfInstructionList (void) const {
+GGS_Location GGS_midrange_5F_instruction_5F_FOREVER::readProperty_mEndOfInstructionList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_midrange_5F_instruction_5F_FOREVER * p = (cPtr_midrange_5F_instruction_5F_FOREVER *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_FOREVER) ;
@@ -3534,9 +3534,9 @@ mProperty_mEndOfInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_FOREVER::cPtr_midrange_5F_instruction_5F_FOREVER (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_FOREVER::cPtr_midrange_5F_instruction_5F_FOREVER (const GGS_Location & in_mInstructionLocation,
                                                                                   const GGS__5B_midrange_5F_instruction_5D_ & in_mInstructionList,
-                                                                                  const GGS_location & in_mEndOfInstructionList,
+                                                                                  const GGS_Location & in_mEndOfInstructionList,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -3583,7 +3583,7 @@ GGS_midrange_5F_instruction () {
 
 
 void cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON::
-midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                              const GGS_midrange_5F_instruction & in_mInstruction,
                                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -3619,7 +3619,7 @@ mProperty_mInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON::cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON::cPtr_midrange_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_Location & in_mInstructionLocation,
                                                                                                           const GGS_midrange_5F_instruction & in_mInstruction,
                                                                                                           Compiler * inCompiler
                                                                                                           COMMA_LOCATION_ARGS) :
@@ -3685,8 +3685,8 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_computeInstructionCountForCondition (cPtr_midrange_5F_conditionExpression * inObject,
-                                                              const GGS_bool constin_inComplementaryBranch,
-                                                              GGS_u_33__32_ & out_outInstructionCount,
+                                                              const GGS_Bool constin_inComplementaryBranch,
+                                                              GGS_U_33__32_ & out_outInstructionCount,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -3932,11 +3932,11 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_structured_5F_if GGS_midrange_5F_instruction_5F_structured_5F_if::
-init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                           const GGS_midrange_5F_conditionExpression & in_mIfCondition,
                           const GGS__5B_midrange_5F_instruction_5D_ & in_mThenInstructionList,
                           const GGS__5B_midrange_5F_instruction_5D_ & in_mElseInstructionList,
-                          const GGS_location & in_mEndOfElsePartLocation,
+                          const GGS_Location & in_mEndOfElsePartLocation,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
   cPtr_midrange_5F_instruction_5F_structured_5F_if * object = nullptr ;
@@ -3950,11 +3950,11 @@ init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_structured_5F_if::
-midrange_5F_instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                       const GGS_midrange_5F_conditionExpression & in_mIfCondition,
                                                                       const GGS__5B_midrange_5F_instruction_5D_ & in_mThenInstructionList,
                                                                       const GGS__5B_midrange_5F_instruction_5D_ & in_mElseInstructionList,
-                                                                      const GGS_location & in_mEndOfElsePartLocation,
+                                                                      const GGS_Location & in_mEndOfElsePartLocation,
                                                                       Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mIfCondition = in_mIfCondition ;
@@ -4007,9 +4007,9 @@ GGS__5B_midrange_5F_instruction_5D_ GGS_midrange_5F_instruction_5F_structured_5F
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_midrange_5F_instruction_5F_structured_5F_if::readProperty_mEndOfElsePartLocation (void) const {
+GGS_Location GGS_midrange_5F_instruction_5F_structured_5F_if::readProperty_mEndOfElsePartLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_midrange_5F_instruction_5F_structured_5F_if * p = (cPtr_midrange_5F_instruction_5F_structured_5F_if *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_structured_5F_if) ;
@@ -4031,11 +4031,11 @@ mProperty_mEndOfElsePartLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_structured_5F_if::cPtr_midrange_5F_instruction_5F_structured_5F_if (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_structured_5F_if::cPtr_midrange_5F_instruction_5F_structured_5F_if (const GGS_Location & in_mInstructionLocation,
                                                                                                     const GGS_midrange_5F_conditionExpression & in_mIfCondition,
                                                                                                     const GGS__5B_midrange_5F_instruction_5D_ & in_mThenInstructionList,
                                                                                                     const GGS__5B_midrange_5F_instruction_5D_ & in_mElseInstructionList,
-                                                                                                    const GGS_location & in_mEndOfElsePartLocation,
+                                                                                                    const GGS_Location & in_mEndOfElsePartLocation,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_midrange_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -4087,9 +4087,9 @@ GGS_midrange_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_midrange_5F_instruction_5F_do_5F_while GGS_midrange_5F_instruction_5F_do_5F_while::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS__5B_midrange_5F_instruction_5D_ & in_mRepeatedInstructionList,
-                      const GGS_location & in_mEndOfRepeatedInstructionList,
+                      const GGS_Location & in_mEndOfRepeatedInstructionList,
                       const GGS__5B_midrange_5F_part_5D_ & in_mWhilePartList,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
@@ -4104,9 +4104,9 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_instruction_5F_do_5F_while::
-midrange_5F_instruction_5F_do_5F_while_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+midrange_5F_instruction_5F_do_5F_while_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                              const GGS__5B_midrange_5F_instruction_5D_ & in_mRepeatedInstructionList,
-                                                             const GGS_location & in_mEndOfRepeatedInstructionList,
+                                                             const GGS_Location & in_mEndOfRepeatedInstructionList,
                                                              const GGS__5B_midrange_5F_part_5D_ & in_mWhilePartList,
                                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -4135,9 +4135,9 @@ GGS__5B_midrange_5F_instruction_5D_ GGS_midrange_5F_instruction_5F_do_5F_while::
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_midrange_5F_instruction_5F_do_5F_while::readProperty_mEndOfRepeatedInstructionList (void) const {
+GGS_Location GGS_midrange_5F_instruction_5F_do_5F_while::readProperty_mEndOfRepeatedInstructionList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_midrange_5F_instruction_5F_do_5F_while * p = (cPtr_midrange_5F_instruction_5F_do_5F_while *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_midrange_5F_instruction_5F_do_5F_while) ;
@@ -4170,9 +4170,9 @@ mProperty_mWhilePartList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_midrange_5F_instruction_5F_do_5F_while::cPtr_midrange_5F_instruction_5F_do_5F_while (const GGS_location & in_mInstructionLocation,
+cPtr_midrange_5F_instruction_5F_do_5F_while::cPtr_midrange_5F_instruction_5F_do_5F_while (const GGS_Location & in_mInstructionLocation,
                                                                                           const GGS__5B_midrange_5F_instruction_5D_ & in_mRepeatedInstructionList,
-                                                                                          const GGS_location & in_mEndOfRepeatedInstructionList,
+                                                                                          const GGS_Location & in_mEndOfRepeatedInstructionList,
                                                                                           const GGS__5B_midrange_5F_part_5D_ & in_mWhilePartList,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) :
@@ -4248,18 +4248,18 @@ GGS_midrange_5F_model & GGS_midrange_5F_model::operator = (const GGS_midrange_5F
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_midrange_5F_model GGS_midrange_5F_model::init_21__21__21__21__21__21__21__21__21__21__21__21_ (const GGS_lstring & in_mProgramName,
-                                                                                                   const GGS_lstring & in_mDeviceName,
+GGS_midrange_5F_model GGS_midrange_5F_model::init_21__21__21__21__21__21__21__21__21__21__21__21_ (const GGS_LocatedString & in_mProgramName,
+                                                                                                   const GGS_LocatedString & in_mDeviceName,
                                                                                                    const GGS__5B_configDefinition_5D_ & in_mConfigDefinitionList,
                                                                                                    const GGS__5B_ramDefinition_5D_ & in_mRamDefinitionList,
-                                                                                                   const GGS__5B_lstring_5D_ & in_mUnusedRegisterList,
+                                                                                                   const GGS__5B_LocatedString_5D_ & in_mUnusedRegisterList,
                                                                                                    const GGS__5B_midrange_5F_interruptDefinition_5D_ & in_mInterruptDefinitionList,
                                                                                                    const GGS__5B_constantDefinition_5D_ & in_mConstantDefinitionList,
                                                                                                    const GGS__5B_midrange_5F_routineDefinition_5D_ & in_mRoutineDefinitionList,
-                                                                                                   const GGS__5B_lstring_5D_ & in_mUnusedRoutineList,
-                                                                                                   const GGS_bool & in_mNeedsComputedGoto_32_,
-                                                                                                   const GGS_bool & in_mNeedsComputedGoto_34_,
-                                                                                                   const GGS_location & in_mEndOfProgram,
+                                                                                                   const GGS__5B_LocatedString_5D_ & in_mUnusedRoutineList,
+                                                                                                   const GGS_Bool & in_mNeedsComputedGoto_32_,
+                                                                                                   const GGS_Bool & in_mNeedsComputedGoto_34_,
+                                                                                                   const GGS_Location & in_mEndOfProgram,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_UNUSED_LOCATION_ARGS) {
   GGS_midrange_5F_model result ;
@@ -4286,18 +4286,18 @@ void GGS_midrange_5F_model::setInitializedProperties (Compiler * /* inCompiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_midrange_5F_model::GGS_midrange_5F_model (const GGS_lstring & inOperand0,
-                                              const GGS_lstring & inOperand1,
+GGS_midrange_5F_model::GGS_midrange_5F_model (const GGS_LocatedString & inOperand0,
+                                              const GGS_LocatedString & inOperand1,
                                               const GGS__5B_configDefinition_5D_ & inOperand2,
                                               const GGS__5B_ramDefinition_5D_ & inOperand3,
-                                              const GGS__5B_lstring_5D_ & inOperand4,
+                                              const GGS__5B_LocatedString_5D_ & inOperand4,
                                               const GGS__5B_midrange_5F_interruptDefinition_5D_ & inOperand5,
                                               const GGS__5B_constantDefinition_5D_ & inOperand6,
                                               const GGS__5B_midrange_5F_routineDefinition_5D_ & inOperand7,
-                                              const GGS__5B_lstring_5D_ & inOperand8,
-                                              const GGS_bool & inOperand9,
-                                              const GGS_bool & inOperand10,
-                                              const GGS_location & inOperand11) :
+                                              const GGS__5B_LocatedString_5D_ & inOperand8,
+                                              const GGS_Bool & inOperand9,
+                                              const GGS_Bool & inOperand10,
+                                              const GGS_Location & inOperand11) :
 mProperty_mProgramName (inOperand0),
 mProperty_mDeviceName (inOperand1),
 mProperty_mConfigDefinitionList (inOperand2),
@@ -4337,24 +4337,24 @@ void GGS_midrange_5F_model::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_midrange_5F_model::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_midrange_5F_model::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@midrange_model" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 //   Extension func @midrange_intermediate_instruction.isLABELorORG
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isLABELorORG (Compiler */* inCompiler */
+GGS_Bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isLABELorORG (Compiler */* inCompiler */
                                                                             COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
 //---
   return result ;
 }
@@ -4363,10 +4363,10 @@ GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isLABELorORG (Comp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_isLABELorORG (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_isLABELorORG (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_isLABELorORG (inCompiler COMMA_THERE) ;
   }
@@ -4377,10 +4377,10 @@ GGS_bool callExtensionGetter_isLABELorORG (const cPtr_midrange_5F_intermediate_5
 //   Extension func @midrange_intermediate_instruction.isNULL
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isNULL (Compiler */* inCompiler */
+GGS_Bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isNULL (Compiler */* inCompiler */
                                                                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
 //---
   return result ;
 }
@@ -4389,10 +4389,10 @@ GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isNULL (Compiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_isNULL (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_isNULL (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_isNULL (inCompiler COMMA_THERE) ;
   }
@@ -4403,7 +4403,7 @@ GGS_bool callExtensionGetter_isNULL (const cPtr_midrange_5F_intermediate_5F_inst
 //   Extension proc @midrange_intermediate_instruction.enterReferencedLabel
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_midrange_5F_intermediate_5F_instruction::method_enterReferencedLabel (GGS_stringset & /* ioArgument__5F_ioReferencedLabelSet */,
+void cPtr_midrange_5F_intermediate_5F_instruction::method_enterReferencedLabel (GGS_StringSet & /* ioArgument__5F_ioReferencedLabelSet */,
                                                                                 Compiler * /* inCompiler */
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -4411,7 +4411,7 @@ void cPtr_midrange_5F_intermediate_5F_instruction::method_enterReferencedLabel (
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterReferencedLabel (cPtr_midrange_5F_intermediate_5F_instruction * inObject,
-                                               GGS_stringset & io__5F_ioReferencedLabelSet,
+                                               GGS_StringSet & io__5F_ioReferencedLabelSet,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -4424,10 +4424,10 @@ void callExtensionMethod_enterReferencedLabel (cPtr_midrange_5F_intermediate_5F_
 //   Extension func @midrange_intermediate_instruction.isSkippingInstruction
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isSkippingInstruction (Compiler */* inCompiler */
+GGS_Bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isSkippingInstruction (Compiler */* inCompiler */
                                                                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
 //---
   return result ;
 }
@@ -4436,10 +4436,10 @@ GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_isSkippingInstruct
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_isSkippingInstruction (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_isSkippingInstruction (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_isSkippingInstruction (inCompiler COMMA_THERE) ;
   }
@@ -4450,10 +4450,10 @@ GGS_bool callExtensionGetter_isSkippingInstruction (const cPtr_midrange_5F_inter
 //   Extension func @midrange_intermediate_instruction.nextInstructionIsReachable
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_nextInstructionIsReachable (Compiler */* inCompiler */
+GGS_Bool cPtr_midrange_5F_intermediate_5F_instruction::getter_nextInstructionIsReachable (Compiler */* inCompiler */
                                                                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (true) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (true) ;
 //---
   return result ;
 }
@@ -4462,10 +4462,10 @@ GGS_bool cPtr_midrange_5F_intermediate_5F_instruction::getter_nextInstructionIsR
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_nextInstructionIsReachable (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_nextInstructionIsReachable (const cPtr_midrange_5F_intermediate_5F_instruction * inObject,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_nextInstructionIsReachable (inCompiler COMMA_THERE) ;
   }
@@ -4477,7 +4477,7 @@ GGS_bool callExtensionGetter_nextInstructionIsReachable (const cPtr_midrange_5F_
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_intermediate_5F_instruction::method_defineLabel (GGS_symbolTableForOptimizations & /* ioArgument__5F_ioRoutineSymbolTable */,
-                                                                       const GGS_u_33__32_ /* constinArgument__5F_inLineIndex */,
+                                                                       const GGS_U_33__32_ /* constinArgument__5F_inLineIndex */,
                                                                        Compiler * /* inCompiler */
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -4486,7 +4486,7 @@ void cPtr_midrange_5F_intermediate_5F_instruction::method_defineLabel (GGS_symbo
 
 void callExtensionMethod_defineLabel (cPtr_midrange_5F_intermediate_5F_instruction * inObject,
                                       GGS_symbolTableForOptimizations & io__5F_ioRoutineSymbolTable,
-                                      const GGS_u_33__32_ constin__5F_inLineIndex,
+                                      const GGS_U_33__32_ constin__5F_inLineIndex,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -4500,16 +4500,16 @@ void callExtensionMethod_defineLabel (cPtr_midrange_5F_intermediate_5F_instructi
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_intermediate_5F_JUMP::method_optimizeJUMP (const GGS_symbolTableForOptimizations constinArgument_inSymbolTable,
-                                                                 const GGS_u_33__32_ constinArgument_inLineIndex,
+                                                                 const GGS_U_33__32_ constinArgument_inLineIndex,
                                                                  GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                                 GGS_string & ioArgument_ioListFileContents,
-                                                                 GGS_bool & ioArgument_ioOptimizationsDone,
+                                                                 GGS_String & ioArgument_ioListFileContents,
+                                                                 GGS_Bool & ioArgument_ioOptimizationsDone,
                                                                  Compiler * inCompiler
                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringset var_reachedLabelSet_9096 ;
+  GGS_StringSet var_reachedLabelSet_9096 ;
   {
   GGS_midrange_5F_intermediate_5F_instruction joker_9087 ; // Joker input parameter
-  routine_findMidRangeFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 222)), ioArgument_ioGeneratedInstructionList, joker_9087, var_reachedLabelSet_9096, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 222)) ;
+  routine_findMidRangeFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 222)), ioArgument_ioGeneratedInstructionList, joker_9087, var_reachedLabelSet_9096, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 222)) ;
   }
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
@@ -4517,17 +4517,17 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_optimizeJUMP (const GGS_symbo
     test_0 = var_reachedLabelSet_9096.getter_contains (temp_1.readProperty_mTargetLabel ().readProperty_string () COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 224)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 226)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 226)).add_operation (GGS_string (": JUMP branching to next instruction deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 226)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 226)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 226)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 226)).add_operation (GGS_String (": JUMP branching to next instruction deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 226)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 226)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_u_33__32_ var_line_9509 ;
+    GGS_U_33__32_ var_line_9509 ;
     const GGS_midrange_5F_intermediate_5F_JUMP temp_2 = this ;
-    GGS_bool joker_9515 ; // Joker input parameter
+    GGS_Bool joker_9515 ; // Joker input parameter
     constinArgument_inSymbolTable.method_searchKey (temp_2.readProperty_mTargetLabel (), var_line_9509, joker_9515, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 229)) ;
     GGS_midrange_5F_intermediate_5F_instruction var_firstInstruction_9650 ;
     {
-    routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (var_line_9509.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 231)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_9650, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 231)) ;
+    routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (var_line_9509.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 231)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_9650, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 231)) ;
     }
     GalgasBool test_3 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_3) {
@@ -4538,8 +4538,8 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_optimizeJUMP (const GGS_symbo
       if (GalgasBool::boolTrue == test_3) {
         const GGS_midrange_5F_intermediate_5F_JUMP temp_4 = this ;
         ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_instruction_5F_RETURN::init_21_ (temp_4.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-        ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 236)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 236)).add_operation (GGS_string (": JUMP branching to RETURN replaced by RETURN\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 236)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 236)) ;
+        ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 236)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 236)).add_operation (GGS_String (": JUMP branching to RETURN replaced by RETURN\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 236)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 236)) ;
       }
     }
     if (GalgasBool::boolFalse == test_3) {
@@ -4552,11 +4552,11 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_optimizeJUMP (const GGS_symbo
         if (GalgasBool::boolTrue == test_5) {
           GalgasBool test_6 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_6) {
-            test_6 = GGS_bool (ComparisonKind::equal, var_literalOp_10079.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("midrange_optimizations.galgas4", 239)))).boolEnum () ;
+            test_6 = GGS_Bool (ComparisonKind::equal, var_literalOp_10079.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("midrange_optimizations.galgas4", 239)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_6) {
               ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, var_literalOp_10079, inCompiler COMMA_HERE) ; 
-              ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 242)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 242)).add_operation (GGS_string (": JUMP branching to RETLW replaced by RETLW\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 242)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 242)) ;
+              ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 242)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 242)).add_operation (GGS_String (": JUMP branching to RETLW replaced by RETLW\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 242)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 242)) ;
             }
           }
         }
@@ -4572,12 +4572,12 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_optimizeJUMP (const GGS_symbo
             GalgasBool test_8 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_8) {
               const GGS_midrange_5F_intermediate_5F_JUMP temp_9 = this ;
-              test_8 = GGS_bool (ComparisonKind::notEqual, temp_9.readProperty_mTargetLabel ().objectCompare (var_jump_10569.readProperty_mTargetLabel ())).boolEnum () ;
+              test_8 = GGS_Bool (ComparisonKind::notEqual, temp_9.readProperty_mTargetLabel ().objectCompare (var_jump_10569.readProperty_mTargetLabel ())).boolEnum () ;
               if (GalgasBool::boolTrue == test_8) {
                 const GGS_midrange_5F_intermediate_5F_JUMP temp_10 = this ;
                 ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_JUMP::init_21__21__21__21_ (temp_10.readProperty_mInstructionLocation (), var_jump_10569.readProperty_mTargetLabel (), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_optimizations.galgas4", 247)), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_optimizations.galgas4", 247)), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-                ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 249)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 249)).add_operation (GGS_string (": JUMP branching to JUMP replaced by JUMP\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 249)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 249)) ;
+                ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 249)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 249)).add_operation (GGS_String (": JUMP branching to JUMP replaced by JUMP\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 249)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 249)) ;
               }
             }
           }
@@ -4591,10 +4591,10 @@ void cPtr_midrange_5F_intermediate_5F_JUMP::method_optimizeJUMP (const GGS_symbo
 
 void callExtensionMethod_optimizeJUMP (cPtr_midrange_5F_intermediate_5F_JUMP * inObject,
                                        const GGS_symbolTableForOptimizations constin_inSymbolTable,
-                                       const GGS_u_33__32_ constin_inLineIndex,
+                                       const GGS_U_33__32_ constin_inLineIndex,
                                        GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                       GGS_string & io_ioListFileContents,
-                                       GGS_bool & io_ioOptimizationsDone,
+                                       GGS_String & io_ioListFileContents,
+                                       GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -4608,16 +4608,16 @@ void callExtensionMethod_optimizeJUMP (cPtr_midrange_5F_intermediate_5F_JUMP * i
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_intermediate_5F_GOTO::method_optimizeGOTO (const GGS_symbolTableForOptimizations constinArgument_inSymbolTable,
-                                                                 const GGS_u_33__32_ constinArgument_inLineIndex,
+                                                                 const GGS_U_33__32_ constinArgument_inLineIndex,
                                                                  GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                                 GGS_string & ioArgument_ioListFileContents,
-                                                                 GGS_bool & ioArgument_ioOptimizationsDone,
+                                                                 GGS_String & ioArgument_ioListFileContents,
+                                                                 GGS_Bool & ioArgument_ioOptimizationsDone,
                                                                  Compiler * inCompiler
                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_stringset var_reachedLabelSet_11624 ;
+  GGS_StringSet var_reachedLabelSet_11624 ;
   {
   GGS_midrange_5F_intermediate_5F_instruction joker_11615 ; // Joker input parameter
-  routine_findMidRangeFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 266)), ioArgument_ioGeneratedInstructionList, joker_11615, var_reachedLabelSet_11624, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 266)) ;
+  routine_findMidRangeFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 266)), ioArgument_ioGeneratedInstructionList, joker_11615, var_reachedLabelSet_11624, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 266)) ;
   }
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
@@ -4625,17 +4625,17 @@ void cPtr_midrange_5F_intermediate_5F_GOTO::method_optimizeGOTO (const GGS_symbo
     test_0 = var_reachedLabelSet_11624.getter_contains (temp_1.readProperty_mTargetLabel ().readProperty_string () COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 268)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 270)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 270)).add_operation (GGS_string (": GOTO branching to next instruction deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 270)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 270)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 270)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 270)).add_operation (GGS_String (": GOTO branching to next instruction deleted\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 270)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 270)) ;
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_u_33__32_ var_line_12045 ;
+    GGS_U_33__32_ var_line_12045 ;
     const GGS_midrange_5F_intermediate_5F_GOTO temp_2 = this ;
-    GGS_bool joker_12051 ; // Joker input parameter
+    GGS_Bool joker_12051 ; // Joker input parameter
     constinArgument_inSymbolTable.method_searchKey (temp_2.readProperty_mTargetLabel (), var_line_12045, joker_12051, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 273)) ;
     GGS_midrange_5F_intermediate_5F_instruction var_firstInstruction_12186 ;
     {
-    routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (var_line_12045.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 275)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_12186, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 275)) ;
+    routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (var_line_12045.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 275)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_12186, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 275)) ;
     }
     GalgasBool test_3 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_3) {
@@ -4646,8 +4646,8 @@ void cPtr_midrange_5F_intermediate_5F_GOTO::method_optimizeGOTO (const GGS_symbo
       if (GalgasBool::boolTrue == test_3) {
         const GGS_midrange_5F_intermediate_5F_GOTO temp_4 = this ;
         ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_instruction_5F_RETURN::init_21_ (temp_4.readProperty_mInstructionLocation (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-        ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 283)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 283)).add_operation (GGS_string (": GOTO branching to RETURN replaced by RETURN\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 283)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 283)) ;
+        ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 283)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 283)).add_operation (GGS_String (": GOTO branching to RETURN replaced by RETURN\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 283)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 283)) ;
       }
     }
     if (GalgasBool::boolFalse == test_3) {
@@ -4660,11 +4660,11 @@ void cPtr_midrange_5F_intermediate_5F_GOTO::method_optimizeGOTO (const GGS_symbo
         if (GalgasBool::boolTrue == test_5) {
           GalgasBool test_6 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_6) {
-            test_6 = GGS_bool (ComparisonKind::equal, var_literalOp_12730.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("midrange_optimizations.galgas4", 286)))).boolEnum () ;
+            test_6 = GGS_Bool (ComparisonKind::equal, var_literalOp_12730.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("midrange_optimizations.galgas4", 286)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_6) {
               ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, var_literalOp_12730, inCompiler COMMA_HERE) ; 
-              ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-              ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 289)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 289)).add_operation (GGS_string (": GOTO branching to RETLW replaced by RETLW\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 289)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 289)) ;
+              ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+              ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 289)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 289)).add_operation (GGS_String (": GOTO branching to RETLW replaced by RETLW\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 289)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 289)) ;
             }
           }
         }
@@ -4680,12 +4680,12 @@ void cPtr_midrange_5F_intermediate_5F_GOTO::method_optimizeGOTO (const GGS_symbo
             GalgasBool test_8 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_8) {
               const GGS_midrange_5F_intermediate_5F_GOTO temp_9 = this ;
-              test_8 = GGS_bool (ComparisonKind::notEqual, temp_9.readProperty_mTargetLabel ().objectCompare (var_jump_13220.readProperty_mTargetLabel ())).boolEnum () ;
+              test_8 = GGS_Bool (ComparisonKind::notEqual, temp_9.readProperty_mTargetLabel ().objectCompare (var_jump_13220.readProperty_mTargetLabel ())).boolEnum () ;
               if (GalgasBool::boolTrue == test_8) {
                 const GGS_midrange_5F_intermediate_5F_GOTO temp_10 = this ;
                 ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_JUMP::init_21__21__21__21_ (temp_10.readProperty_mInstructionLocation (), var_jump_13220.readProperty_mTargetLabel (), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_optimizations.galgas4", 294)), GGS_midrange_5F_call_5F_goto_5F_bit::class_func_noChange (SOURCE_FILE ("midrange_optimizations.galgas4", 294)), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-                ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-                ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 296)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 296)).add_operation (GGS_string (": GOTO branching to JUMP replaced by JUMP\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 296)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 296)) ;
+                ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+                ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 296)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 296)).add_operation (GGS_String (": GOTO branching to JUMP replaced by JUMP\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 296)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 296)) ;
               }
             }
           }
@@ -4701,12 +4701,12 @@ void cPtr_midrange_5F_intermediate_5F_GOTO::method_optimizeGOTO (const GGS_symbo
               GalgasBool test_12 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_12) {
                 const GGS_midrange_5F_intermediate_5F_GOTO temp_13 = this ;
-                test_12 = GGS_bool (ComparisonKind::notEqual, temp_13.readProperty_mTargetLabel ().objectCompare (var_goto_13699.readProperty_mTargetLabel ())).boolEnum () ;
+                test_12 = GGS_Bool (ComparisonKind::notEqual, temp_13.readProperty_mTargetLabel ().objectCompare (var_goto_13699.readProperty_mTargetLabel ())).boolEnum () ;
                 if (GalgasBool::boolTrue == test_12) {
                   const GGS_midrange_5F_intermediate_5F_GOTO temp_14 = this ;
                   ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_GOTO::init_21__21_ (temp_14.readProperty_mInstructionLocation (), var_goto_13699.readProperty_mTargetLabel (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-                  ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-                  ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 303)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 303)).add_operation (GGS_string (": GOTO branching to GOTO replaced by GOTO\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 303)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 303)) ;
+                  ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+                  ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 303)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 303)).add_operation (GGS_String (": GOTO branching to GOTO replaced by GOTO\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 303)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 303)) ;
                 }
               }
             }
@@ -4721,10 +4721,10 @@ void cPtr_midrange_5F_intermediate_5F_GOTO::method_optimizeGOTO (const GGS_symbo
 
 void callExtensionMethod_optimizeGOTO (cPtr_midrange_5F_intermediate_5F_GOTO * inObject,
                                        const GGS_symbolTableForOptimizations constin_inSymbolTable,
-                                       const GGS_u_33__32_ constin_inLineIndex,
+                                       const GGS_U_33__32_ constin_inLineIndex,
                                        GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                       GGS_string & io_ioListFileContents,
-                                       GGS_bool & io_ioOptimizationsDone,
+                                       GGS_String & io_ioListFileContents,
+                                       GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -4737,20 +4737,20 @@ void callExtensionMethod_optimizeGOTO (cPtr_midrange_5F_intermediate_5F_GOTO * i
 //   Extension proc @midrange_intermediate_instruction_literalOperation.optimizeMOVLW
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation::method_optimizeMOVLW (const GGS_u_33__32_ constinArgument_inLineIndex,
+void cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation::method_optimizeMOVLW (const GGS_U_33__32_ constinArgument_inLineIndex,
                                                                                              GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                                                             GGS_string & ioArgument_ioListFileContents,
-                                                                                             GGS_bool & ioArgument_ioOptimizationsDone,
+                                                                                             GGS_String & ioArgument_ioListFileContents,
+                                                                                             GGS_Bool & ioArgument_ioOptimizationsDone,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
     const GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation temp_1 = this ;
-    test_0 = GGS_bool (ComparisonKind::equal, temp_1.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("midrange_optimizations.galgas4", 317)))).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, temp_1.readProperty_mLiteralInstruction ().objectCompare (GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("midrange_optimizations.galgas4", 317)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
       GGS_midrange_5F_intermediate_5F_instruction var_firstInstruction_14722 ;
       {
-      routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 319)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_14722, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 319)) ;
+      routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 319)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_14722, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 319)) ;
       }
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
@@ -4762,8 +4762,8 @@ void cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation::method_op
           const GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation temp_3 = this ;
           const GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation temp_4 = this ;
           ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_instruction_5F_literalOperation::init_21__21__21_ (temp_3.readProperty_mInstructionLocation (), GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_retlw (SOURCE_FILE ("midrange_optimizations.galgas4", 324)), temp_4.readProperty_mLiteralValue (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-          ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 326)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 326)).add_operation (GGS_string (": MOVLW followed by RETURN replaced by RETLW\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 326)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 326)) ;
+          ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 326)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 326)).add_operation (GGS_String (": MOVLW followed by RETURN replaced by RETLW\n"), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 326)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 326)) ;
         }
       }
     }
@@ -4773,10 +4773,10 @@ void cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation::method_op
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_optimizeMOVLW (cPtr_midrange_5F_intermediate_5F_instruction_5F_literalOperation * inObject,
-                                        const GGS_u_33__32_ constin_inLineIndex,
+                                        const GGS_U_33__32_ constin_inLineIndex,
                                         GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                        GGS_string & io_ioListFileContents,
-                                        GGS_bool & io_ioOptimizationsDone,
+                                        GGS_String & io_ioListFileContents,
+                                        GGS_Bool & io_ioOptimizationsDone,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -4790,24 +4790,24 @@ void callExtensionMethod_optimizeMOVLW (cPtr_midrange_5F_intermediate_5F_instruc
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimizeTestDecInc (const GGS_symbolTableForOptimizations constinArgument_inSymbolTable,
-                                                                                            const GGS_u_33__32_ constinArgument_inLineIndex,
+                                                                                            const GGS_U_33__32_ constinArgument_inLineIndex,
                                                                                             GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                                                            GGS_string & ioArgument_ioListFileContents,
-                                                                                            GGS_bool & ioArgument_ioOptimizationsDone,
+                                                                                            GGS_String & ioArgument_ioListFileContents,
+                                                                                            GGS_Bool & ioArgument_ioOptimizationsDone,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_u_33__32_ var_line_15845 ;
+  GGS_U_33__32_ var_line_15851 ;
   const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_0 = this ;
-  GGS_bool joker_15851 ; // Joker input parameter
-  constinArgument_inSymbolTable.method_searchKey (GGS_lstring::init_21__21_ (temp_0.readProperty_mTargetLabel (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 342)), inCompiler COMMA_HERE), var_line_15845, joker_15851, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 342)) ;
-  GGS_midrange_5F_intermediate_5F_instruction var_firstInstruction_15982 ;
+  GGS_Bool joker_15857 ; // Joker input parameter
+  constinArgument_inSymbolTable.method_searchKey (GGS_LocatedString::init_21__21_ (temp_0.readProperty_mTargetLabel (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 342)), inCompiler COMMA_HERE), var_line_15851, joker_15857, inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 342)) ;
+  GGS_midrange_5F_intermediate_5F_instruction var_firstInstruction_15988 ;
   {
-  routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (var_line_15845.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 344)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_15982, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 344)) ;
+  routine_findMidRangeFirstInstructionFromAddress_3F__3F__21_ (var_line_15851.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 344)), ioArgument_ioGeneratedInstructionList, var_firstInstruction_15988, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 344)) ;
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    GGS_midrange_5F_intermediate_5F_JUMP var_jump_16085 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_JUMP *> (var_firstInstruction_15982.ptr ())) ;
-    if (nullptr == var_jump_16085.ptr ()) {
+    GGS_midrange_5F_intermediate_5F_JUMP var_jump_16091 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_JUMP *> (var_firstInstruction_15988.ptr ())) ;
+    if (nullptr == var_jump_16091.ptr ()) {
       test_1 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_1) {
@@ -4816,20 +4816,20 @@ void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimize
       const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_4 = this ;
       const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_5 = this ;
       const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_6 = this ;
-      ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), temp_3.readProperty_mRegisterDescription (), var_jump_16085.readProperty_mTargetLabel ().readProperty_string (), temp_4.readProperty_mIncrement (), temp_5.readProperty_m_5F_W_5F_isDestination (), temp_6.readProperty_mBranchIfZero (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-      ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 359)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 359)).add_operation (GGS_string (": label of "), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 359)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 359)) ;
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("JUMP "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 360)) ;
+      ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (temp_2.readProperty_mInstructionLocation (), temp_3.readProperty_mRegisterDescription (), var_jump_16091.readProperty_mTargetLabel ().readProperty_string (), temp_4.readProperty_mIncrement (), temp_5.readProperty_m_5F_W_5F_isDestination (), temp_6.readProperty_mBranchIfZero (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+      ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 359)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 359)).add_operation (GGS_String (": label of "), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 359)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 359)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("JUMP "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 360)) ;
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
         const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_8 = this ;
         test_7 = temp_8.readProperty_mIncrement ().boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("INCF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 362)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("INCF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 362)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("DECF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 364)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("DECF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 364)) ;
       }
       const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_9 = this ;
       ioArgument_ioListFileContents.plusAssignOperation(temp_9.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 366)) ;
@@ -4838,7 +4838,7 @@ void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimize
         const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_11 = this ;
         test_10 = temp_11.readProperty_m_5F_W_5F_isDestination ().boolEnum () ;
         if (GalgasBool::boolTrue == test_10) {
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string (", W "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 368)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_String (", W "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 368)) ;
         }
       }
       GalgasBool test_12 = GalgasBool::boolTrue ;
@@ -4846,20 +4846,20 @@ void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimize
         const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_13 = this ;
         test_12 = temp_13.readProperty_mBranchIfZero ().boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("Z"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 371)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("Z"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 371)) ;
         }
       }
       if (GalgasBool::boolFalse == test_12) {
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("NZ"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 373)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("NZ"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 373)) ;
       }
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string (": branching to JUMP replaced by second JUMP label\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 375)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_String (": branching to JUMP replaced by second JUMP label\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 375)) ;
     }
   }
   if (GalgasBool::boolFalse == test_1) {
     GalgasBool test_14 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_14) {
-      GGS_midrange_5F_intermediate_5F_GOTO var_goto_17105 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_GOTO *> (var_firstInstruction_15982.ptr ())) ;
-      if (nullptr == var_goto_17105.ptr ()) {
+      GGS_midrange_5F_intermediate_5F_GOTO var_goto_17111 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_GOTO *> (var_firstInstruction_15988.ptr ())) ;
+      if (nullptr == var_goto_17111.ptr ()) {
         test_14 = GalgasBool::boolFalse ;
       }
       if (GalgasBool::boolTrue == test_14) {
@@ -4868,20 +4868,20 @@ void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimize
         const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_17 = this ;
         const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_18 = this ;
         const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_19 = this ;
-        ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (temp_15.readProperty_mInstructionLocation (), temp_16.readProperty_mRegisterDescription (), var_goto_17105.readProperty_mTargetLabel ().readProperty_string (), temp_17.readProperty_mIncrement (), temp_18.readProperty_m_5F_W_5F_isDestination (), temp_19.readProperty_mBranchIfZero (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-        ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 387)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 387)).add_operation (GGS_string (": label of "), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 387)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 387)) ;
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("JUMP "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 388)) ;
+        ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition::init_21__21__21__21__21__21_ (temp_15.readProperty_mInstructionLocation (), temp_16.readProperty_mRegisterDescription (), var_goto_17111.readProperty_mTargetLabel ().readProperty_string (), temp_17.readProperty_mIncrement (), temp_18.readProperty_m_5F_W_5F_isDestination (), temp_19.readProperty_mBranchIfZero (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+        ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  line ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 387)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 387)).add_operation (GGS_String (": label of "), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 387)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 387)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("JUMP "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 388)) ;
         GalgasBool test_20 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_20) {
           const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_21 = this ;
           test_20 = temp_21.readProperty_mIncrement ().boolEnum () ;
           if (GalgasBool::boolTrue == test_20) {
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("INCF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 390)) ;
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("INCF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 390)) ;
           }
         }
         if (GalgasBool::boolFalse == test_20) {
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("DECF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 392)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("DECF "), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 392)) ;
         }
         const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_22 = this ;
         ioArgument_ioListFileContents.plusAssignOperation(temp_22.readProperty_mRegisterDescription ().readProperty_mAssemblyString (), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 394)) ;
@@ -4890,7 +4890,7 @@ void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimize
           const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_24 = this ;
           test_23 = temp_24.readProperty_m_5F_W_5F_isDestination ().boolEnum () ;
           if (GalgasBool::boolTrue == test_23) {
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string (", W"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 396)) ;
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_String (", W"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 396)) ;
           }
         }
         GalgasBool test_25 = GalgasBool::boolTrue ;
@@ -4898,13 +4898,13 @@ void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimize
           const GGS_midrange_5F_intermediate_5F_incDecRegisterInCondition temp_26 = this ;
           test_25 = temp_26.readProperty_mBranchIfZero ().boolEnum () ;
           if (GalgasBool::boolTrue == test_25) {
-            ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" Z"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 399)) ;
+            ioArgument_ioListFileContents.plusAssignOperation(GGS_String (" Z"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 399)) ;
           }
         }
         if (GalgasBool::boolFalse == test_25) {
-          ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" NZ"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 401)) ;
+          ioArgument_ioListFileContents.plusAssignOperation(GGS_String (" NZ"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 401)) ;
         }
-        ioArgument_ioListFileContents.plusAssignOperation(GGS_string (": branching to GOTO replaced by second JUMP label\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 403)) ;
+        ioArgument_ioListFileContents.plusAssignOperation(GGS_String (": branching to GOTO replaced by second JUMP label\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 403)) ;
       }
     }
   }
@@ -4914,10 +4914,10 @@ void cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition::method_optimize
 
 void callExtensionMethod_optimizeTestDecInc (cPtr_midrange_5F_intermediate_5F_incDecRegisterInCondition * inObject,
                                              const GGS_symbolTableForOptimizations constin_inSymbolTable,
-                                             const GGS_u_33__32_ constin_inLineIndex,
+                                             const GGS_U_33__32_ constin_inLineIndex,
                                              GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                             GGS_string & io_ioListFileContents,
-                                             GGS_bool & io_ioOptimizationsDone,
+                                             GGS_String & io_ioListFileContents,
+                                             GGS_Bool & io_ioOptimizationsDone,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -4930,69 +4930,69 @@ void callExtensionMethod_optimizeTestDecInc (cPtr_midrange_5F_intermediate_5F_in
 //   Extension proc @midrange_intermediate_instruction_BitTestSkip.optimizeBitTestSkip
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::method_optimizeBitTestSkip (const GGS_u_33__32_ constinArgument_inLineIndex,
+void cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::method_optimizeBitTestSkip (const GGS_U_33__32_ constinArgument_inLineIndex,
                                                                                               GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & ioArgument_ioGeneratedInstructionList,
-                                                                                              GGS_string & ioArgument_ioListFileContents,
-                                                                                              GGS_bool & ioArgument_ioOptimizationsDone,
+                                                                                              GGS_String & ioArgument_ioListFileContents,
+                                                                                              GGS_Bool & ioArgument_ioOptimizationsDone,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string var_jumpLabel_18471 = GGS_string::makeEmptyString () ;
-  GGS_bool var_ok_18509 = GGS_bool (false) ;
+  GGS_String var_jumpLabel_18477 = GGS_String::makeEmptyString () ;
+  GGS_Bool var_ok_18515 = GGS_Bool (false) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    GGS_midrange_5F_intermediate_5F_JUMP var_jump_18529 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_JUMP *> (ioArgument_ioGeneratedInstructionList.readSubscript__3F_ (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 419)), inCompiler COMMA_HERE).ptr ())) ;
-    if (nullptr == var_jump_18529.ptr ()) {
+    GGS_midrange_5F_intermediate_5F_JUMP var_jump_18535 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_JUMP *> (ioArgument_ioGeneratedInstructionList.readSubscript__3F_ (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 419)), inCompiler COMMA_HERE).ptr ())) ;
+    if (nullptr == var_jump_18535.ptr ()) {
       test_0 = GalgasBool::boolFalse ;
     }
     if (GalgasBool::boolTrue == test_0) {
-      var_jumpLabel_18471 = var_jump_18529.readProperty_mTargetLabel ().readProperty_string () ;
-      var_ok_18509 = GGS_bool (true) ;
+      var_jumpLabel_18477 = var_jump_18535.readProperty_mTargetLabel ().readProperty_string () ;
+      var_ok_18515 = GGS_Bool (true) ;
     }
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = var_ok_18509.boolEnum () ;
+    test_1 = var_ok_18515.boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       GalgasBool test_2 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_2) {
-        GGS_midrange_5F_intermediate_5F_actualInstruction var_instruction_18873 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_actualInstruction *> (ioArgument_ioGeneratedInstructionList.readSubscript__3F_ (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 428)), inCompiler COMMA_HERE).ptr ())) ;
-        if (nullptr == var_instruction_18873.ptr ()) {
+        GGS_midrange_5F_intermediate_5F_actualInstruction var_instruction_18879 (dynamic_cast <const cPtr_midrange_5F_intermediate_5F_actualInstruction *> (ioArgument_ioGeneratedInstructionList.readSubscript__3F_ (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 428)), inCompiler COMMA_HERE).ptr ())) ;
+        if (nullptr == var_instruction_18879.ptr ()) {
           test_2 = GalgasBool::boolFalse ;
         }
         if (GalgasBool::boolTrue == test_2) {
-          var_ok_18509 = GGS_bool (ComparisonKind::equal, callExtensionGetter_instructionLength ((const cPtr_midrange_5F_intermediate_5F_actualInstruction *) var_instruction_18873.ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 431)).objectCompare (GGS_u_33__32_ (uint32_t (1U)))) ;
+          var_ok_18515 = GGS_Bool (ComparisonKind::equal, callExtensionGetter_instructionLength ((const cPtr_midrange_5F_intermediate_5F_actualInstruction *) var_instruction_18879.ptr (), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 431)).objectCompare (GGS_U_33__32_ (uint32_t (1U)))) ;
         }
       }
       if (GalgasBool::boolFalse == test_2) {
-        var_ok_18509 = GGS_bool (false) ;
+        var_ok_18515 = GGS_Bool (false) ;
       }
     }
   }
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = var_ok_18509.boolEnum () ;
+    test_3 = var_ok_18515.boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
-      GGS_stringset var_reachedLabelSet_19468 ;
+      GGS_StringSet var_reachedLabelSet_19474 ;
       {
-      GGS_midrange_5F_intermediate_5F_instruction joker_19459 ; // Joker input parameter
-      routine_findMidRangeFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (3U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 439)), ioArgument_ioGeneratedInstructionList, joker_19459, var_reachedLabelSet_19468, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 439)) ;
+      GGS_midrange_5F_intermediate_5F_instruction joker_19465 ; // Joker input parameter
+      routine_findMidRangeFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (3U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 439)), ioArgument_ioGeneratedInstructionList, joker_19465, var_reachedLabelSet_19474, inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 439)) ;
       }
-      var_ok_18509 = var_reachedLabelSet_19468.getter_contains (var_jumpLabel_18471 COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 440)) ;
+      var_ok_18515 = var_reachedLabelSet_19474.getter_contains (var_jumpLabel_18477 COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 440)) ;
     }
   }
   GalgasBool test_4 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_4) {
-    test_4 = var_ok_18509.boolEnum () ;
+    test_4 = var_ok_18515.boolEnum () ;
     if (GalgasBool::boolTrue == test_4) {
       const GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip temp_5 = this ;
       const GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip temp_6 = this ;
       const GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip temp_7 = this ;
       const GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip temp_8 = this ;
       ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex, GGS_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::init_21__21__21__21_ (temp_5.readProperty_mInstructionLocation (), temp_6.readProperty_mSkipIfSet ().operator_not (SOURCE_FILE ("midrange_optimizations.galgas4", 446)), temp_7.readProperty_mRegisterDescription (), temp_8.readProperty_mBitNumber (), inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-      ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 452)), GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
-      ioArgument_ioOptimizationsDone = GGS_bool (true) ;
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string ("  lines ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 456)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)).add_operation (GGS_string (" to "), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)).add_operation (constinArgument_inLineIndex.add_operation (GGS_u_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)).getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 456)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)) ;
-      ioArgument_ioListFileContents.plusAssignOperation(GGS_string (" bit test skip, following by a JUMP skipping next instruction, is complemented\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 457)) ;
+      ioArgument_ioGeneratedInstructionList.writeSubscript__3F_ (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (1U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 452)), GGS_midrange_5F_intermediate_5F_NULL::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ; 
+      ioArgument_ioOptimizationsDone = GGS_Bool (true) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_String ("  lines ").add_operation (constinArgument_inLineIndex.getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 456)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)).add_operation (GGS_String (" to "), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)).add_operation (constinArgument_inLineIndex.add_operation (GGS_U_33__32_ (uint32_t (2U)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)).getter_string (SOURCE_FILE ("midrange_optimizations.galgas4", 456)), inCompiler COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 456)) ;
+      ioArgument_ioListFileContents.plusAssignOperation(GGS_String (" bit test skip, following by a JUMP skipping next instruction, is complemented\n"), inCompiler  COMMA_SOURCE_FILE ("midrange_optimizations.galgas4", 457)) ;
     }
   }
 }
@@ -5000,10 +5000,10 @@ void cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip::method_optimiz
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_optimizeBitTestSkip (cPtr_midrange_5F_intermediate_5F_instruction_5F_BitTestSkip * inObject,
-                                              const GGS_u_33__32_ constin_inLineIndex,
+                                              const GGS_U_33__32_ constin_inLineIndex,
                                               GGS__5B_midrange_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                              GGS_string & io_ioListFileContents,
-                                              GGS_bool & io_ioOptimizationsDone,
+                                              GGS_String & io_ioListFileContents,
+                                              GGS_Bool & io_ioOptimizationsDone,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -5053,7 +5053,7 @@ GGS_configFieldMap GGS_configFieldMap::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_configFieldMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_configFieldMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -5065,36 +5065,36 @@ GGS_string GGS_configFieldMap::getter_description (UNUSED_LOCATION_ARGS) const {
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_configFieldMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_configFieldMap::getter_contains (const GGS_String & inKey
                                               COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_configFieldMap::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_configFieldMap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_configFieldMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_configFieldMap::getter_locationForKey (const GGS_String & inKey,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_configFieldMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -5111,10 +5111,10 @@ GGS_location GGS_configFieldMap::getter_locationForKey (const GGS_string & inKey
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_configFieldMap::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_configFieldMap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -5155,14 +5155,14 @@ void GGS_configFieldMap::performInsert (const GGS_configFieldMap_2D_element & in
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -5203,11 +5203,11 @@ GGS_configFieldMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_configFieldMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_configFieldMap::getter_keySet (Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -5222,7 +5222,7 @@ void GGS_configFieldMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_configFieldMap_2D_element_3F_ GGS_configFieldMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_configFieldMap_2D_element_3F_ GGS_configFieldMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_configFieldMap_2D_element_3F_ result ;
@@ -5245,10 +5245,10 @@ GGS_configFieldMap_2D_element_3F_ GGS_configFieldMap::readSubscript__3F_ (const 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap::setter_insertKey (GGS_lstring inLKey,
-                                           GGS_lstring inArgument0,
-                                           GGS_lu_33__32_ inArgument1,
-                                           GGS_lstring inArgument2,
+void GGS_configFieldMap::setter_insertKey (GGS_LocatedString inLKey,
+                                           GGS_LocatedString inArgument0,
+                                           GGS_LocatedU_33__32_ inArgument1,
+                                           GGS_LocatedString inArgument2,
                                            GGS_fieldSettingMap inArgument3,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
@@ -5260,10 +5260,10 @@ void GGS_configFieldMap::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap::method_searchKey (GGS_lstring inLKey,
-                                           GGS_lstring & outArgument0,
-                                           GGS_lu_33__32_ & outArgument1,
-                                           GGS_lstring & outArgument2,
+void GGS_configFieldMap::method_searchKey (GGS_LocatedString inLKey,
+                                           GGS_LocatedString & outArgument0,
+                                           GGS_LocatedU_33__32_ & outArgument1,
+                                           GGS_LocatedString & outArgument2,
                                            GGS_fieldSettingMap & outArgument3,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) const {
@@ -5292,8 +5292,8 @@ void GGS_configFieldMap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap::setter_setMRegisterNameForKey (GGS_lstring inValue,
-                                                        GGS_string inKey,
+void GGS_configFieldMap::setter_setMRegisterNameForKey (GGS_LocatedString inValue,
+                                                        GGS_String inKey,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -5312,8 +5312,8 @@ void GGS_configFieldMap::setter_setMRegisterNameForKey (GGS_lstring inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap::setter_setMMaskValueForKey (GGS_lu_33__32_ inValue,
-                                                     GGS_string inKey,
+void GGS_configFieldMap::setter_setMMaskValueForKey (GGS_LocatedU_33__32_ inValue,
+                                                     GGS_String inKey,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -5332,8 +5332,8 @@ void GGS_configFieldMap::setter_setMMaskValueForKey (GGS_lu_33__32_ inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_configFieldMap::setter_setMDescriptionForKey (GGS_lstring inValue,
-                                                       GGS_string inKey,
+void GGS_configFieldMap::setter_setMDescriptionForKey (GGS_LocatedString inValue,
+                                                       GGS_String inKey,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -5353,7 +5353,7 @@ void GGS_configFieldMap::setter_setMDescriptionForKey (GGS_lstring inValue,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_configFieldMap::setter_setMFieldSettingMapForKey (GGS_fieldSettingMap inValue,
-                                                           GGS_string inKey,
+                                                           GGS_String inKey,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -5388,25 +5388,25 @@ GGS_configFieldMap_2D_element DownEnumerator_configFieldMap::current (LOCATION_A
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_configFieldMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_configFieldMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_configFieldMap::current_mRegisterName (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_configFieldMap::current_mRegisterName (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRegisterName ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_configFieldMap::current_mMaskValue (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_configFieldMap::current_mMaskValue (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mMaskValue ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_configFieldMap::current_mDescription (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_configFieldMap::current_mDescription (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDescription ;
 }
 
@@ -5433,25 +5433,25 @@ GGS_configFieldMap_2D_element UpEnumerator_configFieldMap::current (LOCATION_ARG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_configFieldMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_configFieldMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_configFieldMap::current_mRegisterName (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_configFieldMap::current_mRegisterName (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRegisterName ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_configFieldMap::current_mMaskValue (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_configFieldMap::current_mMaskValue (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mMaskValue ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_configFieldMap::current_mDescription (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_configFieldMap::current_mDescription (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDescription ;
 }
 
@@ -5605,20 +5605,20 @@ static const char * gEnumNameArrayFor_baseline_5F_instruction_5F_FD_5F_base_5F_c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_baseline_5F_instruction_5F_FD_5F_base_5F_code [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5642,82 +5642,82 @@ ComparisonResult GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::objectCompar
 //  Extension Getter @baseline_instruction_FD_base_code.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::invalid:
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_addwf:
     {
-      result = GGS_string ("ADDWF") ;
+      result = GGS_String ("ADDWF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_andwf:
     {
-      result = GGS_string ("ANDWF") ;
+      result = GGS_String ("ANDWF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_comf:
     {
-      result = GGS_string ("COMF") ;
+      result = GGS_String ("COMF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decf:
     {
-      result = GGS_string ("DECF") ;
+      result = GGS_String ("DECF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_decfsz:
     {
-      result = GGS_string ("DECFSZ") ;
+      result = GGS_String ("DECFSZ") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incf:
     {
-      result = GGS_string ("INCF") ;
+      result = GGS_String ("INCF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_incfsz:
     {
-      result = GGS_string ("INCFSZ") ;
+      result = GGS_String ("INCFSZ") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_iorwf:
     {
-      result = GGS_string ("IORWF") ;
+      result = GGS_String ("IORWF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_movf:
     {
-      result = GGS_string ("MOVF") ;
+      result = GGS_String ("MOVF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rlf:
     {
-      result = GGS_string ("RLF") ;
+      result = GGS_String ("RLF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_rrf:
     {
-      result = GGS_string ("RRF") ;
+      result = GGS_String ("RRF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_subwf:
     {
-      result = GGS_string ("SUBWF") ;
+      result = GGS_String ("SUBWF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_swapf:
     {
-      result = GGS_string ("SWAPF") ;
+      result = GGS_String ("SWAPF") ;
     }
     break ;
   case GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code::Enumeration::enum_xorwf:
     {
-      result = GGS_string ("XORWF") ;
+      result = GGS_String ("XORWF") ;
     }
     break ;
   }
@@ -5761,20 +5761,20 @@ static const char * gEnumNameArrayFor_baseline_5F_F_5F_instruction_5F_base_5F_co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_baseline_5F_F_5F_instruction_5F_base_5F_code [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -5783,22 +5783,22 @@ GGS_string GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::getter_description 
 //  Extension Getter @baseline_F_instruction_base_code.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::invalid:
     break ;
   case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_clrf:
     {
-      result = GGS_string ("CLRF") ;
+      result = GGS_String ("CLRF") ;
     }
     break ;
   case GGS_baseline_5F_F_5F_instruction_5F_base_5F_code::Enumeration::enum_movwf:
     {
-      result = GGS_string ("MOVWF") ;
+      result = GGS_String ("MOVWF") ;
     }
     break ;
   }
@@ -5842,20 +5842,20 @@ static const char * gEnumNameArrayFor_baseline_5F_bit_5F_oriented_5F_op [3] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_bit_5F_oriented_5F_op::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_baseline_5F_bit_5F_oriented_5F_op::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_bit_5F_oriented_5F_op::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_bit_5F_oriented_5F_op::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_baseline_5F_bit_5F_oriented_5F_op [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -5864,22 +5864,22 @@ GGS_string GGS_baseline_5F_bit_5F_oriented_5F_op::getter_description (UNUSED_LOC
 //  Extension Getter @baseline_bit_oriented_op.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_baseline_5F_bit_5F_oriented_5F_op & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_baseline_5F_bit_5F_oriented_5F_op & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_baseline_5F_bit_5F_oriented_5F_op temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::invalid:
     break ;
   case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::enum_bcf:
     {
-      result = GGS_string ("BCF") ;
+      result = GGS_String ("BCF") ;
     }
     break ;
   case GGS_baseline_5F_bit_5F_oriented_5F_op::Enumeration::enum_bsf:
     {
-      result = GGS_string ("BSF") ;
+      result = GGS_String ("BSF") ;
     }
     break ;
   }
@@ -5950,20 +5950,20 @@ static const char * gEnumNameArrayFor_baseline_5F_literal_5F_instruction_5F_opco
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_literal_5F_instruction_5F_opcode::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_baseline_5F_literal_5F_instruction_5F_opcode::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_literal_5F_instruction_5F_opcode::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_literal_5F_instruction_5F_opcode::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_baseline_5F_literal_5F_instruction_5F_opcode [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5987,37 +5987,37 @@ ComparisonResult GGS_baseline_5F_literal_5F_instruction_5F_opcode::objectCompare
 //  Extension Getter @baseline_literal_instruction_opcode.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_baseline_5F_literal_5F_instruction_5F_opcode & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_baseline_5F_literal_5F_instruction_5F_opcode & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_baseline_5F_literal_5F_instruction_5F_opcode temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::invalid:
     break ;
   case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_andlw:
     {
-      result = GGS_string ("ANDLW") ;
+      result = GGS_String ("ANDLW") ;
     }
     break ;
   case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_iorlw:
     {
-      result = GGS_string ("IORLW") ;
+      result = GGS_String ("IORLW") ;
     }
     break ;
   case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_movlw:
     {
-      result = GGS_string ("MOVLW") ;
+      result = GGS_String ("MOVLW") ;
     }
     break ;
   case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_retlw:
     {
-      result = GGS_string ("RETLW") ;
+      result = GGS_String ("RETLW") ;
     }
     break ;
   case GGS_baseline_5F_literal_5F_instruction_5F_opcode::Enumeration::enum_xorlw:
     {
-      result = GGS_string ("XORLW") ;
+      result = GGS_String ("XORLW") ;
     }
     break ;
   }
@@ -6088,20 +6088,20 @@ static const char * gEnumNameArrayFor_baseline_5F_WO_5F_OPERAND_5F_group [6] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_WO_5F_OPERAND_5F_group::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_baseline_5F_WO_5F_OPERAND_5F_group::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_WO_5F_OPERAND_5F_group::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_WO_5F_OPERAND_5F_group::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_baseline_5F_WO_5F_OPERAND_5F_group [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -6110,37 +6110,37 @@ GGS_string GGS_baseline_5F_WO_5F_OPERAND_5F_group::getter_description (UNUSED_LO
 //  Extension Getter @baseline_WO_OPERAND_group.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_baseline_5F_WO_5F_OPERAND_5F_group & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_baseline_5F_WO_5F_OPERAND_5F_group & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_baseline_5F_WO_5F_OPERAND_5F_group temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::invalid:
     break ;
   case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_nop:
     {
-      result = GGS_string ("NOP") ;
+      result = GGS_String ("NOP") ;
     }
     break ;
   case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_clrw:
     {
-      result = GGS_string ("CLRW") ;
+      result = GGS_String ("CLRW") ;
     }
     break ;
   case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_clrwdt:
     {
-      result = GGS_string ("CLRWDT") ;
+      result = GGS_String ("CLRWDT") ;
     }
     break ;
   case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_option_5F_:
     {
-      result = GGS_string ("OPTION") ;
+      result = GGS_String ("OPTION") ;
     }
     break ;
   case GGS_baseline_5F_WO_5F_OPERAND_5F_group::Enumeration::enum_sleep:
     {
-      result = GGS_string ("SLEEP") ;
+      result = GGS_String ("SLEEP") ;
     }
     break ;
   }
@@ -6205,7 +6205,7 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_print (cPtr_baseline_5F_assembly_5F_instruction * inObject,
-                                GGS_string & io_ioListFileContents,
+                                GGS_String & io_ioListFileContents,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -6222,8 +6222,8 @@ void callExtensionMethod_print (cPtr_baseline_5F_assembly_5F_instruction * inObj
 
 void callExtensionMethod_generateBinaryCodeAtAddress (cPtr_baseline_5F_assembly_5F_instruction * inObject,
                                                       const GGS_baseline_5F_symbolTable constin__5F_inRoutineSymbolTable,
-                                                      GGS_string & io_ioListFileContents,
-                                                      GGS_u_33__32_ & io_ioWordAddress,
+                                                      GGS_String & io_ioListFileContents,
+                                                      GGS_U_33__32_ & io_ioWordAddress,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -6263,7 +6263,7 @@ GGS_baseline_5F_assembly_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_pseudo_5F_ORG GGS_baseline_5F_assembly_5F_pseudo_5F_ORG::
-init_21_ (const GGS_u_33__32_ & in_mOrigin,
+init_21_ (const GGS_U_33__32_ & in_mOrigin,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG * object = nullptr ;
@@ -6277,7 +6277,7 @@ init_21_ (const GGS_u_33__32_ & in_mOrigin,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG::
-baseline_5F_assembly_5F_pseudo_5F_ORG_init_21_ (const GGS_u_33__32_ & in_mOrigin,
+baseline_5F_assembly_5F_pseudo_5F_ORG_init_21_ (const GGS_U_33__32_ & in_mOrigin,
                                                 Compiler * /* inCompiler */) {
   mProperty_mOrigin = in_mOrigin ;
 }
@@ -6290,9 +6290,9 @@ GGS_baseline_5F_assembly_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_assembly_5F_pseudo_5F_ORG::readProperty_mOrigin (void) const {
+GGS_U_33__32_ GGS_baseline_5F_assembly_5F_pseudo_5F_ORG::readProperty_mOrigin (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG * p = (cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG) ;
@@ -6311,7 +6311,7 @@ mProperty_mOrigin () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG::cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG (const GGS_u_33__32_ & in_mOrigin,
+cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG::cPtr_baseline_5F_assembly_5F_pseudo_5F_ORG (const GGS_U_33__32_ & in_mOrigin,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_instruction (inCompiler COMMA_THERE),
@@ -6356,8 +6356,8 @@ GGS_baseline_5F_assembly_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::
-init_21__21_ (const GGS_lstring & in_mRoutineName,
-              const GGS_bool & in_mIsRegular,
+init_21__21_ (const GGS_LocatedString & in_mRoutineName,
+              const GGS_Bool & in_mIsRegular,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE * object = nullptr ;
@@ -6371,8 +6371,8 @@ init_21__21_ (const GGS_lstring & in_mRoutineName,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::
-baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE_init_21__21_ (const GGS_lstring & in_mRoutineName,
-                                                               const GGS_bool & in_mIsRegular,
+baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE_init_21__21_ (const GGS_LocatedString & in_mRoutineName,
+                                                               const GGS_Bool & in_mIsRegular,
                                                                Compiler * /* inCompiler */) {
   mProperty_mRoutineName = in_mRoutineName ;
   mProperty_mIsRegular = in_mIsRegular ;
@@ -6386,9 +6386,9 @@ GGS_baseline_5F_assembly_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::readProperty_mRoutineName (void) const {
+GGS_LocatedString GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::readProperty_mRoutineName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE * p = (cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE) ;
@@ -6398,9 +6398,9 @@ GGS_lstring GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::readProperty_m
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::readProperty_mIsRegular (void) const {
+GGS_Bool GGS_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::readProperty_mIsRegular (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE * p = (cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE) ;
@@ -6420,8 +6420,8 @@ mProperty_mIsRegular () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE (const GGS_lstring & in_mRoutineName,
-                                                                                                              const GGS_bool & in_mIsRegular,
+cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE::cPtr_baseline_5F_assembly_5F_pseudo_5F_BEGINOFROUTINE (const GGS_LocatedString & in_mRoutineName,
+                                                                                                              const GGS_Bool & in_mIsRegular,
                                                                                                               Compiler * inCompiler
                                                                                                               COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_instruction (inCompiler COMMA_THERE),
@@ -6468,8 +6468,8 @@ GGS_baseline_5F_assembly_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::
-init_21__21_ (const GGS_lstring & in_mRoutineName,
-              const GGS_u_33__32_ & in_mPage,
+init_21__21_ (const GGS_LocatedString & in_mRoutineName,
+              const GGS_U_33__32_ & in_mPage,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE * object = nullptr ;
@@ -6483,8 +6483,8 @@ init_21__21_ (const GGS_lstring & in_mRoutineName,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::
-baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE_init_21__21_ (const GGS_lstring & in_mRoutineName,
-                                                             const GGS_u_33__32_ & in_mPage,
+baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE_init_21__21_ (const GGS_LocatedString & in_mRoutineName,
+                                                             const GGS_U_33__32_ & in_mPage,
                                                              Compiler * /* inCompiler */) {
   mProperty_mRoutineName = in_mRoutineName ;
   mProperty_mPage = in_mPage ;
@@ -6498,9 +6498,9 @@ GGS_baseline_5F_assembly_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::readProperty_mRoutineName (void) const {
+GGS_LocatedString GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::readProperty_mRoutineName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE * p = (cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE) ;
@@ -6510,9 +6510,9 @@ GGS_lstring GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::readProperty_mRo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::readProperty_mPage (void) const {
+GGS_U_33__32_ GGS_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::readProperty_mPage (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE * p = (cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE) ;
@@ -6532,8 +6532,8 @@ mProperty_mPage () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE (const GGS_lstring & in_mRoutineName,
-                                                                                                          const GGS_u_33__32_ & in_mPage,
+cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE::cPtr_baseline_5F_assembly_5F_pseudo_5F_ENDOFROUTINE (const GGS_LocatedString & in_mRoutineName,
+                                                                                                          const GGS_U_33__32_ & in_mPage,
                                                                                                           Compiler * inCompiler
                                                                                                           COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_instruction (inCompiler COMMA_THERE),
@@ -6580,7 +6580,7 @@ GGS_baseline_5F_assembly_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_pseudo_5F_LABEL GGS_baseline_5F_assembly_5F_pseudo_5F_LABEL::
-init_21_ (const GGS_lstring & in_mLabel,
+init_21_ (const GGS_LocatedString & in_mLabel,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL * object = nullptr ;
@@ -6594,7 +6594,7 @@ init_21_ (const GGS_lstring & in_mLabel,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL::
-baseline_5F_assembly_5F_pseudo_5F_LABEL_init_21_ (const GGS_lstring & in_mLabel,
+baseline_5F_assembly_5F_pseudo_5F_LABEL_init_21_ (const GGS_LocatedString & in_mLabel,
                                                   Compiler * /* inCompiler */) {
   mProperty_mLabel = in_mLabel ;
 }
@@ -6607,9 +6607,9 @@ GGS_baseline_5F_assembly_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_assembly_5F_pseudo_5F_LABEL::readProperty_mLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_assembly_5F_pseudo_5F_LABEL::readProperty_mLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL * p = (cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL) ;
@@ -6628,7 +6628,7 @@ mProperty_mLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL::cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL (const GGS_lstring & in_mLabel,
+cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL::cPtr_baseline_5F_assembly_5F_pseudo_5F_LABEL (const GGS_LocatedString & in_mLabel,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_instruction (inCompiler COMMA_THERE),
@@ -6672,7 +6672,7 @@ GGS_baseline_5F_assembly_5F_instruction () {
 
 
 void cPtr_baseline_5F_assembly_5F_actualInstruction::
-baseline_5F_assembly_5F_actualInstruction_init_21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_assembly_5F_actualInstruction_init_21_ (const GGS_Location & in_mInstructionLocation,
                                                     Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -6685,9 +6685,9 @@ GGS_baseline_5F_assembly_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_assembly_5F_actualInstruction::readProperty_mInstructionLocation (void) const {
+GGS_Location GGS_baseline_5F_assembly_5F_actualInstruction::readProperty_mInstructionLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_baseline_5F_assembly_5F_actualInstruction * p = (cPtr_baseline_5F_assembly_5F_actualInstruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_actualInstruction) ;
@@ -6706,7 +6706,7 @@ mProperty_mInstructionLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_actualInstruction::cPtr_baseline_5F_assembly_5F_actualInstruction (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_assembly_5F_actualInstruction::cPtr_baseline_5F_assembly_5F_actualInstruction (const GGS_Location & in_mInstructionLocation,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_instruction (inCompiler COMMA_THERE),
@@ -6739,8 +6739,8 @@ GGS_baseline_5F_intermediate_5F_registerExpression & GGS_baseline_5F_intermediat
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_intermediate_5F_registerExpression::init_21__21_ (const GGS_string & in_mAssemblyString,
-                                                                                                                     const GGS_u_33__32_ & in_mRegisterAddress,
+GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_intermediate_5F_registerExpression::init_21__21_ (const GGS_String & in_mAssemblyString,
+                                                                                                                     const GGS_U_33__32_ & in_mRegisterAddress,
                                                                                                                      Compiler * inCompiler
                                                                                                                      COMMA_UNUSED_LOCATION_ARGS) {
   GGS_baseline_5F_intermediate_5F_registerExpression result ;
@@ -6757,8 +6757,8 @@ void GGS_baseline_5F_intermediate_5F_registerExpression::setInitializedPropertie
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_intermediate_5F_registerExpression::GGS_baseline_5F_intermediate_5F_registerExpression (const GGS_string & inOperand0,
-                                                                                                        const GGS_u_33__32_ & inOperand1) :
+GGS_baseline_5F_intermediate_5F_registerExpression::GGS_baseline_5F_intermediate_5F_registerExpression (const GGS_String & inOperand0,
+                                                                                                        const GGS_U_33__32_ & inOperand1) :
 mProperty_mAssemblyString (inOperand0),
 mProperty_mRegisterAddress (inOperand1) {
 }
@@ -6778,14 +6778,14 @@ void GGS_baseline_5F_intermediate_5F_registerExpression::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_intermediate_5F_registerExpression::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_intermediate_5F_registerExpression::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@baseline_intermediate_registerExpression" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6817,7 +6817,7 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_instruction_5F_F GGS_baseline_5F_assembly_5F_instruction_5F_F::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & in_mInstruction,
                   const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
                   Compiler * inCompiler
@@ -6833,7 +6833,7 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_instruction_5F_F::
-baseline_5F_assembly_5F_instruction_5F_F_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_assembly_5F_instruction_5F_F_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                            const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & in_mInstruction,
                                                            const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
                                                            Compiler * /* inCompiler */) {
@@ -6884,7 +6884,7 @@ mProperty_mRegisterDescription () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_instruction_5F_F::cPtr_baseline_5F_assembly_5F_instruction_5F_F (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_assembly_5F_instruction_5F_F::cPtr_baseline_5F_assembly_5F_instruction_5F_F (const GGS_Location & in_mInstructionLocation,
                                                                                               const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & in_mInstruction,
                                                                                               const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
                                                                                               Compiler * inCompiler
@@ -6934,10 +6934,10 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_instruction_5F_FB GGS_baseline_5F_assembly_5F_instruction_5F_FB::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_baseline_5F_bit_5F_oriented_5F_op & in_mInstruction,
                       const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                      const GGS_u_33__32_ & in_mBitNumber,
+                      const GGS_U_33__32_ & in_mBitNumber,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_instruction_5F_FB * object = nullptr ;
@@ -6951,10 +6951,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_instruction_5F_FB::
-baseline_5F_assembly_5F_instruction_5F_FB_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_assembly_5F_instruction_5F_FB_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                 const GGS_baseline_5F_bit_5F_oriented_5F_op & in_mInstruction,
                                                                 const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                const GGS_u_33__32_ & in_mBitNumber,
+                                                                const GGS_U_33__32_ & in_mBitNumber,
                                                                 Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstruction = in_mInstruction ;
@@ -6994,9 +6994,9 @@ GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_assembly_5F_i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_assembly_5F_instruction_5F_FB::readProperty_mBitNumber (void) const {
+GGS_U_33__32_ GGS_baseline_5F_assembly_5F_instruction_5F_FB::readProperty_mBitNumber (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_assembly_5F_instruction_5F_FB * p = (cPtr_baseline_5F_assembly_5F_instruction_5F_FB *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_instruction_5F_FB) ;
@@ -7017,10 +7017,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_instruction_5F_FB::cPtr_baseline_5F_assembly_5F_instruction_5F_FB (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_assembly_5F_instruction_5F_FB::cPtr_baseline_5F_assembly_5F_instruction_5F_FB (const GGS_Location & in_mInstructionLocation,
                                                                                                 const GGS_baseline_5F_bit_5F_oriented_5F_op & in_mInstruction,
                                                                                                 const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                                                const GGS_u_33__32_ & in_mBitNumber,
+                                                                                                const GGS_U_33__32_ & in_mBitNumber,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -7070,10 +7070,10 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                      const GGS_bool & in_mSkipIfSet,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                      const GGS_Bool & in_mSkipIfSet,
                       const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                      const GGS_u_33__32_ & in_mBitNumber,
+                      const GGS_U_33__32_ & in_mBitNumber,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip * object = nullptr ;
@@ -7087,10 +7087,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::
-baseline_5F_assembly_5F_instruction_5F_BitTestSkip_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                         const GGS_bool & in_mSkipIfSet,
+baseline_5F_assembly_5F_instruction_5F_BitTestSkip_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                                         const GGS_Bool & in_mSkipIfSet,
                                                                          const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                         const GGS_u_33__32_ & in_mBitNumber,
+                                                                         const GGS_U_33__32_ & in_mBitNumber,
                                                                          Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mSkipIfSet = in_mSkipIfSet ;
@@ -7106,9 +7106,9 @@ GGS_baseline_5F_assembly_5F_actualInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::readProperty_mSkipIfSet (void) const {
+GGS_Bool GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::readProperty_mSkipIfSet (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip * p = (cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip) ;
@@ -7130,9 +7130,9 @@ GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_assembly_5F_i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::readProperty_mBitNumber (void) const {
+GGS_U_33__32_ GGS_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::readProperty_mBitNumber (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip * p = (cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip) ;
@@ -7153,10 +7153,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip (const GGS_location & in_mInstructionLocation,
-                                                                                                                  const GGS_bool & in_mSkipIfSet,
+cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip::cPtr_baseline_5F_assembly_5F_instruction_5F_BitTestSkip (const GGS_Location & in_mInstructionLocation,
+                                                                                                                  const GGS_Bool & in_mSkipIfSet,
                                                                                                                   const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                                                                  const GGS_u_33__32_ & in_mBitNumber,
+                                                                                                                  const GGS_U_33__32_ & in_mBitNumber,
                                                                                                                   Compiler * inCompiler
                                                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -7206,8 +7206,8 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_GOTO GGS_baseline_5F_assembly_5F_GOTO::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_GOTO * object = nullptr ;
@@ -7221,8 +7221,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_GOTO::
-baseline_5F_assembly_5F_GOTO_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                           const GGS_lstring & in_mTargetLabel,
+baseline_5F_assembly_5F_GOTO_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                           const GGS_LocatedString & in_mTargetLabel,
                                            Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -7236,9 +7236,9 @@ GGS_baseline_5F_assembly_5F_actualInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_assembly_5F_GOTO::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_assembly_5F_GOTO::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_assembly_5F_GOTO * p = (cPtr_baseline_5F_assembly_5F_GOTO *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_GOTO) ;
@@ -7257,8 +7257,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_GOTO::cPtr_baseline_5F_assembly_5F_GOTO (const GGS_location & in_mInstructionLocation,
-                                                                      const GGS_lstring & in_mTargetLabel,
+cPtr_baseline_5F_assembly_5F_GOTO::cPtr_baseline_5F_assembly_5F_GOTO (const GGS_Location & in_mInstructionLocation,
+                                                                      const GGS_LocatedString & in_mTargetLabel,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -7304,7 +7304,7 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_SKIP GGS_baseline_5F_assembly_5F_SKIP::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_SKIP * object = nullptr ;
@@ -7318,7 +7318,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_SKIP::
-baseline_5F_assembly_5F_SKIP_init_21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_assembly_5F_SKIP_init_21_ (const GGS_Location & in_mInstructionLocation,
                                        Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -7339,7 +7339,7 @@ cPtr_baseline_5F_assembly_5F_actualInstruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_SKIP::cPtr_baseline_5F_assembly_5F_SKIP (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_assembly_5F_SKIP::cPtr_baseline_5F_assembly_5F_SKIP (const GGS_Location & in_mInstructionLocation,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -7383,8 +7383,8 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_CALL GGS_baseline_5F_assembly_5F_CALL::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_CALL * object = nullptr ;
@@ -7398,8 +7398,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_CALL::
-baseline_5F_assembly_5F_CALL_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                           const GGS_lstring & in_mTargetLabel,
+baseline_5F_assembly_5F_CALL_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                           const GGS_LocatedString & in_mTargetLabel,
                                            Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -7413,9 +7413,9 @@ GGS_baseline_5F_assembly_5F_actualInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_assembly_5F_CALL::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_assembly_5F_CALL::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_assembly_5F_CALL * p = (cPtr_baseline_5F_assembly_5F_CALL *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_CALL) ;
@@ -7434,8 +7434,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_CALL::cPtr_baseline_5F_assembly_5F_CALL (const GGS_location & in_mInstructionLocation,
-                                                                      const GGS_lstring & in_mTargetLabel,
+cPtr_baseline_5F_assembly_5F_CALL::cPtr_baseline_5F_assembly_5F_CALL (const GGS_Location & in_mInstructionLocation,
+                                                                      const GGS_LocatedString & in_mTargetLabel,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -7481,7 +7481,7 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_WO_5F_OPERAND GGS_baseline_5F_assembly_5F_WO_5F_OPERAND::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -7496,7 +7496,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_WO_5F_OPERAND::
-baseline_5F_assembly_5F_WO_5F_OPERAND_init_21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_assembly_5F_WO_5F_OPERAND_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                     const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
                                                     Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -7532,7 +7532,7 @@ mProperty_mInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_WO_5F_OPERAND::cPtr_baseline_5F_assembly_5F_WO_5F_OPERAND (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_assembly_5F_WO_5F_OPERAND::cPtr_baseline_5F_assembly_5F_WO_5F_OPERAND (const GGS_Location & in_mInstructionLocation,
                                                                                         const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) :
@@ -7579,9 +7579,9 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_TRIS GGS_baseline_5F_assembly_5F_TRIS::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mOperand,
-                  const GGS_u_33__32_ & in_mOpcode,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedString & in_mOperand,
+                  const GGS_U_33__32_ & in_mOpcode,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_TRIS * object = nullptr ;
@@ -7595,9 +7595,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_TRIS::
-baseline_5F_assembly_5F_TRIS_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                               const GGS_lstring & in_mOperand,
-                                               const GGS_u_33__32_ & in_mOpcode,
+baseline_5F_assembly_5F_TRIS_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                               const GGS_LocatedString & in_mOperand,
+                                               const GGS_U_33__32_ & in_mOpcode,
                                                Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOperand = in_mOperand ;
@@ -7612,9 +7612,9 @@ GGS_baseline_5F_assembly_5F_actualInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_assembly_5F_TRIS::readProperty_mOperand (void) const {
+GGS_LocatedString GGS_baseline_5F_assembly_5F_TRIS::readProperty_mOperand (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_assembly_5F_TRIS * p = (cPtr_baseline_5F_assembly_5F_TRIS *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_TRIS) ;
@@ -7624,9 +7624,9 @@ GGS_lstring GGS_baseline_5F_assembly_5F_TRIS::readProperty_mOperand (void) const
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_assembly_5F_TRIS::readProperty_mOpcode (void) const {
+GGS_U_33__32_ GGS_baseline_5F_assembly_5F_TRIS::readProperty_mOpcode (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_assembly_5F_TRIS * p = (cPtr_baseline_5F_assembly_5F_TRIS *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_TRIS) ;
@@ -7646,9 +7646,9 @@ mProperty_mOpcode () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_TRIS::cPtr_baseline_5F_assembly_5F_TRIS (const GGS_location & in_mInstructionLocation,
-                                                                      const GGS_lstring & in_mOperand,
-                                                                      const GGS_u_33__32_ & in_mOpcode,
+cPtr_baseline_5F_assembly_5F_TRIS::cPtr_baseline_5F_assembly_5F_TRIS (const GGS_Location & in_mInstructionLocation,
+                                                                      const GGS_LocatedString & in_mOperand,
+                                                                      const GGS_U_33__32_ & in_mOpcode,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -7696,9 +7696,9 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_instruction_5F_literalOperation GGS_baseline_5F_assembly_5F_instruction_5F_literalOperation::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mInstruction,
-                  const GGS_u_33__32_ & in_mLiteralValue,
+                  const GGS_U_33__32_ & in_mLiteralValue,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation * object = nullptr ;
@@ -7712,9 +7712,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation::
-baseline_5F_assembly_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_assembly_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                           const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mInstruction,
-                                                                          const GGS_u_33__32_ & in_mLiteralValue,
+                                                                          const GGS_U_33__32_ & in_mLiteralValue,
                                                                           Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstruction = in_mInstruction ;
@@ -7741,9 +7741,9 @@ GGS_baseline_5F_literal_5F_instruction_5F_opcode GGS_baseline_5F_assembly_5F_ins
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_assembly_5F_instruction_5F_literalOperation::readProperty_mLiteralValue (void) const {
+GGS_U_33__32_ GGS_baseline_5F_assembly_5F_instruction_5F_literalOperation::readProperty_mLiteralValue (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation * p = (cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation) ;
@@ -7763,9 +7763,9 @@ mProperty_mLiteralValue () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation::cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation::cPtr_baseline_5F_assembly_5F_instruction_5F_literalOperation (const GGS_Location & in_mInstructionLocation,
                                                                                                                             const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mInstruction,
-                                                                                                                            const GGS_u_33__32_ & in_mLiteralValue,
+                                                                                                                            const GGS_U_33__32_ & in_mLiteralValue,
                                                                                                                             Compiler * inCompiler
                                                                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -7813,10 +7813,10 @@ GGS_baseline_5F_assembly_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_assembly_5F_incDecRegisterInCondition GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                      const GGS_bool & in_mIncrement,
-                      const GGS_bool & in_m_5F_W_5F_isDestination,
+                      const GGS_Bool & in_mIncrement,
+                      const GGS_Bool & in_m_5F_W_5F_isDestination,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition * object = nullptr ;
@@ -7830,10 +7830,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition::
-baseline_5F_assembly_5F_incDecRegisterInCondition_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_assembly_5F_incDecRegisterInCondition_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                         const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                        const GGS_bool & in_mIncrement,
-                                                                        const GGS_bool & in_m_5F_W_5F_isDestination,
+                                                                        const GGS_Bool & in_mIncrement,
+                                                                        const GGS_Bool & in_m_5F_W_5F_isDestination,
                                                                         Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mRegisterDescription = in_mRegisterDescription ;
@@ -7861,9 +7861,9 @@ GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_assembly_5F_i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::readProperty_mIncrement (void) const {
+GGS_Bool GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::readProperty_mIncrement (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition * p = (cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition) ;
@@ -7873,9 +7873,9 @@ GGS_bool GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::readProperty_mIn
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::readProperty_m_5F_W_5F_isDestination (void) const {
+GGS_Bool GGS_baseline_5F_assembly_5F_incDecRegisterInCondition::readProperty_m_5F_W_5F_isDestination (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition * p = (cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition) ;
@@ -7896,10 +7896,10 @@ mProperty_m_5F_W_5F_isDestination () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition::cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition::cPtr_baseline_5F_assembly_5F_incDecRegisterInCondition (const GGS_Location & in_mInstructionLocation,
                                                                                                                 const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                                                                const GGS_bool & in_mIncrement,
-                                                                                                                const GGS_bool & in_m_5F_W_5F_isDestination,
+                                                                                                                const GGS_Bool & in_mIncrement,
+                                                                                                                const GGS_Bool & in_m_5F_W_5F_isDestination,
                                                                                                                 Compiler * inCompiler
                                                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_assembly_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -7961,7 +7961,7 @@ GGS_baselineSymbolTableForOptimizations GGS_baselineSymbolTableForOptimizations:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baselineSymbolTableForOptimizations::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baselineSymbolTableForOptimizations::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -7973,36 +7973,36 @@ GGS_string GGS_baselineSymbolTableForOptimizations::getter_description (UNUSED_L
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baselineSymbolTableForOptimizations::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_baselineSymbolTableForOptimizations::getter_contains (const GGS_String & inKey
                                                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baselineSymbolTableForOptimizations::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_baselineSymbolTableForOptimizations::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baselineSymbolTableForOptimizations::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_baselineSymbolTableForOptimizations::getter_locationForKey (const GGS_String & inKey,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_baselineSymbolTableForOptimizations_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -8019,10 +8019,10 @@ GGS_location GGS_baselineSymbolTableForOptimizations::getter_locationForKey (con
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_baselineSymbolTableForOptimizations::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_baselineSymbolTableForOptimizations::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -8063,14 +8063,14 @@ void GGS_baselineSymbolTableForOptimizations::performInsert (const GGS_baselineS
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -8111,11 +8111,11 @@ GGS_baselineSymbolTableForOptimizations::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_baselineSymbolTableForOptimizations::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_baselineSymbolTableForOptimizations::getter_keySet (Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -8130,7 +8130,7 @@ void GGS_baselineSymbolTableForOptimizations::findNearestKey (const String & inK
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineSymbolTableForOptimizations_2D_element_3F_ GGS_baselineSymbolTableForOptimizations::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_baselineSymbolTableForOptimizations_2D_element_3F_ GGS_baselineSymbolTableForOptimizations::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_baselineSymbolTableForOptimizations_2D_element_3F_ result ;
@@ -8150,8 +8150,8 @@ GGS_baselineSymbolTableForOptimizations_2D_element_3F_ GGS_baselineSymbolTableFo
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations::setter_insertKey (GGS_lstring inLKey,
-                                                                GGS_u_33__32_ inArgument0,
+void GGS_baselineSymbolTableForOptimizations::setter_insertKey (GGS_LocatedString inLKey,
+                                                                GGS_U_33__32_ inArgument0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) {
   const GGS_baselineSymbolTableForOptimizations_2D_element element (inLKey, inArgument0) ;
@@ -8162,8 +8162,8 @@ void GGS_baselineSymbolTableForOptimizations::setter_insertKey (GGS_lstring inLK
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations::method_searchKey (GGS_lstring inLKey,
-                                                                GGS_u_33__32_ & outArgument0,
+void GGS_baselineSymbolTableForOptimizations::method_searchKey (GGS_LocatedString inLKey,
+                                                                GGS_U_33__32_ & outArgument0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_baselineSymbolTableForOptimizations_2D_element> info ;
@@ -8185,8 +8185,8 @@ void GGS_baselineSymbolTableForOptimizations::method_searchKey (GGS_lstring inLK
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations::setter_removeKey (GGS_lstring inLKey,
-                                                                GGS_u_33__32_ & outArgument0,
+void GGS_baselineSymbolTableForOptimizations::setter_removeKey (GGS_LocatedString inLKey,
+                                                                GGS_U_33__32_ & outArgument0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) {
   SharedGenericPtrWithValueSemantics <GGS_baselineSymbolTableForOptimizations_2D_element> info ;
@@ -8209,8 +8209,8 @@ void GGS_baselineSymbolTableForOptimizations::setter_removeKey (GGS_lstring inLK
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineSymbolTableForOptimizations::setter_setMDefinitionLineIndexForKey (GGS_u_33__32_ inValue,
-                                                                                    GGS_string inKey,
+void GGS_baselineSymbolTableForOptimizations::setter_setMDefinitionLineIndexForKey (GGS_U_33__32_ inValue,
+                                                                                    GGS_String inKey,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -8245,13 +8245,13 @@ GGS_baselineSymbolTableForOptimizations_2D_element DownEnumerator_baselineSymbol
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_baselineSymbolTableForOptimizations::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_baselineSymbolTableForOptimizations::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_baselineSymbolTableForOptimizations::current_mDefinitionLineIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_baselineSymbolTableForOptimizations::current_mDefinitionLineIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDefinitionLineIndex ;
 }
 
@@ -8272,13 +8272,13 @@ GGS_baselineSymbolTableForOptimizations_2D_element UpEnumerator_baselineSymbolTa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_baselineSymbolTableForOptimizations::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_baselineSymbolTableForOptimizations::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_baselineSymbolTableForOptimizations::current_mDefinitionLineIndex (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_baselineSymbolTableForOptimizations::current_mDefinitionLineIndex (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mDefinitionLineIndex ;
 }
 
@@ -8338,10 +8338,10 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 //   Extension func @baseline_intermediate_instruction.isLABEL
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isLABEL (Compiler */* inCompiler */
+GGS_Bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isLABEL (Compiler */* inCompiler */
                                                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
 //---
   return result ;
 }
@@ -8350,10 +8350,10 @@ GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isLABEL (Compiler 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_isLABEL (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_isLABEL (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_isLABEL (inCompiler COMMA_THERE) ;
   }
@@ -8364,10 +8364,10 @@ GGS_bool callExtensionGetter_isLABEL (const cPtr_baseline_5F_intermediate_5F_ins
 //   Extension func @baseline_intermediate_instruction.isNULL
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isNULL (Compiler */* inCompiler */
+GGS_Bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isNULL (Compiler */* inCompiler */
                                                                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
 //---
   return result ;
 }
@@ -8376,10 +8376,10 @@ GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isNULL (Compiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_isNULL (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_isNULL (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_isNULL (inCompiler COMMA_THERE) ;
   }
@@ -8390,10 +8390,10 @@ GGS_bool callExtensionGetter_isNULL (const cPtr_baseline_5F_intermediate_5F_inst
 //   Extension func @baseline_intermediate_instruction.isSkippingInstruction
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isSkippingInstruction (Compiler */* inCompiler */
+GGS_Bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isSkippingInstruction (Compiler */* inCompiler */
                                                                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (false) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (false) ;
 //---
   return result ;
 }
@@ -8402,10 +8402,10 @@ GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_isSkippingInstruct
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_isSkippingInstruction (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_isSkippingInstruction (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_isSkippingInstruction (inCompiler COMMA_THERE) ;
   }
@@ -8416,10 +8416,10 @@ GGS_bool callExtensionGetter_isSkippingInstruction (const cPtr_baseline_5F_inter
 //   Extension func @baseline_intermediate_instruction.nextInstructionIsReachable
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_nextInstructionIsReachable (Compiler */* inCompiler */
+GGS_Bool cPtr_baseline_5F_intermediate_5F_instruction::getter_nextInstructionIsReachable (Compiler */* inCompiler */
                                                                                           COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ; // Returned variable
-  result = GGS_bool (true) ;
+  GGS_Bool result ; // Returned variable
+  result = GGS_Bool (true) ;
 //---
   return result ;
 }
@@ -8428,10 +8428,10 @@ GGS_bool cPtr_baseline_5F_intermediate_5F_instruction::getter_nextInstructionIsR
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool callExtensionGetter_nextInstructionIsReachable (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
+GGS_Bool callExtensionGetter_nextInstructionIsReachable (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (nullptr != inObject) {
     result = inObject->getter_nextInstructionIsReachable (inCompiler COMMA_THERE) ;
   }
@@ -8442,7 +8442,7 @@ GGS_bool callExtensionGetter_nextInstructionIsReachable (const cPtr_baseline_5F_
 //   Extension proc @baseline_intermediate_instruction.enterReferencedLabel
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_baseline_5F_intermediate_5F_instruction::method_enterReferencedLabel (GGS_stringset & /* ioArgument__5F_ioReferencedLabelSet */,
+void cPtr_baseline_5F_intermediate_5F_instruction::method_enterReferencedLabel (GGS_StringSet & /* ioArgument__5F_ioReferencedLabelSet */,
                                                                                 Compiler * /* inCompiler */
                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -8450,7 +8450,7 @@ void cPtr_baseline_5F_intermediate_5F_instruction::method_enterReferencedLabel (
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_enterReferencedLabel (cPtr_baseline_5F_intermediate_5F_instruction * inObject,
-                                               GGS_stringset & io__5F_ioReferencedLabelSet,
+                                               GGS_StringSet & io__5F_ioReferencedLabelSet,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -8464,7 +8464,7 @@ void callExtensionMethod_enterReferencedLabel (cPtr_baseline_5F_intermediate_5F_
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_instruction::method_defineLabel (GGS_baselineSymbolTableForOptimizations & /* ioArgument__5F_ioRoutineSymbolTable */,
-                                                                       const GGS_u_33__32_ /* constinArgument__5F_inLineIndex */,
+                                                                       const GGS_U_33__32_ /* constinArgument__5F_inLineIndex */,
                                                                        Compiler * /* inCompiler */
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -8473,7 +8473,7 @@ void cPtr_baseline_5F_intermediate_5F_instruction::method_defineLabel (GGS_basel
 
 void callExtensionMethod_defineLabel (cPtr_baseline_5F_intermediate_5F_instruction * inObject,
                                       GGS_baselineSymbolTableForOptimizations & io__5F_ioRoutineSymbolTable,
-                                      const GGS_u_33__32_ constin__5F_inLineIndex,
+                                      const GGS_U_33__32_ constin__5F_inLineIndex,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -8539,7 +8539,7 @@ void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::plusPlusAssignOperatio
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -8551,15 +8551,15 @@ GGS_string GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_descripti
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -8613,7 +8613,7 @@ void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::setter_removeAll (Comp
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::setter_insert (const GGS_baseline_5F_intermediate_5F_instruction inValue,
-                                                                         const GGS_u_33__32_ inInsertionIndex,
+                                                                         const GGS_U_33__32_ inInsertionIndex,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -8634,7 +8634,7 @@ void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::setter_insert (const G
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::setter_remove (GGS_baseline_5F_intermediate_5F_instruction & outValue,
-                                                                         const GGS_u_33__32_ inRemoveIndex,
+                                                                         const GGS_U_33__32_ inRemoveIndex,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -8690,7 +8690,7 @@ void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::setter_removeLast (GGS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                                Compiler * inCompiler
                                                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ result ;
@@ -8719,7 +8719,7 @@ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermed
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                               Compiler * inCompiler
                                                                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ result ;
@@ -8748,8 +8748,8 @@ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermed
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                         const GGS_U_33__32_ & inLength,
                                                                                                                          Compiler * inCompiler
                                                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ result ;
@@ -8817,7 +8817,7 @@ GGS_baseline_5F_intermediate_5F_instruction GGS__5B_baseline_5F_intermediate_5F_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_intermediate_5F_instruction GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_baseline_5F_intermediate_5F_instruction GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                                      Compiler * inCompiler
                                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS_baseline_5F_intermediate_5F_instruction result ;
@@ -8839,7 +8839,7 @@ GGS_baseline_5F_intermediate_5F_instruction GGS__5B_baseline_5F_intermediate_5F_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_baseline_5F_intermediate_5F_instruction_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                                const GGS_baseline_5F_intermediate_5F_instruction inValue,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) {
@@ -8917,7 +8917,7 @@ AC_GALGAS_reference_class () {
 
 
 void cPtr_baseline_5F_instruction::
-baseline_5F_instruction_init_21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_instruction_init_21_ (const GGS_Location & in_mInstructionLocation,
                                   Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -8930,9 +8930,9 @@ AC_GALGAS_reference_class (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_instruction::readProperty_mInstructionLocation (void) const {
+GGS_Location GGS_baseline_5F_instruction::readProperty_mInstructionLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_baseline_5F_instruction * p = (cPtr_baseline_5F_instruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction) ;
@@ -8951,7 +8951,7 @@ mProperty_mInstructionLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction::cPtr_baseline_5F_instruction (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_instruction::cPtr_baseline_5F_instruction (const GGS_Location & in_mInstructionLocation,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) :
 AbstractStrongPtrClass (inCompiler COMMA_THERE),
@@ -8965,17 +8965,17 @@ mProperty_mInstructionLocation () {
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_build_5F_baseline_5F_intermediate_5F_instructionList (cPtr_baseline_5F_instruction * inObject,
-                                                                               const GGS_u_33__32_ constin__5F_inCurrentPage,
+                                                                               const GGS_U_33__32_ constin__5F_inCurrentPage,
                                                                                const GGS_baselineRoutineMap constin__5F_inRoutineMap,
                                                                                const GGS_registerTable constin_inRegisterTable,
                                                                                const GGS_constantMap constin__5F_inConstantMap,
-                                                                               GGS_u_33__32_ & io__5F_ioLocalLabelIndex,
+                                                                               GGS_U_33__32_ & io__5F_ioLocalLabelIndex,
                                                                                GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                                                               GGS_string & io_ioListFileContents,
-                                                                               GGS_bool & io_ioContinuesInSequence,
+                                                                               GGS_String & io_ioListFileContents,
+                                                                               GGS_Bool & io_ioContinuesInSequence,
                                                                                const GGS_routineKind constin__5F_inRoutineKind,
-                                                                               const GGS_bool constin_inLastInstructionShouldReturn,
-                                                                               GGS_stringset & io_ioUsedRegisters,
+                                                                               const GGS_Bool constin_inLastInstructionShouldReturn,
+                                                                               GGS_StringSet & io_ioUsedRegisters,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -9015,8 +9015,8 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_CALL GGS_baseline_5F_instruction_5F_CALL::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_CALL * object = nullptr ;
@@ -9030,8 +9030,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_CALL::
-baseline_5F_instruction_5F_CALL_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mTargetLabel,
+baseline_5F_instruction_5F_CALL_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedString & in_mTargetLabel,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -9045,9 +9045,9 @@ GGS_baseline_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_instruction_5F_CALL::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_instruction_5F_CALL::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_instruction_5F_CALL * p = (cPtr_baseline_5F_instruction_5F_CALL *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_CALL) ;
@@ -9066,8 +9066,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_CALL::cPtr_baseline_5F_instruction_5F_CALL (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mTargetLabel,
+cPtr_baseline_5F_instruction_5F_CALL::cPtr_baseline_5F_instruction_5F_CALL (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mTargetLabel,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9113,8 +9113,8 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_JSR GGS_baseline_5F_instruction_5F_JSR::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_JSR * object = nullptr ;
@@ -9128,8 +9128,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_JSR::
-baseline_5F_instruction_5F_JSR_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                             const GGS_lstring & in_mTargetLabel,
+baseline_5F_instruction_5F_JSR_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                             const GGS_LocatedString & in_mTargetLabel,
                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -9143,9 +9143,9 @@ GGS_baseline_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_instruction_5F_JSR::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_instruction_5F_JSR::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_instruction_5F_JSR * p = (cPtr_baseline_5F_instruction_5F_JSR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_JSR) ;
@@ -9164,8 +9164,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_JSR::cPtr_baseline_5F_instruction_5F_JSR (const GGS_location & in_mInstructionLocation,
-                                                                          const GGS_lstring & in_mTargetLabel,
+cPtr_baseline_5F_instruction_5F_JSR::cPtr_baseline_5F_instruction_5F_JSR (const GGS_Location & in_mInstructionLocation,
+                                                                          const GGS_LocatedString & in_mTargetLabel,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9211,8 +9211,8 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_GOTO GGS_baseline_5F_instruction_5F_GOTO::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_GOTO * object = nullptr ;
@@ -9226,8 +9226,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_GOTO::
-baseline_5F_instruction_5F_GOTO_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mTargetLabel,
+baseline_5F_instruction_5F_GOTO_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedString & in_mTargetLabel,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -9241,9 +9241,9 @@ GGS_baseline_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_instruction_5F_GOTO::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_instruction_5F_GOTO::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_instruction_5F_GOTO * p = (cPtr_baseline_5F_instruction_5F_GOTO *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_GOTO) ;
@@ -9262,8 +9262,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_GOTO::cPtr_baseline_5F_instruction_5F_GOTO (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mTargetLabel,
+cPtr_baseline_5F_instruction_5F_GOTO::cPtr_baseline_5F_instruction_5F_GOTO (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mTargetLabel,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9309,8 +9309,8 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_JUMP GGS_baseline_5F_instruction_5F_JUMP::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mTargetLabel,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mTargetLabel,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_JUMP * object = nullptr ;
@@ -9324,8 +9324,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_JUMP::
-baseline_5F_instruction_5F_JUMP_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mTargetLabel,
+baseline_5F_instruction_5F_JUMP_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedString & in_mTargetLabel,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -9339,9 +9339,9 @@ GGS_baseline_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_instruction_5F_JUMP::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_instruction_5F_JUMP::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_instruction_5F_JUMP * p = (cPtr_baseline_5F_instruction_5F_JUMP *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_JUMP) ;
@@ -9360,8 +9360,8 @@ mProperty_mTargetLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_JUMP::cPtr_baseline_5F_instruction_5F_JUMP (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mTargetLabel,
+cPtr_baseline_5F_instruction_5F_JUMP::cPtr_baseline_5F_instruction_5F_JUMP (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mTargetLabel,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9407,7 +9407,7 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_WO_5F_OPERAND GGS_baseline_5F_instruction_5F_WO_5F_OPERAND::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -9422,7 +9422,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_WO_5F_OPERAND::
-baseline_5F_instruction_5F_WO_5F_OPERAND_init_21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_instruction_5F_WO_5F_OPERAND_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                        const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
                                                        Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -9458,7 +9458,7 @@ mProperty_mInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_WO_5F_OPERAND::cPtr_baseline_5F_instruction_5F_WO_5F_OPERAND (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_instruction_5F_WO_5F_OPERAND::cPtr_baseline_5F_instruction_5F_WO_5F_OPERAND (const GGS_Location & in_mInstructionLocation,
                                                                                               const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) :
@@ -9505,8 +9505,8 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_TRIS GGS_baseline_5F_instruction_5F_TRIS::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lstring & in_mOperand,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedString & in_mOperand,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_TRIS * object = nullptr ;
@@ -9520,8 +9520,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_TRIS::
-baseline_5F_instruction_5F_TRIS_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lstring & in_mOperand,
+baseline_5F_instruction_5F_TRIS_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedString & in_mOperand,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOperand = in_mOperand ;
@@ -9535,9 +9535,9 @@ GGS_baseline_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_instruction_5F_TRIS::readProperty_mOperand (void) const {
+GGS_LocatedString GGS_baseline_5F_instruction_5F_TRIS::readProperty_mOperand (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_instruction_5F_TRIS * p = (cPtr_baseline_5F_instruction_5F_TRIS *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_TRIS) ;
@@ -9556,8 +9556,8 @@ mProperty_mOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_TRIS::cPtr_baseline_5F_instruction_5F_TRIS (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mOperand,
+cPtr_baseline_5F_instruction_5F_TRIS::cPtr_baseline_5F_instruction_5F_TRIS (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mOperand,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9603,7 +9603,7 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_literalOperation GGS_baseline_5F_instruction_5F_literalOperation::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                   const GGS_immediatExpression & in_mImmediatExpression,
                   Compiler * inCompiler
@@ -9619,7 +9619,7 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_literalOperation::
-baseline_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                               const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                                                               const GGS_immediatExpression & in_mImmediatExpression,
                                                               Compiler * /* inCompiler */) {
@@ -9670,7 +9670,7 @@ mProperty_mImmediatExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_literalOperation::cPtr_baseline_5F_instruction_5F_literalOperation (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_instruction_5F_literalOperation::cPtr_baseline_5F_instruction_5F_literalOperation (const GGS_Location & in_mInstructionLocation,
                                                                                                     const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                                                                                                     const GGS_immediatExpression & in_mImmediatExpression,
                                                                                                     Compiler * inCompiler
@@ -9720,8 +9720,8 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_MNOP GGS_baseline_5F_instruction_5F_MNOP::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_MNOP * object = nullptr ;
@@ -9735,8 +9735,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_MNOP::
-baseline_5F_instruction_5F_MNOP_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+baseline_5F_instruction_5F_MNOP_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOccurrenceFactor = in_mOccurrenceFactor ;
@@ -9750,9 +9750,9 @@ GGS_baseline_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_baseline_5F_instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
+GGS_LocatedU_33__32_ GGS_baseline_5F_instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_baseline_5F_instruction_5F_MNOP * p = (cPtr_baseline_5F_instruction_5F_MNOP *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_MNOP) ;
@@ -9771,8 +9771,8 @@ mProperty_mOccurrenceFactor () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_MNOP::cPtr_baseline_5F_instruction_5F_MNOP (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lu_33__32_ & in_mOccurrenceFactor,
+cPtr_baseline_5F_instruction_5F_MNOP::cPtr_baseline_5F_instruction_5F_MNOP (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9846,7 +9846,7 @@ void GGS__5B_baseline_5F_instruction_5D_::plusPlusAssignOperation (const GGS_bas
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_baseline_5F_instruction_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_baseline_5F_instruction_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -9858,15 +9858,15 @@ GGS_string GGS__5B_baseline_5F_instruction_5D_::getter_description (UNUSED_LOCAT
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_baseline_5F_instruction_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_baseline_5F_instruction_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -9920,7 +9920,7 @@ void GGS__5B_baseline_5F_instruction_5D_::setter_removeAll (Compiler * /* inComp
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_instruction_5D_::setter_insert (const GGS_baseline_5F_instruction inValue,
-                                                         const GGS_u_33__32_ inInsertionIndex,
+                                                         const GGS_U_33__32_ inInsertionIndex,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -9941,7 +9941,7 @@ void GGS__5B_baseline_5F_instruction_5D_::setter_insert (const GGS_baseline_5F_i
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_instruction_5D_::setter_remove (GGS_baseline_5F_instruction & outValue,
-                                                         const GGS_u_33__32_ inRemoveIndex,
+                                                         const GGS_U_33__32_ inRemoveIndex,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -9997,7 +9997,7 @@ void GGS__5B_baseline_5F_instruction_5D_::setter_removeLast (GGS_baseline_5F_ins
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_instruction_5D_ result ;
@@ -10026,7 +10026,7 @@ GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_instruction_5D_ result ;
@@ -10055,8 +10055,8 @@ GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                         const GGS_u_33__32_ & inLength,
+GGS__5B_baseline_5F_instruction_5D_ GGS__5B_baseline_5F_instruction_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                         const GGS_U_33__32_ & inLength,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_instruction_5D_ result ;
@@ -10124,7 +10124,7 @@ GGS_baseline_5F_instruction GGS__5B_baseline_5F_instruction_5D_::getter_last (Co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_instruction GGS__5B_baseline_5F_instruction_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_baseline_5F_instruction GGS__5B_baseline_5F_instruction_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                      Compiler * inCompiler
                                                                                      COMMA_LOCATION_ARGS) const {
   GGS_baseline_5F_instruction result ;
@@ -10146,7 +10146,7 @@ GGS_baseline_5F_instruction GGS__5B_baseline_5F_instruction_5D_::readSubscript__
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_baseline_5F_instruction_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_baseline_5F_instruction_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                const GGS_baseline_5F_instruction inValue,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) {
@@ -10225,9 +10225,9 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_FOREVER GGS_baseline_5F_instruction_5F_FOREVER::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                  const GGS_location & in_mEndOfInstructionList,
+                  const GGS_Location & in_mEndOfInstructionList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_FOREVER * object = nullptr ;
@@ -10241,9 +10241,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_FOREVER::
-baseline_5F_instruction_5F_FOREVER_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_instruction_5F_FOREVER_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                      const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                                                     const GGS_location & in_mEndOfInstructionList,
+                                                     const GGS_Location & in_mEndOfInstructionList,
                                                      Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstructionList = in_mInstructionList ;
@@ -10270,9 +10270,9 @@ GGS__5B_baseline_5F_instruction_5D_ GGS_baseline_5F_instruction_5F_FOREVER::read
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_instruction_5F_FOREVER::readProperty_mEndOfInstructionList (void) const {
+GGS_Location GGS_baseline_5F_instruction_5F_FOREVER::readProperty_mEndOfInstructionList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_baseline_5F_instruction_5F_FOREVER * p = (cPtr_baseline_5F_instruction_5F_FOREVER *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_FOREVER) ;
@@ -10292,9 +10292,9 @@ mProperty_mEndOfInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_FOREVER::cPtr_baseline_5F_instruction_5F_FOREVER (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_instruction_5F_FOREVER::cPtr_baseline_5F_instruction_5F_FOREVER (const GGS_Location & in_mInstructionLocation,
                                                                                   const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                                                                                  const GGS_location & in_mEndOfInstructionList,
+                                                                                  const GGS_Location & in_mEndOfInstructionList,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -10342,12 +10342,12 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT::
-init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                              const GGS_lstring & in_mConstantName,
+init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                              const GGS_LocatedString & in_mConstantName,
                               const GGS_immediatExpression & in_mLowerBoundExpression,
                               const GGS_immediatExpression & in_mUpperBoundExpression,
                               const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                              const GGS_location & in_mEndOfInstruction,
+                              const GGS_Location & in_mEndOfInstruction,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT * object = nullptr ;
@@ -10361,12 +10361,12 @@ init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT::
-baseline_5F_instruction_5F_STATIC_5F_REPEAT_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                          const GGS_lstring & in_mConstantName,
+baseline_5F_instruction_5F_STATIC_5F_REPEAT_init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                                          const GGS_LocatedString & in_mConstantName,
                                                                           const GGS_immediatExpression & in_mLowerBoundExpression,
                                                                           const GGS_immediatExpression & in_mUpperBoundExpression,
                                                                           const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                                                                          const GGS_location & in_mEndOfInstruction,
+                                                                          const GGS_Location & in_mEndOfInstruction,
                                                                           Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mConstantName = in_mConstantName ;
@@ -10384,9 +10384,9 @@ GGS_baseline_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mConstantName (void) const {
+GGS_LocatedString GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mConstantName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT * p = (cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT) ;
@@ -10432,9 +10432,9 @@ GGS__5B_baseline_5F_instruction_5D_ GGS_baseline_5F_instruction_5F_STATIC_5F_REP
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mEndOfInstruction (void) const {
+GGS_Location GGS_baseline_5F_instruction_5F_STATIC_5F_REPEAT::readProperty_mEndOfInstruction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT * p = (cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT) ;
@@ -10457,12 +10457,12 @@ mProperty_mEndOfInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT::cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT (const GGS_location & in_mInstructionLocation,
-                                                                                                    const GGS_lstring & in_mConstantName,
+cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT::cPtr_baseline_5F_instruction_5F_STATIC_5F_REPEAT (const GGS_Location & in_mInstructionLocation,
+                                                                                                    const GGS_LocatedString & in_mConstantName,
                                                                                                     const GGS_immediatExpression & in_mLowerBoundExpression,
                                                                                                     const GGS_immediatExpression & in_mUpperBoundExpression,
                                                                                                     const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                                                                                                    const GGS_location & in_mEndOfInstruction,
+                                                                                                    const GGS_Location & in_mEndOfInstruction,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -10515,7 +10515,7 @@ GGS_baseline_5F_instruction () {
 
 
 void cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON::
-baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                              const GGS_baseline_5F_instruction & in_mInstruction,
                                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -10551,7 +10551,7 @@ mProperty_mInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON::cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON::cPtr_baseline_5F_instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_Location & in_mInstructionLocation,
                                                                                                           const GGS_baseline_5F_instruction & in_mInstruction,
                                                                                                           Compiler * inCompiler
                                                                                                           COMMA_LOCATION_ARGS) :
@@ -10846,11 +10846,11 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_structured_5F_if GGS_baseline_5F_instruction_5F_structured_5F_if::
-init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                           const GGS_baseline_5F_conditionExpression & in_mIfCondition,
                           const GGS__5B_baseline_5F_instruction_5D_ & in_mThenInstructionList,
                           const GGS__5B_baseline_5F_instruction_5D_ & in_mElseInstructionList,
-                          const GGS_location & in_mEndOfElsePartLocation,
+                          const GGS_Location & in_mEndOfElsePartLocation,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_instruction_5F_structured_5F_if * object = nullptr ;
@@ -10864,11 +10864,11 @@ init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_structured_5F_if::
-baseline_5F_instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                       const GGS_baseline_5F_conditionExpression & in_mIfCondition,
                                                                       const GGS__5B_baseline_5F_instruction_5D_ & in_mThenInstructionList,
                                                                       const GGS__5B_baseline_5F_instruction_5D_ & in_mElseInstructionList,
-                                                                      const GGS_location & in_mEndOfElsePartLocation,
+                                                                      const GGS_Location & in_mEndOfElsePartLocation,
                                                                       Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mIfCondition = in_mIfCondition ;
@@ -10921,9 +10921,9 @@ GGS__5B_baseline_5F_instruction_5D_ GGS_baseline_5F_instruction_5F_structured_5F
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_instruction_5F_structured_5F_if::readProperty_mEndOfElsePartLocation (void) const {
+GGS_Location GGS_baseline_5F_instruction_5F_structured_5F_if::readProperty_mEndOfElsePartLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_baseline_5F_instruction_5F_structured_5F_if * p = (cPtr_baseline_5F_instruction_5F_structured_5F_if *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_structured_5F_if) ;
@@ -10945,11 +10945,11 @@ mProperty_mEndOfElsePartLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_structured_5F_if::cPtr_baseline_5F_instruction_5F_structured_5F_if (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_instruction_5F_structured_5F_if::cPtr_baseline_5F_instruction_5F_structured_5F_if (const GGS_Location & in_mInstructionLocation,
                                                                                                     const GGS_baseline_5F_conditionExpression & in_mIfCondition,
                                                                                                     const GGS__5B_baseline_5F_instruction_5D_ & in_mThenInstructionList,
                                                                                                     const GGS__5B_baseline_5F_instruction_5D_ & in_mElseInstructionList,
-                                                                                                    const GGS_location & in_mEndOfElsePartLocation,
+                                                                                                    const GGS_Location & in_mEndOfElsePartLocation,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_instruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -11001,7 +11001,7 @@ GGS_baseline_5F_part & GGS_baseline_5F_part::operator = (const GGS_baseline_5F_p
 
 GGS_baseline_5F_part GGS_baseline_5F_part::init_21__21__21_ (const GGS_baseline_5F_conditionExpression & in_mCondition,
                                                              const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                                                             const GGS_location & in_mEndOfPartLocation,
+                                                             const GGS_Location & in_mEndOfPartLocation,
                                                              Compiler * inCompiler
                                                              COMMA_UNUSED_LOCATION_ARGS) {
   GGS_baseline_5F_part result ;
@@ -11021,7 +11021,7 @@ void GGS_baseline_5F_part::setInitializedProperties (Compiler * /* inCompiler */
 
 GGS_baseline_5F_part::GGS_baseline_5F_part (const GGS_baseline_5F_conditionExpression & inOperand0,
                                             const GGS__5B_baseline_5F_instruction_5D_ & inOperand1,
-                                            const GGS_location & inOperand2) :
+                                            const GGS_Location & inOperand2) :
 mProperty_mCondition (inOperand0),
 mProperty_mInstructionList (inOperand1),
 mProperty_mEndOfPartLocation (inOperand2) {
@@ -11043,14 +11043,14 @@ void GGS_baseline_5F_part::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_part::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_part::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@baseline_part" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11110,7 +11110,7 @@ void GGS__5B_baseline_5F_part_5D_::plusPlusAssignOperation (const GGS_baseline_5
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_baseline_5F_part_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_baseline_5F_part_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -11122,15 +11122,15 @@ GGS_string GGS__5B_baseline_5F_part_5D_::getter_description (UNUSED_LOCATION_ARG
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_baseline_5F_part_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_baseline_5F_part_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -11184,7 +11184,7 @@ void GGS__5B_baseline_5F_part_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_part_5D_::setter_insert (const GGS_baseline_5F_part inValue,
-                                                  const GGS_u_33__32_ inInsertionIndex,
+                                                  const GGS_U_33__32_ inInsertionIndex,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -11205,7 +11205,7 @@ void GGS__5B_baseline_5F_part_5D_::setter_insert (const GGS_baseline_5F_part inV
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_part_5D_::setter_remove (GGS_baseline_5F_part & outValue,
-                                                  const GGS_u_33__32_ inRemoveIndex,
+                                                  const GGS_U_33__32_ inRemoveIndex,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -11261,7 +11261,7 @@ void GGS__5B_baseline_5F_part_5D_::setter_removeLast (GGS_baseline_5F_part & out
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_part_5D_ result ;
@@ -11290,7 +11290,7 @@ GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_removingFirst 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_part_5D_ result ;
@@ -11319,8 +11319,8 @@ GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_removingLast (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                           const GGS_u_33__32_ & inLength,
+GGS__5B_baseline_5F_part_5D_ GGS__5B_baseline_5F_part_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                           const GGS_U_33__32_ & inLength,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_part_5D_ result ;
@@ -11388,7 +11388,7 @@ GGS_baseline_5F_part GGS__5B_baseline_5F_part_5D_::getter_last (Compiler * inCom
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_part GGS__5B_baseline_5F_part_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_baseline_5F_part GGS__5B_baseline_5F_part_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) const {
   GGS_baseline_5F_part result ;
@@ -11410,7 +11410,7 @@ GGS_baseline_5F_part GGS__5B_baseline_5F_part_5D_::readSubscript__3F_ (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_baseline_5F_part_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_baseline_5F_part_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                         const GGS_baseline_5F_part inValue,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
@@ -11489,9 +11489,9 @@ GGS_baseline_5F_instruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_instruction_5F_do_5F_while GGS_baseline_5F_instruction_5F_do_5F_while::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS__5B_baseline_5F_instruction_5D_ & in_mRepeatedInstructionList,
-                      const GGS_location & in_mEndOfRepeatedInstructionList,
+                      const GGS_Location & in_mEndOfRepeatedInstructionList,
                       const GGS__5B_baseline_5F_part_5D_ & in_mWhilePartList,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
@@ -11506,9 +11506,9 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_instruction_5F_do_5F_while::
-baseline_5F_instruction_5F_do_5F_while_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_instruction_5F_do_5F_while_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                              const GGS__5B_baseline_5F_instruction_5D_ & in_mRepeatedInstructionList,
-                                                             const GGS_location & in_mEndOfRepeatedInstructionList,
+                                                             const GGS_Location & in_mEndOfRepeatedInstructionList,
                                                              const GGS__5B_baseline_5F_part_5D_ & in_mWhilePartList,
                                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -11537,9 +11537,9 @@ GGS__5B_baseline_5F_instruction_5D_ GGS_baseline_5F_instruction_5F_do_5F_while::
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_instruction_5F_do_5F_while::readProperty_mEndOfRepeatedInstructionList (void) const {
+GGS_Location GGS_baseline_5F_instruction_5F_do_5F_while::readProperty_mEndOfRepeatedInstructionList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_baseline_5F_instruction_5F_do_5F_while * p = (cPtr_baseline_5F_instruction_5F_do_5F_while *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_instruction_5F_do_5F_while) ;
@@ -11572,9 +11572,9 @@ mProperty_mWhilePartList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_instruction_5F_do_5F_while::cPtr_baseline_5F_instruction_5F_do_5F_while (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_instruction_5F_do_5F_while::cPtr_baseline_5F_instruction_5F_do_5F_while (const GGS_Location & in_mInstructionLocation,
                                                                                           const GGS__5B_baseline_5F_instruction_5D_ & in_mRepeatedInstructionList,
-                                                                                          const GGS_location & in_mEndOfRepeatedInstructionList,
+                                                                                          const GGS_Location & in_mEndOfRepeatedInstructionList,
                                                                                           const GGS__5B_baseline_5F_part_5D_ & in_mWhilePartList,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) :
@@ -11629,11 +11629,11 @@ GGS_baseline_5F_routineDefinition & GGS_baseline_5F_routineDefinition::operator 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_baseline_5F_routineDefinition GGS_baseline_5F_routineDefinition::init_21__21__21__21__21_ (const GGS_lstring & in_mRoutineName,
-                                                                                               const GGS_lu_33__32_ & in_mPage,
-                                                                                               const GGS_bool & in_mIsNoReturn,
+GGS_baseline_5F_routineDefinition GGS_baseline_5F_routineDefinition::init_21__21__21__21__21_ (const GGS_LocatedString & in_mRoutineName,
+                                                                                               const GGS_LocatedU_33__32_ & in_mPage,
+                                                                                               const GGS_Bool & in_mIsNoReturn,
                                                                                                const GGS__5B_baseline_5F_instruction_5D_ & in_mInstructionList,
-                                                                                               const GGS_location & in_mEndOfRoutineLocation,
+                                                                                               const GGS_Location & in_mEndOfRoutineLocation,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
   GGS_baseline_5F_routineDefinition result ;
@@ -11653,11 +11653,11 @@ void GGS_baseline_5F_routineDefinition::setInitializedProperties (Compiler * /* 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_routineDefinition::GGS_baseline_5F_routineDefinition (const GGS_lstring & inOperand0,
-                                                                      const GGS_lu_33__32_ & inOperand1,
-                                                                      const GGS_bool & inOperand2,
+GGS_baseline_5F_routineDefinition::GGS_baseline_5F_routineDefinition (const GGS_LocatedString & inOperand0,
+                                                                      const GGS_LocatedU_33__32_ & inOperand1,
+                                                                      const GGS_Bool & inOperand2,
                                                                       const GGS__5B_baseline_5F_instruction_5D_ & inOperand3,
-                                                                      const GGS_location & inOperand4) :
+                                                                      const GGS_Location & inOperand4) :
 mProperty_mRoutineName (inOperand0),
 mProperty_mPage (inOperand1),
 mProperty_mIsNoReturn (inOperand2),
@@ -11683,14 +11683,14 @@ void GGS_baseline_5F_routineDefinition::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_routineDefinition::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_routineDefinition::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@baseline_routineDefinition" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11750,7 +11750,7 @@ void GGS__5B_baseline_5F_routineDefinition_5D_::plusPlusAssignOperation (const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_baseline_5F_routineDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_baseline_5F_routineDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -11762,15 +11762,15 @@ GGS_string GGS__5B_baseline_5F_routineDefinition_5D_::getter_description (UNUSED
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -11824,7 +11824,7 @@ void GGS__5B_baseline_5F_routineDefinition_5D_::setter_removeAll (Compiler * /* 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_routineDefinition_5D_::setter_insert (const GGS_baseline_5F_routineDefinition inValue,
-                                                               const GGS_u_33__32_ inInsertionIndex,
+                                                               const GGS_U_33__32_ inInsertionIndex,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -11845,7 +11845,7 @@ void GGS__5B_baseline_5F_routineDefinition_5D_::setter_insert (const GGS_baselin
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_routineDefinition_5D_::setter_remove (GGS_baseline_5F_routineDefinition & outValue,
-                                                               const GGS_u_33__32_ inRemoveIndex,
+                                                               const GGS_U_33__32_ inRemoveIndex,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -11901,7 +11901,7 @@ void GGS__5B_baseline_5F_routineDefinition_5D_::setter_removeLast (GGS_baseline_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_routineDefinition_5D_ result ;
@@ -11930,7 +11930,7 @@ GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                           Compiler * inCompiler
                                                                                                           COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_routineDefinition_5D_ result ;
@@ -11959,8 +11959,8 @@ GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                     const GGS_u_33__32_ & inLength,
+GGS__5B_baseline_5F_routineDefinition_5D_ GGS__5B_baseline_5F_routineDefinition_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                     const GGS_U_33__32_ & inLength,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_routineDefinition_5D_ result ;
@@ -12028,7 +12028,7 @@ GGS_baseline_5F_routineDefinition GGS__5B_baseline_5F_routineDefinition_5D_::get
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_routineDefinition GGS__5B_baseline_5F_routineDefinition_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_baseline_5F_routineDefinition GGS__5B_baseline_5F_routineDefinition_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS_baseline_5F_routineDefinition result ;
@@ -12050,7 +12050,7 @@ GGS_baseline_5F_routineDefinition GGS__5B_baseline_5F_routineDefinition_5D_::rea
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_baseline_5F_routineDefinition_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_baseline_5F_routineDefinition_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                      const GGS_baseline_5F_routineDefinition inValue,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) {
@@ -12145,15 +12145,15 @@ GGS_baseline_5F_model & GGS_baseline_5F_model::operator = (const GGS_baseline_5F
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_baseline_5F_model GGS_baseline_5F_model::init_21__21__21__21__21__21__21__21__21_ (const GGS_lstring & in_mProgramName,
-                                                                                       const GGS_lstring & in_mDeviceName,
+GGS_baseline_5F_model GGS_baseline_5F_model::init_21__21__21__21__21__21__21__21__21_ (const GGS_LocatedString & in_mProgramName,
+                                                                                       const GGS_LocatedString & in_mDeviceName,
                                                                                        const GGS__5B_configDefinition_5D_ & in_mConfigDefinitionList,
                                                                                        const GGS__5B_ramDefinition_5D_ & in_mRamDefinitionList,
-                                                                                       const GGS__5B_lstring_5D_ & in_mUnusedRegisterList,
+                                                                                       const GGS__5B_LocatedString_5D_ & in_mUnusedRegisterList,
                                                                                        const GGS__5B_constantDefinition_5D_ & in_mConstantDefinitionList,
                                                                                        const GGS__5B_baseline_5F_routineDefinition_5D_ & in_mRoutineDefinitionList,
-                                                                                       const GGS__5B_lstring_5D_ & in_mUnusedRoutineList,
-                                                                                       const GGS_location & in_mEndOfProgram,
+                                                                                       const GGS__5B_LocatedString_5D_ & in_mUnusedRoutineList,
+                                                                                       const GGS_Location & in_mEndOfProgram,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   GGS_baseline_5F_model result ;
@@ -12177,15 +12177,15 @@ void GGS_baseline_5F_model::setInitializedProperties (Compiler * /* inCompiler *
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_model::GGS_baseline_5F_model (const GGS_lstring & inOperand0,
-                                              const GGS_lstring & inOperand1,
+GGS_baseline_5F_model::GGS_baseline_5F_model (const GGS_LocatedString & inOperand0,
+                                              const GGS_LocatedString & inOperand1,
                                               const GGS__5B_configDefinition_5D_ & inOperand2,
                                               const GGS__5B_ramDefinition_5D_ & inOperand3,
-                                              const GGS__5B_lstring_5D_ & inOperand4,
+                                              const GGS__5B_LocatedString_5D_ & inOperand4,
                                               const GGS__5B_constantDefinition_5D_ & inOperand5,
                                               const GGS__5B_baseline_5F_routineDefinition_5D_ & inOperand6,
-                                              const GGS__5B_lstring_5D_ & inOperand7,
-                                              const GGS_location & inOperand8) :
+                                              const GGS__5B_LocatedString_5D_ & inOperand7,
+                                              const GGS_Location & inOperand8) :
 mProperty_mProgramName (inOperand0),
 mProperty_mDeviceName (inOperand1),
 mProperty_mConfigDefinitionList (inOperand2),
@@ -12219,14 +12219,14 @@ void GGS_baseline_5F_model::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_model::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_model::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@baseline_model" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12270,7 +12270,7 @@ GGS_baselineRoutineMap GGS_baselineRoutineMap::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baselineRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baselineRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -12282,36 +12282,36 @@ GGS_string GGS_baselineRoutineMap::getter_description (UNUSED_LOCATION_ARGS) con
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baselineRoutineMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_baselineRoutineMap::getter_contains (const GGS_String & inKey
                                                   COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baselineRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_baselineRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baselineRoutineMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_baselineRoutineMap::getter_locationForKey (const GGS_String & inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_baselineRoutineMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -12328,10 +12328,10 @@ GGS_location GGS_baselineRoutineMap::getter_locationForKey (const GGS_string & i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_baselineRoutineMap::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_baselineRoutineMap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -12372,14 +12372,14 @@ void GGS_baselineRoutineMap::performInsert (const GGS_baselineRoutineMap_2D_elem
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -12420,11 +12420,11 @@ GGS_baselineRoutineMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_baselineRoutineMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_baselineRoutineMap::getter_keySet (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -12439,7 +12439,7 @@ void GGS_baselineRoutineMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baselineRoutineMap_2D_element_3F_ GGS_baselineRoutineMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_baselineRoutineMap_2D_element_3F_ GGS_baselineRoutineMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_baselineRoutineMap_2D_element_3F_ result ;
@@ -12460,9 +12460,9 @@ GGS_baselineRoutineMap_2D_element_3F_ GGS_baselineRoutineMap::readSubscript__3F_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap::setter_insertKey (GGS_lstring inLKey,
-                                               GGS_bool inArgument0,
-                                               GGS_lu_33__32_ inArgument1,
+void GGS_baselineRoutineMap::setter_insertKey (GGS_LocatedString inLKey,
+                                               GGS_Bool inArgument0,
+                                               GGS_LocatedU_33__32_ inArgument1,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
   const GGS_baselineRoutineMap_2D_element element (inLKey, inArgument0, inArgument1) ;
@@ -12473,9 +12473,9 @@ void GGS_baselineRoutineMap::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap::method_searchKey (GGS_lstring inLKey,
-                                               GGS_bool & outArgument0,
-                                               GGS_lu_33__32_ & outArgument1,
+void GGS_baselineRoutineMap::method_searchKey (GGS_LocatedString inLKey,
+                                               GGS_Bool & outArgument0,
+                                               GGS_LocatedU_33__32_ & outArgument1,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_baselineRoutineMap_2D_element> info ;
@@ -12499,8 +12499,8 @@ void GGS_baselineRoutineMap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap::setter_setMIsNoReturnForKey (GGS_bool inValue,
-                                                          GGS_string inKey,
+void GGS_baselineRoutineMap::setter_setMIsNoReturnForKey (GGS_Bool inValue,
+                                                          GGS_String inKey,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -12519,8 +12519,8 @@ void GGS_baselineRoutineMap::setter_setMIsNoReturnForKey (GGS_bool inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baselineRoutineMap::setter_setMPageForKey (GGS_lu_33__32_ inValue,
-                                                    GGS_string inKey,
+void GGS_baselineRoutineMap::setter_setMPageForKey (GGS_LocatedU_33__32_ inValue,
+                                                    GGS_String inKey,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -12555,19 +12555,19 @@ GGS_baselineRoutineMap_2D_element DownEnumerator_baselineRoutineMap::current (LO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_baselineRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_baselineRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool DownEnumerator_baselineRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
+GGS_Bool DownEnumerator_baselineRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsNoReturn ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_baselineRoutineMap::current_mPage (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_baselineRoutineMap::current_mPage (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPage ;
 }
 
@@ -12588,19 +12588,19 @@ GGS_baselineRoutineMap_2D_element UpEnumerator_baselineRoutineMap::current (LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_baselineRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_baselineRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool UpEnumerator_baselineRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
+GGS_Bool UpEnumerator_baselineRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsNoReturn ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_baselineRoutineMap::current_mPage (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_baselineRoutineMap::current_mPage (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPage ;
 }
 
@@ -12647,7 +12647,7 @@ GGS_baseline_5F_symbolTable GGS_baseline_5F_symbolTable::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_symbolTable::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_symbolTable::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -12659,36 +12659,36 @@ GGS_string GGS_baseline_5F_symbolTable::getter_description (UNUSED_LOCATION_ARGS
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_symbolTable::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_baseline_5F_symbolTable::getter_contains (const GGS_String & inKey
                                                        COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_symbolTable::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_baseline_5F_symbolTable::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_symbolTable::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_baseline_5F_symbolTable::getter_locationForKey (const GGS_String & inKey,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_baseline_5F_symbolTable_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -12705,10 +12705,10 @@ GGS_location GGS_baseline_5F_symbolTable::getter_locationForKey (const GGS_strin
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_baseline_5F_symbolTable::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_baseline_5F_symbolTable::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -12749,14 +12749,14 @@ void GGS_baseline_5F_symbolTable::performInsert (const GGS_baseline_5F_symbolTab
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -12797,11 +12797,11 @@ GGS_baseline_5F_symbolTable::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_baseline_5F_symbolTable::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_baseline_5F_symbolTable::getter_keySet (Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -12816,7 +12816,7 @@ void GGS_baseline_5F_symbolTable::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_symbolTable_2D_element_3F_ GGS_baseline_5F_symbolTable::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_baseline_5F_symbolTable_2D_element_3F_ GGS_baseline_5F_symbolTable::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_baseline_5F_symbolTable_2D_element_3F_ result ;
@@ -12836,8 +12836,8 @@ GGS_baseline_5F_symbolTable_2D_element_3F_ GGS_baseline_5F_symbolTable::readSubs
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable::setter_insertKey (GGS_lstring inLKey,
-                                                    GGS_u_33__32_ inArgument0,
+void GGS_baseline_5F_symbolTable::setter_insertKey (GGS_LocatedString inLKey,
+                                                    GGS_U_33__32_ inArgument0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) {
   const GGS_baseline_5F_symbolTable_2D_element element (inLKey, inArgument0) ;
@@ -12848,8 +12848,8 @@ void GGS_baseline_5F_symbolTable::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable::method_searchKey (GGS_lstring inLKey,
-                                                    GGS_u_33__32_ & outArgument0,
+void GGS_baseline_5F_symbolTable::method_searchKey (GGS_LocatedString inLKey,
+                                                    GGS_U_33__32_ & outArgument0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_baseline_5F_symbolTable_2D_element> info ;
@@ -12871,8 +12871,8 @@ void GGS_baseline_5F_symbolTable::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_symbolTable::setter_setMRoutineAddressForKey (GGS_u_33__32_ inValue,
-                                                                   GGS_string inKey,
+void GGS_baseline_5F_symbolTable::setter_setMRoutineAddressForKey (GGS_U_33__32_ inValue,
+                                                                   GGS_String inKey,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -12907,13 +12907,13 @@ GGS_baseline_5F_symbolTable_2D_element DownEnumerator_baseline_5F_symbolTable::c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_baseline_5F_symbolTable::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_baseline_5F_symbolTable::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_baseline_5F_symbolTable::current_mRoutineAddress (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_baseline_5F_symbolTable::current_mRoutineAddress (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRoutineAddress ;
 }
 
@@ -12934,13 +12934,13 @@ GGS_baseline_5F_symbolTable_2D_element UpEnumerator_baseline_5F_symbolTable::cur
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_baseline_5F_symbolTable::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_baseline_5F_symbolTable::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_baseline_5F_symbolTable::current_mRoutineAddress (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_baseline_5F_symbolTable::current_mRoutineAddress (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRoutineAddress ;
 }
 
@@ -12951,7 +12951,7 @@ GGS_u_33__32_ UpEnumerator_baseline_5F_symbolTable::current_mRoutineAddress (LOC
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_assembly_5F_instruction::method_enterLabelAtAddress (GGS_baseline_5F_symbolTable & /* ioArgument__5F_ioRoutineSymbolTable */,
-                                                                           GGS_u_33__32_ & /* ioArgument__5F_ioWordAddress */,
+                                                                           GGS_U_33__32_ & /* ioArgument__5F_ioWordAddress */,
                                                                            Compiler * /* inCompiler */
                                                                            COMMA_UNUSED_LOCATION_ARGS) {
 }
@@ -12960,7 +12960,7 @@ void cPtr_baseline_5F_assembly_5F_instruction::method_enterLabelAtAddress (GGS_b
 
 void callExtensionMethod_enterLabelAtAddress (cPtr_baseline_5F_assembly_5F_instruction * inObject,
                                               GGS_baseline_5F_symbolTable & io__5F_ioRoutineSymbolTable,
-                                              GGS_u_33__32_ & io__5F_ioWordAddress,
+                                              GGS_U_33__32_ & io__5F_ioWordAddress,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -13026,7 +13026,7 @@ void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::plusPlusAssignOperation (c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -13038,15 +13038,15 @@ GGS_string GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_description (
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -13100,7 +13100,7 @@ void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::setter_removeAll (Compiler
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::setter_insert (const GGS_baseline_5F_assembly_5F_instruction inValue,
-                                                                     const GGS_u_33__32_ inInsertionIndex,
+                                                                     const GGS_U_33__32_ inInsertionIndex,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -13121,7 +13121,7 @@ void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::setter_insert (const GGS_b
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::setter_remove (GGS_baseline_5F_assembly_5F_instruction & outValue,
-                                                                     const GGS_u_33__32_ inRemoveIndex,
+                                                                     const GGS_U_33__32_ inRemoveIndex,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -13177,7 +13177,7 @@ void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::setter_removeLast (GGS_bas
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                        Compiler * inCompiler
                                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_assembly_5F_instruction_5D_ result ;
@@ -13206,7 +13206,7 @@ GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_assembly_5F_instruction_5D_ result ;
@@ -13235,8 +13235,8 @@ GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                                 const GGS_u_33__32_ & inLength,
+GGS__5B_baseline_5F_assembly_5F_instruction_5D_ GGS__5B_baseline_5F_assembly_5F_instruction_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                                 const GGS_U_33__32_ & inLength,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_baseline_5F_assembly_5F_instruction_5D_ result ;
@@ -13304,7 +13304,7 @@ GGS_baseline_5F_assembly_5F_instruction GGS__5B_baseline_5F_assembly_5F_instruct
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_assembly_5F_instruction GGS__5B_baseline_5F_assembly_5F_instruction_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_baseline_5F_assembly_5F_instruction GGS__5B_baseline_5F_assembly_5F_instruction_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                              Compiler * inCompiler
                                                                                                              COMMA_LOCATION_ARGS) const {
   GGS_baseline_5F_assembly_5F_instruction result ;
@@ -13326,7 +13326,7 @@ GGS_baseline_5F_assembly_5F_instruction GGS__5B_baseline_5F_assembly_5F_instruct
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_baseline_5F_assembly_5F_instruction_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                            const GGS_baseline_5F_assembly_5F_instruction inValue,
                                                                            Compiler * inCompiler
                                                                            COMMA_LOCATION_ARGS) {
@@ -13417,7 +13417,7 @@ GGS_baseline_5F_declaredRoutineMap GGS_baseline_5F_declaredRoutineMap::init (LOC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_baseline_5F_declaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_baseline_5F_declaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -13429,36 +13429,36 @@ GGS_string GGS_baseline_5F_declaredRoutineMap::getter_description (UNUSED_LOCATI
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_declaredRoutineMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_baseline_5F_declaredRoutineMap::getter_contains (const GGS_String & inKey
                                                               COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_declaredRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_baseline_5F_declaredRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_declaredRoutineMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_baseline_5F_declaredRoutineMap::getter_locationForKey (const GGS_String & inKey,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_baseline_5F_declaredRoutineMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -13475,10 +13475,10 @@ GGS_location GGS_baseline_5F_declaredRoutineMap::getter_locationForKey (const GG
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_baseline_5F_declaredRoutineMap::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_baseline_5F_declaredRoutineMap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -13519,14 +13519,14 @@ void GGS_baseline_5F_declaredRoutineMap::performInsert (const GGS_baseline_5F_de
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -13567,11 +13567,11 @@ GGS_baseline_5F_declaredRoutineMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_baseline_5F_declaredRoutineMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_baseline_5F_declaredRoutineMap::getter_keySet (Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -13586,7 +13586,7 @@ void GGS_baseline_5F_declaredRoutineMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ GGS_baseline_5F_declaredRoutineMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ GGS_baseline_5F_declaredRoutineMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ result ;
@@ -13605,7 +13605,7 @@ GGS_baseline_5F_declaredRoutineMap_2D_element_3F_ GGS_baseline_5F_declaredRoutin
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_declaredRoutineMap::setter_insertKey (GGS_lstring inLKey,
+void GGS_baseline_5F_declaredRoutineMap::setter_insertKey (GGS_LocatedString inLKey,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   const GGS_baseline_5F_declaredRoutineMap_2D_element element (inLKey) ;
@@ -13616,7 +13616,7 @@ void GGS_baseline_5F_declaredRoutineMap::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_baseline_5F_declaredRoutineMap::method_searchKey (GGS_lstring inLKey,
+void GGS_baseline_5F_declaredRoutineMap::method_searchKey (GGS_LocatedString inLKey,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_baseline_5F_declaredRoutineMap_2D_element> info ;
@@ -13652,7 +13652,7 @@ GGS_baseline_5F_declaredRoutineMap_2D_element DownEnumerator_baseline_5F_declare
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_baseline_5F_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_baseline_5F_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
@@ -13673,7 +13673,7 @@ GGS_baseline_5F_declaredRoutineMap_2D_element UpEnumerator_baseline_5F_declaredR
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_baseline_5F_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_baseline_5F_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
@@ -13683,7 +13683,7 @@ GGS_lstring UpEnumerator_baseline_5F_declaredRoutineMap::current_lkey (LOCATION_
 //   Extension proc @baseline_instruction.shouldTerminateWithMOVLW
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_baseline_5F_instruction::method_shouldTerminateWithMOVLW (const GGS_string constinArgument_inErrorMessage,
+void cPtr_baseline_5F_instruction::method_shouldTerminateWithMOVLW (const GGS_String constinArgument_inErrorMessage,
                                                                     Compiler * inCompiler
                                                                     COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_baseline_5F_instruction temp_0 = this ;
@@ -13694,7 +13694,7 @@ void cPtr_baseline_5F_instruction::method_shouldTerminateWithMOVLW (const GGS_st
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_shouldTerminateWithMOVLW (cPtr_baseline_5F_instruction * inObject,
-                                                   const GGS_string constin_inErrorMessage,
+                                                   const GGS_String constin_inErrorMessage,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -13707,7 +13707,7 @@ void callExtensionMethod_shouldTerminateWithMOVLW (cPtr_baseline_5F_instruction 
 //   Extension proc @baseline_instruction.shouldNotContinueInSequence
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_baseline_5F_instruction::method_shouldNotContinueInSequence (const GGS_string constinArgument_inErrorMessage,
+void cPtr_baseline_5F_instruction::method_shouldNotContinueInSequence (const GGS_String constinArgument_inErrorMessage,
                                                                        Compiler * inCompiler
                                                                        COMMA_UNUSED_LOCATION_ARGS) {
   const GGS_baseline_5F_instruction temp_0 = this ;
@@ -13718,7 +13718,7 @@ void cPtr_baseline_5F_instruction::method_shouldNotContinueInSequence (const GGS
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_shouldNotContinueInSequence (cPtr_baseline_5F_instruction * inObject,
-                                                      const GGS_string constin_inErrorMessage,
+                                                      const GGS_String constin_inErrorMessage,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
@@ -13731,10 +13731,10 @@ void callExtensionMethod_shouldNotContinueInSequence (cPtr_baseline_5F_instructi
 //  Abstract extension func @"baseline_intermediate_instruction.length
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ callExtensionGetter_length (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
+GGS_U_33__32_ callExtensionGetter_length (const cPtr_baseline_5F_intermediate_5F_instruction * inObject,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (nullptr != inObject) {
     result = inObject->getter_length (inCompiler COMMA_THERE) ;
   }
@@ -13764,7 +13764,7 @@ void callExtensionMethod_generateAssemblyCode (cPtr_baseline_5F_intermediate_5F_
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_print (cPtr_baseline_5F_intermediate_5F_instruction * inObject,
-                                GGS_string & io_ioListFileContents,
+                                GGS_String & io_ioListFileContents,
                                 Compiler * inCompiler
                                 COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -13925,7 +13925,7 @@ GGS_baseline_5F_intermediate_5F_pseudo () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_pseudo_5F_PAGE GGS_baseline_5F_intermediate_5F_pseudo_5F_PAGE::
-init_21_ (const GGS_u_33__32_ & in_mPage,
+init_21_ (const GGS_U_33__32_ & in_mPage,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE * object = nullptr ;
@@ -13939,7 +13939,7 @@ init_21_ (const GGS_u_33__32_ & in_mPage,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE::
-baseline_5F_intermediate_5F_pseudo_5F_PAGE_init_21_ (const GGS_u_33__32_ & in_mPage,
+baseline_5F_intermediate_5F_pseudo_5F_PAGE_init_21_ (const GGS_U_33__32_ & in_mPage,
                                                      Compiler * /* inCompiler */) {
   mProperty_mPage = in_mPage ;
 }
@@ -13952,9 +13952,9 @@ GGS_baseline_5F_intermediate_5F_pseudo (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_intermediate_5F_pseudo_5F_PAGE::readProperty_mPage (void) const {
+GGS_U_33__32_ GGS_baseline_5F_intermediate_5F_pseudo_5F_PAGE::readProperty_mPage (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE * p = (cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE) ;
@@ -13973,7 +13973,7 @@ mProperty_mPage () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE::cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE (const GGS_u_33__32_ & in_mPage,
+cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE::cPtr_baseline_5F_intermediate_5F_pseudo_5F_PAGE (const GGS_U_33__32_ & in_mPage,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_pseudo (inCompiler COMMA_THERE),
@@ -14018,7 +14018,7 @@ GGS_baseline_5F_intermediate_5F_pseudo () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::
-init_21_ (const GGS_lstring & in_mLabel,
+init_21_ (const GGS_LocatedString & in_mLabel,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL * object = nullptr ;
@@ -14032,7 +14032,7 @@ init_21_ (const GGS_lstring & in_mLabel,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL::
-baseline_5F_intermediate_5F_pseudo_5F_LABEL_init_21_ (const GGS_lstring & in_mLabel,
+baseline_5F_intermediate_5F_pseudo_5F_LABEL_init_21_ (const GGS_LocatedString & in_mLabel,
                                                       Compiler * /* inCompiler */) {
   mProperty_mLabel = in_mLabel ;
 }
@@ -14045,9 +14045,9 @@ GGS_baseline_5F_intermediate_5F_pseudo (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::readProperty_mLabel (void) const {
+GGS_LocatedString GGS_baseline_5F_intermediate_5F_pseudo_5F_LABEL::readProperty_mLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL * p = (cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL) ;
@@ -14066,7 +14066,7 @@ mProperty_mLabel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL::cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL (const GGS_lstring & in_mLabel,
+cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL::cPtr_baseline_5F_intermediate_5F_pseudo_5F_LABEL (const GGS_LocatedString & in_mLabel,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_pseudo (inCompiler COMMA_THERE),
@@ -14111,8 +14111,8 @@ GGS_baseline_5F_intermediate_5F_pseudo () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::
-init_21__21_ (const GGS_lstring & in_mRoutineName,
-              const GGS_u_33__32_ & in_mPage,
+init_21__21_ (const GGS_LocatedString & in_mRoutineName,
+              const GGS_U_33__32_ & in_mPage,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE * object = nullptr ;
@@ -14126,8 +14126,8 @@ init_21__21_ (const GGS_lstring & in_mRoutineName,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::
-baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE_init_21__21_ (const GGS_lstring & in_mRoutineName,
-                                                                   const GGS_u_33__32_ & in_mPage,
+baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE_init_21__21_ (const GGS_LocatedString & in_mRoutineName,
+                                                                   const GGS_U_33__32_ & in_mPage,
                                                                    Compiler * /* inCompiler */) {
   mProperty_mRoutineName = in_mRoutineName ;
   mProperty_mPage = in_mPage ;
@@ -14141,9 +14141,9 @@ GGS_baseline_5F_intermediate_5F_pseudo (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::readProperty_mRoutineName (void) const {
+GGS_LocatedString GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::readProperty_mRoutineName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE * p = (cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE) ;
@@ -14153,9 +14153,9 @@ GGS_lstring GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::readProper
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::readProperty_mPage (void) const {
+GGS_U_33__32_ GGS_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::readProperty_mPage (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE * p = (cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE) ;
@@ -14175,8 +14175,8 @@ mProperty_mPage () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE (const GGS_lstring & in_mRoutineName,
-                                                                                                                      const GGS_u_33__32_ & in_mPage,
+cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE::cPtr_baseline_5F_intermediate_5F_pseudo_5F_END_5F_ROUTINE (const GGS_LocatedString & in_mRoutineName,
+                                                                                                                      const GGS_U_33__32_ & in_mPage,
                                                                                                                       Compiler * inCompiler
                                                                                                                       COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_pseudo (inCompiler COMMA_THERE),
@@ -14222,7 +14222,7 @@ GGS_baseline_5F_intermediate_5F_instruction () {
 
 
 void cPtr_baseline_5F_intermediate_5F_actualInstruction::
-baseline_5F_intermediate_5F_actualInstruction_init_21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_intermediate_5F_actualInstruction_init_21_ (const GGS_Location & in_mInstructionLocation,
                                                         Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -14235,9 +14235,9 @@ GGS_baseline_5F_intermediate_5F_instruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_baseline_5F_intermediate_5F_actualInstruction::readProperty_mInstructionLocation (void) const {
+GGS_Location GGS_baseline_5F_intermediate_5F_actualInstruction::readProperty_mInstructionLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_actualInstruction * p = (cPtr_baseline_5F_intermediate_5F_actualInstruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_actualInstruction) ;
@@ -14256,7 +14256,7 @@ mProperty_mInstructionLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_actualInstruction::cPtr_baseline_5F_intermediate_5F_actualInstruction (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_intermediate_5F_actualInstruction::cPtr_baseline_5F_intermediate_5F_actualInstruction (const GGS_Location & in_mInstructionLocation,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_instruction (inCompiler COMMA_THERE),
@@ -14294,10 +14294,10 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_instruction_5F_FD GGS_baseline_5F_intermediate_5F_instruction_5F_FD::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code & in_mInstruction,
                       const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                      const GGS_bool & in_m_5F_W_5F_isDestination,
+                      const GGS_Bool & in_m_5F_W_5F_isDestination,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_instruction_5F_FD * object = nullptr ;
@@ -14311,10 +14311,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_instruction_5F_FD::
-baseline_5F_intermediate_5F_instruction_5F_FD_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_intermediate_5F_instruction_5F_FD_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                     const GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code & in_mInstruction,
                                                                     const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                    const GGS_bool & in_m_5F_W_5F_isDestination,
+                                                                    const GGS_Bool & in_m_5F_W_5F_isDestination,
                                                                     Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstruction = in_mInstruction ;
@@ -14354,9 +14354,9 @@ GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_intermediate_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_intermediate_5F_instruction_5F_FD::readProperty_m_5F_W_5F_isDestination (void) const {
+GGS_Bool GGS_baseline_5F_intermediate_5F_instruction_5F_FD::readProperty_m_5F_W_5F_isDestination (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_instruction_5F_FD * p = (cPtr_baseline_5F_intermediate_5F_instruction_5F_FD *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_instruction_5F_FD) ;
@@ -14377,10 +14377,10 @@ mProperty_m_5F_W_5F_isDestination () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_instruction_5F_FD::cPtr_baseline_5F_intermediate_5F_instruction_5F_FD (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_intermediate_5F_instruction_5F_FD::cPtr_baseline_5F_intermediate_5F_instruction_5F_FD (const GGS_Location & in_mInstructionLocation,
                                                                                                         const GGS_baseline_5F_instruction_5F_FD_5F_base_5F_code & in_mInstruction,
                                                                                                         const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                                                        const GGS_bool & in_m_5F_W_5F_isDestination,
+                                                                                                        const GGS_Bool & in_m_5F_W_5F_isDestination,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -14430,7 +14430,7 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_instruction_5F_F GGS_baseline_5F_intermediate_5F_instruction_5F_F::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & in_mInstruction,
                   const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
                   Compiler * inCompiler
@@ -14446,7 +14446,7 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_instruction_5F_F::
-baseline_5F_intermediate_5F_instruction_5F_F_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_intermediate_5F_instruction_5F_F_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & in_mInstruction,
                                                                const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
                                                                Compiler * /* inCompiler */) {
@@ -14497,7 +14497,7 @@ mProperty_mRegisterDescription () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_instruction_5F_F::cPtr_baseline_5F_intermediate_5F_instruction_5F_F (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_intermediate_5F_instruction_5F_F::cPtr_baseline_5F_intermediate_5F_instruction_5F_F (const GGS_Location & in_mInstructionLocation,
                                                                                                       const GGS_baseline_5F_F_5F_instruction_5F_base_5F_code & in_mInstruction,
                                                                                                       const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
                                                                                                       Compiler * inCompiler
@@ -14547,10 +14547,10 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_instruction_5F_FB GGS_baseline_5F_intermediate_5F_instruction_5F_FB::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_baseline_5F_bit_5F_oriented_5F_op & in_mInstruction,
                       const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                      const GGS_u_33__32_ & in_mBitNumber,
+                      const GGS_U_33__32_ & in_mBitNumber,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_instruction_5F_FB * object = nullptr ;
@@ -14564,10 +14564,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_instruction_5F_FB::
-baseline_5F_intermediate_5F_instruction_5F_FB_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_intermediate_5F_instruction_5F_FB_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                     const GGS_baseline_5F_bit_5F_oriented_5F_op & in_mInstruction,
                                                                     const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                    const GGS_u_33__32_ & in_mBitNumber,
+                                                                    const GGS_U_33__32_ & in_mBitNumber,
                                                                     Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstruction = in_mInstruction ;
@@ -14607,9 +14607,9 @@ GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_intermediate_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_FB::readProperty_mBitNumber (void) const {
+GGS_U_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_FB::readProperty_mBitNumber (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_instruction_5F_FB * p = (cPtr_baseline_5F_intermediate_5F_instruction_5F_FB *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_instruction_5F_FB) ;
@@ -14630,10 +14630,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_instruction_5F_FB::cPtr_baseline_5F_intermediate_5F_instruction_5F_FB (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_intermediate_5F_instruction_5F_FB::cPtr_baseline_5F_intermediate_5F_instruction_5F_FB (const GGS_Location & in_mInstructionLocation,
                                                                                                         const GGS_baseline_5F_bit_5F_oriented_5F_op & in_mInstruction,
                                                                                                         const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                                                        const GGS_u_33__32_ & in_mBitNumber,
+                                                                                                        const GGS_U_33__32_ & in_mBitNumber,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -14683,10 +14683,10 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                      const GGS_bool & in_mSkipIfSet,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                      const GGS_Bool & in_mSkipIfSet,
                       const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                      const GGS_u_33__32_ & in_mBitNumber,
+                      const GGS_U_33__32_ & in_mBitNumber,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip * object = nullptr ;
@@ -14700,10 +14700,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::
-baseline_5F_intermediate_5F_instruction_5F_BitTestSkip_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                             const GGS_bool & in_mSkipIfSet,
+baseline_5F_intermediate_5F_instruction_5F_BitTestSkip_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                                             const GGS_Bool & in_mSkipIfSet,
                                                                              const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                             const GGS_u_33__32_ & in_mBitNumber,
+                                                                             const GGS_U_33__32_ & in_mBitNumber,
                                                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mSkipIfSet = in_mSkipIfSet ;
@@ -14719,9 +14719,9 @@ GGS_baseline_5F_intermediate_5F_actualInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::readProperty_mSkipIfSet (void) const {
+GGS_Bool GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::readProperty_mSkipIfSet (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip * p = (cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip) ;
@@ -14743,9 +14743,9 @@ GGS_baseline_5F_intermediate_5F_registerExpression GGS_baseline_5F_intermediate_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::readProperty_mBitNumber (void) const {
+GGS_U_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::readProperty_mBitNumber (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip * p = (cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip) ;
@@ -14766,10 +14766,10 @@ mProperty_mBitNumber () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip (const GGS_location & in_mInstructionLocation,
-                                                                                                                          const GGS_bool & in_mSkipIfSet,
+cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip::cPtr_baseline_5F_intermediate_5F_instruction_5F_BitTestSkip (const GGS_Location & in_mInstructionLocation,
+                                                                                                                          const GGS_Bool & in_mSkipIfSet,
                                                                                                                           const GGS_baseline_5F_intermediate_5F_registerExpression & in_mRegisterDescription,
-                                                                                                                          const GGS_u_33__32_ & in_mBitNumber,
+                                                                                                                          const GGS_U_33__32_ & in_mBitNumber,
                                                                                                                           Compiler * inCompiler
                                                                                                                           COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -14819,7 +14819,7 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_WO_5F_OPERAND GGS_baseline_5F_intermediate_5F_WO_5F_OPERAND::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -14834,7 +14834,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_WO_5F_OPERAND::
-baseline_5F_intermediate_5F_WO_5F_OPERAND_init_21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_intermediate_5F_WO_5F_OPERAND_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                         const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
                                                         Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -14870,7 +14870,7 @@ mProperty_mInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_WO_5F_OPERAND::cPtr_baseline_5F_intermediate_5F_WO_5F_OPERAND (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_intermediate_5F_WO_5F_OPERAND::cPtr_baseline_5F_intermediate_5F_WO_5F_OPERAND (const GGS_Location & in_mInstructionLocation,
                                                                                                 const GGS_baseline_5F_WO_5F_OPERAND_5F_group & in_mInstruction,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) :
@@ -14917,9 +14917,9 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_TRIS GGS_baseline_5F_intermediate_5F_TRIS::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mOperand,
-                  const GGS_u_33__32_ & in_mOpcode,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedString & in_mOperand,
+                  const GGS_U_33__32_ & in_mOpcode,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_TRIS * object = nullptr ;
@@ -14933,9 +14933,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_TRIS::
-baseline_5F_intermediate_5F_TRIS_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                   const GGS_lstring & in_mOperand,
-                                                   const GGS_u_33__32_ & in_mOpcode,
+baseline_5F_intermediate_5F_TRIS_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                   const GGS_LocatedString & in_mOperand,
+                                                   const GGS_U_33__32_ & in_mOpcode,
                                                    Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOperand = in_mOperand ;
@@ -14950,9 +14950,9 @@ GGS_baseline_5F_intermediate_5F_actualInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_baseline_5F_intermediate_5F_TRIS::readProperty_mOperand (void) const {
+GGS_LocatedString GGS_baseline_5F_intermediate_5F_TRIS::readProperty_mOperand (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_TRIS * p = (cPtr_baseline_5F_intermediate_5F_TRIS *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_TRIS) ;
@@ -14962,9 +14962,9 @@ GGS_lstring GGS_baseline_5F_intermediate_5F_TRIS::readProperty_mOperand (void) c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_intermediate_5F_TRIS::readProperty_mOpcode (void) const {
+GGS_U_33__32_ GGS_baseline_5F_intermediate_5F_TRIS::readProperty_mOpcode (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_TRIS * p = (cPtr_baseline_5F_intermediate_5F_TRIS *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_TRIS) ;
@@ -14984,9 +14984,9 @@ mProperty_mOpcode () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_TRIS::cPtr_baseline_5F_intermediate_5F_TRIS (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS_lstring & in_mOperand,
-                                                                              const GGS_u_33__32_ & in_mOpcode,
+cPtr_baseline_5F_intermediate_5F_TRIS::cPtr_baseline_5F_intermediate_5F_TRIS (const GGS_Location & in_mInstructionLocation,
+                                                                              const GGS_LocatedString & in_mOperand,
+                                                                              const GGS_U_33__32_ & in_mOpcode,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -15034,9 +15034,9 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_instruction_5F_literalOperation GGS_baseline_5F_intermediate_5F_instruction_5F_literalOperation::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mInstruction,
-                  const GGS_u_33__32_ & in_mLiteralValue,
+                  const GGS_U_33__32_ & in_mLiteralValue,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation * object = nullptr ;
@@ -15050,9 +15050,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation::
-baseline_5F_intermediate_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+baseline_5F_intermediate_5F_instruction_5F_literalOperation_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                               const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mInstruction,
-                                                                              const GGS_u_33__32_ & in_mLiteralValue,
+                                                                              const GGS_U_33__32_ & in_mLiteralValue,
                                                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstruction = in_mInstruction ;
@@ -15079,9 +15079,9 @@ GGS_baseline_5F_literal_5F_instruction_5F_opcode GGS_baseline_5F_intermediate_5F
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_literalOperation::readProperty_mLiteralValue (void) const {
+GGS_U_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_literalOperation::readProperty_mLiteralValue (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation * p = (cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation) ;
@@ -15101,9 +15101,9 @@ mProperty_mLiteralValue () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation::cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation (const GGS_location & in_mInstructionLocation,
+cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation::cPtr_baseline_5F_intermediate_5F_instruction_5F_literalOperation (const GGS_Location & in_mInstructionLocation,
                                                                                                                                     const GGS_baseline_5F_literal_5F_instruction_5F_opcode & in_mInstruction,
-                                                                                                                                    const GGS_u_33__32_ & in_mLiteralValue,
+                                                                                                                                    const GGS_U_33__32_ & in_mLiteralValue,
                                                                                                                                     Compiler * inCompiler
                                                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -15151,8 +15151,8 @@ GGS_baseline_5F_intermediate_5F_actualInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP * object = nullptr ;
@@ -15166,8 +15166,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP::
-baseline_5F_intermediate_5F_instruction_5F_MNOP_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                                              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+baseline_5F_intermediate_5F_instruction_5F_MNOP_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOccurrenceFactor = in_mOccurrenceFactor ;
@@ -15181,9 +15181,9 @@ GGS_baseline_5F_intermediate_5F_actualInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
+GGS_LocatedU_33__32_ GGS_baseline_5F_intermediate_5F_instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP * p = (cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP) ;
@@ -15202,8 +15202,8 @@ mProperty_mOccurrenceFactor () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP::cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP (const GGS_location & in_mInstructionLocation,
-                                                                                                            const GGS_lu_33__32_ & in_mOccurrenceFactor,
+cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP::cPtr_baseline_5F_intermediate_5F_instruction_5F_MNOP (const GGS_Location & in_mInstructionLocation,
+                                                                                                            const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                                                                                             Compiler * inCompiler
                                                                                                             COMMA_LOCATION_ARGS) :
 cPtr_baseline_5F_intermediate_5F_actualInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -18126,45 +18126,45 @@ uint32_t Lexique_piccolo_5F_lexique::attributeValue_uint_33__32_value (void) con
 //         A S S I G N    F R O M    A T T R I B U T E
 //--------------------------------------------------------------------------------------------------
 
-GGS_lchar Lexique_piccolo_5F_lexique::synthetizedAttribute_charValue (void) const {
+GGS_LocatedChar Lexique_piccolo_5F_lexique::synthetizedAttribute_charValue (void) const {
   cTokenFor_piccolo_5F_lexique * ptr = (cTokenFor_piccolo_5F_lexique *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_piccolo_5F_lexique) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_char value (ptr->mLexicalAttribute_charValue) ;
-  GGS_lchar result (value, currentLocation) ;
+  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_Char value (ptr->mLexicalAttribute_charValue) ;
+  GGS_LocatedChar result (value, currentLocation) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring Lexique_piccolo_5F_lexique::synthetizedAttribute_identifierString (void) const {
+GGS_LocatedString Lexique_piccolo_5F_lexique::synthetizedAttribute_identifierString (void) const {
   cTokenFor_piccolo_5F_lexique * ptr = (cTokenFor_piccolo_5F_lexique *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_piccolo_5F_lexique) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_string value (ptr->mLexicalAttribute_identifierString) ;
-  GGS_lstring result (value, currentLocation) ;
+  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_String value (ptr->mLexicalAttribute_identifierString) ;
+  GGS_LocatedString result (value, currentLocation) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring Lexique_piccolo_5F_lexique::synthetizedAttribute_tokenString (void) const {
+GGS_LocatedString Lexique_piccolo_5F_lexique::synthetizedAttribute_tokenString (void) const {
   cTokenFor_piccolo_5F_lexique * ptr = (cTokenFor_piccolo_5F_lexique *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_piccolo_5F_lexique) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_string value (ptr->mLexicalAttribute_tokenString) ;
-  GGS_lstring result (value, currentLocation) ;
+  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_String value (ptr->mLexicalAttribute_tokenString) ;
+  GGS_LocatedString result (value, currentLocation) ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ Lexique_piccolo_5F_lexique::synthetizedAttribute_uint_33__32_value (void) const {
+GGS_LocatedU_33__32_ Lexique_piccolo_5F_lexique::synthetizedAttribute_uint_33__32_value (void) const {
   cTokenFor_piccolo_5F_lexique * ptr = (cTokenFor_piccolo_5F_lexique *) currentTokenPtr (HERE) ;
   macroValidSharedObject (ptr, cTokenFor_piccolo_5F_lexique) ;
-  GGS_location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
-  GGS_u_33__32_ value (ptr->mLexicalAttribute_uint_33__32_value) ;
-  GGS_lu_33__32_ result (value, currentLocation) ;
+  GGS_Location currentLocation (ptr->mStartLocation, ptr->mEndLocation, sourceText ()) ;
+  GGS_U_33__32_ value (ptr->mLexicalAttribute_uint_33__32_value) ;
+  GGS_LocatedU_33__32_ result (value, currentLocation) ;
   return result ;
 }
 
@@ -18172,167 +18172,167 @@ GGS_lu_33__32_ Lexique_piccolo_5F_lexique::synthetizedAttribute_uint_33__32_valu
 //                         I N T R O S P E C T I O N
 //--------------------------------------------------------------------------------------------------
 
- GGS__5B_string_5D_ Lexique_piccolo_5F_lexique::symbols (LOCATION_ARGS) {
-  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (THERE) ;
-  result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("label") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("integer") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("literal_char") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("literal_string") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("comment") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("commentMark") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bank") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("banksave") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("banksel") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("baseline") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("block") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bootloader") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("byte") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("case") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("checkbank") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("checknobank") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("checkpic") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("computed") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("configuration") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("const") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("contextsave") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("data") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("data16") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("data8") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("do") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("end") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("else") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("elsif") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("ensures") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("fast") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("forever") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("if") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("implements") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("include") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("inline") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("interrupt") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("macro") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("midrange") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("nobank") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("noreturn") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("page") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("pic18") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("preserved") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("protected") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("private") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("ram") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("requires") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rom") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("routine") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("switch") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("unused") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("uses") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("w") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("while") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("addlw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("addwf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("addwfc") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("andlw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("andwf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bc") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bcf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bn") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bnc") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bnn") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bov") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bnov") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bnz") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bsf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bra") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("btg") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("bz") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("call") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("clrf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("clrw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("clrwdt") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("comf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("daw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("decf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("incf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("iorlw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("iorwf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("fnop") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("goto") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("jsr") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("jump") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("lfsr") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("ldataptr") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("ldata8ptr") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("ldata16ptr") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("ltblptr") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("mnop") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("movf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("movff") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("movlw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("movwf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("mullw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("mulwf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("negf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("nop") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("nopbra") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("pop") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("option") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("push") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rcall") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("reset") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("retlw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rlcf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rlf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rlncf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rrcf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rrf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("rrncf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("setf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("sleep") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("subfwb") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("sublw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("subwf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("subwfb") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("swapf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("tblrd") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("tblwt") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("tris") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("xorlw") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("xorwf") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("*") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("*+") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (",") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("<=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (">=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("*-") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("+*") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (";") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (":") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("==") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("<") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (">") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("[") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("]") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (".") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("!") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("&") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("|") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("=") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("{") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("}") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("(") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (")") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("/") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("-") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("+") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("\?") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("^") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("<<") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string (">>") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("~") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("%") COMMA_HERE) ;
-  result.plusPlusAssignOperation (GGS_string ("...") COMMA_HERE) ;
+ GGS__5B_String_5D_ Lexique_piccolo_5F_lexique::symbols (LOCATION_ARGS) {
+  GGS__5B_String_5D_ result = GGS__5B_String_5D_::init (THERE) ;
+  result.plusPlusAssignOperation (GGS_String ("identifier") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("label") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("integer") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("literal_char") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("literal_string") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("comment") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("commentMark") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bank") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("banksave") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("banksel") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("baseline") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("block") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bootloader") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("byte") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("case") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("checkbank") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("checknobank") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("checkpic") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("computed") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("configuration") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("const") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("contextsave") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("data") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("data16") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("data8") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("do") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("end") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("else") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("elsif") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("ensures") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("fast") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("forever") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("if") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("implements") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("include") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("inline") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("interrupt") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("macro") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("midrange") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("nobank") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("noreturn") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("page") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("pic18") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("preserved") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("protected") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("private") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("ram") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("requires") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rom") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("routine") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("switch") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("unused") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("uses") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("w") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("while") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("addlw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("addwf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("addwfc") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("andlw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("andwf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bc") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bcf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bn") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bnc") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bnn") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bov") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bnov") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bnz") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bsf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bra") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("btg") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("bz") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("call") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("clrf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("clrw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("clrwdt") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("comf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("daw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("decf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("incf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("iorlw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("iorwf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("fnop") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("goto") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("jsr") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("jump") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("lfsr") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("ldataptr") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("ldata8ptr") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("ldata16ptr") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("ltblptr") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("mnop") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("movf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("movff") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("movlw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("movwf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("mullw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("mulwf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("negf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("nop") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("nopbra") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("pop") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("option") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("push") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rcall") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("reset") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("retlw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rlcf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rlf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rlncf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rrcf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rrf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("rrncf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("setf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("sleep") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("subfwb") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("sublw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("subwf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("subwfb") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("swapf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("tblrd") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("tblwt") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("tris") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("xorlw") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("xorwf") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("*") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("*+") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (",") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("!=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("<=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (">=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("*-") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("+*") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (";") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (":") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("==") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("<") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (">") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("[") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("]") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (".") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("!") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("&") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("|") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("=") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("{") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("}") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("(") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (")") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("/") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("-") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("+") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("\?") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("^") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("<<") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String (">>") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("~") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("%") COMMA_HERE) ;
+  result.plusPlusAssignOperation (GGS_String ("...") COMMA_HERE) ;
   return result ;
 }
 

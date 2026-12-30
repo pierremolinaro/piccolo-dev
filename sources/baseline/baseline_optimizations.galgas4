@@ -1,7 +1,7 @@
 //----------------------------------------------------------------------------*
 
 map @baselineSymbolTableForOptimizations {
-  public let @u32 mDefinitionLineIndex
+  public let @U32 mDefinitionLineIndex
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' label is not declared"
   #removeSetter removeKey #errorMessage "the '%K' label is not declared"
@@ -14,14 +14,14 @@ map @baselineSymbolTableForOptimizations {
 //----------------------------------------------------------------------------*
 
 proc @baseline_intermediate_instruction.setCurrentAddress
-  (?!@u32 ioCurrentWordAdress ) {
+  (?!@U32 ioCurrentWordAdress ) {
   ioCurrentWordAdress = ioCurrentWordAdress + self.length
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @baseline_intermediate_pseudo_PAGE.setCurrentAddress
-  (?!@u32 ioCurrentWordAdress ) {
+  (?!@U32 ioCurrentWordAdress ) {
   ioCurrentWordAdress = self.mPage * 512
 }
 
@@ -31,25 +31,25 @@ override proc @baseline_intermediate_pseudo_PAGE.setCurrentAddress
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-func @baseline_intermediate_instruction.isLABEL () -> @bool {
+func @baseline_intermediate_instruction.isLABEL () -> @Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @baseline_intermediate_pseudo_LABEL.isLABEL () -> @bool {
+override func @baseline_intermediate_pseudo_LABEL.isLABEL () -> @Bool {
   result = true
 }
 
 //----------------------------------------------------------------------------*
 
-override func @baseline_intermediate_pseudo_PAGE.isLABEL () -> @bool {
+override func @baseline_intermediate_pseudo_PAGE.isLABEL () -> @Bool {
   result = true
 }
 
 //----------------------------------------------------------------------------*
 
-override func @baseline_intermediate_pseudo_END_ROUTINE.isLABEL () -> @bool {
+override func @baseline_intermediate_pseudo_END_ROUTINE.isLABEL () -> @Bool {
   result = true
 }
 
@@ -59,13 +59,13 @@ override func @baseline_intermediate_pseudo_END_ROUTINE.isLABEL () -> @bool {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-func @baseline_intermediate_instruction.isNULL () -> @bool {
+func @baseline_intermediate_instruction.isNULL () -> @Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @baseline_intermediate_NULL.isNULL () -> @bool {
+override func @baseline_intermediate_NULL.isNULL () -> @Bool {
   result = true
 }
 
@@ -75,13 +75,13 @@ override func @baseline_intermediate_NULL.isNULL () -> @bool {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-func @baseline_intermediate_instruction.isSkippingInstruction () -> @bool {
+func @baseline_intermediate_instruction.isSkippingInstruction () -> @Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @baseline_intermediate_instruction_BitTestSkip.isSkippingInstruction () -> @bool {
+override func @baseline_intermediate_instruction_BitTestSkip.isSkippingInstruction () -> @Bool {
   result = true
 }
 
@@ -92,35 +92,35 @@ override func @baseline_intermediate_instruction_BitTestSkip.isSkippingInstructi
 //----------------------------------------------------------------------------*
 
 func @baseline_intermediate_instruction.nextInstructionIsReachable
-  () -> @bool {
+  () -> @Bool {
   result = true
 }
 
 //----------------------------------------------------------------------------*
 
 override func @baseline_intermediate_GOTO.nextInstructionIsReachable
-  () -> @bool {
+  () -> @Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @baseline_intermediate_JUMP.nextInstructionIsReachable
-  () -> @bool {
+  () -> @Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @baseline_intermediate_pseudo_END_ROUTINE.nextInstructionIsReachable
-  () -> @bool {
+  () -> @Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @baseline_intermediate_instruction_literalOperation.nextInstructionIsReachable
-  () -> @bool {
+  () -> @Bool {
   result = self.mInstruction != @baseline_literal_instruction_opcode. retlw
 }
 
@@ -131,41 +131,41 @@ override func @baseline_intermediate_instruction_literalOperation.nextInstructio
 //----------------------------------------------------------------------------*
 
 proc @baseline_intermediate_instruction.enterReferencedLabel
-  (?!@stringset _ioReferencedLabelSet ) {
+  (?!@StringSet _ioReferencedLabelSet ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @baseline_intermediate_GOTO.enterReferencedLabel
-  (?!@stringset ioReferencedLabelSet ) {
+  (?!@StringSet ioReferencedLabelSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @baseline_intermediate_JUMP.enterReferencedLabel
-  (?!@stringset ioReferencedLabelSet ) {
+  (?!@StringSet ioReferencedLabelSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @baseline_intermediate_CALL.enterReferencedLabel
-  (?!@stringset ioReferencedLabelSet ) {
+  (?!@StringSet ioReferencedLabelSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @baseline_intermediate_JSR.enterReferencedLabel
-  (?!@stringset ioReferencedLabelSet ) {
+  (?!@StringSet ioReferencedLabelSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @baseline_intermediate_incDecRegisterInCondition.enterReferencedLabel
-  (?!@stringset ioReferencedLabelSet ) {
+  (?!@StringSet ioReferencedLabelSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel
 }
 
@@ -177,7 +177,7 @@ override proc @baseline_intermediate_incDecRegisterInCondition.enterReferencedLa
 
 proc @baseline_intermediate_instruction.defineLabel
   (?!@baselineSymbolTableForOptimizations _ioRoutineSymbolTable,
-  let @u32 _inLineIndex ) {
+  let @U32 _inLineIndex ) {
 }
 
 //----------------------------------------------------------------------------*
@@ -185,21 +185,21 @@ proc @baseline_intermediate_instruction.defineLabel
 override
 proc @baseline_intermediate_pseudo_LABEL.defineLabel
   (?!@baselineSymbolTableForOptimizations ioRoutineSymbolTable,
-  let @u32 inLineIndex ) {
+  let @U32 inLineIndex ) {
   !?ioRoutineSymbolTable.insertKey (self.mLabel, inLineIndex)
 }
 
 //----------------------------------------------------------------------------*
 
 proc findBaselineFirstInstructionFromAddress
-  (let @u32 inLineIndex,
+  (let @U32 inLineIndex,
   let [@baseline_intermediate_instruction] inGeneratedInstructionList,
   !@baseline_intermediate_instruction outFirstInstruction ) {
 //--- Line Index
-  var @u32 currentAddress = inLineIndex
+  var @U32 currentAddress = inLineIndex
 //--- Find first executable instruction
   outFirstInstruction = @baseline_intermediate_NULL () // By default, no instruction
-  var @bool found = false
+  var @Bool found = false
   loop while (currentAddress < inGeneratedInstructionList.count) & not found
   do
     if let instr = inGeneratedInstructionList [currentAddress] as? @baseline_intermediate_actualInstruction then
@@ -214,16 +214,16 @@ proc findBaselineFirstInstructionFromAddress
 //----------------------------------------------------------------------------*
 
 proc findBaselineFirstInstructionOrLabelFromAddress
-  (let @u32 inLineIndex,
+  (let @U32 inLineIndex,
   let [@baseline_intermediate_instruction] inGeneratedInstructionList,
   !@baseline_intermediate_instruction outFirstInstruction,
-  !@stringset outReachedLabelSet ) {
-  outReachedLabelSet = @stringset ()
+  !@StringSet outReachedLabelSet ) {
+  outReachedLabelSet = @StringSet ()
 //--- Line Index
-  var @u32 currentAddress = inLineIndex
+  var @U32 currentAddress = inLineIndex
 //--- Find first executable instruction
   outFirstInstruction = @baseline_intermediate_NULL () // By default, no instruction
-  var @bool found = false
+  var @Bool found = false
   loop while (currentAddress < inGeneratedInstructionList.count) & not found do
     let instruction = inGeneratedInstructionList [currentAddress]
     if let instr = instruction as? @baseline_intermediate_actualInstruction then
@@ -246,10 +246,10 @@ proc findBaselineFirstInstructionOrLabelFromAddress
 
 proc @baseline_intermediate_GOTO.optimizeGOTO
   (let @baselineSymbolTableForOptimizations inSymbolTable,
-  let @u32 inLineIndex,
+  let @U32 inLineIndex,
   ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@bool ioOptimizationsDone ) {
+  ?!@String ioListFileContents,
+  ?!@Bool ioOptimizationsDone ) {
 //--- The GOTO goes to the next instruction ?
   findBaselineFirstInstructionOrLabelFromAddress ( inLineIndex+1, ioGeneratedInstructionList, ?*, ?let reachedLabelSet )
   if reachedLabelSet.contains (self.mTargetLabel.string) then
@@ -257,7 +257,7 @@ proc @baseline_intermediate_GOTO.optimizeGOTO
     ioListFileContents += "  line " + inLineIndex.string + ": GOTO branching to next instruction deleted\n"
   else
   //--- Find destination label definition line
-    inSymbolTable.searchKey (self.mTargetLabel, ?let @u32 line)
+    inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 line)
   //--- Find first executable instruction
     findBaselineFirstInstructionFromAddress ( line + 1, ioGeneratedInstructionList, ?let firstInstruction )
   //--- Optimization from found first instruction
@@ -285,12 +285,12 @@ proc @baseline_intermediate_GOTO.optimizeGOTO
 
 proc @baseline_intermediate_JUMP.optimizeJUMP
   (let @baselineSymbolTableForOptimizations inSymbolTable,
-  let @u32 inLineIndex,
+  let @U32 inLineIndex,
   ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@bool ioOptimizationsDone ) {
+  ?!@String ioListFileContents,
+  ?!@Bool ioOptimizationsDone ) {
 //--- Find destination label definition line
-  inSymbolTable.searchKey (self.mTargetLabel, ?let @u32 line)
+  inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 line)
 //--- Find first executable instruction
   findBaselineFirstInstructionFromAddress (
     line + 1,
@@ -342,12 +342,12 @@ proc @baseline_intermediate_JUMP.optimizeJUMP
 
 proc @baseline_intermediate_CALL.optimizeCALL
   (let @baselineSymbolTableForOptimizations inSymbolTable,
-  let @u32 inLineIndex,
+  let @U32 inLineIndex,
   ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@bool ioOptimizationsDone ) {
+  ?!@String ioListFileContents,
+  ?!@Bool ioOptimizationsDone ) {
 //--- Find destination label definition line
-  inSymbolTable.searchKey (self.mTargetLabel, ?let @u32 line)
+  inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 line)
 //--- Find first executable instruction
   findBaselineFirstInstructionFromAddress (
     line + 1,
@@ -377,12 +377,12 @@ proc @baseline_intermediate_CALL.optimizeCALL
 
 proc @baseline_intermediate_JSR.optimizeJSR
   (let @baselineSymbolTableForOptimizations inSymbolTable,
-  let @u32 inLineIndex,
+  let @U32 inLineIndex,
   ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@bool ioOptimizationsDone ) {
+  ?!@String ioListFileContents,
+  ?!@Bool ioOptimizationsDone ) {
 //--- Find destination label definition line
-  inSymbolTable.searchKey (self.mTargetLabel, ?let @u32 line)
+  inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 line)
 //--- Find first executable instruction
   findBaselineFirstInstructionFromAddress (
     line + 1,
@@ -411,16 +411,16 @@ proc @baseline_intermediate_JSR.optimizeJSR
 //----------------------------------------------------------------------------*
 
 proc @baseline_intermediate_pseudo_BEGIN_ROUTINE.optimizeBEGIN_ROUTINE
-  (let @u32 inLineIndex,
+  (let @U32 inLineIndex,
   ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@bool ioOptimizationsDone ) {
+  ?!@String ioListFileContents,
+  ?!@Bool ioOptimizationsDone ) {
 //--- If next instruction is not a label definition,
 //    the routine is not reachable and should be deleted (until END_ROUTINE)
 //--- Get next instruction
   let @baseline_intermediate_instruction nextInstruction = ioGeneratedInstructionList [inLineIndex + 1]
 //--- Next instruction is a label ?
-  var @bool reachable = false
+  var @Bool reachable = false
   if let * = nextInstruction as? @baseline_intermediate_pseudo_LABEL then
 //  cast nextInstruction
 //  case == @baseline_intermediate_pseudo_LABEL :
@@ -439,12 +439,12 @@ proc @baseline_intermediate_pseudo_BEGIN_ROUTINE.optimizeBEGIN_ROUTINE
 
 proc @baseline_intermediate_incDecRegisterInCondition.optimizeTestDecInc
   (let @baselineSymbolTableForOptimizations inSymbolTable,
-  let @u32 inLineIndex,
+  let @U32 inLineIndex,
   ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@bool ioOptimizationsDone ) {
+  ?!@String ioListFileContents,
+  ?!@Bool ioOptimizationsDone ) {
 //--- Find destination label definition line
-  inSymbolTable.searchKey (@lstring ( self.mTargetLabel, @location.here), ?let @u32 line)
+  inSymbolTable.searchKey (@LocatedString ( self.mTargetLabel, @Location.here), ?let @U32 line)
 //--- Find first executable instruction
   findBaselineFirstInstructionFromAddress (
     line + 1,
@@ -493,7 +493,7 @@ proc @baseline_intermediate_incDecRegisterInCondition.optimizeTestDecInc
 
 proc perform_baseline_optimizations
   (?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents ) {
+  ?!@String ioListFileContents ) {
 //-------------------------------- List file
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "CODE OPTIMIZATION".leftAndRightPadding (117, ' ') + "*\n"
@@ -504,8 +504,8 @@ proc perform_baseline_optimizations
     i.defineLabel (!?symbolTable, lineIndex)
   end
 //-------------------------------- Iterative optimizations
-  var @bool optimizationsDone = true
-  var @u32 iteration = 0
+  var @Bool optimizationsDone = true
+  var @U32 iteration = 0
   loop while optimizationsDone do
     optimizationsDone = false
     iteration += 1
@@ -527,29 +527,29 @@ proc perform_baseline_optimizations
       end
     end
   //--- Delete non referenced labels
-    var referencedLabels =@stringset ()
+    var referencedLabels =@StringSet ()
     for i in ioGeneratedInstructionList do
       i.enterReferencedLabel (!?referencedLabels)
     end
     for symbol in symbolTable do
       if not referencedLabels.contains (symbol.lkey.string) then
-        symbolTable.searchKey (symbol.lkey, ?let @u32 definitionLine)
+        symbolTable.searchKey (symbol.lkey, ?let @U32 definitionLine)
         ioListFileContents += "  line " + definitionLine.string + ": unreferenced label '" + symbol.lkey + "' is deleted\n"
         ioGeneratedInstructionList [definitionLine] = @baseline_intermediate_NULL ()
         !?symbolTable.removeKey (symbol.lkey, ?*)
       end
     end
   //--- Dead code elimination
-    var @bool reachable = true
-    var @bool skippingInstruction = false
-    var @bool previousWasSkippingInstruction = false
+    var @Bool reachable = true
+    var @Bool skippingInstruction = false
+    var @Bool previousWasSkippingInstruction = false
     for i in ioGeneratedInstructionList do(idx)
        if reachable | previousWasSkippingInstruction then
          reachable = i.nextInstructionIsReachable
          previousWasSkippingInstruction = skippingInstruction
          skippingInstruction = i.isSkippingInstruction
        else
-         let @bool isLABEL = i.isLABEL
+         let @Bool isLABEL = i.isLABEL
          if (not isLABEL) & (not i.isNULL) then
            ioListFileContents += "  line " + idx + ": dead code is deleted\n"
            ioGeneratedInstructionList [idx] = @baseline_intermediate_NULL ()
@@ -563,7 +563,7 @@ proc perform_baseline_optimizations
     if not optimizationsDone then
       ioListFileContents += "  No optimization\n\n"
     //--- Compute code size
-      var @u32 currentAddress = 0
+      var @U32 currentAddress = 0
       for i in ioGeneratedInstructionList do
         i.setCurrentAddress (!?currentAddress)
       end

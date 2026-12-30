@@ -11,13 +11,13 @@ map @midrange_declaredRoutineMap {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceFileName ) {
-  let @string sourceFileBaseName = inSourceFileName.lastPathComponent.deletingPathExtension
+proc midrange_analyze (let @midrange_model inPiccoloModel ,let @String inSourceFileName ) {
+  let @String sourceFileBaseName = inSourceFileName.lastPathComponent.deletingPathExtension
   if sourceFileBaseName != inPiccoloModel.mProgramName.string then
     error inPiccoloModel.mProgramName: "the program name ('" + inPiccoloModel.mProgramName
     + "') should be identical to the file base name '" + sourceFileBaseName + "'"
   end
-  var @string listFileContents = ""
+  var @String listFileContents = ""
 //-------------------------------- Analyze Device
   parseDeviceDefinition (inPiccoloModel.mDeviceName, ?let piccoloDeviceModel)
   switch piccoloDeviceModel.mProcessorType
@@ -26,7 +26,7 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
     case baseline : error inPiccoloModel.mDeviceName: "a baseline device is not accepted here : only a mid-range device"
   end
 //-------------------------------- Interrupts ?
-  var @bool hasInterrupt = false
+  var @Bool hasInterrupt = false
   for r in  inPiccoloModel.mInterruptDefinitionList do
     if hasInterrupt then
       error r.mInterruptLocation:"only one interrupt routine can be defined"
@@ -42,14 +42,14 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
   )
 //-------------------------------- Build constant map
   var @constantMap constantMap = @()
-  var @stringset usedRegisters = @()
+  var @StringSet usedRegisters = @()
   var @registerTable registerTable = piccoloDeviceModel.mRegisterTable
 //--- Add "ROM_SIZE" constant
-  let romSizeString = @lstring ("ROM_SIZE", .here)
+  let romSizeString = @LocatedString ("ROM_SIZE", .here)
   !?constantMap.insertKey (romSizeString, piccoloDeviceModel.mRomSize.u32.s64)
 //--- Add declared constants
   for c in inPiccoloModel.mConstantDefinitionList do
-    c.mExpression.eval (registerTable, constantMap, ?let @s64 result, !?usedRegisters)
+    c.mExpression.eval (registerTable, constantMap, ?let @S64 result, !?usedRegisters)
     if registerTable.contains (c.mConstantName.string) then
       error c.mConstantName: "'" + c.mConstantName + "' is already declared as ram register or special register"
     else
@@ -83,7 +83,7 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
     !?usedRegisters
   )
 //-------------------------------- Compute used routine set
-  let @stringset usedRoutineSet = midrange_computeUsedRoutines (
+  let @StringSet usedRoutineSet = midrange_computeUsedRoutines (
     inPiccoloModel.mInterruptDefinitionList,
     inPiccoloModel.mRoutineDefinitionList
   )
@@ -92,7 +92,7 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
     !?declaredRoutineMap.insertKey (r.mRoutineName)
   end
 //-------------------------------- Check used routines
-  var unusedRoutineDeclarationUnicity =@stringset ()
+  var unusedRoutineDeclarationUnicity =@StringSet ()
   for r in inPiccoloModel.mUnusedRoutineList do
     if not declaredRoutineMap.contains (r.string) then
       error r : "the '" + r + "' routine is not declared"
@@ -109,7 +109,7 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
     end
   end
 //----------------------------------------------------------- Check declared bytes are used
-  var unusedByteDeclarationUnicity =@stringset ()
+  var unusedByteDeclarationUnicity =@StringSet ()
   for r in inPiccoloModel.mUnusedRegisterList do
     if not registerTable.contains (r.string) then
       error r : "the '" + r + "' byte is not declared"
@@ -126,16 +126,16 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
     end
   end
 //-------------------------------- Perform Code Optimization
-  if (@application.errorCount == 0) & @buildOptionValue.performOptimizations then
+  if (@Application.errorCount == 0) & @buildOptionValue.performOptimizations then
     perform_midrange_optimizations ( !?generatedInstructionList, !?listFileContents )
   end
 //-------------------------------- Compute inter-pages JUMP and JSR
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     midrange_compute_JSR_JUMP ( !?generatedInstructionList, !?listFileContents )
   end
 //-------------------------------- Code generation
 //--- If no error, generate object file(s)
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
   //--- Generate hex file
     build_midrange_ipic_binary_code (
       registerTable,
@@ -147,12 +147,12 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
       !?listFileContents,
       ?let usedROMsize
     )
-    var @string contents
+    var @String contents
     getGeneratedContents ( ?contents )
-    var @string destinationFile = inSourceFileName.deletingPathExtension + ".hex"
+    var @String destinationFile = inSourceFileName.deletingPathExtension + ".hex"
     contents.writeToFileWhenDifferentContents (destinationFile, ?*)
     if @buildOptionValue.output_C_Array then
-      let @string baseName = inSourceFileName.lastPathComponent.deletingPathExtension
+      let @String baseName = inSourceFileName.lastPathComponent.deletingPathExtension
       get_C_ArrayImplementation ( baseName, ?contents )
       destinationFile = inSourceFileName.deletingPathExtension + ".c"
       contents.writeToFileWhenDifferentContents (destinationFile, ?*)
@@ -161,12 +161,12 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
       contents.writeToFileWhenDifferentContents (destinationFile, ?*)
     end
   //--- Write infos (if verbose mode)
-    var @string verboseMessage = "  ROM size: " + piccoloDeviceModel.mRomSize.u32.string + " words;"
+    var @String verboseMessage = "  ROM size: " + piccoloDeviceModel.mRomSize.u32.string + " words;"
     verboseMessage += " used: " + usedROMsize.string + " words ("
     verboseMessage += ((usedROMsize * 100) / piccoloDeviceModel.mRomSize.u32).string + "%).\n"
     for b in ramBank do
-      let @u32 bankSize = b.mLastAddressPlusOne - b.mFirstAddress
-      let @u32 usedSize = b.mFirstFreeAddress - b.mFirstAddress
+      let @U32 bankSize = b.mLastAddressPlusOne - b.mFirstAddress
+      let @U32 usedSize = b.mFirstFreeAddress - b.mFirstAddress
       verboseMessage += "  Bank '" + b.lkey + "': used "
       verboseMessage += usedSize.string + " / "
       verboseMessage += bankSize.string + " bytes ("
@@ -175,7 +175,7 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
     print (verboseMessage)
   //--- Generate asm file, if corresponding option enabled
     if @buildOptionValue.generateAssembly then
-      let @string assemblyCode
+      let @String assemblyCode
       midrange_build_assembly_code (
         piccoloDeviceModel.mDeviceName.string,
         piccoloDeviceModel.mRegisterTable,
@@ -184,22 +184,22 @@ proc midrange_analyze (let @midrange_model inPiccoloModel ,let @string inSourceF
         actualConfigurationMap,
         ?assemblyCode
       )
-      let @string asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
+      let @String asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
       assemblyCode.writeToFileWhenDifferentContents (asmDestinationFile, ?*)
     end
   else // There are errors : delete hex and asm files
-    let @string hexDestinationFile = inSourceFileName.deletingPathExtension + ".hex"
+    let @String hexDestinationFile = inSourceFileName.deletingPathExtension + ".hex"
     if hexDestinationFile.fileExists then
-      @string.deleteFile (hexDestinationFile)
+      @String.deleteFile (hexDestinationFile)
     end
-    let @string asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
+    let @String asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
     if asmDestinationFile.fileExists then
-      @string.deleteFile (asmDestinationFile)
+      @String.deleteFile (asmDestinationFile)
     end
   end
 //-------------------------------- Listing file
   if @buildOptionValue.ouputListingFile then
-    let @string listFile = inSourceFileName.deletingPathExtension + ".list"
+    let @String listFile = inSourceFileName.deletingPathExtension + ".list"
     listFileContents.writeToFileWhenDifferentContents (listFile, ?*)
   end
 }

@@ -2,7 +2,7 @@
 //!Block invocation graph
 //----------------------------------------------------------------------------*
 
-graph @blockInvocationGraph : @string {
+graph @blockInvocationGraph : @String {
   #insertSetter addNode #errorMessage "the '%K' label is already declared at %L"
 }
 
@@ -13,23 +13,23 @@ graph @blockInvocationGraph : @string {
 //----------------------------------------------------------------------------*
 
 proc @ipic18SequentialInstruction.buildInstructionInvocationGraph
-  (let @lstring _inBlockLabel,
-  ?!@string _ioGraphVizString ) {
+  (let @LocatedString _inBlockLabel,
+  ?!@String _ioGraphVizString ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18_intermediate_JSR.buildInstructionInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString ) {
   ioGraphVizString += "  \"" + inBlockLabel + "\" -> \"" + self.mTargetLabel + "\" [color=red] ;\n"
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18_intermediate_instruction_computed_rcall.buildInstructionInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString ) {
   ioGraphVizString += "  \"" + inBlockLabel + "\" -> \"_computed_goto_4\" [color=red] ;\n"
   for i in self.mTargetInstructions do
     i.mInstruction.buildInstructionInvocationGraph
@@ -42,8 +42,8 @@ override proc @ipic18_intermediate_instruction_computed_rcall.buildInstructionIn
 //----------------------------------------------------------------------------*
 
 override proc @ipic18_condition_skip_instruction.buildInstructionInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString ) {
   self.mEmbeddedInstruction.buildInstructionInvocationGraph
     (inBlockLabel,
     !?ioGraphVizString
@@ -53,60 +53,60 @@ override proc @ipic18_condition_skip_instruction.buildInstructionInvocationGraph
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ReturnTerminator.buildTerminatorInvocationGraph
-  (let @lstring _inBlockLabel,
-  ?!@string _ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString _inBlockLabel,
+  ?!@String _ioGraphVizString,
+  let @Bool _inDottedArrow ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18RetlwTerminator.buildTerminatorInvocationGraph
-  (let @lstring _inBlockLabel,
-  ?!@string _ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString _inBlockLabel,
+  ?!@String _ioGraphVizString,
+  let @Bool _inDottedArrow ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18RetfieTerminator.buildTerminatorInvocationGraph
-  (let @lstring _inBlockLabel,
-  ?!@string _ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString _inBlockLabel,
+  ?!@String _ioGraphVizString,
+  let @Bool _inDottedArrow ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ComputedGotoTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool _inDottedArrow ) {
   ioGraphVizString += "  \"" + inBlockLabel + "\" -> \"_computed_goto_4\" [color=red] ;\n"
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ComputedRETLWTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool _inDottedArrow ) {
   ioGraphVizString += "  \"" + inBlockLabel + "\" -> \"_computed_goto_2\" [color=red] ;\n"
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ComputedBraTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool _inDottedArrow ) {
   ioGraphVizString += "  \"" + inBlockLabel + "\" -> \"_computed_goto_2\" [color=red] ;\n"
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18AbstractConditionTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool _inDottedArrow ) {
   self.mSingleInstructionTerminatorIfConditionTrue.buildTerminatorInvocationGraph (inBlockLabel, !?ioGraphVizString, false)
   self.mSingleInstructionTerminatorIfConditionFalse.buildTerminatorInvocationGraph (inBlockLabel, !?ioGraphVizString, false)
 }
@@ -114,9 +114,9 @@ override proc @ipic18AbstractConditionTerminator.buildTerminatorInvocationGraph
 //----------------------------------------------------------------------------*
 
 override proc @pic18RegisterComparisonTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool _inDottedArrow ) {
   self.mSingleInstructionTerminatorIfConditionTrue.buildTerminatorInvocationGraph (inBlockLabel, !?ioGraphVizString, false)
   self.mSingleInstructionTerminatorIfConditionFalse.buildTerminatorInvocationGraph (inBlockLabel, !?ioGraphVizString, true)
 }
@@ -124,9 +124,9 @@ override proc @pic18RegisterComparisonTerminator.buildTerminatorInvocationGraph
 //----------------------------------------------------------------------------*
 
 override proc @pic18TestRegisterTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool _inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool _inDottedArrow ) {
   self.mSingleInstructionTerminatorIfConditionTrue.buildTerminatorInvocationGraph (inBlockLabel, !?ioGraphVizString, false)
   self.mSingleInstructionTerminatorIfConditionFalse.buildTerminatorInvocationGraph (inBlockLabel, !?ioGraphVizString, true)
 }
@@ -134,9 +134,9 @@ override proc @pic18TestRegisterTerminator.buildTerminatorInvocationGraph
 //----------------------------------------------------------------------------*
 
 override proc @ipic18JumpTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool inDottedArrow ) {
   ioGraphVizString += "  \"" + inBlockLabel + "\" -> \"" + self.mLabel + "\""
   if inDottedArrow then
     ioGraphVizString += " [style=dashed]"
@@ -147,9 +147,9 @@ override proc @ipic18JumpTerminator.buildTerminatorInvocationGraph
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ConditionalJumpTerminator.buildTerminatorInvocationGraph
-  (let @lstring inBlockLabel,
-  ?!@string ioGraphVizString,
-  let @bool inDottedArrow ) {
+  (let @LocatedString inBlockLabel,
+  ?!@String ioGraphVizString,
+  let @Bool inDottedArrow ) {
   ioGraphVizString += "  \"" + inBlockLabel + "\" -> \"" + self.mTargetLabelWhenTrue + "\""
   if inDottedArrow then
     ioGraphVizString += " [style=dashed]"
@@ -169,72 +169,72 @@ override proc @ipic18ConditionalJumpTerminator.buildTerminatorInvocationGraph
 //----------------------------------------------------------------------------*
 
 override func @ipic18ReturnTerminator.needToInsertJumpInstruction
-  (?let @string _inNextBlockLabel
-  ) ->@bool {
+  (?let @String _inNextBlockLabel
+  ) ->@Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18RetlwTerminator.needToInsertJumpInstruction
-  (?let @string _inNextBlockLabel
-  ) ->@bool {
+  (?let @String _inNextBlockLabel
+  ) ->@Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18RetfieTerminator.needToInsertJumpInstruction
-  (?let @string _inNextBlockLabel
-  ) ->@bool {
+  (?let @String _inNextBlockLabel
+  ) ->@Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18JumpTerminator.needToInsertJumpInstruction
-  (?let @string inNextBlockLabel
-  ) ->@bool {
+  (?let @String inNextBlockLabel
+  ) ->@Bool {
   result = self.mLabel.string != inNextBlockLabel
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18ComputedGotoTerminator.needToInsertJumpInstruction
-  (?let @string _inNextBlockLabel
-  ) ->@bool {
+  (?let @String _inNextBlockLabel
+  ) ->@Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18ComputedRETLWTerminator.needToInsertJumpInstruction
-  (?let @string _inNextBlockLabel
-  ) ->@bool {
+  (?let @String _inNextBlockLabel
+  ) ->@Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18ConditionalJumpTerminator.needToInsertJumpInstruction
-  (?let @string _inNextBlockLabel
-  ) ->@bool {
+  (?let @String _inNextBlockLabel
+  ) ->@Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18ComputedBraTerminator.needToInsertJumpInstruction
-  (?let @string _inNextBlockLabel
-  ) ->@bool {
+  (?let @String _inNextBlockLabel
+  ) ->@Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override func @ipic18AbstractConditionTerminator.needToInsertJumpInstruction
-  (?let @string inNextBlockLabel
-  ) ->@bool {
+  (?let @String inNextBlockLabel
+  ) ->@Bool {
   result =
     self.mSingleInstructionTerminatorIfConditionTrue.needToInsertJumpInstruction (inNextBlockLabel)
     &
@@ -244,8 +244,8 @@ override func @ipic18AbstractConditionTerminator.needToInsertJumpInstruction
 //----------------------------------------------------------------------------*
 
 override func @pic18RegisterComparisonTerminator.needToInsertJumpInstruction
-  (?let @string inNextBlockLabel
-  ) ->@bool {
+  (?let @String inNextBlockLabel
+  ) ->@Bool {
   result =
     self.mSingleInstructionTerminatorIfConditionTrue.needToInsertJumpInstruction (inNextBlockLabel)
 }
@@ -253,8 +253,8 @@ override func @pic18RegisterComparisonTerminator.needToInsertJumpInstruction
 //----------------------------------------------------------------------------*
 
 override func @pic18TestRegisterTerminator.needToInsertJumpInstruction
-  (?let @string inNextBlockLabel
-  ) ->@bool {
+  (?let @String inNextBlockLabel
+  ) ->@Bool {
   result =
     self.mSingleInstructionTerminatorIfConditionTrue.needToInsertJumpInstruction (inNextBlockLabel)
 }
@@ -266,14 +266,14 @@ override func @pic18TestRegisterTerminator.needToInsertJumpInstruction
 //----------------------------------------------------------------------------*
 
 proc @ipic18AbstractBlockTerminator.buildTerminatorOrderedGraph
-  (let @lstring _inBlockLabel,
+  (let @LocatedString _inBlockLabel,
   ?!@blockInvocationGraph _ioGraph ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18JumpTerminator.buildTerminatorOrderedGraph
-  (let @lstring inBlockLabel,
+  (let @LocatedString inBlockLabel,
   ?!@blockInvocationGraph ioGraph ) {
   !?ioGraph.addEdge (!from: inBlockLabel, !to: self.mLabel)
 }
@@ -281,7 +281,7 @@ override proc @ipic18JumpTerminator.buildTerminatorOrderedGraph
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ConditionalJumpTerminator.buildTerminatorOrderedGraph
-  (let @lstring inBlockLabel,
+  (let @LocatedString inBlockLabel,
   ?!@blockInvocationGraph ioGraph ) {
   !?ioGraph.addEdge (!from: inBlockLabel, !to: self.mTargetLabelWhenTrue)
   !?ioGraph.addEdge (!from: inBlockLabel, !to: self.mTargetLabelWhenFalse)
@@ -290,7 +290,7 @@ override proc @ipic18ConditionalJumpTerminator.buildTerminatorOrderedGraph
 //----------------------------------------------------------------------------*
 
 override proc @pic18RegisterComparisonTerminator.buildTerminatorOrderedGraph
-  (let @lstring inBlockLabel,
+  (let @LocatedString inBlockLabel,
   ?!@blockInvocationGraph ioGraph ) {
   self.mSingleInstructionTerminatorIfConditionTrue.buildTerminatorOrderedGraph
     (inBlockLabel,
@@ -301,7 +301,7 @@ override proc @pic18RegisterComparisonTerminator.buildTerminatorOrderedGraph
 //----------------------------------------------------------------------------*
 
 override proc @pic18TestRegisterTerminator.buildTerminatorOrderedGraph
-  (let @lstring inBlockLabel,
+  (let @LocatedString inBlockLabel,
   ?!@blockInvocationGraph ioGraph ) {
   self.mSingleInstructionTerminatorIfConditionTrue.buildTerminatorOrderedGraph
     (inBlockLabel,
@@ -312,7 +312,7 @@ override proc @pic18TestRegisterTerminator.buildTerminatorOrderedGraph
 //----------------------------------------------------------------------------*
 
 override proc @ipic18IncDecRegisterTerminator.buildTerminatorOrderedGraph
-  (let @lstring inBlockLabel,
+  (let @LocatedString inBlockLabel,
   ?!@blockInvocationGraph ioGraph ) {
   self.mSingleInstructionTerminatorIfConditionTrue.buildTerminatorOrderedGraph
     (inBlockLabel,
@@ -327,7 +327,7 @@ override proc @ipic18IncDecRegisterTerminator.buildTerminatorOrderedGraph
 //----------------------------------------------------------------------------*
 
 override proc @pic18BitTestTerminator.buildTerminatorOrderedGraph
-  (let @lstring inBlockLabel,
+  (let @LocatedString inBlockLabel,
   ?!@blockInvocationGraph ioGraph ) {
   self.mSingleInstructionTerminatorIfConditionTrue.buildTerminatorOrderedGraph
     (inBlockLabel,
@@ -347,13 +347,13 @@ override proc @pic18BitTestTerminator.buildTerminatorOrderedGraph
 
 proc buildOrderedGraph
   (?![@ipic18Block] ioBlockList,
-  let @string inSourceFileName,
-  ?!@string ioListFileContents ) {
+  let @String inSourceFileName,
+  ?!@String ioListFileContents ) {
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "BLOCK ORDERING OPTIMIZATION".leftAndRightPadding (117, ' ') + "*\n"
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
   ioListFileContents += "Block ordering optimization:\n"
-  let @u32 n = blockDiscontinuityCount (ioBlockList)
+  let @U32 n = blockDiscontinuityCount (ioBlockList)
   ioListFileContents += "  jump count before optimization: " + n + "\n"
 //---
   print ("Block ordering optimization... ")
@@ -365,15 +365,15 @@ proc buildOrderedGraph
 //---
   var g = @blockInvocationGraph ()
   for b in  ioBlockList do
-    if b.mAddress == @u32. max then // Only relocatable block
+    if b.mAddress == @U32. max then // Only relocatable block
       !?g.addNode (b.mLabel, b.mLabel.string)
       b.mTerminator.buildTerminatorOrderedGraph (b.mLabel, !?g)
     end
   end
 //----
   g.nodesWithNoPredecessor (?*, ?let nodeList)
-  var newOrderedLabelList = [@string] ()
-  var visitedNodeSet = @stringset ()
+  var newOrderedLabelList = [@String] ()
+  var visitedNodeSet = @StringSet ()
   var clusterList = [@cluster] ()
   for node in nodeList do
     var @blockInvocationGraph gg = g.subgraphFromNodes (
@@ -391,7 +391,7 @@ proc buildOrderedGraph
     newOrderedLabelList += partialOrderedLabelList
     var cluster = [@ipic18Block] ()
     for labelName in partialOrderedLabelList do
-      symbolTable.searchKey (labelName.nowhere, ?let @u32 blockIndex)
+      symbolTable.searchKey (labelName.nowhere, ?let @U32 blockIndex)
       let @ipic18Block b = ioBlockList [blockIndex]
       cluster ++= b
     end
@@ -399,7 +399,7 @@ proc buildOrderedGraph
   end
 //----------------------- Add nodes that are involved in a circular dependance
   for b in ioBlockList do
-    if (b.mAddress == @u32.max) // Only relocatable block
+    if (b.mAddress == @U32.max) // Only relocatable block
      & not visitedNodeSet.contains (b.mLabel.string) then
       var @blockInvocationGraph gg = g.subgraphFromNodes (
         [b.mLabel],
@@ -417,7 +417,7 @@ proc buildOrderedGraph
       newOrderedLabelList += partialOrderedLabelList
       var cluster = [@ipic18Block] ()
       for labelName in partialOrderedLabelList do
-        symbolTable.searchKey (labelName.nowhere, ?let @u32 blockIndex)
+        symbolTable.searchKey (labelName.nowhere, ?let @U32 blockIndex)
         let @ipic18Block b = ioBlockList [blockIndex]
         cluster ++= b
       end
@@ -427,30 +427,30 @@ proc buildOrderedGraph
 //----------------------- Build sorted block list
   var orderedBlockList =[@ipic18Block] ()
 //--- First insert absolute blocks from 0
-  var @bool continue = true
+  var @Bool continue = true
   for b in ioBlockList while continue do
-    continue = b.mAddress != @u32. max
+    continue = b.mAddress != @U32. max
     if continue then
       orderedBlockList ++= b
     end
   end
 //--- Insert sorted blocks
   for lbl in newOrderedLabelList do
-    symbolTable.searchKey (lbl.nowhere, ?let @u32 blockIndex)
+    symbolTable.searchKey (lbl.nowhere, ?let @U32 blockIndex)
     let @ipic18Block b = ioBlockList [blockIndex]
     orderedBlockList ++= b
   end
 //--- First insert absolute blocks from the end
-  let @u32 insertionIndex = orderedBlockList.count
+  let @U32 insertionIndex = orderedBlockList.count
   continue = true
   for > b in  ioBlockList while continue do
-    continue = b.mAddress != @u32. max
+    continue = b.mAddress != @U32. max
     if continue then
       !?orderedBlockList.insert (b, !at: insertionIndex)
     end
   end
 //------------------------ Messaging
-  let @u32 p = blockDiscontinuityCount (orderedBlockList)
+  let @U32 p = blockDiscontinuityCount (orderedBlockList)
   ioListFileContents += "  jump count after optimization: " + p + "\n\n"
   print (n.string + " -> " + p + ".\n\n")
 //--- Write Graphviz file
@@ -458,13 +458,13 @@ proc buildOrderedGraph
     g.graphviz.writeToFileWhenDifferentContents (inSourceFileName+ ".blockOrderingConstraints.dot", ?*)
   end
 //--- Check block definition
-  var newSymbolSet =@stringset ()
-  var @bool ok = true
+  var newSymbolSet =@StringSet ()
+  var @Bool ok = true
   for b in  orderedBlockList do
     if newSymbolSet.contains (b.mLabel.string) then
-      let @string s = "BLOCK REORDERING INTERNAL ERROR: block \""
+      let @String s = "BLOCK REORDERING INTERNAL ERROR: block \""
       + b.mLabel + "\" is duplicated"
-      warning @location. nowhere: s
+      warning @Location. nowhere: s
       ioListFileContents += s + ".\n\n"
       ok = false
     else
@@ -473,9 +473,9 @@ proc buildOrderedGraph
   end
   for symbol in symbolTable do
     if not newSymbolSet.contains (symbol.lkey.string) then
-      let @string s = "BLOCK REORDERING INTERNAL ERROR: block \""
+      let @String s = "BLOCK REORDERING INTERNAL ERROR: block \""
       + symbol.lkey + "\" is missing"
-      warning @location. nowhere: s
+      warning @Location. nowhere: s
       ioListFileContents += s + ".\n\n"
       ok = false
     end
@@ -485,8 +485,8 @@ proc buildOrderedGraph
     ioBlockList = orderedBlockList
     displayBlockList ( "ORDERED OPTIMIZED INTERMEDIATE BLOCK REPRESENTATION", !?ioListFileContents, orderedBlockList )
   else
-    let @string s = "BLOCK REORDERING INTERNAL ERROR: reordered block list is inconsistent, it is not used anymore"
-    warning @location. nowhere: s
+    let @String s = "BLOCK REORDERING INTERNAL ERROR: reordered block list is inconsistent, it is not used anymore"
+    warning @Location. nowhere: s
     ioListFileContents += s + ".\n\n"
     displayBlockList ( "INCONSISTENT ORDERED OPTIMIZED INTERMEDIATE BLOCK REPRESENTATION (not used)", !?ioListFileContents, orderedBlockList )
   end
@@ -504,11 +504,11 @@ proc buildOrderedGraph
 
 proc buildInvocationGraph
   (let [@ipic18Block] inBlockList,
-  !@string outGraphVizString ) {
+  !@String outGraphVizString ) {
   outGraphVizString = "digraph G {\n"
   outGraphVizString += "  node [fontname=courier]\n"
   for b in inBlockList do
-    if b.mAddress != @u32. max then // Absolute bloc
+    if b.mAddress != @U32. max then // Absolute bloc
       outGraphVizString += "  \"" + b.mLabel + "\" [shape=rectangle]\n"
     end
     for i in b.mInstructionList do
@@ -521,11 +521,11 @@ proc buildInvocationGraph
 
 //----------------------------------------------------------------------------*
 
-func blockDiscontinuityCount (?let [@ipic18Block] inBlockList ) -> @u32 {
+func blockDiscontinuityCount (?let [@ipic18Block] inBlockList ) -> @U32 {
   result = 0
   for b in inBlockList do (blockIndex)
-    if b.mAddress == @u32. max then // Only relocatable block
-      let @string nextBlockLabel
+    if b.mAddress == @U32. max then // Only relocatable block
+      let @String nextBlockLabel
       if (blockIndex+1) < inBlockList.count then
         nextBlockLabel = inBlockList [blockIndex+1].mLabel.string
       else
@@ -541,15 +541,15 @@ func blockDiscontinuityCount (?let [@ipic18Block] inBlockList ) -> @u32 {
 //----------------------------------------------------------------------------*
 
 proc ipic18OptimizeBlockOrdering
-  (let @string inSourceFileName,
-  ?!@string ioListFileContents,
+  (let @String inSourceFileName,
+  ?!@String ioListFileContents,
   ?![@ipic18Block] ioGeneratedBlockList ) {
   if @buildOptionValue.generateGraphvizFiles then
-    buildInvocationGraph ( ioGeneratedBlockList, ?let @string invocationGraph )
+    buildInvocationGraph ( ioGeneratedBlockList, ?let @String invocationGraph )
     invocationGraph.writeToFileWhenDifferentContents (inSourceFileName+ ".blockInvocation.dot", ?*)
   end
 //---
-  let @bool optimize = @buildOptionValue.performOptimizations
+  let @Bool optimize = @buildOptionValue.performOptimizations
     | @buildOptionValue.optimizationFlags.containsCharacter ('B')
   if optimize then
     buildOrderedGraph ( !?ioGeneratedBlockList, inSourceFileName, !?ioListFileContents )

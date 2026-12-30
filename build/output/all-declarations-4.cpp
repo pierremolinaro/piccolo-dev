@@ -40,7 +40,7 @@ GGS_declaredRoutineMap GGS_declaredRoutineMap::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_declaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_declaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -52,36 +52,36 @@ GGS_string GGS_declaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) con
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_declaredRoutineMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_declaredRoutineMap::getter_contains (const GGS_String & inKey
                                                   COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_declaredRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_declaredRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_declaredRoutineMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_declaredRoutineMap::getter_locationForKey (const GGS_String & inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -98,10 +98,10 @@ GGS_location GGS_declaredRoutineMap::getter_locationForKey (const GGS_string & i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_declaredRoutineMap::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_declaredRoutineMap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -142,14 +142,14 @@ void GGS_declaredRoutineMap::performInsert (const GGS_declaredRoutineMap_2D_elem
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -190,11 +190,11 @@ GGS_declaredRoutineMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_declaredRoutineMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_declaredRoutineMap::getter_keySet (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -209,7 +209,7 @@ void GGS_declaredRoutineMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2D_element_3F_ GGS_declaredRoutineMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_declaredRoutineMap_2D_element_3F_ GGS_declaredRoutineMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_declaredRoutineMap_2D_element_3F_ result ;
@@ -233,11 +233,11 @@ GGS_declaredRoutineMap_2D_element_3F_ GGS_declaredRoutineMap::readSubscript__3F_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_insertKey (GGS_lstring inLKey,
-                                               GGS_lu_33__32_ inArgument0,
-                                               GGS_lu_33__32_ inArgument1,
-                                               GGS_bool inArgument2,
-                                               GGS_bool inArgument3,
+void GGS_declaredRoutineMap::setter_insertKey (GGS_LocatedString inLKey,
+                                               GGS_LocatedU_33__32_ inArgument0,
+                                               GGS_LocatedU_33__32_ inArgument1,
+                                               GGS_Bool inArgument2,
+                                               GGS_Bool inArgument3,
                                                GGS__5B_pic_31__38_PiccoloInstruction_5D_ inArgument4,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
@@ -249,11 +249,11 @@ void GGS_declaredRoutineMap::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::method_searchKey (GGS_lstring inLKey,
-                                               GGS_lu_33__32_ & outArgument0,
-                                               GGS_lu_33__32_ & outArgument1,
-                                               GGS_bool & outArgument2,
-                                               GGS_bool & outArgument3,
+void GGS_declaredRoutineMap::method_searchKey (GGS_LocatedString inLKey,
+                                               GGS_LocatedU_33__32_ & outArgument0,
+                                               GGS_LocatedU_33__32_ & outArgument1,
+                                               GGS_Bool & outArgument2,
+                                               GGS_Bool & outArgument3,
                                                GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument4,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
@@ -284,8 +284,8 @@ void GGS_declaredRoutineMap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMRequiredBankForKey (GGS_lu_33__32_ inValue,
-                                                            GGS_string inKey,
+void GGS_declaredRoutineMap::setter_setMRequiredBankForKey (GGS_LocatedU_33__32_ inValue,
+                                                            GGS_String inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -304,8 +304,8 @@ void GGS_declaredRoutineMap::setter_setMRequiredBankForKey (GGS_lu_33__32_ inVal
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMReturnedBankForKey (GGS_lu_33__32_ inValue,
-                                                            GGS_string inKey,
+void GGS_declaredRoutineMap::setter_setMReturnedBankForKey (GGS_LocatedU_33__32_ inValue,
+                                                            GGS_String inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -324,8 +324,8 @@ void GGS_declaredRoutineMap::setter_setMReturnedBankForKey (GGS_lu_33__32_ inVal
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMPreservesBankForKey (GGS_bool inValue,
-                                                             GGS_string inKey,
+void GGS_declaredRoutineMap::setter_setMPreservesBankForKey (GGS_Bool inValue,
+                                                             GGS_String inKey,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -344,8 +344,8 @@ void GGS_declaredRoutineMap::setter_setMPreservesBankForKey (GGS_bool inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMIsNoReturnForKey (GGS_bool inValue,
-                                                          GGS_string inKey,
+void GGS_declaredRoutineMap::setter_setMIsNoReturnForKey (GGS_Bool inValue,
+                                                          GGS_String inKey,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -365,7 +365,7 @@ void GGS_declaredRoutineMap::setter_setMIsNoReturnForKey (GGS_bool inValue,
 //--------------------------------------------------------------------------------------------------
 
 void GGS_declaredRoutineMap::setter_setMInstructionListForKey (GGS__5B_pic_31__38_PiccoloInstruction_5D_ inValue,
-                                                               GGS_string inKey,
+                                                               GGS_String inKey,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -400,31 +400,31 @@ GGS_declaredRoutineMap_2D_element DownEnumerator_declaredRoutineMap::current (LO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_declaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_declaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRequiredBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_declaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_declaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mReturnedBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool DownEnumerator_declaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
+GGS_Bool DownEnumerator_declaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPreservesBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool DownEnumerator_declaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
+GGS_Bool DownEnumerator_declaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsNoReturn ;
 }
 
@@ -451,31 +451,31 @@ GGS_declaredRoutineMap_2D_element UpEnumerator_declaredRoutineMap::current (LOCA
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_declaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_declaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRequiredBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_declaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_declaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mReturnedBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool UpEnumerator_declaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
+GGS_Bool UpEnumerator_declaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPreservesBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool UpEnumerator_declaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
+GGS_Bool UpEnumerator_declaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsNoReturn ;
 }
 
@@ -491,9 +491,9 @@ GGS__5B_pic_31__38_PiccoloInstruction_5D_ UpEnumerator_declaredRoutineMap::curre
 //   Extension proc @pic18PiccoloInstruction.performInlining
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_pic_31__38_PiccoloInstruction::method_performInlining (const GGS_stringset /* constinArgument__5F_inInlinedRoutineSet */,
+void cPtr_pic_31__38_PiccoloInstruction::method_performInlining (const GGS_StringSet /* constinArgument__5F_inInlinedRoutineSet */,
                                                                  const GGS_declaredRoutineMap /* constinArgument__5F_inDeclaredRoutineMap */,
-                                                                 const GGS_stringset /* constinArgument__5F_inCurrentlyInlinedRoutineSet */,
+                                                                 const GGS_StringSet /* constinArgument__5F_inCurrentlyInlinedRoutineSet */,
                                                                  GGS__5B_pic_31__38_PiccoloInstruction_5D_ & ioArgument_ioInstructionList,
                                                                  Compiler * /* inCompiler */
                                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -504,9 +504,9 @@ void cPtr_pic_31__38_PiccoloInstruction::method_performInlining (const GGS_strin
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_performInlining (cPtr_pic_31__38_PiccoloInstruction * inObject,
-                                          const GGS_stringset constin__5F_inInlinedRoutineSet,
+                                          const GGS_StringSet constin__5F_inInlinedRoutineSet,
                                           const GGS_declaredRoutineMap constin__5F_inDeclaredRoutineMap,
-                                          const GGS_stringset constin__5F_inCurrentlyInlinedRoutineSet,
+                                          const GGS_StringSet constin__5F_inCurrentlyInlinedRoutineSet,
                                           GGS__5B_pic_31__38_PiccoloInstruction_5D_ & io_ioInstructionList,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
@@ -257649,6 +257649,6 @@ const DirectoryWrapper gWrapperDirectory_0_embeddedDevices (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_filewrapper GGS_embeddedDevices::class_func_contents (UNUSED_LOCATION_ARGS) {
-  return GGS_filewrapper (gWrapperDirectory_0_embeddedDevices) ;
+GGS_AnyFilewrapper GGS_embeddedDevices::class_func_contents (UNUSED_LOCATION_ARGS) {
+  return GGS_AnyFilewrapper (gWrapperDirectory_0_embeddedDevices) ;
 }

@@ -5,28 +5,28 @@
 //----------------------------------------------------------------------------*
 
 proc @registerExpression.analyzeRegisterExpression
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?writeAccess:let @bool inWriteAccess,
+  ?writeAccess:let @Bool inWriteAccess,
   !@ipic18_intermediate_registerExpression outIPICregisterDescription,
   !@bitSliceTable outBitSliceTable,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
-  self.mOffset.eval (inRegisterTable, inConstantMap, ?let @s64 offset, !?ioUsedRegisters)
+  self.mOffset.eval (inRegisterTable, inConstantMap, ?let @S64 offset, !?ioUsedRegisters)
   ioUsedRegisters ++= self.mRegisterName.string
 //--- Build assembly string
-  var @string assemblyString = self.mRegisterName.string
+  var @String assemblyString = self.mRegisterName.string
   if offset > 0 then
     assemblyString += " + " + offset.u32.hexString
   end
 //---
-  var @u32 registerAddress = 0
+  var @U32 registerAddress = 0
   inRegisterTable.searchKey
     (self.mRegisterName,
     ?let registerAddressList,
-    ?let @u32 size,
+    ?let @U32 size,
     ?outBitSliceTable,
     ?*,
     ?let protection
@@ -39,19 +39,19 @@ proc @registerExpression.analyzeRegisterExpression
     error self.mEndOfOffsetExpression: "this offset is too large: should be lower than " + size.string
   end
 //---
-  var @bool found = false
+  var @Bool found = false
   for r in registerAddressList while not found do
     found = (r < inAccessBankSplitOffset) | (r >= (0x0F00 + inAccessBankSplitOffset))
     registerAddress = r
   end
-  var @bool needsBSRaccess = false
+  var @Bool needsBSRaccess = false
   if not found then
     needsBSRaccess = true
     registerAddress = registerAddressList.first
-    let @u32 neededBank = registerAddress >> 8
+    let @U32 neededBank = registerAddress >> 8
     if (neededBank != inCurrentBank) then
-      var @string errorMessage = "Accessing the '" + self.mRegisterName + "' needs the bank selection set to " + neededBank.string
-      if inCurrentBank == @u32.max then
+      var @String errorMessage = "Accessing the '" + self.mRegisterName + "' needs the bank selection set to " + neededBank.string
+      if inCurrentBank == @U32.max then
         errorMessage += ", but current bank selection cannot be known"
       else
         errorMessage += ", but current bank selection is set to " + inCurrentBank.string
@@ -72,21 +72,21 @@ proc @registerExpression.analyzeRegisterExpression
 proc @registerExpression.analyzeRegisterExpressionWithoutCheckingBank
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?writeAccess:let @bool inWriteAccess,
+  ?writeAccess:let @Bool inWriteAccess,
   !@ipic18_intermediate_registerExpressionWithoutBSRIndication outIPICregisterDescription,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
   ioUsedRegisters ++= self.mRegisterName.string
 //--- Build assembly string
-  var @string assemblyString = self.mRegisterName.string
-  self.mOffset.eval (inRegisterTable, inConstantMap, ?let @s64 offset, !?ioUsedRegisters)
+  var @String assemblyString = self.mRegisterName.string
+  self.mOffset.eval (inRegisterTable, inConstantMap, ?let @S64 offset, !?ioUsedRegisters)
   if offset > 0 then
     assemblyString += " + " + offset.u32.hexString
   end
 //---
-  inRegisterTable.searchKey (self.mRegisterName, ?let [@u32] registerAddressList, ?let @u32 size, ?2*, ?let protection)
+  inRegisterTable.searchKey (self.mRegisterName, ?let [@U32] registerAddressList, ?let @U32 size, ?2*, ?let protection)
   inRegisterTable.checkPrivateAccess (self.mRegisterName, !write:inWriteAccess, protection)
-  let @u32 registerAddress = registerAddressList.first
+  let @U32 registerAddress = registerAddressList.first
 //---
   if offset.u32 >= size then
     error self.mEndOfOffsetExpression: "this offset is too large: should be lower than " + size.string
@@ -103,14 +103,14 @@ proc @registerExpression.analyzeRegisterExpressionWithoutCheckingBank
 proc @registerExpression.getRegisterAddress
   (let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?writeAccess:let @bool inWriteAccess,
-  ?!@stringset ioUsedRegisters,
-  !@u32 outRegisterAddress
+  ?writeAccess:let @Bool inWriteAccess,
+  ?!@StringSet ioUsedRegisters,
+  !@U32 outRegisterAddress
 ) {
-  inRegisterTable.searchKey (self.mRegisterName, ?let [@u32] registerAddressList, ?let @u32 size, ?2*, ?let protection)
+  inRegisterTable.searchKey (self.mRegisterName, ?let [@U32] registerAddressList, ?let @U32 size, ?2*, ?let protection)
   inRegisterTable.checkPrivateAccess (self.mRegisterName, !write:inWriteAccess, protection)
 //---
-  self.mOffset.eval (inRegisterTable, inConstantMap, ?let @s64 offset, !?ioUsedRegisters)
+  self.mOffset.eval (inRegisterTable, inConstantMap, ?let @S64 offset, !?ioUsedRegisters)
   if offset < 0 then
     error self.mEndOfOffsetExpression: "offset (" + offset + ") should be >= 0" spoil outRegisterAddress
   elsif offset.u32 >= size then
@@ -125,14 +125,14 @@ proc @registerExpression.getRegisterAddress
 
 
 override proc @pic18Instruction_withNoOperand.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset _ioUsedRegisters,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet _ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
   outInstruction = @ipic18InstructionWithNoOperand (
     self.mInstructionLocation,
@@ -142,14 +142,14 @@ override proc @pic18Instruction_withNoOperand.analyzeSimpleInstruction
 //----------------------------------------------------------------------------*
 
 override proc @pic18Instruction_FDA.analyzeSimpleInstruction
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset ioUsedRegisters,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction
 ) {
   self.mRegisterExpression.analyzeRegisterExpression
@@ -173,14 +173,14 @@ override proc @pic18Instruction_FDA.analyzeSimpleInstruction
 //----------------------------------------------------------------------------*
 
 override proc @pic18Instruction_FA.analyzeSimpleInstruction
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset ioUsedRegisters,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -200,7 +200,7 @@ override proc @pic18Instruction_FA.analyzeSimpleInstruction
   case negf : code = @FA_sequential_instruction_base_code. negf
   case setf : code = @FA_sequential_instruction_base_code. setf
   case cpfseq, cpfsgt, cpfslt, tstfsz :
-    error @location. nowhere : "*** INTERNAL ERROR ***" spoil code
+    error @Location. nowhere : "*** INTERNAL ERROR ***" spoil code
   end
   outInstruction = @ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
@@ -211,14 +211,14 @@ override proc @pic18Instruction_FA.analyzeSimpleInstruction
 //----------------------------------------------------------------------------*
 
 override proc @pic18Instruction_MOVFF.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset ioUsedRegisters,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
   self.mSourceRegisterName.analyzeRegisterExpressionWithoutCheckingBank
     (inRegisterTable,
@@ -243,14 +243,14 @@ override proc @pic18Instruction_MOVFF.analyzeSimpleInstruction
 //----------------------------------------------------*
 
 override proc @pic18Instruction_FBA.analyzeSimpleInstruction
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset ioUsedRegisters,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -267,7 +267,7 @@ override proc @pic18Instruction_FBA.analyzeSimpleInstruction
     inConstantMap,
     !?ioUsedRegisters,
     bitSliceTable,
-    ?let @u32 bitNumber
+    ?let @U32 bitNumber
   )
   outInstruction = @ipic18_intermediate_instruction_FBA (
     self.mInstructionLocation,
@@ -279,16 +279,16 @@ override proc @pic18Instruction_FBA.analyzeSimpleInstruction
 //----------------------------------------------------*
 
 override proc @pic18Instruction_literalOperation.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset ioUsedRegisters,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
-  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
+  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @S64 result, !?ioUsedRegisters)
 //---
    if (result > 255) | (result < -128) then
      error self.mInstructionLocation:"immediate value is evaluated as " + result.string + " (should be between -128 and 255)"
@@ -303,16 +303,16 @@ override proc @pic18Instruction_literalOperation.analyzeSimpleInstruction
 //----------------------------------------------------*
 
 override proc @pic18Instruction_fnop.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset ioUsedRegisters,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
-  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
+  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @S64 result, !?ioUsedRegisters)
 //---
    if (result > 0xFFF) | (result < 0) then
      error self.mInstructionLocation:"immediate value is evaluated as " + result.string + " (should be between 0 and 4095)"
@@ -326,20 +326,20 @@ override proc @pic18Instruction_fnop.analyzeSimpleInstruction
 //----------------------------------------------------*
 
 override proc @pic18Instruction_LFSR.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset ioUsedRegisters,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
   if self.mFSRindex.u32 > 2 then
     error self.mFSRindex:"the LFSR register idx (" + self.mFSRindex.u32.string + ") should be lower or equal to 2"
   end
 //---
-  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
+  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @S64 result, !?ioUsedRegisters)
 //---
   if (result > 0xFFF) | (result < 0) then
     error self.mInstructionLocation:"immediate value is evaluated as " + result.string + " (should be between 0 and 4095)"
@@ -353,21 +353,21 @@ override proc @pic18Instruction_LFSR.analyzeSimpleInstruction
 //----------------------------------------------------*
 
 override proc @pic18Instruction_JSR.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
-  ?!@stringset _ioUsedRegisters,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
+  ?!@StringSet _ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction ) {
 //--- Check instruction
-  inRoutineMap.searchKey (self.mTargetLabel, ?let @bool isNoReturn, ?let @u32 requiredBank, ?let @u32 returnedBank, ?let @bool preservesBank)
-  if (requiredBank != @u32.max) & (requiredBank != ioCurrentBank) then
-    var @string errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
+  inRoutineMap.searchKey (self.mTargetLabel, ?let @Bool isNoReturn, ?let @U32 requiredBank, ?let @U32 returnedBank, ?let @Bool preservesBank)
+  if (requiredBank != @U32.max) & (requiredBank != ioCurrentBank) then
+    var @String errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
     errorMessage += ", but bank selection "
-    if ioCurrentBank == @u32.max then
+    if ioCurrentBank == @U32.max then
       errorMessage += "is not defined"
     else
       errorMessage += "is set to " + ioCurrentBank.string
@@ -394,25 +394,25 @@ override proc @pic18Instruction_JSR.analyzeSimpleInstruction
 
 
 override proc @pic18Instruction_checkbank.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] _ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
   if self.mBankIndex > 15 then
     error self.mInstructionLocation:"Bank index should be <= 15"
-  elsif ioCurrentBank == @u32.max then
+  elsif ioCurrentBank == @U32.max then
     error self.mInstructionLocation:"checkbank fail: there is no selected bank"
   elsif ioCurrentBank != self.mBankIndex then
     error self.mInstructionLocation:"checkbank fail: the selected bank is " + ioCurrentBank + ", required bank is " + self.mBankIndex
@@ -423,46 +423,46 @@ override proc @pic18Instruction_checkbank.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_checknobank.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] _ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
-  if ioCurrentBank != @u32.max then
+  if ioCurrentBank != @U32.max then
     error self.mInstructionLocation:"checknobank fail: the " + ioCurrentBank + " bank is selected"
-    ioCurrentBank = @u32.max
+    ioCurrentBank = @U32.max
   end
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @pic18PiccoloSimpleInstruction.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   self.analyzeSimpleInstruction
     (inAccessBankSplitOffset,
     inRoutineMap,
@@ -474,27 +474,27 @@ override proc @pic18PiccoloSimpleInstruction.analyze
     !?ioUsedRegisters,
     ?let @ipic18SequentialInstruction instruction
   )
-  ioGeneratedInstructionList ++= @(instruction, @u32.max, 0)
+  ioGeneratedInstructionList ++= @(instruction, @U32.max, 0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_FOREVER.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   switch inRoutineKind
   case regularRoutine :
     error self.mInstructionLocation:"a regular routine does not accept the \"forever\" instruction"
@@ -502,17 +502,17 @@ override proc @pic18Instruction_FOREVER.analyze
   case interruptRoutine :
     error self.mInstructionLocation:"an interrupt routine does not accept the \"forever\" instruction"
   end
-  let @u32 finalBank = ioCurrentBank
+  let @U32 finalBank = ioCurrentBank
 //--- Get loop label
-  let loopLabel = @lstring ( ".L" + ioLocalLabelIndex, self.mInstructionLocation)
+  let loopLabel = @LocatedString ( ".L" + ioLocalLabelIndex, self.mInstructionLocation)
   ioLocalLabelIndex += 1
 //--- Store current block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18JumpTerminator ( self.mInstructionLocation, loopLabel, @jumpInstructionKind. ipicRelative),
-    @u32.max,
+    @U32.max,
     0
   )
 //--- Analyze instruction list
@@ -541,11 +541,11 @@ override proc @pic18Instruction_FOREVER.analyze
     error self.mEndOfInstructionList:"\"forever\" instruction list execution is endless"
   else
     ioGeneratedBlockList ++= @ipic18Block (
-      @u32.max, // relocatable
+      @U32.max, // relocatable
       ioBlockLabel,
       ioGeneratedInstructionList,
       @ipic18JumpTerminator ( self.mInstructionLocation, loopLabel, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @U32.max,
       0
    )
   end
@@ -560,46 +560,46 @@ override proc @pic18Instruction_FOREVER.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_nobanksel.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] _ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
   if inShouldPreserveBSR then
     error self.mInstructionLocation: "cannot use \"nobank\" here: bank selection should be preserved (use it in a \"banksave\" construct)"
   end
-  ioCurrentBank = @u32.max
+  ioCurrentBank = @U32.max
 //--- Generates no code
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_savebank.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
 //--- Get values for BSR register
   let bsrregister = @registerExpression (
@@ -628,11 +628,11 @@ override proc @pic18Instruction_savebank.analyze
     bsr_ipicregisterdescription,
     save_IPICregisterDescription
   ),
-  @u32.max,
+  @U32.max,
   0
   )
 //--- Generate instruction list
-  var @u32 finalBank = ioCurrentBank
+  var @U32 finalBank = ioCurrentBank
   analyzeInstructionList (
     self.mInstructionList,
     !?ioGeneratedBlockList,
@@ -660,31 +660,31 @@ override proc @pic18Instruction_savebank.analyze
     save_IPICregisterDescription,
     bsr_ipicregisterdescription
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_repetitionStatique.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //--- Solve immediat expression
-  self.mLowerBoundExpression.eval (inRegisterTable, inConstantMap, ?let @s64 lowerBound, !?ioUsedRegisters)
-  self.mUpperBoundExpression.eval (inRegisterTable, inConstantMap, ?let @s64 upperBound, !?ioUsedRegisters)
+  self.mLowerBoundExpression.eval (inRegisterTable, inConstantMap, ?let @S64 lowerBound, !?ioUsedRegisters)
+  self.mUpperBoundExpression.eval (inRegisterTable, inConstantMap, ?let @S64 upperBound, !?ioUsedRegisters)
 //---
   if lowerBound > upperBound then
     error self.mInstructionLocation: "lower bound (" + lowerBound + ") greater then upper bound (" + upperBound + ")"
@@ -692,7 +692,7 @@ override proc @pic18Instruction_repetitionStatique.analyze
     error self.mInstructionLocation:"repeat count (" + (upperBound - lowerBound) + ") too large (should be <= 0xFF_FFFF)"
   end
 //--- Generate instruction list (first pass, for lower bound)
-  var @u32 finalBank = ioCurrentBank
+  var @U32 finalBank = ioCurrentBank
   var tempConstantMap = inConstantMap
   !?tempConstantMap.insertKey (self.mConstantName, lowerBound)
   analyzeInstructionList (
@@ -721,7 +721,7 @@ override proc @pic18Instruction_repetitionStatique.analyze
   end
 //--- Generate instruction list (other passes)
   var idx = lowerBound + 1
-  loop while (idx <= upperBound) && (@application.errorCount == 0) do
+  loop while (idx <= upperBound) && (@Application.errorCount == 0) do
     var constantMap = inConstantMap
     !?constantMap.insertKey (self.mConstantName, idx)
     analyzeInstructionList (
@@ -749,30 +749,30 @@ override proc @pic18Instruction_repetitionStatique.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_banksel.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
   if inShouldPreserveBSR then
     error self.mInstructionLocation: "cannot use \"banksel\" here: bank selection should be preserved (use \"banksave\" instruction)"
   end
   if self.mBankIndex.u32 > 15 then
     error self.mBankIndex:"selected bank idx should be lower or equal to 15"
-    ioCurrentBank = @u32.max // No selected bank
+    ioCurrentBank = @U32.max // No selected bank
   elsif self.mBankIndex.u32 != ioCurrentBank then
     ioCurrentBank = self.mBankIndex.u32
-    ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_MOVLB ( self.mInstructionLocation, self.mBankIndex), @u32.max, 0)
+    ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_MOVLB ( self.mInstructionLocation, self.mBankIndex), @U32.max, 0)
   elsif self.mWarningOnUselessBanksel then
     warning self.mBankIndex:"useless instruction: the bank " + ioCurrentBank.string + " is already selected"
   end
@@ -781,21 +781,21 @@ override proc @pic18Instruction_banksel.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_banksel_register.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
   if inShouldPreserveBSR then
     error self.mInstructionLocation: "cannot use \"banksel\" here: bank selection should be preserved (use \"banksave\" instruction)"
@@ -807,15 +807,15 @@ override proc @pic18Instruction_banksel_register.analyze
     !?ioUsedRegisters,
     ?let registerAddress
   )
-//  let @u32 registerAddress = [mRegisterExpression getRegisterAddress !inRegisterTable]
-  let @u32 newBank = registerAddress >> 8
+//  let @U32 registerAddress = [mRegisterExpression getRegisterAddress !inRegisterTable]
+  let @U32 newBank = registerAddress >> 8
   if ioCurrentBank != newBank then
     ioCurrentBank = newBank
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_MOVLB (
       self.mInstructionLocation,
-      @lu32 ( newBank, self.mRegisterExpression.mRegisterName.location)
+      @LocatedU32 ( newBank, self.mRegisterExpression.mRegisterName.location)
     ),
-    @u32.max,
+    @U32.max,
     0)
   elsif self.mWarningOnUselessBanksel then
     warning self.mRegisterExpression.mRegisterName:"useless instruction: the bank " + newBank + " is already selected"
@@ -825,14 +825,14 @@ override proc @pic18Instruction_banksel_register.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_TBLRD.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset _ioUsedRegisters,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet _ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction
 ) {
   outInstruction = @ipic18_intermediate_instruction_TBLRD (
@@ -843,14 +843,14 @@ override proc @pic18Instruction_TBLRD.analyzeSimpleInstruction
 //----------------------------------------------------*
 
 override proc @pic18Instruction_TBLWT.analyzeSimpleInstruction
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
-  ?!@stringset _ioUsedRegisters,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
+  ?!@StringSet _ioUsedRegisters,
   !@ipic18SequentialInstruction outInstruction
 ) {
   outInstruction = @ipic18_intermediate_instruction_TBLWT (
@@ -861,21 +861,21 @@ override proc @pic18Instruction_TBLWT.analyzeSimpleInstruction
 //----------------------------------------------------*
 
 override proc @pic18Instruction_MNOP.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //---
   if self.mOccurrenceFactor.u32 == 0 then
     warning self.mOccurrenceFactor:"occurrence argument is zero: no generated code"
@@ -885,28 +885,28 @@ override proc @pic18Instruction_MNOP.analyze
     self.mInstructionLocation,
     self.mOccurrenceFactor
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_NOPBRA.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //---
   if self.mOccurrenceFactor.u32 == 0 then
     warning self.mOccurrenceFactor:"occurrence argument is zero: no generated code"
@@ -916,37 +916,37 @@ override proc @pic18Instruction_NOPBRA.analyze
     self.mInstructionLocation,
     self.mOccurrenceFactor
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_LTBLPTR.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
-  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
+  ?!@StringSet ioUsedRegisters ) {
+  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @S64 result, !?ioUsedRegisters)
 //---
   if (result > 0xFF_FFFF) | (result < 0) then
     error self.mInstructionLocation:"immediate value is evaluated as " + result.string + " (should be between 0 and 0xFF_FFFF)"
   end
-  let @u32 address = result.u32
+  let @U32 address = result.u32
 //--- Upper byte
   let tblptru = @registerExpression (
-    @lstring ( "TBLPTRU", self.mInstructionLocation),
+    @LocatedString ( "TBLPTRU", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -960,14 +960,14 @@ override proc @pic18Instruction_LTBLPTR.analyze
     ?*,
     !?ioUsedRegisters
   )
-  let @u32 upper = address >> 16
+  let @U32 upper = address >> 16
   if upper == 0 then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
       @FA_sequential_instruction_base_code. clrf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   elsif upper == 0xFF then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
@@ -975,7 +975,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
       @FA_sequential_instruction_base_code. setf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   else
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
@@ -983,19 +983,19 @@ override proc @pic18Instruction_LTBLPTR.analyze
       @literal_instruction_opcode. movlw,
       upper
     ),
-    @u32.max,
+    @U32.max,
     0)
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
       @FA_sequential_instruction_base_code. movwf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   end
 //--- High byte
   let tblptrh = @registerExpression (
-    @lstring ( "TBLPTRH", self.mInstructionLocation),
+    @LocatedString ( "TBLPTRH", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1009,14 +1009,14 @@ override proc @pic18Instruction_LTBLPTR.analyze
     ?*,
     !?ioUsedRegisters
   )
-  let @u32 high = (address >> 8) & 0xFF
+  let @U32 high = (address >> 8) & 0xFF
   if high == 0 then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
       @FA_sequential_instruction_base_code. clrf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   elsif high == 0xFF then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
@@ -1024,7 +1024,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
       @FA_sequential_instruction_base_code. setf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   else
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
@@ -1032,19 +1032,19 @@ override proc @pic18Instruction_LTBLPTR.analyze
       @literal_instruction_opcode. movlw,
       high
     ),
-    @u32.max,
+    @U32.max,
     0)
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
       @FA_sequential_instruction_base_code. movwf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   end
 //--- Low byte
   let tblptrl = @registerExpression (
-    @lstring ("TBLPTRL", self.mInstructionLocation),
+    @LocatedString ("TBLPTRL", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1058,14 +1058,14 @@ override proc @pic18Instruction_LTBLPTR.analyze
     ?*,
     !?ioUsedRegisters
   )
-  let @u32 low = address & 0xFF
+  let @U32 low = address & 0xFF
   if low == 0 then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
       @FA_sequential_instruction_base_code. clrf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   elsif low == 0xFF then
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
@@ -1073,7 +1073,7 @@ override proc @pic18Instruction_LTBLPTR.analyze
       @FA_sequential_instruction_base_code. setf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   else
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
@@ -1081,14 +1081,14 @@ override proc @pic18Instruction_LTBLPTR.analyze
       @literal_instruction_opcode. movlw,
       low
     ),
-    @u32.max,
+    @U32.max,
     0)
     ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
       self.mInstructionLocation,
       @FA_sequential_instruction_base_code. movwf,
       outIPICregisterDescription
     ),
-    @u32.max,
+    @U32.max,
     0)
   end
 }
@@ -1096,23 +1096,23 @@ override proc @pic18Instruction_LTBLPTR.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_LDATA16PTR.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
-  inDataMap.searchKey (self.mDataName, ?let [@u32] data, ?let isData8)
+  inDataMap.searchKey (self.mDataName, ?let [@U32] data, ?let isData8)
   if isData8 then
     error self.mDataName : "this data is a byte array; use ldata8ptr"
   end
@@ -1122,7 +1122,7 @@ override proc @pic18Instruction_LDATA16PTR.analyze
   end
 //--- Upper byte
   let tblptru = @registerExpression (
-    @lstring ( "TBLPTRU", self.mInstructionLocation),
+    @LocatedString ( "TBLPTRU", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1142,19 +1142,19 @@ override proc @pic18Instruction_LDATA16PTR.analyze
     self.mDataIndex.u32 * 2,
     16
   ),
-  @u32.max,
+  @U32.max,
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
     @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
-  @u32.max,
+  @U32.max,
   0
   )
 //--- High byte
   let tblptrh = @registerExpression (
-    @lstring ("TBLPTRH", self.mInstructionLocation),
+    @LocatedString ("TBLPTRH", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1174,19 +1174,19 @@ override proc @pic18Instruction_LDATA16PTR.analyze
     self.mDataIndex.u32 * 2,
     8
   ),
-  @u32.max,
+  @U32.max,
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
     @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
-  @u32.max,
+  @U32.max,
   0
   )
 //--- Low byte
   let tblptrl = @registerExpression (
-    @lstring ( "TBLPTRL", self.mInstructionLocation),
+    @LocatedString ( "TBLPTRL", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1206,37 +1206,37 @@ override proc @pic18Instruction_LDATA16PTR.analyze
     self.mDataIndex.u32 * 2,
     0
   ),
-  @u32.max,
+  @U32.max,
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
     @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_LDATA8PTR.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
-  inDataMap.searchKey (self.mDataName, ?let [@u32] data, ?let isData8)
+  inDataMap.searchKey (self.mDataName, ?let [@U32] data, ?let isData8)
   if not isData8 then
     error self.mDataName : "this data is a 16-bit word array; use ldata16ptr"
   end
@@ -1246,7 +1246,7 @@ override proc @pic18Instruction_LDATA8PTR.analyze
   end
 //--- Upper byte
   let tblptru = @registerExpression (
-    @lstring ( "TBLPTRU", self.mInstructionLocation),
+    @LocatedString ( "TBLPTRU", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1266,19 +1266,19 @@ override proc @pic18Instruction_LDATA8PTR.analyze
     self.mDataIndex.u32,
     16
   ),
-  @u32.max,
+  @U32.max,
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
     @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
-  @u32.max,
+  @U32.max,
   0
   )
 //--- High byte
   let tblptrh = @registerExpression (
-    @lstring ("TBLPTRH", self.mInstructionLocation),
+    @LocatedString ("TBLPTRH", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1298,19 +1298,19 @@ override proc @pic18Instruction_LDATA8PTR.analyze
     self.mDataIndex.u32,
     8
   ),
-  @u32.max,
+  @U32.max,
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
     @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
-  @u32.max,
+  @U32.max,
   0
   )
 //--- Low byte
   let tblptrl = @registerExpression (
-    @lstring ( "TBLPTRL", self.mInstructionLocation),
+    @LocatedString ( "TBLPTRL", self.mInstructionLocation),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -1330,41 +1330,41 @@ override proc @pic18Instruction_LDATA8PTR.analyze
     self.mDataIndex.u32,
     0
   ),
-  @u32.max,
+  @U32.max,
   0)
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_FA (
     self.mInstructionLocation,
     @FA_sequential_instruction_base_code. movwf,
     outIPICregisterDescription
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_JUMP.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
-  inRoutineMap.searchKey (self.mTargetLabel, ?let @bool isNoReturn, ?let @u32 requiredBank, ?*, ?*)
-  if (requiredBank != @u32.max) & (requiredBank != ioCurrentBank) then
-    var @string errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
+  inRoutineMap.searchKey (self.mTargetLabel, ?let @Bool isNoReturn, ?let @U32 requiredBank, ?*, ?*)
+  if (requiredBank != @U32.max) & (requiredBank != ioCurrentBank) then
+    var @String errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
     errorMessage += ", but bank selection "
-    if ioCurrentBank == @u32.max then
+    if ioCurrentBank == @U32.max then
       errorMessage += "is not defined"
     else
       errorMessage += "is set to " + ioCurrentBank.string
@@ -1376,11 +1376,11 @@ override proc @pic18Instruction_JUMP.analyze
   end
 //--- Build block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18JumpTerminator ( self.mInstructionLocation, self.mTargetLabel, @jumpInstructionKind. ipicRelative),
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -1391,30 +1391,30 @@ override proc @pic18Instruction_JUMP.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_computed_rcall.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //---
-  var @bool someReturnsBank = false
-  var @u32 returnedBankSelection = ioCurrentBank
+  var @Bool someReturnsBank = false
+  var @U32 returnedBankSelection = ioCurrentBank
   for t in self.mTargetLabels do
-    inRoutineMap.searchKey (t, ?let @bool isNoReturn, ?let @u32 requiredBank, ?let @u32 returnedBank, ?let @bool preservesBank)
-    if (requiredBank != @u32.max) & (requiredBank != ioCurrentBank) then
-      var @string errorMessage = "the routine '" + t + "' requires bank selection to be set to " + requiredBank.string
+    inRoutineMap.searchKey (t, ?let @Bool isNoReturn, ?let @U32 requiredBank, ?let @U32 returnedBank, ?let @Bool preservesBank)
+    if (requiredBank != @U32.max) & (requiredBank != ioCurrentBank) then
+      var @String errorMessage = "the routine '" + t + "' requires bank selection to be set to " + requiredBank.string
       errorMessage += ", but bank selection "
-      if ioCurrentBank == @u32.max then
+      if ioCurrentBank == @U32.max then
         errorMessage += "is not defined"
       else
         errorMessage += "is set to " + ioCurrentBank.string
@@ -1431,14 +1431,14 @@ override proc @pic18Instruction_computed_rcall.analyze
         returnedBankSelection = returnedBank
         someReturnsBank = true
       elsif returnedBankSelection != returnedBank then
-        var @string errorMessage = "the '" + t + "' routine returns "
-        if returnedBank == @u32.max then
+        var @String errorMessage = "the '" + t + "' routine returns "
+        if returnedBank == @U32.max then
           errorMessage += "no bank selection"
         else
           errorMessage += "bank selection set to  "+ returnedBank.string
         end
         errorMessage += ", but previous routine(s) return(s) "
-        if returnedBankSelection == @u32.max then
+        if returnedBankSelection == @U32.max then
           errorMessage += "no bank selection"
         else
           errorMessage += "bank selection set to  "+ returnedBankSelection.string
@@ -1451,7 +1451,7 @@ override proc @pic18Instruction_computed_rcall.analyze
 //---
   ioCurrentBank = returnedBankSelection
 //---
-  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @s64 size, !?ioUsedRegisters)
+  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @S64 size, !?ioUsedRegisters)
   if size < 2 then
     error self.mInstructionLocation:"the computed range (" + size.string + ") should be greater or equal to 2"
   elsif size > 64 then
@@ -1462,7 +1462,7 @@ override proc @pic18Instruction_computed_rcall.analyze
 //---
   var targetInstructionList =[@ipic18SequentialInstructionWithMinMax] ()
   for t in  self.mTargetLabels do
-    targetInstructionList ++= @(@ipic18_intermediate_JSR (t.location, t, .relative), @u32.max, 0)
+    targetInstructionList ++= @(@ipic18_intermediate_JSR (t.location, t, .relative), @U32.max, 0)
   end
 //---
   ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_computed_rcall (
@@ -1470,35 +1470,35 @@ override proc @pic18Instruction_computed_rcall.analyze
     targetInstructionList,
     self.mUsesRelativeCall
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_computed_goto.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //---
   for t in self.mTargetLabels do
-    inRoutineMap.searchKey (t, ?let @bool isNoReturn, ?let @u32 requiredBank, ?*, ?*)
-    if (requiredBank != @u32.max) & (requiredBank != ioCurrentBank) then
-      var @string errorMessage = "the routine '" + t + "' requires bank selection to be set to " + requiredBank.string
+    inRoutineMap.searchKey (t, ?let @Bool isNoReturn, ?let @U32 requiredBank, ?*, ?*)
+    if (requiredBank != @U32.max) & (requiredBank != ioCurrentBank) then
+      var @String errorMessage = "the routine '" + t + "' requires bank selection to be set to " + requiredBank.string
       errorMessage += ", but bank selection "
-      if ioCurrentBank == @u32.max then
+      if ioCurrentBank == @U32.max then
         errorMessage += "is not defined"
       else
         errorMessage += "is set to " + ioCurrentBank.string
@@ -1516,7 +1516,7 @@ override proc @pic18Instruction_computed_goto.analyze
     error self.mInstructionLocation:"an interrupt routine does not accept computed goto instruction"
   end
 //---
-  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @s64 size, !?ioUsedRegisters)
+  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @S64 size, !?ioUsedRegisters)
   if size < 2 then
     error self.mInstructionLocation:"the computed range (" + size.string + ") should be greater or equal to 2"
   elsif size > 64 then
@@ -1526,14 +1526,14 @@ override proc @pic18Instruction_computed_goto.analyze
   end
 //--- Build block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18ComputedGotoTerminator (
       self.mInstructionLocation,
       self.mTargetLabels,
       self.mUsesRelativeCall),
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -1544,32 +1544,32 @@ override proc @pic18Instruction_computed_goto.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_computed_bra.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //---
-  var @bool allPreserveBankSetting = true
-  var @bool allReturnBank = true
-  var returnedBankValue =@u32.max
+  var @Bool allPreserveBankSetting = true
+  var @Bool allReturnBank = true
+  var returnedBankValue =@U32.max
   for t in self.mTargetLabels do
-    inRoutineMap.searchKey (t, ?let @bool isNoReturn, ?let @u32 requiredBank, ?let @u32 returnedBank, ?let @bool preservesBank)
+    inRoutineMap.searchKey (t, ?let @Bool isNoReturn, ?let @U32 requiredBank, ?let @U32 returnedBank, ?let @Bool preservesBank)
   //--- Check bank "requires"
-    if (requiredBank != @u32.max) & (requiredBank != ioCurrentBank) then
-      var @string errorMessage = "the routine '" + t + "' requires bank selection to be set to " + requiredBank.string
+    if (requiredBank != @U32.max) & (requiredBank != ioCurrentBank) then
+      var @String errorMessage = "the routine '" + t + "' requires bank selection to be set to " + requiredBank.string
       errorMessage += ", but bank selection "
-      if ioCurrentBank == @u32.max then
+      if ioCurrentBank == @U32.max then
         errorMessage += "is not defined"
       else
         errorMessage += "is set to " + ioCurrentBank.string
@@ -1579,7 +1579,7 @@ override proc @pic18Instruction_computed_bra.analyze
   //--- Check bank "preserved", "ensures"
     if preservesBank then
       allReturnBank = false
-    elsif (returnedBankValue != @u32.max) & (returnedBankValue != returnedBank) then
+    elsif (returnedBankValue != @U32.max) & (returnedBankValue != returnedBank) then
       error t :"this routine ensures setting of bank '" + returnedBank.string + "', but "
       + "previous routine(s) ensure setting of bank '" + returnedBankValue.string + "'."
     else
@@ -1607,7 +1607,7 @@ override proc @pic18Instruction_computed_bra.analyze
     error self.mInstructionLocation:"an interrupt routine does not accept computed bra instruction"
   end
 //---
-  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @s64 size, !?ioUsedRegisters)
+  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @S64 size, !?ioUsedRegisters)
   if size < 2 then
     error self.mInstructionLocation:"the computed range (" + size.string + ") should be greater or equal to 2"
   elsif size > 128 then
@@ -1617,14 +1617,14 @@ override proc @pic18Instruction_computed_bra.analyze
   end
 //--- Build block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18ComputedBraTerminator (
       self.mInstructionLocation,
       self.mTargetLabels,
       self.mUsesRelativeCall),
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -1635,21 +1635,21 @@ override proc @pic18Instruction_computed_bra.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_computed_retlw.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   switch inRoutineKind
   case regularRoutine : // ok
   case noReturnRoutine :
@@ -1658,7 +1658,7 @@ override proc @pic18Instruction_computed_retlw.analyze
     error self.mInstructionLocation:"an interrupt routine does not accept computed retlw instruction"
   end
 //---
-  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @s64 size, !?ioUsedRegisters)
+  self.mSizeExpression.eval (inRegisterTable, inConstantMap, ?let @S64 size, !?ioUsedRegisters)
   if size < 2 then
     error self.mInstructionLocation:"the computed range (" + size.string + ") should be greater or equal to 2"
   elsif size > 128 then
@@ -1667,9 +1667,9 @@ override proc @pic18Instruction_computed_retlw.analyze
     error self.mInstructionLocation:"the constant list length (" + self.mImmediateExpressionList.count.string + ") should be equal to the computed range (" + size.string + ")"
   end
 //---
-  var literalValues =[@u32] ()
+  var literalValues =[@U32] ()
   for e in self.mImmediateExpressionList do(idx)
-    e.mExpression.eval (inRegisterTable, inConstantMap, ?let @s64 v, !?ioUsedRegisters)
+    e.mExpression.eval (inRegisterTable, inConstantMap, ?let @S64 v, !?ioUsedRegisters)
     if (v > 255) | (v < -128) then
       error self.mInstructionLocation:"immediate value with idx " + idx.string + " is evaluated as " + v.string + " (should be <= 255)"
     end
@@ -1677,14 +1677,14 @@ override proc @pic18Instruction_computed_retlw.analyze
   end
 //--- Build block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18ComputedRETLWTerminator (
       self.mInstructionLocation,
       literalValues,
       self.mUsesRelativeCall),
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -1695,26 +1695,26 @@ override proc @pic18Instruction_computed_retlw.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_JUMPCC.analyze
-  (let @u32 _inAccessBankSplitOffset,
+  (let @U32 _inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable _inRegisterTable,
   let @pic18_dataMap _inDataMap,
   let @constantMap _inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
-  inRoutineMap.searchKey (self.mTargetLabel, ?let @bool isNoReturn, ?let @u32 requiredBank, ?*, ?*)
-  if (requiredBank != @u32.max) & (requiredBank != ioCurrentBank) then
-    var @string errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
+  ?!@StringSet _ioUsedRegisters ) {
+  inRoutineMap.searchKey (self.mTargetLabel, ?let @Bool isNoReturn, ?let @U32 requiredBank, ?*, ?*)
+  if (requiredBank != @U32.max) & (requiredBank != ioCurrentBank) then
+    var @String errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
     errorMessage += ", but bank selection "
-    if ioCurrentBank == @u32.max then
+    if ioCurrentBank == @U32.max then
       errorMessage += "is not defined"
     else
       errorMessage += "is set to " + ioCurrentBank.string
@@ -1732,11 +1732,11 @@ override proc @pic18Instruction_JUMPCC.analyze
     mode = @conditionalBranchMode. ipicBRA
   end
 //--- Create the continuation label
-  let label0 = @lstring ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+  let label0 = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
   ioLocalLabelIndex += 1
 //--- Build block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18ConditionalJumpTerminator (
@@ -1746,7 +1746,7 @@ override proc @pic18Instruction_JUMPCC.analyze
       mode,
       label0,
       mode),
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -1757,21 +1757,21 @@ override proc @pic18Instruction_JUMPCC.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_IF_BitTest.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //--- Analyze condition
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -1788,10 +1788,10 @@ override proc @pic18Instruction_IF_BitTest.analyze
     inConstantMap,
     !?ioUsedRegisters,
     bitSliceTable,
-    ?let @u32 bitNumber
+    ?let @U32 bitNumber
   )
 //--- Analyze embedded instruction
-  var @u32 currentBank = ioCurrentBank
+  var @U32 currentBank = ioCurrentBank
   self.mEmbeddedInstruction.analyzeSimpleInstruction
     (inAccessBankSplitOffset,
     inRoutineMap,
@@ -1815,28 +1815,28 @@ override proc @pic18Instruction_IF_BitTest.analyze
     ipicregisterdescription,
     bitNumber
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_IF_FA_SEMI_COLON.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   let @ipic18_compare_register_instruction_base_code baseCode
   switch self.mOpCode
     case cpfseq : baseCode = @ipic18_compare_register_instruction_base_code. cpfseq
@@ -1855,7 +1855,7 @@ override proc @pic18Instruction_IF_FA_SEMI_COLON.analyze
     !?ioUsedRegisters
   )
 //--- Analyze embedded instruction
-  var @u32 currentBank = ioCurrentBank
+  var @U32 currentBank = ioCurrentBank
   self.mEmbeddedInstruction.analyzeSimpleInstruction
     (inAccessBankSplitOffset,
     inRoutineMap,
@@ -1878,28 +1878,28 @@ override proc @pic18Instruction_IF_FA_SEMI_COLON.analyze
     baseCode,
     ipicregisterdescription
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_IF_IncDec.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] _ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap _inMacroMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring _ioBlockLabel,
-  ?!@string _ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString _ioBlockLabel,
+  ?!@String _ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //---
   let @skip_instruction_FDA_base_code baseCode
   if self.mIncrement & self.mSkipIfZero then
@@ -1923,7 +1923,7 @@ override proc @pic18Instruction_IF_IncDec.analyze
     !?ioUsedRegisters
   )
 //--- Analyze embedded instruction
-  var @u32 currentBank = ioCurrentBank
+  var @U32 currentBank = ioCurrentBank
   self.mEmbeddedInstruction.analyzeSimpleInstruction
     (inAccessBankSplitOffset,
     inRoutineMap,
@@ -1947,37 +1947,37 @@ override proc @pic18Instruction_IF_IncDec.analyze
     ipicregisterdescription,
     self.m_W_isDestination
   ),
-  @u32.max,
+  @U32.max,
   0)
 }
 
 //----------------------------------------------------*
 
 override proc @pic18Instruction_structured_if.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //--- Save bank settings
-  var @u32 elseBranchFinalBank = ioCurrentBank
-  var @u32 thenBranchFinalBank = ioCurrentBank
+  var @U32 elseBranchFinalBank = ioCurrentBank
+  var @U32 thenBranchFinalBank = ioCurrentBank
 //--- Labels
-  let conditionTrueLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+  let conditionTrueLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
   ioLocalLabelIndex += 1
-  let conditionFalseLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+  let conditionFalseLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
   ioLocalLabelIndex += 1
-  let exitLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+  let exitLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
   ioLocalLabelIndex += 1
 //---- Analyze condition
   self.mIfCondition.analyzeCondition (
@@ -1994,11 +1994,11 @@ override proc @pic18Instruction_structured_if.analyze
   )
 //--- Save current block block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     testTerminator,
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -2022,14 +2022,14 @@ override proc @pic18Instruction_structured_if.analyze
     inRoutineKind,
     !?ioUsedRegisters
   )
-  let @bool thenContinuesInSequence = ioBlockLabel.string != ""
+  let @Bool thenContinuesInSequence = ioBlockLabel.string != ""
   if thenContinuesInSequence then
     ioGeneratedBlockList ++= @ipic18Block (
-      @u32.max, // relocatable
+      @U32.max, // relocatable
       ioBlockLabel,
       ioGeneratedInstructionList,
       @ipic18JumpTerminator ( self.mInstructionLocation, exitLabel, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @U32.max,
       0
     )
   end
@@ -2054,14 +2054,14 @@ override proc @pic18Instruction_structured_if.analyze
     inRoutineKind,
     !?ioUsedRegisters
   )
-  let @bool elseContinuesInSequence = ioBlockLabel.string != ""
+  let @Bool elseContinuesInSequence = ioBlockLabel.string != ""
   if elseContinuesInSequence then
     ioGeneratedBlockList ++= @ipic18Block (
-      @u32.max, // relocatable
+      @U32.max, // relocatable
       ioBlockLabel,
       ioGeneratedInstructionList,
       @ipic18JumpTerminator ( self.mInstructionLocation, exitLabel, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @U32.max,
       0
     )
   end
@@ -2071,7 +2071,7 @@ override proc @pic18Instruction_structured_if.analyze
     ioCurrentBank = elseBranchFinalBank
   else
     error self.mEndOfElsePartLocation:"This branch does not leave bank selection value as the first one does"
-    elseBranchFinalBank = @u32.max // No available value for BSR
+    elseBranchFinalBank = @U32.max // No available value for BSR
   end
 //---
   if thenContinuesInSequence | elseContinuesInSequence then
@@ -2084,21 +2084,21 @@ override proc @pic18Instruction_structured_if.analyze
 //----------------------------------------------------*
 
 override proc @pic18Instruction_macro.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
   inMacroMap.searchKey (self.mMacroName, ?let constantNameList, ?let instructionList)
   if self.mExpressionList.count != constantNameList.count then
@@ -2107,7 +2107,7 @@ override proc @pic18Instruction_macro.analyze
   end
   var @constantMap constantMap = inConstantMap
   for e in self.mExpressionList, constantName in constantNameList do
-    e.mExpression.eval (inRegisterTable, constantMap, ?let @s64 expressionValue, !?ioUsedRegisters)
+    e.mExpression.eval (inRegisterTable, constantMap, ?let @S64 expressionValue, !?ioUsedRegisters)
     !?constantMap.insertKey (constantName, expressionValue)
   end
 //--- Analyze instruction list
@@ -2134,37 +2134,37 @@ override proc @pic18Instruction_macro.analyze
 //------------------------------------------------------------------------------*
 
 override proc @pic18Instruction_do_while.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //--- Labels
-  let startLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+  let startLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
   ioLocalLabelIndex += 1
 //--- Save current block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18JumpTerminator ( self.mInstructionLocation, startLabel, @jumpInstructionKind. ipicRelative),
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
 //--- Repeated instruction list
   ioBlockLabel = startLabel
-  var @u32 repeatedBranchFinalBank = ioCurrentBank
+  var @U32 repeatedBranchFinalBank = ioCurrentBank
   analyzeInstructionList (
     self.mRepeatedInstructionList,
     !?ioGeneratedBlockList,
@@ -2183,7 +2183,7 @@ override proc @pic18Instruction_do_while.analyze
     inRoutineKind,
     !?ioUsedRegisters
   )
-  let @bool repeatedInstructionsContinuesInSequence = ioBlockLabel.string != ""
+  let @Bool repeatedInstructionsContinuesInSequence = ioBlockLabel.string != ""
   if ioCurrentBank != repeatedBranchFinalBank then
     error self.mEndOfRepeatedInstructionList:"This branch does not leave bank selection value unchanged"
   end
@@ -2193,9 +2193,9 @@ override proc @pic18Instruction_do_while.analyze
 //--- While branches
   for w in self.mWhilePartList do
   //--- Labels
-    let conditionTrueLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+    let conditionTrueLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
     ioLocalLabelIndex += 1
-    let conditionFalseLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+    let conditionFalseLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
     ioLocalLabelIndex += 1
   //---- Analyze condition
     w.mCondition.analyzeCondition
@@ -2211,16 +2211,16 @@ override proc @pic18Instruction_do_while.analyze
       ?let @ipic18AbstractBlockTerminator testTerminator
     )
     ioGeneratedBlockList ++= @ipic18Block (
-      @u32.max, // relocatable
+      @U32.max, // relocatable
       ioBlockLabel,
       ioGeneratedInstructionList,
       testTerminator,
-      @u32.max,
+      @U32.max,
       0
     )
     ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
     ioBlockLabel = conditionTrueLabel
-    var @u32 branchFinalBank = ioCurrentBank
+    var @U32 branchFinalBank = ioCurrentBank
     analyzeInstructionList (
       w.mInstructionList,
       !?ioGeneratedBlockList,
@@ -2246,11 +2246,11 @@ override proc @pic18Instruction_do_while.analyze
       error w.mEndOfPartLocation:"This branch makes the next code unreachable"
     end
     ioGeneratedBlockList ++= @ipic18Block (
-      @u32.max, // relocatable
+      @U32.max, // relocatable
       ioBlockLabel,
       ioGeneratedInstructionList,
       @ipic18JumpTerminator ( self.mInstructionLocation, startLabel, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @U32.max,
       0
     )
     ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -2267,7 +2267,7 @@ override proc @pic18Instruction_do_while.analyze
 map @blockInstructionBlockMap {
   public let [@pic18PiccoloInstruction] mInstructionList
   public let @abstractBlockTerminationForBlockInstruction mBlockTerminaisonForBlockInstruction
-  public let @location mEndOfBlock
+  public let @Location mEndOfBlock
   #insertSetter insertKey #errorMessage "the '%K' block is already declared"
   #searchMethod searchKey #errorMessage "the '%K' block is not declared"
 }
@@ -2275,8 +2275,8 @@ map @blockInstructionBlockMap {
 //----------------------------------------------------*
 
 map @blockInitialBankSelectionMap {
-  public let @u32 mInitialBankSelection
-  public let @string mSourceBlock
+  public let @U32 mInitialBankSelection
+  public let @String mSourceBlock
   #insertSetter insertKey #errorMessage "the '%K' block is already declared (internal error)"
   #searchMethod searchKey #errorMessage "the '%K' block is not declared (internal error)"
 }
@@ -2284,21 +2284,21 @@ map @blockInitialBankSelectionMap {
 //----------------------------------------------------*
 
 override proc @exitBlockTerminationForBlockInstruction.addVisitedBlocks
-  (?!@stringset _ioVisitedBlockSet,
+  (?!@StringSet _ioVisitedBlockSet,
   let @blockInstructionBlockMap _inBlockMap,
-  let @string inCurrentBlockName,
-  let @u32 inInitialBlockSetting,
+  let @String inCurrentBlockName,
+  let @U32 inInitialBlockSetting,
   ?!@blockInitialBankSelectionMap ioBlockInitialBankSelectionMap,
-  ?!@bool ioContinuesInSequence,
-  ?!@bool _ioContinueAccessibilityExploration ) {
+  ?!@Bool ioContinuesInSequence,
+  ?!@Bool _ioContinueAccessibilityExploration ) {
   ioContinuesInSequence = true
   if ioBlockInitialBankSelectionMap.contains ("-") then
-    ioBlockInitialBankSelectionMap.searchKey ("-".nowhere, ?let @u32 otherInitialBlockSetting, ?let @string otherBlockName)
+    ioBlockInitialBankSelectionMap.searchKey ("-".nowhere, ?let @U32 otherInitialBlockSetting, ?let @String otherBlockName)
     if otherInitialBlockSetting != inInitialBlockSetting then
       error self.mLocation: "this block exits from block instruction and sets bank selection to "
-      + if inInitialBlockSetting == @u32.max then "no bank" else inInitialBlockSetting.string end
+      + if inInitialBlockSetting == @U32.max then "no bank" else inInitialBlockSetting.string end
       + ", '" + otherBlockName + "' block also exits, but sets bank selection to "
-      + if otherInitialBlockSetting == @u32.max then "no bank" else otherInitialBlockSetting.string end
+      + if otherInitialBlockSetting == @U32.max then "no bank" else otherInitialBlockSetting.string end
       + "; theses two settings should be the same"
     end
   else
@@ -2309,24 +2309,24 @@ override proc @exitBlockTerminationForBlockInstruction.addVisitedBlocks
 //----------------------------------------------------*
 
 override proc @gotoTerminationForBlockInstruction.addVisitedBlocks
-  (?!@stringset ioVisitedBlockSet,
+  (?!@StringSet ioVisitedBlockSet,
   let @blockInstructionBlockMap inBlockMap,
-  let @string inCurrentBlockName,
-  let @u32 inInitialBlockSetting,
+  let @String inCurrentBlockName,
+  let @U32 inInitialBlockSetting,
   ?!@blockInitialBankSelectionMap ioBlockInitialBankSelectionMap,
-  ?!@bool _ioContinuesInSequence,
-  ?!@bool ioContinueAccessibilityExploration ) {
+  ?!@Bool _ioContinuesInSequence,
+  ?!@Bool ioContinueAccessibilityExploration ) {
   if not ioVisitedBlockSet.contains (self.mNextBlock.string) then
     ioVisitedBlockSet ++= self.mNextBlock.string
     ioContinueAccessibilityExploration = true
     inBlockMap.searchKey (self.mNextBlock, ?*, ?*, ?*)
     if ioBlockInitialBankSelectionMap.contains (self.mNextBlock.string) then
-      ioBlockInitialBankSelectionMap.searchKey (self.mNextBlock, ?let @u32 otherInitialBlockSetting, ?let @string otherBlockName)
+      ioBlockInitialBankSelectionMap.searchKey (self.mNextBlock, ?let @U32 otherInitialBlockSetting, ?let @String otherBlockName)
       if otherInitialBlockSetting != inInitialBlockSetting then
         error self.mNextBlock: "this block goes to '" + self.mNextBlock + "' block and sets bank selection to "
-        + if inInitialBlockSetting == @u32.max then "no bank" else inInitialBlockSetting.string end
+        + if inInitialBlockSetting == @U32.max then "no bank" else inInitialBlockSetting.string end
         + ", '" + otherBlockName + "' block goes to the same block, but sets bank selection to "
-        + if otherInitialBlockSetting == @u32.max then "no bank" else otherInitialBlockSetting.string end
+        + if otherInitialBlockSetting == @U32.max then "no bank" else otherInitialBlockSetting.string end
         + "; theses two settings should be the same"
       end
     else
@@ -2338,13 +2338,13 @@ override proc @gotoTerminationForBlockInstruction.addVisitedBlocks
 //----------------------------------------------------*
 
 override proc @testTerminationForBlockInstruction.addVisitedBlocks
-  (?!@stringset ioVisitedBlockSet,
+  (?!@StringSet ioVisitedBlockSet,
   let @blockInstructionBlockMap inBlockMap,
-  let @string inCurrentBlockName,
-  let @u32 inInitialBlockSetting,
+  let @String inCurrentBlockName,
+  let @U32 inInitialBlockSetting,
   ?!@blockInitialBankSelectionMap ioBlockInitialBankSelectionMap,
-  ?!@bool ioContinuesInSequence,
-  ?!@bool ioContinueAccessibilityExploration ) {
+  ?!@Bool ioContinuesInSequence,
+  ?!@Bool ioContinueAccessibilityExploration ) {
   self.mTrueTermination.addVisitedBlocks
     (!?ioVisitedBlockSet,
     inBlockMap,
@@ -2368,37 +2368,37 @@ override proc @testTerminationForBlockInstruction.addVisitedBlocks
 //----------------------------------------------------*
 
 override proc @gotoTerminationForBlockInstruction.generateBlock
-  (let @u32 _inAccessBankSplitOffset,
-  let @u32 _inCurrentBank,
+  (let @U32 _inAccessBankSplitOffset,
+  let @U32 _inCurrentBank,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18Block] _ioGeneratedBlockList,
-  ?!@stringset _ioUsedRegisters,
-  let @string inLabelForBlock,
+  ?!@StringSet _ioUsedRegisters,
+  let @String inLabelForBlock,
   !@ipic18AbstractBlockTerminator outTerminator ) {
   outTerminator = @ipic18JumpTerminator (
     self.mNextBlock.location,
-    @lstring ( inLabelForBlock + self.mNextBlock, self.mNextBlock.location),
+    @LocatedString ( inLabelForBlock + self.mNextBlock, self.mNextBlock.location),
     @jumpInstructionKind. ipicRelative)
 }
 
 //----------------------------------------------------*
 
 override proc @exitBlockTerminationForBlockInstruction.generateBlock
-  (let @u32 _inAccessBankSplitOffset,
-  let @u32 _inCurrentBank,
+  (let @U32 _inAccessBankSplitOffset,
+  let @U32 _inCurrentBank,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18Block] _ioGeneratedBlockList,
-  ?!@stringset _ioUsedRegisters,
-  let @string inLabelForBlock,
+  ?!@StringSet _ioUsedRegisters,
+  let @String inLabelForBlock,
   !@ipic18AbstractBlockTerminator outTerminator
 ) {
   outTerminator = @ipic18JumpTerminator (
     self.mLocation,
-    @lstring ( inLabelForBlock + "_exit", self.mLocation),
+    @LocatedString ( inLabelForBlock + "_exit", self.mLocation),
     @jumpInstructionKind. ipicRelative
   )
 }
@@ -2406,18 +2406,18 @@ override proc @exitBlockTerminationForBlockInstruction.generateBlock
 //----------------------------------------------------*
 
 override proc @testTerminationForBlockInstruction.generateBlock
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18Block] ioGeneratedBlockList,
-  ?!@stringset ioUsedRegisters,
-  let @string inLabelForBlock,
+  ?!@StringSet ioUsedRegisters,
+  let @String inLabelForBlock,
   !@ipic18AbstractBlockTerminator outTerminator ) {
-  let conditionTrueLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mLocation)
+  let conditionTrueLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mLocation)
   ioLocalLabelIndex += 1
-  let conditionFalseLabel = @lstring ( ".L" + ioLocalLabelIndex.string, self.mLocation)
+  let conditionFalseLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mLocation)
   ioLocalLabelIndex += 1
 //--- Generate condition
   self.mCondition.analyzeCondition
@@ -2445,11 +2445,11 @@ override proc @testTerminationForBlockInstruction.generateBlock
     ?let @ipic18AbstractBlockTerminator trueTerminator
   )
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     conditionTrueLabel,
     [@ipic18SequentialInstructionWithMinMax] (),
     trueTerminator,
-    @u32.max,
+    @U32.max,
     0
   )
 //--- Generation false condition block
@@ -2465,11 +2465,11 @@ override proc @testTerminationForBlockInstruction.generateBlock
     ?let @ipic18AbstractBlockTerminator falseTerminator
   )
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     conditionFalseLabel,
     [@ipic18SequentialInstructionWithMinMax] (),
     falseTerminator,
-    @u32.max,
+    @U32.max,
     0
   )
 }
@@ -2477,35 +2477,35 @@ override proc @testTerminationForBlockInstruction.generateBlock
 //----------------------------------------------------*
 
 override proc @pic18Instruction_block.analyze
-  (let @u32 inAccessBankSplitOffset,
+  (let @U32 inAccessBankSplitOffset,
   ?![@ipic18Block] ioGeneratedBlockList,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
 //----------------- Block labels prefix
-  let @string labelForBlock = ".L" + ioLocalLabelIndex.string + "_"
+  let @String labelForBlock = ".L" + ioLocalLabelIndex.string + "_"
   ioLocalLabelIndex += 1
 //---------------- Save current block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     @ipic18JumpTerminator (
       self.mStartBlockName.location,
-      @lstring ( labelForBlock + self.mStartBlockName, self.mStartBlockName.location),
+      @LocatedString ( labelForBlock + self.mStartBlockName, self.mStartBlockName.location),
       @jumpInstructionKind. ipicRelative),
-    @u32.max,
+    @U32.max,
     0
   )
   ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -2519,10 +2519,10 @@ override proc @pic18Instruction_block.analyze
   var blockInitialBankSelectionMap =@blockInitialBankSelectionMap ()
   !?blockInitialBankSelectionMap.insertKey (self.mStartBlockName, ioCurrentBank, "")
 //--- Compute block accessiblity
-  var accessibleBlockSet = @stringset (!string: self.mStartBlockName.string)
-  var handledBlockSet = @stringset ()
-  var @bool continueAccessibilityExploration = true
-  var @bool continuesInSequence = false
+  var accessibleBlockSet = @StringSet (!string: self.mStartBlockName.string)
+  var handledBlockSet = @StringSet ()
+  var @Bool continueAccessibilityExploration = true
+  var @Bool continuesInSequence = false
   loop while continueAccessibilityExploration do
     continueAccessibilityExploration = false
     for currentBlockName in accessibleBlockSet - handledBlockSet do
@@ -2531,11 +2531,11 @@ override proc @pic18Instruction_block.analyze
         (currentBlockName.nowhere,
         ?let [@pic18PiccoloInstruction] instructionList,
         ?let @abstractBlockTerminationForBlockInstruction blockTermination,
-        ?let @location endOfBlock
+        ?let @Location endOfBlock
       )
     //--- Generate code
-      blockInitialBankSelectionMap.searchKey (currentBlockName.nowhere, ?var @u32 currentBank, ?*)
-      ioBlockLabel = @lstring ( labelForBlock + currentBlockName, blockMap.locationForKey (currentBlockName))
+      blockInitialBankSelectionMap.searchKey (currentBlockName.nowhere, ?var @U32 currentBank, ?*)
+      ioBlockLabel = @LocatedString ( labelForBlock + currentBlockName, blockMap.locationForKey (currentBlockName))
       analyzeInstructionList (
         instructionList,
         !?ioGeneratedBlockList,
@@ -2569,11 +2569,11 @@ override proc @pic18Instruction_block.analyze
         error endOfBlock : "execution will not reach the end of the block, but endless block is not allowed"
       end
       ioGeneratedBlockList ++= @ipic18Block (
-        @u32.max, // relocatable
+        @U32.max, // relocatable
         ioBlockLabel,
         ioGeneratedInstructionList,
         terminator,
-        @u32.max,
+        @U32.max,
         0
       )
       ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
@@ -2589,7 +2589,7 @@ override proc @pic18Instruction_block.analyze
   end
 //---
   if continuesInSequence then
-    ioBlockLabel = @lstring ( labelForBlock + "_exit", self.mStartBlockName.location)
+    ioBlockLabel = @LocatedString ( labelForBlock + "_exit", self.mStartBlockName.location)
     blockInitialBankSelectionMap.searchKey ("-".nowhere, ?ioCurrentBank, ?*)
   else
     ioBlockLabel = "".nowhere
@@ -2599,15 +2599,15 @@ override proc @pic18Instruction_block.analyze
 //----------------------------------------------------------------------------*
 
 override proc @pic18BccInStructuredCondition.analyzeCondition
-  (let @u32 _inAccessBankSplitOffset,
-  let @u32 _inCurrentBank,
+  (let @U32 _inAccessBankSplitOffset,
+  let @U32 _inCurrentBank,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18Block] _ioGeneratedBlockList,
-  let @lstring inConditionTrueLabel,
-  let @lstring inConditionFalseLabel,
-  ?!@stringset _ioUsedRegisters,
+  let @LocatedString inConditionTrueLabel,
+  let @LocatedString inConditionFalseLabel,
+  ?!@StringSet _ioUsedRegisters,
   !@ipic18AbstractBlockTerminator outCurrentBlockTerminator ) {
 //--- Save terminator of current block
   outCurrentBlockTerminator = @ipic18ConditionalJumpTerminator (
@@ -2622,15 +2622,15 @@ override proc @pic18BccInStructuredCondition.analyzeCondition
 //----------------------------------------------------*
 
 override proc @pic18RegisterComparisonCondition.analyzeCondition
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18Block] _ioGeneratedBlockList,
-  let @lstring inConditionTrueLabel,
-  let @lstring inConditionFalseLabel,
-  ?!@stringset ioUsedRegisters,
+  let @LocatedString inConditionTrueLabel,
+  let @LocatedString inConditionFalseLabel,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18AbstractBlockTerminator outCurrentBlockTerminator ) {
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -2644,7 +2644,7 @@ override proc @pic18RegisterComparisonCondition.analyzeCondition
   )
 //--- Handle comparison
   let @ipic18RegisterComparison ipicComparison
-  let @bool complementaryBranch
+  let @Bool complementaryBranch
   switch self.mComparison
   case equal :
     ipicComparison = @ipic18RegisterComparison. registerEqualsToW
@@ -2666,7 +2666,7 @@ override proc @pic18RegisterComparisonCondition.analyzeCondition
     complementaryBranch = true
   end
 //--- Save terminator of current block
-  let @location location = self.mRegisterExpression.mRegisterName.location
+  let @Location location = self.mRegisterExpression.mRegisterName.location
   if complementaryBranch then
     outCurrentBlockTerminator = @pic18RegisterComparisonTerminator (
       location,
@@ -2687,15 +2687,15 @@ override proc @pic18RegisterComparisonCondition.analyzeCondition
 //----------------------------------------------------*
 
 override proc @pic18IncDecRegisterInCondition.analyzeCondition
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18Block] _ioGeneratedBlockList,
-  let @lstring inConditionTrueLabel,
-  let @lstring inConditionFalseLabel,
-  ?!@stringset ioUsedRegisters,
+  let @LocatedString inConditionTrueLabel,
+  let @LocatedString inConditionFalseLabel,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18AbstractBlockTerminator outCurrentBlockTerminator ) {
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -2708,7 +2708,7 @@ override proc @pic18IncDecRegisterInCondition.analyzeCondition
     !?ioUsedRegisters
   )
 //--- Save terminator of current block
-  let @location location = self.mRegisterExpression.mRegisterName.location
+  let @Location location = self.mRegisterExpression.mRegisterName.location
   if self.mBranchIfZero then
     outCurrentBlockTerminator = @ipic18IncDecRegisterTerminator (
       location,
@@ -2731,15 +2731,15 @@ override proc @pic18IncDecRegisterInCondition.analyzeCondition
 //----------------------------------------------------*
 
 override proc @pic18RegisterTestCondition.analyzeCondition
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18Block] _ioGeneratedBlockList,
-  let @lstring inConditionTrueLabel,
-  let @lstring inConditionFalseLabel,
-  ?!@stringset ioUsedRegisters,
+  let @LocatedString inConditionTrueLabel,
+  let @LocatedString inConditionFalseLabel,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18AbstractBlockTerminator outCurrentBlockTerminator ) {
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -2752,7 +2752,7 @@ override proc @pic18RegisterTestCondition.analyzeCondition
     !?ioUsedRegisters
   )
 //--- Save terminator of current block
-  let @location location = self.mRegisterExpression.mRegisterName.location
+  let @Location location = self.mRegisterExpression.mRegisterName.location
   if self.mBranchIfZero then
     outCurrentBlockTerminator = @pic18TestRegisterTerminator (
       location,
@@ -2771,15 +2771,15 @@ override proc @pic18RegisterTestCondition.analyzeCondition
 //----------------------------------------------------*
 
 override proc @pic18BitTestInStructuredCondition.analyzeCondition
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@ipic18Block] _ioGeneratedBlockList,
-  let @lstring inConditionTrueLabel,
-  let @lstring inConditionFalseLabel,
-  ?!@stringset ioUsedRegisters,
+  let @LocatedString inConditionTrueLabel,
+  let @LocatedString inConditionFalseLabel,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18AbstractBlockTerminator outCurrentBlockTerminator ) {
   self.mRegisterExpression.analyzeRegisterExpression
     (inAccessBankSplitOffset,
@@ -2796,10 +2796,10 @@ override proc @pic18BitTestInStructuredCondition.analyzeCondition
     inConstantMap,
     !?ioUsedRegisters,
     bitSliceTable,
-    ?let @u32 bitNumber
+    ?let @U32 bitNumber
   )
 //--- Save terminator of current block
-  let @location location = self.mRegisterExpression.mRegisterName.location
+  let @Location location = self.mRegisterExpression.mRegisterName.location
   outCurrentBlockTerminator = @pic18BitTestTerminator (
     location,
     @ipic18JumpTerminator (location, inConditionFalseLabel, @jumpInstructionKind.ipicRelative),
@@ -2812,15 +2812,15 @@ override proc @pic18BitTestInStructuredCondition.analyzeCondition
 //----------------------------------------------------*
 
 override proc @pic18NegateCondition.analyzeCondition
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18Block] ioGeneratedBlockList,
-  let @lstring inConditionTrueLabel,
-  let @lstring inConditionFalseLabel,
-  ?!@stringset ioUsedRegisters,
+  let @LocatedString inConditionTrueLabel,
+  let @LocatedString inConditionFalseLabel,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18AbstractBlockTerminator outCurrentBlockTerminator ) {
   self.mCondition.analyzeCondition
     (inAccessBankSplitOffset,
@@ -2839,18 +2839,18 @@ override proc @pic18NegateCondition.analyzeCondition
 //----------------------------------------------------*
 
 override proc @pic18AndCondition.analyzeCondition
-  (let @u32 inAccessBankSplitOffset,
-  let @u32 inCurrentBank,
+  (let @U32 inAccessBankSplitOffset,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18Block] ioGeneratedBlockList,
-  let @lstring inConditionTrueLabel,
-  let @lstring inConditionFalseLabel,
-  ?!@stringset ioUsedRegisters,
+  let @LocatedString inConditionTrueLabel,
+  let @LocatedString inConditionFalseLabel,
+  ?!@StringSet ioUsedRegisters,
   !@ipic18AbstractBlockTerminator outCurrentBlockTerminator ) {
 //--- Create an intermédiate label for handling true condition of left expression
-  let conditionTrueLabel = @lstring ( ".L" + ioLocalLabelIndex.string, inConditionTrueLabel.location)
+  let conditionTrueLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, inConditionTrueLabel.location)
   ioLocalLabelIndex += 1
 //--- Left expression
   self.mLeftExpression.analyzeCondition
@@ -2880,11 +2880,11 @@ override proc @pic18AndCondition.analyzeCondition
   )
 //--- Create a new block
   ioGeneratedBlockList ++= @ipic18Block (
-    @u32.max, // relocatable
+    @U32.max, // relocatable
     conditionTrueLabel,
     [@ipic18SequentialInstructionWithMinMax] (),
     secondTestBlockTerminator,
-    @u32.max,
+    @U32.max,
     0
   )
 }
@@ -2898,20 +2898,20 @@ override proc @pic18AndCondition.analyzeCondition
 proc analyzeInstructionList
   (let [@pic18PiccoloInstruction] inInstructionList,
   ?![@ipic18Block] ioGeneratedBlockList,
-  let @u32 inAccessBankSplitOffset,
+  let @U32 inAccessBankSplitOffset,
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @pic18_dataMap inDataMap,
   let @constantMap inConstantMap,
   let @pic18MacroMap inMacroMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@lstring ioBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBSR,
+  ?!@LocatedString ioBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBSR,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   for i in inInstructionList do
     if ioBlockLabel.string == "" then
       error i.mInstructionLocation : "Unreachable code"
@@ -2947,10 +2947,10 @@ proc pic18_analyze_data_sections
   (let [@dataElement] inDataDefinitionList,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@string ioListFileContents,
+  ?!@String ioListFileContents,
   !@pic18_dataMap outDataMap,
   ?!@constantMap ioConstantMap,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
   outDataMap = @()
   for d in inDataDefinitionList
@@ -2959,7 +2959,7 @@ proc pic18_analyze_data_sections
     ioListFileContents += "*" + "DATA DECLARATION".leftAndRightPadding (117, ' ') + "*\n"
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
   do
-    var [@u32] data = @()
+    var [@U32] data = @()
     if d.mIsByteList then
       if (d.mValueList.count & 1) != 0 then
         error d.mDataName : "the data8 byte count should be even"
@@ -2967,17 +2967,17 @@ proc pic18_analyze_data_sections
       ioListFileContents += "Data8 '" + d.mDataName + "', " + (d.mValueList.count / 2)
         + " words (" + d.mValueList.count + " bytes).\n"
       !?ioConstantMap.insertKey (@(d.mDataName.string + "_BYTE_COUNT", d.mDataName), d.mValueList.count.s64)
-      var @s32 byte = 0
+      var @S32 byte = 0
       for v in d.mValueList do (idx)
-        v.mExpression.eval (inRegisterTable, inConstantMap, ?let @s64 value, !?ioUsedRegisters)
+        v.mExpression.eval (inRegisterTable, inConstantMap, ?let @S64 value, !?ioUsedRegisters)
         if value < 0 then
           error v.mErrorLocation: "data8 value is " + value + " (negative)"
         elsif value > 255 then
           error v.mErrorLocation: "data8 value is " + value + " (greater than 255"
         elsif (idx & 1) == 0 then
-          byte = value
+          byte = value.s32
         else
-          data ++= ((value << 8) | byte).u32
+          data ++= ((value.s32 << 8) | byte).u32
         end
       end
     else
@@ -2985,7 +2985,7 @@ proc pic18_analyze_data_sections
         + " words (" + d.mValueList.count * 2 + " bytes).\n"
       !?ioConstantMap.insertKey (@(d.mDataName.string + "_BYTE_COUNT", d.mDataName), (d.mValueList.count * 2).s64)
       for v in d.mValueList do
-        v.mExpression.eval (inRegisterTable, inConstantMap, ?let @s64 value, !?ioUsedRegisters)
+        v.mExpression.eval (inRegisterTable, inConstantMap, ?let @S64 value, !?ioUsedRegisters)
         if value < 0 then
           error v.mErrorLocation: "data16 value is " + value + " (negative)"
         elsif value > 65535 then
@@ -3002,32 +3002,32 @@ proc pic18_analyze_data_sections
 //----------------------------------------------------------------------------*
 
 proc build_ipic18_block_representation_list
-  (let @string inSourceFileName,
-  let @s64 inROMSize,
+  (let @String inSourceFileName,
+  let @S64 inROMSize,
   let @pic18MacroMap inMacroMap,
   let [@routineDeclaration] inBootloaderRoutineDeclarationListForBootloaderImplementation,
   let [@routineDeclaration] inUserRoutineDeclarationListForBootloaderImplementation,
-  let @lu32 inBootloaderReservedROMsize,
+  let @LocatedU32 inBootloaderReservedROMsize,
   let [@routineDeclaration] inBootloaderRoutineDeclarationListForUserProgramImplementation,
   let [@routineDeclaration] inUserRoutineDeclarationListForUserProgramImplementation,
-  let @u32 inAccessBankSplitOffset,
+  let @U32 inAccessBankSplitOffset,
   let @registerTable inRegisterTable,
   let @declaredByteMap inDeclaredByteMap,
   let [@pic18RoutineDefinition] inRoutineDefinitionList,
   let @programKind inProgramKind,
   let @constantMap inConstantMap,
-  let @stringset inUsedRegisters,
+  let @StringSet inUsedRegisters,
   let [@dataElement] inDataList,
   let [@pic18InterruptDefinition] inInterruptDefinitionList,
-  let [@lstring] inUnusedRegisterList,
+  let [@LocatedString] inUnusedRegisterList,
   let @ramBankTable inRamBank,
-  let @bool inHasHighInterrupt,
-  let @bool inHasLowInterrupt,
-  let @string inProcessorName,
+  let @Bool inHasHighInterrupt,
+  let @Bool inHasLowInterrupt,
+  let @String inProcessorName,
   let @registerTable inPredefinedRegisters,
   let @actualConfigurationMap inActualConfigurationMap,
-  let @location inEndOfProgram,
-  ?!@string ioListFileContents
+  let @Location inEndOfProgram,
+  ?!@String ioListFileContents
 ) {
   var constantMap = inConstantMap
   var usedRegisters = inUsedRegisters
@@ -3040,10 +3040,10 @@ proc build_ipic18_block_representation_list
     !?routineMap.insertKey (r.mRoutineName, r.mIsNoReturn, r.mRequiredBank.u32, r.mReturnedBank.u32, r.mPreservesBank)
   end
   for r in inRoutineDefinitionList do
-    if (r.mRequiredBank.u32 != @u32.max) & (r.mRequiredBank.u32 > 15) then
+    if (r.mRequiredBank.u32 != @U32.max) & (r.mRequiredBank.u32 > 15) then
       error r.mRequiredBank:"the required bank value should be lower or equal to 15"
     end
-    if (r.mReturnedBank.u32 != @u32.max) & (r.mReturnedBank.u32 > 15) then
+    if (r.mReturnedBank.u32 != @U32.max) & (r.mReturnedBank.u32 > 15) then
       error r.mReturnedBank:"the returned bank value should be lower or equal to 15"
     end
     !?routineMap.insertKey (r.mRoutineName, r.mIsNoReturn, r.mRequiredBank.u32, r.mReturnedBank.u32, r.mPreservesBank)
@@ -3066,12 +3066,12 @@ proc build_ipic18_block_representation_list
 //-------------------------------- Check the "main" routine is declared
   if inProgramKind != @programKind. userProgram then
     if routineMap.contains ("main") then
-      routineMap.searchKey (@lstring ( "main", @location.here), ?let isNoReturn, ?let requiredBank, ?*, ?*)
+      routineMap.searchKey (@LocatedString ( "main", @Location.here), ?let isNoReturn, ?let requiredBank, ?*, ?*)
       if not isNoReturn then
-        error @location.here :"the \"main\" should be declared with \"noreturn\" qualifier: \"noreturn main requiresbank 0\""
+        error @Location.here :"the \"main\" should be declared with \"noreturn\" qualifier: \"noreturn main requiresbank 0\""
       end
       if requiredBank != 0 then
-        error @location.here :"the \"main\" should be declared with \"requiresbank 0\" qualifier: \"noreturn main requiresbank 0\""
+        error @Location.here :"the \"main\" should be declared with \"requiresbank 0\" qualifier: \"noreturn main requiresbank 0\""
       end
     else
       error inEndOfProgram : "the program should declare the \"main\" routine"
@@ -3079,14 +3079,14 @@ proc build_ipic18_block_representation_list
   end
 //-------------------------------- Generate bootloader entry points for user program
   var generatedBlockList =[@ipic18Block] ()
-  var @u32 entryPoint = 0x04
+  var @U32 entryPoint = 0x04
   for entry in  inBootloaderRoutineDeclarationListForUserProgramImplementation do
     generatedBlockList ++= @ipic18Block (
       entryPoint,
       entry.mRoutineName,
       [@ipic18SequentialInstructionWithMinMax] (),
-      @ipic18ReturnTerminator ( @location. nowhere),
-      @u32.max,
+      @ipic18ReturnTerminator ( @Location. nowhere),
+      @U32.max,
       0
     )
     entryPoint = entryPoint + 4
@@ -3104,7 +3104,7 @@ proc build_ipic18_block_representation_list
       ("_entry_user_" + entryPoint.xString).nowhere,
       [@ipic18SequentialInstructionWithMinMax] (),
       @ipic18JumpTerminator (entry.mRoutineName.location, entry.mRoutineName, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @U32.max,
       0
     )
     entryPoint = entryPoint + 4
@@ -3115,8 +3115,8 @@ proc build_ipic18_block_representation_list
       0,
       ".START".nowhere,
       [@ipic18SequentialInstructionWithMinMax] (),
-      @ipic18JumpTerminator ( @location. nowhere, "main".nowhere, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @ipic18JumpTerminator ( @Location. nowhere, "main".nowhere, @jumpInstructionKind. ipicRelative),
+      @U32.max,
       0
     )
   end
@@ -3124,13 +3124,13 @@ proc build_ipic18_block_representation_list
   var [@routineDeclaration] tempBootloaderRoutineDeclarationList = inBootloaderRoutineDeclarationListForBootloaderImplementation
   if tempBootloaderRoutineDeclarationList.count > 0 then
     !?tempBootloaderRoutineDeclarationList.removeFirst (?let r)
-    let @lstring routineName = r.mRoutineName
+    let @LocatedString routineName = r.mRoutineName
     generatedBlockList ++= @ipic18Block (
       0x04,
       "_entry_bootloader_04".nowhere,
       [@ipic18SequentialInstructionWithMinMax] (),
       @ipic18JumpTerminator ( routineName.location, routineName, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @U32.max,
       0
     )
   end
@@ -3140,8 +3140,8 @@ proc build_ipic18_block_representation_list
       0x08,
       ".HIGH_INTERRUPT".nowhere,
       [@ipic18SequentialInstructionWithMinMax] (),
-      @ipic18JumpTerminator ( @location. nowhere, "_high_interrupt".nowhere, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @ipic18JumpTerminator ( @Location. nowhere, "_high_interrupt".nowhere, @jumpInstructionKind. ipicRelative),
+      @U32.max,
       0
     )
   end
@@ -3150,13 +3150,13 @@ proc build_ipic18_block_representation_list
   loop while (tempBootloaderRoutineDeclarationList.count > 0) & (entryPoint < 0x18)
   do
     !?tempBootloaderRoutineDeclarationList.removeFirst (?let r)
-    let @lstring routineName = r.mRoutineName
+    let @LocatedString routineName = r.mRoutineName
     generatedBlockList ++= @ipic18Block (
       entryPoint,
       ("_entry_bootloader_" + entryPoint.xString).nowhere,
       [@ipic18SequentialInstructionWithMinMax] (),
       @ipic18JumpTerminator (routineName.location, routineName, .ipicRelative),
-      @u32.max,
+      @U32.max,
       0
     )
     entryPoint = entryPoint + 0x4
@@ -3167,8 +3167,8 @@ proc build_ipic18_block_representation_list
       0x18,
       ".LOW_INTERRUPT".nowhere,
       [@ipic18SequentialInstructionWithMinMax] (),
-      @ipic18JumpTerminator ( @location. nowhere, "_low_interrupt".nowhere, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @ipic18JumpTerminator ( @Location. nowhere, "_low_interrupt".nowhere, @jumpInstructionKind. ipicRelative),
+      @U32.max,
       0
     )
   end
@@ -3180,20 +3180,20 @@ proc build_ipic18_block_representation_list
       ("_entry_bootloader_" + entryPoint.xString).nowhere,
       [@ipic18SequentialInstructionWithMinMax] (),
       @ipic18JumpTerminator (entry.mRoutineName.location, entry.mRoutineName, @jumpInstructionKind. ipicRelative),
-      @u32.max,
+      @U32.max,
       0
     )
     entryPoint = entryPoint + 0x4
   end
 //  drop tempBootloaderRoutineDeclarationList
 //-------------------------------- Generate low interrupt routine (if any)
-  var @u32 localLabelIndex = 0
+  var @U32 localLabelIndex = 0
   if inHasLowInterrupt then
     for r in inInterruptDefinitionList do
       if r.mInterruptName.string == "low" then
-        var currentBank =@u32.max // No bank
+        var currentBank =@U32.max // No bank
         var generatedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
-        var currentBlockLabel = @lstring ( "_low_interrupt", r.mInterruptName.location)
+        var currentBlockLabel = @LocatedString ( "_low_interrupt", r.mInterruptName.location)
         analyzeInstructionList (
           r.mInstructionList,
           !?generatedBlockList,
@@ -3217,11 +3217,11 @@ proc build_ipic18_block_representation_list
         end
       //--- Enter last block
         generatedBlockList ++= @ipic18Block (
-          @u32.max, // relocatable
+          @U32.max, // relocatable
           currentBlockLabel,
           generatedInstructionList,
           @ipic18RetfieTerminator (r.mInterruptName.location, r.mFastReturn),
-          @u32.max,
+          @U32.max,
           0
         )
       end
@@ -3231,9 +3231,9 @@ proc build_ipic18_block_representation_list
   if inHasHighInterrupt then
     for r in inInterruptDefinitionList do
       if r.mInterruptName.string == "high" then
-        var currentBank = @u32.max // No bank
+        var currentBank = @U32.max // No bank
         var generatedInstructionList =[@ipic18SequentialInstructionWithMinMax] ()
-        var currentBlockLabel = @lstring ( "_high_interrupt", r.mInterruptName.location)
+        var currentBlockLabel = @LocatedString ( "_high_interrupt", r.mInterruptName.location)
         analyzeInstructionList (
           r.mInstructionList,
           !?generatedBlockList,
@@ -3257,11 +3257,11 @@ proc build_ipic18_block_representation_list
         end
       //--- Enter last block
         generatedBlockList ++= @ipic18Block (
-          @u32.max, // relocatable
+          @U32.max, // relocatable
           currentBlockLabel,
           generatedInstructionList,
           @ipic18RetfieTerminator (r.mInterruptName.location, true),
-          @u32.max,
+          @U32.max,
           0
         )
       end
@@ -3269,7 +3269,7 @@ proc build_ipic18_block_representation_list
   end
 //-------------------------------- Generate routines
   for r in inRoutineDefinitionList do
-    var @u32 currentBank = r.mRequiredBank.u32
+    var @U32 currentBank = r.mRequiredBank.u32
     let @routineKind routineKind
     if r.mIsNoReturn then
       routineKind = @routineKind. noReturnRoutine
@@ -3277,7 +3277,7 @@ proc build_ipic18_block_representation_list
       routineKind = @routineKind. regularRoutine
     end
     var generatedInstructionList =[@ipic18SequentialInstructionWithMinMax] ()
-    var @lstring currentBlockLabel = r.mRoutineName
+    var @LocatedString currentBlockLabel = r.mRoutineName
     analyzeInstructionList (
       r.mInstructionList,
       !?generatedBlockList,
@@ -3296,20 +3296,20 @@ proc build_ipic18_block_representation_list
       routineKind,
       !?usedRegisters
     )
-    let @bool continuesInSequence = currentBlockLabel.string != ""
+    let @Bool continuesInSequence = currentBlockLabel.string != ""
     //--- Enter last block
     if continuesInSequence then
       generatedBlockList ++= @ipic18Block (
-        @u32.max, // relocatable
+        @U32.max, // relocatable
         currentBlockLabel,
         generatedInstructionList,
         @ipic18ReturnTerminator (r.mRoutineName.location),
-        @u32.max,
+        @U32.max,
         0
       )
     end
   //---
-    if (not r.mIsNoReturn) & (r.mReturnedBank.u32 != @u32.max) & (currentBank != r.mReturnedBank.u32) then
+    if (not r.mIsNoReturn) & (r.mReturnedBank.u32 != @U32.max) & (currentBank != r.mReturnedBank.u32) then
       error r.mRoutineName:"execution will not set bank selection to " + r.mReturnedBank.u32
     end
     if r.mIsNoReturn & continuesInSequence then
@@ -3320,7 +3320,7 @@ proc build_ipic18_block_representation_list
 //  They wil be removed by optimizer if there are useless
 //--- Description of register WREG
   let wregregister = @registerExpression (
-    @lstring ("WREG", .here),
+    @LocatedString ("WREG", .here),
     @immediatInteger ( @(0, .here)),
     .here
    )
@@ -3336,7 +3336,7 @@ proc build_ipic18_block_representation_list
   )
 //--- Description of register TOSL
   let toslregister = @registerExpression (
-    @lstring ( "TOSL", .here),
+    @LocatedString ( "TOSL", .here),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -3352,7 +3352,7 @@ proc build_ipic18_block_representation_list
   )
 //--- Description of register TOSH
   let toshregister = @registerExpression (
-    @lstring ("TOSH", .here),
+    @LocatedString ("TOSH", .here),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -3368,7 +3368,7 @@ proc build_ipic18_block_representation_list
   )
 //--- Description of register TOSU
   let tosuregister = @registerExpression (
-    @lstring ("TOSU", .here),
+    @LocatedString ("TOSU", .here),
     @immediatInteger ( @(0, .here)),
     .here
   )
@@ -3384,7 +3384,7 @@ proc build_ipic18_block_representation_list
   )
 //---
   let @ipic18SequentialInstruction addwf_wreg = @ipic18_intermediate_instruction_FDA (
-    @location.here,
+    @Location.here,
     @pic18Instruction_FDA_base_code_AST. addwf,
     wreg_ipicregisterdescription,
     true
@@ -3392,47 +3392,47 @@ proc build_ipic18_block_representation_list
 
 //--- computed_goto4
   let goto4Block = @ipic18Block (
-    @u32.max, // Relocatable
+    @U32.max, // Relocatable
     "_computed_goto_4".nowhere,
-    [@ipic18SequentialInstructionWithMinMax] [@(addwf_wreg, @u32.max, 0)],
-    @ipic18JumpTerminator ( @location. nowhere, "_computed_goto_2".nowhere, @jumpInstructionKind. ipicRelative),
-    @u32.max,
+    [@ipic18SequentialInstructionWithMinMax] [@(addwf_wreg, @U32.max, 0)],
+    @ipic18JumpTerminator ( @Location. nowhere, "_computed_goto_2".nowhere, @jumpInstructionKind. ipicRelative),
+    @U32.max,
     0
   )
   generatedBlockList ++= goto4Block
 //--- computed_goto2
   var goto2InstructionList =[@ipic18SequentialInstructionWithMinMax] ()
-  goto2InstructionList ++= @(addwf_wreg, @u32.max, 0)
+  goto2InstructionList ++= @(addwf_wreg, @U32.max, 0)
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_FDA (
-    @location.here,
+    @Location.here,
     @pic18Instruction_FDA_base_code_AST. addwf,
     tosl_ipicregisterdescription,
-    false), @u32.max, 0) // ADDWF TOSL, F)
+    false), @U32.max, 0) // ADDWF TOSL, F)
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
-    @location.here,
+    @Location.here,
     @literal_instruction_opcode. movlw,
-    0), @u32.max, 0) // MOVLW 0
+    0), @U32.max, 0) // MOVLW 0
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_FDA (
-    @location.here,
+    @Location.here,
     @pic18Instruction_FDA_base_code_AST. addwfc,
     tosh_ipicregisterdescription,
-    false), @u32.max, 0) // ADDWFC TOSH, F
+    false), @U32.max, 0) // ADDWFC TOSH, F
   goto2InstructionList ++= @(@ipic18_intermediate_instruction_FDA (
-    @location.here,
+    @Location.here,
     @pic18Instruction_FDA_base_code_AST. addwfc,
     tosu_ipicregisterdescription,
     false
     ),
-    @u32.max,
+    @U32.max,
     0 // ADDWFC TOSU, F
   )
 //--- computed_goto2
   let goto2Block = @ipic18Block (
-    @u32.max, // Relocatable
+    @U32.max, // Relocatable
     "_computed_goto_2".nowhere,
     goto2InstructionList,
-    @ipic18ReturnTerminator ( @location. nowhere),
-    @u32.max,
+    @ipic18ReturnTerminator ( @Location. nowhere),
+    @U32.max,
     0
   )
   generatedBlockList ++= goto2Block
@@ -3445,27 +3445,27 @@ proc build_ipic18_block_representation_list
         r.mRoutineName,
         [@ipic18SequentialInstructionWithMinMax] (),
         @ipic18JumpTerminator (r.mRoutineName.location, r.mRoutineName, @jumpInstructionKind. ipicRelative),
-        @u32.max,
+        @U32.max,
         0
       )
     else
       var instructionList =[@ipic18SequentialInstructionWithMinMax] ()
-      if r.mReturnedBank.u32 != @u32.max then
-        instructionList ++= @(@ipic18_intermediate_instruction_MOVLB (@location.here, r.mReturnedBank), @u32.max, 0)
+      if r.mReturnedBank.u32 != @U32.max then
+        instructionList ++= @(@ipic18_intermediate_instruction_MOVLB (@Location.here, r.mReturnedBank), @U32.max, 0)
       end
       generatedBlockList ++= @ipic18Block (
         entryPoint,
         r.mRoutineName,
         instructionList,
         @ipic18ReturnTerminator (.nowhere),
-        @u32.max,
+        @U32.max,
         0
       )
       end
     entryPoint = entryPoint + 4
   end
 //----------------------------------------------------------- Check declared bytes are used
-  var unusedDeclarationUnicity =@stringset ()
+  var unusedDeclarationUnicity =@StringSet ()
   for r in inUnusedRegisterList do
     if not inRegisterTable.contains (r.string) then
       error r : "the '" + r + "' byte is not declared"
@@ -3484,12 +3484,12 @@ proc build_ipic18_block_representation_list
 //----------------------------------------------------------- Display block list
   displayBlockList ("INTERMEDIATE BLOCK REPRESENTATION", !?ioListFileContents, generatedBlockList)
 //----------------------------------------------------------- Optimize
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     ipic18OptimizeBlocks ( !?ioListFileContents, !?generatedBlockList )
     displayBlockList ( "OPTIMIZED INTERMEDIATE BLOCK REPRESENTATION", !?ioListFileContents, generatedBlockList )
   end
 //----------------------------------------------------------- Optimize block ordering
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     ipic18OptimizeBlockOrdering (
       inSourceFileName,
       !?ioListFileContents,
@@ -3497,14 +3497,14 @@ proc build_ipic18_block_representation_list
     )
   end
 //----------------------------------------------------------- relative branch and jump resolution
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     ipic18RelativesResolution (
       !?ioListFileContents,
       !?generatedBlockList
     )
   end
 //----------------------------------------------------------- Check and compute stack requirements
-  if (@application.errorCount == 0) & (inProgramKind != .userProgram) then
+  if (@Application.errorCount == 0) & (inProgramKind != .userProgram) then
     ipic18StackComputations (
       !?ioListFileContents,
       generatedBlockList
@@ -3512,11 +3512,11 @@ proc build_ipic18_block_representation_list
   end
 //----------------------------------------------------------- Compute durations
   var @blockDurationMap blockDurationMap = @()
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     ipic18DurationComputations (!?generatedBlockList, ?blockDurationMap)
   end
 //----------------------------------------------------------- Generate code
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     ipic18GenerateCode (
       inSourceFileName,
       inProgramKind,
@@ -3529,17 +3529,17 @@ proc build_ipic18_block_representation_list
       inActualConfigurationMap,
       !?ioListFileContents,
       generatedBlockList,
-      ?let @u32 usedROMsize,
+      ?let @U32 usedROMsize,
       ?let @generatedCodeMap _generatedCodeMap
     )
   //----------------------------------------------------------- Print usage
-    var @string verboseMessage = "Resource usage:\n"
+    var @String verboseMessage = "Resource usage:\n"
     verboseMessage += "  ROM, used " + usedROMsize.string
     verboseMessage += " / " + inROMSize + " bytes ("
     verboseMessage += ((usedROMsize * 100) / inROMSize).string + "%)\n"
     for r in inRamBank do
-      let @u32 bankSize = r.mLastAddressPlusOne - r.mFirstAddress
-      let @u32 usedSize = r.mFirstFreeAddress - r.mFirstAddress
+      let @U32 bankSize = r.mLastAddressPlusOne - r.mFirstAddress
+      let @U32 usedSize = r.mFirstFreeAddress - r.mFirstAddress
       verboseMessage += "  Bank '" + r.lkey + "': "
       verboseMessage += usedSize.string + " / "
       verboseMessage += bankSize.string + " bytes ("

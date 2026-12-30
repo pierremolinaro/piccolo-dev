@@ -3,17 +3,17 @@ syntax piccoloDevice_syntax : piccoloDevice_lexique {
 //----------------------------------------------------*
 
 rule <start_symbol>
-  (!@piccoloDeviceModel outPiccoloModel
+  (!@piccoloDeviceModel outPiccoloModel)
 
 //----------------------------------------------------*
 
-)rule <start_symbol> (!@piccoloDeviceModel outPiccoloDeviceModel ) {
+rule <start_symbol> (!@piccoloDeviceModel outPiccoloDeviceModel ) {
   $controller$
-  $identifier$ (?let @lstring deviceName)
+  $identifier$ (?let @LocatedString deviceName)
   ${$
   $processor$
   let @processorType processorType
-  $string$ (?let @lstring processorName)
+  $string$ (?let @LocatedString processorName)
   if processorName.string == "pic18_60" then
     processorType = @processorType. pic18_60
   elsif processorName.string == "pic18_80" then
@@ -23,37 +23,37 @@ rule <start_symbol>
   elsif processorName.string == "baseline" then
     processorType = @processorType. baseline
   else
-    error @location.here : "The '" + processorName + "' processor is not handled" spoil processorType
+    error @Location.here : "The '" + processorName + "' processor is not handled" spoil processorType
   end
   $;$
   $romsize$
-  $integer$ (?let @lu32 romSize)
+  $integer$ (?let @LocatedU32 romSize)
   $;$
-  let @u32 eepromSize
-  let @u32 eepromAddress
+  let @U32 eepromSize
+  let @U32 eepromAddress
   select
     eepromSize = 0
     eepromAddress = 0
   or
     $eepromsize$
-    $integer$ (?let @lu32 l_eepromSize)
+    $integer$ (?let @LocatedU32 l_eepromSize)
     eepromSize = l_eepromSize.u32
     $at$
-    $integer$ (?let @lu32 l_eepromAddress)
+    $integer$ (?let @LocatedU32 l_eepromAddress)
     eepromAddress = l_eepromAddress.u32
     $;$
   end
   $bank$
-  $integer$ (?let @lu32 bankCount)
+  $integer$ (?let @LocatedU32 bankCount)
   $;$
   repeat
   while
     $unusedregister$
-    $integer$ (?*) // let @lu32 unusedRegisterStart
+    $integer$ (?*) // let @LocatedU32 unusedRegisterStart
     select
     or
      $to$
-     $integer$ (?*) // let @lu32 unusedRegisterEnd
+     $integer$ (?*) // let @LocatedU32 unusedRegisterEnd
     end
     $;$
   end
@@ -61,17 +61,17 @@ rule <start_symbol>
   repeat
   while
     $ram$
-    $identifier$ (?let @lstring ramName)
+    $identifier$ (?let @LocatedString ramName)
     $:$
-    $integer$ (?let @lu32 ramStart)
+    $integer$ (?let @LocatedU32 ramStart)
     $to$
-    $integer$ (?let @lu32 ramEnd)
-    var mirrorOffsetList =[@u32] ()
+    $integer$ (?let @LocatedU32 ramEnd)
+    var mirrorOffsetList =[@U32] ()
     select
     or
       $mirrorat$
       repeat
-        $integer$ (?let @lu32 mirrorStartAddress)
+        $integer$ (?let @LocatedU32 mirrorStartAddress)
         mirrorOffsetList ++= mirrorStartAddress.u32 - ramStart.u32
       while
         $,$
@@ -90,25 +90,25 @@ rule <start_symbol>
   repeat
   while
     $register$
-    $identifier$ (?let @lstring registerName)
+    $identifier$ (?let @LocatedString registerName)
     $at$
-    var registerAddressList =[@u32] ()
+    var registerAddressList =[@U32] ()
     repeat
-      $integer$ (?let @lu32 registerAddress)
+      $integer$ (?let @LocatedU32 registerAddress)
       registerAddressList ++= registerAddress.u32
     while
       $,$
     end
     $<$
-    var @u32 sliceIndex = 8
+    var @U32 sliceIndex = 8
     var bitSliceTable =@bitSliceTable ()
-    var @string bitDefinitionString = " <"
+    var @String bitDefinitionString = " <"
     repeat
       select
-        var @u32 sliceWidth = 0 // Means undefined
+        var @U32 sliceWidth = 0 // Means undefined
         repeat
-          var @u32 sliceBase = sliceIndex
-          $identifier$ (?let @lstring sliceName)
+          var @U32 sliceBase = sliceIndex
+          $identifier$ (?let @LocatedString sliceName)
           select
             if (sliceWidth != 0) & (sliceWidth != 1) then
               error sliceName:"a slice of 1 bit is expected for '" + sliceName + "'"
@@ -117,7 +117,7 @@ rule <start_symbol>
             bitDefinitionString += sliceName.string
           or
             $[$
-            $integer$ (?let @lu32 sliceSize)
+            $integer$ (?let @LocatedU32 sliceSize)
             if (sliceWidth != 0) & (sliceWidth != sliceSize.u32) then
               error sliceName:"a slice of " + sliceWidth.string + " bits is expected for '" + sliceName + "'"
             end
@@ -153,44 +153,44 @@ rule <start_symbol>
   repeat
   while
     $configuration$
-    $identifier$ (?let @lstring configRegisterName)
+    $identifier$ (?let @LocatedString configRegisterName)
     $at$
-    $integer$ (?let @lu32 configRegisterAddress)
+    $integer$ (?let @LocatedU32 configRegisterAddress)
     $width$
-    $integer$ (?let @lu32 configRegisterWidth)
+    $integer$ (?let @LocatedU32 configRegisterWidth)
     var illegalMaskList = [@illegalMask] ()
     repeat
     while
       $illegal$
-      $integer$ (?let @lu32 illegalValue)
+      $integer$ (?let @LocatedU32 illegalValue)
       $mask$
-      $integer$ (?let @lu32 illegalMask)
+      $integer$ (?let @LocatedU32 illegalMask)
       $message$
-      $string$ (?let @lstring illegalDescriptionString)
+      $string$ (?let @LocatedString illegalDescriptionString)
       illegalMaskList ++= @(illegalValue, illegalMask, illegalDescriptionString)
     end
     ${$
     var configRegisterMaskMap =@configRegisterMaskMap ()
-    var settingNameSet =@stringset ()
+    var settingNameSet =@StringSet ()
     repeat
     while
-      $identifier$ (?let @lstring maskName)
+      $identifier$ (?let @LocatedString maskName)
       if settingNameSet.contains (maskName.string) then
         error maskName:"The '" + maskName + "' setting is already defined"
       end
       settingNameSet ++= maskName.string
       $mask$
-      $integer$ (?let @lu32 maskValue)
+      $integer$ (?let @LocatedU32 maskValue)
       $description$
-      $string$ (?let @lstring maskDescriptionString)
+      $string$ (?let @LocatedString maskDescriptionString)
       var fieldSettingMap =@fieldSettingMap ()
       repeat
         $setting$
-        $integer$ (?let @lu32 value)
+        $integer$ (?let @LocatedU32 value)
         $mask$
-        $integer$ (?let @lu32 mask)
+        $integer$ (?let @LocatedU32 mask)
         $description$
-        $string$ (?let @lstring descriptionString)
+        $string$ (?let @LocatedString descriptionString)
         !?fieldSettingMap.insertKey (descriptionString, value.u32, mask.u32)
       while
       end
@@ -208,20 +208,20 @@ rule <start_symbol>
   $}$
 //--- Check some registers are actual defined
   if (processorName.string == "pic18_60") | (processorName.string == "pic18_80") then
-    registerTable.searchKey (@lstring ( "BSR", @location.here), ?5*)
-    registerTable.searchKey (@lstring ( "TOSL", @location.here), ?5*)
-    registerTable.searchKey (@lstring ( "TOSH", @location.here), ?5*)
-    registerTable.searchKey (@lstring ( "TOSU", @location.here), ?5*)
+    registerTable.searchKey (@LocatedString ( "BSR", @Location.here), ?5*)
+    registerTable.searchKey (@LocatedString ( "TOSL", @Location.here), ?5*)
+    registerTable.searchKey (@LocatedString ( "TOSH", @Location.here), ?5*)
+    registerTable.searchKey (@LocatedString ( "TOSU", @Location.here), ?5*)
   end
 //--- Check if controller has a shared bank
-  var @string sharedBankName = "" // No shared bank by default
+  var @String sharedBankName = "" // No shared bank by default
   if processorName.string == "mid-range" then
     for r in ramBankTable while sharedBankName  == "" do
-      var @u32 bankAccessibility = 1 << (r.mFirstFreeAddress >> 7)
+      var @U32 bankAccessibility = 1 << (r.mFirstFreeAddress >> 7)
       for v in r.mMirrorOffsetList do
         bankAccessibility = bankAccessibility  | (1 << ((r.mFirstFreeAddress + v) >> 7))
       end
-      if (1 << bankCount.u32) == (bankAccessibility + 1) then
+      if (1 << bankCount.u32.bigint) == (bankAccessibility.bigint + 1) then
         sharedBankName = r.lkey.string
       end
     end

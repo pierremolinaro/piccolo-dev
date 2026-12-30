@@ -9,7 +9,7 @@ map @generatedCodeMap { // Key is code address (decimal representation)
 
 //----------------------------------------------------------------------------*
 
-func @u32.x4string () ->@string {
+func @U32.x4string () ->@String {
   result  = (self / 0x10_00 & 0xF).xString
   result += (self / 0x10_0 & 0xF).xString
   result += (self / 0x10_ & 0xF).xString
@@ -18,7 +18,7 @@ func @u32.x4string () ->@string {
 
 //----------------------------------------------------------------------------*
 
-func @u32.x6string () -> @string {
+func @U32.x6string () -> @String {
   result  = (self / 0x10_000 & 0xF).xString
   result += (self / 0x10_00 & 0xF).xString
   result += (self / 0x10_0 & 0xF).xString
@@ -29,25 +29,25 @@ func @u32.x6string () -> @string {
 //----------------------------------------------------------------------------*
 
 proc generateLineWithCode
-  (let @u32 inAddress,
+  (let @U32 inAddress,
   let [@code] inCode,
-  let [@string] inIpicText,
-  let @u32 inMin,
-  let @u32 inMax,
-  ?!@string ioListFileContents
+  let [@String] inIpicText,
+  let @U32 inMin,
+  let @U32 inMax,
+  ?!@String ioListFileContents
  ) {
 //--- Complete text with empty lines
-  var [@string] ipicText = inIpicText
+  var [@String] ipicText = inIpicText
   loop while ipicText.count < inCode.count do
     ipicText ++= ""
   end
 //---
-  var @u32 address = inAddress
+  var @U32 address = inAddress
   var first = true
   for t in ipicText, c in inCode do
     ioListFileContents += address.x6string
     address = address + 2 * c.mBinaryCode.count
-    var @string s = " "
+    var @String s = " "
     for bin in c.mBinaryCode do
       s += " " + bin.x4string
     end
@@ -88,10 +88,10 @@ proc generateLineWithCode
 proc @ipic18Block.generateCodeForBlock
   (let @symbolTableForRelativesResolution inSymbolTable,
   let @pic18_dataAddressMap inDataMap,
-  let @u32 inBlockAddress,
-  let @string inNextBlockLabel,
-  ?!@string ioListFileContents,
-  ?!@string ioAssemblyString,
+  let @U32 inBlockAddress,
+  let @String inNextBlockLabel,
+  ?!@String ioListFileContents,
+  ?!@String ioAssemblyString,
   ?!@generatedCodeMap ioGeneratedCodeMap
 ) {
   ioListFileContents +=
@@ -101,7 +101,7 @@ proc @ipic18Block.generateCodeForBlock
       inBlockAddress,
       [@(self.mLabel.string + ":", @())],
       ["LABEL " + self.mLabel],
-      @u32.max,
+      @U32.max,
       0,
       !?ioListFileContents
     )
@@ -114,7 +114,7 @@ proc @ipic18Block.generateCodeForBlock
       inBlockAddress,
       cd,
       ["LABEL " + self.mLabel + ", ORG "+ inBlockAddress.hexString],
-      @u32.max,
+      @U32.max,
       0,
       !?ioListFileContents
     )
@@ -147,7 +147,7 @@ proc @ipic18Block.generateCodeForBlock
     end
     address = address + i.mInstruction.instructionSize
   //--- Check instruction size corresponds generated code size
-    var @u32 generatedCodeSize = 0
+    var @U32 generatedCodeSize = 0
     for c in code do
       generatedCodeSize = generatedCodeSize + 2 * c.mBinaryCode.count
     end
@@ -182,9 +182,9 @@ proc @ipic18Block.generateCodeForBlock
   //--- Check terminator size corresponds generated code size
     var generatedCodeSize = 0
     for c in code do
-      generatedCodeSize = generatedCodeSize + 2 * c.mBinaryCode.count
+      generatedCodeSize += 2 * c.mBinaryCode.count.bigint
     end
-    if generatedCodeSize != self.mTerminator.terminatorSize (inNextBlockLabel) then
+    if generatedCodeSize != self.mTerminator.terminatorSize (inNextBlockLabel).bigint then
       let s = "*** INTERNAL ERROR ** generated code size ("
       + generatedCodeSize + ") != instruction size (" + self.mTerminator.terminatorSize (inNextBlockLabel) + ")"
       error .nowhere : s
@@ -201,18 +201,18 @@ proc @ipic18Block.generateCodeForBlock
 //----------------------------------------------------------------------------*
 
 proc ipic18GenerateCode
-  (let @string inSourceFileName,
+  (let @String inSourceFileName,
   let @programKind inProgramKind,
-  let @u32 inBootloaderReservedROMsize,
-  let @u32 inROMsize,
-  let @string inProcessorName,
+  let @U32 inBootloaderReservedROMsize,
+  let @U32 inROMsize,
+  let @String inProcessorName,
   let @registerTable inPredefinedRegisters,
   let @registerTable inAllRegisters,
   let @pic18_dataMap inDataMap,
   let @actualConfigurationMap inActualConfigurationMap,
-  ?!@string ioListFileContents,
+  ?!@String ioListFileContents,
   let [@ipic18Block] inGeneratedBlockList,
-  !@u32 outUsedROMsize,
+  !@U32 outUsedROMsize,
   !@generatedCodeMap outGeneratedCodeMap
 ) {
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
@@ -224,10 +224,10 @@ proc ipic18GenerateCode
     inGeneratedBlockList,
     @(),
     ?let @symbolTableForRelativesResolution symbolTable,
-    ?let @u32 firstDataAddress
+    ?let @U32 firstDataAddress
   )
 //--------------------------------- Build Data Address Map
-  var @u32 dataAddress = firstDataAddress
+  var @U32 dataAddress = firstDataAddress
   var @pic18_dataAddressMap dataAddressMap = @()
   for d in inDataMap do
     !?dataAddressMap.insertKey (d.lkey, dataAddress)
@@ -237,10 +237,10 @@ proc ipic18GenerateCode
   initCodeGenerator ( )
   var assemblyString = ""
   var relocatableCodeSize = 0
-  var blockStartAddress = 0
+  var @U32 blockStartAddress = 0
   outGeneratedCodeMap = @()
   for b in inGeneratedBlockList do(blockIndex)
-    let @string nextBlockLabel
+    let @String nextBlockLabel
     if (blockIndex+1) < inGeneratedBlockList.count then
       nextBlockLabel = inGeneratedBlockList [blockIndex+1].mLabel.string
     else
@@ -259,10 +259,10 @@ proc ipic18GenerateCode
       !?assemblyString,
       !?outGeneratedCodeMap
     )
-    let @u32 blockSize = b.blockSize (nextBlockLabel)
+    let @U32 blockSize = b.blockSize (nextBlockLabel)
     blockStartAddress = blockStartAddress + blockSize
     if b.mAddress == .max then
-      relocatableCodeSize = relocatableCodeSize + blockSize
+      relocatableCodeSize += blockSize.bigint
     end
   end
 //--- Data
@@ -274,7 +274,7 @@ proc ipic18GenerateCode
       dataAddress,
       [@("    ORG " + dataAddress.hexString, @())],
       ["    ORG " + dataAddress.hexString],
-      @u32.max,
+      @U32.max,
       0,
       !?ioListFileContents
     )
@@ -284,7 +284,7 @@ proc ipic18GenerateCode
       dataAddress,
       [@("_data_" + d.lkey + ":", @())],
       ["_data_" + d.lkey + ":"],
-      @u32.max,
+      @U32.max,
       0,
       !?ioListFileContents
     )
@@ -296,7 +296,7 @@ proc ipic18GenerateCode
         dataAddress,
         [@("    DW " + data.hexString, [data])],
         ["    DW " + data.hexString],
-        @u32.max,
+        @U32.max,
         0,
         !?ioListFileContents
       )
@@ -324,21 +324,21 @@ proc ipic18GenerateCode
     emitByte (a.mRegisterValue)
   end
 //--- Generate file
-  getGeneratedContents (?let @string contents)
+  getGeneratedContents (?let @String contents)
   var destinationFile = inSourceFileName.deletingPathExtension + ".hex"
   contents.writeToFileWhenDifferentContents (destinationFile, ?*)
 //--- Generate contents in C file ?
   if @buildOptionValue.output_C_Array then
     let baseName = inSourceFileName.lastPathComponent.deletingPathExtension
-    get_C_ArrayImplementation (baseName, ?let @string cContents)
+    get_C_ArrayImplementation (baseName, ?let @String cContents)
     destinationFile = inSourceFileName.deletingPathExtension + ".c"
     cContents.writeToFileWhenDifferentContents (destinationFile, ?*)
-    get_C_ArrayHeader (baseName, ?let @string hContents)
+    get_C_ArrayHeader (baseName, ?let @String hContents)
     destinationFile = inSourceFileName.deletingPathExtension + ".h"
     hContents.writeToFileWhenDifferentContents (destinationFile, ?*)
   end
 //----------------------------- Generate assembly file ?
-  if @buildOptionValue.generateAssembly & (@application.errorCount == 0) then
+  if @buildOptionValue.generateAssembly & (@Application.errorCount == 0) then
     pic18GenerateAssemblyFile (
       inSourceFileName,
       inProcessorName,
@@ -357,20 +357,20 @@ proc ipic18GenerateCode
 //----------------------------------------------------------------------------*
 
 proc pic18GenerateAssemblyFile
-  (let @string inSourceFileName,
-  let @string inProcessorName,
+  (let @String inSourceFileName,
+  let @String inProcessorName,
   let @registerTable inPredefinedRegisters,
   let @registerTable inAllRegisters,
   let @actualConfigurationMap inActualConfigurationMap,
-  let @string inAssemblyCode ) {
-  var @string assemblyString = "  PROCESSOR " + inProcessorName + "\n"
+  let @String inAssemblyCode ) {
+  var @String assemblyString = "  PROCESSOR " + inProcessorName + "\n"
 //--- Code
   assemblyString += ";--- Code\n"
   assemblyString += inAssemblyCode
 //--- Prefined registers
   assemblyString += ";--- Prefefined registers\n"
   for r in inPredefinedRegisters do
-    let @u32 firstRegister = r.mRegisterAddressList.first
+    let @U32 firstRegister = r.mRegisterAddressList.first
     assemblyString += r.lkey.string + " EQU " + firstRegister.hexString + "\n"
   end
   assemblyString += "\n\n"
@@ -378,7 +378,7 @@ proc pic18GenerateAssemblyFile
   assemblyString += ";--- User defined registers (in RAM)\n"
   for r in inAllRegisters do
     if not inPredefinedRegisters.contains (r.lkey.string) then
-      let @u32 firstRegister = r.mRegisterAddressList.first
+      let @U32 firstRegister = r.mRegisterAddressList.first
       assemblyString += r.lkey.string + " EQU " + firstRegister.hexString + "\n"
     end
   end
@@ -399,7 +399,7 @@ proc pic18GenerateAssemblyFile
   assemblyString += ";---\n\n"
   assemblyString += "  END\n\n"
 //-------------------------------- Generate file
-  let @string asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
+  let @String asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
  assemblyString.writeToFileWhenDifferentContents (asmDestinationFile, ?*)
 }
 

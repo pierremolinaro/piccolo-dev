@@ -40,7 +40,7 @@ GGS_neededConversionForClusterOrder GGS_neededConversionForClusterOrder::init (L
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_neededConversionForClusterOrder::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_neededConversionForClusterOrder::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -52,36 +52,36 @@ GGS_string GGS_neededConversionForClusterOrder::getter_description (UNUSED_LOCAT
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_neededConversionForClusterOrder::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_neededConversionForClusterOrder::getter_contains (const GGS_String & inKey
                                                                COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_neededConversionForClusterOrder::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_neededConversionForClusterOrder::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_neededConversionForClusterOrder::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_neededConversionForClusterOrder::getter_locationForKey (const GGS_String & inKey,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_neededConversionForClusterOrder_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -98,10 +98,10 @@ GGS_location GGS_neededConversionForClusterOrder::getter_locationForKey (const G
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_neededConversionForClusterOrder::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_neededConversionForClusterOrder::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -142,14 +142,14 @@ void GGS_neededConversionForClusterOrder::performInsert (const GGS_neededConvers
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -190,11 +190,11 @@ GGS_neededConversionForClusterOrder::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_neededConversionForClusterOrder::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_neededConversionForClusterOrder::getter_keySet (Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -209,7 +209,7 @@ void GGS_neededConversionForClusterOrder::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_neededConversionForClusterOrder_2D_element_3F_ GGS_neededConversionForClusterOrder::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_neededConversionForClusterOrder_2D_element_3F_ GGS_neededConversionForClusterOrder::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_neededConversionForClusterOrder_2D_element_3F_ result ;
@@ -229,8 +229,8 @@ GGS_neededConversionForClusterOrder_2D_element_3F_ GGS_neededConversionForCluste
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder::setter_insertKey (GGS_lstring inLKey,
-                                                            GGS_u_33__32_ inArgument0,
+void GGS_neededConversionForClusterOrder::setter_insertKey (GGS_LocatedString inLKey,
+                                                            GGS_U_33__32_ inArgument0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   const GGS_neededConversionForClusterOrder_2D_element element (inLKey, inArgument0) ;
@@ -241,8 +241,8 @@ void GGS_neededConversionForClusterOrder::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder::method_searchKey (GGS_lstring inLKey,
-                                                            GGS_u_33__32_ & outArgument0,
+void GGS_neededConversionForClusterOrder::method_searchKey (GGS_LocatedString inLKey,
+                                                            GGS_U_33__32_ & outArgument0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_neededConversionForClusterOrder_2D_element> info ;
@@ -264,8 +264,8 @@ void GGS_neededConversionForClusterOrder::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_neededConversionForClusterOrder::setter_setMConversionsForKey (GGS_u_33__32_ inValue,
-                                                                        GGS_string inKey,
+void GGS_neededConversionForClusterOrder::setter_setMConversionsForKey (GGS_U_33__32_ inValue,
+                                                                        GGS_String inKey,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -300,13 +300,13 @@ GGS_neededConversionForClusterOrder_2D_element DownEnumerator_neededConversionFo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_neededConversionForClusterOrder::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_neededConversionForClusterOrder::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ DownEnumerator_neededConversionForClusterOrder::current_mConversions (LOCATION_ARGS) const {
+GGS_U_33__32_ DownEnumerator_neededConversionForClusterOrder::current_mConversions (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mConversions ;
 }
 
@@ -327,13 +327,13 @@ GGS_neededConversionForClusterOrder_2D_element UpEnumerator_neededConversionForC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_neededConversionForClusterOrder::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_neededConversionForClusterOrder::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ UpEnumerator_neededConversionForClusterOrder::current_mConversions (LOCATION_ARGS) const {
+GGS_U_33__32_ UpEnumerator_neededConversionForClusterOrder::current_mConversions (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mConversions ;
 }
 
@@ -343,10 +343,10 @@ GGS_u_33__32_ UpEnumerator_neededConversionForClusterOrder::current_mConversions
 //   Extension func @ipic18SequentialInstruction.instructionSize
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ cPtr_ipic_31__38_SequentialInstruction::getter_instructionSize (Compiler */* inCompiler */
+GGS_U_33__32_ cPtr_ipic_31__38_SequentialInstruction::getter_instructionSize (Compiler */* inCompiler */
                                                                               COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ; // Returned variable
-  result = GGS_u_33__32_ (uint32_t (2U)) ;
+  GGS_U_33__32_ result ; // Returned variable
+  result = GGS_U_33__32_ (uint32_t (2U)) ;
 //---
   return result ;
 }
@@ -355,10 +355,10 @@ GGS_u_33__32_ cPtr_ipic_31__38_SequentialInstruction::getter_instructionSize (Co
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ callExtensionGetter_instructionSize (const cPtr_ipic_31__38_SequentialInstruction * inObject,
+GGS_U_33__32_ callExtensionGetter_instructionSize (const cPtr_ipic_31__38_SequentialInstruction * inObject,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) {
-  GGS_u_33__32_ result ;
+  GGS_U_33__32_ result ;
   if (nullptr != inObject) {
     result = inObject->getter_instructionSize (inCompiler COMMA_THERE) ;
   }
@@ -369,11 +369,11 @@ GGS_u_33__32_ callExtensionGetter_instructionSize (const cPtr_ipic_31__38_Sequen
 //   Extension proc @ipic18SequentialInstruction.performInstructionRelativeBranchResolution
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_ipic_31__38_SequentialInstruction::method_performInstructionRelativeBranchResolution (const GGS_u_33__32_ /* constinArgument__5F_inAddress */,
-                                                                                                const GGS_string /* constinArgument__5F_inBlockLabel */,
+void cPtr_ipic_31__38_SequentialInstruction::method_performInstructionRelativeBranchResolution (const GGS_U_33__32_ /* constinArgument__5F_inAddress */,
+                                                                                                const GGS_String /* constinArgument__5F_inBlockLabel */,
                                                                                                 const GGS_symbolTableForRelativesResolution /* constinArgument__5F_inSymbolTable */,
-                                                                                                GGS_u_33__32_ & /* ioArgument__5F_ioConversionCount */,
-                                                                                                GGS_string & /* ioArgument__5F_ioListFileContents */,
+                                                                                                GGS_U_33__32_ & /* ioArgument__5F_ioConversionCount */,
+                                                                                                GGS_String & /* ioArgument__5F_ioListFileContents */,
                                                                                                 GGS_ipic_31__38_SequentialInstruction & outArgument_outModifiedInstruction,
                                                                                                 Compiler * /* inCompiler */
                                                                                                 COMMA_UNUSED_LOCATION_ARGS) {
@@ -384,11 +384,11 @@ void cPtr_ipic_31__38_SequentialInstruction::method_performInstructionRelativeBr
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_performInstructionRelativeBranchResolution (cPtr_ipic_31__38_SequentialInstruction * inObject,
-                                                                     const GGS_u_33__32_ constin__5F_inAddress,
-                                                                     const GGS_string constin__5F_inBlockLabel,
+                                                                     const GGS_U_33__32_ constin__5F_inAddress,
+                                                                     const GGS_String constin__5F_inBlockLabel,
                                                                      const GGS_symbolTableForRelativesResolution constin__5F_inSymbolTable,
-                                                                     GGS_u_33__32_ & io__5F_ioConversionCount,
-                                                                     GGS_string & io__5F_ioListFileContents,
+                                                                     GGS_U_33__32_ & io__5F_ioConversionCount,
+                                                                     GGS_String & io__5F_ioListFileContents,
                                                                      GGS_ipic_31__38_SequentialInstruction & out_outModifiedInstruction,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) {
@@ -403,47 +403,47 @@ void callExtensionMethod_performInstructionRelativeBranchResolution (cPtr_ipic_3
 //  Extension Getter @pic18InstructionWithNoOperandKind.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_pic_31__38_InstructionWithNoOperandKind & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_pic_31__38_InstructionWithNoOperandKind & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_pic_31__38_InstructionWithNoOperandKind temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::invalid:
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_clrwdt:
     {
-      result = GGS_string ("CLRWDT") ;
+      result = GGS_String ("CLRWDT") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_daw:
     {
-      result = GGS_string ("DAW") ;
+      result = GGS_String ("DAW") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_nop:
     {
-      result = GGS_string ("NOP") ;
+      result = GGS_String ("NOP") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_pop:
     {
-      result = GGS_string ("POP") ;
+      result = GGS_String ("POP") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_push:
     {
-      result = GGS_string ("PUSH") ;
+      result = GGS_String ("PUSH") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_reset:
     {
-      result = GGS_string ("RESET") ;
+      result = GGS_String ("RESET") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_sleep:
     {
-      result = GGS_string ("SLEEP") ;
+      result = GGS_String ("SLEEP") ;
     }
     break ;
   }
@@ -458,16 +458,16 @@ GGS_string extensionGetter_mnemonic (const GGS_pic_31__38_InstructionWithNoOpera
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_body_i0_ (GGS__5B_pic_31__38_InterruptDefinition_5D_ & ioArgument_interruptDefinitionList,
                                                                          GGS__5B_pic_31__38_RoutineDefinition_5D_ & ioArgument_routineDefinitionList,
                                                                          GGS__5B_pic_31__38_MacroDefinition_5D_ & ioArgument_ioMacroDefinitionList,
-                                                                         GGS__5B_lstring_5D_ & ioArgument_unusedRoutineList,
-                                                                         GGS__5B_lstring_5D_ & ioArgument_inlinedRoutineList,
+                                                                         GGS__5B_LocatedString_5D_ & ioArgument_unusedRoutineList,
+                                                                         GGS__5B_LocatedString_5D_ & ioArgument_inlinedRoutineList,
                                                                          GGS__5B_ramDefinition_5D_ & ioArgument_ramDefinitionList,
-                                                                         GGS__5B_lstring_5D_ & ioArgument_unusedRegisterList,
+                                                                         GGS__5B_LocatedString_5D_ & ioArgument_unusedRegisterList,
                                                                          GGS__5B_configDefinition_5D_ & ioArgument_configDefinitionList,
                                                                          GGS__5B_constantDefinition_5D_ & ioArgument_constantDefinitionList,
                                                                          GGS__5B_checkpic_5D_ & ioArgument_ioCheckpicList,
                                                                          GGS__5B_dataElement_5D_ & ioArgument_dataList,
-                                                                         GGS_bool & ioArgument_needsComputedGoto_32_,
-                                                                         GGS_bool & ioArgument_needsComputedGoto_34_,
+                                                                         GGS_Bool & ioArgument_needsComputedGoto_32_,
+                                                                         GGS_Bool & ioArgument_needsComputedGoto_34_,
                                                                          Lexique_piccolo_5F_lexique * inCompiler) {
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -477,9 +477,9 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_body_i0_ (GGS__5B
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_byte COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 46)) ;
       bool repeatFlag_1 = true ;
       while (repeatFlag_1) {
-        GGS_lstring var_unusedRegister_1272 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_unusedRegister_1296 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 48)) ;
-        ioArgument_unusedRegisterList.plusPlusAssignOperation (var_unusedRegister_1272  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 49)) ;
+        ioArgument_unusedRegisterList.plusPlusAssignOperation (var_unusedRegister_1296  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 49)) ;
         if (select_pic_31__38__5F_syntax_1 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 51)) ;
         }else{
@@ -492,9 +492,9 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_body_i0_ (GGS__5B
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_routine COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 55)) ;
       bool repeatFlag_2 = true ;
       while (repeatFlag_2) {
-        GGS_lstring var_unusedRoutine_1440 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_unusedRoutine_1470 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 57)) ;
-        ioArgument_unusedRoutineList.plusPlusAssignOperation (var_unusedRoutine_1440  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 58)) ;
+        ioArgument_unusedRoutineList.plusPlusAssignOperation (var_unusedRoutine_1470  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 58)) ;
         if (select_pic_31__38__5F_syntax_2 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 60)) ;
         }else{
@@ -506,9 +506,9 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_body_i0_ (GGS__5B
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_inline COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 63)) ;
       bool repeatFlag_3 = true ;
       while (repeatFlag_3) {
-        GGS_lstring var_inlinedRoutine_1591 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_inlinedRoutine_1627 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 65)) ;
-        ioArgument_inlinedRoutineList.plusPlusAssignOperation (var_inlinedRoutine_1591  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 66)) ;
+        ioArgument_inlinedRoutineList.plusPlusAssignOperation (var_inlinedRoutine_1627  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 66)) ;
         if (select_pic_31__38__5F_syntax_3 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 68)) ;
         }else{
@@ -539,21 +539,21 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_body_i0_ (GGS__5B
     } break ;
     case 12: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_include COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 91)) ;
-      GGS_lstring var_includedFilePath_2255 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_includedFilePath_2297 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_literal_5F_string COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 92)) ;
-      cGrammar_pic_31__38__5F_include_5F_grammar::performSourceFileParsing_ (inCompiler, var_includedFilePath_2255, ioArgument_interruptDefinitionList, ioArgument_routineDefinitionList, ioArgument_ioMacroDefinitionList, ioArgument_unusedRoutineList, ioArgument_inlinedRoutineList, ioArgument_ramDefinitionList, ioArgument_unusedRegisterList, ioArgument_configDefinitionList, ioArgument_constantDefinitionList, ioArgument_ioCheckpicList, ioArgument_dataList, ioArgument_needsComputedGoto_32_, ioArgument_needsComputedGoto_34_  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 93)) ;
+      cGrammar_pic_31__38__5F_include_5F_grammar::performSourceFileParsing_ (inCompiler, var_includedFilePath_2297, ioArgument_interruptDefinitionList, ioArgument_routineDefinitionList, ioArgument_ioMacroDefinitionList, ioArgument_unusedRoutineList, ioArgument_inlinedRoutineList, ioArgument_ramDefinitionList, ioArgument_unusedRegisterList, ioArgument_configDefinitionList, ioArgument_constantDefinitionList, ioArgument_ioCheckpicList, ioArgument_dataList, ioArgument_needsComputedGoto_32_, ioArgument_needsComputedGoto_34_  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 93)) ;
     } break ;
     case 13: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_macro COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 109)) ;
-      GGS_lstring var_macroName_2742 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_macroName_2784 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 110)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__28_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 111)) ;
-      GGS__5B_lstring_5D_ var_constantNameList_2780 = GGS__5B_lstring_5D_::init (HERE) ;
+      GGS__5B_LocatedString_5D_ var_constantNameList_2828 = GGS__5B_LocatedString_5D_::init (HERE) ;
       bool repeatFlag_4 = true ;
       while (repeatFlag_4) {
-        GGS_lstring var_constantName_2839 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_constantName_2887 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 114)) ;
-        var_constantNameList_2780.plusPlusAssignOperation (var_constantName_2839  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 115)) ;
+        var_constantNameList_2828.plusPlusAssignOperation (var_constantName_2887  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 115)) ;
         if (select_pic_31__38__5F_syntax_4 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 117)) ;
         }else{
@@ -562,11 +562,11 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_body_i0_ (GGS__5B
       }
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__29_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 119)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 120)) ;
-      GGS_labelMap var_labelMap_2955 = GGS_labelMap::init (HERE) ;
-      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_3032 ;
-      nt_instruction_5F_list_ (var_instructionList_3032, ioArgument_needsComputedGoto_32_, ioArgument_needsComputedGoto_34_, var_labelMap_2955, inCompiler) ;
+      GGS_labelMap var_labelMap_3003 = GGS_labelMap::init (HERE) ;
+      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_3080 ;
+      nt_instruction_5F_list_ (var_instructionList_3080, ioArgument_needsComputedGoto_32_, ioArgument_needsComputedGoto_34_, var_labelMap_3003, inCompiler) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 127)) ;
-      ioArgument_ioMacroDefinitionList.plusPlusAssignOperation (GGS_pic_31__38_MacroDefinition::init_21__21__21_ (var_macroName_2742, var_constantNameList_2780, var_instructionList_3032, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 128)) ;
+      ioArgument_ioMacroDefinitionList.plusPlusAssignOperation (GGS_pic_31__38_MacroDefinition::init_21__21__21_ (var_macroName_2784, var_constantNameList_2828, var_instructionList_3080, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 128)) ;
     } break ;
     default:
       repeatFlag_0 = false ;
@@ -674,20 +674,20 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_body_i0_indexing 
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_checkpic_5F_definition_i1_ (GGS__5B_checkpic_5D_ & ioArgument_ioList,
                                                                                            Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_checkpic COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 138)) ;
-  GGS_location var_loc_3376 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 139)) ;
-  GGS__5B_lstring_5D_ var_valueList_3403 = GGS__5B_lstring_5D_::init (HERE) ;
+  GGS_Location var_loc_3424 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 139)) ;
+  GGS__5B_LocatedString_5D_ var_valueList_3451 = GGS__5B_LocatedString_5D_::init (HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
-    GGS_lstring var_s_3474 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_s_3534 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_literal_5F_string COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 142)) ;
-    var_valueList_3403.plusPlusAssignOperation (var_s_3474  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 143)) ;
+    var_valueList_3451.plusPlusAssignOperation (var_s_3534  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 143)) ;
     if (select_pic_31__38__5F_syntax_5 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 145)) ;
     }else{
       repeatFlag_0 = false ;
     }
   }
-  ioArgument_ioList.plusPlusAssignOperation (GGS_checkpic::init_21__21_ (var_loc_3376, var_valueList_3403, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 147)) ;
+  ioArgument_ioList.plusPlusAssignOperation (GGS_checkpic::init_21__21_ (var_loc_3424, var_valueList_3451, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 147)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -713,8 +713,8 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_data_5F_definitio
   case 1: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_data COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 154)) ;
     GenericArray <FixItDescription> fixItArray0 ;
-    appendFixItActions (fixItArray0, EnumFixItKind::fixItReplace, GGS_string ("data16")) ;
-    inCompiler->emitSemanticWarning (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 155)), GGS_string ("obsolete keyword"), fixItArray0  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 155)) ;
+    appendFixItActions (fixItArray0, EnumFixItKind::fixItReplace, GGS_String ("data16")) ;
+    inCompiler->emitSemanticWarning (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 155)), GGS_String ("obsolete keyword"), fixItArray0  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 155)) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_data_31__36_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 157)) ;
@@ -722,15 +722,15 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_data_5F_definitio
   default:
     break ;
   }
-  GGS_lstring var_dataName_3805 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_dataName_3871 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 159)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 160)) ;
-  GGS__5B_immediatLocatedExpression_5D_ var_valueList_3856 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
+  GGS__5B_immediatLocatedExpression_5D_ var_valueList_3922 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
   bool repeatFlag_1 = true ;
   while (repeatFlag_1) {
-    GGS_immediatExpression var_expression_3934 ;
-    nt_immediate_5F_expression_ (var_expression_3934, inCompiler) ;
-    var_valueList_3856.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_expression_3934, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 164)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 164)) ;
+    GGS_immediatExpression var_expression_4000 ;
+    nt_immediate_5F_expression_ (var_expression_4000, inCompiler) ;
+    var_valueList_3922.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_expression_4000, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 164)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 164)) ;
     if (select_pic_31__38__5F_syntax_7 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 166)) ;
     }else{
@@ -738,7 +738,7 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_data_5F_definitio
     }
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 168)) ;
-  ioArgument_ioDataList.plusPlusAssignOperation (GGS_dataElement::init_21__21__21_ (var_dataName_3805, var_valueList_3856, GGS_bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 169)) ;
+  ioArgument_ioDataList.plusPlusAssignOperation (GGS_dataElement::init_21__21__21_ (var_dataName_3871, var_valueList_3922, GGS_Bool (false), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 169)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -773,15 +773,15 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_data_5F_definitio
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_data_5F_definition_i3_ (GGS__5B_dataElement_5D_ & ioArgument_ioDataList,
                                                                                        Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_data_38_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 175)) ;
-  GGS_lstring var_dataName_4225 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_dataName_4297 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 176)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 177)) ;
-  GGS__5B_immediatLocatedExpression_5D_ var_valueList_4276 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
+  GGS__5B_immediatLocatedExpression_5D_ var_valueList_4348 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
-    GGS_immediatExpression var_expression_4354 ;
-    nt_immediate_5F_expression_ (var_expression_4354, inCompiler) ;
-    var_valueList_4276.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_expression_4354, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 181)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 181)) ;
+    GGS_immediatExpression var_expression_4426 ;
+    nt_immediate_5F_expression_ (var_expression_4426, inCompiler) ;
+    var_valueList_4348.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_expression_4426, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 181)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 181)) ;
     if (select_pic_31__38__5F_syntax_8 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 183)) ;
     }else{
@@ -789,7 +789,7 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_data_5F_definitio
     }
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 185)) ;
-  ioArgument_ioDataList.plusPlusAssignOperation (GGS_dataElement::init_21__21__21_ (var_dataName_4225, var_valueList_4276, GGS_bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 186)) ;
+  ioArgument_ioDataList.plusPlusAssignOperation (GGS_dataElement::init_21__21__21_ (var_dataName_4297, var_valueList_4348, GGS_Bool (true), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 186)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -813,8 +813,8 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_data_5F_definitio
 //------------------------------------------------------------------------------------------------
 
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_instruction_5F_list_i4_ (GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument_outInstructionList,
-                                                                                        GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                        GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                        GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                        GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                         GGS_labelMap & ioArgument_ioLabelMap,
                                                                                         Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outInstructionList.drop () ; // Release 'out' argument
@@ -823,14 +823,14 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_instruction_5F_li
   while (repeatFlag_0) {
     switch (select_pic_31__38__5F_syntax_9 (inCompiler)) {
     case 2: {
-      GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_4848 ;
-      nt_simple_5F_instruction_ (var_instruction_4848, inCompiler) ;
-      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_4848  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 201)) ;
+      GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_4920 ;
+      nt_simple_5F_instruction_ (var_instruction_4920, inCompiler) ;
+      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_4920  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 201)) ;
     } break ;
     case 3: {
-      GGS_pic_31__38_PiccoloInstruction var_instruction_4949 ;
-      nt_structured_5F_instruction_ (var_instruction_4949, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_4949  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 208)) ;
+      GGS_pic_31__38_PiccoloInstruction var_instruction_5021 ;
+      nt_structured_5F_instruction_ (var_instruction_5021, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_5021  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 208)) ;
     } break ;
     default:
       repeatFlag_0 = false ;
@@ -861,30 +861,30 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_instruction_5F_li
 //------------------------------------------------------------------------------------------------
 
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_interrupt_5F_definition_i5_ (GGS__5B_pic_31__38_InterruptDefinition_5D_ & ioArgument_ioInterruptDefinitionList,
-                                                                                            GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                            GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                            GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                            GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                             Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_interrupt COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 219)) ;
-  GGS_lstring var_interruptName_5346 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_interruptName_5424 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 220)) ;
-  GGS_bool var_isFast_5373 ;
+  GGS_Bool var_isFast_5451 ;
   switch (select_pic_31__38__5F_syntax_10 (inCompiler)) {
   case 1: {
-    var_isFast_5373 = GGS_bool (false) ;
+    var_isFast_5451 = GGS_Bool (false) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_fast COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 225)) ;
-    var_isFast_5373 = GGS_bool (true) ;
+    var_isFast_5451 = GGS_Bool (true) ;
   } break ;
   default:
     break ;
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 228)) ;
-  GGS_labelMap var_labelMap_5470 = GGS_labelMap::init (HERE) ;
-  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_5516 ;
-  nt_instruction_5F_list_ (var_instructionList_5516, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_5470, inCompiler) ;
+  GGS_labelMap var_labelMap_5548 = GGS_labelMap::init (HERE) ;
+  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_5594 ;
+  nt_instruction_5F_list_ (var_instructionList_5594, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_5548, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 235)) ;
-  ioArgument_ioInterruptDefinitionList.plusPlusAssignOperation (GGS_pic_31__38_InterruptDefinition::init_21__21__21__21_ (var_interruptName_5346, var_isFast_5373, var_instructionList_5516, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 236)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 236)) ;
+  ioArgument_ioInterruptDefinitionList.plusPlusAssignOperation (GGS_pic_31__38_InterruptDefinition::init_21__21__21__21_ (var_interruptName_5424, var_isFast_5451, var_instructionList_5594, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 236)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 236)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -909,33 +909,33 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_interrupt_5F_defi
 //------------------------------------------------------------------------------------------------
 
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_routine_5F_definition_i6_ (GGS__5B_pic_31__38_RoutineDefinition_5D_ & ioArgument_ioRoutineDefinitionList,
-                                                                                          GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                          GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                          GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                          GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                           Lexique_piccolo_5F_lexique * inCompiler) {
-  GGS_bool var_noreturn_5922 ;
+  GGS_Bool var_noreturn_6000 ;
   switch (select_pic_31__38__5F_syntax_11 (inCompiler)) {
   case 1: {
-    var_noreturn_5922 = GGS_bool (false) ;
+    var_noreturn_6000 = GGS_Bool (false) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_noreturn COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 249)) ;
-    var_noreturn_5922 = GGS_bool (true) ;
+    var_noreturn_6000 = GGS_Bool (true) ;
   } break ;
   default:
     break ;
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_routine COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 252)) ;
-  GGS_lstring var_routineName_6049 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_routineName_6133 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 253)) ;
-  GGS_lu_33__32_ var_requiredBank_6103 ;
-  GGS_lu_33__32_ var_returnedBank_6128 ;
-  GGS_bool var_preservesBank_6153 ;
+  GGS_LocatedU_33__32_ var_requiredBank_6193 ;
+  GGS_LocatedU_33__32_ var_returnedBank_6224 ;
+  GGS_Bool var_preservesBank_6249 ;
   switch (select_pic_31__38__5F_syntax_12 (inCompiler)) {
   case 1: {
-    var_requiredBank_6103 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 258)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 258)), inCompiler COMMA_HERE) ;
-    var_returnedBank_6128 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 259)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 259)), inCompiler COMMA_HERE) ;
-    var_preservesBank_6153 = GGS_bool (false) ;
+    var_requiredBank_6193 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 258)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 258)), inCompiler COMMA_HERE) ;
+    var_returnedBank_6224 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 259)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 259)), inCompiler COMMA_HERE) ;
+    var_preservesBank_6249 = GGS_Bool (false) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bank COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 262)) ;
@@ -945,35 +945,35 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_routine_5F_defini
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_preserved COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 265)) ;
       GalgasBool test_0 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_0) {
-        test_0 = var_noreturn_5922.boolEnum () ;
+        test_0 = var_noreturn_6000.boolEnum () ;
         if (GalgasBool::boolTrue == test_0) {
           GenericArray <FixItDescription> fixItArray1 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 267)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:preserved\" setting"), fixItArray1  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 267)) ;
+          inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 267)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:preserved\" setting"), fixItArray1  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 267)) ;
         }
       }
-      var_preservesBank_6153 = GGS_bool (true) ;
-      var_requiredBank_6103 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 270)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 270)), inCompiler COMMA_HERE) ;
-      var_returnedBank_6128 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 271)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 271)), inCompiler COMMA_HERE) ;
+      var_preservesBank_6249 = GGS_Bool (true) ;
+      var_requiredBank_6193 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 270)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 270)), inCompiler COMMA_HERE) ;
+      var_returnedBank_6224 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 271)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 271)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_requires COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 273)) ;
-      var_requiredBank_6103 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      var_requiredBank_6193 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 274)) ;
-      var_preservesBank_6153 = GGS_bool (false) ;
+      var_preservesBank_6249 = GGS_Bool (false) ;
       switch (select_pic_31__38__5F_syntax_14 (inCompiler)) {
       case 1: {
-        var_returnedBank_6128 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 277)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 277)), inCompiler COMMA_HERE) ;
+        var_returnedBank_6224 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 277)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 277)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ensures COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 279)) ;
-        var_returnedBank_6128 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+        var_returnedBank_6224 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 280)) ;
         GalgasBool test_2 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_2) {
-          test_2 = var_noreturn_5922.boolEnum () ;
+          test_2 = var_noreturn_6000.boolEnum () ;
           if (GalgasBool::boolTrue == test_2) {
             GenericArray <FixItDescription> fixItArray3 ;
-            inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 282)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray3  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 282)) ;
+            inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 282)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray3  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 282)) ;
           }
         }
       } break ;
@@ -983,18 +983,18 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_routine_5F_defini
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ensures COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 286)) ;
-      var_returnedBank_6128 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      var_returnedBank_6224 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 287)) ;
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = var_noreturn_5922.boolEnum () ;
+        test_4 = var_noreturn_6000.boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
           GenericArray <FixItDescription> fixItArray5 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 289)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray5  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 289)) ;
+          inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 289)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray5  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 289)) ;
         }
       }
-      var_preservesBank_6153 = GGS_bool (false) ;
-      var_requiredBank_6103 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 292)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 292)), inCompiler COMMA_HERE) ;
+      var_preservesBank_6249 = GGS_Bool (false) ;
+      var_requiredBank_6193 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_syntax.galgas4", 292)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 292)), inCompiler COMMA_HERE) ;
     } break ;
     default:
       break ;
@@ -1004,11 +1004,11 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_routine_5F_defini
     break ;
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 295)) ;
-  GGS_labelMap var_labelMap_7297 = GGS_labelMap::init (HERE) ;
-  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_7370 ;
-  nt_instruction_5F_list_ (var_instructionList_7370, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_7297, inCompiler) ;
+  GGS_labelMap var_labelMap_7429 = GGS_labelMap::init (HERE) ;
+  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_7502 ;
+  nt_instruction_5F_list_ (var_instructionList_7502, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_7429, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 302)) ;
-  ioArgument_ioRoutineDefinitionList.plusPlusAssignOperation (GGS_pic_31__38_RoutineDefinition::init_21__21__21__21__21__21__21_ (var_routineName_6049, var_requiredBank_6103, var_returnedBank_6128, var_preservesBank_6153, var_noreturn_5922, var_instructionList_7370, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 303)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 303)) ;
+  ioArgument_ioRoutineDefinitionList.plusPlusAssignOperation (GGS_pic_31__38_RoutineDefinition::init_21__21__21__21__21__21__21_ (var_routineName_6133, var_requiredBank_6193, var_returnedBank_6224, var_preservesBank_6249, var_noreturn_6000, var_instructionList_7502, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 303)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 303)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -1072,9 +1072,9 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_condition_5F_fact
                                                                                         Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outCondition.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__21_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 310)) ;
-  GGS_pic_31__38_ConditionExpression var_condition_7760 ;
-  nt_condition_5F_factor_ (var_condition_7760, inCompiler) ;
-  outArgument_outCondition = GGS_pic_31__38_NegateCondition::init_21_ (var_condition_7760, inCompiler COMMA_HERE) ;
+  GGS_pic_31__38_ConditionExpression var_condition_7892 ;
+  nt_condition_5F_factor_ (var_condition_7892, inCompiler) ;
+  outArgument_outCondition = GGS_pic_31__38_NegateCondition::init_21_ (var_condition_7892, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -1105,211 +1105,211 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_condition_5F_fact
   outArgument_outCondition.drop () ; // Release 'out' argument
   switch (select_pic_31__38__5F_syntax_15 (inCompiler)) {
   case 1: {
-    GGS_bool var_isIncrement_8150 ;
+    GGS_Bool var_isIncrement_8282 ;
     switch (select_pic_31__38__5F_syntax_16 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_incf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 329)) ;
-      var_isIncrement_8150 = GGS_bool (true) ;
+      var_isIncrement_8282 = GGS_Bool (true) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_decf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 331)) ;
-      var_isIncrement_8150 = GGS_bool (false) ;
+      var_isIncrement_8282 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
-    GGS_registerExpression var_registerExpression_8286 ;
-    nt_register_5F_parsing_ (var_registerExpression_8286, inCompiler) ;
-    GGS_bool var_w_5F_isdestination_8320 ;
+    GGS_registerExpression var_registerExpression_8418 ;
+    nt_register_5F_parsing_ (var_registerExpression_8418, inCompiler) ;
+    GGS_Bool var_w_5F_isdestination_8452 ;
     switch (select_pic_31__38__5F_syntax_17 (inCompiler)) {
     case 1: {
-      var_w_5F_isdestination_8320 = GGS_bool (false) ;
+      var_w_5F_isdestination_8452 = GGS_Bool (false) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 338)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 338)) ;
-      var_w_5F_isdestination_8320 = GGS_bool (true) ;
+      var_w_5F_isdestination_8452 = GGS_Bool (true) ;
     } break ;
     default:
       break ;
     }
-    GGS_lstring var_conditionString_8465 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_conditionString_8603 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 340)) ;
-    GGS_string var_condition_8498 = var_conditionString_8465.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 341)) ;
-    GGS_bool var_branchIfZero_8558 ;
+    GGS_String var_condition_8636 = var_conditionString_8603.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 341)) ;
+    GGS_Bool var_branchIfZero_8696 ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::equal, var_condition_8498.objectCompare (GGS_string ("Z"))).boolEnum () ;
+      test_0 = GGS_Bool (ComparisonKind::equal, var_condition_8636.objectCompare (GGS_String ("Z"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        var_branchIfZero_8558 = GGS_bool (true) ;
+        var_branchIfZero_8696 = GGS_Bool (true) ;
       }
     }
     if (GalgasBool::boolFalse == test_0) {
       GalgasBool test_1 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_1) {
-        test_1 = GGS_bool (ComparisonKind::equal, var_condition_8498.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+        test_1 = GGS_Bool (ComparisonKind::equal, var_condition_8636.objectCompare (GGS_String ("NZ"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_1) {
-          var_branchIfZero_8558 = GGS_bool (false) ;
+          var_branchIfZero_8696 = GGS_Bool (false) ;
         }
       }
       if (GalgasBool::boolFalse == test_1) {
         GenericArray <FixItDescription> fixItArray2 ;
-        inCompiler->emitSemanticError (var_conditionString_8465.readProperty_location (), GGS_string ("invalid '").add_operation (var_conditionString_8465.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 348)).add_operation (GGS_string ("' condition; valid ones are: 'z' and 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 348)), fixItArray2  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 348)) ;
-        var_branchIfZero_8558.drop () ; // Release error dropped variable
+        inCompiler->emitSemanticError (var_conditionString_8603.readProperty_location (), GGS_String ("invalid '").add_operation (var_conditionString_8603.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 348)).add_operation (GGS_String ("' condition; valid ones are: 'z' and 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 348)), fixItArray2  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 348)) ;
+        var_branchIfZero_8696.drop () ; // Release error dropped variable
       }
     }
-    outArgument_outCondition = GGS_pic_31__38_IncDecRegisterInCondition::init_21__21__21__21_ (var_registerExpression_8286, var_isIncrement_8150, var_w_5F_isdestination_8320, var_branchIfZero_8558, inCompiler COMMA_HERE) ;
+    outArgument_outCondition = GGS_pic_31__38_IncDecRegisterInCondition::init_21__21__21__21_ (var_registerExpression_8418, var_isIncrement_8282, var_w_5F_isdestination_8452, var_branchIfZero_8696, inCompiler COMMA_HERE) ;
   } break ;
   case 2: {
-    GGS_registerExpression var_registerExpression_9014 ;
-    nt_register_5F_parsing_ (var_registerExpression_9014, inCompiler) ;
-    GGS_pic_31__38_RegisterComparison var_comparison_9067 ;
+    GGS_registerExpression var_registerExpression_9152 ;
+    nt_register_5F_parsing_ (var_registerExpression_9152, inCompiler) ;
+    GGS_pic_31__38_RegisterComparison var_comparison_9205 ;
     switch (select_pic_31__38__5F_syntax_18 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__21__3D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 361)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 361)) ;
-      var_comparison_9067 = GGS_pic_31__38_RegisterComparison::class_func_notEqual (SOURCE_FILE ("pic18_syntax.galgas4", 361)) ;
+      var_comparison_9205 = GGS_pic_31__38_RegisterComparison::class_func_notEqual (SOURCE_FILE ("pic18_syntax.galgas4", 361)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3D__3D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 363)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 363)) ;
-      var_comparison_9067 = GGS_pic_31__38_RegisterComparison::class_func_equal (SOURCE_FILE ("pic18_syntax.galgas4", 363)) ;
+      var_comparison_9205 = GGS_pic_31__38_RegisterComparison::class_func_equal (SOURCE_FILE ("pic18_syntax.galgas4", 363)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3C__3D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 365)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 365)) ;
-      var_comparison_9067 = GGS_pic_31__38_RegisterComparison::class_func_lowerOrEqual (SOURCE_FILE ("pic18_syntax.galgas4", 365)) ;
+      var_comparison_9205 = GGS_pic_31__38_RegisterComparison::class_func_lowerOrEqual (SOURCE_FILE ("pic18_syntax.galgas4", 365)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3E__3D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 367)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 367)) ;
-      var_comparison_9067 = GGS_pic_31__38_RegisterComparison::class_func_greaterOrEqual (SOURCE_FILE ("pic18_syntax.galgas4", 367)) ;
+      var_comparison_9205 = GGS_pic_31__38_RegisterComparison::class_func_greaterOrEqual (SOURCE_FILE ("pic18_syntax.galgas4", 367)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 369)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 369)) ;
-      var_comparison_9067 = GGS_pic_31__38_RegisterComparison::class_func_lower (SOURCE_FILE ("pic18_syntax.galgas4", 369)) ;
+      var_comparison_9205 = GGS_pic_31__38_RegisterComparison::class_func_lower (SOURCE_FILE ("pic18_syntax.galgas4", 369)) ;
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3E_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 371)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 371)) ;
-      var_comparison_9067 = GGS_pic_31__38_RegisterComparison::class_func_greater (SOURCE_FILE ("pic18_syntax.galgas4", 371)) ;
+      var_comparison_9205 = GGS_pic_31__38_RegisterComparison::class_func_greater (SOURCE_FILE ("pic18_syntax.galgas4", 371)) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outCondition = GGS_pic_31__38_RegisterComparisonCondition::init_21__21_ (var_registerExpression_9014, var_comparison_9067, inCompiler COMMA_HERE) ;
+    outArgument_outCondition = GGS_pic_31__38_RegisterComparisonCondition::init_21__21_ (var_registerExpression_9152, var_comparison_9205, inCompiler COMMA_HERE) ;
   } break ;
   case 3: {
-    GGS_registerExpression var_registerExpression_9668 ;
-    nt_register_5F_parsing_ (var_registerExpression_9668, inCompiler) ;
+    GGS_registerExpression var_registerExpression_9806 ;
+    nt_register_5F_parsing_ (var_registerExpression_9806, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 378)) ;
-    GGS_bitNumberExpression var_bitNumberExpression_9727 ;
-    nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_9727, inCompiler) ;
-    outArgument_outCondition = GGS_pic_31__38_BitTestInStructuredCondition::init_21__21_ (var_registerExpression_9668, var_bitNumberExpression_9727, inCompiler COMMA_HERE) ;
+    GGS_bitNumberExpression var_bitNumberExpression_9865 ;
+    nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_9865, inCompiler) ;
+    outArgument_outCondition = GGS_pic_31__38_BitTestInStructuredCondition::init_21__21_ (var_registerExpression_9806, var_bitNumberExpression_9865, inCompiler COMMA_HERE) ;
   } break ;
   case 4: {
-    GGS_registerExpression var_registerName_9896 ;
-    nt_register_5F_parsing_ (var_registerName_9896, inCompiler) ;
-    GGS_lstring var_conditionString_9942 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_registerExpression var_registerName_10034 ;
+    nt_register_5F_parsing_ (var_registerName_10034, inCompiler) ;
+    GGS_LocatedString var_conditionString_10086 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 386)) ;
-    GGS_string var_condition_9975 = var_conditionString_9942.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 387)) ;
-    GGS_bool var_branchIfZero_10035 ;
+    GGS_String var_condition_10119 = var_conditionString_10086.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 387)) ;
+    GGS_Bool var_branchIfZero_10179 ;
     GalgasBool test_3 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_3) {
-      test_3 = GGS_bool (ComparisonKind::equal, var_condition_9975.objectCompare (GGS_string ("Z"))).boolEnum () ;
+      test_3 = GGS_Bool (ComparisonKind::equal, var_condition_10119.objectCompare (GGS_String ("Z"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_3) {
-        var_branchIfZero_10035 = GGS_bool (true) ;
+        var_branchIfZero_10179 = GGS_Bool (true) ;
       }
     }
     if (GalgasBool::boolFalse == test_3) {
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = GGS_bool (ComparisonKind::equal, var_condition_9975.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+        test_4 = GGS_Bool (ComparisonKind::equal, var_condition_10119.objectCompare (GGS_String ("NZ"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
-          var_branchIfZero_10035 = GGS_bool (false) ;
+          var_branchIfZero_10179 = GGS_Bool (false) ;
         }
       }
       if (GalgasBool::boolFalse == test_4) {
         GenericArray <FixItDescription> fixItArray5 ;
-        inCompiler->emitSemanticError (var_conditionString_9942.readProperty_location (), GGS_string ("invalid '").add_operation (var_conditionString_9942.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 394)).add_operation (GGS_string ("' condition; valid ones are: 'z' and 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 394)), fixItArray5  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 394)) ;
-        var_branchIfZero_10035.drop () ; // Release error dropped variable
+        inCompiler->emitSemanticError (var_conditionString_10086.readProperty_location (), GGS_String ("invalid '").add_operation (var_conditionString_10086.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 394)).add_operation (GGS_String ("' condition; valid ones are: 'z' and 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 394)), fixItArray5  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 394)) ;
+        var_branchIfZero_10179.drop () ; // Release error dropped variable
       }
     }
-    outArgument_outCondition = GGS_pic_31__38_RegisterTestCondition::init_21__21_ (var_registerName_9896, var_branchIfZero_10035, inCompiler COMMA_HERE) ;
+    outArgument_outCondition = GGS_pic_31__38_RegisterTestCondition::init_21__21_ (var_registerName_10034, var_branchIfZero_10179, inCompiler COMMA_HERE) ;
   } break ;
   case 5: {
-    GGS_conditional_5F_branch var_conditional_5F_branch_10426 ;
-    GGS_lstring var_conditionString_10477 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_conditional_5F_branch var_conditional_5F_branch_10570 ;
+    GGS_LocatedString var_conditionString_10627 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 401)) ;
-    GGS_string var_condition_10510 = var_conditionString_10477.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 402)) ;
+    GGS_String var_condition_10660 = var_conditionString_10627.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 402)) ;
     GalgasBool test_6 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_6) {
-      test_6 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("Z"))).boolEnum () ;
+      test_6 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("Z"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_6) {
-        var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bz (SOURCE_FILE ("pic18_syntax.galgas4", 404)) ;
+        var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bz (SOURCE_FILE ("pic18_syntax.galgas4", 404)) ;
       }
     }
     if (GalgasBool::boolFalse == test_6) {
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+        test_7 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("NZ"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
-          var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bnz (SOURCE_FILE ("pic18_syntax.galgas4", 406)) ;
+          var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bnz (SOURCE_FILE ("pic18_syntax.galgas4", 406)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
         GalgasBool test_8 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_8) {
-          test_8 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("NN"))).boolEnum () ;
+          test_8 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("NN"))).boolEnum () ;
           if (GalgasBool::boolTrue == test_8) {
-            var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bnn (SOURCE_FILE ("pic18_syntax.galgas4", 408)) ;
+            var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bnn (SOURCE_FILE ("pic18_syntax.galgas4", 408)) ;
           }
         }
         if (GalgasBool::boolFalse == test_8) {
           GalgasBool test_9 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_9) {
-            test_9 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("N"))).boolEnum () ;
+            test_9 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("N"))).boolEnum () ;
             if (GalgasBool::boolTrue == test_9) {
-              var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bn (SOURCE_FILE ("pic18_syntax.galgas4", 410)) ;
+              var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bn (SOURCE_FILE ("pic18_syntax.galgas4", 410)) ;
             }
           }
           if (GalgasBool::boolFalse == test_9) {
             GalgasBool test_10 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_10) {
-              test_10 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("C"))).boolEnum () ;
+              test_10 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("C"))).boolEnum () ;
               if (GalgasBool::boolTrue == test_10) {
-                var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bc (SOURCE_FILE ("pic18_syntax.galgas4", 412)) ;
+                var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bc (SOURCE_FILE ("pic18_syntax.galgas4", 412)) ;
               }
             }
             if (GalgasBool::boolFalse == test_10) {
               GalgasBool test_11 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_11) {
-                test_11 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("NC"))).boolEnum () ;
+                test_11 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("NC"))).boolEnum () ;
                 if (GalgasBool::boolTrue == test_11) {
-                  var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bnc (SOURCE_FILE ("pic18_syntax.galgas4", 414)) ;
+                  var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bnc (SOURCE_FILE ("pic18_syntax.galgas4", 414)) ;
                 }
               }
               if (GalgasBool::boolFalse == test_11) {
                 GalgasBool test_12 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_12) {
-                  test_12 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("OV"))).boolEnum () ;
+                  test_12 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("OV"))).boolEnum () ;
                   if (GalgasBool::boolTrue == test_12) {
-                    var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bov (SOURCE_FILE ("pic18_syntax.galgas4", 416)) ;
+                    var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bov (SOURCE_FILE ("pic18_syntax.galgas4", 416)) ;
                   }
                 }
                 if (GalgasBool::boolFalse == test_12) {
                   GalgasBool test_13 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_13) {
-                    test_13 = GGS_bool (ComparisonKind::equal, var_condition_10510.objectCompare (GGS_string ("NOV"))).boolEnum () ;
+                    test_13 = GGS_Bool (ComparisonKind::equal, var_condition_10660.objectCompare (GGS_String ("NOV"))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_13) {
-                      var_conditional_5F_branch_10426 = GGS_conditional_5F_branch::class_func_bnov (SOURCE_FILE ("pic18_syntax.galgas4", 418)) ;
+                      var_conditional_5F_branch_10570 = GGS_conditional_5F_branch::class_func_bnov (SOURCE_FILE ("pic18_syntax.galgas4", 418)) ;
                     }
                   }
                   if (GalgasBool::boolFalse == test_13) {
                     GenericArray <FixItDescription> fixItArray14 ;
-                    inCompiler->emitSemanticError (var_conditionString_10477.readProperty_location (), GGS_string ("invalid '").add_operation (var_conditionString_10477.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 420)).add_operation (GGS_string ("' condition; valid ones are: 'z', 'nz', 'n', 'nn', 'c', 'nc', 'ov' and 'nov'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 420)), fixItArray14  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 420)) ;
-                    var_conditional_5F_branch_10426.drop () ; // Release error dropped variable
+                    inCompiler->emitSemanticError (var_conditionString_10627.readProperty_location (), GGS_String ("invalid '").add_operation (var_conditionString_10627.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 420)).add_operation (GGS_String ("' condition; valid ones are: 'z', 'nz', 'n', 'nn', 'c', 'nc', 'ov' and 'nov'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 420)), fixItArray14  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 420)) ;
+                    var_conditional_5F_branch_10570.drop () ; // Release error dropped variable
                   }
                 }
               }
@@ -1318,7 +1318,7 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_condition_5F_fact
         }
       }
     }
-    outArgument_outCondition = GGS_pic_31__38_BccInStructuredCondition::init_21__21_ (var_conditionString_10477.readProperty_location (), var_conditional_5F_branch_10426, inCompiler COMMA_HERE) ;
+    outArgument_outCondition = GGS_pic_31__38_BccInStructuredCondition::init_21__21_ (var_conditionString_10627.readProperty_location (), var_conditional_5F_branch_10570, inCompiler COMMA_HERE) ;
   } break ;
   default:
     break ;
@@ -1412,11 +1412,11 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_condition_5F_expr
   while (repeatFlag_0) {
     if (select_pic_31__38__5F_syntax_19 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 436)) ;
-      GGS_pic_31__38_ConditionExpression var_c_11756 ;
-      nt_condition_5F_term_ (var_c_11756, inCompiler) ;
-      GGS_pic_31__38_ConditionExpression var_rc_11793 = GGS_pic_31__38_NegateCondition::init_21_ (var_c_11756, inCompiler COMMA_HERE) ;
-      GGS_pic_31__38_ConditionExpression var_lc_11859 = GGS_pic_31__38_NegateCondition::init_21_ (outArgument_outCondition, inCompiler COMMA_HERE) ;
-      outArgument_outCondition = GGS_pic_31__38_NegateCondition::init_21_ (GGS_pic_31__38_AndCondition::init_21__21_ (var_lc_11859, var_rc_11793, inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
+      GGS_pic_31__38_ConditionExpression var_c_11906 ;
+      nt_condition_5F_term_ (var_c_11906, inCompiler) ;
+      GGS_pic_31__38_ConditionExpression var_rc_11943 = GGS_pic_31__38_NegateCondition::init_21_ (var_c_11906, inCompiler COMMA_HERE) ;
+      GGS_pic_31__38_ConditionExpression var_lc_12009 = GGS_pic_31__38_NegateCondition::init_21_ (outArgument_outCondition, inCompiler COMMA_HERE) ;
+      outArgument_outCondition = GGS_pic_31__38_NegateCondition::init_21_ (GGS_pic_31__38_AndCondition::init_21__21_ (var_lc_12009, var_rc_11943, inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
     }else{
       repeatFlag_0 = false ;
     }
@@ -1451,9 +1451,9 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_condition_5F_term
   while (repeatFlag_0) {
     if (select_pic_31__38__5F_syntax_20 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__26_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 452)) ;
-      GGS_pic_31__38_ConditionExpression var_c_12234 ;
-      nt_condition_5F_factor_ (var_c_12234, inCompiler) ;
-      outArgument_outCondition = GGS_pic_31__38_AndCondition::init_21__21_ (outArgument_outCondition, var_c_12234, inCompiler COMMA_HERE) ;
+      GGS_pic_31__38_ConditionExpression var_c_12384 ;
+      nt_condition_5F_factor_ (var_c_12384, inCompiler) ;
+      outArgument_outCondition = GGS_pic_31__38_AndCondition::init_21__21_ (outArgument_outCondition, var_c_12384, inCompiler COMMA_HERE) ;
     }else{
       repeatFlag_0 = false ;
     }
@@ -1481,7 +1481,7 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_block_5F_terminat
                                                                                           Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outBlockTermination.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 462)) ;
-  outArgument_outBlockTermination = GGS_exitBlockTerminationForBlockInstruction::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 463)), inCompiler COMMA_HERE) ;
+  outArgument_outBlockTermination = GGS_exitBlockTerminationForBlockInstruction::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 463)), inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -1495,9 +1495,9 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_block_5F_terminat
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_block_5F_termination_i13_ (GGS_abstractBlockTerminationForBlockInstruction & outArgument_outBlockTermination,
                                                                                           Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outBlockTermination.drop () ; // Release 'out' argument
-  GGS_lstring var_nextBlockName_12735 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_nextBlockName_12891 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 470)) ;
-  outArgument_outBlockTermination = GGS_gotoTerminationForBlockInstruction::init_21_ (var_nextBlockName_12735, inCompiler COMMA_HERE) ;
+  outArgument_outBlockTermination = GGS_gotoTerminationForBlockInstruction::init_21_ (var_nextBlockName_12891, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -1511,16 +1511,16 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_block_5F_terminat
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_block_5F_termination_i14_ (GGS_abstractBlockTerminationForBlockInstruction & outArgument_outBlockTermination,
                                                                                           Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outBlockTermination.drop () ; // Release 'out' argument
-  GGS_location var_location_13001 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 478)) ;
-  GGS_pic_31__38_ConditionExpression var_condition_13085 ;
-  nt_condition_5F_expression_ (var_condition_13085, inCompiler) ;
+  GGS_Location var_location_13157 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 478)) ;
+  GGS_pic_31__38_ConditionExpression var_condition_13241 ;
+  nt_condition_5F_expression_ (var_condition_13241, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3F_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 480)) ;
-  GGS_abstractBlockTerminationForBlockInstruction var_terminationIfTrue_13177 ;
-  nt_block_5F_termination_ (var_terminationIfTrue_13177, inCompiler) ;
+  GGS_abstractBlockTerminationForBlockInstruction var_terminationIfTrue_13333 ;
+  nt_block_5F_termination_ (var_terminationIfTrue_13333, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 482)) ;
-  GGS_abstractBlockTerminationForBlockInstruction var_terminationIfFalse_13277 ;
-  nt_block_5F_termination_ (var_terminationIfFalse_13277, inCompiler) ;
-  outArgument_outBlockTermination = GGS_testTerminationForBlockInstruction::init_21__21__21__21_ (var_condition_13085, var_terminationIfTrue_13177, var_terminationIfFalse_13277, var_location_13001, inCompiler COMMA_HERE) ;
+  GGS_abstractBlockTerminationForBlockInstruction var_terminationIfFalse_13433 ;
+  nt_block_5F_termination_ (var_terminationIfFalse_13433, inCompiler) ;
+  outArgument_outBlockTermination = GGS_testTerminationForBlockInstruction::init_21__21__21__21_ (var_condition_13241, var_terminationIfTrue_13333, var_terminationIfFalse_13433, var_location_13157, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -1536,42 +1536,42 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_block_5F_terminat
 //------------------------------------------------------------------------------------------------
 
 void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_instruction_i15_ (GGS_pic_31__38_PiccoloInstruction & outArgument_outInstruction,
-                                                                                               GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                               GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                               GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                               GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                                GGS_labelMap & ioArgument_ioLabelMap,
                                                                                                Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
   switch (select_pic_31__38__5F_syntax_21 (inCompiler)) {
   case 1: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_switch COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 496)) ;
-    GGS_lstring var_switchLabel_13687 ;
+    GGS_LocatedString var_switchLabel_13849 ;
     switch (select_pic_31__38__5F_syntax_22 (inCompiler)) {
     case 1: {
-      var_switchLabel_13687 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 499)), inCompiler COMMA_HERE) ;
+      var_switchLabel_13849 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 499)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_switchLabel_13687 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_switchLabel_13849 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 501)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_switchLabel_13687, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 502)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_switchLabel_13849, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 502)) ;
       }
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_13838 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 504)) ;
+    GGS_Location var_instructionLocation_14000 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 504)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 505)) ;
-    GGS__5B_pic_31__38_SwitchInstructionCase_5D_ var_caseList_13921 = GGS__5B_pic_31__38_SwitchInstructionCase_5D_::init (HERE) ;
+    GGS__5B_pic_31__38_SwitchInstructionCase_5D_ var_caseList_14083 = GGS__5B_pic_31__38_SwitchInstructionCase_5D_::init (HERE) ;
     bool repeatFlag_0 = true ;
     while (repeatFlag_0) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_case COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 508)) ;
-      GGS_lstring var_caseLabel_13979 ;
+      GGS_LocatedString var_caseLabel_14147 ;
       switch (select_pic_31__38__5F_syntax_24 (inCompiler)) {
       case 1: {
-        var_caseLabel_13979 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 511)), inCompiler COMMA_HERE) ;
+        var_caseLabel_14147 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 511)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
-        var_caseLabel_13979 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_caseLabel_14147 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 513)) ;
       } break ;
       default:
@@ -1579,38 +1579,38 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
       }
       GalgasBool test_1 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_1) {
-        test_1 = GGS_bool (ComparisonKind::notEqual, var_switchLabel_13687.readProperty_string ().objectCompare (var_caseLabel_13979.readProperty_string ())).boolEnum () ;
+        test_1 = GGS_Bool (ComparisonKind::notEqual, var_switchLabel_13849.readProperty_string ().objectCompare (var_caseLabel_14147.readProperty_string ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_1) {
-          GGS_string temp_2 ;
-          const GalgasBool test_3 = GGS_bool (ComparisonKind::notEqual, var_switchLabel_13687.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+          GGS_String temp_2 ;
+          const GalgasBool test_3 = GGS_Bool (ComparisonKind::notEqual, var_switchLabel_13849.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
           if (GalgasBool::boolTrue == test_3) {
-            temp_2 = var_switchLabel_13687.readProperty_string () ;
+            temp_2 = var_switchLabel_13849.readProperty_string () ;
           }else if (GalgasBool::boolFalse == test_3) {
-            temp_2 = GGS_string ("empty") ;
+            temp_2 = GGS_String ("empty") ;
           }
           GenericArray <FixItDescription> fixItArray4 ;
-          inCompiler->emitSemanticError (var_caseLabel_13979.readProperty_location (), GGS_string ("'case' label does not match 'switch' label, it should be ").add_operation (temp_2, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 516)), fixItArray4  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 516)) ;
+          inCompiler->emitSemanticError (var_caseLabel_14147.readProperty_location (), GGS_String ("'case' label does not match 'switch' label, it should be ").add_operation (temp_2, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 516)), fixItArray4  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 516)) ;
         }
       }
-      GGS_location var_caseLocation_14336 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 519)) ;
-      GGS__5B_pic_31__38_AbstractCaseItem_5D_ var_caseExpressionList_14376 = GGS__5B_pic_31__38_AbstractCaseItem_5D_::init (HERE) ;
+      GGS_Location var_caseLocation_14504 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 519)) ;
+      GGS__5B_pic_31__38_AbstractCaseItem_5D_ var_caseExpressionList_14544 = GGS__5B_pic_31__38_AbstractCaseItem_5D_::init (HERE) ;
       bool repeatFlag_5 = true ;
       while (repeatFlag_5) {
         switch (select_pic_31__38__5F_syntax_26 (inCompiler)) {
         case 1: {
-          GGS_immediatExpression var_caseExpression_14512 ;
-          nt_immediate_5F_expression_ (var_caseExpression_14512, inCompiler) ;
-          var_caseExpressionList_14376.plusPlusAssignOperation (GGS_pic_31__38_SimpleConstantCaseItem::init_21__21_ (var_caseExpression_14512, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 524)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 524)) ;
+          GGS_immediatExpression var_caseExpression_14680 ;
+          nt_immediate_5F_expression_ (var_caseExpression_14680, inCompiler) ;
+          var_caseExpressionList_14544.plusPlusAssignOperation (GGS_pic_31__38_SimpleConstantCaseItem::init_21__21_ (var_caseExpression_14680, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 524)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 524)) ;
         } break ;
         case 2: {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 526)) ;
-          GGS_immediatExpression var_minExpression_14708 ;
-          nt_immediate_5F_expression_ (var_minExpression_14708, inCompiler) ;
+          GGS_immediatExpression var_minExpression_14876 ;
+          nt_immediate_5F_expression_ (var_minExpression_14876, inCompiler) ;
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 528)) ;
-          GGS_immediatExpression var_maxExpression_14796 ;
-          nt_immediate_5F_expression_ (var_maxExpression_14796, inCompiler) ;
+          GGS_immediatExpression var_maxExpression_14964 ;
+          nt_immediate_5F_expression_ (var_maxExpression_14964, inCompiler) ;
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 530)) ;
-          var_caseExpressionList_14376.plusPlusAssignOperation (GGS_pic_31__38_IntervalCaseItem::init_21__21__21_ (var_minExpression_14708, var_maxExpression_14796, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 531)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 531)) ;
+          var_caseExpressionList_14544.plusPlusAssignOperation (GGS_pic_31__38_IntervalCaseItem::init_21__21__21_ (var_minExpression_14876, var_maxExpression_14964, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 531)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 531)) ;
         } break ;
         default:
           break ;
@@ -1622,30 +1622,30 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
         }
       }
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 536)) ;
-      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_15051 ;
-      nt_instruction_5F_list_ (var_instructionList_15051, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-      var_caseList_13921.plusPlusAssignOperation (GGS_pic_31__38_SwitchInstructionCase::init_21__21__21_ (var_caseLocation_14336, var_caseExpressionList_14376, var_instructionList_15051, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 542)) ;
+      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_15219 ;
+      nt_instruction_5F_list_ (var_instructionList_15219, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+      var_caseList_14083.plusPlusAssignOperation (GGS_pic_31__38_SwitchInstructionCase::init_21__21__21_ (var_caseLocation_14504, var_caseExpressionList_14544, var_instructionList_15219, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 542)) ;
       if (select_pic_31__38__5F_syntax_23 (inCompiler) == 2) {
       }else{
         repeatFlag_0 = false ;
       }
     }
-    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_elseInstructionList_15279 ;
-    GGS_location var_elseLocation_15317 ;
+    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_elseInstructionList_15447 ;
+    GGS_Location var_elseLocation_15485 ;
     switch (select_pic_31__38__5F_syntax_27 (inCompiler)) {
     case 1: {
-      var_elseLocation_15317 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 548)) ;
-      var_elseInstructionList_15279 = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (HERE) ;
+      var_elseLocation_15485 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 548)) ;
+      var_elseInstructionList_15447 = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (HERE) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_else COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 551)) ;
-      GGS_lstring var_elseLabel_15474 ;
+      GGS_LocatedString var_elseLabel_15648 ;
       switch (select_pic_31__38__5F_syntax_28 (inCompiler)) {
       case 1: {
-        var_elseLabel_15474 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 554)), inCompiler COMMA_HERE) ;
+        var_elseLabel_15648 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 554)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
-        var_elseLabel_15474 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_elseLabel_15648 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 556)) ;
       } break ;
       default:
@@ -1653,34 +1653,34 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
       }
       GalgasBool test_6 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_6) {
-        test_6 = GGS_bool (ComparisonKind::notEqual, var_switchLabel_13687.readProperty_string ().objectCompare (var_elseLabel_15474.readProperty_string ())).boolEnum () ;
+        test_6 = GGS_Bool (ComparisonKind::notEqual, var_switchLabel_13849.readProperty_string ().objectCompare (var_elseLabel_15648.readProperty_string ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
-          GGS_string temp_7 ;
-          const GalgasBool test_8 = GGS_bool (ComparisonKind::notEqual, var_switchLabel_13687.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+          GGS_String temp_7 ;
+          const GalgasBool test_8 = GGS_Bool (ComparisonKind::notEqual, var_switchLabel_13849.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
           if (GalgasBool::boolTrue == test_8) {
-            temp_7 = var_switchLabel_13687.readProperty_string () ;
+            temp_7 = var_switchLabel_13849.readProperty_string () ;
           }else if (GalgasBool::boolFalse == test_8) {
-            temp_7 = GGS_string ("empty") ;
+            temp_7 = GGS_String ("empty") ;
           }
           GenericArray <FixItDescription> fixItArray9 ;
-          inCompiler->emitSemanticError (var_elseLabel_15474.readProperty_location (), GGS_string ("'else' label does not match 'switch' label, it should be ").add_operation (temp_7, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 559)), fixItArray9  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 559)) ;
+          inCompiler->emitSemanticError (var_elseLabel_15648.readProperty_location (), GGS_String ("'else' label does not match 'switch' label, it should be ").add_operation (temp_7, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 559)), fixItArray9  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 559)) ;
         }
       }
-      var_elseLocation_15317 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 562)) ;
-      nt_instruction_5F_list_ (var_elseInstructionList_15279, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+      var_elseLocation_15485 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 562)) ;
+      nt_instruction_5F_list_ (var_elseInstructionList_15447, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_switch::init_21__21__21__21_ (var_instructionLocation_13838, var_caseList_13921, var_elseLocation_15317, var_elseInstructionList_15279, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_switch::init_21__21__21__21_ (var_instructionLocation_14000, var_caseList_14083, var_elseLocation_15485, var_elseInstructionList_15447, inCompiler COMMA_HERE) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 574)) ;
-    GGS_lstring var_endSwitchLabel_16162 ;
+    GGS_LocatedString var_endSwitchLabel_16342 ;
     switch (select_pic_31__38__5F_syntax_29 (inCompiler)) {
     case 1: {
-      var_endSwitchLabel_16162 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 577)), inCompiler COMMA_HERE) ;
+      var_endSwitchLabel_16342 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 577)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endSwitchLabel_16162 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endSwitchLabel_16342 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 579)) ;
     } break ;
     default:
@@ -1688,86 +1688,86 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
     }
     GalgasBool test_10 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_10) {
-      test_10 = GGS_bool (ComparisonKind::notEqual, var_switchLabel_13687.readProperty_string ().objectCompare (var_endSwitchLabel_16162.readProperty_string ())).boolEnum () ;
+      test_10 = GGS_Bool (ComparisonKind::notEqual, var_switchLabel_13849.readProperty_string ().objectCompare (var_endSwitchLabel_16342.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_10) {
-        GGS_string temp_11 ;
-        const GalgasBool test_12 = GGS_bool (ComparisonKind::notEqual, var_switchLabel_13687.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_11 ;
+        const GalgasBool test_12 = GGS_Bool (ComparisonKind::notEqual, var_switchLabel_13849.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
-          temp_11 = var_switchLabel_13687.readProperty_string () ;
+          temp_11 = var_switchLabel_13849.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_12) {
-          temp_11 = GGS_string ("empty") ;
+          temp_11 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray13 ;
-        inCompiler->emitSemanticError (var_switchLabel_13687.readProperty_location (), GGS_string ("'end' label does not match 'switch' label, it should be ").add_operation (temp_11, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 582)), fixItArray13  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 582)) ;
+        inCompiler->emitSemanticError (var_switchLabel_13849.readProperty_location (), GGS_String ("'end' label does not match 'switch' label, it should be ").add_operation (temp_11, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 582)), fixItArray13  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 582)) ;
       }
     }
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_block COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 586)) ;
-    GGS_location var_instructionLocation_16537 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 587)) ;
-    GGS_lstring var_startBlockName_16606 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_16717 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 587)) ;
+    GGS_LocatedString var_startBlockName_16792 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 588)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 589)) ;
-    GGS__5B_pic_31__38_BlockInstructionBlock_5D_ var_blockList_16638 = GGS__5B_pic_31__38_BlockInstructionBlock_5D_::init (HERE) ;
+    GGS__5B_pic_31__38_BlockInstructionBlock_5D_ var_blockList_16824 = GGS__5B_pic_31__38_BlockInstructionBlock_5D_::init (HERE) ;
     bool repeatFlag_14 = true ;
     while (repeatFlag_14) {
-      GGS_lstring var_blockName_16728 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_blockName_16920 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 592)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 593)) ;
-      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_16815 ;
-      nt_instruction_5F_list_ (var_instructionList_16815, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_17007 ;
+      nt_instruction_5F_list_ (var_instructionList_17007, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 599)) ;
-      GGS_location var_endOfBlock_16948 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 600)) ;
-      GGS_abstractBlockTerminationForBlockInstruction var_blockTermination_17053 ;
-      nt_block_5F_termination_ (var_blockTermination_17053, inCompiler) ;
-      var_blockList_16638.plusPlusAssignOperation (GGS_pic_31__38_BlockInstructionBlock::init_21__21__21__21_ (var_blockName_16728, var_instructionList_16815, var_blockTermination_17053, var_endOfBlock_16948, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 602)) ;
+      GGS_Location var_endOfBlock_17140 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 600)) ;
+      GGS_abstractBlockTerminationForBlockInstruction var_blockTermination_17245 ;
+      nt_block_5F_termination_ (var_blockTermination_17245, inCompiler) ;
+      var_blockList_16824.plusPlusAssignOperation (GGS_pic_31__38_BlockInstructionBlock::init_21__21__21__21_ (var_blockName_16920, var_instructionList_17007, var_blockTermination_17245, var_endOfBlock_17140, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 602)) ;
       if (select_pic_31__38__5F_syntax_30 (inCompiler) == 2) {
       }else{
         repeatFlag_14 = false ;
       }
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_block::init_21__21__21__21_ (var_instructionLocation_16537, var_startBlockName_16606, var_blockList_16638, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 609)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_block::init_21__21__21__21_ (var_instructionLocation_16717, var_startBlockName_16792, var_blockList_16824, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 609)), inCompiler COMMA_HERE) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 610)) ;
   } break ;
   case 3: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_do COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 612)) ;
-    GGS_lstring var_doLabel_17345 ;
+    GGS_LocatedString var_doLabel_17543 ;
     switch (select_pic_31__38__5F_syntax_31 (inCompiler)) {
     case 1: {
-      var_doLabel_17345 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 615)), inCompiler COMMA_HERE) ;
+      var_doLabel_17543 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 615)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_doLabel_17345 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_doLabel_17543 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 617)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_17345, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 618)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_17543, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 618)) ;
       }
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_17480 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 620)) ;
+    GGS_Location var_instructionLocation_17678 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 620)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__28_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 621)) ;
-    GGS_lstring var_constantName_17548 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_constantName_17746 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 622)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 623)) ;
-    GGS_immediatExpression var_lowBoundExpression_17623 ;
-    nt_immediate_5F_expression_ (var_lowBoundExpression_17623, inCompiler) ;
+    GGS_immediatExpression var_lowBoundExpression_17821 ;
+    nt_immediate_5F_expression_ (var_lowBoundExpression_17821, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E__2E__2E_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 625)) ;
-    GGS_immediatExpression var_highBoundExpression_17706 ;
-    nt_immediate_5F_expression_ (var_highBoundExpression_17706, inCompiler) ;
+    GGS_immediatExpression var_highBoundExpression_17904 ;
+    nt_immediate_5F_expression_ (var_highBoundExpression_17904, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__29_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 627)) ;
-    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_17797 ;
-    nt_instruction_5F_list_ (var_instructionList_17797, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_repetitionStatique::init_21__21__21__21__21__21_ (var_instructionLocation_17480, var_constantName_17548, var_lowBoundExpression_17623, var_highBoundExpression_17706, var_instructionList_17797, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 639)), inCompiler COMMA_HERE) ;
+    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_17995 ;
+    nt_instruction_5F_list_ (var_instructionList_17995, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_repetitionStatique::init_21__21__21__21__21__21_ (var_instructionLocation_17678, var_constantName_17746, var_lowBoundExpression_17821, var_highBoundExpression_17904, var_instructionList_17995, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 639)), inCompiler COMMA_HERE) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 641)) ;
-    GGS_lstring var_endDoLabel_18131 ;
+    GGS_LocatedString var_endDoLabel_18335 ;
     switch (select_pic_31__38__5F_syntax_32 (inCompiler)) {
     case 1: {
-      var_endDoLabel_18131 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 644)), inCompiler COMMA_HERE) ;
+      var_endDoLabel_18335 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 644)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endDoLabel_18131 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endDoLabel_18335 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 646)) ;
     } break ;
     default:
@@ -1775,37 +1775,37 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
     }
     GalgasBool test_15 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_15) {
-      test_15 = GGS_bool (ComparisonKind::notEqual, var_doLabel_17345.readProperty_string ().objectCompare (var_endDoLabel_18131.readProperty_string ())).boolEnum () ;
+      test_15 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_17543.readProperty_string ().objectCompare (var_endDoLabel_18335.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_15) {
-        GGS_string temp_16 ;
-        const GalgasBool test_17 = GGS_bool (ComparisonKind::notEqual, var_doLabel_17345.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_16 ;
+        const GalgasBool test_17 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_17543.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_17) {
-          temp_16 = var_doLabel_17345.readProperty_string () ;
+          temp_16 = var_doLabel_17543.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_17) {
-          temp_16 = GGS_string ("empty") ;
+          temp_16 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray18 ;
-        inCompiler->emitSemanticError (var_endDoLabel_18131.readProperty_location (), GGS_string ("'end' label does not match 'do' label, it should be ").add_operation (temp_16, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 649)), fixItArray18  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 649)) ;
+        inCompiler->emitSemanticError (var_endDoLabel_18335.readProperty_location (), GGS_String ("'end' label does not match 'do' label, it should be ").add_operation (temp_16, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 649)), fixItArray18  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 649)) ;
       }
     }
   } break ;
   case 4: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_checkbank COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 653)) ;
-    GGS_lu_33__32_ var_bankIndex_18485 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_LocatedU_33__32_ var_bankIndex_18695 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 654)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_checkbank::init_21__21_ (var_bankIndex_18485.readProperty_location (), var_bankIndex_18485.readProperty_u_33__32_ (), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_checkbank::init_21__21_ (var_bankIndex_18695.readProperty_location (), var_bankIndex_18695.readProperty_u_33__32_ (), inCompiler COMMA_HERE) ;
   } break ;
   case 5: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_checknobank COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 657)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_checknobank::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 658)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_checknobank::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 658)), inCompiler COMMA_HERE) ;
   } break ;
   case 6: {
     switch (select_pic_31__38__5F_syntax_33 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ldataptr COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 661)) ;
       GenericArray <FixItDescription> fixItArray19 ;
-      appendFixItActions (fixItArray19, EnumFixItKind::fixItReplace, GGS_string ("ldata16ptr")) ;
-      inCompiler->emitSemanticWarning (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 662)), GGS_string ("obsolete keyword"), fixItArray19  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 662)) ;
+      appendFixItActions (fixItArray19, EnumFixItKind::fixItReplace, GGS_String ("ldata16ptr")) ;
+      inCompiler->emitSemanticWarning (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 662)), GGS_String ("obsolete keyword"), fixItArray19  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 662)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ldata_31__36_ptr COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 664)) ;
@@ -1813,165 +1813,165 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
     default:
       break ;
     }
-    GGS_location var_instructionLocation_18830 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 666)) ;
-    GGS_lstring var_dataName_18890 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_19040 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 666)) ;
+    GGS_LocatedString var_dataName_19106 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 667)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 668)) ;
-    GGS_lu_33__32_ var_dataIndex_18934 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_LocatedU_33__32_ var_dataIndex_19156 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 669)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 670)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::init_21__21__21_ (var_instructionLocation_18830, var_dataName_18890, var_dataIndex_18934, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::init_21__21__21_ (var_instructionLocation_19040, var_dataName_19106, var_dataIndex_19156, inCompiler COMMA_HERE) ;
   } break ;
   case 7: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ldata_38_ptr COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 673)) ;
-    GGS_location var_instructionLocation_19086 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 674)) ;
-    GGS_lstring var_dataName_19146 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_19308 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 674)) ;
+    GGS_LocatedString var_dataName_19374 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 675)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 676)) ;
-    GGS_lu_33__32_ var_dataIndex_19190 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_LocatedU_33__32_ var_dataIndex_19424 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 677)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 678)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::init_21__21__21_ (var_instructionLocation_19086, var_dataName_19146, var_dataIndex_19190, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::init_21__21__21_ (var_instructionLocation_19308, var_dataName_19374, var_dataIndex_19424, inCompiler COMMA_HERE) ;
   } break ;
   case 8: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ltblptr COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 681)) ;
-    GGS_location var_instructionLocation_19339 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 682)) ;
-    GGS_immediatExpression var_expression_19429 ;
-    nt_immediate_5F_expression_ (var_expression_19429, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LTBLPTR::init_21__21_ (var_instructionLocation_19339, var_expression_19429, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_19573 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 682)) ;
+    GGS_immediatExpression var_expression_19663 ;
+    nt_immediate_5F_expression_ (var_expression_19663, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LTBLPTR::init_21__21_ (var_instructionLocation_19573, var_expression_19663, inCompiler COMMA_HERE) ;
   } break ;
   case 9: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_banksel COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 686)) ;
-    GGS_location var_instructionLocation_19560 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 687)) ;
-    GGS_lu_33__32_ var_bank_19623 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_Location var_instructionLocation_19794 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 687)) ;
+    GGS_LocatedU_33__32_ var_bank_19863 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 688)) ;
-    GGS_bool var_warningOnUselessBanksel_19643 ;
+    GGS_Bool var_warningOnUselessBanksel_19883 ;
     switch (select_pic_31__38__5F_syntax_34 (inCompiler)) {
     case 1: {
-      var_warningOnUselessBanksel_19643 = GGS_bool (true) ;
+      var_warningOnUselessBanksel_19883 = GGS_Bool (true) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 693)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 694)) ;
-      var_warningOnUselessBanksel_19643 = GGS_bool (false) ;
+      var_warningOnUselessBanksel_19883 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_banksel::init_21__21__21_ (var_instructionLocation_19560, var_bank_19623, var_warningOnUselessBanksel_19643, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_banksel::init_21__21__21_ (var_instructionLocation_19794, var_bank_19863, var_warningOnUselessBanksel_19883, inCompiler COMMA_HERE) ;
   } break ;
   case 10: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_banksel COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 699)) ;
-    GGS_location var_instructionLocation_19927 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 700)) ;
-    GGS_registerExpression var_register_20013 ;
-    nt_register_5F_parsing_ (var_register_20013, inCompiler) ;
-    GGS_bool var_warningOnUselessBanksel_20037 ;
+    GGS_Location var_instructionLocation_20167 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 700)) ;
+    GGS_registerExpression var_register_20253 ;
+    nt_register_5F_parsing_ (var_register_20253, inCompiler) ;
+    GGS_Bool var_warningOnUselessBanksel_20277 ;
     switch (select_pic_31__38__5F_syntax_35 (inCompiler)) {
     case 1: {
-      var_warningOnUselessBanksel_20037 = GGS_bool (true) ;
+      var_warningOnUselessBanksel_20277 = GGS_Bool (true) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 706)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 707)) ;
-      var_warningOnUselessBanksel_20037 = GGS_bool (false) ;
+      var_warningOnUselessBanksel_20277 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_banksel_5F_register::init_21__21__21_ (var_instructionLocation_19927, var_register_20013, var_warningOnUselessBanksel_20037, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_banksel_5F_register::init_21__21__21_ (var_instructionLocation_20167, var_register_20253, var_warningOnUselessBanksel_20277, inCompiler COMMA_HERE) ;
   } break ;
   case 11: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_nobank COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 712)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_nobanksel::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 713)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_nobanksel::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 713)), inCompiler COMMA_HERE) ;
   } break ;
   case 12: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_banksave COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 715)) ;
-    GGS_location var_instructionLocation_20419 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 716)) ;
-    GGS_registerExpression var_register_20505 ;
-    nt_register_5F_parsing_ (var_register_20505, inCompiler) ;
-    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_20577 ;
-    nt_instruction_5F_list_ (var_instructionList_20577, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    GGS_Location var_instructionLocation_20659 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 716)) ;
+    GGS_registerExpression var_register_20745 ;
+    nt_register_5F_parsing_ (var_register_20745, inCompiler) ;
+    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_20817 ;
+    nt_instruction_5F_list_ (var_instructionList_20817, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 723)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_savebank::init_21__21__21__21_ (var_instructionLocation_20419, var_register_20505, var_instructionList_20577, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 728)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_savebank::init_21__21__21__21_ (var_instructionLocation_20659, var_register_20745, var_instructionList_20817, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 728)), inCompiler COMMA_HERE) ;
   } break ;
   case 13: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_computed COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 731)) ;
-    GGS_location var_instructionLocation_20865 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 732)) ;
+    GGS_Location var_instructionLocation_21105 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 732)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 733)) ;
-    GGS_immediatExpression var_sizeExpression_20943 ;
-    nt_immediate_5F_expression_ (var_sizeExpression_20943, inCompiler) ;
+    GGS_immediatExpression var_sizeExpression_21183 ;
+    nt_immediate_5F_expression_ (var_sizeExpression_21183, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__5D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 735)) ;
     switch (select_pic_31__38__5F_syntax_36 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_retlw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 737)) ;
-      GGS__5B_immediatLocatedExpression_5D_ var_argumentList_21002 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
+      GGS__5B_immediatLocatedExpression_5D_ var_argumentList_21242 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
       bool repeatFlag_20 = true ;
       while (repeatFlag_20) {
-        GGS_immediatExpression var_expression_21098 ;
-        nt_immediate_5F_expression_ (var_expression_21098, inCompiler) ;
-        var_argumentList_21002.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_expression_21098, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 741)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 741)) ;
+        GGS_immediatExpression var_expression_21338 ;
+        nt_immediate_5F_expression_ (var_expression_21338, inCompiler) ;
+        var_argumentList_21242.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_expression_21338, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 741)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 741)) ;
         if (select_pic_31__38__5F_syntax_37 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 743)) ;
         }else{
           repeatFlag_20 = false ;
         }
       }
-      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_retlw::init_21__21__21__21_ (var_instructionLocation_20865, var_sizeExpression_20943, var_argumentList_21002, GGS_bool (true), inCompiler COMMA_HERE) ;
-      ioArgument_ioNeedsComputedGoto_32_ = GGS_bool (true) ;
+      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_retlw::init_21__21__21__21_ (var_instructionLocation_21105, var_sizeExpression_21183, var_argumentList_21242, GGS_Bool (true), inCompiler COMMA_HERE) ;
+      ioArgument_ioNeedsComputedGoto_32_ = GGS_Bool (true) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bra COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 752)) ;
-      GGS__5B_lstring_5D_ var_argumentList_21409 = GGS__5B_lstring_5D_::init (HERE) ;
+      GGS__5B_LocatedString_5D_ var_argumentList_21649 = GGS__5B_LocatedString_5D_::init (HERE) ;
       bool repeatFlag_21 = true ;
       while (repeatFlag_21) {
-        GGS_lstring var_targetRoutine_21486 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_targetRoutine_21738 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 755)) ;
-        var_argumentList_21409.plusPlusAssignOperation (var_targetRoutine_21486  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 756)) ;
+        var_argumentList_21649.plusPlusAssignOperation (var_targetRoutine_21738  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 756)) ;
         if (select_pic_31__38__5F_syntax_38 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 758)) ;
         }else{
           repeatFlag_21 = false ;
         }
       }
-      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_bra::init_21__21__21__21_ (var_instructionLocation_20865, var_sizeExpression_20943, var_argumentList_21409, GGS_bool (true), inCompiler COMMA_HERE) ;
-      ioArgument_ioNeedsComputedGoto_32_ = GGS_bool (true) ;
+      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_bra::init_21__21__21__21_ (var_instructionLocation_21105, var_sizeExpression_21183, var_argumentList_21649, GGS_Bool (true), inCompiler COMMA_HERE) ;
+      ioArgument_ioNeedsComputedGoto_32_ = GGS_Bool (true) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_goto COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 767)) ;
-      GGS__5B_lstring_5D_ var_argumentList_21806 = GGS__5B_lstring_5D_::init (HERE) ;
+      GGS__5B_LocatedString_5D_ var_argumentList_22058 = GGS__5B_LocatedString_5D_::init (HERE) ;
       bool repeatFlag_22 = true ;
       while (repeatFlag_22) {
-        GGS_lstring var_targetRoutine_21883 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_targetRoutine_22147 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 770)) ;
-        var_argumentList_21806.plusPlusAssignOperation (var_targetRoutine_21883  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 771)) ;
+        var_argumentList_22058.plusPlusAssignOperation (var_targetRoutine_22147  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 771)) ;
         if (select_pic_31__38__5F_syntax_39 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 773)) ;
         }else{
           repeatFlag_22 = false ;
         }
       }
-      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_goto::init_21__21__21__21_ (var_instructionLocation_20865, var_sizeExpression_20943, var_argumentList_21806, GGS_bool (true), inCompiler COMMA_HERE) ;
-      ioArgument_ioNeedsComputedGoto_34_ = GGS_bool (true) ;
+      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_goto::init_21__21__21__21_ (var_instructionLocation_21105, var_sizeExpression_21183, var_argumentList_22058, GGS_Bool (true), inCompiler COMMA_HERE) ;
+      ioArgument_ioNeedsComputedGoto_34_ = GGS_Bool (true) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rcall COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 782)) ;
-      GGS__5B_lstring_5D_ var_argumentList_22205 = GGS__5B_lstring_5D_::init (HERE) ;
+      GGS__5B_LocatedString_5D_ var_argumentList_22469 = GGS__5B_LocatedString_5D_::init (HERE) ;
       bool repeatFlag_23 = true ;
       while (repeatFlag_23) {
-        GGS_lstring var_targetRoutine_22282 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_targetRoutine_22558 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 785)) ;
-        var_argumentList_22205.plusPlusAssignOperation (var_targetRoutine_22282  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 786)) ;
+        var_argumentList_22469.plusPlusAssignOperation (var_targetRoutine_22558  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 786)) ;
         if (select_pic_31__38__5F_syntax_40 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 788)) ;
         }else{
           repeatFlag_23 = false ;
         }
       }
-      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_rcall::init_21__21__21__21_ (var_instructionLocation_20865, var_sizeExpression_20943, var_argumentList_22205, GGS_bool (true), inCompiler COMMA_HERE) ;
-      ioArgument_ioNeedsComputedGoto_34_ = GGS_bool (true) ;
+      outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_computed_5F_rcall::init_21__21__21__21_ (var_instructionLocation_21105, var_sizeExpression_21183, var_argumentList_22469, GGS_Bool (true), inCompiler COMMA_HERE) ;
+      ioArgument_ioNeedsComputedGoto_34_ = GGS_Bool (true) ;
     } break ;
     default:
       break ;
@@ -1979,32 +1979,32 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
   } break ;
   case 14: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_forever COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 798)) ;
-    GGS_lstring var_foreverLabel_22618 ;
+    GGS_LocatedString var_foreverLabel_22900 ;
     switch (select_pic_31__38__5F_syntax_41 (inCompiler)) {
     case 1: {
-      var_foreverLabel_22618 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 801)), inCompiler COMMA_HERE) ;
+      var_foreverLabel_22900 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 801)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_foreverLabel_22618 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_foreverLabel_22900 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 803)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_foreverLabel_22618, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 804)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_foreverLabel_22900, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 804)) ;
       }
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_22773 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 806)) ;
-    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_22845 ;
-    nt_instruction_5F_list_ (var_instructionList_22845, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    GGS_Location var_instructionLocation_23055 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 806)) ;
+    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_23127 ;
+    nt_instruction_5F_list_ (var_instructionList_23127, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 812)) ;
-    GGS_lstring var_endForeverLabel_22969 ;
+    GGS_LocatedString var_endForeverLabel_23257 ;
     switch (select_pic_31__38__5F_syntax_42 (inCompiler)) {
     case 1: {
-      var_endForeverLabel_22969 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 815)), inCompiler COMMA_HERE) ;
+      var_endForeverLabel_23257 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 815)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endForeverLabel_22969 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endForeverLabel_23257 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 817)) ;
     } break ;
     default:
@@ -2012,180 +2012,180 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
     }
     GalgasBool test_24 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_24) {
-      test_24 = GGS_bool (ComparisonKind::notEqual, var_foreverLabel_22618.readProperty_string ().objectCompare (var_endForeverLabel_22969.readProperty_string ())).boolEnum () ;
+      test_24 = GGS_Bool (ComparisonKind::notEqual, var_foreverLabel_22900.readProperty_string ().objectCompare (var_endForeverLabel_23257.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_24) {
-        GGS_string temp_25 ;
-        const GalgasBool test_26 = GGS_bool (ComparisonKind::notEqual, var_foreverLabel_22618.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_25 ;
+        const GalgasBool test_26 = GGS_Bool (ComparisonKind::notEqual, var_foreverLabel_22900.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_26) {
-          temp_25 = var_foreverLabel_22618.readProperty_string () ;
+          temp_25 = var_foreverLabel_22900.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_26) {
-          temp_25 = GGS_string ("empty") ;
+          temp_25 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray27 ;
-        inCompiler->emitSemanticError (var_endForeverLabel_22969.readProperty_location (), GGS_string ("'end' label does not match 'fovever' label, it should be ").add_operation (temp_25, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 820)), fixItArray27  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 820)) ;
+        inCompiler->emitSemanticError (var_endForeverLabel_23257.readProperty_location (), GGS_String ("'end' label does not match 'fovever' label, it should be ").add_operation (temp_25, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 820)), fixItArray27  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 820)) ;
       }
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FOREVER::init_21__21__21_ (var_instructionLocation_22773, var_instructionList_22845, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 826)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FOREVER::init_21__21__21_ (var_instructionLocation_23055, var_instructionList_23127, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 826)), inCompiler COMMA_HERE) ;
   } break ;
   case 15: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_if COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 829)) ;
-    GGS_location var_instructionLocation_23479 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 830)) ;
-    GGS_registerExpression var_registerName_23545 ;
-    nt_register_5F_parsing_ (var_registerName_23545, inCompiler) ;
-    GGS_if_5F_semi_5F_colon_5F_op var_opCode_23585 ;
+    GGS_Location var_instructionLocation_23767 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 830)) ;
+    GGS_registerExpression var_registerName_23833 ;
+    nt_register_5F_parsing_ (var_registerName_23833, inCompiler) ;
+    GGS_if_5F_semi_5F_colon_5F_op var_opCode_23873 ;
     switch (select_pic_31__38__5F_syntax_43 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__21__3D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 834)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 834)) ;
-      var_opCode_23585 = GGS_if_5F_semi_5F_colon_5F_op::class_func_cpfseq (SOURCE_FILE ("pic18_syntax.galgas4", 834)) ;
+      var_opCode_23873 = GGS_if_5F_semi_5F_colon_5F_op::class_func_cpfseq (SOURCE_FILE ("pic18_syntax.galgas4", 834)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3C__3D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 836)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 836)) ;
-      var_opCode_23585 = GGS_if_5F_semi_5F_colon_5F_op::class_func_cpfsgt (SOURCE_FILE ("pic18_syntax.galgas4", 836)) ;
+      var_opCode_23873 = GGS_if_5F_semi_5F_colon_5F_op::class_func_cpfsgt (SOURCE_FILE ("pic18_syntax.galgas4", 836)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3E__3D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 838)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 838)) ;
-      var_opCode_23585 = GGS_if_5F_semi_5F_colon_5F_op::class_func_cpfslt (SOURCE_FILE ("pic18_syntax.galgas4", 838)) ;
+      var_opCode_23873 = GGS_if_5F_semi_5F_colon_5F_op::class_func_cpfslt (SOURCE_FILE ("pic18_syntax.galgas4", 838)) ;
     } break ;
     case 4: {
-      GGS_lstring var_conditionString_23820 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_conditionString_24114 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 840)) ;
-      GGS_string var_condition_23855 = var_conditionString_23820.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 841)) ;
+      GGS_String var_condition_24149 = var_conditionString_24114.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 841)) ;
       GalgasBool test_28 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_28) {
-        test_28 = GGS_bool (ComparisonKind::notEqual, var_condition_23855.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+        test_28 = GGS_Bool (ComparisonKind::notEqual, var_condition_24149.objectCompare (GGS_String ("NZ"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_28) {
           GenericArray <FixItDescription> fixItArray29 ;
-          inCompiler->emitSemanticError (var_conditionString_23820.readProperty_location (), GGS_string ("invalid '").add_operation (var_condition_23855, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 843)).add_operation (GGS_string ("' condition; it should be 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 843)), fixItArray29  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 843)) ;
+          inCompiler->emitSemanticError (var_conditionString_24114.readProperty_location (), GGS_String ("invalid '").add_operation (var_condition_24149, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 843)).add_operation (GGS_String ("' condition; it should be 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 843)), fixItArray29  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 843)) ;
         }
       }
-      var_opCode_23585 = GGS_if_5F_semi_5F_colon_5F_op::class_func_tstfsz (SOURCE_FILE ("pic18_syntax.galgas4", 845)) ;
+      var_opCode_23873 = GGS_if_5F_semi_5F_colon_5F_op::class_func_tstfsz (SOURCE_FILE ("pic18_syntax.galgas4", 845)) ;
     } break ;
     default:
       break ;
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 847)) ;
-    GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_24151 ;
-    nt_simple_5F_instruction_ (var_instruction_24151, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_IF_5F_FA_5F_SEMI_5F_COLON::init_21__21__21__21_ (var_instructionLocation_23479, var_instruction_24151, var_opCode_23585, var_registerName_23545, inCompiler COMMA_HERE) ;
+    GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_24445 ;
+    nt_simple_5F_instruction_ (var_instruction_24445, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_IF_5F_FA_5F_SEMI_5F_COLON::init_21__21__21__21_ (var_instructionLocation_23767, var_instruction_24445, var_opCode_23873, var_registerName_23833, inCompiler COMMA_HERE) ;
   } break ;
   case 16: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_if COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 855)) ;
-    GGS_location var_instructionLocation_24334 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 856)) ;
-    GGS_registerExpression var_registerName_24399 ;
-    GGS_bitNumberExpression var_bitNumber_24441 ;
-    GGS_bool var_skipIfSet_24465 ;
+    GGS_Location var_instructionLocation_24628 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 856)) ;
+    GGS_registerExpression var_registerName_24693 ;
+    GGS_bitNumberExpression var_bitNumber_24735 ;
+    GGS_Bool var_skipIfSet_24759 ;
     switch (select_pic_31__38__5F_syntax_44 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__21_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 861)) ;
-      nt_register_5F_parsing_ (var_registerName_24399, inCompiler) ;
+      nt_register_5F_parsing_ (var_registerName_24693, inCompiler) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 863)) ;
-      nt_bit_5F_number_5F_parsing_ (var_bitNumber_24441, inCompiler) ;
-      var_skipIfSet_24465 = GGS_bool (true) ;
+      nt_bit_5F_number_5F_parsing_ (var_bitNumber_24735, inCompiler) ;
+      var_skipIfSet_24759 = GGS_Bool (true) ;
     } break ;
     case 2: {
-      nt_register_5F_parsing_ (var_registerName_24399, inCompiler) ;
+      nt_register_5F_parsing_ (var_registerName_24693, inCompiler) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 868)) ;
-      nt_bit_5F_number_5F_parsing_ (var_bitNumber_24441, inCompiler) ;
-      var_skipIfSet_24465 = GGS_bool (false) ;
+      nt_bit_5F_number_5F_parsing_ (var_bitNumber_24735, inCompiler) ;
+      var_skipIfSet_24759 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 872)) ;
-    GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_24810 ;
-    nt_simple_5F_instruction_ (var_instruction_24810, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_IF_5F_BitTest::init_21__21__21__21__21_ (var_instructionLocation_24334, var_instruction_24810, var_skipIfSet_24465, var_registerName_24399, var_bitNumber_24441, inCompiler COMMA_HERE) ;
+    GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_25104 ;
+    nt_simple_5F_instruction_ (var_instruction_25104, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_IF_5F_BitTest::init_21__21__21__21__21_ (var_instructionLocation_24628, var_instruction_25104, var_skipIfSet_24759, var_registerName_24693, var_bitNumber_24735, inCompiler COMMA_HERE) ;
   } break ;
   case 17: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_if COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 882)) ;
-    GGS_location var_instructionLocation_25012 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 883)) ;
-    GGS_bool var_increment_25063 ;
+    GGS_Location var_instructionLocation_25306 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 883)) ;
+    GGS_Bool var_increment_25357 ;
     switch (select_pic_31__38__5F_syntax_45 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_decf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 886)) ;
-      var_increment_25063 = GGS_bool (false) ;
+      var_increment_25357 = GGS_Bool (false) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_incf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 888)) ;
-      var_increment_25063 = GGS_bool (true) ;
+      var_increment_25357 = GGS_Bool (true) ;
     } break ;
     default:
       break ;
     }
-    GGS_registerExpression var_registerName_25193 ;
-    nt_register_5F_parsing_ (var_registerName_25193, inCompiler) ;
-    GGS_bool var_w_5F_isTarget_25221 ;
+    GGS_registerExpression var_registerName_25487 ;
+    nt_register_5F_parsing_ (var_registerName_25487, inCompiler) ;
+    GGS_Bool var_w_5F_isTarget_25515 ;
     switch (select_pic_31__38__5F_syntax_46 (inCompiler)) {
     case 1: {
-      var_w_5F_isTarget_25221 = GGS_bool (false) ;
+      var_w_5F_isTarget_25515 = GGS_Bool (false) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 895)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 895)) ;
-      var_w_5F_isTarget_25221 = GGS_bool (true) ;
+      var_w_5F_isTarget_25515 = GGS_Bool (true) ;
     } break ;
     default:
       break ;
     }
-    GGS_bool var_skipIfZero_25333 ;
-    GGS_lstring var_conditionString_25376 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Bool var_skipIfZero_25627 ;
+    GGS_LocatedString var_conditionString_25676 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 898)) ;
-    GGS_string var_condition_25409 = var_conditionString_25376.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 899)) ;
+    GGS_String var_condition_25709 = var_conditionString_25676.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 899)) ;
     GalgasBool test_30 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_30) {
-      test_30 = GGS_bool (ComparisonKind::equal, var_condition_25409.objectCompare (GGS_string ("Z"))).boolEnum () ;
+      test_30 = GGS_Bool (ComparisonKind::equal, var_condition_25709.objectCompare (GGS_String ("Z"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_30) {
-        var_skipIfZero_25333 = GGS_bool (false) ;
+        var_skipIfZero_25627 = GGS_Bool (false) ;
       }
     }
     if (GalgasBool::boolFalse == test_30) {
       GalgasBool test_31 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_31) {
-        test_31 = GGS_bool (ComparisonKind::equal, var_condition_25409.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+        test_31 = GGS_Bool (ComparisonKind::equal, var_condition_25709.objectCompare (GGS_String ("NZ"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_31) {
-          var_skipIfZero_25333 = GGS_bool (true) ;
+          var_skipIfZero_25627 = GGS_Bool (true) ;
         }
       }
       if (GalgasBool::boolFalse == test_31) {
         GenericArray <FixItDescription> fixItArray32 ;
-        inCompiler->emitSemanticError (var_conditionString_25376.readProperty_location (), GGS_string ("invalid '").add_operation (var_condition_25409, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 905)).add_operation (GGS_string ("' condition; it should be 'z' or 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 905)), fixItArray32  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 905)) ;
-        var_skipIfZero_25333.drop () ; // Release error dropped variable
+        inCompiler->emitSemanticError (var_conditionString_25676.readProperty_location (), GGS_String ("invalid '").add_operation (var_condition_25709, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 905)).add_operation (GGS_String ("' condition; it should be 'z' or 'nz'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 905)), fixItArray32  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 905)) ;
+        var_skipIfZero_25627.drop () ; // Release error dropped variable
       }
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 907)) ;
-    GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_25764 ;
-    nt_simple_5F_instruction_ (var_instruction_25764, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_IF_5F_IncDec::init_21__21__21__21__21__21_ (var_instructionLocation_25012, var_instruction_25764, var_increment_25063, var_skipIfZero_25333, var_registerName_25193, var_w_5F_isTarget_25221, inCompiler COMMA_HERE) ;
+    GGS_pic_31__38_PiccoloSimpleInstruction var_instruction_26064 ;
+    nt_simple_5F_instruction_ (var_instruction_26064, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_IF_5F_IncDec::init_21__21__21__21__21__21_ (var_instructionLocation_25306, var_instruction_26064, var_increment_25357, var_skipIfZero_25627, var_registerName_25487, var_w_5F_isTarget_25515, inCompiler COMMA_HERE) ;
   } break ;
   case 18: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_if COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 917)) ;
-    GGS_lstring var_ifLabel_25978 ;
+    GGS_LocatedString var_ifLabel_26284 ;
     switch (select_pic_31__38__5F_syntax_47 (inCompiler)) {
     case 1: {
-      var_ifLabel_25978 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 920)), inCompiler COMMA_HERE) ;
+      var_ifLabel_26284 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 920)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_ifLabel_25978 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_ifLabel_26284 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 922)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_ifLabel_25978, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 923)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_ifLabel_26284, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 923)) ;
       }
     } break ;
     default:
       break ;
     }
-    nt_structured_5F_if_5F_instruction_ (var_ifLabel_25978, outArgument_outInstruction, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    nt_structured_5F_if_5F_instruction_ (var_ifLabel_26284, outArgument_outInstruction, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 931)) ;
-    GGS_lstring var_endIfLabel_26283 ;
+    GGS_LocatedString var_endIfLabel_26595 ;
     switch (select_pic_31__38__5F_syntax_48 (inCompiler)) {
     case 1: {
-      var_endIfLabel_26283 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 934)), inCompiler COMMA_HERE) ;
+      var_endIfLabel_26595 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 934)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endIfLabel_26283 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endIfLabel_26595 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 936)) ;
     } break ;
     default:
@@ -2193,52 +2193,52 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
     }
     GalgasBool test_33 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_33) {
-      test_33 = GGS_bool (ComparisonKind::notEqual, var_ifLabel_25978.readProperty_string ().objectCompare (var_endIfLabel_26283.readProperty_string ())).boolEnum () ;
+      test_33 = GGS_Bool (ComparisonKind::notEqual, var_ifLabel_26284.readProperty_string ().objectCompare (var_endIfLabel_26595.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_33) {
-        GGS_string temp_34 ;
-        const GalgasBool test_35 = GGS_bool (ComparisonKind::notEqual, var_ifLabel_25978.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_34 ;
+        const GalgasBool test_35 = GGS_Bool (ComparisonKind::notEqual, var_ifLabel_26284.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_35) {
-          temp_34 = var_ifLabel_25978.readProperty_string () ;
+          temp_34 = var_ifLabel_26284.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_35) {
-          temp_34 = GGS_string ("empty") ;
+          temp_34 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray36 ;
-        inCompiler->emitSemanticError (var_endIfLabel_26283.readProperty_location (), GGS_string ("'end' label does not match 'if' label, it should be ").add_operation (temp_34, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 939)), fixItArray36  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 939)) ;
+        inCompiler->emitSemanticError (var_endIfLabel_26595.readProperty_location (), GGS_String ("'end' label does not match 'if' label, it should be ").add_operation (temp_34, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 939)), fixItArray36  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 939)) ;
       }
     }
   } break ;
   case 19: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_do COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 943)) ;
-    GGS_lstring var_doLabel_26621 ;
+    GGS_LocatedString var_doLabel_26939 ;
     switch (select_pic_31__38__5F_syntax_49 (inCompiler)) {
     case 1: {
-      var_doLabel_26621 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 946)), inCompiler COMMA_HERE) ;
+      var_doLabel_26939 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 946)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_doLabel_26621 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_doLabel_26939 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 948)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_26621, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 949)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_26939, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 949)) ;
       }
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_26766 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 951)) ;
-    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_repeatedInstructionList_26838 ;
-    nt_instruction_5F_list_ (var_repeatedInstructionList_26838, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-    GGS_location var_endOfRepeatedInstructionList_26951 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 957)) ;
-    GGS__5B_pic_31__38_DoWhilePart_5D_ var_whilePartList_27005 = GGS__5B_pic_31__38_DoWhilePart_5D_::init (HERE) ;
+    GGS_Location var_instructionLocation_27084 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 951)) ;
+    GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_repeatedInstructionList_27156 ;
+    nt_instruction_5F_list_ (var_repeatedInstructionList_27156, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    GGS_Location var_endOfRepeatedInstructionList_27269 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 957)) ;
+    GGS__5B_pic_31__38_DoWhilePart_5D_ var_whilePartList_27323 = GGS__5B_pic_31__38_DoWhilePart_5D_::init (HERE) ;
     bool repeatFlag_37 = true ;
     while (repeatFlag_37) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_while COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 960)) ;
-      GGS_lstring var_whileLabel_27088 ;
+      GGS_LocatedString var_whileLabel_27412 ;
       switch (select_pic_31__38__5F_syntax_51 (inCompiler)) {
       case 1: {
-        var_whileLabel_27088 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 963)), inCompiler COMMA_HERE) ;
+        var_whileLabel_27412 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 963)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
-        var_whileLabel_27088 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_whileLabel_27412 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 965)) ;
       } break ;
       default:
@@ -2246,37 +2246,37 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
       }
       GalgasBool test_38 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_38) {
-        test_38 = GGS_bool (ComparisonKind::notEqual, var_doLabel_26621.readProperty_string ().objectCompare (var_whileLabel_27088.readProperty_string ())).boolEnum () ;
+        test_38 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_26939.readProperty_string ().objectCompare (var_whileLabel_27412.readProperty_string ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_38) {
-          GGS_string temp_39 ;
-          const GalgasBool test_40 = GGS_bool (ComparisonKind::notEqual, var_doLabel_26621.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+          GGS_String temp_39 ;
+          const GalgasBool test_40 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_26939.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
           if (GalgasBool::boolTrue == test_40) {
-            temp_39 = var_doLabel_26621.readProperty_string () ;
+            temp_39 = var_doLabel_26939.readProperty_string () ;
           }else if (GalgasBool::boolFalse == test_40) {
-            temp_39 = GGS_string ("empty") ;
+            temp_39 = GGS_String ("empty") ;
           }
           GenericArray <FixItDescription> fixItArray41 ;
-          inCompiler->emitSemanticError (var_whileLabel_27088.readProperty_location (), GGS_string ("'while' label does not match 'do' label, it should be ").add_operation (temp_39, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 968)), fixItArray41  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 968)) ;
+          inCompiler->emitSemanticError (var_whileLabel_27412.readProperty_location (), GGS_String ("'while' label does not match 'do' label, it should be ").add_operation (temp_39, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 968)), fixItArray41  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 968)) ;
         }
       }
-      GGS_pic_31__38_ConditionExpression var_whileCondition_27450 ;
-      nt_condition_5F_expression_ (var_whileCondition_27450, inCompiler) ;
-      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_27505 ;
-      nt_instruction_5F_list_ (var_instructionList_27505, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-      var_whilePartList_27005.plusPlusAssignOperation (GGS_pic_31__38_DoWhilePart::init_21__21__21_ (var_whileCondition_27450, var_instructionList_27505, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 977)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 977)) ;
+      GGS_pic_31__38_ConditionExpression var_whileCondition_27774 ;
+      nt_condition_5F_expression_ (var_whileCondition_27774, inCompiler) ;
+      GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_instructionList_27829 ;
+      nt_instruction_5F_list_ (var_instructionList_27829, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+      var_whilePartList_27323.plusPlusAssignOperation (GGS_pic_31__38_DoWhilePart::init_21__21__21_ (var_whileCondition_27774, var_instructionList_27829, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 977)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 977)) ;
       if (select_pic_31__38__5F_syntax_50 (inCompiler) == 2) {
       }else{
         repeatFlag_37 = false ;
       }
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 980)) ;
-    GGS_lstring var_endDoLabel_27728 ;
+    GGS_LocatedString var_endDoLabel_28058 ;
     switch (select_pic_31__38__5F_syntax_52 (inCompiler)) {
     case 1: {
-      var_endDoLabel_27728 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 983)), inCompiler COMMA_HERE) ;
+      var_endDoLabel_28058 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 983)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endDoLabel_27728 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endDoLabel_28058 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 985)) ;
     } break ;
     default:
@@ -2284,153 +2284,153 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
     }
     GalgasBool test_42 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_42) {
-      test_42 = GGS_bool (ComparisonKind::notEqual, var_doLabel_26621.readProperty_string ().objectCompare (var_endDoLabel_27728.readProperty_string ())).boolEnum () ;
+      test_42 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_26939.readProperty_string ().objectCompare (var_endDoLabel_28058.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_42) {
-        GGS_string temp_43 ;
-        const GalgasBool test_44 = GGS_bool (ComparisonKind::notEqual, var_doLabel_26621.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_43 ;
+        const GalgasBool test_44 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_26939.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_44) {
-          temp_43 = var_doLabel_26621.readProperty_string () ;
+          temp_43 = var_doLabel_26939.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_44) {
-          temp_43 = GGS_string ("empty") ;
+          temp_43 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray45 ;
-        inCompiler->emitSemanticError (var_endDoLabel_27728.readProperty_location (), GGS_string ("'end' label does not match 'do' label, it should be ").add_operation (temp_43, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 988)), fixItArray45  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 988)) ;
+        inCompiler->emitSemanticError (var_endDoLabel_28058.readProperty_location (), GGS_String ("'end' label does not match 'do' label, it should be ").add_operation (temp_43, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 988)), fixItArray45  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 988)) ;
       }
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_do_5F_while::init_21__21__21__21_ (var_instructionLocation_26766, var_repeatedInstructionList_26838, var_endOfRepeatedInstructionList_26951, var_whilePartList_27005, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_do_5F_while::init_21__21__21__21_ (var_instructionLocation_27084, var_repeatedInstructionList_27156, var_endOfRepeatedInstructionList_27269, var_whilePartList_27323, inCompiler COMMA_HERE) ;
   } break ;
   case 20: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_mnop COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 998)) ;
-    GGS_location var_instructionLocation_28239 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 999)) ;
-    GGS_lu_33__32_ var_occurrenceFactor_28302 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_Location var_instructionLocation_28569 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 999)) ;
+    GGS_LocatedU_33__32_ var_occurrenceFactor_28638 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1000)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_MNOP::init_21__21_ (var_instructionLocation_28239, var_occurrenceFactor_28302, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_MNOP::init_21__21_ (var_instructionLocation_28569, var_occurrenceFactor_28638, inCompiler COMMA_HERE) ;
   } break ;
   case 21: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_nopbra COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1003)) ;
-    GGS_location var_instructionLocation_28431 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1004)) ;
-    GGS_lu_33__32_ var_occurrenceFactor_28494 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_Location var_instructionLocation_28767 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1004)) ;
+    GGS_LocatedU_33__32_ var_occurrenceFactor_28836 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1005)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_NOPBRA::init_21__21_ (var_instructionLocation_28431, var_occurrenceFactor_28494, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_NOPBRA::init_21__21_ (var_instructionLocation_28767, var_occurrenceFactor_28836, inCompiler COMMA_HERE) ;
   } break ;
   case 22: {
-    GGS_conditional_5F_branch var_condition_28631 ;
+    GGS_conditional_5F_branch var_condition_28973 ;
     switch (select_pic_31__38__5F_syntax_53 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bc COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1010)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bc (SOURCE_FILE ("pic18_syntax.galgas4", 1010)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bc (SOURCE_FILE ("pic18_syntax.galgas4", 1010)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bnc COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1012)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bnc (SOURCE_FILE ("pic18_syntax.galgas4", 1012)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bnc (SOURCE_FILE ("pic18_syntax.galgas4", 1012)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bn COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1014)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bn (SOURCE_FILE ("pic18_syntax.galgas4", 1014)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bn (SOURCE_FILE ("pic18_syntax.galgas4", 1014)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bnn COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1016)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bnn (SOURCE_FILE ("pic18_syntax.galgas4", 1016)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bnn (SOURCE_FILE ("pic18_syntax.galgas4", 1016)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bov COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1018)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bov (SOURCE_FILE ("pic18_syntax.galgas4", 1018)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bov (SOURCE_FILE ("pic18_syntax.galgas4", 1018)) ;
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bnov COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1020)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bnov (SOURCE_FILE ("pic18_syntax.galgas4", 1020)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bnov (SOURCE_FILE ("pic18_syntax.galgas4", 1020)) ;
     } break ;
     case 7: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bz COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1022)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bz (SOURCE_FILE ("pic18_syntax.galgas4", 1022)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bz (SOURCE_FILE ("pic18_syntax.galgas4", 1022)) ;
     } break ;
     case 8: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bnz COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1024)) ;
-      var_condition_28631 = GGS_conditional_5F_branch::class_func_bnz (SOURCE_FILE ("pic18_syntax.galgas4", 1024)) ;
+      var_condition_28973 = GGS_conditional_5F_branch::class_func_bnz (SOURCE_FILE ("pic18_syntax.galgas4", 1024)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_29131 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1026)) ;
-    GGS_lstring var_targetLabelName_29200 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_29473 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1026)) ;
+    GGS_LocatedString var_targetLabelName_29548 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1027)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMPCC::init_21__21__21__21_ (var_instructionLocation_29131, var_targetLabelName_29200, var_condition_28631, GGS_bool (true), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMPCC::init_21__21__21__21_ (var_instructionLocation_29473, var_targetLabelName_29548, var_condition_28973, GGS_Bool (true), inCompiler COMMA_HERE) ;
   } break ;
   case 23: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_jump COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1034)) ;
-    GGS_location var_instructionLocation_29401 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1035)) ;
-    GGS_conditional_5F_branch var_conditional_5F_branch_29466 ;
-    GGS_lstring var_conditionString_29517 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_29749 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1035)) ;
+    GGS_conditional_5F_branch var_conditional_5F_branch_29814 ;
+    GGS_LocatedString var_conditionString_29871 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1037)) ;
-    GGS_string var_condition_29550 = var_conditionString_29517.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 1038)) ;
+    GGS_String var_condition_29904 = var_conditionString_29871.readProperty_string ().getter_uppercased (SOURCE_FILE ("pic18_syntax.galgas4", 1038)) ;
     GalgasBool test_46 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_46) {
-      test_46 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("Z"))).boolEnum () ;
+      test_46 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("Z"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_46) {
-        var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bz (SOURCE_FILE ("pic18_syntax.galgas4", 1040)) ;
+        var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bz (SOURCE_FILE ("pic18_syntax.galgas4", 1040)) ;
       }
     }
     if (GalgasBool::boolFalse == test_46) {
       GalgasBool test_47 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_47) {
-        test_47 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+        test_47 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("NZ"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_47) {
-          var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bnz (SOURCE_FILE ("pic18_syntax.galgas4", 1042)) ;
+          var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bnz (SOURCE_FILE ("pic18_syntax.galgas4", 1042)) ;
         }
       }
       if (GalgasBool::boolFalse == test_47) {
         GalgasBool test_48 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_48) {
-          test_48 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("NN"))).boolEnum () ;
+          test_48 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("NN"))).boolEnum () ;
           if (GalgasBool::boolTrue == test_48) {
-            var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bnn (SOURCE_FILE ("pic18_syntax.galgas4", 1044)) ;
+            var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bnn (SOURCE_FILE ("pic18_syntax.galgas4", 1044)) ;
           }
         }
         if (GalgasBool::boolFalse == test_48) {
           GalgasBool test_49 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_49) {
-            test_49 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("N"))).boolEnum () ;
+            test_49 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("N"))).boolEnum () ;
             if (GalgasBool::boolTrue == test_49) {
-              var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bn (SOURCE_FILE ("pic18_syntax.galgas4", 1046)) ;
+              var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bn (SOURCE_FILE ("pic18_syntax.galgas4", 1046)) ;
             }
           }
           if (GalgasBool::boolFalse == test_49) {
             GalgasBool test_50 = GalgasBool::boolTrue ;
             if (GalgasBool::boolTrue == test_50) {
-              test_50 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("C"))).boolEnum () ;
+              test_50 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("C"))).boolEnum () ;
               if (GalgasBool::boolTrue == test_50) {
-                var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bc (SOURCE_FILE ("pic18_syntax.galgas4", 1048)) ;
+                var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bc (SOURCE_FILE ("pic18_syntax.galgas4", 1048)) ;
               }
             }
             if (GalgasBool::boolFalse == test_50) {
               GalgasBool test_51 = GalgasBool::boolTrue ;
               if (GalgasBool::boolTrue == test_51) {
-                test_51 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("NC"))).boolEnum () ;
+                test_51 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("NC"))).boolEnum () ;
                 if (GalgasBool::boolTrue == test_51) {
-                  var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bnc (SOURCE_FILE ("pic18_syntax.galgas4", 1050)) ;
+                  var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bnc (SOURCE_FILE ("pic18_syntax.galgas4", 1050)) ;
                 }
               }
               if (GalgasBool::boolFalse == test_51) {
                 GalgasBool test_52 = GalgasBool::boolTrue ;
                 if (GalgasBool::boolTrue == test_52) {
-                  test_52 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("OV"))).boolEnum () ;
+                  test_52 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("OV"))).boolEnum () ;
                   if (GalgasBool::boolTrue == test_52) {
-                    var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bov (SOURCE_FILE ("pic18_syntax.galgas4", 1052)) ;
+                    var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bov (SOURCE_FILE ("pic18_syntax.galgas4", 1052)) ;
                   }
                 }
                 if (GalgasBool::boolFalse == test_52) {
                   GalgasBool test_53 = GalgasBool::boolTrue ;
                   if (GalgasBool::boolTrue == test_53) {
-                    test_53 = GGS_bool (ComparisonKind::equal, var_condition_29550.objectCompare (GGS_string ("NOV"))).boolEnum () ;
+                    test_53 = GGS_Bool (ComparisonKind::equal, var_condition_29904.objectCompare (GGS_String ("NOV"))).boolEnum () ;
                     if (GalgasBool::boolTrue == test_53) {
-                      var_conditional_5F_branch_29466 = GGS_conditional_5F_branch::class_func_bnov (SOURCE_FILE ("pic18_syntax.galgas4", 1054)) ;
+                      var_conditional_5F_branch_29814 = GGS_conditional_5F_branch::class_func_bnov (SOURCE_FILE ("pic18_syntax.galgas4", 1054)) ;
                     }
                   }
                   if (GalgasBool::boolFalse == test_53) {
                     GenericArray <FixItDescription> fixItArray54 ;
-                    inCompiler->emitSemanticError (var_conditionString_29517.readProperty_location (), GGS_string ("invalid '").add_operation (var_conditionString_29517.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1056)).add_operation (GGS_string ("' condition; valid ones are: 'z', 'nz', 'n', 'nn', 'c', 'nc', 'ov' and 'nov'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1056)), fixItArray54  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1056)) ;
-                    var_conditional_5F_branch_29466.drop () ; // Release error dropped variable
+                    inCompiler->emitSemanticError (var_conditionString_29871.readProperty_location (), GGS_String ("invalid '").add_operation (var_conditionString_29871.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1056)).add_operation (GGS_String ("' condition; valid ones are: 'z', 'nz', 'n', 'nn', 'c', 'nc', 'ov' and 'nov'"), inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1056)), fixItArray54  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1056)) ;
+                    var_conditional_5F_branch_29814.drop () ; // Release error dropped variable
                   }
                 }
               }
@@ -2439,46 +2439,46 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
         }
       }
     }
-    GGS_lstring var_targetLabelName_30495 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_targetLabelName_30855 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1060)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMPCC::init_21__21__21__21_ (var_instructionLocation_29401, var_targetLabelName_30495, var_conditional_5F_branch_29466, GGS_bool (false), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMPCC::init_21__21__21__21_ (var_instructionLocation_29749, var_targetLabelName_30855, var_conditional_5F_branch_29814, GGS_Bool (false), inCompiler COMMA_HERE) ;
   } break ;
   case 24: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_jump COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1067)) ;
-    GGS_location var_instructionLocation_30706 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1068)) ;
-    GGS_lstring var_targetLabelName_30775 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_31066 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1068)) ;
+    GGS_LocatedString var_targetLabelName_31141 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1069)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMP::init_21__21__21_ (var_instructionLocation_30706, var_targetLabelName_30775, GGS_jumpInstructionKind::class_func_ipicRelative (SOURCE_FILE ("pic18_syntax.galgas4", 1073)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMP::init_21__21__21_ (var_instructionLocation_31066, var_targetLabelName_31141, GGS_jumpInstructionKind::class_func_ipicRelative (SOURCE_FILE ("pic18_syntax.galgas4", 1073)), inCompiler COMMA_HERE) ;
   } break ;
   case 25: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_goto COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1075)) ;
-    GGS_location var_instructionLocation_30987 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1076)) ;
-    GGS_lstring var_targetLabelName_31056 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_31353 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1076)) ;
+    GGS_LocatedString var_targetLabelName_31428 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1077)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMP::init_21__21__21_ (var_instructionLocation_30987, var_targetLabelName_31056, GGS_jumpInstructionKind::class_func_absolute (SOURCE_FILE ("pic18_syntax.galgas4", 1081)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMP::init_21__21__21_ (var_instructionLocation_31353, var_targetLabelName_31428, GGS_jumpInstructionKind::class_func_absolute (SOURCE_FILE ("pic18_syntax.galgas4", 1081)), inCompiler COMMA_HERE) ;
   } break ;
   case 26: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bra COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1083)) ;
-    GGS_location var_instructionLocation_31253 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1084)) ;
-    GGS_lstring var_targetLabelName_31322 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_31625 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1084)) ;
+    GGS_LocatedString var_targetLabelName_31700 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1085)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMP::init_21__21__21_ (var_instructionLocation_31253, var_targetLabelName_31322, GGS_jumpInstructionKind::class_func_relative (SOURCE_FILE ("pic18_syntax.galgas4", 1089)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JUMP::init_21__21__21_ (var_instructionLocation_31625, var_targetLabelName_31700, GGS_jumpInstructionKind::class_func_relative (SOURCE_FILE ("pic18_syntax.galgas4", 1089)), inCompiler COMMA_HERE) ;
   } break ;
   case 27: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_macro COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1092)) ;
-    GGS_lstring var_macroName_31540 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_macroName_31918 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1093)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__28_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1094)) ;
-    GGS__5B_immediatLocatedExpression_5D_ var_immediatExpressionList_31596 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
+    GGS__5B_immediatLocatedExpression_5D_ var_immediatExpressionList_31974 = GGS__5B_immediatLocatedExpression_5D_::init (HERE) ;
     bool repeatFlag_55 = true ;
     while (repeatFlag_55) {
-      GGS_immediatExpression var_constantExpression_31691 ;
-      nt_immediate_5F_expression_ (var_constantExpression_31691, inCompiler) ;
-      var_immediatExpressionList_31596.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_constantExpression_31691, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1098)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1098)) ;
+      GGS_immediatExpression var_constantExpression_32069 ;
+      nt_immediate_5F_expression_ (var_constantExpression_32069, inCompiler) ;
+      var_immediatExpressionList_31974.plusPlusAssignOperation (GGS_immediatLocatedExpression::init_21__21_ (var_constantExpression_32069, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1098)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1098)) ;
       if (select_pic_31__38__5F_syntax_54 (inCompiler) == 2) {
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1100)) ;
       }else{
@@ -2486,7 +2486,7 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
       }
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__29_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1102)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_macro::init_21__21__21_ (var_macroName_31540.readProperty_location (), var_macroName_31540, var_immediatExpressionList_31596, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_macro::init_21__21__21_ (var_macroName_31918.readProperty_location (), var_macroName_31918, var_immediatExpressionList_31974, inCompiler COMMA_HERE) ;
   } break ;
   default:
     break ;
@@ -3003,32 +3003,32 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_ins
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_if_5F_instruction_i16_ (const GGS_lstring constinArgument_ifLabel,
+void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_if_5F_instruction_i16_ (const GGS_LocatedString constinArgument_ifLabel,
                                                                                                      GGS_pic_31__38_PiccoloInstruction & outArgument_outInstruction,
-                                                                                                     GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                                     GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                                     GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                                     GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                                      GGS_labelMap & ioArgument_ioLabelMap,
                                                                                                      Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
-  GGS_location var_instructionLocation_32211 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1120)) ;
-  GGS_pic_31__38_ConditionExpression var_structured_5F_if_5F_condition_32279 ;
-  nt_condition_5F_expression_ (var_structured_5F_if_5F_condition_32279, inCompiler) ;
-  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_thenInstructionList_32335 ;
-  nt_instruction_5F_list_ (var_thenInstructionList_32335, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_elseInstructionList_32463 ;
+  GGS_Location var_instructionLocation_32595 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1120)) ;
+  GGS_pic_31__38_ConditionExpression var_structured_5F_if_5F_condition_32663 ;
+  nt_condition_5F_expression_ (var_structured_5F_if_5F_condition_32663, inCompiler) ;
+  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_thenInstructionList_32719 ;
+  nt_instruction_5F_list_ (var_thenInstructionList_32719, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+  GGS__5B_pic_31__38_PiccoloInstruction_5D_ var_elseInstructionList_32847 ;
   switch (select_pic_31__38__5F_syntax_55 (inCompiler)) {
   case 1: {
-    var_elseInstructionList_32463 = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (HERE) ;
+    var_elseInstructionList_32847 = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (HERE) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_elsif COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1131)) ;
-    GGS_lstring var_elsifIfLabel_32582 ;
+    GGS_LocatedString var_elsifIfLabel_32972 ;
     switch (select_pic_31__38__5F_syntax_56 (inCompiler)) {
     case 1: {
-      var_elsifIfLabel_32582 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1134)), inCompiler COMMA_HERE) ;
+      var_elsifIfLabel_32972 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1134)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_elsifIfLabel_32582 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_elsifIfLabel_32972 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1136)) ;
     } break ;
     default:
@@ -3036,33 +3036,33 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_if_
     }
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elsifIfLabel_32582.readProperty_string ())).boolEnum () ;
+      test_0 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elsifIfLabel_32972.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        GGS_string temp_1 ;
-        const GalgasBool test_2 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_1 ;
+        const GalgasBool test_2 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           temp_1 = constinArgument_ifLabel.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_2) {
-          temp_1 = GGS_string ("empty") ;
+          temp_1 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray3 ;
-        inCompiler->emitSemanticError (var_elsifIfLabel_32582.readProperty_location (), GGS_string ("'elsif' label does not match 'if' label, it should be ").add_operation (temp_1, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1139)), fixItArray3  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1139)) ;
+        inCompiler->emitSemanticError (var_elsifIfLabel_32972.readProperty_location (), GGS_String ("'elsif' label does not match 'if' label, it should be ").add_operation (temp_1, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1139)), fixItArray3  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1139)) ;
       }
     }
-    GGS_pic_31__38_PiccoloInstruction var_elsifPartInstruction_32960 ;
-    nt_structured_5F_if_5F_instruction_ (constinArgument_ifLabel, var_elsifPartInstruction_32960, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-    var_elseInstructionList_32463 = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (HERE) ;
-    var_elseInstructionList_32463.plusPlusAssignOperation (var_elsifPartInstruction_32960  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1149)) ;
+    GGS_pic_31__38_PiccoloInstruction var_elsifPartInstruction_33350 ;
+    nt_structured_5F_if_5F_instruction_ (constinArgument_ifLabel, var_elsifPartInstruction_33350, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    var_elseInstructionList_32847 = GGS__5B_pic_31__38_PiccoloInstruction_5D_::init (HERE) ;
+    var_elseInstructionList_32847.plusPlusAssignOperation (var_elsifPartInstruction_33350  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1149)) ;
   } break ;
   case 3: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_else COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1151)) ;
-    GGS_lstring var_elsifLabel_33200 ;
+    GGS_LocatedString var_elsifLabel_33596 ;
     switch (select_pic_31__38__5F_syntax_57 (inCompiler)) {
     case 1: {
-      var_elsifLabel_33200 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1154)), inCompiler COMMA_HERE) ;
+      var_elsifLabel_33596 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1154)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_elsifLabel_33200 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_elsifLabel_33596 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1156)) ;
     } break ;
     default:
@@ -3070,26 +3070,26 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_structured_5F_if_
     }
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elsifLabel_33200.readProperty_string ())).boolEnum () ;
+      test_4 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elsifLabel_33596.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
-        GGS_string temp_5 ;
-        const GalgasBool test_6 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_5 ;
+        const GalgasBool test_6 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
           temp_5 = constinArgument_ifLabel.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_6) {
-          temp_5 = GGS_string ("empty") ;
+          temp_5 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray7 ;
-        inCompiler->emitSemanticError (var_elsifLabel_33200.readProperty_location (), GGS_string ("'else' label does not match 'if' label, it should be ").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1159)), fixItArray7  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1159)) ;
+        inCompiler->emitSemanticError (var_elsifLabel_33596.readProperty_location (), GGS_String ("'else' label does not match 'if' label, it should be ").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1159)), fixItArray7  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1159)) ;
       }
     }
-    nt_instruction_5F_list_ (var_elseInstructionList_32463, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    nt_instruction_5F_list_ (var_elseInstructionList_32847, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
   } break ;
   default:
     break ;
   }
-  GGS_location var_endOfElsePartLocation_33662 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1168)) ;
-  outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_structured_5F_if::init_21__21__21__21__21_ (var_instructionLocation_32211, var_structured_5F_if_5F_condition_32279, var_thenInstructionList_32335, var_elseInstructionList_32463, var_endOfElsePartLocation_33662, inCompiler COMMA_HERE) ;
+  GGS_Location var_endOfElsePartLocation_34058 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1168)) ;
+  outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_structured_5F_if::init_21__21__21__21__21_ (var_instructionLocation_32595, var_structured_5F_if_5F_condition_32663, var_thenInstructionList_32719, var_elseInstructionList_32847, var_endOfElsePartLocation_34058, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -3138,333 +3138,333 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_simple_5F_instruc
   outArgument_outInstruction.drop () ; // Release 'out' argument
   switch (select_pic_31__38__5F_syntax_58 (inCompiler)) {
   case 1: {
-    GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST var_baseCode_34076 ;
+    GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST var_baseCode_34472 ;
     switch (select_pic_31__38__5F_syntax_59 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_addwf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1183)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_addwf (SOURCE_FILE ("pic18_syntax.galgas4", 1184)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_addwf (SOURCE_FILE ("pic18_syntax.galgas4", 1184)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_addwfc COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1186)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_addwfc (SOURCE_FILE ("pic18_syntax.galgas4", 1187)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_addwfc (SOURCE_FILE ("pic18_syntax.galgas4", 1187)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_andwf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1189)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_andwf (SOURCE_FILE ("pic18_syntax.galgas4", 1190)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_andwf (SOURCE_FILE ("pic18_syntax.galgas4", 1190)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_comf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1192)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_comf (SOURCE_FILE ("pic18_syntax.galgas4", 1193)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_comf (SOURCE_FILE ("pic18_syntax.galgas4", 1193)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_decf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1195)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_decf (SOURCE_FILE ("pic18_syntax.galgas4", 1196)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_decf (SOURCE_FILE ("pic18_syntax.galgas4", 1196)) ;
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_incf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1198)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_incf (SOURCE_FILE ("pic18_syntax.galgas4", 1199)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_incf (SOURCE_FILE ("pic18_syntax.galgas4", 1199)) ;
     } break ;
     case 7: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_iorwf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1201)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_iorwf (SOURCE_FILE ("pic18_syntax.galgas4", 1202)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_iorwf (SOURCE_FILE ("pic18_syntax.galgas4", 1202)) ;
     } break ;
     case 8: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1204)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_movf (SOURCE_FILE ("pic18_syntax.galgas4", 1205)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_movf (SOURCE_FILE ("pic18_syntax.galgas4", 1205)) ;
     } break ;
     case 9: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rlcf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1207)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rlcf (SOURCE_FILE ("pic18_syntax.galgas4", 1208)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rlcf (SOURCE_FILE ("pic18_syntax.galgas4", 1208)) ;
     } break ;
     case 10: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rlncf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1210)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rlncf (SOURCE_FILE ("pic18_syntax.galgas4", 1211)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rlncf (SOURCE_FILE ("pic18_syntax.galgas4", 1211)) ;
     } break ;
     case 11: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rrcf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1213)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rrcf (SOURCE_FILE ("pic18_syntax.galgas4", 1214)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rrcf (SOURCE_FILE ("pic18_syntax.galgas4", 1214)) ;
     } break ;
     case 12: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rrncf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1216)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rrncf (SOURCE_FILE ("pic18_syntax.galgas4", 1217)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_rrncf (SOURCE_FILE ("pic18_syntax.galgas4", 1217)) ;
     } break ;
     case 13: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_subfwb COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1219)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_subfwb (SOURCE_FILE ("pic18_syntax.galgas4", 1220)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_subfwb (SOURCE_FILE ("pic18_syntax.galgas4", 1220)) ;
     } break ;
     case 14: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_subwf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1222)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_subwf (SOURCE_FILE ("pic18_syntax.galgas4", 1223)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_subwf (SOURCE_FILE ("pic18_syntax.galgas4", 1223)) ;
     } break ;
     case 15: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_subwfb COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1225)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_subwfb (SOURCE_FILE ("pic18_syntax.galgas4", 1226)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_subwfb (SOURCE_FILE ("pic18_syntax.galgas4", 1226)) ;
     } break ;
     case 16: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_swapf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1228)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_swapf (SOURCE_FILE ("pic18_syntax.galgas4", 1229)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_swapf (SOURCE_FILE ("pic18_syntax.galgas4", 1229)) ;
     } break ;
     case 17: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_xorwf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1231)) ;
-      var_baseCode_34076 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_xorwf (SOURCE_FILE ("pic18_syntax.galgas4", 1232)) ;
+      var_baseCode_34472 = GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_xorwf (SOURCE_FILE ("pic18_syntax.galgas4", 1232)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_34874 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1234)) ;
-    GGS_registerExpression var_registerName_34931 ;
-    nt_register_5F_parsing_ (var_registerName_34931, inCompiler) ;
-    GGS_bool var_w_5F_isdestination_34976 ;
-    nt_optional_5F_w_5F_as_5F_dest_ (var_w_5F_isdestination_34976, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FDA::init_21__21__21__21_ (var_instructionLocation_34874, var_baseCode_34076, var_registerName_34931, var_w_5F_isdestination_34976, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_35270 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1234)) ;
+    GGS_registerExpression var_registerName_35327 ;
+    nt_register_5F_parsing_ (var_registerName_35327, inCompiler) ;
+    GGS_Bool var_w_5F_isdestination_35372 ;
+    nt_optional_5F_w_5F_as_5F_dest_ (var_w_5F_isdestination_35372, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FDA::init_21__21__21__21_ (var_instructionLocation_35270, var_baseCode_34472, var_registerName_35327, var_w_5F_isdestination_35372, inCompiler COMMA_HERE) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_bool test_1 = GGS_bool (ComparisonKind::equal, var_baseCode_34076.objectCompare (GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_movf (SOURCE_FILE ("pic18_syntax.galgas4", 1244)))) ;
+      GGS_Bool test_1 = GGS_Bool (ComparisonKind::equal, var_baseCode_34472.objectCompare (GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_movf (SOURCE_FILE ("pic18_syntax.galgas4", 1244)))) ;
       if (GalgasBool::boolTrue == test_1.boolEnum ()) {
-        test_1 = var_w_5F_isdestination_34976.operator_not (SOURCE_FILE ("pic18_syntax.galgas4", 1244)) ;
+        test_1 = var_w_5F_isdestination_35372.operator_not (SOURCE_FILE ("pic18_syntax.galgas4", 1244)) ;
       }
       test_0 = test_1.boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
         GenericArray <FixItDescription> fixItArray2 ;
-        inCompiler->emitSemanticWarning (var_instructionLocation_34874, GGS_string ("This instruction does not move data, it only sets flags. Use 'movf *, reg' instead of 'movf reg' to suppress this warning"), fixItArray2  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1245)) ;
+        inCompiler->emitSemanticWarning (var_instructionLocation_35270, GGS_String ("This instruction does not move data, it only sets flags. Use 'movf *, reg' instead of 'movf reg' to suppress this warning"), fixItArray2  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1245)) ;
       }
     }
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1249)) ;
-    GGS_location var_instructionLocation_35471 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1250)) ;
+    GGS_Location var_instructionLocation_35867 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1250)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1251)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1252)) ;
-    GGS_registerExpression var_registerName_35544 ;
-    nt_register_5F_parsing_ (var_registerName_35544, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FDA::init_21__21__21__21_ (var_instructionLocation_35471, GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_movf (SOURCE_FILE ("pic18_syntax.galgas4", 1256)), var_registerName_35544, GGS_bool (false), inCompiler COMMA_HERE) ;
+    GGS_registerExpression var_registerName_35940 ;
+    nt_register_5F_parsing_ (var_registerName_35940, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FDA::init_21__21__21__21_ (var_instructionLocation_35867, GGS_pic_31__38_Instruction_5F_FDA_5F_base_5F_code_5F_AST::class_func_movf (SOURCE_FILE ("pic18_syntax.galgas4", 1256)), var_registerName_35940, GGS_Bool (false), inCompiler COMMA_HERE) ;
   } break ;
   case 3: {
-    GGS_FA_5F_instruction_5F_base_5F_code var_fainstruction_35744 ;
+    GGS_FA_5F_instruction_5F_base_5F_code var_fainstruction_36140 ;
     switch (select_pic_31__38__5F_syntax_60 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1263)) ;
-      var_fainstruction_35744 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("pic18_syntax.galgas4", 1264)) ;
+      var_fainstruction_36140 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("pic18_syntax.galgas4", 1264)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movwf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1266)) ;
-      var_fainstruction_35744 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("pic18_syntax.galgas4", 1267)) ;
+      var_fainstruction_36140 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("pic18_syntax.galgas4", 1267)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_mulwf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1269)) ;
-      var_fainstruction_35744 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_mulwf (SOURCE_FILE ("pic18_syntax.galgas4", 1270)) ;
+      var_fainstruction_36140 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_mulwf (SOURCE_FILE ("pic18_syntax.galgas4", 1270)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_negf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1272)) ;
-      var_fainstruction_35744 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_negf (SOURCE_FILE ("pic18_syntax.galgas4", 1273)) ;
+      var_fainstruction_36140 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_negf (SOURCE_FILE ("pic18_syntax.galgas4", 1273)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_setf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1275)) ;
-      var_fainstruction_35744 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_setf (SOURCE_FILE ("pic18_syntax.galgas4", 1276)) ;
+      var_fainstruction_36140 = GGS_FA_5F_instruction_5F_base_5F_code::class_func_setf (SOURCE_FILE ("pic18_syntax.galgas4", 1276)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_36162 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1278)) ;
-    GGS_registerExpression var_registerName_36228 ;
-    nt_register_5F_parsing_ (var_registerName_36228, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FA::init_21__21__21_ (var_instructionLocation_36162, var_fainstruction_35744, var_registerName_36228, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_36558 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1278)) ;
+    GGS_registerExpression var_registerName_36624 ;
+    nt_register_5F_parsing_ (var_registerName_36624, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FA::init_21__21__21_ (var_instructionLocation_36558, var_fainstruction_36140, var_registerName_36624, inCompiler COMMA_HERE) ;
   } break ;
   case 4: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movff COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1285)) ;
-    GGS_location var_instructionLocation_36389 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1286)) ;
-    GGS_registerExpression var_sourceRegisterName_36455 ;
-    nt_register_5F_parsing_ (var_sourceRegisterName_36455, inCompiler) ;
+    GGS_Location var_instructionLocation_36785 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1286)) ;
+    GGS_registerExpression var_sourceRegisterName_36851 ;
+    nt_register_5F_parsing_ (var_sourceRegisterName_36851, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1288)) ;
-    GGS_registerExpression var_destinationRegisterName_36512 ;
-    nt_register_5F_parsing_ (var_destinationRegisterName_36512, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_MOVFF::init_21__21__21_ (var_instructionLocation_36389, var_sourceRegisterName_36455, var_destinationRegisterName_36512, inCompiler COMMA_HERE) ;
+    GGS_registerExpression var_destinationRegisterName_36908 ;
+    nt_register_5F_parsing_ (var_destinationRegisterName_36908, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_MOVFF::init_21__21__21_ (var_instructionLocation_36785, var_sourceRegisterName_36851, var_destinationRegisterName_36908, inCompiler COMMA_HERE) ;
   } break ;
   case 5: {
-    GGS_bit_5F_oriented_5F_op var_bitOrientedOp_36698 ;
+    GGS_bit_5F_oriented_5F_op var_bitOrientedOp_37094 ;
     switch (select_pic_31__38__5F_syntax_61 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bcf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1297)) ;
-      var_bitOrientedOp_36698 = GGS_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("pic18_syntax.galgas4", 1297)) ;
+      var_bitOrientedOp_37094 = GGS_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("pic18_syntax.galgas4", 1297)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bsf COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1299)) ;
-      var_bitOrientedOp_36698 = GGS_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("pic18_syntax.galgas4", 1299)) ;
+      var_bitOrientedOp_37094 = GGS_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("pic18_syntax.galgas4", 1299)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_btg COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1301)) ;
-      var_bitOrientedOp_36698 = GGS_bit_5F_oriented_5F_op::class_func_btg (SOURCE_FILE ("pic18_syntax.galgas4", 1301)) ;
+      var_bitOrientedOp_37094 = GGS_bit_5F_oriented_5F_op::class_func_btg (SOURCE_FILE ("pic18_syntax.galgas4", 1301)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_36919 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1303)) ;
-    GGS_registerExpression var_registerName_37005 ;
-    nt_register_5F_parsing_ (var_registerName_37005, inCompiler) ;
+    GGS_Location var_instructionLocation_37315 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1303)) ;
+    GGS_registerExpression var_registerName_37401 ;
+    nt_register_5F_parsing_ (var_registerName_37401, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1305)) ;
-    GGS_bitNumberExpression var_bitNumber_37079 ;
-    nt_bit_5F_number_5F_parsing_ (var_bitNumber_37079, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FBA::init_21__21__21__21_ (var_instructionLocation_36919, var_bitOrientedOp_36698, var_registerName_37005, var_bitNumber_37079, inCompiler COMMA_HERE) ;
+    GGS_bitNumberExpression var_bitNumber_37475 ;
+    nt_bit_5F_number_5F_parsing_ (var_bitNumber_37475, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_FBA::init_21__21__21__21_ (var_instructionLocation_37315, var_bitOrientedOp_37094, var_registerName_37401, var_bitNumber_37475, inCompiler COMMA_HERE) ;
   } break ;
   case 6: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_jsr COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1314)) ;
-    GGS_location var_instructionLocation_37258 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1315)) ;
-    GGS_lstring var_targetLabelName_37327 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_37654 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1315)) ;
+    GGS_LocatedString var_targetLabelName_37729 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1316)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JSR::init_21__21__21_ (var_instructionLocation_37258, var_targetLabelName_37327, GGS_jumpInstructionKind::class_func_ipicRelative (SOURCE_FILE ("pic18_syntax.galgas4", 1320)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JSR::init_21__21__21_ (var_instructionLocation_37654, var_targetLabelName_37729, GGS_jumpInstructionKind::class_func_ipicRelative (SOURCE_FILE ("pic18_syntax.galgas4", 1320)), inCompiler COMMA_HERE) ;
   } break ;
   case 7: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_call COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1322)) ;
-    GGS_location var_instructionLocation_37538 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1323)) ;
-    GGS_lstring var_targetLabelName_37607 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_37940 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1323)) ;
+    GGS_LocatedString var_targetLabelName_38015 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1324)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JSR::init_21__21__21_ (var_instructionLocation_37538, var_targetLabelName_37607, GGS_jumpInstructionKind::class_func_absolute (SOURCE_FILE ("pic18_syntax.galgas4", 1328)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JSR::init_21__21__21_ (var_instructionLocation_37940, var_targetLabelName_38015, GGS_jumpInstructionKind::class_func_absolute (SOURCE_FILE ("pic18_syntax.galgas4", 1328)), inCompiler COMMA_HERE) ;
   } break ;
   case 8: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rcall COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1330)) ;
-    GGS_location var_instructionLocation_37815 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1331)) ;
-    GGS_lstring var_targetLabelName_37884 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_38223 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1331)) ;
+    GGS_LocatedString var_targetLabelName_38298 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1332)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JSR::init_21__21__21_ (var_instructionLocation_37815, var_targetLabelName_37884, GGS_jumpInstructionKind::class_func_relative (SOURCE_FILE ("pic18_syntax.galgas4", 1336)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_JSR::init_21__21__21_ (var_instructionLocation_38223, var_targetLabelName_38298, GGS_jumpInstructionKind::class_func_relative (SOURCE_FILE ("pic18_syntax.galgas4", 1336)), inCompiler COMMA_HERE) ;
   } break ;
   case 9: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrwdt COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1338)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1339)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_clrwdt (SOURCE_FILE ("pic18_syntax.galgas4", 1339)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1339)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_clrwdt (SOURCE_FILE ("pic18_syntax.galgas4", 1339)), inCompiler COMMA_HERE) ;
   } break ;
   case 10: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_daw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1341)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1342)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_daw (SOURCE_FILE ("pic18_syntax.galgas4", 1342)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1342)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_daw (SOURCE_FILE ("pic18_syntax.galgas4", 1342)), inCompiler COMMA_HERE) ;
   } break ;
   case 11: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_nop COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1344)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1345)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_nop (SOURCE_FILE ("pic18_syntax.galgas4", 1345)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1345)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_nop (SOURCE_FILE ("pic18_syntax.galgas4", 1345)), inCompiler COMMA_HERE) ;
   } break ;
   case 12: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_pop COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1347)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1348)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_pop (SOURCE_FILE ("pic18_syntax.galgas4", 1348)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1348)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_pop (SOURCE_FILE ("pic18_syntax.galgas4", 1348)), inCompiler COMMA_HERE) ;
   } break ;
   case 13: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_push COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1350)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1351)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_push (SOURCE_FILE ("pic18_syntax.galgas4", 1351)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1351)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_push (SOURCE_FILE ("pic18_syntax.galgas4", 1351)), inCompiler COMMA_HERE) ;
   } break ;
   case 14: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_reset COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1353)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1354)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_reset (SOURCE_FILE ("pic18_syntax.galgas4", 1354)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1354)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_reset (SOURCE_FILE ("pic18_syntax.galgas4", 1354)), inCompiler COMMA_HERE) ;
   } break ;
   case 15: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_sleep COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1356)) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1357)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_sleep (SOURCE_FILE ("pic18_syntax.galgas4", 1357)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_withNoOperand::init_21__21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1357)), GGS_pic_31__38_InstructionWithNoOperandKind::class_func_sleep (SOURCE_FILE ("pic18_syntax.galgas4", 1357)), inCompiler COMMA_HERE) ;
   } break ;
   case 16: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_fnop COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1359)) ;
-    GGS_location var_instructionLocation_38996 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1360)) ;
-    GGS_immediatExpression var_expression_39086 ;
-    nt_immediate_5F_expression_ (var_expression_39086, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_fnop::init_21__21_ (var_instructionLocation_38996, var_expression_39086, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_39410 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1360)) ;
+    GGS_immediatExpression var_expression_39500 ;
+    nt_immediate_5F_expression_ (var_expression_39500, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_fnop::init_21__21_ (var_instructionLocation_39410, var_expression_39500, inCompiler COMMA_HERE) ;
   } break ;
   case 17: {
-    GGS_literal_5F_instruction_5F_opcode var_literalInstruction_39230 ;
+    GGS_literal_5F_instruction_5F_opcode var_literalInstruction_39644 ;
     switch (select_pic_31__38__5F_syntax_62 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_addlw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1368)) ;
-      var_literalInstruction_39230 = GGS_literal_5F_instruction_5F_opcode::class_func_addlw (SOURCE_FILE ("pic18_syntax.galgas4", 1368)) ;
+      var_literalInstruction_39644 = GGS_literal_5F_instruction_5F_opcode::class_func_addlw (SOURCE_FILE ("pic18_syntax.galgas4", 1368)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_andlw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1370)) ;
-      var_literalInstruction_39230 = GGS_literal_5F_instruction_5F_opcode::class_func_andlw (SOURCE_FILE ("pic18_syntax.galgas4", 1370)) ;
+      var_literalInstruction_39644 = GGS_literal_5F_instruction_5F_opcode::class_func_andlw (SOURCE_FILE ("pic18_syntax.galgas4", 1370)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_iorlw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1372)) ;
-      var_literalInstruction_39230 = GGS_literal_5F_instruction_5F_opcode::class_func_iorlw (SOURCE_FILE ("pic18_syntax.galgas4", 1372)) ;
+      var_literalInstruction_39644 = GGS_literal_5F_instruction_5F_opcode::class_func_iorlw (SOURCE_FILE ("pic18_syntax.galgas4", 1372)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movlw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1374)) ;
-      var_literalInstruction_39230 = GGS_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("pic18_syntax.galgas4", 1374)) ;
+      var_literalInstruction_39644 = GGS_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("pic18_syntax.galgas4", 1374)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_mullw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1376)) ;
-      var_literalInstruction_39230 = GGS_literal_5F_instruction_5F_opcode::class_func_mullw (SOURCE_FILE ("pic18_syntax.galgas4", 1376)) ;
+      var_literalInstruction_39644 = GGS_literal_5F_instruction_5F_opcode::class_func_mullw (SOURCE_FILE ("pic18_syntax.galgas4", 1376)) ;
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_sublw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1378)) ;
-      var_literalInstruction_39230 = GGS_literal_5F_instruction_5F_opcode::class_func_sublw (SOURCE_FILE ("pic18_syntax.galgas4", 1378)) ;
+      var_literalInstruction_39644 = GGS_literal_5F_instruction_5F_opcode::class_func_sublw (SOURCE_FILE ("pic18_syntax.galgas4", 1378)) ;
     } break ;
     case 7: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_xorlw COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1380)) ;
-      var_literalInstruction_39230 = GGS_literal_5F_instruction_5F_opcode::class_func_xorlw (SOURCE_FILE ("pic18_syntax.galgas4", 1380)) ;
+      var_literalInstruction_39644 = GGS_literal_5F_instruction_5F_opcode::class_func_xorlw (SOURCE_FILE ("pic18_syntax.galgas4", 1380)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_39832 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1382)) ;
-    GGS_immediatExpression var_expression_39922 ;
-    nt_immediate_5F_expression_ (var_expression_39922, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_literalOperation::init_21__21__21_ (var_instructionLocation_39832, var_literalInstruction_39230, var_expression_39922, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_40246 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1382)) ;
+    GGS_immediatExpression var_expression_40336 ;
+    nt_immediate_5F_expression_ (var_expression_40336, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_literalOperation::init_21__21__21_ (var_instructionLocation_40246, var_literalInstruction_39644, var_expression_40336, inCompiler COMMA_HERE) ;
   } break ;
   case 18: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_lfsr COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1389)) ;
-    GGS_location var_instructionLocation_40097 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1390)) ;
-    GGS_lu_33__32_ var_fsrindex_40160 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_Location var_instructionLocation_40511 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1390)) ;
+    GGS_LocatedU_33__32_ var_fsrindex_40580 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1391)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1392)) ;
-    GGS_immediatExpression var_expression_40211 ;
-    nt_immediate_5F_expression_ (var_expression_40211, inCompiler) ;
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LFSR::init_21__21__21_ (var_instructionLocation_40097, var_fsrindex_40160, var_expression_40211, inCompiler COMMA_HERE) ;
+    GGS_immediatExpression var_expression_40631 ;
+    nt_immediate_5F_expression_ (var_expression_40631, inCompiler) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_LFSR::init_21__21__21_ (var_instructionLocation_40511, var_fsrindex_40580, var_expression_40631, inCompiler COMMA_HERE) ;
   } break ;
   case 19: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_tblrd COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1396)) ;
-    GGS_location var_instructionLocation_40347 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1397)) ;
-    GGS_tableAccessOption var_accessOption_40411 ;
+    GGS_Location var_instructionLocation_40767 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1397)) ;
+    GGS_tableAccessOption var_accessOption_40831 ;
     switch (select_pic_31__38__5F_syntax_63 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1400)) ;
-      var_accessOption_40411 = GGS_tableAccessOption::class_func_simpleAccess (SOURCE_FILE ("pic18_syntax.galgas4", 1401)) ;
+      var_accessOption_40831 = GGS_tableAccessOption::class_func_simpleAccess (SOURCE_FILE ("pic18_syntax.galgas4", 1401)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A__2B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1403)) ;
-      var_accessOption_40411 = GGS_tableAccessOption::class_func_postIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1404)) ;
+      var_accessOption_40831 = GGS_tableAccessOption::class_func_postIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1404)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A__2D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1406)) ;
-      var_accessOption_40411 = GGS_tableAccessOption::class_func_postDecrement (SOURCE_FILE ("pic18_syntax.galgas4", 1407)) ;
+      var_accessOption_40831 = GGS_tableAccessOption::class_func_postDecrement (SOURCE_FILE ("pic18_syntax.galgas4", 1407)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2B__2A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1409)) ;
-      var_accessOption_40411 = GGS_tableAccessOption::class_func_preIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1410)) ;
+      var_accessOption_40831 = GGS_tableAccessOption::class_func_preIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1410)) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_TBLRD::init_21__21_ (var_instructionLocation_40347, var_accessOption_40411, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_TBLRD::init_21__21_ (var_instructionLocation_40767, var_accessOption_40831, inCompiler COMMA_HERE) ;
   } break ;
   case 20: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_tblwt COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1414)) ;
-    GGS_location var_instructionLocation_40842 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1415)) ;
-    GGS_tableAccessOption var_accessOption_40906 ;
+    GGS_Location var_instructionLocation_41262 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1415)) ;
+    GGS_tableAccessOption var_accessOption_41326 ;
     switch (select_pic_31__38__5F_syntax_64 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1418)) ;
-      var_accessOption_40906 = GGS_tableAccessOption::class_func_simpleAccess (SOURCE_FILE ("pic18_syntax.galgas4", 1419)) ;
+      var_accessOption_41326 = GGS_tableAccessOption::class_func_simpleAccess (SOURCE_FILE ("pic18_syntax.galgas4", 1419)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A__2B_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1421)) ;
-      var_accessOption_40906 = GGS_tableAccessOption::class_func_postIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1422)) ;
+      var_accessOption_41326 = GGS_tableAccessOption::class_func_postIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1422)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A__2D_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1424)) ;
-      var_accessOption_40906 = GGS_tableAccessOption::class_func_postDecrement (SOURCE_FILE ("pic18_syntax.galgas4", 1425)) ;
+      var_accessOption_41326 = GGS_tableAccessOption::class_func_postDecrement (SOURCE_FILE ("pic18_syntax.galgas4", 1425)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2B__2A_ COMMA_SOURCE_FILE ("pic18_syntax.galgas4", 1427)) ;
-      var_accessOption_40906 = GGS_tableAccessOption::class_func_preIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1428)) ;
+      var_accessOption_41326 = GGS_tableAccessOption::class_func_preIncrement (SOURCE_FILE ("pic18_syntax.galgas4", 1428)) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_TBLWT::init_21__21_ (var_instructionLocation_40842, var_accessOption_40906, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_pic_31__38_Instruction_5F_TBLWT::init_21__21_ (var_instructionLocation_41262, var_accessOption_41326, inCompiler COMMA_HERE) ;
   } break ;
   default:
     break ;
@@ -3707,73 +3707,73 @@ void cParser_pic_31__38__5F_syntax::rule_pic_31__38__5F_syntax_simple_5F_instruc
 
 void cParser_pic_31__38__5F_start_5F_symbol::rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_pic_31__38_ COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 23)) ;
-  GGS_lstring var_programName_762 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_programName_786 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 24)) ;
-  GGS_lstring var_deviceNameOrBootloaderReference_790 ;
-  GGS_programKind var_programKind_841 ;
+  GGS_LocatedString var_deviceNameOrBootloaderReference_820 ;
+  GGS_programKind var_programKind_871 ;
   switch (select_pic_31__38__5F_start_5F_symbol_0 (inCompiler)) {
   case 1: {
-    var_programKind_841 = GGS_programKind::class_func_regularProgram (SOURCE_FILE ("pic18_start_symbol.galgas4", 28)) ;
+    var_programKind_871 = GGS_programKind::class_func_regularProgram (SOURCE_FILE ("pic18_start_symbol.galgas4", 28)) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_implements COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 30)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bootloader COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 31)) ;
-    var_programKind_841 = GGS_programKind::class_func_bootloaderProgram (SOURCE_FILE ("pic18_start_symbol.galgas4", 32)) ;
+    var_programKind_871 = GGS_programKind::class_func_bootloaderProgram (SOURCE_FILE ("pic18_start_symbol.galgas4", 32)) ;
   } break ;
   case 3: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_uses COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 34)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bootloader COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 35)) ;
-    var_programKind_841 = GGS_programKind::class_func_userProgram (SOURCE_FILE ("pic18_start_symbol.galgas4", 36)) ;
+    var_programKind_871 = GGS_programKind::class_func_userProgram (SOURCE_FILE ("pic18_start_symbol.galgas4", 36)) ;
   } break ;
   default:
     break ;
   }
-  var_deviceNameOrBootloaderReference_790 = inCompiler->synthetizedAttribute_tokenString () ;
+  var_deviceNameOrBootloaderReference_820 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_literal_5F_string COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 38)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 39)) ;
-  GGS__5B_pic_31__38_InterruptDefinition_5D_ var_interruptDefinitionList_1148 = GGS__5B_pic_31__38_InterruptDefinition_5D_::init (HERE) ;
-  GGS__5B_pic_31__38_RoutineDefinition_5D_ var_routineDefinitionList_1211 = GGS__5B_pic_31__38_RoutineDefinition_5D_::init (HERE) ;
-  GGS__5B_pic_31__38_MacroDefinition_5D_ var_macroDefinitionList_1294 = GGS__5B_pic_31__38_MacroDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ var_unusedRoutineList_1326 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_ramDefinition_5D_ var_ramDefinitionList_1365 = GGS__5B_ramDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ var_unusedRegisterList_1410 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_configDefinition_5D_ var_configDefinitionList_1450 = GGS__5B_configDefinition_5D_::init (HERE) ;
-  GGS__5B_constantDefinition_5D_ var_constantDefinitionList_1501 = GGS__5B_constantDefinition_5D_::init (HERE) ;
-  GGS__5B_dataElement_5D_ var_dataList_1556 = GGS__5B_dataElement_5D_::init (HERE) ;
-  GGS__5B_checkpic_5D_ var_checkpicList_1591 = GGS__5B_checkpic_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ var_inlinedRoutineList_1627 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS_bool var_needsComputedGoto_32__1673 = GGS_bool (false) ;
-  GGS_bool var_needsComputedGoto_34__1712 = GGS_bool (false) ;
-  nt_body_ (var_interruptDefinitionList_1148, var_routineDefinitionList_1211, var_macroDefinitionList_1294, var_unusedRoutineList_1326, var_inlinedRoutineList_1627, var_ramDefinitionList_1365, var_unusedRegisterList_1410, var_configDefinitionList_1450, var_constantDefinitionList_1501, var_checkpicList_1591, var_dataList_1556, var_needsComputedGoto_32__1673, var_needsComputedGoto_34__1712, inCompiler) ;
+  GGS__5B_pic_31__38_InterruptDefinition_5D_ var_interruptDefinitionList_1178 = GGS__5B_pic_31__38_InterruptDefinition_5D_::init (HERE) ;
+  GGS__5B_pic_31__38_RoutineDefinition_5D_ var_routineDefinitionList_1241 = GGS__5B_pic_31__38_RoutineDefinition_5D_::init (HERE) ;
+  GGS__5B_pic_31__38_MacroDefinition_5D_ var_macroDefinitionList_1324 = GGS__5B_pic_31__38_MacroDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ var_unusedRoutineList_1356 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_ramDefinition_5D_ var_ramDefinitionList_1401 = GGS__5B_ramDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ var_unusedRegisterList_1446 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_configDefinition_5D_ var_configDefinitionList_1492 = GGS__5B_configDefinition_5D_::init (HERE) ;
+  GGS__5B_constantDefinition_5D_ var_constantDefinitionList_1543 = GGS__5B_constantDefinition_5D_::init (HERE) ;
+  GGS__5B_dataElement_5D_ var_dataList_1598 = GGS__5B_dataElement_5D_::init (HERE) ;
+  GGS__5B_checkpic_5D_ var_checkpicList_1633 = GGS__5B_checkpic_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ var_inlinedRoutineList_1669 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS_Bool var_needsComputedGoto_32__1721 = GGS_Bool (false) ;
+  GGS_Bool var_needsComputedGoto_34__1760 = GGS_Bool (false) ;
+  nt_body_ (var_interruptDefinitionList_1178, var_routineDefinitionList_1241, var_macroDefinitionList_1324, var_unusedRoutineList_1356, var_inlinedRoutineList_1669, var_ramDefinitionList_1401, var_unusedRegisterList_1446, var_configDefinitionList_1492, var_constantDefinitionList_1543, var_checkpicList_1633, var_dataList_1598, var_needsComputedGoto_32__1721, var_needsComputedGoto_34__1760, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 67)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("pic18_start_symbol.galgas4", 69)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("pic18_start_symbol.galgas4", 69)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_pic_31__38_AST var_piccoloModel_2163 = GGS_pic_31__38_AST::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_programName_762, var_programKind_841, var_deviceNameOrBootloaderReference_790, var_configDefinitionList_1450, var_ramDefinitionList_1365, var_unusedRegisterList_1410, var_checkpicList_1591, var_dataList_1556, var_interruptDefinitionList_1148, var_constantDefinitionList_1501, var_routineDefinitionList_1211, var_macroDefinitionList_1294, var_unusedRoutineList_1326, var_inlinedRoutineList_1627, var_needsComputedGoto_32__1673, var_needsComputedGoto_34__1712, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 87)), inCompiler COMMA_HERE) ;
+      GGS_pic_31__38_AST var_piccoloModel_2211 = GGS_pic_31__38_AST::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (var_programName_786, var_programKind_871, var_deviceNameOrBootloaderReference_820, var_configDefinitionList_1492, var_ramDefinitionList_1401, var_unusedRegisterList_1446, var_checkpicList_1633, var_dataList_1598, var_interruptDefinitionList_1178, var_constantDefinitionList_1543, var_routineDefinitionList_1241, var_macroDefinitionList_1324, var_unusedRoutineList_1356, var_inlinedRoutineList_1669, var_needsComputedGoto_32__1721, var_needsComputedGoto_34__1760, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 87)), inCompiler COMMA_HERE) ;
       {
-      routine_pic_31__38__5F_analyze_3F__3F_ (var_piccoloModel_2163, GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 89)), inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 89)) ;
+      routine_pic_31__38__5F_analyze_3F__3F_ (var_piccoloModel_2211, GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 89)), inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 89)) ;
       }
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_string var_hexDestinationFile_2719 = GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 91)).getter_deletingPathExtension (SOURCE_FILE ("pic18_start_symbol.galgas4", 91)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 91)) ;
+    GGS_String var_hexDestinationFile_2767 = GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 91)).getter_deletingPathExtension (SOURCE_FILE ("pic18_start_symbol.galgas4", 91)).add_operation (GGS_String (".hex"), inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 91)) ;
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = var_hexDestinationFile_2719.getter_fileExists (SOURCE_FILE ("pic18_start_symbol.galgas4", 92)).boolEnum () ;
+      test_1 = var_hexDestinationFile_2767.getter_fileExists (SOURCE_FILE ("pic18_start_symbol.galgas4", 92)).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
         {
-        GGS_string::class_method_deleteFile (var_hexDestinationFile_2719, inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 93)) ;
+        GGS_String::class_method_deleteFile (var_hexDestinationFile_2767, inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 93)) ;
         }
       }
     }
-    GGS_string var_asmDestinationFile_2916 = GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 95)).getter_deletingPathExtension (SOURCE_FILE ("pic18_start_symbol.galgas4", 95)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 95)) ;
+    GGS_String var_asmDestinationFile_2964 = GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 95)).getter_deletingPathExtension (SOURCE_FILE ("pic18_start_symbol.galgas4", 95)).add_operation (GGS_String (".asm"), inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 95)) ;
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = var_asmDestinationFile_2916.getter_fileExists (SOURCE_FILE ("pic18_start_symbol.galgas4", 96)).boolEnum () ;
+      test_2 = var_asmDestinationFile_2964.getter_fileExists (SOURCE_FILE ("pic18_start_symbol.galgas4", 96)).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
         {
-        GGS_string::class_method_deleteFile (var_asmDestinationFile_2916, inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 97)) ;
+        GGS_String::class_method_deleteFile (var_asmDestinationFile_2964, inCompiler COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 97)) ;
         }
       }
     }
@@ -3783,14 +3783,14 @@ void cParser_pic_31__38__5F_start_5F_symbol::rule_pic_31__38__5F_start_5F_symbol
 //------------------------------------------------------------------------------------------------
 
 void cParser_pic_31__38__5F_start_5F_symbol::rule_pic_31__38__5F_start_5F_symbol_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument_outPiccoloDeviceModel,
-                                                                                                                                   GGS_string & outArgument_outDeviceName,
-                                                                                                                                   GGS_u_33__32_ & outArgument_outAccessBankSplitOffset,
+                                                                                                                                   GGS_String & outArgument_outDeviceName,
+                                                                                                                                   GGS_U_33__32_ & outArgument_outAccessBankSplitOffset,
                                                                                                                                    GGS_ramBankTable & outArgument_outRamBank,
                                                                                                                                    GGS_registerTable & outArgument_outRegisterTable,
                                                                                                                                    GGS_bootloaderReservedRAMmap & outArgument_outBootloaderReservedRAMmap,
                                                                                                                                    GGS__5B_routineDeclaration_5D_ & outArgument_outBootloaderRoutineDeclarationList,
                                                                                                                                    GGS__5B_routineDeclaration_5D_ & outArgument_outUserRoutineDeclarationList,
-                                                                                                                                   GGS_lu_33__32_ & outArgument_outBootloaderReservedROMsize,
+                                                                                                                                   GGS_LocatedU_33__32_ & outArgument_outBootloaderReservedROMsize,
                                                                                                                                    Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outPiccoloDeviceModel.drop () ; // Release 'out' argument
   outArgument_outDeviceName.drop () ; // Release 'out' argument
@@ -3802,10 +3802,10 @@ void cParser_pic_31__38__5F_start_5F_symbol::rule_pic_31__38__5F_start_5F_symbol
   outArgument_outUserRoutineDeclarationList.drop () ; // Release 'out' argument
   outArgument_outBootloaderReservedROMsize.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_pic_31__38_ COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 111)) ;
-  GGS_lstring var_programName_3571 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_programName_3631 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 112)) ;
   GenericArray <FixItDescription> fixItArray0 ;
-  inCompiler->emitSemanticError (var_programName_3571.readProperty_location (), GGS_string ("this file does not define a bootloader specification"), fixItArray0  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 113)) ;
+  inCompiler->emitSemanticError (var_programName_3631.readProperty_location (), GGS_String ("this file does not define a bootloader specification"), fixItArray0  COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 113)) ;
   outArgument_outPiccoloDeviceModel.drop () ; // Release error dropped variable
   outArgument_outAccessBankSplitOffset.drop () ; // Release error dropped variable
   outArgument_outRamBank.drop () ; // Release error dropped variable
@@ -3831,20 +3831,20 @@ void cParser_pic_31__38__5F_start_5F_symbol::rule_pic_31__38__5F_start_5F_symbol
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_literal_5F_string COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 127)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 128)) ;
-  GGS__5B_pic_31__38_InterruptDefinition_5D_ joker_4059 = GGS__5B_pic_31__38_InterruptDefinition_5D_::init (HERE) ;
-  GGS__5B_pic_31__38_RoutineDefinition_5D_ joker_4072 = GGS__5B_pic_31__38_RoutineDefinition_5D_::init (HERE) ;
-  GGS__5B_pic_31__38_MacroDefinition_5D_ joker_4085 = GGS__5B_pic_31__38_MacroDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ joker_4098 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ joker_4111 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_ramDefinition_5D_ joker_4124 = GGS__5B_ramDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ joker_4137 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_configDefinition_5D_ joker_4150 = GGS__5B_configDefinition_5D_::init (HERE) ;
-  GGS__5B_constantDefinition_5D_ joker_4163 = GGS__5B_constantDefinition_5D_::init (HERE) ;
-  GGS__5B_checkpic_5D_ joker_4176 = GGS__5B_checkpic_5D_::init (HERE) ;
-  GGS__5B_dataElement_5D_ joker_4189 = GGS__5B_dataElement_5D_::init (HERE) ;
-  GGS_bool joker_4202 = GGS_bool (false) ;
-  GGS_bool joker_4217 = GGS_bool (false) ;
-  nt_body_ (joker_4059, joker_4072, joker_4085, joker_4098, joker_4111, joker_4124, joker_4137, joker_4150, joker_4163, joker_4176, joker_4189, joker_4202, joker_4217, inCompiler) ;
+  GGS__5B_pic_31__38_InterruptDefinition_5D_ joker_4119 = GGS__5B_pic_31__38_InterruptDefinition_5D_::init (HERE) ;
+  GGS__5B_pic_31__38_RoutineDefinition_5D_ joker_4132 = GGS__5B_pic_31__38_RoutineDefinition_5D_::init (HERE) ;
+  GGS__5B_pic_31__38_MacroDefinition_5D_ joker_4145 = GGS__5B_pic_31__38_MacroDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ joker_4158 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ joker_4171 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_ramDefinition_5D_ joker_4184 = GGS__5B_ramDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ joker_4197 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_configDefinition_5D_ joker_4210 = GGS__5B_configDefinition_5D_::init (HERE) ;
+  GGS__5B_constantDefinition_5D_ joker_4223 = GGS__5B_constantDefinition_5D_::init (HERE) ;
+  GGS__5B_checkpic_5D_ joker_4236 = GGS__5B_checkpic_5D_::init (HERE) ;
+  GGS__5B_dataElement_5D_ joker_4249 = GGS__5B_dataElement_5D_::init (HERE) ;
+  GGS_Bool joker_4262 = GGS_Bool (false) ;
+  GGS_Bool joker_4277 = GGS_Bool (false) ;
+  nt_body_ (joker_4119, joker_4132, joker_4145, joker_4158, joker_4171, joker_4184, joker_4197, joker_4210, joker_4223, joker_4236, joker_4249, joker_4262, joker_4277, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("pic18_start_symbol.galgas4", 131)) ;
 }
 
@@ -3877,20 +3877,20 @@ void cParser_pic_31__38__5F_start_5F_symbol::rule_pic_31__38__5F_start_5F_symbol
 
 void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_midrange COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 32)) ;
-  GGS_lstring var_programName_784 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_programName_790 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 33)) ;
-  GGS_lstring var_deviceName_831 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_deviceName_843 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_literal_5F_string COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 34)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 35)) ;
-  GGS__5B_midrange_5F_interruptDefinition_5D_ var_interruptDefinitionList_855 = GGS__5B_midrange_5F_interruptDefinition_5D_::init (HERE) ;
-  GGS__5B_midrange_5F_routineDefinition_5D_ var_routineDefinitionList_922 = GGS__5B_midrange_5F_routineDefinition_5D_::init (HERE) ;
-  GGS__5B_ramDefinition_5D_ var_ramDefinitionList_985 = GGS__5B_ramDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ var_unusedRegisterList_1030 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ var_unusedRoutineList_1070 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_configDefinition_5D_ var_configDefinitionList_1109 = GGS__5B_configDefinition_5D_::init (HERE) ;
-  GGS__5B_constantDefinition_5D_ var_constantDefinitionList_1160 = GGS__5B_constantDefinition_5D_::init (HERE) ;
-  GGS_bool var_needsComputedGoto_32__1221 = GGS_bool (false) ;
-  GGS_bool var_needsComputedGoto_34__1260 = GGS_bool (false) ;
+  GGS__5B_midrange_5F_interruptDefinition_5D_ var_interruptDefinitionList_867 = GGS__5B_midrange_5F_interruptDefinition_5D_::init (HERE) ;
+  GGS__5B_midrange_5F_routineDefinition_5D_ var_routineDefinitionList_934 = GGS__5B_midrange_5F_routineDefinition_5D_::init (HERE) ;
+  GGS__5B_ramDefinition_5D_ var_ramDefinitionList_997 = GGS__5B_ramDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ var_unusedRegisterList_1042 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ var_unusedRoutineList_1088 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_configDefinition_5D_ var_configDefinitionList_1133 = GGS__5B_configDefinition_5D_::init (HERE) ;
+  GGS__5B_constantDefinition_5D_ var_constantDefinitionList_1184 = GGS__5B_constantDefinition_5D_::init (HERE) ;
+  GGS_Bool var_needsComputedGoto_32__1245 = GGS_Bool (false) ;
+  GGS_Bool var_needsComputedGoto_34__1284 = GGS_Bool (false) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     switch (select_midrange_5F_syntax_0 (inCompiler)) {
@@ -3899,9 +3899,9 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_ (Le
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_byte COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 48)) ;
       bool repeatFlag_1 = true ;
       while (repeatFlag_1) {
-        GGS_lstring var_unusedRegister_1373 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_unusedRegister_1403 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 50)) ;
-        var_unusedRegisterList_1030.plusPlusAssignOperation (var_unusedRegister_1373  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 51)) ;
+        var_unusedRegisterList_1042.plusPlusAssignOperation (var_unusedRegister_1403  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 51)) ;
         if (select_midrange_5F_syntax_1 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 53)) ;
         }else{
@@ -3914,9 +3914,9 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_ (Le
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_routine COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 57)) ;
       bool repeatFlag_2 = true ;
       while (repeatFlag_2) {
-        GGS_lstring var_unusedRoutine_1541 = inCompiler->synthetizedAttribute_tokenString () ;
+        GGS_LocatedString var_unusedRoutine_1577 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 59)) ;
-        var_unusedRoutineList_1070.plusPlusAssignOperation (var_unusedRoutine_1541  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 60)) ;
+        var_unusedRoutineList_1088.plusPlusAssignOperation (var_unusedRoutine_1577  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 60)) ;
         if (select_midrange_5F_syntax_2 (inCompiler) == 2) {
           inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 62)) ;
         }else{
@@ -3925,19 +3925,19 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_ (Le
       }
     } break ;
     case 4: {
-      nt_configuration_5F_definition_ (var_configDefinitionList_1109, inCompiler) ;
+      nt_configuration_5F_definition_ (var_configDefinitionList_1133, inCompiler) ;
     } break ;
     case 5: {
-      nt_ram_5F_definition_ (var_ramDefinitionList_985, inCompiler) ;
+      nt_ram_5F_definition_ (var_ramDefinitionList_997, inCompiler) ;
     } break ;
     case 6: {
-      nt_constant_5F_definition_ (var_constantDefinitionList_1160, inCompiler) ;
+      nt_constant_5F_definition_ (var_constantDefinitionList_1184, inCompiler) ;
     } break ;
     case 7: {
-      nt_midrange_5F_interrupt_5F_definition_ (var_interruptDefinitionList_855, var_needsComputedGoto_32__1221, var_needsComputedGoto_34__1260, inCompiler) ;
+      nt_midrange_5F_interrupt_5F_definition_ (var_interruptDefinitionList_867, var_needsComputedGoto_32__1245, var_needsComputedGoto_34__1284, inCompiler) ;
     } break ;
     case 8: {
-      nt_midrange_5F_routine_5F_definition_ (var_routineDefinitionList_922, var_needsComputedGoto_32__1221, var_needsComputedGoto_34__1260, inCompiler) ;
+      nt_midrange_5F_routine_5F_definition_ (var_routineDefinitionList_934, var_needsComputedGoto_32__1245, var_needsComputedGoto_34__1284, inCompiler) ;
     } break ;
     default:
       repeatFlag_0 = false ;
@@ -3947,32 +3947,32 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_ (Le
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 81)) ;
   GalgasBool test_3 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_3) {
-    test_3 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("midrange_syntax.galgas4", 83)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_3 = GGS_Bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("midrange_syntax.galgas4", 83)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_3) {
-      GGS_midrange_5F_model var_piccoloModel_2151 = GGS_midrange_5F_model::init_21__21__21__21__21__21__21__21__21__21__21__21_ (var_programName_784, var_deviceName_831, var_configDefinitionList_1109, var_ramDefinitionList_985, var_unusedRegisterList_1030, var_interruptDefinitionList_855, var_constantDefinitionList_1160, var_routineDefinitionList_922, var_unusedRoutineList_1070, var_needsComputedGoto_32__1221, var_needsComputedGoto_34__1260, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 96)), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_model var_piccoloModel_2187 = GGS_midrange_5F_model::init_21__21__21__21__21__21__21__21__21__21__21__21_ (var_programName_790, var_deviceName_843, var_configDefinitionList_1133, var_ramDefinitionList_997, var_unusedRegisterList_1042, var_interruptDefinitionList_867, var_constantDefinitionList_1184, var_routineDefinitionList_934, var_unusedRoutineList_1088, var_needsComputedGoto_32__1245, var_needsComputedGoto_34__1284, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 96)), inCompiler COMMA_HERE) ;
       {
-      routine_midrange_5F_analyze_3F__3F_ (var_piccoloModel_2151, GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 98)), inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 98)) ;
+      routine_midrange_5F_analyze_3F__3F_ (var_piccoloModel_2187, GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 98)), inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 98)) ;
       }
     }
   }
   if (GalgasBool::boolFalse == test_3) {
-    GGS_string var_hexDestinationFile_2590 = GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 100)).getter_deletingPathExtension (SOURCE_FILE ("midrange_syntax.galgas4", 100)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 100)) ;
+    GGS_String var_hexDestinationFile_2626 = GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 100)).getter_deletingPathExtension (SOURCE_FILE ("midrange_syntax.galgas4", 100)).add_operation (GGS_String (".hex"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 100)) ;
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = var_hexDestinationFile_2590.getter_fileExists (SOURCE_FILE ("midrange_syntax.galgas4", 101)).boolEnum () ;
+      test_4 = var_hexDestinationFile_2626.getter_fileExists (SOURCE_FILE ("midrange_syntax.galgas4", 101)).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
         {
-        GGS_string::class_method_deleteFile (var_hexDestinationFile_2590, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 102)) ;
+        GGS_String::class_method_deleteFile (var_hexDestinationFile_2626, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 102)) ;
         }
       }
     }
-    GGS_string var_asmDestinationFile_2787 = GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 104)).getter_deletingPathExtension (SOURCE_FILE ("midrange_syntax.galgas4", 104)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 104)) ;
+    GGS_String var_asmDestinationFile_2823 = GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 104)).getter_deletingPathExtension (SOURCE_FILE ("midrange_syntax.galgas4", 104)).add_operation (GGS_String (".asm"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 104)) ;
     GalgasBool test_5 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_5) {
-      test_5 = var_asmDestinationFile_2787.getter_fileExists (SOURCE_FILE ("midrange_syntax.galgas4", 105)).boolEnum () ;
+      test_5 = var_asmDestinationFile_2823.getter_fileExists (SOURCE_FILE ("midrange_syntax.galgas4", 105)).boolEnum () ;
       if (GalgasBool::boolTrue == test_5) {
         {
-        GGS_string::class_method_deleteFile (var_asmDestinationFile_2787, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 106)) ;
+        GGS_String::class_method_deleteFile (var_asmDestinationFile_2823, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 106)) ;
         }
       }
     }
@@ -3982,14 +3982,14 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_ (Le
 //------------------------------------------------------------------------------------------------
 
 void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument_outPiccoloDeviceModel,
-                                                                                                           GGS_string & outArgument_outDeviceName,
-                                                                                                           GGS_u_33__32_ & outArgument_outAccessBankSplitOffset,
+                                                                                                           GGS_String & outArgument_outDeviceName,
+                                                                                                           GGS_U_33__32_ & outArgument_outAccessBankSplitOffset,
                                                                                                            GGS_ramBankTable & outArgument_outRamBank,
                                                                                                            GGS_registerTable & outArgument_outRegisterTable,
                                                                                                            GGS_bootloaderReservedRAMmap & outArgument_outBootloaderReservedRAMmap,
                                                                                                            GGS__5B_routineDeclaration_5D_ & outArgument_outBootloaderRoutineDeclarationList,
                                                                                                            GGS__5B_routineDeclaration_5D_ & outArgument_outUserRoutineDeclarationList,
-                                                                                                           GGS_lu_33__32_ & outArgument_outBootloaderReservedROMsize,
+                                                                                                           GGS_LocatedU_33__32_ & outArgument_outBootloaderReservedROMsize,
                                                                                                            Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outPiccoloDeviceModel.drop () ; // Release 'out' argument
   outArgument_outDeviceName.drop () ; // Release 'out' argument
@@ -4001,10 +4001,10 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_impo
   outArgument_outUserRoutineDeclarationList.drop () ; // Release 'out' argument
   outArgument_outBootloaderReservedROMsize.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_midrange COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 120)) ;
-  GGS_lstring var_programName_3445 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_programName_3493 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 121)) ;
   GenericArray <FixItDescription> fixItArray0 ;
-  inCompiler->emitSemanticError (var_programName_3445.readProperty_location (), GGS_string ("this file does not define a bootloader specification"), fixItArray0  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 122)) ;
+  inCompiler->emitSemanticError (var_programName_3493.readProperty_location (), GGS_String ("this file does not define a bootloader specification"), fixItArray0  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 122)) ;
   outArgument_outPiccoloDeviceModel.drop () ; // Release error dropped variable
   outArgument_outAccessBankSplitOffset.drop () ; // Release error dropped variable
   outArgument_outRamBank.drop () ; // Release error dropped variable
@@ -4046,28 +4046,28 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_impo
       }
     } break ;
     case 4: {
-      GGS__5B_configDefinition_5D_ joker_4093 = GGS__5B_configDefinition_5D_::init (HERE) ;
-      nt_configuration_5F_definition_ (joker_4093, inCompiler) ;
+      GGS__5B_configDefinition_5D_ joker_4141 = GGS__5B_configDefinition_5D_::init (HERE) ;
+      nt_configuration_5F_definition_ (joker_4141, inCompiler) ;
     } break ;
     case 5: {
-      GGS__5B_ramDefinition_5D_ joker_4164 = GGS__5B_ramDefinition_5D_::init (HERE) ;
-      nt_ram_5F_definition_ (joker_4164, inCompiler) ;
+      GGS__5B_ramDefinition_5D_ joker_4212 = GGS__5B_ramDefinition_5D_::init (HERE) ;
+      nt_ram_5F_definition_ (joker_4212, inCompiler) ;
     } break ;
     case 6: {
-      GGS__5B_constantDefinition_5D_ joker_4245 = GGS__5B_constantDefinition_5D_::init (HERE) ;
-      nt_constant_5F_definition_ (joker_4245, inCompiler) ;
+      GGS__5B_constantDefinition_5D_ joker_4293 = GGS__5B_constantDefinition_5D_::init (HERE) ;
+      nt_constant_5F_definition_ (joker_4293, inCompiler) ;
     } break ;
     case 7: {
-      GGS__5B_midrange_5F_interruptDefinition_5D_ joker_4346 = GGS__5B_midrange_5F_interruptDefinition_5D_::init (HERE) ;
-      GGS_bool joker_4359 = GGS_bool (false) ;
-      GGS_bool joker_4374 = GGS_bool (false) ;
-      nt_midrange_5F_interrupt_5F_definition_ (joker_4346, joker_4359, joker_4374, inCompiler) ;
+      GGS__5B_midrange_5F_interruptDefinition_5D_ joker_4394 = GGS__5B_midrange_5F_interruptDefinition_5D_::init (HERE) ;
+      GGS_Bool joker_4407 = GGS_Bool (false) ;
+      GGS_Bool joker_4422 = GGS_Bool (false) ;
+      nt_midrange_5F_interrupt_5F_definition_ (joker_4394, joker_4407, joker_4422, inCompiler) ;
     } break ;
     case 8: {
-      GGS__5B_midrange_5F_routineDefinition_5D_ joker_4473 = GGS__5B_midrange_5F_routineDefinition_5D_::init (HERE) ;
-      GGS_bool joker_4486 = GGS_bool (false) ;
-      GGS_bool joker_4501 = GGS_bool (false) ;
-      nt_midrange_5F_routine_5F_definition_ (joker_4473, joker_4486, joker_4501, inCompiler) ;
+      GGS__5B_midrange_5F_routineDefinition_5D_ joker_4521 = GGS__5B_midrange_5F_routineDefinition_5D_::init (HERE) ;
+      GGS_Bool joker_4534 = GGS_Bool (false) ;
+      GGS_Bool joker_4549 = GGS_Bool (false) ;
+      nt_midrange_5F_routine_5F_definition_ (joker_4521, joker_4534, joker_4549, inCompiler) ;
     } break ;
     default:
       repeatFlag_1 = false ;
@@ -4139,8 +4139,8 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_start_5F_symbol_i0_inde
 //------------------------------------------------------------------------------------------------
 
 void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_instruction_5F_list_i1_ (GGS__5B_midrange_5F_instruction_5D_ & outArgument_outInstructionList,
-                                                                                              GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                              GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                              GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                              GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                               GGS_labelMap & ioArgument_ioLabelMap,
                                                                                               Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outInstructionList.drop () ; // Release 'out' argument
@@ -4149,14 +4149,14 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_instruction
   while (repeatFlag_0) {
     switch (select_midrange_5F_syntax_3 (inCompiler)) {
     case 2: {
-      GGS_midrange_5F_instruction var_instruction_4873 ;
-      nt_midrange_5F_simple_5F_instruction_ (var_instruction_4873, inCompiler) ;
-      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_4873  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 177)) ;
+      GGS_midrange_5F_instruction var_instruction_4921 ;
+      nt_midrange_5F_simple_5F_instruction_ (var_instruction_4921, inCompiler) ;
+      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_4921  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 177)) ;
     } break ;
     case 3: {
-      GGS_midrange_5F_instruction var_instruction_4983 ;
-      nt_midrange_5F_structured_5F_instruction_ (var_instruction_4983, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_4983  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 184)) ;
+      GGS_midrange_5F_instruction var_instruction_5031 ;
+      nt_midrange_5F_structured_5F_instruction_ (var_instruction_5031, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+      outArgument_outInstructionList.plusPlusAssignOperation (var_instruction_5031  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 184)) ;
     } break ;
     default:
       repeatFlag_0 = false ;
@@ -4187,23 +4187,23 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_instruction
 //------------------------------------------------------------------------------------------------
 
 void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_interrupt_5F_definition_i2_ (GGS__5B_midrange_5F_interruptDefinition_5D_ & ioArgument_ioInterruptDefinitionList,
-                                                                                                  GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                                  GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                                  GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                                  GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                                   Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_interrupt COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 194)) ;
-  GGS_location var_interruptionLocation_5379 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 195)) ;
+  GGS_Location var_interruptionLocation_5427 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 195)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_contextsave COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 196)) ;
-  GGS_lstring var_firstSaveRegister_5463 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_firstSaveRegister_5517 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 197)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 198)) ;
-  GGS_lstring var_secondSaveRegister_5518 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_secondSaveRegister_5578 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 199)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 200)) ;
-  GGS_labelMap var_labelMap_5560 = GGS_labelMap::init (HERE) ;
-  GGS__5B_midrange_5F_instruction_5D_ var_instructionList_5615 ;
-  nt_midrange_5F_instruction_5F_list_ (var_instructionList_5615, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_5560, inCompiler) ;
+  GGS_labelMap var_labelMap_5620 = GGS_labelMap::init (HERE) ;
+  GGS__5B_midrange_5F_instruction_5D_ var_instructionList_5675 ;
+  nt_midrange_5F_instruction_5F_list_ (var_instructionList_5675, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_5620, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 207)) ;
-  ioArgument_ioInterruptDefinitionList.plusPlusAssignOperation (GGS_midrange_5F_interruptDefinition::init_21__21__21__21__21_ (var_interruptionLocation_5379, var_instructionList_5615, var_firstSaveRegister_5463, var_secondSaveRegister_5518, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 213)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 208)) ;
+  ioArgument_ioInterruptDefinitionList.plusPlusAssignOperation (GGS_midrange_5F_interruptDefinition::init_21__21__21__21__21_ (var_interruptionLocation_5427, var_instructionList_5675, var_firstSaveRegister_5517, var_secondSaveRegister_5578, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 213)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 208)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4222,46 +4222,46 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_interrupt_5
 //------------------------------------------------------------------------------------------------
 
 void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_routine_5F_definition_i3_ (GGS__5B_midrange_5F_routineDefinition_5D_ & ioArgument_ioRoutineDefinitionList,
-                                                                                                GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                                GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                                GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                                GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                                 Lexique_piccolo_5F_lexique * inCompiler) {
-  GGS_bool var_noreturn_6079 ;
+  GGS_Bool var_noreturn_6139 ;
   switch (select_midrange_5F_syntax_4 (inCompiler)) {
   case 1: {
-    var_noreturn_6079 = GGS_bool (false) ;
+    var_noreturn_6139 = GGS_Bool (false) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_noreturn COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 227)) ;
-    var_noreturn_6079 = GGS_bool (true) ;
+    var_noreturn_6139 = GGS_Bool (true) ;
   } break ;
   default:
     break ;
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_routine COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 230)) ;
-  GGS_lstring var_routineName_6206 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_routineName_6272 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineDefinition, "") ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 231)) ;
-  GGS_lu_33__32_ var_page_6271 ;
+  GGS_LocatedU_33__32_ var_page_6343 ;
   switch (select_midrange_5F_syntax_5 (inCompiler)) {
   case 1: {
-    var_page_6271 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 235)), inCompiler COMMA_HERE) ;
+    var_page_6343 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (0U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 235)), inCompiler COMMA_HERE) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_page COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 237)) ;
-    var_page_6271 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    var_page_6343 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 238)) ;
   } break ;
   default:
     break ;
   }
-  GGS_lu_33__32_ var_requiredBank_6391 ;
-  GGS_lu_33__32_ var_returnedBank_6416 ;
-  GGS_bool var_preservesBank_6441 ;
+  GGS_LocatedU_33__32_ var_requiredBank_6475 ;
+  GGS_LocatedU_33__32_ var_returnedBank_6506 ;
+  GGS_Bool var_preservesBank_6531 ;
   switch (select_midrange_5F_syntax_6 (inCompiler)) {
   case 1: {
-    var_requiredBank_6391 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 245)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 245)), inCompiler COMMA_HERE) ;
-    var_returnedBank_6416 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 246)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 246)), inCompiler COMMA_HERE) ;
-    var_preservesBank_6441 = GGS_bool (false) ;
+    var_requiredBank_6475 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 245)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 245)), inCompiler COMMA_HERE) ;
+    var_returnedBank_6506 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 246)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 246)), inCompiler COMMA_HERE) ;
+    var_preservesBank_6531 = GGS_Bool (false) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bank COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 249)) ;
@@ -4271,35 +4271,35 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_routine_5F_
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_preserved COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 252)) ;
       GalgasBool test_0 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_0) {
-        test_0 = var_noreturn_6079.boolEnum () ;
+        test_0 = var_noreturn_6139.boolEnum () ;
         if (GalgasBool::boolTrue == test_0) {
           GenericArray <FixItDescription> fixItArray1 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 254)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:preserved\" setting"), fixItArray1  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 254)) ;
+          inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 254)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:preserved\" setting"), fixItArray1  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 254)) ;
         }
       }
-      var_preservesBank_6441 = GGS_bool (true) ;
-      var_requiredBank_6391 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 257)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 257)), inCompiler COMMA_HERE) ;
-      var_returnedBank_6416 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 258)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 258)), inCompiler COMMA_HERE) ;
+      var_preservesBank_6531 = GGS_Bool (true) ;
+      var_requiredBank_6475 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 257)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 257)), inCompiler COMMA_HERE) ;
+      var_returnedBank_6506 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 258)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 258)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_requires COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 260)) ;
-      var_requiredBank_6391 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      var_requiredBank_6475 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 261)) ;
-      var_preservesBank_6441 = GGS_bool (false) ;
+      var_preservesBank_6531 = GGS_Bool (false) ;
       switch (select_midrange_5F_syntax_8 (inCompiler)) {
       case 1: {
-        var_returnedBank_6416 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 264)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 264)), inCompiler COMMA_HERE) ;
+        var_returnedBank_6506 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 264)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 264)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ensures COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 266)) ;
-        var_returnedBank_6416 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+        var_returnedBank_6506 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 267)) ;
         GalgasBool test_2 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_2) {
-          test_2 = var_noreturn_6079.boolEnum () ;
+          test_2 = var_noreturn_6139.boolEnum () ;
           if (GalgasBool::boolTrue == test_2) {
             GenericArray <FixItDescription> fixItArray3 ;
-            inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 269)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray3  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 269)) ;
+            inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 269)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray3  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 269)) ;
           }
         }
       } break ;
@@ -4309,18 +4309,18 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_routine_5F_
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ensures COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 273)) ;
-      var_returnedBank_6416 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      var_returnedBank_6506 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 274)) ;
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = var_noreturn_6079.boolEnum () ;
+        test_4 = var_noreturn_6139.boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
           GenericArray <FixItDescription> fixItArray5 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 276)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray5  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 276)) ;
+          inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 276)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray5  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 276)) ;
         }
       }
-      var_preservesBank_6441 = GGS_bool (false) ;
-      var_requiredBank_6391 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 279)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 279)), inCompiler COMMA_HERE) ;
+      var_preservesBank_6531 = GGS_Bool (false) ;
+      var_requiredBank_6475 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("midrange_syntax.galgas4", 279)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 279)), inCompiler COMMA_HERE) ;
     } break ;
     default:
       break ;
@@ -4330,11 +4330,11 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_routine_5F_
     break ;
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 282)) ;
-  GGS_labelMap var_labelMap_7585 = GGS_labelMap::init (HERE) ;
-  GGS__5B_midrange_5F_instruction_5D_ var_instructionList_7640 ;
-  nt_midrange_5F_instruction_5F_list_ (var_instructionList_7640, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_7585, inCompiler) ;
+  GGS_labelMap var_labelMap_7711 = GGS_labelMap::init (HERE) ;
+  GGS__5B_midrange_5F_instruction_5D_ var_instructionList_7766 ;
+  nt_midrange_5F_instruction_5F_list_ (var_instructionList_7766, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, var_labelMap_7711, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 289)) ;
-  ioArgument_ioRoutineDefinitionList.plusPlusAssignOperation (GGS_midrange_5F_routineDefinition::init_21__21__21__21__21__21__21__21_ (var_routineName_6206, var_page_6271, var_requiredBank_6391, var_returnedBank_6416, var_preservesBank_6441, var_noreturn_6079, var_instructionList_7640, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 298)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 290)) ;
+  ioArgument_ioRoutineDefinitionList.plusPlusAssignOperation (GGS_midrange_5F_routineDefinition::init_21__21__21__21__21__21__21__21_ (var_routineName_6272, var_page_6343, var_requiredBank_6475, var_returnedBank_6506, var_preservesBank_6531, var_noreturn_6139, var_instructionList_7766, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 298)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 290)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -4405,51 +4405,51 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_routine_5F_
 //------------------------------------------------------------------------------------------------
 
 void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_5F_instruction_i4_ (GGS_midrange_5F_instruction & outArgument_outInstruction,
-                                                                                                    GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                                    GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                                    GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                                    GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                                     GGS_labelMap & ioArgument_ioLabelMap,
                                                                                                     Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
   switch (select_midrange_5F_syntax_9 (inCompiler)) {
   case 1: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_do COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 310)) ;
-    GGS_lstring var_doLabel_8175 ;
+    GGS_LocatedString var_doLabel_8307 ;
     switch (select_midrange_5F_syntax_10 (inCompiler)) {
     case 1: {
-      var_doLabel_8175 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 313)), inCompiler COMMA_HERE) ;
+      var_doLabel_8307 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 313)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_doLabel_8175 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_doLabel_8307 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 315)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_8175, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 316)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_8307, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 316)) ;
       }
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_8310 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 318)) ;
+    GGS_Location var_instructionLocation_8442 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 318)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__28_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 319)) ;
-    GGS_lstring var_constantName_8378 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_constantName_8510 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 320)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 321)) ;
-    GGS_immediatExpression var_lowBoundExpression_8453 ;
-    nt_immediate_5F_expression_ (var_lowBoundExpression_8453, inCompiler) ;
+    GGS_immediatExpression var_lowBoundExpression_8585 ;
+    nt_immediate_5F_expression_ (var_lowBoundExpression_8585, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E__2E__2E_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 323)) ;
-    GGS_immediatExpression var_highBoundExpression_8536 ;
-    nt_immediate_5F_expression_ (var_highBoundExpression_8536, inCompiler) ;
+    GGS_immediatExpression var_highBoundExpression_8668 ;
+    nt_immediate_5F_expression_ (var_highBoundExpression_8668, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__29_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 325)) ;
-    GGS__5B_midrange_5F_instruction_5D_ var_instructionList_8633 ;
-    nt_midrange_5F_instruction_5F_list_ (var_instructionList_8633, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT::init_21__21__21__21__21__21_ (var_instructionLocation_8310, var_constantName_8378, var_lowBoundExpression_8453, var_highBoundExpression_8536, var_instructionList_8633, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 337)), inCompiler COMMA_HERE) ;
+    GGS__5B_midrange_5F_instruction_5D_ var_instructionList_8765 ;
+    nt_midrange_5F_instruction_5F_list_ (var_instructionList_8765, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_STATIC_5F_REPEAT::init_21__21__21__21__21__21_ (var_instructionLocation_8442, var_constantName_8510, var_lowBoundExpression_8585, var_highBoundExpression_8668, var_instructionList_8765, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 337)), inCompiler COMMA_HERE) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 338)) ;
-    GGS_lstring var_endDoLabel_8961 ;
+    GGS_LocatedString var_endDoLabel_9099 ;
     switch (select_midrange_5F_syntax_11 (inCompiler)) {
     case 1: {
-      var_endDoLabel_8961 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 341)), inCompiler COMMA_HERE) ;
+      var_endDoLabel_9099 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 341)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endDoLabel_8961 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endDoLabel_9099 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 343)) ;
     } break ;
     default:
@@ -4457,112 +4457,112 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
     }
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::notEqual, var_doLabel_8175.readProperty_string ().objectCompare (var_endDoLabel_8961.readProperty_string ())).boolEnum () ;
+      test_0 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_8307.readProperty_string ().objectCompare (var_endDoLabel_9099.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        GGS_string temp_1 ;
-        const GalgasBool test_2 = GGS_bool (ComparisonKind::notEqual, var_doLabel_8175.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_1 ;
+        const GalgasBool test_2 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_8307.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
-          temp_1 = var_doLabel_8175.readProperty_string () ;
+          temp_1 = var_doLabel_8307.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_2) {
-          temp_1 = GGS_string ("empty") ;
+          temp_1 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray3 ;
-        inCompiler->emitSemanticError (var_endDoLabel_8961.readProperty_location (), GGS_string ("'end' label does not match 'do' label, it should be ").add_operation (temp_1, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 346)), fixItArray3  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 346)) ;
+        inCompiler->emitSemanticError (var_endDoLabel_9099.readProperty_location (), GGS_String ("'end' label does not match 'do' label, it should be ").add_operation (temp_1, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 346)), fixItArray3  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 346)) ;
       }
     }
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_checkbank COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 350)) ;
-    GGS_lu_33__32_ var_bankIndex_9315 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_LocatedU_33__32_ var_bankIndex_9459 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 351)) ;
-    outArgument_outInstruction = GGS_midrangeInstruction_5F_checkbank::init_21__21_ (var_bankIndex_9315.readProperty_location (), var_bankIndex_9315.readProperty_u_33__32_ (), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrangeInstruction_5F_checkbank::init_21__21_ (var_bankIndex_9459.readProperty_location (), var_bankIndex_9459.readProperty_u_33__32_ (), inCompiler COMMA_HERE) ;
   } break ;
   case 3: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_checknobank COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 354)) ;
-    outArgument_outInstruction = GGS_midrangeInstruction_5F_checknobank::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 355)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrangeInstruction_5F_checknobank::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 355)), inCompiler COMMA_HERE) ;
   } break ;
   case 4: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_banksel COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 357)) ;
-    GGS_location var_instructionLocation_9547 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 358)) ;
-    GGS_registerExpression var_register_9633 ;
-    nt_register_5F_parsing_ (var_register_9633, inCompiler) ;
-    GGS_bool var_warningOnUselessBanksel_9657 ;
+    GGS_Location var_instructionLocation_9691 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 358)) ;
+    GGS_registerExpression var_register_9777 ;
+    nt_register_5F_parsing_ (var_register_9777, inCompiler) ;
+    GGS_Bool var_warningOnUselessBanksel_9801 ;
     switch (select_midrange_5F_syntax_12 (inCompiler)) {
     case 1: {
-      var_warningOnUselessBanksel_9657 = GGS_bool (true) ;
+      var_warningOnUselessBanksel_9801 = GGS_Bool (true) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 364)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 365)) ;
-      var_warningOnUselessBanksel_9657 = GGS_bool (false) ;
+      var_warningOnUselessBanksel_9801 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_banksel_5F_register::init_21__21__21_ (var_instructionLocation_9547, var_register_9633, var_warningOnUselessBanksel_9657, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_banksel_5F_register::init_21__21__21_ (var_instructionLocation_9691, var_register_9777, var_warningOnUselessBanksel_9801, inCompiler COMMA_HERE) ;
   } break ;
   case 5: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_banksel COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 370)) ;
-    GGS_location var_instructionLocation_9957 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 371)) ;
-    GGS_lu_33__32_ var_bank_10020 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_Location var_instructionLocation_10101 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 371)) ;
+    GGS_LocatedU_33__32_ var_bank_10170 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 372)) ;
-    GGS_bool var_warningOnUselessBanksel_10040 ;
+    GGS_Bool var_warningOnUselessBanksel_10190 ;
     switch (select_midrange_5F_syntax_13 (inCompiler)) {
     case 1: {
-      var_warningOnUselessBanksel_10040 = GGS_bool (true) ;
+      var_warningOnUselessBanksel_10190 = GGS_Bool (true) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 377)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 378)) ;
-      var_warningOnUselessBanksel_10040 = GGS_bool (false) ;
+      var_warningOnUselessBanksel_10190 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_banksel::init_21__21__21_ (var_instructionLocation_9957, var_bank_10020, var_warningOnUselessBanksel_10040, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_banksel::init_21__21__21_ (var_instructionLocation_10101, var_bank_10170, var_warningOnUselessBanksel_10190, inCompiler COMMA_HERE) ;
   } break ;
   case 6: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_banksave COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 383)) ;
-    GGS_location var_instructionLocation_10328 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 384)) ;
-    GGS_registerExpression var_register_10414 ;
-    nt_register_5F_parsing_ (var_register_10414, inCompiler) ;
-    GGS__5B_midrange_5F_instruction_5D_ var_instructionList_10468 ;
-    nt_midrange_5F_instruction_5F_list_ (var_instructionList_10468, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    GGS_Location var_instructionLocation_10478 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 384)) ;
+    GGS_registerExpression var_register_10564 ;
+    nt_register_5F_parsing_ (var_register_10564, inCompiler) ;
+    GGS__5B_midrange_5F_instruction_5D_ var_instructionList_10618 ;
+    nt_midrange_5F_instruction_5F_list_ (var_instructionList_10618, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 391)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_savebank::init_21__21__21__21_ (var_instructionLocation_10328, var_register_10414, var_instructionList_10468, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 396)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_savebank::init_21__21__21__21_ (var_instructionLocation_10478, var_register_10564, var_instructionList_10618, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 396)), inCompiler COMMA_HERE) ;
   } break ;
   case 7: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_nobank COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 398)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_nobanksel::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 399)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_nobanksel::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 399)), inCompiler COMMA_HERE) ;
   } break ;
   case 8: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_forever COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 401)) ;
-    GGS_lstring var_foreverLabel_10842 ;
+    GGS_LocatedString var_foreverLabel_10998 ;
     switch (select_midrange_5F_syntax_14 (inCompiler)) {
     case 1: {
-      var_foreverLabel_10842 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 404)), inCompiler COMMA_HERE) ;
+      var_foreverLabel_10998 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 404)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_foreverLabel_10842 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_foreverLabel_10998 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 406)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_foreverLabel_10842, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 407)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_foreverLabel_10998, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 407)) ;
       }
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_11007 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 409)) ;
-    GGS__5B_midrange_5F_instruction_5D_ var_instructionList_11088 ;
-    nt_midrange_5F_instruction_5F_list_ (var_instructionList_11088, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    GGS_Location var_instructionLocation_11163 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 409)) ;
+    GGS__5B_midrange_5F_instruction_5D_ var_instructionList_11244 ;
+    nt_midrange_5F_instruction_5F_list_ (var_instructionList_11244, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 415)) ;
-    GGS_lstring var_endForeverLabel_11212 ;
+    GGS_LocatedString var_endForeverLabel_11374 ;
     switch (select_midrange_5F_syntax_15 (inCompiler)) {
     case 1: {
-      var_endForeverLabel_11212 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 418)), inCompiler COMMA_HERE) ;
+      var_endForeverLabel_11374 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 418)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endForeverLabel_11212 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endForeverLabel_11374 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 420)) ;
     } break ;
     default:
@@ -4570,122 +4570,122 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
     }
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = GGS_bool (ComparisonKind::notEqual, var_foreverLabel_10842.readProperty_string ().objectCompare (var_endForeverLabel_11212.readProperty_string ())).boolEnum () ;
+      test_4 = GGS_Bool (ComparisonKind::notEqual, var_foreverLabel_10998.readProperty_string ().objectCompare (var_endForeverLabel_11374.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
-        GGS_string temp_5 ;
-        const GalgasBool test_6 = GGS_bool (ComparisonKind::notEqual, var_foreverLabel_10842.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_5 ;
+        const GalgasBool test_6 = GGS_Bool (ComparisonKind::notEqual, var_foreverLabel_10998.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
-          temp_5 = var_foreverLabel_10842.readProperty_string () ;
+          temp_5 = var_foreverLabel_10998.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_6) {
-          temp_5 = GGS_string ("empty") ;
+          temp_5 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray7 ;
-        inCompiler->emitSemanticError (var_endForeverLabel_11212.readProperty_location (), GGS_string ("'end' label does not match 'fovever' label, it should be ").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 423)), fixItArray7  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 423)) ;
+        inCompiler->emitSemanticError (var_endForeverLabel_11374.readProperty_location (), GGS_String ("'end' label does not match 'fovever' label, it should be ").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 423)), fixItArray7  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 423)) ;
       }
     }
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FOREVER::init_21__21__21_ (var_instructionLocation_11007, var_instructionList_11088, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 429)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FOREVER::init_21__21__21_ (var_instructionLocation_11163, var_instructionList_11244, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 429)), inCompiler COMMA_HERE) ;
   } break ;
   case 9: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_if COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 431)) ;
-    GGS_location var_instructionLocation_11721 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 432)) ;
-    GGS_registerExpression var_registerExpression_11786 ;
-    GGS_bitNumberExpression var_bitNumberExpression_11834 ;
-    GGS_bool var_skipIfSet_11868 ;
+    GGS_Location var_instructionLocation_11883 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 432)) ;
+    GGS_registerExpression var_registerExpression_11948 ;
+    GGS_bitNumberExpression var_bitNumberExpression_11996 ;
+    GGS_Bool var_skipIfSet_12030 ;
     switch (select_midrange_5F_syntax_16 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__21_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 437)) ;
-      nt_register_5F_parsing_ (var_registerExpression_11786, inCompiler) ;
+      nt_register_5F_parsing_ (var_registerExpression_11948, inCompiler) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 439)) ;
-      nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_11834, inCompiler) ;
-      var_skipIfSet_11868 = GGS_bool (true) ;
+      nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_11996, inCompiler) ;
+      var_skipIfSet_12030 = GGS_Bool (true) ;
     } break ;
     case 2: {
-      nt_register_5F_parsing_ (var_registerExpression_11786, inCompiler) ;
+      nt_register_5F_parsing_ (var_registerExpression_11948, inCompiler) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 444)) ;
-      nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_11834, inCompiler) ;
-      var_skipIfSet_11868 = GGS_bool (false) ;
+      nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_11996, inCompiler) ;
+      var_skipIfSet_12030 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 448)) ;
-    GGS_midrange_5F_instruction var_instruction_12227 ;
-    nt_midrange_5F_simple_5F_instruction_ (var_instruction_12227, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_IF_5F_BitTest::init_21__21__21__21__21_ (var_instructionLocation_11721, var_instruction_12227, var_skipIfSet_11868, var_registerExpression_11786, var_bitNumberExpression_11834, inCompiler COMMA_HERE) ;
+    GGS_midrange_5F_instruction var_instruction_12389 ;
+    nt_midrange_5F_simple_5F_instruction_ (var_instruction_12389, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_IF_5F_BitTest::init_21__21__21__21__21_ (var_instructionLocation_11883, var_instruction_12389, var_skipIfSet_12030, var_registerExpression_11948, var_bitNumberExpression_11996, inCompiler COMMA_HERE) ;
   } break ;
   case 10: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_if COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 457)) ;
-    GGS_location var_instructionLocation_12444 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 458)) ;
-    GGS_bool var_increment_12495 ;
+    GGS_Location var_instructionLocation_12606 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 458)) ;
+    GGS_Bool var_increment_12657 ;
     switch (select_midrange_5F_syntax_17 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_decf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 461)) ;
-      var_increment_12495 = GGS_bool (false) ;
+      var_increment_12657 = GGS_Bool (false) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_incf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 463)) ;
-      var_increment_12495 = GGS_bool (true) ;
+      var_increment_12657 = GGS_Bool (true) ;
     } break ;
     default:
       break ;
     }
-    GGS_registerExpression var_registerExpression_12625 ;
-    nt_register_5F_parsing_ (var_registerExpression_12625, inCompiler) ;
-    GGS_bool var_w_5F_isTarget_12659 ;
+    GGS_registerExpression var_registerExpression_12787 ;
+    nt_register_5F_parsing_ (var_registerExpression_12787, inCompiler) ;
+    GGS_Bool var_w_5F_isTarget_12821 ;
     switch (select_midrange_5F_syntax_18 (inCompiler)) {
     case 1: {
-      var_w_5F_isTarget_12659 = GGS_bool (false) ;
+      var_w_5F_isTarget_12821 = GGS_Bool (false) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 470)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 470)) ;
-      var_w_5F_isTarget_12659 = GGS_bool (true) ;
+      var_w_5F_isTarget_12821 = GGS_Bool (true) ;
     } break ;
     default:
       break ;
     }
-    GGS_lstring var_conditionString_12789 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_conditionString_12957 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 472)) ;
-    GGS_string var_condition_12822 = var_conditionString_12789.readProperty_string ().getter_uppercased (SOURCE_FILE ("midrange_syntax.galgas4", 473)) ;
+    GGS_String var_condition_12990 = var_conditionString_12957.readProperty_string ().getter_uppercased (SOURCE_FILE ("midrange_syntax.galgas4", 473)) ;
     GalgasBool test_8 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_8) {
-      test_8 = GGS_bool (ComparisonKind::notEqual, var_condition_12822.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+      test_8 = GGS_Bool (ComparisonKind::notEqual, var_condition_12990.objectCompare (GGS_String ("NZ"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_8) {
         GenericArray <FixItDescription> fixItArray9 ;
-        inCompiler->emitSemanticError (var_conditionString_12789.readProperty_location (), GGS_string ("invalid '").add_operation (var_condition_12822, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 475)).add_operation (GGS_string ("' condition; it should be 'nz'"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 475)), fixItArray9  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 475)) ;
+        inCompiler->emitSemanticError (var_conditionString_12957.readProperty_location (), GGS_String ("invalid '").add_operation (var_condition_12990, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 475)).add_operation (GGS_String ("' condition; it should be 'nz'"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 475)), fixItArray9  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 475)) ;
       }
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 477)) ;
-    GGS_midrange_5F_instruction var_instruction_13041 ;
-    nt_midrange_5F_simple_5F_instruction_ (var_instruction_13041, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_IF_5F_IncDec::init_21__21__21__21__21_ (var_instructionLocation_12444, var_instruction_13041, var_increment_12495, var_registerExpression_12625, var_w_5F_isTarget_12659, inCompiler COMMA_HERE) ;
+    GGS_midrange_5F_instruction var_instruction_13209 ;
+    nt_midrange_5F_simple_5F_instruction_ (var_instruction_13209, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_IF_5F_IncDec::init_21__21__21__21__21_ (var_instructionLocation_12606, var_instruction_13209, var_increment_12657, var_registerExpression_12787, var_w_5F_isTarget_12821, inCompiler COMMA_HERE) ;
   } break ;
   case 11: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_if COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 487)) ;
-    GGS_lstring var_ifLabel_13252 ;
+    GGS_LocatedString var_ifLabel_13426 ;
     switch (select_midrange_5F_syntax_19 (inCompiler)) {
     case 1: {
-      var_ifLabel_13252 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 490)), inCompiler COMMA_HERE) ;
+      var_ifLabel_13426 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 490)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_ifLabel_13252 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_ifLabel_13426 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 492)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_ifLabel_13252, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 493)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_ifLabel_13426, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 493)) ;
       }
     } break ;
     default:
       break ;
     }
-    nt_midrange_5F_structured_5F_if_5F_instruction_ (var_ifLabel_13252, outArgument_outInstruction, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    nt_midrange_5F_structured_5F_if_5F_instruction_ (var_ifLabel_13426, outArgument_outInstruction, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 501)) ;
-    GGS_lstring var_endIfLabel_13566 ;
+    GGS_LocatedString var_endIfLabel_13746 ;
     switch (select_midrange_5F_syntax_20 (inCompiler)) {
     case 1: {
-      var_endIfLabel_13566 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 504)), inCompiler COMMA_HERE) ;
+      var_endIfLabel_13746 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 504)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endIfLabel_13566 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endIfLabel_13746 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 506)) ;
     } break ;
     default:
@@ -4693,52 +4693,52 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
     }
     GalgasBool test_10 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_10) {
-      test_10 = GGS_bool (ComparisonKind::notEqual, var_ifLabel_13252.readProperty_string ().objectCompare (var_endIfLabel_13566.readProperty_string ())).boolEnum () ;
+      test_10 = GGS_Bool (ComparisonKind::notEqual, var_ifLabel_13426.readProperty_string ().objectCompare (var_endIfLabel_13746.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_10) {
-        GGS_string temp_11 ;
-        const GalgasBool test_12 = GGS_bool (ComparisonKind::notEqual, var_ifLabel_13252.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_11 ;
+        const GalgasBool test_12 = GGS_Bool (ComparisonKind::notEqual, var_ifLabel_13426.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_12) {
-          temp_11 = var_ifLabel_13252.readProperty_string () ;
+          temp_11 = var_ifLabel_13426.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_12) {
-          temp_11 = GGS_string ("empty") ;
+          temp_11 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray13 ;
-        inCompiler->emitSemanticError (var_endIfLabel_13566.readProperty_location (), GGS_string ("'end' label does not match 'if' label, it should be ").add_operation (temp_11, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 509)), fixItArray13  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 509)) ;
+        inCompiler->emitSemanticError (var_endIfLabel_13746.readProperty_location (), GGS_String ("'end' label does not match 'if' label, it should be ").add_operation (temp_11, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 509)), fixItArray13  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 509)) ;
       }
     }
   } break ;
   case 12: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_do COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 513)) ;
-    GGS_lstring var_doLabel_13904 ;
+    GGS_LocatedString var_doLabel_14090 ;
     switch (select_midrange_5F_syntax_21 (inCompiler)) {
     case 1: {
-      var_doLabel_13904 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 516)), inCompiler COMMA_HERE) ;
+      var_doLabel_14090 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 516)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_doLabel_13904 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_doLabel_14090 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 518)) ;
       {
-      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_13904, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 519)) ;
+      ioArgument_ioLabelMap.setter_insertKey (var_doLabel_14090, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 519)) ;
       }
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_14049 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 521)) ;
-    GGS__5B_midrange_5F_instruction_5D_ var_repeatedInstructionList_14130 ;
-    nt_midrange_5F_instruction_5F_list_ (var_repeatedInstructionList_14130, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-    GGS_location var_endOfRepeatedInstructionList_14253 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 527)) ;
-    GGS__5B_midrange_5F_part_5D_ var_whilePartList_14307 = GGS__5B_midrange_5F_part_5D_::init (HERE) ;
+    GGS_Location var_instructionLocation_14235 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 521)) ;
+    GGS__5B_midrange_5F_instruction_5D_ var_repeatedInstructionList_14316 ;
+    nt_midrange_5F_instruction_5F_list_ (var_repeatedInstructionList_14316, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    GGS_Location var_endOfRepeatedInstructionList_14439 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 527)) ;
+    GGS__5B_midrange_5F_part_5D_ var_whilePartList_14493 = GGS__5B_midrange_5F_part_5D_::init (HERE) ;
     bool repeatFlag_14 = true ;
     while (repeatFlag_14) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_while COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 530)) ;
-      GGS_lstring var_whileLabel_14387 ;
+      GGS_LocatedString var_whileLabel_14579 ;
       switch (select_midrange_5F_syntax_23 (inCompiler)) {
       case 1: {
-        var_whileLabel_14387 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 533)), inCompiler COMMA_HERE) ;
+        var_whileLabel_14579 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 533)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
-        var_whileLabel_14387 = inCompiler->synthetizedAttribute_tokenString () ;
+        var_whileLabel_14579 = inCompiler->synthetizedAttribute_tokenString () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 535)) ;
       } break ;
       default:
@@ -4746,37 +4746,37 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
       }
       GalgasBool test_15 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_15) {
-        test_15 = GGS_bool (ComparisonKind::notEqual, var_doLabel_13904.readProperty_string ().objectCompare (var_whileLabel_14387.readProperty_string ())).boolEnum () ;
+        test_15 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_14090.readProperty_string ().objectCompare (var_whileLabel_14579.readProperty_string ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_15) {
-          GGS_string temp_16 ;
-          const GalgasBool test_17 = GGS_bool (ComparisonKind::notEqual, var_doLabel_13904.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+          GGS_String temp_16 ;
+          const GalgasBool test_17 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_14090.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
           if (GalgasBool::boolTrue == test_17) {
-            temp_16 = var_doLabel_13904.readProperty_string () ;
+            temp_16 = var_doLabel_14090.readProperty_string () ;
           }else if (GalgasBool::boolFalse == test_17) {
-            temp_16 = GGS_string ("empty") ;
+            temp_16 = GGS_String ("empty") ;
           }
           GenericArray <FixItDescription> fixItArray18 ;
-          inCompiler->emitSemanticError (var_whileLabel_14387.readProperty_location (), GGS_string ("'while' label does not match 'do' label, it should be ").add_operation (temp_16, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 538)), fixItArray18  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 538)) ;
+          inCompiler->emitSemanticError (var_whileLabel_14579.readProperty_location (), GGS_String ("'while' label does not match 'do' label, it should be ").add_operation (temp_16, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 538)), fixItArray18  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 538)) ;
         }
       }
-      GGS_midrange_5F_conditionExpression var_whileCondition_14758 ;
-      nt_midrange_5F_condition_5F_expression_ (var_whileCondition_14758, inCompiler) ;
-      GGS__5B_midrange_5F_instruction_5D_ var_instructionList_14822 ;
-      nt_midrange_5F_instruction_5F_list_ (var_instructionList_14822, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-      var_whilePartList_14307.plusPlusAssignOperation (GGS_midrange_5F_part::init_21__21__21_ (var_whileCondition_14758, var_instructionList_14822, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 547)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 547)) ;
+      GGS_midrange_5F_conditionExpression var_whileCondition_14950 ;
+      nt_midrange_5F_condition_5F_expression_ (var_whileCondition_14950, inCompiler) ;
+      GGS__5B_midrange_5F_instruction_5D_ var_instructionList_15014 ;
+      nt_midrange_5F_instruction_5F_list_ (var_instructionList_15014, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+      var_whilePartList_14493.plusPlusAssignOperation (GGS_midrange_5F_part::init_21__21__21_ (var_whileCondition_14950, var_instructionList_15014, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 547)), inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 547)) ;
       if (select_midrange_5F_syntax_22 (inCompiler) == 2) {
       }else{
         repeatFlag_14 = false ;
       }
     }
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 550)) ;
-    GGS_lstring var_endDoLabel_15043 ;
+    GGS_LocatedString var_endDoLabel_15241 ;
     switch (select_midrange_5F_syntax_24 (inCompiler)) {
     case 1: {
-      var_endDoLabel_15043 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 553)), inCompiler COMMA_HERE) ;
+      var_endDoLabel_15241 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 553)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_endDoLabel_15043 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_endDoLabel_15241 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 555)) ;
     } break ;
     default:
@@ -4784,41 +4784,41 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
     }
     GalgasBool test_19 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_19) {
-      test_19 = GGS_bool (ComparisonKind::notEqual, var_doLabel_13904.readProperty_string ().objectCompare (var_endDoLabel_15043.readProperty_string ())).boolEnum () ;
+      test_19 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_14090.readProperty_string ().objectCompare (var_endDoLabel_15241.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_19) {
-        GGS_string temp_20 ;
-        const GalgasBool test_21 = GGS_bool (ComparisonKind::notEqual, var_doLabel_13904.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_20 ;
+        const GalgasBool test_21 = GGS_Bool (ComparisonKind::notEqual, var_doLabel_14090.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_21) {
-          temp_20 = var_doLabel_13904.readProperty_string () ;
+          temp_20 = var_doLabel_14090.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_21) {
-          temp_20 = GGS_string ("empty") ;
+          temp_20 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray22 ;
-        inCompiler->emitSemanticError (var_endDoLabel_15043.readProperty_location (), GGS_string ("'end' label does not match 'do' label, it should be ").add_operation (temp_20, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 558)), fixItArray22  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 558)) ;
+        inCompiler->emitSemanticError (var_endDoLabel_15241.readProperty_location (), GGS_String ("'end' label does not match 'do' label, it should be ").add_operation (temp_20, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 558)), fixItArray22  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 558)) ;
       }
     }
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_do_5F_while::init_21__21__21__21_ (var_instructionLocation_14049, var_repeatedInstructionList_14130, var_endOfRepeatedInstructionList_14253, var_whilePartList_14307, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_do_5F_while::init_21__21__21__21_ (var_instructionLocation_14235, var_repeatedInstructionList_14316, var_endOfRepeatedInstructionList_14439, var_whilePartList_14493, inCompiler COMMA_HERE) ;
   } break ;
   case 13: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_mnop COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 567)) ;
-    GGS_location var_instructionLocation_15553 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 568)) ;
-    GGS_lu_33__32_ var_occurrenceFactor_15616 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+    GGS_Location var_instructionLocation_15751 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 568)) ;
+    GGS_LocatedU_33__32_ var_occurrenceFactor_15820 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 569)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_MNOP::init_21__21_ (var_instructionLocation_15553, var_occurrenceFactor_15616, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_MNOP::init_21__21_ (var_instructionLocation_15751, var_occurrenceFactor_15820, inCompiler COMMA_HERE) ;
   } break ;
   case 14: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_jsr COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 572)) ;
-    GGS_location var_instructionLocation_15756 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 573)) ;
-    GGS_lstring var_targetLabelName_15825 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_15960 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 573)) ;
+    GGS_LocatedString var_targetLabelName_16035 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 574)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_JSR::init_21__21_ (var_instructionLocation_15756, var_targetLabelName_15825, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_JSR::init_21__21_ (var_instructionLocation_15960, var_targetLabelName_16035, inCompiler COMMA_HERE) ;
   } break ;
   case 15: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_jump COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 579)) ;
-    GGS_location var_instructionLocation_15975 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 580)) ;
-    GGS_lstring var_targetLabelName_16044 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_16185 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 580)) ;
+    GGS_LocatedString var_targetLabelName_16260 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 581)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_JUMP::init_21__21_ (var_instructionLocation_15975, var_targetLabelName_16044, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_JUMP::init_21__21_ (var_instructionLocation_16185, var_targetLabelName_16260, inCompiler COMMA_HERE) ;
   } break ;
   default:
     break ;
@@ -5057,32 +5057,32 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_ (const GGS_lstring constinArgument_ifLabel,
+void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_ (const GGS_LocatedString constinArgument_ifLabel,
                                                                                                           GGS_midrange_5F_instruction & outArgument_outInstruction,
-                                                                                                          GGS_bool & ioArgument_ioNeedsComputedGoto_32_,
-                                                                                                          GGS_bool & ioArgument_ioNeedsComputedGoto_34_,
+                                                                                                          GGS_Bool & ioArgument_ioNeedsComputedGoto_32_,
+                                                                                                          GGS_Bool & ioArgument_ioNeedsComputedGoto_34_,
                                                                                                           GGS_labelMap & ioArgument_ioLabelMap,
                                                                                                           Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outInstruction.drop () ; // Release 'out' argument
-  GGS_location var_instructionLocation_16445 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 598)) ;
-  GGS_midrange_5F_conditionExpression var_structured_5F_if_5F_condition_16522 ;
-  nt_midrange_5F_condition_5F_expression_ (var_structured_5F_if_5F_condition_16522, inCompiler) ;
-  GGS__5B_midrange_5F_instruction_5D_ var_thenInstructionList_16587 ;
-  nt_midrange_5F_instruction_5F_list_ (var_thenInstructionList_16587, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-  GGS__5B_midrange_5F_instruction_5D_ var_elseInstructionList_16712 ;
+  GGS_Location var_instructionLocation_16667 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 598)) ;
+  GGS_midrange_5F_conditionExpression var_structured_5F_if_5F_condition_16744 ;
+  nt_midrange_5F_condition_5F_expression_ (var_structured_5F_if_5F_condition_16744, inCompiler) ;
+  GGS__5B_midrange_5F_instruction_5D_ var_thenInstructionList_16809 ;
+  nt_midrange_5F_instruction_5F_list_ (var_thenInstructionList_16809, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+  GGS__5B_midrange_5F_instruction_5D_ var_elseInstructionList_16934 ;
   switch (select_midrange_5F_syntax_25 (inCompiler)) {
   case 1: {
-    var_elseInstructionList_16712 = GGS__5B_midrange_5F_instruction_5D_::init (HERE) ;
+    var_elseInstructionList_16934 = GGS__5B_midrange_5F_instruction_5D_::init (HERE) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_elsif COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 609)) ;
-    GGS_lstring var_elsifIfLabel_16828 ;
+    GGS_LocatedString var_elsifIfLabel_17056 ;
     switch (select_midrange_5F_syntax_26 (inCompiler)) {
     case 1: {
-      var_elsifIfLabel_16828 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 612)), inCompiler COMMA_HERE) ;
+      var_elsifIfLabel_17056 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 612)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_elsifIfLabel_16828 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_elsifIfLabel_17056 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 614)) ;
     } break ;
     default:
@@ -5090,33 +5090,33 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
     }
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elsifIfLabel_16828.readProperty_string ())).boolEnum () ;
+      test_0 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elsifIfLabel_17056.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        GGS_string temp_1 ;
-        const GalgasBool test_2 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_1 ;
+        const GalgasBool test_2 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_2) {
           temp_1 = constinArgument_ifLabel.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_2) {
-          temp_1 = GGS_string ("empty") ;
+          temp_1 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray3 ;
-        inCompiler->emitSemanticError (var_elsifIfLabel_16828.readProperty_location (), GGS_string ("'elsif' label does not match 'if' label, it should be ").add_operation (temp_1, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 617)), fixItArray3  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 617)) ;
+        inCompiler->emitSemanticError (var_elsifIfLabel_17056.readProperty_location (), GGS_String ("'elsif' label does not match 'if' label, it should be ").add_operation (temp_1, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 617)), fixItArray3  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 617)) ;
       }
     }
-    GGS_midrange_5F_instruction var_elsifPartInstruction_17215 ;
-    nt_midrange_5F_structured_5F_if_5F_instruction_ (constinArgument_ifLabel, var_elsifPartInstruction_17215, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
-    var_elseInstructionList_16712 = GGS__5B_midrange_5F_instruction_5D_::init (HERE) ;
-    var_elseInstructionList_16712.plusPlusAssignOperation (var_elsifPartInstruction_17215  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 627)) ;
+    GGS_midrange_5F_instruction var_elsifPartInstruction_17443 ;
+    nt_midrange_5F_structured_5F_if_5F_instruction_ (constinArgument_ifLabel, var_elsifPartInstruction_17443, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    var_elseInstructionList_16934 = GGS__5B_midrange_5F_instruction_5D_::init (HERE) ;
+    var_elseInstructionList_16934.plusPlusAssignOperation (var_elsifPartInstruction_17443  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 627)) ;
   } break ;
   case 3: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_else COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 629)) ;
-    GGS_lstring var_elseLabel_17452 ;
+    GGS_LocatedString var_elseLabel_17686 ;
     switch (select_midrange_5F_syntax_27 (inCompiler)) {
     case 1: {
-      var_elseLabel_17452 = GGS_lstring::init_21__21_ (GGS_string::makeEmptyString (), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 632)), inCompiler COMMA_HERE) ;
+      var_elseLabel_17686 = GGS_LocatedString::init_21__21_ (GGS_String::makeEmptyString (), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 632)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
-      var_elseLabel_17452 = inCompiler->synthetizedAttribute_tokenString () ;
+      var_elseLabel_17686 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_label COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 634)) ;
     } break ;
     default:
@@ -5124,26 +5124,26 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_structured_
     }
     GalgasBool test_4 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_4) {
-      test_4 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elseLabel_17452.readProperty_string ())).boolEnum () ;
+      test_4 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (var_elseLabel_17686.readProperty_string ())).boolEnum () ;
       if (GalgasBool::boolTrue == test_4) {
-        GGS_string temp_5 ;
-        const GalgasBool test_6 = GGS_bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_string::makeEmptyString ())).boolEnum () ;
+        GGS_String temp_5 ;
+        const GalgasBool test_6 = GGS_Bool (ComparisonKind::notEqual, constinArgument_ifLabel.readProperty_string ().objectCompare (GGS_String::makeEmptyString ())).boolEnum () ;
         if (GalgasBool::boolTrue == test_6) {
           temp_5 = constinArgument_ifLabel.readProperty_string () ;
         }else if (GalgasBool::boolFalse == test_6) {
-          temp_5 = GGS_string ("empty") ;
+          temp_5 = GGS_String ("empty") ;
         }
         GenericArray <FixItDescription> fixItArray7 ;
-        inCompiler->emitSemanticError (var_elseLabel_17452.readProperty_location (), GGS_string ("'else' label does not match 'if' label, it should be ").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 637)), fixItArray7  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 637)) ;
+        inCompiler->emitSemanticError (var_elseLabel_17686.readProperty_location (), GGS_String ("'else' label does not match 'if' label, it should be ").add_operation (temp_5, inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 637)), fixItArray7  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 637)) ;
       }
     }
-    nt_midrange_5F_instruction_5F_list_ (var_elseInstructionList_16712, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
+    nt_midrange_5F_instruction_5F_list_ (var_elseInstructionList_16934, ioArgument_ioNeedsComputedGoto_32_, ioArgument_ioNeedsComputedGoto_34_, ioArgument_ioLabelMap, inCompiler) ;
   } break ;
   default:
     break ;
   }
-  GGS_location var_endOfElsePartLocation_17918 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 646)) ;
-  outArgument_outInstruction = GGS_midrange_5F_instruction_5F_structured_5F_if::init_21__21__21__21__21_ (var_instructionLocation_16445, var_structured_5F_if_5F_condition_16522, var_thenInstructionList_16587, var_elseInstructionList_16712, var_endOfElsePartLocation_17918, inCompiler COMMA_HERE) ;
+  GGS_Location var_endOfElsePartLocation_18152 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 646)) ;
+  outArgument_outInstruction = GGS_midrange_5F_instruction_5F_structured_5F_if::init_21__21__21__21__21_ (var_instructionLocation_16667, var_structured_5F_if_5F_condition_16744, var_thenInstructionList_16809, var_elseInstructionList_16934, var_endOfElsePartLocation_18152, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -5192,194 +5192,194 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_simple_5F_i
   outArgument_outInstruction.drop () ; // Release 'out' argument
   switch (select_midrange_5F_syntax_28 (inCompiler)) {
   case 1: {
-    GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code var_baseCode_18335 ;
+    GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code var_baseCode_18569 ;
     switch (select_midrange_5F_syntax_29 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_addwf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 661)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_addwf (SOURCE_FILE ("midrange_syntax.galgas4", 662)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_addwf (SOURCE_FILE ("midrange_syntax.galgas4", 662)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_andwf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 664)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_andwf (SOURCE_FILE ("midrange_syntax.galgas4", 665)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_andwf (SOURCE_FILE ("midrange_syntax.galgas4", 665)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_comf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 667)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_comf (SOURCE_FILE ("midrange_syntax.galgas4", 668)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_comf (SOURCE_FILE ("midrange_syntax.galgas4", 668)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_decf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 670)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_decf (SOURCE_FILE ("midrange_syntax.galgas4", 671)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_decf (SOURCE_FILE ("midrange_syntax.galgas4", 671)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_incf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 673)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_incf (SOURCE_FILE ("midrange_syntax.galgas4", 674)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_incf (SOURCE_FILE ("midrange_syntax.galgas4", 674)) ;
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_iorwf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 676)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_iorwf (SOURCE_FILE ("midrange_syntax.galgas4", 677)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_iorwf (SOURCE_FILE ("midrange_syntax.galgas4", 677)) ;
     } break ;
     case 7: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 679)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_syntax.galgas4", 680)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_syntax.galgas4", 680)) ;
     } break ;
     case 8: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rlf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 682)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_rlf (SOURCE_FILE ("midrange_syntax.galgas4", 683)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_rlf (SOURCE_FILE ("midrange_syntax.galgas4", 683)) ;
     } break ;
     case 9: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rrf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 685)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_rrf (SOURCE_FILE ("midrange_syntax.galgas4", 686)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_rrf (SOURCE_FILE ("midrange_syntax.galgas4", 686)) ;
     } break ;
     case 10: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_subwf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 688)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_subwf (SOURCE_FILE ("midrange_syntax.galgas4", 689)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_subwf (SOURCE_FILE ("midrange_syntax.galgas4", 689)) ;
     } break ;
     case 11: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_swapf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 691)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_syntax.galgas4", 692)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_swapf (SOURCE_FILE ("midrange_syntax.galgas4", 692)) ;
     } break ;
     case 12: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_xorwf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 694)) ;
-      var_baseCode_18335 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_xorwf (SOURCE_FILE ("midrange_syntax.galgas4", 695)) ;
+      var_baseCode_18569 = GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_xorwf (SOURCE_FILE ("midrange_syntax.galgas4", 695)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_18888 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 697)) ;
-    GGS_registerExpression var_registerExpression_18954 ;
-    nt_register_5F_parsing_ (var_registerExpression_18954, inCompiler) ;
-    GGS_bool var_w_5F_isdestination_19005 ;
-    nt_optional_5F_w_5F_as_5F_dest_ (var_w_5F_isdestination_19005, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_18888, var_baseCode_18335, var_registerExpression_18954, var_w_5F_isdestination_19005, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_19122 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 697)) ;
+    GGS_registerExpression var_registerExpression_19188 ;
+    nt_register_5F_parsing_ (var_registerExpression_19188, inCompiler) ;
+    GGS_Bool var_w_5F_isdestination_19239 ;
+    nt_optional_5F_w_5F_as_5F_dest_ (var_w_5F_isdestination_19239, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_19122, var_baseCode_18569, var_registerExpression_19188, var_w_5F_isdestination_19239, inCompiler COMMA_HERE) ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_bool test_1 = GGS_bool (ComparisonKind::equal, var_baseCode_18335.objectCompare (GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_syntax.galgas4", 707)))) ;
+      GGS_Bool test_1 = GGS_Bool (ComparisonKind::equal, var_baseCode_18569.objectCompare (GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_syntax.galgas4", 707)))) ;
       if (GalgasBool::boolTrue == test_1.boolEnum ()) {
-        test_1 = var_w_5F_isdestination_19005.operator_not (SOURCE_FILE ("midrange_syntax.galgas4", 707)) ;
+        test_1 = var_w_5F_isdestination_19239.operator_not (SOURCE_FILE ("midrange_syntax.galgas4", 707)) ;
       }
       test_0 = test_1.boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
         GenericArray <FixItDescription> fixItArray2 ;
-        inCompiler->emitSemanticWarning (var_instructionLocation_18888, GGS_string ("This instruction does not move data, it only sets flags. Use 'movf *, reg' instead of 'movf reg' to suppress this warning"), fixItArray2  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 708)) ;
+        inCompiler->emitSemanticWarning (var_instructionLocation_19122, GGS_String ("This instruction does not move data, it only sets flags. Use 'movf *, reg' instead of 'movf reg' to suppress this warning"), fixItArray2  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 708)) ;
       }
     }
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 712)) ;
-    GGS_location var_instructionLocation_19509 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 713)) ;
+    GGS_Location var_instructionLocation_19743 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 713)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2A_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 714)) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 715)) ;
-    GGS_registerExpression var_registerName_19582 ;
-    nt_register_5F_parsing_ (var_registerName_19582, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_19509, GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_syntax.galgas4", 719)), var_registerName_19582, GGS_bool (false), inCompiler COMMA_HERE) ;
+    GGS_registerExpression var_registerName_19816 ;
+    nt_register_5F_parsing_ (var_registerName_19816, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FD::init_21__21__21__21_ (var_instructionLocation_19743, GGS_midrange_5F_instruction_5F_FD_5F_base_5F_code::class_func_movf (SOURCE_FILE ("midrange_syntax.galgas4", 719)), var_registerName_19816, GGS_Bool (false), inCompiler COMMA_HERE) ;
   } break ;
   case 3: {
-    GGS_midrange_5F_F_5F_instruction_5F_base_5F_code var_fainstruction_19793 ;
+    GGS_midrange_5F_F_5F_instruction_5F_base_5F_code var_fainstruction_20027 ;
     switch (select_midrange_5F_syntax_30 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 726)) ;
-      var_fainstruction_19793 = GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("midrange_syntax.galgas4", 727)) ;
+      var_fainstruction_20027 = GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_clrf (SOURCE_FILE ("midrange_syntax.galgas4", 727)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movwf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 729)) ;
-      var_fainstruction_19793 = GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_syntax.galgas4", 730)) ;
+      var_fainstruction_20027 = GGS_midrange_5F_F_5F_instruction_5F_base_5F_code::class_func_movwf (SOURCE_FILE ("midrange_syntax.galgas4", 730)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_20003 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 732)) ;
-    GGS_registerExpression var_registerExpression_20069 ;
-    nt_register_5F_parsing_ (var_registerExpression_20069, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_F::init_21__21__21_ (var_instructionLocation_20003, var_fainstruction_19793, var_registerExpression_20069, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_20237 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 732)) ;
+    GGS_registerExpression var_registerExpression_20303 ;
+    nt_register_5F_parsing_ (var_registerExpression_20303, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_F::init_21__21__21_ (var_instructionLocation_20237, var_fainstruction_20027, var_registerExpression_20303, inCompiler COMMA_HERE) ;
   } break ;
   case 4: {
-    GGS_midrange_5F_bit_5F_oriented_5F_op var_bitOrientedOp_20249 ;
+    GGS_midrange_5F_bit_5F_oriented_5F_op var_bitOrientedOp_20483 ;
     switch (select_midrange_5F_syntax_31 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bcf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 741)) ;
-      var_bitOrientedOp_20249 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("midrange_syntax.galgas4", 741)) ;
+      var_bitOrientedOp_20483 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bcf (SOURCE_FILE ("midrange_syntax.galgas4", 741)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bsf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 743)) ;
-      var_bitOrientedOp_20249 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("midrange_syntax.galgas4", 743)) ;
+      var_bitOrientedOp_20483 = GGS_midrange_5F_bit_5F_oriented_5F_op::class_func_bsf (SOURCE_FILE ("midrange_syntax.galgas4", 743)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_20429 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 745)) ;
-    GGS_registerExpression var_registerExpression_20495 ;
-    nt_register_5F_parsing_ (var_registerExpression_20495, inCompiler) ;
+    GGS_Location var_instructionLocation_20663 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 745)) ;
+    GGS_registerExpression var_registerExpression_20729 ;
+    nt_register_5F_parsing_ (var_registerExpression_20729, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 747)) ;
-    GGS_bitNumberExpression var_bitNumberExpression_20554 ;
-    nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_20554, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FB::init_21__21__21__21_ (var_instructionLocation_20429, var_bitOrientedOp_20249, var_registerExpression_20495, var_bitNumberExpression_20554, inCompiler COMMA_HERE) ;
+    GGS_bitNumberExpression var_bitNumberExpression_20788 ;
+    nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_20788, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_FB::init_21__21__21__21_ (var_instructionLocation_20663, var_bitOrientedOp_20483, var_registerExpression_20729, var_bitNumberExpression_20788, inCompiler COMMA_HERE) ;
   } break ;
   case 5: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_goto COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 755)) ;
-    GGS_location var_instructionLocation_20758 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 756)) ;
-    GGS_lstring var_targetLabelName_20827 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_20992 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 756)) ;
+    GGS_LocatedString var_targetLabelName_21067 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 757)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_GOTO::init_21__21_ (var_instructionLocation_20758, var_targetLabelName_20827, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_GOTO::init_21__21_ (var_instructionLocation_20992, var_targetLabelName_21067, inCompiler COMMA_HERE) ;
   } break ;
   case 6: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_call COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 762)) ;
-    GGS_location var_instructionLocation_21001 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 763)) ;
-    GGS_lstring var_targetLabelName_21070 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_Location var_instructionLocation_21241 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 763)) ;
+    GGS_LocatedString var_targetLabelName_21316 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->enterIndexing (Lexique_piccolo_5F_lexique::kIndexing_routineCall, "") ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 764)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_CALL::init_21__21_ (var_instructionLocation_21001, var_targetLabelName_21070, inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_CALL::init_21__21_ (var_instructionLocation_21241, var_targetLabelName_21316, inCompiler COMMA_HERE) ;
   } break ;
   case 7: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrw COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 769)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_CLRW::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 770)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_CLRW::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 770)), inCompiler COMMA_HERE) ;
   } break ;
   case 8: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_clrwdt COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 772)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_CLRWDT::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 773)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_CLRWDT::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 773)), inCompiler COMMA_HERE) ;
   } break ;
   case 9: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_nop COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 775)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_NOP::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 776)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_NOP::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 776)), inCompiler COMMA_HERE) ;
   } break ;
   case 10: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_sleep COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 778)) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_SLEEP::init_21_ (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 779)), inCompiler COMMA_HERE) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_SLEEP::init_21_ (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 779)), inCompiler COMMA_HERE) ;
   } break ;
   case 11: {
-    GGS_midrange_5F_literal_5F_instruction_5F_opcode var_literalInstruction_21592 ;
+    GGS_midrange_5F_literal_5F_instruction_5F_opcode var_literalInstruction_21838 ;
     switch (select_midrange_5F_syntax_32 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_addlw COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 783)) ;
-      var_literalInstruction_21592 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_addlw (SOURCE_FILE ("midrange_syntax.galgas4", 783)) ;
+      var_literalInstruction_21838 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_addlw (SOURCE_FILE ("midrange_syntax.galgas4", 783)) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_andlw COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 785)) ;
-      var_literalInstruction_21592 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_andlw (SOURCE_FILE ("midrange_syntax.galgas4", 785)) ;
+      var_literalInstruction_21838 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_andlw (SOURCE_FILE ("midrange_syntax.galgas4", 785)) ;
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_iorlw COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 787)) ;
-      var_literalInstruction_21592 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_iorlw (SOURCE_FILE ("midrange_syntax.galgas4", 787)) ;
+      var_literalInstruction_21838 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_iorlw (SOURCE_FILE ("midrange_syntax.galgas4", 787)) ;
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_movlw COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 789)) ;
-      var_literalInstruction_21592 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("midrange_syntax.galgas4", 789)) ;
+      var_literalInstruction_21838 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_movlw (SOURCE_FILE ("midrange_syntax.galgas4", 789)) ;
     } break ;
     case 5: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_sublw COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 791)) ;
-      var_literalInstruction_21592 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_sublw (SOURCE_FILE ("midrange_syntax.galgas4", 791)) ;
+      var_literalInstruction_21838 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_sublw (SOURCE_FILE ("midrange_syntax.galgas4", 791)) ;
     } break ;
     case 6: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_xorlw COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 793)) ;
-      var_literalInstruction_21592 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_xorlw (SOURCE_FILE ("midrange_syntax.galgas4", 793)) ;
+      var_literalInstruction_21838 = GGS_midrange_5F_literal_5F_instruction_5F_opcode::class_func_xorlw (SOURCE_FILE ("midrange_syntax.galgas4", 793)) ;
     } break ;
     default:
       break ;
     }
-    GGS_location var_instructionLocation_22169 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 795)) ;
-    GGS_immediatExpression var_expression_22239 ;
-    nt_immediate_5F_expression_ (var_expression_22239, inCompiler) ;
-    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_literalOperation::init_21__21__21_ (var_instructionLocation_22169, var_literalInstruction_21592, var_expression_22239, inCompiler COMMA_HERE) ;
+    GGS_Location var_instructionLocation_22415 = GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 795)) ;
+    GGS_immediatExpression var_expression_22485 ;
+    nt_immediate_5F_expression_ (var_expression_22485, inCompiler) ;
+    outArgument_outInstruction = GGS_midrange_5F_instruction_5F_literalOperation::init_21__21__21_ (var_instructionLocation_22415, var_literalInstruction_21838, var_expression_22485, inCompiler COMMA_HERE) ;
   } break ;
   default:
     break ;
@@ -5526,9 +5526,9 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_condition_5
                                                                                               Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outCondition.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__21_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 808)) ;
-  GGS_midrange_5F_conditionExpression var_condition_22576 ;
-  nt_midrange_5F_condition_5F_factor_ (var_condition_22576, inCompiler) ;
-  outArgument_outCondition = GGS_midrange_5F_negateCondition::init_21_ (var_condition_22576, inCompiler COMMA_HERE) ;
+  GGS_midrange_5F_conditionExpression var_condition_22822 ;
+  nt_midrange_5F_condition_5F_factor_ (var_condition_22822, inCompiler) ;
+  outArgument_outCondition = GGS_midrange_5F_negateCondition::init_21_ (var_condition_22822, inCompiler COMMA_HERE) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -5559,68 +5559,68 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_condition_5
   outArgument_outCondition.drop () ; // Release 'out' argument
   switch (select_midrange_5F_syntax_33 (inCompiler)) {
   case 1: {
-    GGS_bool var_isIncrement_23005 ;
+    GGS_Bool var_isIncrement_23251 ;
     switch (select_midrange_5F_syntax_34 (inCompiler)) {
     case 1: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_incf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 827)) ;
-      var_isIncrement_23005 = GGS_bool (true) ;
+      var_isIncrement_23251 = GGS_Bool (true) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_decf COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 829)) ;
-      var_isIncrement_23005 = GGS_bool (false) ;
+      var_isIncrement_23251 = GGS_Bool (false) ;
     } break ;
     default:
       break ;
     }
-    GGS_registerExpression var_registerExpression_23141 ;
-    nt_register_5F_parsing_ (var_registerExpression_23141, inCompiler) ;
-    GGS_bool var_w_5F_isdestination_23175 ;
+    GGS_registerExpression var_registerExpression_23387 ;
+    nt_register_5F_parsing_ (var_registerExpression_23387, inCompiler) ;
+    GGS_Bool var_w_5F_isdestination_23421 ;
     switch (select_midrange_5F_syntax_35 (inCompiler)) {
     case 1: {
-      var_w_5F_isdestination_23175 = GGS_bool (false) ;
+      var_w_5F_isdestination_23421 = GGS_Bool (false) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 836)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_w COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 836)) ;
-      var_w_5F_isdestination_23175 = GGS_bool (true) ;
+      var_w_5F_isdestination_23421 = GGS_Bool (true) ;
     } break ;
     default:
       break ;
     }
-    GGS_lstring var_conditionString_23320 = inCompiler->synthetizedAttribute_tokenString () ;
+    GGS_LocatedString var_conditionString_23572 = inCompiler->synthetizedAttribute_tokenString () ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 838)) ;
-    GGS_string var_condition_23353 = var_conditionString_23320.readProperty_string ().getter_uppercased (SOURCE_FILE ("midrange_syntax.galgas4", 839)) ;
-    GGS_bool var_branchIfZero_23413 ;
+    GGS_String var_condition_23605 = var_conditionString_23572.readProperty_string ().getter_uppercased (SOURCE_FILE ("midrange_syntax.galgas4", 839)) ;
+    GGS_Bool var_branchIfZero_23665 ;
     GalgasBool test_0 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_0) {
-      test_0 = GGS_bool (ComparisonKind::equal, var_condition_23353.objectCompare (GGS_string ("Z"))).boolEnum () ;
+      test_0 = GGS_Bool (ComparisonKind::equal, var_condition_23605.objectCompare (GGS_String ("Z"))).boolEnum () ;
       if (GalgasBool::boolTrue == test_0) {
-        var_branchIfZero_23413 = GGS_bool (true) ;
+        var_branchIfZero_23665 = GGS_Bool (true) ;
       }
     }
     if (GalgasBool::boolFalse == test_0) {
       GalgasBool test_1 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_1) {
-        test_1 = GGS_bool (ComparisonKind::equal, var_condition_23353.objectCompare (GGS_string ("NZ"))).boolEnum () ;
+        test_1 = GGS_Bool (ComparisonKind::equal, var_condition_23605.objectCompare (GGS_String ("NZ"))).boolEnum () ;
         if (GalgasBool::boolTrue == test_1) {
-          var_branchIfZero_23413 = GGS_bool (false) ;
+          var_branchIfZero_23665 = GGS_Bool (false) ;
         }
       }
       if (GalgasBool::boolFalse == test_1) {
         GenericArray <FixItDescription> fixItArray2 ;
-        inCompiler->emitSemanticError (var_conditionString_23320.readProperty_location (), GGS_string ("invalid '").add_operation (var_conditionString_23320.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 846)).add_operation (GGS_string ("' condition; valid ones are: 'z' and 'nz'"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 846)), fixItArray2  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 846)) ;
-        var_branchIfZero_23413.drop () ; // Release error dropped variable
+        inCompiler->emitSemanticError (var_conditionString_23572.readProperty_location (), GGS_String ("invalid '").add_operation (var_conditionString_23572.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 846)).add_operation (GGS_String ("' condition; valid ones are: 'z' and 'nz'"), inCompiler COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 846)), fixItArray2  COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 846)) ;
+        var_branchIfZero_23665.drop () ; // Release error dropped variable
       }
     }
-    outArgument_outCondition = GGS_midrange_5F_incDecRegisterInCondition::init_21__21__21__21_ (var_registerExpression_23141, var_isIncrement_23005, var_w_5F_isdestination_23175, var_branchIfZero_23413, inCompiler COMMA_HERE) ;
+    outArgument_outCondition = GGS_midrange_5F_incDecRegisterInCondition::init_21__21__21__21_ (var_registerExpression_23387, var_isIncrement_23251, var_w_5F_isdestination_23421, var_branchIfZero_23665, inCompiler COMMA_HERE) ;
   } break ;
   case 2: {
-    GGS_registerExpression var_registerExpression_23873 ;
-    nt_register_5F_parsing_ (var_registerExpression_23873, inCompiler) ;
+    GGS_registerExpression var_registerExpression_24125 ;
+    nt_register_5F_parsing_ (var_registerExpression_24125, inCompiler) ;
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__2E_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 857)) ;
-    GGS_bitNumberExpression var_bitNumberExpression_23932 ;
-    nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_23932, inCompiler) ;
-    outArgument_outCondition = GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::init_21__21_ (var_registerExpression_23873, var_bitNumberExpression_23932, inCompiler COMMA_HERE) ;
+    GGS_bitNumberExpression var_bitNumberExpression_24184 ;
+    nt_bit_5F_number_5F_parsing_ (var_bitNumberExpression_24184, inCompiler) ;
+    outArgument_outCondition = GGS_midrange_5F_bitTest_5F_in_5F_structured_5F_if_5F_condition::init_21__21_ (var_registerExpression_24125, var_bitNumberExpression_24184, inCompiler COMMA_HERE) ;
   } break ;
   default:
     break ;
@@ -5676,11 +5676,11 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_condition_5
   while (repeatFlag_0) {
     if (select_midrange_5F_syntax_36 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7C_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 874)) ;
-      GGS_midrange_5F_conditionExpression var_c_24343 ;
-      nt_midrange_5F_condition_5F_term_ (var_c_24343, inCompiler) ;
-      GGS_midrange_5F_conditionExpression var_rc_24384 = GGS_midrange_5F_negateCondition::init_21_ (var_c_24343, inCompiler COMMA_HERE) ;
-      GGS_midrange_5F_conditionExpression var_lc_24458 = GGS_midrange_5F_negateCondition::init_21_ (outArgument_outCondition, inCompiler COMMA_HERE) ;
-      outArgument_outCondition = GGS_midrange_5F_negateCondition::init_21_ (GGS_midrange_5F_andCondition::init_21__21_ (var_lc_24458, var_rc_24384, inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_conditionExpression var_c_24595 ;
+      nt_midrange_5F_condition_5F_term_ (var_c_24595, inCompiler) ;
+      GGS_midrange_5F_conditionExpression var_rc_24636 = GGS_midrange_5F_negateCondition::init_21_ (var_c_24595, inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_conditionExpression var_lc_24710 = GGS_midrange_5F_negateCondition::init_21_ (outArgument_outCondition, inCompiler COMMA_HERE) ;
+      outArgument_outCondition = GGS_midrange_5F_negateCondition::init_21_ (GGS_midrange_5F_andCondition::init_21__21_ (var_lc_24710, var_rc_24636, inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
     }else{
       repeatFlag_0 = false ;
     }
@@ -5715,9 +5715,9 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_condition_5
   while (repeatFlag_0) {
     if (select_midrange_5F_syntax_37 (inCompiler) == 2) {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__26_ COMMA_SOURCE_FILE ("midrange_syntax.galgas4", 890)) ;
-      GGS_midrange_5F_conditionExpression var_c_24850 ;
-      nt_midrange_5F_condition_5F_factor_ (var_c_24850, inCompiler) ;
-      outArgument_outCondition = GGS_midrange_5F_andCondition::init_21__21_ (outArgument_outCondition, var_c_24850, inCompiler COMMA_HERE) ;
+      GGS_midrange_5F_conditionExpression var_c_25102 ;
+      nt_midrange_5F_condition_5F_factor_ (var_c_25102, inCompiler) ;
+      outArgument_outCondition = GGS_midrange_5F_andCondition::init_21__21_ (outArgument_outCondition, var_c_25102, inCompiler COMMA_HERE) ;
     }else{
       repeatFlag_0 = false ;
     }
@@ -5743,47 +5743,47 @@ void cParser_midrange_5F_syntax::rule_midrange_5F_syntax_midrange_5F_condition_5
 
 void cParser_baseline_5F_program::rule_baseline_5F_program_start_5F_symbol_i0_ (Lexique_piccolo_5F_lexique * inCompiler) {
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_baseline COMMA_SOURCE_FILE ("baseline_program.galgas4", 16)) ;
-  GGS_lstring var_programName_521 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_programName_539 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("baseline_program.galgas4", 17)) ;
-  GGS_lstring var_deviceName_568 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_deviceName_592 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_literal_5F_string COMMA_SOURCE_FILE ("baseline_program.galgas4", 18)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("baseline_program.galgas4", 19)) ;
-  GGS__5B_baseline_5F_routineDefinition_5D_ var_routineDefinitionList_592 = GGS__5B_baseline_5F_routineDefinition_5D_::init (HERE) ;
-  GGS__5B_ramDefinition_5D_ var_ramDefinitionList_655 = GGS__5B_ramDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ var_unusedRegisterList_701 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ var_unusedRoutineList_742 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_configDefinition_5D_ var_configDefinitionList_782 = GGS__5B_configDefinition_5D_::init (HERE) ;
-  GGS__5B_constantDefinition_5D_ var_constantDefinitionList_834 = GGS__5B_constantDefinition_5D_::init (HERE) ;
-  nt_section_5F_list_ (var_routineDefinitionList_592, var_unusedRoutineList_742, var_ramDefinitionList_655, var_unusedRegisterList_701, var_configDefinitionList_782, var_constantDefinitionList_834, inCompiler) ;
+  GGS__5B_baseline_5F_routineDefinition_5D_ var_routineDefinitionList_616 = GGS__5B_baseline_5F_routineDefinition_5D_::init (HERE) ;
+  GGS__5B_ramDefinition_5D_ var_ramDefinitionList_679 = GGS__5B_ramDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ var_unusedRegisterList_725 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ var_unusedRoutineList_772 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_configDefinition_5D_ var_configDefinitionList_818 = GGS__5B_configDefinition_5D_::init (HERE) ;
+  GGS__5B_constantDefinition_5D_ var_constantDefinitionList_870 = GGS__5B_constantDefinition_5D_::init (HERE) ;
+  nt_section_5F_list_ (var_routineDefinitionList_616, var_unusedRoutineList_772, var_ramDefinitionList_679, var_unusedRegisterList_725, var_configDefinitionList_818, var_constantDefinitionList_870, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("baseline_program.galgas4", 33)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("baseline_program.galgas4", 35)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("baseline_program.galgas4", 35)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_baseline_5F_model var_piccoloModel_1144 = GGS_baseline_5F_model::init_21__21__21__21__21__21__21__21__21_ (var_programName_521, var_deviceName_568, var_configDefinitionList_782, var_ramDefinitionList_655, var_unusedRegisterList_701, var_constantDefinitionList_834, var_routineDefinitionList_592, var_unusedRoutineList_742, GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 45)), inCompiler COMMA_HERE) ;
+      GGS_baseline_5F_model var_piccoloModel_1180 = GGS_baseline_5F_model::init_21__21__21__21__21__21__21__21__21_ (var_programName_539, var_deviceName_592, var_configDefinitionList_818, var_ramDefinitionList_679, var_unusedRegisterList_725, var_constantDefinitionList_870, var_routineDefinitionList_616, var_unusedRoutineList_772, GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 45)), inCompiler COMMA_HERE) ;
       {
-      routine_baseline_5F_analysis_3F__3F_ (var_piccoloModel_1144, GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 47)), inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 47)) ;
+      routine_baseline_5F_analysis_3F__3F_ (var_piccoloModel_1180, GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 47)), inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 47)) ;
       }
     }
   }
   if (GalgasBool::boolFalse == test_0) {
-    GGS_string var_hexDestinationFile_1501 = GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 49)).getter_deletingPathExtension (SOURCE_FILE ("baseline_program.galgas4", 49)).add_operation (GGS_string (".hex"), inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 49)) ;
+    GGS_String var_hexDestinationFile_1537 = GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 49)).getter_deletingPathExtension (SOURCE_FILE ("baseline_program.galgas4", 49)).add_operation (GGS_String (".hex"), inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 49)) ;
     GalgasBool test_1 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_1) {
-      test_1 = var_hexDestinationFile_1501.getter_fileExists (SOURCE_FILE ("baseline_program.galgas4", 50)).boolEnum () ;
+      test_1 = var_hexDestinationFile_1537.getter_fileExists (SOURCE_FILE ("baseline_program.galgas4", 50)).boolEnum () ;
       if (GalgasBool::boolTrue == test_1) {
         {
-        GGS_string::class_method_deleteFile (var_hexDestinationFile_1501, inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 51)) ;
+        GGS_String::class_method_deleteFile (var_hexDestinationFile_1537, inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 51)) ;
         }
       }
     }
-    GGS_string var_asmDestinationFile_1698 = GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 53)).getter_deletingPathExtension (SOURCE_FILE ("baseline_program.galgas4", 53)).add_operation (GGS_string (".asm"), inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 53)) ;
+    GGS_String var_asmDestinationFile_1734 = GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("baseline_program.galgas4", 53)).getter_deletingPathExtension (SOURCE_FILE ("baseline_program.galgas4", 53)).add_operation (GGS_String (".asm"), inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 53)) ;
     GalgasBool test_2 = GalgasBool::boolTrue ;
     if (GalgasBool::boolTrue == test_2) {
-      test_2 = var_asmDestinationFile_1698.getter_fileExists (SOURCE_FILE ("baseline_program.galgas4", 54)).boolEnum () ;
+      test_2 = var_asmDestinationFile_1734.getter_fileExists (SOURCE_FILE ("baseline_program.galgas4", 54)).boolEnum () ;
       if (GalgasBool::boolTrue == test_2) {
         {
-        GGS_string::class_method_deleteFile (var_asmDestinationFile_1698, inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 55)) ;
+        GGS_String::class_method_deleteFile (var_asmDestinationFile_1734, inCompiler COMMA_SOURCE_FILE ("baseline_program.galgas4", 55)) ;
         }
       }
     }
@@ -5793,14 +5793,14 @@ void cParser_baseline_5F_program::rule_baseline_5F_program_start_5F_symbol_i0_ (
 //------------------------------------------------------------------------------------------------
 
 void cParser_baseline_5F_program::rule_baseline_5F_program_start_5F_symbol_i0_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument_outPiccoloDeviceModel,
-                                                                                                             GGS_string & outArgument_outDeviceName,
-                                                                                                             GGS_u_33__32_ & outArgument_outAccessBankSplitOffset,
+                                                                                                             GGS_String & outArgument_outDeviceName,
+                                                                                                             GGS_U_33__32_ & outArgument_outAccessBankSplitOffset,
                                                                                                              GGS_ramBankTable & outArgument_outRamBank,
                                                                                                              GGS_registerTable & outArgument_outRegisterTable,
                                                                                                              GGS_bootloaderReservedRAMmap & outArgument_outBootloaderReservedRAMmap,
                                                                                                              GGS__5B_routineDeclaration_5D_ & outArgument_outBootloaderRoutineDeclarationList,
                                                                                                              GGS__5B_routineDeclaration_5D_ & outArgument_outUserRoutineDeclarationList,
-                                                                                                             GGS_lu_33__32_ & outArgument_outBootloaderReservedROMsize,
+                                                                                                             GGS_LocatedU_33__32_ & outArgument_outBootloaderReservedROMsize,
                                                                                                              Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outPiccoloDeviceModel.drop () ; // Release 'out' argument
   outArgument_outDeviceName.drop () ; // Release 'out' argument
@@ -5812,10 +5812,10 @@ void cParser_baseline_5F_program::rule_baseline_5F_program_start_5F_symbol_i0_im
   outArgument_outUserRoutineDeclarationList.drop () ; // Release 'out' argument
   outArgument_outBootloaderReservedROMsize.drop () ; // Release 'out' argument
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_baseline COMMA_SOURCE_FILE ("baseline_program.galgas4", 69)) ;
-  GGS_lstring var_programName_2356 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_programName_2404 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("baseline_program.galgas4", 70)) ;
   GenericArray <FixItDescription> fixItArray0 ;
-  inCompiler->emitSemanticError (var_programName_2356.readProperty_location (), GGS_string ("this file does not define a bootloader specification"), fixItArray0  COMMA_SOURCE_FILE ("baseline_program.galgas4", 71)) ;
+  inCompiler->emitSemanticError (var_programName_2404.readProperty_location (), GGS_String ("this file does not define a bootloader specification"), fixItArray0  COMMA_SOURCE_FILE ("baseline_program.galgas4", 71)) ;
   outArgument_outPiccoloDeviceModel.drop () ; // Release error dropped variable
   outArgument_outAccessBankSplitOffset.drop () ; // Release error dropped variable
   outArgument_outRamBank.drop () ; // Release error dropped variable
@@ -5827,13 +5827,13 @@ void cParser_baseline_5F_program::rule_baseline_5F_program_start_5F_symbol_i0_im
   outArgument_outBootloaderReservedROMsize.drop () ; // Release error dropped variable
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_literal_5F_string COMMA_SOURCE_FILE ("baseline_program.galgas4", 76)) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3A_ COMMA_SOURCE_FILE ("baseline_program.galgas4", 77)) ;
-  GGS__5B_baseline_5F_routineDefinition_5D_ joker_2767 = GGS__5B_baseline_5F_routineDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ joker_2780 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_ramDefinition_5D_ joker_2793 = GGS__5B_ramDefinition_5D_::init (HERE) ;
-  GGS__5B_lstring_5D_ joker_2806 = GGS__5B_lstring_5D_::init (HERE) ;
-  GGS__5B_configDefinition_5D_ joker_2819 = GGS__5B_configDefinition_5D_::init (HERE) ;
-  GGS__5B_constantDefinition_5D_ joker_2832 = GGS__5B_constantDefinition_5D_::init (HERE) ;
-  nt_section_5F_list_ (joker_2767, joker_2780, joker_2793, joker_2806, joker_2819, joker_2832, inCompiler) ;
+  GGS__5B_baseline_5F_routineDefinition_5D_ joker_2815 = GGS__5B_baseline_5F_routineDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ joker_2828 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_ramDefinition_5D_ joker_2841 = GGS__5B_ramDefinition_5D_::init (HERE) ;
+  GGS__5B_LocatedString_5D_ joker_2854 = GGS__5B_LocatedString_5D_::init (HERE) ;
+  GGS__5B_configDefinition_5D_ joker_2867 = GGS__5B_configDefinition_5D_::init (HERE) ;
+  GGS__5B_constantDefinition_5D_ joker_2880 = GGS__5B_constantDefinition_5D_::init (HERE) ;
+  nt_section_5F_list_ (joker_2815, joker_2828, joker_2841, joker_2854, joker_2867, joker_2880, inCompiler) ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_end COMMA_SOURCE_FILE ("baseline_program.galgas4", 80)) ;
 }
 
@@ -5850,16 +5850,16 @@ void cParser_baseline_5F_program::rule_baseline_5F_program_start_5F_symbol_i0_in
 
 //------------------------------------------------------------------------------------------------
 
-void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_ (GGS_lstring & outArgument_outBootloaderName,
-                                                                                                                    GGS_lstring & outArgument_outDeviceName,
+void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_ (GGS_LocatedString & outArgument_outBootloaderName,
+                                                                                                                    GGS_LocatedString & outArgument_outDeviceName,
                                                                                                                     GGS__5B_routineDeclaration_5D_ & outArgument_outBootloaderRoutineDeclarationList,
                                                                                                                     GGS_bootloaderReservedRAMmap & outArgument_outBootloaderReservedRAMmap,
-                                                                                                                    GGS_lu_33__32_ & outArgument_outReservedRomSize,
+                                                                                                                    GGS_LocatedU_33__32_ & outArgument_outReservedRomSize,
                                                                                                                     GGS__5B_routineDeclaration_5D_ & outArgument_outUserRoutineDeclarationList,
                                                                                                                     GGS__5B_ramDefinition_5D_ & outArgument_outSharedRamDefinitionList,
-                                                                                                                    GGS_string & outArgument_outListFileContents,
+                                                                                                                    GGS_String & outArgument_outListFileContents,
                                                                                                                     GGS_piccoloDeviceModel & outArgument_outPiccoloDeviceModel,
-                                                                                                                    GGS_u_33__32_ & outArgument_outAccessBankSplitOffset,
+                                                                                                                    GGS_U_33__32_ & outArgument_outAccessBankSplitOffset,
                                                                                                                     GGS_ramBankTable & outArgument_outRamBank,
                                                                                                                     GGS_registerTable & outArgument_outRegisterTable,
                                                                                                                     Lexique_piccolo_5F_lexique * inCompiler) {
@@ -5884,7 +5884,7 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7B_ COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 42)) ;
   outArgument_outBootloaderRoutineDeclarationList = GGS__5B_routineDeclaration_5D_::init (HERE) ;
   outArgument_outBootloaderReservedRAMmap = GGS_bootloaderReservedRAMmap::init (HERE) ;
-  outArgument_outReservedRomSize = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_ (uint32_t (0U)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 45)), inCompiler COMMA_HERE) ;
+  outArgument_outReservedRomSize = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_ (uint32_t (0U)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 45)), inCompiler COMMA_HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     switch (select_pic_31__38__5F_bootloader_5F_syntax_0 (inCompiler)) {
@@ -5894,67 +5894,67 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_rom COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 50)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3D_ COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 51)) ;
-      GGS_lu_33__32_ var_rs_1706 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      GGS_LocatedU_33__32_ var_rs_1742 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 52)) ;
       GalgasBool test_1 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_1) {
-        test_1 = GGS_bool (ComparisonKind::notEqual, outArgument_outReservedRomSize.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+        test_1 = GGS_Bool (ComparisonKind::notEqual, outArgument_outReservedRomSize.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
         if (GalgasBool::boolTrue == test_1) {
           GenericArray <FixItDescription> fixItArray2 ;
-          inCompiler->emitSemanticError (var_rs_1706.readProperty_location (), GGS_string ("ROM size already defined"), fixItArray2  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 54)) ;
+          inCompiler->emitSemanticError (var_rs_1742.readProperty_location (), GGS_String ("ROM size already defined"), fixItArray2  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 54)) ;
         }
       }
       if (GalgasBool::boolFalse == test_1) {
         GalgasBool test_3 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_3) {
-          test_3 = GGS_bool (ComparisonKind::equal, var_rs_1706.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_3 = GGS_Bool (ComparisonKind::equal, var_rs_1742.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_3) {
             GenericArray <FixItDescription> fixItArray4 ;
-            inCompiler->emitSemanticError (var_rs_1706.readProperty_location (), GGS_string ("ROM size should be > 0"), fixItArray4  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 56)) ;
+            inCompiler->emitSemanticError (var_rs_1742.readProperty_location (), GGS_String ("ROM size should be > 0"), fixItArray4  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 56)) ;
           }
         }
         if (GalgasBool::boolFalse == test_3) {
           GalgasBool test_5 = GalgasBool::boolTrue ;
           if (GalgasBool::boolTrue == test_5) {
-            test_5 = GGS_bool (ComparisonKind::notEqual, var_rs_1706.readProperty_u_33__32_ ().modulo_operation (GGS_u_33__32_ (uint32_t (8U)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 57)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+            test_5 = GGS_Bool (ComparisonKind::notEqual, var_rs_1742.readProperty_u_33__32_ ().modulo_operation (GGS_U_33__32_ (uint32_t (8U)), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 57)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
             if (GalgasBool::boolTrue == test_5) {
               GenericArray <FixItDescription> fixItArray6 ;
-              inCompiler->emitSemanticError (var_rs_1706.readProperty_location (), GGS_string ("ROM size should be a multiple of 8"), fixItArray6  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 58)) ;
+              inCompiler->emitSemanticError (var_rs_1742.readProperty_location (), GGS_String ("ROM size should be a multiple of 8"), fixItArray6  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 58)) ;
             }
           }
           if (GalgasBool::boolFalse == test_5) {
-            outArgument_outReservedRomSize = var_rs_1706 ;
+            outArgument_outReservedRomSize = var_rs_1742 ;
           }
         }
       }
     } break ;
     case 4: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ram COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 63)) ;
-      GGS_lstring var_bankName_2045 = inCompiler->synthetizedAttribute_tokenString () ;
+      GGS_LocatedString var_bankName_2087 = inCompiler->synthetizedAttribute_tokenString () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 64)) ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__3D_ COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 65)) ;
-      GGS_lu_33__32_ var_rs_2089 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      GGS_LocatedU_33__32_ var_rs_2137 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 66)) ;
       GalgasBool test_7 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_7) {
-        test_7 = outArgument_outBootloaderReservedRAMmap.getter_contains (var_bankName_2045.readProperty_string () COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 67)).boolEnum () ;
+        test_7 = outArgument_outBootloaderReservedRAMmap.getter_contains (var_bankName_2087.readProperty_string () COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 67)).boolEnum () ;
         if (GalgasBool::boolTrue == test_7) {
           GenericArray <FixItDescription> fixItArray8 ;
-          inCompiler->emitSemanticError (var_rs_2089.readProperty_location (), GGS_string ("RAM size already defined for '").add_operation (var_bankName_2045.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 68)).add_operation (GGS_string ("' bank"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 68)), fixItArray8  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 68)) ;
+          inCompiler->emitSemanticError (var_rs_2137.readProperty_location (), GGS_String ("RAM size already defined for '").add_operation (var_bankName_2087.readProperty_string (), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 68)).add_operation (GGS_String ("' bank"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 68)), fixItArray8  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 68)) ;
         }
       }
       if (GalgasBool::boolFalse == test_7) {
         GalgasBool test_9 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_9) {
-          test_9 = GGS_bool (ComparisonKind::equal, var_rs_2089.readProperty_u_33__32_ ().objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+          test_9 = GGS_Bool (ComparisonKind::equal, var_rs_2137.readProperty_u_33__32_ ().objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
           if (GalgasBool::boolTrue == test_9) {
             GenericArray <FixItDescription> fixItArray10 ;
-            inCompiler->emitSemanticError (var_rs_2089.readProperty_location (), GGS_string ("RAM size should be > 0"), fixItArray10  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 70)) ;
+            inCompiler->emitSemanticError (var_rs_2137.readProperty_location (), GGS_String ("RAM size should be > 0"), fixItArray10  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 70)) ;
           }
         }
         if (GalgasBool::boolFalse == test_9) {
           {
-          outArgument_outBootloaderReservedRAMmap.setter_insertKey (var_bankName_2045, var_rs_2089, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 72)) ;
+          outArgument_outBootloaderReservedRAMmap.setter_insertKey (var_bankName_2087, var_rs_2137, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 72)) ;
           }
         }
       }
@@ -5988,7 +5988,7 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken__7D_ COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 91)) ;
   {
-  routine_pic_31__38_BootloaderSpecificationAnalysis_3F__3F__3F__3F__3F__3F__3F__3F__21__21__21__21__21_ (GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 94)), outArgument_outBootloaderName, outArgument_outDeviceName, outArgument_outBootloaderRoutineDeclarationList, outArgument_outBootloaderReservedRAMmap, outArgument_outReservedRomSize, outArgument_outUserRoutineDeclarationList, outArgument_outSharedRamDefinitionList, outArgument_outListFileContents, outArgument_outPiccoloDeviceModel, outArgument_outAccessBankSplitOffset, outArgument_outRamBank, outArgument_outRegisterTable, inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 93)) ;
+  routine_pic_31__38_BootloaderSpecificationAnalysis_3F__3F__3F__3F__3F__3F__3F__3F__21__21__21__21__21_ (GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 94)), outArgument_outBootloaderName, outArgument_outDeviceName, outArgument_outBootloaderRoutineDeclarationList, outArgument_outBootloaderReservedRAMmap, outArgument_outReservedRomSize, outArgument_outUserRoutineDeclarationList, outArgument_outSharedRamDefinitionList, outArgument_outListFileContents, outArgument_outPiccoloDeviceModel, outArgument_outAccessBankSplitOffset, outArgument_outRamBank, outArgument_outRegisterTable, inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 93)) ;
   }
 }
 
@@ -6048,34 +6048,34 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
 //------------------------------------------------------------------------------------------------
 
 void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_ (Lexique_piccolo_5F_lexique * inCompiler) {
-  GGS_lstring var__5F_bootloaderName_3273 ;
-  GGS_lstring var__5F_deviceName_3299 ;
-  GGS__5B_routineDeclaration_5D_ var__5F_bootloaderRoutineDeclarationList_3321 ;
-  GGS_bootloaderReservedRAMmap var__5F_bootloaderReservedRAMmap_3365 ;
-  GGS_lu_33__32_ var__5F_reservedRomSize_3401 ;
-  GGS__5B_routineDeclaration_5D_ var__5F_userRoutineDeclarationList_3428 ;
-  GGS__5B_ramDefinition_5D_ var__5F_sharedRamDefinitionList_3466 ;
-  GGS_string var_listFileContents_3501 ;
-  GGS_piccoloDeviceModel var__5F_piccoloDeviceModel_3528 ;
-  GGS_u_33__32_ var__5F_accessBankSplitOffset_3558 ;
-  GGS_ramBankTable var__5F_ramBank_3591 ;
-  GGS_registerTable var__5F_registerTable_3610 ;
-  nt_parse_5F_bootloader_ (var__5F_bootloaderName_3273, var__5F_deviceName_3299, var__5F_bootloaderRoutineDeclarationList_3321, var__5F_bootloaderReservedRAMmap_3365, var__5F_reservedRomSize_3401, var__5F_userRoutineDeclarationList_3428, var__5F_sharedRamDefinitionList_3466, var_listFileContents_3501, var__5F_piccoloDeviceModel_3528, var__5F_accessBankSplitOffset_3558, var__5F_ramBank_3591, var__5F_registerTable_3610, inCompiler) ;
-  GGS_string var_listingFile_3664 = GGS_string::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 127)).getter_deletingPathExtension (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 127)).add_operation (GGS_string (".list"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 127)) ;
+  GGS_LocatedString var__5F_bootloaderName_3321 ;
+  GGS_LocatedString var__5F_deviceName_3347 ;
+  GGS__5B_routineDeclaration_5D_ var__5F_bootloaderRoutineDeclarationList_3369 ;
+  GGS_bootloaderReservedRAMmap var__5F_bootloaderReservedRAMmap_3413 ;
+  GGS_LocatedU_33__32_ var__5F_reservedRomSize_3449 ;
+  GGS__5B_routineDeclaration_5D_ var__5F_userRoutineDeclarationList_3476 ;
+  GGS__5B_ramDefinition_5D_ var__5F_sharedRamDefinitionList_3514 ;
+  GGS_String var_listFileContents_3549 ;
+  GGS_piccoloDeviceModel var__5F_piccoloDeviceModel_3576 ;
+  GGS_U_33__32_ var__5F_accessBankSplitOffset_3606 ;
+  GGS_ramBankTable var__5F_ramBank_3639 ;
+  GGS_registerTable var__5F_registerTable_3658 ;
+  nt_parse_5F_bootloader_ (var__5F_bootloaderName_3321, var__5F_deviceName_3347, var__5F_bootloaderRoutineDeclarationList_3369, var__5F_bootloaderReservedRAMmap_3413, var__5F_reservedRomSize_3449, var__5F_userRoutineDeclarationList_3476, var__5F_sharedRamDefinitionList_3514, var_listFileContents_3549, var__5F_piccoloDeviceModel_3576, var__5F_accessBankSplitOffset_3606, var__5F_ramBank_3639, var__5F_registerTable_3658, inCompiler) ;
+  GGS_String var_listingFile_3712 = GGS_String::class_func_stringWithSourceFilePath (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 127)).getter_deletingPathExtension (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 127)).add_operation (GGS_String (".list"), inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 127)) ;
   GalgasBool test_0 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_0) {
-    test_0 = GGS_bool (ComparisonKind::equal, GGS_application::class_func_errorCount (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 128)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).operator_and (GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 128)) COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 128)).boolEnum () ;
+    test_0 = GGS_Bool (ComparisonKind::equal, GGS_Application::class_func_errorCount (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 128)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).operator_and (GGS_buildOptionValue::class_func_ouputListingFile (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 128)) COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 128)).boolEnum () ;
     if (GalgasBool::boolTrue == test_0) {
-      GGS_bool joker_3889 ; // Joker input parameter
-      var_listFileContents_3501.method_writeToFileWhenDifferentContents (var_listingFile_3664, joker_3889, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 129)) ;
+      GGS_Bool joker_3937 ; // Joker input parameter
+      var_listFileContents_3549.method_writeToFileWhenDifferentContents (var_listingFile_3712, joker_3937, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 129)) ;
     }
   }
   GalgasBool test_1 = GalgasBool::boolTrue ;
   if (GalgasBool::boolTrue == test_1) {
-    test_1 = GGS_bool (ComparisonKind::greaterThan, GGS_application::class_func_errorCount (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 131)).objectCompare (GGS_u_33__32_ (uint32_t (0U)))).boolEnum () ;
+    test_1 = GGS_Bool (ComparisonKind::greaterThan, GGS_Application::class_func_errorCount (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 131)).objectCompare (GGS_U_33__32_ (uint32_t (0U)))).boolEnum () ;
     if (GalgasBool::boolTrue == test_1) {
       {
-      GGS_string::class_method_deleteFileIfExists (var_listingFile_3664, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 132)) ;
+      GGS_String::class_method_deleteFileIfExists (var_listingFile_3712, inCompiler COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 132)) ;
       }
     }
   }
@@ -6084,14 +6084,14 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
 //------------------------------------------------------------------------------------------------
 
 void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader_5F_syntax_start_5F_symbol_i1_importBootloaderSpecification (GGS_piccoloDeviceModel & outArgument_outPiccoloDeviceModel,
-                                                                                                                                             GGS_string & outArgument_outDeviceName,
-                                                                                                                                             GGS_u_33__32_ & outArgument_outAccessBankSplitOffset,
+                                                                                                                                             GGS_String & outArgument_outDeviceName,
+                                                                                                                                             GGS_U_33__32_ & outArgument_outAccessBankSplitOffset,
                                                                                                                                              GGS_ramBankTable & outArgument_outRamBank,
                                                                                                                                              GGS_registerTable & outArgument_outRegisterTable,
                                                                                                                                              GGS_bootloaderReservedRAMmap & outArgument_outBootloaderReservedRAMmap,
                                                                                                                                              GGS__5B_routineDeclaration_5D_ & outArgument_outBootloaderRoutineDeclarationList,
                                                                                                                                              GGS__5B_routineDeclaration_5D_ & outArgument_outUserRoutineDeclarationList,
-                                                                                                                                             GGS_lu_33__32_ & outArgument_outBootloaderReservedROMsize,
+                                                                                                                                             GGS_LocatedU_33__32_ & outArgument_outBootloaderReservedROMsize,
                                                                                                                                              Lexique_piccolo_5F_lexique * inCompiler) {
   outArgument_outPiccoloDeviceModel.drop () ; // Release 'out' argument
   outArgument_outDeviceName.drop () ; // Release 'out' argument
@@ -6102,12 +6102,12 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
   outArgument_outBootloaderRoutineDeclarationList.drop () ; // Release 'out' argument
   outArgument_outUserRoutineDeclarationList.drop () ; // Release 'out' argument
   outArgument_outBootloaderReservedROMsize.drop () ; // Release 'out' argument
-  GGS_lstring var__5F_bootloaderName_4447 ;
-  GGS_lstring var_deviceName_4482 ;
-  GGS__5B_ramDefinition_5D_ var__5F_sharedRamDefinitionList_4650 ;
-  GGS_string var__5F_listFileContents_4685 ;
-  nt_parse_5F_bootloader_ (var__5F_bootloaderName_4447, var_deviceName_4482, outArgument_outBootloaderRoutineDeclarationList, outArgument_outBootloaderReservedRAMmap, outArgument_outBootloaderReservedROMsize, outArgument_outUserRoutineDeclarationList, var__5F_sharedRamDefinitionList_4650, var__5F_listFileContents_4685, outArgument_outPiccoloDeviceModel, outArgument_outAccessBankSplitOffset, outArgument_outRamBank, outArgument_outRegisterTable, inCompiler) ;
-  outArgument_outDeviceName = var_deviceName_4482.readProperty_string () ;
+  GGS_LocatedString var__5F_bootloaderName_4501 ;
+  GGS_LocatedString var_deviceName_4542 ;
+  GGS__5B_ramDefinition_5D_ var__5F_sharedRamDefinitionList_4710 ;
+  GGS_String var__5F_listFileContents_4745 ;
+  nt_parse_5F_bootloader_ (var__5F_bootloaderName_4501, var_deviceName_4542, outArgument_outBootloaderRoutineDeclarationList, outArgument_outBootloaderReservedRAMmap, outArgument_outBootloaderReservedROMsize, outArgument_outUserRoutineDeclarationList, var__5F_sharedRamDefinitionList_4710, var__5F_listFileContents_4745, outArgument_outPiccoloDeviceModel, outArgument_outAccessBankSplitOffset, outArgument_outRamBank, outArgument_outRegisterTable, inCompiler) ;
+  outArgument_outDeviceName = var_deviceName_4542.readProperty_string () ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -6120,29 +6120,29 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
 
 void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader_5F_syntax_routine_5F_declaration_i2_ (GGS__5B_routineDeclaration_5D_ & ioArgument_ioRoutineDefinitionList,
                                                                                                                        Lexique_piccolo_5F_lexique * inCompiler) {
-  GGS_bool var_noreturn_4993 ;
+  GGS_Bool var_noreturn_5053 ;
   switch (select_pic_31__38__5F_bootloader_5F_syntax_3 (inCompiler)) {
   case 1: {
-    var_noreturn_4993 = GGS_bool (false) ;
+    var_noreturn_5053 = GGS_Bool (false) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_noreturn COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 169)) ;
-    var_noreturn_4993 = GGS_bool (true) ;
+    var_noreturn_5053 = GGS_Bool (true) ;
   } break ;
   default:
     break ;
   }
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_routine COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 172)) ;
-  GGS_lstring var_routineName_5120 = inCompiler->synthetizedAttribute_tokenString () ;
+  GGS_LocatedString var_routineName_5186 = inCompiler->synthetizedAttribute_tokenString () ;
   inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_identifier COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 173)) ;
-  GGS_lu_33__32_ var_requiredBank_5145 ;
-  GGS_lu_33__32_ var_returnedBank_5170 ;
-  GGS_bool var_preservesBank_5195 ;
+  GGS_LocatedU_33__32_ var_requiredBank_5217 ;
+  GGS_LocatedU_33__32_ var_returnedBank_5248 ;
+  GGS_Bool var_preservesBank_5273 ;
   switch (select_pic_31__38__5F_bootloader_5F_syntax_4 (inCompiler)) {
   case 1: {
-    var_requiredBank_5145 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 178)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 178)), inCompiler COMMA_HERE) ;
-    var_returnedBank_5170 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 179)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 179)), inCompiler COMMA_HERE) ;
-    var_preservesBank_5195 = GGS_bool (false) ;
+    var_requiredBank_5217 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 178)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 178)), inCompiler COMMA_HERE) ;
+    var_returnedBank_5248 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 179)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 179)), inCompiler COMMA_HERE) ;
+    var_preservesBank_5273 = GGS_Bool (false) ;
   } break ;
   case 2: {
     inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_bank COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 182)) ;
@@ -6152,35 +6152,35 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_preserved COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 185)) ;
       GalgasBool test_0 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_0) {
-        test_0 = var_noreturn_4993.boolEnum () ;
+        test_0 = var_noreturn_5053.boolEnum () ;
         if (GalgasBool::boolTrue == test_0) {
           GenericArray <FixItDescription> fixItArray1 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 187)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:preserved\" setting"), fixItArray1  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 187)) ;
+          inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 187)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:preserved\" setting"), fixItArray1  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 187)) ;
         }
       }
-      var_preservesBank_5195 = GGS_bool (true) ;
-      var_requiredBank_5145 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 190)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 190)), inCompiler COMMA_HERE) ;
-      var_returnedBank_5170 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 191)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 191)), inCompiler COMMA_HERE) ;
+      var_preservesBank_5273 = GGS_Bool (true) ;
+      var_requiredBank_5217 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 190)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 190)), inCompiler COMMA_HERE) ;
+      var_returnedBank_5248 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 191)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 191)), inCompiler COMMA_HERE) ;
     } break ;
     case 2: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_requires COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 193)) ;
-      var_requiredBank_5145 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      var_requiredBank_5217 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 194)) ;
-      var_preservesBank_5195 = GGS_bool (false) ;
+      var_preservesBank_5273 = GGS_Bool (false) ;
       switch (select_pic_31__38__5F_bootloader_5F_syntax_6 (inCompiler)) {
       case 1: {
-        var_returnedBank_5170 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 197)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 197)), inCompiler COMMA_HERE) ;
+        var_returnedBank_5248 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 197)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 197)), inCompiler COMMA_HERE) ;
       } break ;
       case 2: {
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ensures COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 199)) ;
-        var_returnedBank_5170 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+        var_returnedBank_5248 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
         inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 200)) ;
         GalgasBool test_2 = GalgasBool::boolTrue ;
         if (GalgasBool::boolTrue == test_2) {
-          test_2 = var_noreturn_4993.boolEnum () ;
+          test_2 = var_noreturn_5053.boolEnum () ;
           if (GalgasBool::boolTrue == test_2) {
             GenericArray <FixItDescription> fixItArray3 ;
-            inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 202)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray3  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 202)) ;
+            inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 202)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray3  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 202)) ;
           }
         }
       } break ;
@@ -6190,18 +6190,18 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
     } break ;
     case 3: {
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_ensures COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 206)) ;
-      var_returnedBank_5170 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
+      var_returnedBank_5248 = inCompiler->synthetizedAttribute_uint_33__32_value () ;
       inCompiler->acceptTerminal (Lexique_piccolo_5F_lexique::kToken_integer COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 207)) ;
       GalgasBool test_4 = GalgasBool::boolTrue ;
       if (GalgasBool::boolTrue == test_4) {
-        test_4 = var_noreturn_4993.boolEnum () ;
+        test_4 = var_noreturn_5053.boolEnum () ;
         if (GalgasBool::boolTrue == test_4) {
           GenericArray <FixItDescription> fixItArray5 ;
-          inCompiler->emitSemanticError (GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 209)), GGS_string ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray5  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 209)) ;
+          inCompiler->emitSemanticError (GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 209)), GGS_String ("a \"noreturn\" routine cannot accept \"bank:returned\" setting"), fixItArray5  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 209)) ;
         }
       }
-      var_preservesBank_5195 = GGS_bool (false) ;
-      var_requiredBank_5145 = GGS_lu_33__32_::init_21__21_ (GGS_u_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 212)), GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 212)), inCompiler COMMA_HERE) ;
+      var_preservesBank_5273 = GGS_Bool (false) ;
+      var_requiredBank_5217 = GGS_LocatedU_33__32_::init_21__21_ (GGS_U_33__32_::class_func_max (SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 212)), GGS_Location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 212)), inCompiler COMMA_HERE) ;
     } break ;
     default:
       break ;
@@ -6210,7 +6210,7 @@ void cParser_pic_31__38__5F_bootloader_5F_syntax::rule_pic_31__38__5F_bootloader
   default:
     break ;
   }
-  ioArgument_ioRoutineDefinitionList.plusPlusAssignOperation (GGS_routineDeclaration::init_21__21__21__21__21_ (var_routineName_5120, var_requiredBank_5145, var_returnedBank_5170, var_preservesBank_5195, var_noreturn_4993, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 216)) ;
+  ioArgument_ioRoutineDefinitionList.plusPlusAssignOperation (GGS_routineDeclaration::init_21__21__21__21__21_ (var_routineName_5186, var_requiredBank_5217, var_returnedBank_5248, var_preservesBank_5273, var_noreturn_5053, inCompiler COMMA_HERE)  COMMA_SOURCE_FILE ("pic18_bootloader_syntax.galgas4", 216)) ;
 }
 
 //------------------------------------------------------------------------------------------------
@@ -6321,7 +6321,7 @@ void GGS__5B_pic_31__38_MacroDefinition_5D_::plusPlusAssignOperation (const GGS_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_pic_31__38_MacroDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_pic_31__38_MacroDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -6333,15 +6333,15 @@ GGS_string GGS__5B_pic_31__38_MacroDefinition_5D_::getter_description (UNUSED_LO
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -6395,7 +6395,7 @@ void GGS__5B_pic_31__38_MacroDefinition_5D_::setter_removeAll (Compiler * /* inC
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_pic_31__38_MacroDefinition_5D_::setter_insert (const GGS_pic_31__38_MacroDefinition inValue,
-                                                            const GGS_u_33__32_ inInsertionIndex,
+                                                            const GGS_U_33__32_ inInsertionIndex,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -6416,7 +6416,7 @@ void GGS__5B_pic_31__38_MacroDefinition_5D_::setter_insert (const GGS_pic_31__38
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_pic_31__38_MacroDefinition_5D_::setter_remove (GGS_pic_31__38_MacroDefinition & outValue,
-                                                            const GGS_u_33__32_ inRemoveIndex,
+                                                            const GGS_U_33__32_ inRemoveIndex,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -6472,7 +6472,7 @@ void GGS__5B_pic_31__38_MacroDefinition_5D_::setter_removeLast (GGS_pic_31__38_M
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                      Compiler * inCompiler
                                                                                                      COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_MacroDefinition_5D_ result ;
@@ -6501,7 +6501,7 @@ GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::g
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_MacroDefinition_5D_ result ;
@@ -6530,8 +6530,8 @@ GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::g
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                               const GGS_u_33__32_ & inLength,
+GGS__5B_pic_31__38_MacroDefinition_5D_ GGS__5B_pic_31__38_MacroDefinition_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                               const GGS_U_33__32_ & inLength,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_MacroDefinition_5D_ result ;
@@ -6599,7 +6599,7 @@ GGS_pic_31__38_MacroDefinition GGS__5B_pic_31__38_MacroDefinition_5D_::getter_la
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroDefinition GGS__5B_pic_31__38_MacroDefinition_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_pic_31__38_MacroDefinition GGS__5B_pic_31__38_MacroDefinition_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                            Compiler * inCompiler
                                                                                            COMMA_LOCATION_ARGS) const {
   GGS_pic_31__38_MacroDefinition result ;
@@ -6621,7 +6621,7 @@ GGS_pic_31__38_MacroDefinition GGS__5B_pic_31__38_MacroDefinition_5D_::readSubsc
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_pic_31__38_MacroDefinition_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_pic_31__38_MacroDefinition_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                   const GGS_pic_31__38_MacroDefinition inValue,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) {
@@ -6698,8 +6698,8 @@ GGS_pic_31__38_MacroDefinition & GGS_pic_31__38_MacroDefinition::operator = (con
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_pic_31__38_MacroDefinition GGS_pic_31__38_MacroDefinition::init_21__21__21_ (const GGS_lstring & in_mMacroName,
-                                                                                 const GGS__5B_lstring_5D_ & in_mConstantNameList,
+GGS_pic_31__38_MacroDefinition GGS_pic_31__38_MacroDefinition::init_21__21__21_ (const GGS_LocatedString & in_mMacroName,
+                                                                                 const GGS__5B_LocatedString_5D_ & in_mConstantNameList,
                                                                                  const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
@@ -6718,8 +6718,8 @@ void GGS_pic_31__38_MacroDefinition::setInitializedProperties (Compiler * /* inC
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroDefinition::GGS_pic_31__38_MacroDefinition (const GGS_lstring & inOperand0,
-                                                                const GGS__5B_lstring_5D_ & inOperand1,
+GGS_pic_31__38_MacroDefinition::GGS_pic_31__38_MacroDefinition (const GGS_LocatedString & inOperand0,
+                                                                const GGS__5B_LocatedString_5D_ & inOperand1,
                                                                 const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inOperand2) :
 mProperty_mMacroName (inOperand0),
 mProperty_mConstantNameList (inOperand1),
@@ -6742,14 +6742,14 @@ void GGS_pic_31__38_MacroDefinition::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_pic_31__38_MacroDefinition::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_pic_31__38_MacroDefinition::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@pic18MacroDefinition" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6809,7 +6809,7 @@ void GGS__5B_checkpic_5D_::plusPlusAssignOperation (const GGS_checkpic & inValue
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_checkpic_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_checkpic_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -6821,15 +6821,15 @@ GGS_string GGS__5B_checkpic_5D_::getter_description (UNUSED_LOCATION_ARGS) const
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_checkpic_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_checkpic_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -6883,7 +6883,7 @@ void GGS__5B_checkpic_5D_::setter_removeAll (Compiler * /* inCompiler */
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_checkpic_5D_::setter_insert (const GGS_checkpic inValue,
-                                          const GGS_u_33__32_ inInsertionIndex,
+                                          const GGS_U_33__32_ inInsertionIndex,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -6904,7 +6904,7 @@ void GGS__5B_checkpic_5D_::setter_insert (const GGS_checkpic inValue,
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_checkpic_5D_::setter_remove (GGS_checkpic & outValue,
-                                          const GGS_u_33__32_ inRemoveIndex,
+                                          const GGS_U_33__32_ inRemoveIndex,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -6960,7 +6960,7 @@ void GGS__5B_checkpic_5D_::setter_removeLast (GGS_checkpic & outValue,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_checkpic_5D_ result ;
@@ -6989,7 +6989,7 @@ GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_removingFirst (const GGS_u_33_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_checkpic_5D_ result ;
@@ -7018,8 +7018,8 @@ GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_removingLast (const GGS_u_33__
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                           const GGS_u_33__32_ & inLength,
+GGS__5B_checkpic_5D_ GGS__5B_checkpic_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                           const GGS_U_33__32_ & inLength,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_checkpic_5D_ result ;
@@ -7087,7 +7087,7 @@ GGS_checkpic GGS__5B_checkpic_5D_::getter_last (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_checkpic GGS__5B_checkpic_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_checkpic GGS__5B_checkpic_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   GGS_checkpic result ;
@@ -7109,7 +7109,7 @@ GGS_checkpic GGS__5B_checkpic_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inI
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_checkpic_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_checkpic_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                 const GGS_checkpic inValue,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
@@ -7183,8 +7183,8 @@ GGS_checkpic & GGS_checkpic::operator = (const GGS_checkpic & inSource) {
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_checkpic GGS_checkpic::init_21__21_ (const GGS_location & in_mErrorLocation,
-                                         const GGS__5B_lstring_5D_ & in_mValueList,
+GGS_checkpic GGS_checkpic::init_21__21_ (const GGS_Location & in_mErrorLocation,
+                                         const GGS__5B_LocatedString_5D_ & in_mValueList,
                                          Compiler * inCompiler
                                          COMMA_UNUSED_LOCATION_ARGS) {
   GGS_checkpic result ;
@@ -7201,8 +7201,8 @@ void GGS_checkpic::setInitializedProperties (Compiler * /* inCompiler */) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_checkpic::GGS_checkpic (const GGS_location & inOperand0,
-                            const GGS__5B_lstring_5D_ & inOperand1) :
+GGS_checkpic::GGS_checkpic (const GGS_Location & inOperand0,
+                            const GGS__5B_LocatedString_5D_ & inOperand1) :
 mProperty_mErrorLocation (inOperand0),
 mProperty_mValueList (inOperand1) {
 }
@@ -7222,14 +7222,14 @@ void GGS_checkpic::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_checkpic::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_checkpic::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@checkpic" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7302,20 +7302,20 @@ static const char * gEnumNameArrayFor_pic_31__38_RegisterComparison [7] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_RegisterComparison::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_pic_31__38_RegisterComparison::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_pic_31__38_RegisterComparison::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_pic_31__38_RegisterComparison::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_pic_31__38_RegisterComparison [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -7324,52 +7324,52 @@ GGS_string GGS_pic_31__38_RegisterComparison::getter_description (UNUSED_LOCATIO
 //  Extension Getter @conditional_branch.condition
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_condition (const GGS_conditional_5F_branch & inObject,
+GGS_String extensionGetter_condition (const GGS_conditional_5F_branch & inObject,
                                       Compiler * /* inCompiler */
                                       COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_conditional_5F_branch temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_conditional_5F_branch::Enumeration::invalid:
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bz:
     {
-      result = GGS_string ("Z") ;
+      result = GGS_String ("Z") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnz:
     {
-      result = GGS_string ("NZ") ;
+      result = GGS_String ("NZ") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bn:
     {
-      result = GGS_string ("N") ;
+      result = GGS_String ("N") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnn:
     {
-      result = GGS_string ("NN") ;
+      result = GGS_String ("NN") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bc:
     {
-      result = GGS_string ("C") ;
+      result = GGS_String ("C") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnc:
     {
-      result = GGS_string ("NC") ;
+      result = GGS_String ("NC") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bov:
     {
-      result = GGS_string ("OV") ;
+      result = GGS_String ("OV") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnov:
     {
-      result = GGS_string ("NOV") ;
+      result = GGS_String ("NOV") ;
     }
     break ;
   }
@@ -7383,47 +7383,47 @@ GGS_string extensionGetter_condition (const GGS_conditional_5F_branch & inObject
 //  Extension Getter @pic18InstructionWithNoOperandKind.assemblyCode
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_assemblyCode (const GGS_pic_31__38_InstructionWithNoOperandKind & inObject,
+GGS_String extensionGetter_assemblyCode (const GGS_pic_31__38_InstructionWithNoOperandKind & inObject,
                                          Compiler * /* inCompiler */
                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_pic_31__38_InstructionWithNoOperandKind temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::invalid:
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_clrwdt:
     {
-      result = GGS_string ("CLRWDT") ;
+      result = GGS_String ("CLRWDT") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_daw:
     {
-      result = GGS_string ("DAW") ;
+      result = GGS_String ("DAW") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_nop:
     {
-      result = GGS_string ("NOP") ;
+      result = GGS_String ("NOP") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_pop:
     {
-      result = GGS_string ("POP") ;
+      result = GGS_String ("POP") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_push:
     {
-      result = GGS_string ("PUSH") ;
+      result = GGS_String ("PUSH") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_reset:
     {
-      result = GGS_string ("RESET") ;
+      result = GGS_String ("RESET") ;
     }
     break ;
   case GGS_pic_31__38_InstructionWithNoOperandKind::Enumeration::enum_sleep:
     {
-      result = GGS_string ("SLEEP") ;
+      result = GGS_String ("SLEEP") ;
     }
     break ;
   }
@@ -7530,20 +7530,20 @@ static const char * gEnumNameArrayFor_FA_5F_instruction_5F_base_5F_code [10] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_FA_5F_instruction_5F_base_5F_code::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_FA_5F_instruction_5F_base_5F_code::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_FA_5F_instruction_5F_base_5F_code::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_FA_5F_instruction_5F_base_5F_code::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_FA_5F_instruction_5F_base_5F_code [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -7552,27 +7552,27 @@ GGS_string GGS_FA_5F_instruction_5F_base_5F_code::getter_description (UNUSED_LOC
 //  Extension Getter @bit_oriented_op.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_bit_5F_oriented_5F_op & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_bit_5F_oriented_5F_op & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_bit_5F_oriented_5F_op temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_bit_5F_oriented_5F_op::Enumeration::invalid:
     break ;
   case GGS_bit_5F_oriented_5F_op::Enumeration::enum_bcf:
     {
-      result = GGS_string ("BCF") ;
+      result = GGS_String ("BCF") ;
     }
     break ;
   case GGS_bit_5F_oriented_5F_op::Enumeration::enum_bsf:
     {
-      result = GGS_string ("BSF") ;
+      result = GGS_String ("BSF") ;
     }
     break ;
   case GGS_bit_5F_oriented_5F_op::Enumeration::enum_btg:
     {
-      result = GGS_string ("BTG") ;
+      result = GGS_String ("BTG") ;
     }
     break ;
   }
@@ -7586,52 +7586,52 @@ GGS_string extensionGetter_mnemonic (const GGS_bit_5F_oriented_5F_op & inObject,
 //  Extension Getter @conditional_branch.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_conditional_5F_branch & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_conditional_5F_branch & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_conditional_5F_branch temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_conditional_5F_branch::Enumeration::invalid:
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bz:
     {
-      result = GGS_string ("BZ") ;
+      result = GGS_String ("BZ") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnz:
     {
-      result = GGS_string ("BNZ") ;
+      result = GGS_String ("BNZ") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bn:
     {
-      result = GGS_string ("BN") ;
+      result = GGS_String ("BN") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnn:
     {
-      result = GGS_string ("BNN") ;
+      result = GGS_String ("BNN") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bc:
     {
-      result = GGS_string ("BC") ;
+      result = GGS_String ("BC") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnc:
     {
-      result = GGS_string ("BNC") ;
+      result = GGS_String ("BNC") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bov:
     {
-      result = GGS_string ("BOV") ;
+      result = GGS_String ("BOV") ;
     }
     break ;
   case GGS_conditional_5F_branch::Enumeration::enum_bnov:
     {
-      result = GGS_string ("BNOV") ;
+      result = GGS_String ("BNOV") ;
     }
     break ;
   }
@@ -7645,47 +7645,47 @@ GGS_string extensionGetter_mnemonic (const GGS_conditional_5F_branch & inObject,
 //  Extension Getter @literal_instruction_opcode.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_literal_5F_instruction_5F_opcode & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_literal_5F_instruction_5F_opcode & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_literal_5F_instruction_5F_opcode temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::invalid:
     break ;
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::enum_addlw:
     {
-      result = GGS_string ("ADDLW") ;
+      result = GGS_String ("ADDLW") ;
     }
     break ;
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::enum_andlw:
     {
-      result = GGS_string ("ANDLW") ;
+      result = GGS_String ("ANDLW") ;
     }
     break ;
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::enum_iorlw:
     {
-      result = GGS_string ("IORLW") ;
+      result = GGS_String ("IORLW") ;
     }
     break ;
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::enum_movlw:
     {
-      result = GGS_string ("MOVLW") ;
+      result = GGS_String ("MOVLW") ;
     }
     break ;
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::enum_mullw:
     {
-      result = GGS_string ("MULLW") ;
+      result = GGS_String ("MULLW") ;
     }
     break ;
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::enum_sublw:
     {
-      result = GGS_string ("SUBLW") ;
+      result = GGS_String ("SUBLW") ;
     }
     break ;
   case GGS_literal_5F_instruction_5F_opcode::Enumeration::enum_xorlw:
     {
-      result = GGS_string ("XORLW") ;
+      result = GGS_String ("XORLW") ;
     }
     break ;
   }
@@ -7699,32 +7699,32 @@ GGS_string extensionGetter_mnemonic (const GGS_literal_5F_instruction_5F_opcode 
 //  Extension Getter @tableAccessOption.mnemonic
 //--------------------------------------------------------------------------------------------------
 
-GGS_string extensionGetter_mnemonic (const GGS_tableAccessOption & inObject,
+GGS_String extensionGetter_mnemonic (const GGS_tableAccessOption & inObject,
                                      Compiler * /* inCompiler */
                                      COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_string result ; // Returned variable
+  GGS_String result ; // Returned variable
   const GGS_tableAccessOption temp_0 = inObject ;
   switch (temp_0.enumValue ()) {
   case GGS_tableAccessOption::Enumeration::invalid:
     break ;
   case GGS_tableAccessOption::Enumeration::enum_simpleAccess:
     {
-      result = GGS_string ("*") ;
+      result = GGS_String ("*") ;
     }
     break ;
   case GGS_tableAccessOption::Enumeration::enum_postIncrement:
     {
-      result = GGS_string ("*+") ;
+      result = GGS_String ("*+") ;
     }
     break ;
   case GGS_tableAccessOption::Enumeration::enum_postDecrement:
     {
-      result = GGS_string ("*-") ;
+      result = GGS_String ("*-") ;
     }
     break ;
   case GGS_tableAccessOption::Enumeration::enum_preIncrement:
     {
-      result = GGS_string ("+*") ;
+      result = GGS_String ("+*") ;
     }
     break ;
   }
@@ -7791,7 +7791,7 @@ void GGS__5B_immediatLocatedExpression_5D_::plusPlusAssignOperation (const GGS_i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_immediatLocatedExpression_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_immediatLocatedExpression_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -7803,15 +7803,15 @@ GGS_string GGS__5B_immediatLocatedExpression_5D_::getter_description (UNUSED_LOC
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_immediatLocatedExpression_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_immediatLocatedExpression_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -7865,7 +7865,7 @@ void GGS__5B_immediatLocatedExpression_5D_::setter_removeAll (Compiler * /* inCo
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_immediatLocatedExpression_5D_::setter_insert (const GGS_immediatLocatedExpression inValue,
-                                                           const GGS_u_33__32_ inInsertionIndex,
+                                                           const GGS_U_33__32_ inInsertionIndex,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -7886,7 +7886,7 @@ void GGS__5B_immediatLocatedExpression_5D_::setter_insert (const GGS_immediatLoc
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_immediatLocatedExpression_5D_::setter_remove (GGS_immediatLocatedExpression & outValue,
-                                                           const GGS_u_33__32_ inRemoveIndex,
+                                                           const GGS_U_33__32_ inRemoveIndex,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -7942,7 +7942,7 @@ void GGS__5B_immediatLocatedExpression_5D_::setter_removeLast (GGS_immediatLocat
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                    Compiler * inCompiler
                                                                                                    COMMA_LOCATION_ARGS) const {
   GGS__5B_immediatLocatedExpression_5D_ result ;
@@ -7971,7 +7971,7 @@ GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::get
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) const {
   GGS__5B_immediatLocatedExpression_5D_ result ;
@@ -8000,8 +8000,8 @@ GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::get
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                             const GGS_u_33__32_ & inLength,
+GGS__5B_immediatLocatedExpression_5D_ GGS__5B_immediatLocatedExpression_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                             const GGS_U_33__32_ & inLength,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) const {
   GGS__5B_immediatLocatedExpression_5D_ result ;
@@ -8069,7 +8069,7 @@ GGS_immediatLocatedExpression GGS__5B_immediatLocatedExpression_5D_::getter_last
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_immediatLocatedExpression GGS__5B_immediatLocatedExpression_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_immediatLocatedExpression GGS__5B_immediatLocatedExpression_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                          Compiler * inCompiler
                                                                                          COMMA_LOCATION_ARGS) const {
   GGS_immediatLocatedExpression result ;
@@ -8091,7 +8091,7 @@ GGS_immediatLocatedExpression GGS__5B_immediatLocatedExpression_5D_::readSubscri
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_immediatLocatedExpression_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_immediatLocatedExpression_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                  const GGS_immediatLocatedExpression inValue,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
@@ -8198,7 +8198,7 @@ void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::plusPlusAssignOperation (cons
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -8210,15 +8210,15 @@ GGS_string GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_description (UNU
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -8272,7 +8272,7 @@ void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::setter_removeAll (Compiler * 
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::setter_insert (const GGS_pic_31__38_BlockInstructionBlock inValue,
-                                                                  const GGS_u_33__32_ inInsertionIndex,
+                                                                  const GGS_U_33__32_ inInsertionIndex,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -8293,7 +8293,7 @@ void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::setter_insert (const GGS_pic_
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::setter_remove (GGS_pic_31__38_BlockInstructionBlock & outValue,
-                                                                  const GGS_u_33__32_ inRemoveIndex,
+                                                                  const GGS_U_33__32_ inRemoveIndex,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -8349,7 +8349,7 @@ void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::setter_removeLast (GGS_pic_31
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_BlockInstructionBlock_5D_ result ;
@@ -8378,7 +8378,7 @@ GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstruction
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                                                 Compiler * inCompiler
                                                                                                                 COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_BlockInstructionBlock_5D_ result ;
@@ -8407,8 +8407,8 @@ GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstruction
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                                           const GGS_u_33__32_ & inLength,
+GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS__5B_pic_31__38_BlockInstructionBlock_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                                           const GGS_U_33__32_ & inLength,
                                                                                                            Compiler * inCompiler
                                                                                                            COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_BlockInstructionBlock_5D_ result ;
@@ -8476,7 +8476,7 @@ GGS_pic_31__38_BlockInstructionBlock GGS__5B_pic_31__38_BlockInstructionBlock_5D
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_BlockInstructionBlock GGS__5B_pic_31__38_BlockInstructionBlock_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_pic_31__38_BlockInstructionBlock GGS__5B_pic_31__38_BlockInstructionBlock_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                                        Compiler * inCompiler
                                                                                                        COMMA_LOCATION_ARGS) const {
   GGS_pic_31__38_BlockInstructionBlock result ;
@@ -8498,7 +8498,7 @@ GGS_pic_31__38_BlockInstructionBlock GGS__5B_pic_31__38_BlockInstructionBlock_5D
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_pic_31__38_BlockInstructionBlock_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                                         const GGS_pic_31__38_BlockInstructionBlock inValue,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) {
@@ -8578,10 +8578,10 @@ GGS_pic_31__38_BlockInstructionBlock & GGS_pic_31__38_BlockInstructionBlock::ope
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_pic_31__38_BlockInstructionBlock GGS_pic_31__38_BlockInstructionBlock::init_21__21__21__21_ (const GGS_lstring & in_mBlockName,
+GGS_pic_31__38_BlockInstructionBlock GGS_pic_31__38_BlockInstructionBlock::init_21__21__21__21_ (const GGS_LocatedString & in_mBlockName,
                                                                                                  const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
                                                                                                  const GGS_abstractBlockTerminationForBlockInstruction & in_mBlockTerminaisonForBlockInstruction,
-                                                                                                 const GGS_location & in_mEndOfBlock,
+                                                                                                 const GGS_Location & in_mEndOfBlock,
                                                                                                  Compiler * inCompiler
                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_pic_31__38_BlockInstructionBlock result ;
@@ -8600,10 +8600,10 @@ void GGS_pic_31__38_BlockInstructionBlock::setInitializedProperties (Compiler * 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_BlockInstructionBlock::GGS_pic_31__38_BlockInstructionBlock (const GGS_lstring & inOperand0,
+GGS_pic_31__38_BlockInstructionBlock::GGS_pic_31__38_BlockInstructionBlock (const GGS_LocatedString & inOperand0,
                                                                             const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inOperand1,
                                                                             const GGS_abstractBlockTerminationForBlockInstruction & inOperand2,
-                                                                            const GGS_location & inOperand3) :
+                                                                            const GGS_Location & inOperand3) :
 mProperty_mBlockName (inOperand0),
 mProperty_mInstructionList (inOperand1),
 mProperty_mBlockTerminaisonForBlockInstruction (inOperand2),
@@ -8627,14 +8627,14 @@ void GGS_pic_31__38_BlockInstructionBlock::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_pic_31__38_BlockInstructionBlock::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_pic_31__38_BlockInstructionBlock::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@pic18BlockInstructionBlock" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8694,7 +8694,7 @@ void GGS__5B_pic_31__38_DoWhilePart_5D_::plusPlusAssignOperation (const GGS_pic_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS__5B_pic_31__38_DoWhilePart_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS__5B_pic_31__38_DoWhilePart_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -8706,15 +8706,15 @@ GGS_string GGS__5B_pic_31__38_DoWhilePart_5D_::getter_description (UNUSED_LOCATI
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedArray.count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedArray.count ())) ;
   }
   return result ;
 }
@@ -8768,7 +8768,7 @@ void GGS__5B_pic_31__38_DoWhilePart_5D_::setter_removeAll (Compiler * /* inCompi
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_pic_31__38_DoWhilePart_5D_::setter_insert (const GGS_pic_31__38_DoWhilePart inValue,
-                                                        const GGS_u_33__32_ inInsertionIndex,
+                                                        const GGS_U_33__32_ inInsertionIndex,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
   if (isValid () && inInsertionIndex.isValid ()) {
@@ -8789,7 +8789,7 @@ void GGS__5B_pic_31__38_DoWhilePart_5D_::setter_insert (const GGS_pic_31__38_DoW
 //--------------------------------------------------------------------------------------------------
 
 void GGS__5B_pic_31__38_DoWhilePart_5D_::setter_remove (GGS_pic_31__38_DoWhilePart & outValue,
-                                                        const GGS_u_33__32_ inRemoveIndex,
+                                                        const GGS_U_33__32_ inRemoveIndex,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) {
   outValue.drop () ;
@@ -8845,7 +8845,7 @@ void GGS__5B_pic_31__38_DoWhilePart_5D_::setter_removeLast (GGS_pic_31__38_DoWhi
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_removingFirst (const GGS_u_33__32_ & inCount,
+GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_removingFirst (const GGS_U_33__32_ & inCount,
                                                                                              Compiler * inCompiler
                                                                                              COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_DoWhilePart_5D_ result ;
@@ -8874,7 +8874,7 @@ GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_re
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_removingLast (const GGS_u_33__32_ & inCount,
+GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_removingLast (const GGS_U_33__32_ & inCount,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_DoWhilePart_5D_ result ;
@@ -8903,8 +8903,8 @@ GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_re
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_sublist (const GGS_u_33__32_ & inStartIndex,
-                                                                                       const GGS_u_33__32_ & inLength,
+GGS__5B_pic_31__38_DoWhilePart_5D_ GGS__5B_pic_31__38_DoWhilePart_5D_::getter_sublist (const GGS_U_33__32_ & inStartIndex,
+                                                                                       const GGS_U_33__32_ & inLength,
                                                                                        Compiler * inCompiler
                                                                                        COMMA_LOCATION_ARGS) const {
   GGS__5B_pic_31__38_DoWhilePart_5D_ result ;
@@ -8972,7 +8972,7 @@ GGS_pic_31__38_DoWhilePart GGS__5B_pic_31__38_DoWhilePart_5D_::getter_last (Comp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_DoWhilePart GGS__5B_pic_31__38_DoWhilePart_5D_::readSubscript__3F_ (const GGS_u_33__32_ & inIndex,
+GGS_pic_31__38_DoWhilePart GGS__5B_pic_31__38_DoWhilePart_5D_::readSubscript__3F_ (const GGS_U_33__32_ & inIndex,
                                                                                    Compiler * inCompiler
                                                                                    COMMA_LOCATION_ARGS) const {
   GGS_pic_31__38_DoWhilePart result ;
@@ -8994,7 +8994,7 @@ GGS_pic_31__38_DoWhilePart GGS__5B_pic_31__38_DoWhilePart_5D_::readSubscript__3F
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS__5B_pic_31__38_DoWhilePart_5D_::writeSubscript__3F_ (const GGS_u_33__32_ inIndex,
+void GGS__5B_pic_31__38_DoWhilePart_5D_::writeSubscript__3F_ (const GGS_U_33__32_ inIndex,
                                                               const GGS_pic_31__38_DoWhilePart inValue,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) {
@@ -9085,7 +9085,7 @@ GGS_bootloaderReservedRAMmap GGS_bootloaderReservedRAMmap::init (LOCATION_ARGS) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_bootloaderReservedRAMmap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_bootloaderReservedRAMmap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -9097,36 +9097,36 @@ GGS_string GGS_bootloaderReservedRAMmap::getter_description (UNUSED_LOCATION_ARG
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_bootloaderReservedRAMmap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_bootloaderReservedRAMmap::getter_contains (const GGS_String & inKey
                                                         COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_bootloaderReservedRAMmap::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_bootloaderReservedRAMmap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_bootloaderReservedRAMmap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_bootloaderReservedRAMmap::getter_locationForKey (const GGS_String & inKey,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_bootloaderReservedRAMmap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -9143,10 +9143,10 @@ GGS_location GGS_bootloaderReservedRAMmap::getter_locationForKey (const GGS_stri
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_bootloaderReservedRAMmap::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_bootloaderReservedRAMmap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -9187,14 +9187,14 @@ void GGS_bootloaderReservedRAMmap::performInsert (const GGS_bootloaderReservedRA
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -9235,11 +9235,11 @@ GGS_bootloaderReservedRAMmap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_bootloaderReservedRAMmap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_bootloaderReservedRAMmap::getter_keySet (Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -9254,7 +9254,7 @@ void GGS_bootloaderReservedRAMmap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bootloaderReservedRAMmap_2D_element_3F_ GGS_bootloaderReservedRAMmap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_bootloaderReservedRAMmap_2D_element_3F_ GGS_bootloaderReservedRAMmap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_bootloaderReservedRAMmap_2D_element_3F_ result ;
@@ -9274,8 +9274,8 @@ GGS_bootloaderReservedRAMmap_2D_element_3F_ GGS_bootloaderReservedRAMmap::readSu
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap::setter_insertKey (GGS_lstring inLKey,
-                                                     GGS_lu_33__32_ inArgument0,
+void GGS_bootloaderReservedRAMmap::setter_insertKey (GGS_LocatedString inLKey,
+                                                     GGS_LocatedU_33__32_ inArgument0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) {
   const GGS_bootloaderReservedRAMmap_2D_element element (inLKey, inArgument0) ;
@@ -9286,8 +9286,8 @@ void GGS_bootloaderReservedRAMmap::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap::method_searchKey (GGS_lstring inLKey,
-                                                     GGS_lu_33__32_ & outArgument0,
+void GGS_bootloaderReservedRAMmap::method_searchKey (GGS_LocatedString inLKey,
+                                                     GGS_LocatedU_33__32_ & outArgument0,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
   SharedGenericPtrWithValueSemantics <GGS_bootloaderReservedRAMmap_2D_element> info ;
@@ -9309,8 +9309,8 @@ void GGS_bootloaderReservedRAMmap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_bootloaderReservedRAMmap::setter_setMReservedSizeForKey (GGS_lu_33__32_ inValue,
-                                                                  GGS_string inKey,
+void GGS_bootloaderReservedRAMmap::setter_setMReservedSizeForKey (GGS_LocatedU_33__32_ inValue,
+                                                                  GGS_String inKey,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -9345,13 +9345,13 @@ GGS_bootloaderReservedRAMmap_2D_element DownEnumerator_bootloaderReservedRAMmap:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_bootloaderReservedRAMmap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_bootloaderReservedRAMmap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ DownEnumerator_bootloaderReservedRAMmap::current_mReservedSize (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_bootloaderReservedRAMmap::current_mReservedSize (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mReservedSize ;
 }
 
@@ -9372,13 +9372,13 @@ GGS_bootloaderReservedRAMmap_2D_element UpEnumerator_bootloaderReservedRAMmap::c
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_bootloaderReservedRAMmap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_bootloaderReservedRAMmap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ UpEnumerator_bootloaderReservedRAMmap::current_mReservedSize (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_bootloaderReservedRAMmap::current_mReservedSize (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mReservedSize ;
 }
 
@@ -9389,21 +9389,21 @@ GGS_lu_33__32_ UpEnumerator_bootloaderReservedRAMmap::current_mReservedSize (LOC
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyze (cPtr_pic_31__38_PiccoloInstruction * inObject,
-                                  const GGS_u_33__32_ constin_inAccessBankSplitOffset,
+                                  const GGS_U_33__32_ constin_inAccessBankSplitOffset,
                                   GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
                                   const GGS_routineMap constin_inRoutineMap,
                                   const GGS_registerTable constin_inRegisterTable,
                                   const GGS_pic_31__38__5F_dataMap constin_inDataMap,
                                   const GGS_constantMap constin_inConstantMap,
                                   const GGS_pic_31__38_MacroMap constin_inMacroMap,
-                                  GGS_u_33__32_ & io_ioLocalLabelIndex,
+                                  GGS_U_33__32_ & io_ioLocalLabelIndex,
                                   GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ & io_ioGeneratedInstructionList,
-                                  GGS_lstring & io_ioBlockLabel,
-                                  GGS_string & io_ioListFileContents,
-                                  GGS_u_33__32_ & io_ioCurrentBank,
-                                  const GGS_bool constin_inShouldPreserveBSR,
+                                  GGS_LocatedString & io_ioBlockLabel,
+                                  GGS_String & io_ioListFileContents,
+                                  GGS_U_33__32_ & io_ioCurrentBank,
+                                  const GGS_Bool constin_inShouldPreserveBSR,
                                   const GGS_routineKind constin_inRoutineKind,
-                                  GGS_stringset & io_ioUsedRegisters,
+                                  GGS_StringSet & io_ioUsedRegisters,
                                   Compiler * inCompiler
                                   COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -9420,7 +9420,7 @@ void callExtensionMethod_analyze (cPtr_pic_31__38_PiccoloInstruction * inObject,
 
 void callExtensionMethod_addUsedRoutines (cPtr_pic_31__38_PiccoloInstruction * inObject,
                                           const GGS_pic_31__38_MacroMap constin_inMacroMap,
-                                          GGS_stringset & io_ioUsedRoutines,
+                                          GGS_StringSet & io_ioUsedRoutines,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -9460,7 +9460,7 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_nobanksel GGS_pic_31__38_Instruction_5F_nobanksel::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_nobanksel * object = nullptr ;
@@ -9474,7 +9474,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_nobanksel::
-pic_31__38_Instruction_5F_nobanksel_init_21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_nobanksel_init_21_ (const GGS_Location & in_mInstructionLocation,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -9495,7 +9495,7 @@ cPtr_pic_31__38_PiccoloInstruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_nobanksel::cPtr_pic_31__38_Instruction_5F_nobanksel (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_nobanksel::cPtr_pic_31__38_Instruction_5F_nobanksel (const GGS_Location & in_mInstructionLocation,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -9539,7 +9539,7 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_checknobank GGS_pic_31__38_Instruction_5F_checknobank::
-init_21_ (const GGS_location & in_mInstructionLocation,
+init_21_ (const GGS_Location & in_mInstructionLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_checknobank * object = nullptr ;
@@ -9553,7 +9553,7 @@ init_21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_checknobank::
-pic_31__38_Instruction_5F_checknobank_init_21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_checknobank_init_21_ (const GGS_Location & in_mInstructionLocation,
                                                 Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -9574,7 +9574,7 @@ cPtr_pic_31__38_PiccoloInstruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_checknobank::cPtr_pic_31__38_Instruction_5F_checknobank (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_checknobank::cPtr_pic_31__38_Instruction_5F_checknobank (const GGS_Location & in_mInstructionLocation,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -9618,8 +9618,8 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_checkbank GGS_pic_31__38_Instruction_5F_checkbank::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_u_33__32_ & in_mBankIndex,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_U_33__32_ & in_mBankIndex,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_checkbank * object = nullptr ;
@@ -9633,8 +9633,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_checkbank::
-pic_31__38_Instruction_5F_checkbank_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                                  const GGS_u_33__32_ & in_mBankIndex,
+pic_31__38_Instruction_5F_checkbank_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                  const GGS_U_33__32_ & in_mBankIndex,
                                                   Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mBankIndex = in_mBankIndex ;
@@ -9648,9 +9648,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_pic_31__38_Instruction_5F_checkbank::readProperty_mBankIndex (void) const {
+GGS_U_33__32_ GGS_pic_31__38_Instruction_5F_checkbank::readProperty_mBankIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_u_33__32_ () ;
+    return GGS_U_33__32_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_checkbank * p = (cPtr_pic_31__38_Instruction_5F_checkbank *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_checkbank) ;
@@ -9669,8 +9669,8 @@ mProperty_mBankIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_checkbank::cPtr_pic_31__38_Instruction_5F_checkbank (const GGS_location & in_mInstructionLocation,
-                                                                                    const GGS_u_33__32_ & in_mBankIndex,
+cPtr_pic_31__38_Instruction_5F_checkbank::cPtr_pic_31__38_Instruction_5F_checkbank (const GGS_Location & in_mInstructionLocation,
+                                                                                    const GGS_U_33__32_ & in_mBankIndex,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9715,7 +9715,7 @@ GGS_pic_31__38_PiccoloInstruction () {
 
 
 void cPtr_pic_31__38_PiccoloSimpleInstruction::
-pic_31__38_PiccoloSimpleInstruction_init_21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_PiccoloSimpleInstruction_init_21_ (const GGS_Location & in_mInstructionLocation,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
 }
@@ -9736,7 +9736,7 @@ cPtr_pic_31__38_PiccoloInstruction (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_PiccoloSimpleInstruction::cPtr_pic_31__38_PiccoloSimpleInstruction (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_PiccoloSimpleInstruction::cPtr_pic_31__38_PiccoloSimpleInstruction (const GGS_Location & in_mInstructionLocation,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE) {
@@ -9773,9 +9773,9 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_banksel GGS_pic_31__38_Instruction_5F_banksel::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lu_33__32_ & in_mBankIndex,
-                  const GGS_bool & in_mWarningOnUselessBanksel,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedU_33__32_ & in_mBankIndex,
+                  const GGS_Bool & in_mWarningOnUselessBanksel,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_banksel * object = nullptr ;
@@ -9789,9 +9789,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_banksel::
-pic_31__38_Instruction_5F_banksel_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                    const GGS_lu_33__32_ & in_mBankIndex,
-                                                    const GGS_bool & in_mWarningOnUselessBanksel,
+pic_31__38_Instruction_5F_banksel_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                    const GGS_LocatedU_33__32_ & in_mBankIndex,
+                                                    const GGS_Bool & in_mWarningOnUselessBanksel,
                                                     Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mBankIndex = in_mBankIndex ;
@@ -9806,9 +9806,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_pic_31__38_Instruction_5F_banksel::readProperty_mBankIndex (void) const {
+GGS_LocatedU_33__32_ GGS_pic_31__38_Instruction_5F_banksel::readProperty_mBankIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_banksel * p = (cPtr_pic_31__38_Instruction_5F_banksel *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_banksel) ;
@@ -9818,9 +9818,9 @@ GGS_lu_33__32_ GGS_pic_31__38_Instruction_5F_banksel::readProperty_mBankIndex (v
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_Instruction_5F_banksel::readProperty_mWarningOnUselessBanksel (void) const {
+GGS_Bool GGS_pic_31__38_Instruction_5F_banksel::readProperty_mWarningOnUselessBanksel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_banksel * p = (cPtr_pic_31__38_Instruction_5F_banksel *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_banksel) ;
@@ -9840,9 +9840,9 @@ mProperty_mWarningOnUselessBanksel () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_banksel::cPtr_pic_31__38_Instruction_5F_banksel (const GGS_location & in_mInstructionLocation,
-                                                                                const GGS_lu_33__32_ & in_mBankIndex,
-                                                                                const GGS_bool & in_mWarningOnUselessBanksel,
+cPtr_pic_31__38_Instruction_5F_banksel::cPtr_pic_31__38_Instruction_5F_banksel (const GGS_Location & in_mInstructionLocation,
+                                                                                const GGS_LocatedU_33__32_ & in_mBankIndex,
+                                                                                const GGS_Bool & in_mWarningOnUselessBanksel,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -9890,12 +9890,12 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_repetitionStatique GGS_pic_31__38_Instruction_5F_repetitionStatique::
-init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                              const GGS_lstring & in_mConstantName,
+init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                              const GGS_LocatedString & in_mConstantName,
                               const GGS_immediatExpression & in_mLowerBoundExpression,
                               const GGS_immediatExpression & in_mUpperBoundExpression,
                               const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
-                              const GGS_location & in_mEndOfInstruction,
+                              const GGS_Location & in_mEndOfInstruction,
                               Compiler * inCompiler
                               COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_repetitionStatique * object = nullptr ;
@@ -9909,12 +9909,12 @@ init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_repetitionStatique::
-pic_31__38_Instruction_5F_repetitionStatique_init_21__21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                                           const GGS_lstring & in_mConstantName,
+pic_31__38_Instruction_5F_repetitionStatique_init_21__21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                                           const GGS_LocatedString & in_mConstantName,
                                                                            const GGS_immediatExpression & in_mLowerBoundExpression,
                                                                            const GGS_immediatExpression & in_mUpperBoundExpression,
                                                                            const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
-                                                                           const GGS_location & in_mEndOfInstruction,
+                                                                           const GGS_Location & in_mEndOfInstruction,
                                                                            Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mConstantName = in_mConstantName ;
@@ -9932,9 +9932,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_repetitionStatique::readProperty_mConstantName (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_repetitionStatique::readProperty_mConstantName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_repetitionStatique * p = (cPtr_pic_31__38_Instruction_5F_repetitionStatique *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_repetitionStatique) ;
@@ -9980,9 +9980,9 @@ GGS__5B_pic_31__38_PiccoloInstruction_5D_ GGS_pic_31__38_Instruction_5F_repetiti
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_pic_31__38_Instruction_5F_repetitionStatique::readProperty_mEndOfInstruction (void) const {
+GGS_Location GGS_pic_31__38_Instruction_5F_repetitionStatique::readProperty_mEndOfInstruction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_repetitionStatique * p = (cPtr_pic_31__38_Instruction_5F_repetitionStatique *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_repetitionStatique) ;
@@ -10005,12 +10005,12 @@ mProperty_mEndOfInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_repetitionStatique::cPtr_pic_31__38_Instruction_5F_repetitionStatique (const GGS_location & in_mInstructionLocation,
-                                                                                                      const GGS_lstring & in_mConstantName,
+cPtr_pic_31__38_Instruction_5F_repetitionStatique::cPtr_pic_31__38_Instruction_5F_repetitionStatique (const GGS_Location & in_mInstructionLocation,
+                                                                                                      const GGS_LocatedString & in_mConstantName,
                                                                                                       const GGS_immediatExpression & in_mLowerBoundExpression,
                                                                                                       const GGS_immediatExpression & in_mUpperBoundExpression,
                                                                                                       const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
-                                                                                                      const GGS_location & in_mEndOfInstruction,
+                                                                                                      const GGS_Location & in_mEndOfInstruction,
                                                                                                       Compiler * inCompiler
                                                                                                       COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -10040,14 +10040,14 @@ AbstractStrongPtrClass * cPtr_pic_31__38_Instruction_5F_repetitionStatique::dupl
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_generateBlock (cPtr_abstractBlockTerminationForBlockInstruction * inObject,
-                                        const GGS_u_33__32_ constin_inAccessBankSplitOffset,
-                                        const GGS_u_33__32_ constin_inCurrentBank,
+                                        const GGS_U_33__32_ constin_inAccessBankSplitOffset,
+                                        const GGS_U_33__32_ constin_inCurrentBank,
                                         const GGS_registerTable constin_inRegisterTable,
                                         const GGS_constantMap constin_inConstantMap,
-                                        GGS_u_33__32_ & io_ioLocalLabelIndex,
+                                        GGS_U_33__32_ & io_ioLocalLabelIndex,
                                         GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
-                                        GGS_stringset & io_ioUsedRegisters,
-                                        const GGS_string constin_inLabelForBlock,
+                                        GGS_StringSet & io_ioUsedRegisters,
+                                        const GGS_String constin_inLabelForBlock,
                                         GGS_ipic_31__38_AbstractBlockTerminator & out_outTerminator,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) {
@@ -10065,13 +10065,13 @@ void callExtensionMethod_generateBlock (cPtr_abstractBlockTerminationForBlockIns
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_addVisitedBlocks (cPtr_abstractBlockTerminationForBlockInstruction * inObject,
-                                           GGS_stringset & io_ioVisitedBlockSet,
+                                           GGS_StringSet & io_ioVisitedBlockSet,
                                            const GGS_blockInstructionBlockMap constin_inBlockMap,
-                                           const GGS_string constin_inCurrentBlockName,
-                                           const GGS_u_33__32_ constin_inInitialBlockSetting,
+                                           const GGS_String constin_inCurrentBlockName,
+                                           const GGS_U_33__32_ constin_inInitialBlockSetting,
                                            GGS_blockInitialBankSelectionMap & io_ioBlockInitialBankSelectionMap,
-                                           GGS_bool & io_ioContinuesInSequence,
-                                           GGS_bool & io_ioContinueAccessibilityExploration,
+                                           GGS_Bool & io_ioContinuesInSequence,
+                                           GGS_Bool & io_ioContinueAccessibilityExploration,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -10111,7 +10111,7 @@ GGS_abstractBlockTerminationForBlockInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_exitBlockTerminationForBlockInstruction GGS_exitBlockTerminationForBlockInstruction::
-init_21_ (const GGS_location & in_mLocation,
+init_21_ (const GGS_Location & in_mLocation,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_exitBlockTerminationForBlockInstruction * object = nullptr ;
@@ -10125,7 +10125,7 @@ init_21_ (const GGS_location & in_mLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_exitBlockTerminationForBlockInstruction::
-exitBlockTerminationForBlockInstruction_init_21_ (const GGS_location & in_mLocation,
+exitBlockTerminationForBlockInstruction_init_21_ (const GGS_Location & in_mLocation,
                                                   Compiler * /* inCompiler */) {
   mProperty_mLocation = in_mLocation ;
 }
@@ -10138,9 +10138,9 @@ GGS_abstractBlockTerminationForBlockInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_exitBlockTerminationForBlockInstruction::readProperty_mLocation (void) const {
+GGS_Location GGS_exitBlockTerminationForBlockInstruction::readProperty_mLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_exitBlockTerminationForBlockInstruction * p = (cPtr_exitBlockTerminationForBlockInstruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_exitBlockTerminationForBlockInstruction) ;
@@ -10159,7 +10159,7 @@ mProperty_mLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_exitBlockTerminationForBlockInstruction::cPtr_exitBlockTerminationForBlockInstruction (const GGS_location & in_mLocation,
+cPtr_exitBlockTerminationForBlockInstruction::cPtr_exitBlockTerminationForBlockInstruction (const GGS_Location & in_mLocation,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) :
 cPtr_abstractBlockTerminationForBlockInstruction (inCompiler COMMA_THERE),
@@ -10204,7 +10204,7 @@ GGS_abstractBlockTerminationForBlockInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_gotoTerminationForBlockInstruction GGS_gotoTerminationForBlockInstruction::
-init_21_ (const GGS_lstring & in_mNextBlock,
+init_21_ (const GGS_LocatedString & in_mNextBlock,
           Compiler * inCompiler
           COMMA_LOCATION_ARGS) {
   cPtr_gotoTerminationForBlockInstruction * object = nullptr ;
@@ -10218,7 +10218,7 @@ init_21_ (const GGS_lstring & in_mNextBlock,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_gotoTerminationForBlockInstruction::
-gotoTerminationForBlockInstruction_init_21_ (const GGS_lstring & in_mNextBlock,
+gotoTerminationForBlockInstruction_init_21_ (const GGS_LocatedString & in_mNextBlock,
                                              Compiler * /* inCompiler */) {
   mProperty_mNextBlock = in_mNextBlock ;
 }
@@ -10231,9 +10231,9 @@ GGS_abstractBlockTerminationForBlockInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_gotoTerminationForBlockInstruction::readProperty_mNextBlock (void) const {
+GGS_LocatedString GGS_gotoTerminationForBlockInstruction::readProperty_mNextBlock (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_gotoTerminationForBlockInstruction * p = (cPtr_gotoTerminationForBlockInstruction *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_gotoTerminationForBlockInstruction) ;
@@ -10252,7 +10252,7 @@ mProperty_mNextBlock () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_gotoTerminationForBlockInstruction::cPtr_gotoTerminationForBlockInstruction (const GGS_lstring & in_mNextBlock,
+cPtr_gotoTerminationForBlockInstruction::cPtr_gotoTerminationForBlockInstruction (const GGS_LocatedString & in_mNextBlock,
                                                                                   Compiler * inCompiler
                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_abstractBlockTerminationForBlockInstruction (inCompiler COMMA_THERE),
@@ -10347,10 +10347,10 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_block GGS_pic_31__38_Instruction_5F_block::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                      const GGS_lstring & in_mStartBlockName,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                      const GGS_LocatedString & in_mStartBlockName,
                       const GGS__5B_pic_31__38_BlockInstructionBlock_5D_ & in_mBlockList,
-                      const GGS_location & in_mEndOfBlockInstruction,
+                      const GGS_Location & in_mEndOfBlockInstruction,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_block * object = nullptr ;
@@ -10364,10 +10364,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_block::
-pic_31__38_Instruction_5F_block_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                      const GGS_lstring & in_mStartBlockName,
+pic_31__38_Instruction_5F_block_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                      const GGS_LocatedString & in_mStartBlockName,
                                                       const GGS__5B_pic_31__38_BlockInstructionBlock_5D_ & in_mBlockList,
-                                                      const GGS_location & in_mEndOfBlockInstruction,
+                                                      const GGS_Location & in_mEndOfBlockInstruction,
                                                       Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mStartBlockName = in_mStartBlockName ;
@@ -10383,9 +10383,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_block::readProperty_mStartBlockName (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_block::readProperty_mStartBlockName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_block * p = (cPtr_pic_31__38_Instruction_5F_block *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_block) ;
@@ -10407,9 +10407,9 @@ GGS__5B_pic_31__38_BlockInstructionBlock_5D_ GGS_pic_31__38_Instruction_5F_block
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_pic_31__38_Instruction_5F_block::readProperty_mEndOfBlockInstruction (void) const {
+GGS_Location GGS_pic_31__38_Instruction_5F_block::readProperty_mEndOfBlockInstruction (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_block * p = (cPtr_pic_31__38_Instruction_5F_block *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_block) ;
@@ -10430,10 +10430,10 @@ mProperty_mEndOfBlockInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_block::cPtr_pic_31__38_Instruction_5F_block (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mStartBlockName,
+cPtr_pic_31__38_Instruction_5F_block::cPtr_pic_31__38_Instruction_5F_block (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mStartBlockName,
                                                                             const GGS__5B_pic_31__38_BlockInstructionBlock_5D_ & in_mBlockList,
-                                                                            const GGS_location & in_mEndOfBlockInstruction,
+                                                                            const GGS_Location & in_mEndOfBlockInstruction,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -10461,14 +10461,14 @@ AbstractStrongPtrClass * cPtr_pic_31__38_Instruction_5F_block::duplicate (Compil
 void callExtensionMethod_analyzeCaseItem (cPtr_pic_31__38_AbstractCaseItem * inObject,
                                           const GGS_registerTable constin_inRegisterTable,
                                           const GGS_constantMap constin_inConstantMap,
-                                          const GGS_lstring constin_inConditionTrueLabel,
-                                          const GGS_string constin_inIndexForLabels,
-                                          GGS_stringset & io_ioUsedRegisters,
+                                          const GGS_LocatedString constin_inConditionTrueLabel,
+                                          const GGS_String constin_inIndexForLabels,
+                                          GGS_StringSet & io_ioUsedRegisters,
                                           GGS_caseConstantMap & io_ioCaseConstantMap,
                                           GGS__5B_ipic_31__38_SequentialInstructionWithMinMax_5D_ & io_ioGeneratedInstructionList,
                                           GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
-                                          GGS_lstring & io_ioBlockLabel,
-                                          GGS_s_36__34_ & io_ioLastComparisonValue,
+                                          GGS_LocatedString & io_ioBlockLabel,
+                                          GGS_S_36__34_ & io_ioLastComparisonValue,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
 //--- Drop output arguments
@@ -10508,8 +10508,8 @@ GGS_pic_31__38_PiccoloSimpleInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_JSR GGS_pic_31__38_Instruction_5F_JSR::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mTargetLabel,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedString & in_mTargetLabel,
                   const GGS_jumpInstructionKind & in_mKind,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -10524,8 +10524,8 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_JSR::
-pic_31__38_Instruction_5F_JSR_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                const GGS_lstring & in_mTargetLabel,
+pic_31__38_Instruction_5F_JSR_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                const GGS_LocatedString & in_mTargetLabel,
                                                 const GGS_jumpInstructionKind & in_mKind,
                                                 Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -10541,9 +10541,9 @@ GGS_pic_31__38_PiccoloSimpleInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_JSR::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_JSR::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_JSR * p = (cPtr_pic_31__38_Instruction_5F_JSR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_JSR) ;
@@ -10575,8 +10575,8 @@ mProperty_mKind () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_JSR::cPtr_pic_31__38_Instruction_5F_JSR (const GGS_location & in_mInstructionLocation,
-                                                                        const GGS_lstring & in_mTargetLabel,
+cPtr_pic_31__38_Instruction_5F_JSR::cPtr_pic_31__38_Instruction_5F_JSR (const GGS_Location & in_mInstructionLocation,
+                                                                        const GGS_LocatedString & in_mTargetLabel,
                                                                         const GGS_jumpInstructionKind & in_mKind,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) :
@@ -10625,8 +10625,8 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_macro GGS_pic_31__38_Instruction_5F_macro::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mMacroName,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedString & in_mMacroName,
                   const GGS__5B_immediatLocatedExpression_5D_ & in_mExpressionList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -10641,8 +10641,8 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_macro::
-pic_31__38_Instruction_5F_macro_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                  const GGS_lstring & in_mMacroName,
+pic_31__38_Instruction_5F_macro_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                  const GGS_LocatedString & in_mMacroName,
                                                   const GGS__5B_immediatLocatedExpression_5D_ & in_mExpressionList,
                                                   Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -10658,9 +10658,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_macro::readProperty_mMacroName (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_macro::readProperty_mMacroName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_macro * p = (cPtr_pic_31__38_Instruction_5F_macro *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_macro) ;
@@ -10692,8 +10692,8 @@ mProperty_mExpressionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_macro::cPtr_pic_31__38_Instruction_5F_macro (const GGS_location & in_mInstructionLocation,
-                                                                            const GGS_lstring & in_mMacroName,
+cPtr_pic_31__38_Instruction_5F_macro::cPtr_pic_31__38_Instruction_5F_macro (const GGS_Location & in_mInstructionLocation,
+                                                                            const GGS_LocatedString & in_mMacroName,
                                                                             const GGS__5B_immediatLocatedExpression_5D_ & in_mExpressionList,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
@@ -10742,8 +10742,8 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_JUMP GGS_pic_31__38_Instruction_5F_JUMP::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mTargetLabel,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedString & in_mTargetLabel,
                   const GGS_jumpInstructionKind & in_mKind,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -10758,8 +10758,8 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_JUMP::
-pic_31__38_Instruction_5F_JUMP_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                 const GGS_lstring & in_mTargetLabel,
+pic_31__38_Instruction_5F_JUMP_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                 const GGS_LocatedString & in_mTargetLabel,
                                                  const GGS_jumpInstructionKind & in_mKind,
                                                  Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -10775,9 +10775,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_JUMP::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_JUMP::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_JUMP * p = (cPtr_pic_31__38_Instruction_5F_JUMP *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_JUMP) ;
@@ -10809,8 +10809,8 @@ mProperty_mKind () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_JUMP::cPtr_pic_31__38_Instruction_5F_JUMP (const GGS_location & in_mInstructionLocation,
-                                                                          const GGS_lstring & in_mTargetLabel,
+cPtr_pic_31__38_Instruction_5F_JUMP::cPtr_pic_31__38_Instruction_5F_JUMP (const GGS_Location & in_mInstructionLocation,
+                                                                          const GGS_LocatedString & in_mTargetLabel,
                                                                           const GGS_jumpInstructionKind & in_mKind,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
@@ -10859,10 +10859,10 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_JUMPCC GGS_pic_31__38_Instruction_5F_JUMPCC::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                      const GGS_lstring & in_mTargetLabel,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                      const GGS_LocatedString & in_mTargetLabel,
                       const GGS_conditional_5F_branch & in_mConditionalBranch,
-                      const GGS_bool & in_mIsBcc,
+                      const GGS_Bool & in_mIsBcc,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_JUMPCC * object = nullptr ;
@@ -10876,10 +10876,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_JUMPCC::
-pic_31__38_Instruction_5F_JUMPCC_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                       const GGS_lstring & in_mTargetLabel,
+pic_31__38_Instruction_5F_JUMPCC_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                       const GGS_LocatedString & in_mTargetLabel,
                                                        const GGS_conditional_5F_branch & in_mConditionalBranch,
-                                                       const GGS_bool & in_mIsBcc,
+                                                       const GGS_Bool & in_mIsBcc,
                                                        Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mTargetLabel = in_mTargetLabel ;
@@ -10895,9 +10895,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_JUMPCC::readProperty_mTargetLabel (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_JUMPCC::readProperty_mTargetLabel (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_JUMPCC * p = (cPtr_pic_31__38_Instruction_5F_JUMPCC *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_JUMPCC) ;
@@ -10919,9 +10919,9 @@ GGS_conditional_5F_branch GGS_pic_31__38_Instruction_5F_JUMPCC::readProperty_mCo
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_Instruction_5F_JUMPCC::readProperty_mIsBcc (void) const {
+GGS_Bool GGS_pic_31__38_Instruction_5F_JUMPCC::readProperty_mIsBcc (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_JUMPCC * p = (cPtr_pic_31__38_Instruction_5F_JUMPCC *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_JUMPCC) ;
@@ -10942,10 +10942,10 @@ mProperty_mIsBcc () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_JUMPCC::cPtr_pic_31__38_Instruction_5F_JUMPCC (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS_lstring & in_mTargetLabel,
+cPtr_pic_31__38_Instruction_5F_JUMPCC::cPtr_pic_31__38_Instruction_5F_JUMPCC (const GGS_Location & in_mInstructionLocation,
+                                                                              const GGS_LocatedString & in_mTargetLabel,
                                                                               const GGS_conditional_5F_branch & in_mConditionalBranch,
-                                                                              const GGS_bool & in_mIsBcc,
+                                                                              const GGS_Bool & in_mIsBcc,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -10995,7 +10995,7 @@ GGS_pic_31__38_PiccoloSimpleInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_withNoOperand GGS_pic_31__38_Instruction_5F_withNoOperand::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_pic_31__38_InstructionWithNoOperandKind & in_mKind,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -11010,7 +11010,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_withNoOperand::
-pic_31__38_Instruction_5F_withNoOperand_init_21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_withNoOperand_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                       const GGS_pic_31__38_InstructionWithNoOperandKind & in_mKind,
                                                       Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -11046,7 +11046,7 @@ mProperty_mKind () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_withNoOperand::cPtr_pic_31__38_Instruction_5F_withNoOperand (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_withNoOperand::cPtr_pic_31__38_Instruction_5F_withNoOperand (const GGS_Location & in_mInstructionLocation,
                                                                                             const GGS_pic_31__38_InstructionWithNoOperandKind & in_mKind,
                                                                                             Compiler * inCompiler
                                                                                             COMMA_LOCATION_ARGS) :
@@ -11093,7 +11093,7 @@ GGS_pic_31__38_PiccoloSimpleInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_literalOperation GGS_pic_31__38_Instruction_5F_literalOperation::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                   const GGS_immediatExpression & in_mImmediatExpression,
                   Compiler * inCompiler
@@ -11109,7 +11109,7 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_literalOperation::
-pic_31__38_Instruction_5F_literalOperation_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_literalOperation_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                              const GGS_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                                                              const GGS_immediatExpression & in_mImmediatExpression,
                                                              Compiler * /* inCompiler */) {
@@ -11160,7 +11160,7 @@ mProperty_mImmediatExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_literalOperation::cPtr_pic_31__38_Instruction_5F_literalOperation (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_literalOperation::cPtr_pic_31__38_Instruction_5F_literalOperation (const GGS_Location & in_mInstructionLocation,
                                                                                                   const GGS_literal_5F_instruction_5F_opcode & in_mLiteralInstruction,
                                                                                                   const GGS_immediatExpression & in_mImmediatExpression,
                                                                                                   Compiler * inCompiler
@@ -11210,7 +11210,7 @@ GGS_pic_31__38_PiccoloSimpleInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_fnop GGS_pic_31__38_Instruction_5F_fnop::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_immediatExpression & in_mImmediatExpression,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -11225,7 +11225,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_fnop::
-pic_31__38_Instruction_5F_fnop_init_21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_fnop_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                              const GGS_immediatExpression & in_mImmediatExpression,
                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -11261,7 +11261,7 @@ mProperty_mImmediatExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_fnop::cPtr_pic_31__38_Instruction_5F_fnop (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_fnop::cPtr_pic_31__38_Instruction_5F_fnop (const GGS_Location & in_mInstructionLocation,
                                                                           const GGS_immediatExpression & in_mImmediatExpression,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
@@ -11308,8 +11308,8 @@ GGS_pic_31__38_PiccoloSimpleInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_LFSR GGS_pic_31__38_Instruction_5F_LFSR::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lu_33__32_ & in_mFSRindex,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedU_33__32_ & in_mFSRindex,
                   const GGS_immediatExpression & in_mImmediatExpression,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
@@ -11324,8 +11324,8 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_LFSR::
-pic_31__38_Instruction_5F_LFSR_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                 const GGS_lu_33__32_ & in_mFSRindex,
+pic_31__38_Instruction_5F_LFSR_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                 const GGS_LocatedU_33__32_ & in_mFSRindex,
                                                  const GGS_immediatExpression & in_mImmediatExpression,
                                                  Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -11341,9 +11341,9 @@ GGS_pic_31__38_PiccoloSimpleInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_pic_31__38_Instruction_5F_LFSR::readProperty_mFSRindex (void) const {
+GGS_LocatedU_33__32_ GGS_pic_31__38_Instruction_5F_LFSR::readProperty_mFSRindex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_LFSR * p = (cPtr_pic_31__38_Instruction_5F_LFSR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_LFSR) ;
@@ -11375,8 +11375,8 @@ mProperty_mImmediatExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_LFSR::cPtr_pic_31__38_Instruction_5F_LFSR (const GGS_location & in_mInstructionLocation,
-                                                                          const GGS_lu_33__32_ & in_mFSRindex,
+cPtr_pic_31__38_Instruction_5F_LFSR::cPtr_pic_31__38_Instruction_5F_LFSR (const GGS_Location & in_mInstructionLocation,
+                                                                          const GGS_LocatedU_33__32_ & in_mFSRindex,
                                                                           const GGS_immediatExpression & in_mImmediatExpression,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
@@ -11425,7 +11425,7 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_LTBLPTR GGS_pic_31__38_Instruction_5F_LTBLPTR::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_immediatExpression & in_mImmediatExpression,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -11440,7 +11440,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_LTBLPTR::
-pic_31__38_Instruction_5F_LTBLPTR_init_21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_LTBLPTR_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                 const GGS_immediatExpression & in_mImmediatExpression,
                                                 Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -11476,7 +11476,7 @@ mProperty_mImmediatExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_LTBLPTR::cPtr_pic_31__38_Instruction_5F_LTBLPTR (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_LTBLPTR::cPtr_pic_31__38_Instruction_5F_LTBLPTR (const GGS_Location & in_mInstructionLocation,
                                                                                 const GGS_immediatExpression & in_mImmediatExpression,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
@@ -11523,9 +11523,9 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_LDATA_38_PTR GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mDataName,
-                  const GGS_lu_33__32_ & in_mDataIndex,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedString & in_mDataName,
+                  const GGS_LocatedU_33__32_ & in_mDataIndex,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR * object = nullptr ;
@@ -11539,9 +11539,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR::
-pic_31__38_Instruction_5F_LDATA_38_PTR_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                         const GGS_lstring & in_mDataName,
-                                                         const GGS_lu_33__32_ & in_mDataIndex,
+pic_31__38_Instruction_5F_LDATA_38_PTR_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                         const GGS_LocatedString & in_mDataName,
+                                                         const GGS_LocatedU_33__32_ & in_mDataIndex,
                                                          Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mDataName = in_mDataName ;
@@ -11556,9 +11556,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::readProperty_mDataName (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::readProperty_mDataName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR * p = (cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR) ;
@@ -11568,9 +11568,9 @@ GGS_lstring GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::readProperty_mDataName (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::readProperty_mDataIndex (void) const {
+GGS_LocatedU_33__32_ GGS_pic_31__38_Instruction_5F_LDATA_38_PTR::readProperty_mDataIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR * p = (cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR) ;
@@ -11590,9 +11590,9 @@ mProperty_mDataIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR::cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR (const GGS_location & in_mInstructionLocation,
-                                                                                          const GGS_lstring & in_mDataName,
-                                                                                          const GGS_lu_33__32_ & in_mDataIndex,
+cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR::cPtr_pic_31__38_Instruction_5F_LDATA_38_PTR (const GGS_Location & in_mInstructionLocation,
+                                                                                          const GGS_LocatedString & in_mDataName,
+                                                                                          const GGS_LocatedU_33__32_ & in_mDataIndex,
                                                                                           Compiler * inCompiler
                                                                                           COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -11640,9 +11640,9 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                  const GGS_lstring & in_mDataName,
-                  const GGS_lu_33__32_ & in_mDataIndex,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                  const GGS_LocatedString & in_mDataName,
+                  const GGS_LocatedU_33__32_ & in_mDataIndex,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR * object = nullptr ;
@@ -11656,9 +11656,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR::
-pic_31__38_Instruction_5F_LDATA_31__36_PTR_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
-                                                             const GGS_lstring & in_mDataName,
-                                                             const GGS_lu_33__32_ & in_mDataIndex,
+pic_31__38_Instruction_5F_LDATA_31__36_PTR_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
+                                                             const GGS_LocatedString & in_mDataName,
+                                                             const GGS_LocatedU_33__32_ & in_mDataIndex,
                                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mDataName = in_mDataName ;
@@ -11673,9 +11673,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::readProperty_mDataName (void) const {
+GGS_LocatedString GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::readProperty_mDataName (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lstring () ;
+    return GGS_LocatedString () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR * p = (cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR) ;
@@ -11685,9 +11685,9 @@ GGS_lstring GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::readProperty_mDataNa
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::readProperty_mDataIndex (void) const {
+GGS_LocatedU_33__32_ GGS_pic_31__38_Instruction_5F_LDATA_31__36_PTR::readProperty_mDataIndex (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR * p = (cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR) ;
@@ -11707,9 +11707,9 @@ mProperty_mDataIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR::cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR (const GGS_location & in_mInstructionLocation,
-                                                                                                  const GGS_lstring & in_mDataName,
-                                                                                                  const GGS_lu_33__32_ & in_mDataIndex,
+cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR::cPtr_pic_31__38_Instruction_5F_LDATA_31__36_PTR (const GGS_Location & in_mInstructionLocation,
+                                                                                                  const GGS_LocatedString & in_mDataName,
+                                                                                                  const GGS_LocatedU_33__32_ & in_mDataIndex,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -11757,7 +11757,7 @@ GGS_pic_31__38_PiccoloSimpleInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_TBLRD GGS_pic_31__38_Instruction_5F_TBLRD::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_tableAccessOption & in_mOption,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -11772,7 +11772,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_TBLRD::
-pic_31__38_Instruction_5F_TBLRD_init_21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_TBLRD_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                               const GGS_tableAccessOption & in_mOption,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -11808,7 +11808,7 @@ mProperty_mOption () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_TBLRD::cPtr_pic_31__38_Instruction_5F_TBLRD (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_TBLRD::cPtr_pic_31__38_Instruction_5F_TBLRD (const GGS_Location & in_mInstructionLocation,
                                                                             const GGS_tableAccessOption & in_mOption,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
@@ -11855,7 +11855,7 @@ GGS_pic_31__38_PiccoloSimpleInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_TBLWT GGS_pic_31__38_Instruction_5F_TBLWT::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
               const GGS_tableAccessOption & in_mOption,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -11870,7 +11870,7 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_TBLWT::
-pic_31__38_Instruction_5F_TBLWT_init_21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_TBLWT_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                               const GGS_tableAccessOption & in_mOption,
                                               Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -11906,7 +11906,7 @@ mProperty_mOption () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_TBLWT::cPtr_pic_31__38_Instruction_5F_TBLWT (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_TBLWT::cPtr_pic_31__38_Instruction_5F_TBLWT (const GGS_Location & in_mInstructionLocation,
                                                                             const GGS_tableAccessOption & in_mOption,
                                                                             Compiler * inCompiler
                                                                             COMMA_LOCATION_ARGS) :
@@ -11953,8 +11953,8 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_MNOP GGS_pic_31__38_Instruction_5F_MNOP::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_MNOP * object = nullptr ;
@@ -11968,8 +11968,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_MNOP::
-pic_31__38_Instruction_5F_MNOP_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                             const GGS_lu_33__32_ & in_mOccurrenceFactor,
+pic_31__38_Instruction_5F_MNOP_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                             const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                              Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOccurrenceFactor = in_mOccurrenceFactor ;
@@ -11983,9 +11983,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_pic_31__38_Instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
+GGS_LocatedU_33__32_ GGS_pic_31__38_Instruction_5F_MNOP::readProperty_mOccurrenceFactor (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_MNOP * p = (cPtr_pic_31__38_Instruction_5F_MNOP *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_MNOP) ;
@@ -12004,8 +12004,8 @@ mProperty_mOccurrenceFactor () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_MNOP::cPtr_pic_31__38_Instruction_5F_MNOP (const GGS_location & in_mInstructionLocation,
-                                                                          const GGS_lu_33__32_ & in_mOccurrenceFactor,
+cPtr_pic_31__38_Instruction_5F_MNOP::cPtr_pic_31__38_Instruction_5F_MNOP (const GGS_Location & in_mInstructionLocation,
+                                                                          const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -12051,8 +12051,8 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_NOPBRA GGS_pic_31__38_Instruction_5F_NOPBRA::
-init_21__21_ (const GGS_location & in_mInstructionLocation,
-              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+init_21__21_ (const GGS_Location & in_mInstructionLocation,
+              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_NOPBRA * object = nullptr ;
@@ -12066,8 +12066,8 @@ init_21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_NOPBRA::
-pic_31__38_Instruction_5F_NOPBRA_init_21__21_ (const GGS_location & in_mInstructionLocation,
-                                               const GGS_lu_33__32_ & in_mOccurrenceFactor,
+pic_31__38_Instruction_5F_NOPBRA_init_21__21_ (const GGS_Location & in_mInstructionLocation,
+                                               const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                                Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mOccurrenceFactor = in_mOccurrenceFactor ;
@@ -12081,9 +12081,9 @@ GGS_pic_31__38_PiccoloInstruction (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_lu_33__32_ GGS_pic_31__38_Instruction_5F_NOPBRA::readProperty_mOccurrenceFactor (void) const {
+GGS_LocatedU_33__32_ GGS_pic_31__38_Instruction_5F_NOPBRA::readProperty_mOccurrenceFactor (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_lu_33__32_ () ;
+    return GGS_LocatedU_33__32_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_NOPBRA * p = (cPtr_pic_31__38_Instruction_5F_NOPBRA *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_NOPBRA) ;
@@ -12102,8 +12102,8 @@ mProperty_mOccurrenceFactor () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_NOPBRA::cPtr_pic_31__38_Instruction_5F_NOPBRA (const GGS_location & in_mInstructionLocation,
-                                                                              const GGS_lu_33__32_ & in_mOccurrenceFactor,
+cPtr_pic_31__38_Instruction_5F_NOPBRA::cPtr_pic_31__38_Instruction_5F_NOPBRA (const GGS_Location & in_mInstructionLocation,
+                                                                              const GGS_LocatedU_33__32_ & in_mOccurrenceFactor,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -12149,9 +12149,9 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_FOREVER GGS_pic_31__38_Instruction_5F_FOREVER::
-init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                   const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
-                  const GGS_location & in_mEndOfInstructionList,
+                  const GGS_Location & in_mEndOfInstructionList,
                   Compiler * inCompiler
                   COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_FOREVER * object = nullptr ;
@@ -12165,9 +12165,9 @@ init_21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_FOREVER::
-pic_31__38_Instruction_5F_FOREVER_init_21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_FOREVER_init_21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                     const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
-                                                    const GGS_location & in_mEndOfInstructionList,
+                                                    const GGS_Location & in_mEndOfInstructionList,
                                                     Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mInstructionList = in_mInstructionList ;
@@ -12194,9 +12194,9 @@ GGS__5B_pic_31__38_PiccoloInstruction_5D_ GGS_pic_31__38_Instruction_5F_FOREVER:
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_pic_31__38_Instruction_5F_FOREVER::readProperty_mEndOfInstructionList (void) const {
+GGS_Location GGS_pic_31__38_Instruction_5F_FOREVER::readProperty_mEndOfInstructionList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_FOREVER * p = (cPtr_pic_31__38_Instruction_5F_FOREVER *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_FOREVER) ;
@@ -12216,9 +12216,9 @@ mProperty_mEndOfInstructionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_FOREVER::cPtr_pic_31__38_Instruction_5F_FOREVER (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_FOREVER::cPtr_pic_31__38_Instruction_5F_FOREVER (const GGS_Location & in_mInstructionLocation,
                                                                                 const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList,
-                                                                                const GGS_location & in_mEndOfInstructionList,
+                                                                                const GGS_Location & in_mEndOfInstructionList,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -12289,20 +12289,20 @@ static const char * gEnumNameArrayFor_if_5F_semi_5F_colon_5F_op [5] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_if_5F_semi_5F_colon_5F_op::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_if_5F_semi_5F_colon_5F_op::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_if_5F_semi_5F_colon_5F_op::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_if_5F_semi_5F_colon_5F_op::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_if_5F_semi_5F_colon_5F_op [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 
@@ -12335,7 +12335,7 @@ GGS_pic_31__38_PiccoloInstruction () {
 
 
 void cPtr_pic_31__38_Instruction_5F_IF_5F_SEMI_5F_COLON::
-pic_31__38_Instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_IF_5F_SEMI_5F_COLON_init_21__21_ (const GGS_Location & in_mInstructionLocation,
                                                             const GGS_pic_31__38_PiccoloSimpleInstruction & in_mEmbeddedInstruction,
                                                             Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -12371,7 +12371,7 @@ mProperty_mEmbeddedInstruction () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_IF_5F_SEMI_5F_COLON::cPtr_pic_31__38_Instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_IF_5F_SEMI_5F_COLON::cPtr_pic_31__38_Instruction_5F_IF_5F_SEMI_5F_COLON (const GGS_Location & in_mInstructionLocation,
                                                                                                         const GGS_pic_31__38_PiccoloSimpleInstruction & in_mEmbeddedInstruction,
                                                                                                         Compiler * inCompiler
                                                                                                         COMMA_LOCATION_ARGS) :
@@ -12411,10 +12411,10 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_computed_5F_retlw GGS_pic_31__38_Instruction_5F_computed_5F_retlw::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_immediatExpression & in_mSizeExpression,
                       const GGS__5B_immediatLocatedExpression_5D_ & in_mImmediateExpressionList,
-                      const GGS_bool & in_mUsesRelativeCall,
+                      const GGS_Bool & in_mUsesRelativeCall,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_computed_5F_retlw * object = nullptr ;
@@ -12428,10 +12428,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_computed_5F_retlw::
-pic_31__38_Instruction_5F_computed_5F_retlw_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_computed_5F_retlw_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                   const GGS_immediatExpression & in_mSizeExpression,
                                                                   const GGS__5B_immediatLocatedExpression_5D_ & in_mImmediateExpressionList,
-                                                                  const GGS_bool & in_mUsesRelativeCall,
+                                                                  const GGS_Bool & in_mUsesRelativeCall,
                                                                   Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mSizeExpression = in_mSizeExpression ;
@@ -12471,9 +12471,9 @@ GGS__5B_immediatLocatedExpression_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_Instruction_5F_computed_5F_retlw::readProperty_mUsesRelativeCall (void) const {
+GGS_Bool GGS_pic_31__38_Instruction_5F_computed_5F_retlw::readProperty_mUsesRelativeCall (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_computed_5F_retlw * p = (cPtr_pic_31__38_Instruction_5F_computed_5F_retlw *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_computed_5F_retlw) ;
@@ -12494,10 +12494,10 @@ mProperty_mUsesRelativeCall () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_computed_5F_retlw::cPtr_pic_31__38_Instruction_5F_computed_5F_retlw (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_computed_5F_retlw::cPtr_pic_31__38_Instruction_5F_computed_5F_retlw (const GGS_Location & in_mInstructionLocation,
                                                                                                     const GGS_immediatExpression & in_mSizeExpression,
                                                                                                     const GGS__5B_immediatLocatedExpression_5D_ & in_mImmediateExpressionList,
-                                                                                                    const GGS_bool & in_mUsesRelativeCall,
+                                                                                                    const GGS_Bool & in_mUsesRelativeCall,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -12547,10 +12547,10 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_computed_5F_bra GGS_pic_31__38_Instruction_5F_computed_5F_bra::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_immediatExpression & in_mSizeExpression,
-                      const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                      const GGS_bool & in_mUsesRelativeCall,
+                      const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                      const GGS_Bool & in_mUsesRelativeCall,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_computed_5F_bra * object = nullptr ;
@@ -12564,10 +12564,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_computed_5F_bra::
-pic_31__38_Instruction_5F_computed_5F_bra_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_computed_5F_bra_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                 const GGS_immediatExpression & in_mSizeExpression,
-                                                                const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                                                                const GGS_bool & in_mUsesRelativeCall,
+                                                                const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                                                                const GGS_Bool & in_mUsesRelativeCall,
                                                                 Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mSizeExpression = in_mSizeExpression ;
@@ -12595,9 +12595,9 @@ GGS_immediatExpression GGS_pic_31__38_Instruction_5F_computed_5F_bra::readProper
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_bra::readProperty_mTargetLabels (void) const {
+GGS__5B_LocatedString_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_bra::readProperty_mTargetLabels (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS__5B_lstring_5D_ () ;
+    return GGS__5B_LocatedString_5D_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_computed_5F_bra * p = (cPtr_pic_31__38_Instruction_5F_computed_5F_bra *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_computed_5F_bra) ;
@@ -12607,9 +12607,9 @@ GGS__5B_lstring_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_bra::readProperty_
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_Instruction_5F_computed_5F_bra::readProperty_mUsesRelativeCall (void) const {
+GGS_Bool GGS_pic_31__38_Instruction_5F_computed_5F_bra::readProperty_mUsesRelativeCall (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_computed_5F_bra * p = (cPtr_pic_31__38_Instruction_5F_computed_5F_bra *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_computed_5F_bra) ;
@@ -12630,10 +12630,10 @@ mProperty_mUsesRelativeCall () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_computed_5F_bra::cPtr_pic_31__38_Instruction_5F_computed_5F_bra (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_computed_5F_bra::cPtr_pic_31__38_Instruction_5F_computed_5F_bra (const GGS_Location & in_mInstructionLocation,
                                                                                                 const GGS_immediatExpression & in_mSizeExpression,
-                                                                                                const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                                                                                                const GGS_bool & in_mUsesRelativeCall,
+                                                                                                const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                                                                                                const GGS_Bool & in_mUsesRelativeCall,
                                                                                                 Compiler * inCompiler
                                                                                                 COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -12683,10 +12683,10 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_computed_5F_goto GGS_pic_31__38_Instruction_5F_computed_5F_goto::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_immediatExpression & in_mSizeExpression,
-                      const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                      const GGS_bool & in_mUsesRelativeCall,
+                      const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                      const GGS_Bool & in_mUsesRelativeCall,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_computed_5F_goto * object = nullptr ;
@@ -12700,10 +12700,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_computed_5F_goto::
-pic_31__38_Instruction_5F_computed_5F_goto_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_computed_5F_goto_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                  const GGS_immediatExpression & in_mSizeExpression,
-                                                                 const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                                                                 const GGS_bool & in_mUsesRelativeCall,
+                                                                 const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                                                                 const GGS_Bool & in_mUsesRelativeCall,
                                                                  Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mSizeExpression = in_mSizeExpression ;
@@ -12731,9 +12731,9 @@ GGS_immediatExpression GGS_pic_31__38_Instruction_5F_computed_5F_goto::readPrope
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_goto::readProperty_mTargetLabels (void) const {
+GGS__5B_LocatedString_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_goto::readProperty_mTargetLabels (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS__5B_lstring_5D_ () ;
+    return GGS__5B_LocatedString_5D_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_computed_5F_goto * p = (cPtr_pic_31__38_Instruction_5F_computed_5F_goto *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_computed_5F_goto) ;
@@ -12743,9 +12743,9 @@ GGS__5B_lstring_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_goto::readProperty
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_Instruction_5F_computed_5F_goto::readProperty_mUsesRelativeCall (void) const {
+GGS_Bool GGS_pic_31__38_Instruction_5F_computed_5F_goto::readProperty_mUsesRelativeCall (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_computed_5F_goto * p = (cPtr_pic_31__38_Instruction_5F_computed_5F_goto *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_computed_5F_goto) ;
@@ -12766,10 +12766,10 @@ mProperty_mUsesRelativeCall () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_computed_5F_goto::cPtr_pic_31__38_Instruction_5F_computed_5F_goto (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_computed_5F_goto::cPtr_pic_31__38_Instruction_5F_computed_5F_goto (const GGS_Location & in_mInstructionLocation,
                                                                                                   const GGS_immediatExpression & in_mSizeExpression,
-                                                                                                  const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                                                                                                  const GGS_bool & in_mUsesRelativeCall,
+                                                                                                  const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                                                                                                  const GGS_Bool & in_mUsesRelativeCall,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -12819,10 +12819,10 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_computed_5F_rcall GGS_pic_31__38_Instruction_5F_computed_5F_rcall::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS_immediatExpression & in_mSizeExpression,
-                      const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                      const GGS_bool & in_mUsesRelativeCall,
+                      const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                      const GGS_Bool & in_mUsesRelativeCall,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_computed_5F_rcall * object = nullptr ;
@@ -12836,10 +12836,10 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_computed_5F_rcall::
-pic_31__38_Instruction_5F_computed_5F_rcall_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_computed_5F_rcall_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                   const GGS_immediatExpression & in_mSizeExpression,
-                                                                  const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                                                                  const GGS_bool & in_mUsesRelativeCall,
+                                                                  const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                                                                  const GGS_Bool & in_mUsesRelativeCall,
                                                                   Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mSizeExpression = in_mSizeExpression ;
@@ -12867,9 +12867,9 @@ GGS_immediatExpression GGS_pic_31__38_Instruction_5F_computed_5F_rcall::readProp
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_rcall::readProperty_mTargetLabels (void) const {
+GGS__5B_LocatedString_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_rcall::readProperty_mTargetLabels (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS__5B_lstring_5D_ () ;
+    return GGS__5B_LocatedString_5D_ () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_computed_5F_rcall * p = (cPtr_pic_31__38_Instruction_5F_computed_5F_rcall *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_computed_5F_rcall) ;
@@ -12879,9 +12879,9 @@ GGS__5B_lstring_5D_ GGS_pic_31__38_Instruction_5F_computed_5F_rcall::readPropert
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_Instruction_5F_computed_5F_rcall::readProperty_mUsesRelativeCall (void) const {
+GGS_Bool GGS_pic_31__38_Instruction_5F_computed_5F_rcall::readProperty_mUsesRelativeCall (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_bool () ;
+    return GGS_Bool () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_computed_5F_rcall * p = (cPtr_pic_31__38_Instruction_5F_computed_5F_rcall *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_computed_5F_rcall) ;
@@ -12902,10 +12902,10 @@ mProperty_mUsesRelativeCall () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_computed_5F_rcall::cPtr_pic_31__38_Instruction_5F_computed_5F_rcall (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_computed_5F_rcall::cPtr_pic_31__38_Instruction_5F_computed_5F_rcall (const GGS_Location & in_mInstructionLocation,
                                                                                                     const GGS_immediatExpression & in_mSizeExpression,
-                                                                                                    const GGS__5B_lstring_5D_ & in_mTargetLabels,
-                                                                                                    const GGS_bool & in_mUsesRelativeCall,
+                                                                                                    const GGS__5B_LocatedString_5D_ & in_mTargetLabels,
+                                                                                                    const GGS_Bool & in_mUsesRelativeCall,
                                                                                                     Compiler * inCompiler
                                                                                                     COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -12931,15 +12931,15 @@ AbstractStrongPtrClass * cPtr_pic_31__38_Instruction_5F_computed_5F_rcall::dupli
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeCondition (cPtr_pic_31__38_ConditionExpression * inObject,
-                                           const GGS_u_33__32_ constin_inAccessBankSplitOffset,
-                                           const GGS_u_33__32_ constin_inCurrentBank,
+                                           const GGS_U_33__32_ constin_inAccessBankSplitOffset,
+                                           const GGS_U_33__32_ constin_inCurrentBank,
                                            const GGS_registerTable constin_inRegisterTable,
                                            const GGS_constantMap constin_inConstantMap,
-                                           GGS_u_33__32_ & io_ioLocalLabelIndex,
+                                           GGS_U_33__32_ & io_ioLocalLabelIndex,
                                            GGS__5B_ipic_31__38_Block_5D_ & io_ioGeneratedBlockList,
-                                           const GGS_lstring constin_inConditionTrueLabel,
-                                           const GGS_lstring constin_inConditionFalseLabel,
-                                           GGS_stringset & io_ioUsedRegisters,
+                                           const GGS_LocatedString constin_inConditionTrueLabel,
+                                           const GGS_LocatedString constin_inConditionFalseLabel,
+                                           GGS_StringSet & io_ioUsedRegisters,
                                            GGS_ipic_31__38_AbstractBlockTerminator & out_outCurrentBlockTerminator,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) {
@@ -12981,7 +12981,7 @@ GGS_pic_31__38_ConditionExpression () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_BccInStructuredCondition GGS_pic_31__38_BccInStructuredCondition::
-init_21__21_ (const GGS_location & in_mConditionLocation,
+init_21__21_ (const GGS_Location & in_mConditionLocation,
               const GGS_conditional_5F_branch & in_mCondition,
               Compiler * inCompiler
               COMMA_LOCATION_ARGS) {
@@ -12996,7 +12996,7 @@ init_21__21_ (const GGS_location & in_mConditionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_BccInStructuredCondition::
-pic_31__38_BccInStructuredCondition_init_21__21_ (const GGS_location & in_mConditionLocation,
+pic_31__38_BccInStructuredCondition_init_21__21_ (const GGS_Location & in_mConditionLocation,
                                                   const GGS_conditional_5F_branch & in_mCondition,
                                                   Compiler * /* inCompiler */) {
   mProperty_mConditionLocation = in_mConditionLocation ;
@@ -13011,9 +13011,9 @@ GGS_pic_31__38_ConditionExpression (inSourcePtr) {
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_pic_31__38_BccInStructuredCondition::readProperty_mConditionLocation (void) const {
+GGS_Location GGS_pic_31__38_BccInStructuredCondition::readProperty_mConditionLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_pic_31__38_BccInStructuredCondition * p = (cPtr_pic_31__38_BccInStructuredCondition *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_BccInStructuredCondition) ;
@@ -13045,7 +13045,7 @@ mProperty_mCondition () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_BccInStructuredCondition::cPtr_pic_31__38_BccInStructuredCondition (const GGS_location & in_mConditionLocation,
+cPtr_pic_31__38_BccInStructuredCondition::cPtr_pic_31__38_BccInStructuredCondition (const GGS_Location & in_mConditionLocation,
                                                                                     const GGS_conditional_5F_branch & in_mCondition,
                                                                                     Compiler * inCompiler
                                                                                     COMMA_LOCATION_ARGS) :
@@ -13298,11 +13298,11 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_structured_5F_if GGS_pic_31__38_Instruction_5F_structured_5F_if::
-init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                           const GGS_pic_31__38_ConditionExpression & in_mIfCondition,
                           const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mThenInstructionList,
                           const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mElseInstructionList,
-                          const GGS_location & in_mEndOfElsePartLocation,
+                          const GGS_Location & in_mEndOfElsePartLocation,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) {
   cPtr_pic_31__38_Instruction_5F_structured_5F_if * object = nullptr ;
@@ -13316,11 +13316,11 @@ init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_structured_5F_if::
-pic_31__38_Instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_structured_5F_if_init_21__21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                                      const GGS_pic_31__38_ConditionExpression & in_mIfCondition,
                                                                      const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mThenInstructionList,
                                                                      const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mElseInstructionList,
-                                                                     const GGS_location & in_mEndOfElsePartLocation,
+                                                                     const GGS_Location & in_mEndOfElsePartLocation,
                                                                      Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
   mProperty_mIfCondition = in_mIfCondition ;
@@ -13373,9 +13373,9 @@ GGS__5B_pic_31__38_PiccoloInstruction_5D_ GGS_pic_31__38_Instruction_5F_structur
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_pic_31__38_Instruction_5F_structured_5F_if::readProperty_mEndOfElsePartLocation (void) const {
+GGS_Location GGS_pic_31__38_Instruction_5F_structured_5F_if::readProperty_mEndOfElsePartLocation (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_structured_5F_if * p = (cPtr_pic_31__38_Instruction_5F_structured_5F_if *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_structured_5F_if) ;
@@ -13397,11 +13397,11 @@ mProperty_mEndOfElsePartLocation () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_structured_5F_if::cPtr_pic_31__38_Instruction_5F_structured_5F_if (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_structured_5F_if::cPtr_pic_31__38_Instruction_5F_structured_5F_if (const GGS_Location & in_mInstructionLocation,
                                                                                                   const GGS_pic_31__38_ConditionExpression & in_mIfCondition,
                                                                                                   const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mThenInstructionList,
                                                                                                   const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mElseInstructionList,
-                                                                                                  const GGS_location & in_mEndOfElsePartLocation,
+                                                                                                  const GGS_Location & in_mEndOfElsePartLocation,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) :
 cPtr_pic_31__38_PiccoloInstruction (in_mInstructionLocation, inCompiler COMMA_THERE),
@@ -13453,9 +13453,9 @@ GGS_pic_31__38_PiccoloInstruction () {
 //--- Synthetized initializer ----------------------------------------------------------------------
 
 GGS_pic_31__38_Instruction_5F_do_5F_while GGS_pic_31__38_Instruction_5F_do_5F_while::
-init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                       const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mRepeatedInstructionList,
-                      const GGS_location & in_mEndOfRepeatedInstructionList,
+                      const GGS_Location & in_mEndOfRepeatedInstructionList,
                       const GGS__5B_pic_31__38_DoWhilePart_5D_ & in_mWhilePartList,
                       Compiler * inCompiler
                       COMMA_LOCATION_ARGS) {
@@ -13470,9 +13470,9 @@ init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
 //--------------------------------------------------------------------------------------------------
 
 void cPtr_pic_31__38_Instruction_5F_do_5F_while::
-pic_31__38_Instruction_5F_do_5F_while_init_21__21__21__21_ (const GGS_location & in_mInstructionLocation,
+pic_31__38_Instruction_5F_do_5F_while_init_21__21__21__21_ (const GGS_Location & in_mInstructionLocation,
                                                             const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mRepeatedInstructionList,
-                                                            const GGS_location & in_mEndOfRepeatedInstructionList,
+                                                            const GGS_Location & in_mEndOfRepeatedInstructionList,
                                                             const GGS__5B_pic_31__38_DoWhilePart_5D_ & in_mWhilePartList,
                                                             Compiler * /* inCompiler */) {
   mProperty_mInstructionLocation = in_mInstructionLocation ;
@@ -13501,9 +13501,9 @@ GGS__5B_pic_31__38_PiccoloInstruction_5D_ GGS_pic_31__38_Instruction_5F_do_5F_wh
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_pic_31__38_Instruction_5F_do_5F_while::readProperty_mEndOfRepeatedInstructionList (void) const {
+GGS_Location GGS_pic_31__38_Instruction_5F_do_5F_while::readProperty_mEndOfRepeatedInstructionList (void) const {
   if (nullptr == mObjectPtr) {
-    return GGS_location () ;
+    return GGS_Location () ;
   }else{
     cPtr_pic_31__38_Instruction_5F_do_5F_while * p = (cPtr_pic_31__38_Instruction_5F_do_5F_while *) mObjectPtr ;
     macroValidSharedObject (p, cPtr_pic_31__38_Instruction_5F_do_5F_while) ;
@@ -13536,9 +13536,9 @@ mProperty_mWhilePartList () {
 
 //--------------------------------------------------------------------------------------------------
 
-cPtr_pic_31__38_Instruction_5F_do_5F_while::cPtr_pic_31__38_Instruction_5F_do_5F_while (const GGS_location & in_mInstructionLocation,
+cPtr_pic_31__38_Instruction_5F_do_5F_while::cPtr_pic_31__38_Instruction_5F_do_5F_while (const GGS_Location & in_mInstructionLocation,
                                                                                         const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mRepeatedInstructionList,
-                                                                                        const GGS_location & in_mEndOfRepeatedInstructionList,
+                                                                                        const GGS_Location & in_mEndOfRepeatedInstructionList,
                                                                                         const GGS__5B_pic_31__38_DoWhilePart_5D_ & in_mWhilePartList,
                                                                                         Compiler * inCompiler
                                                                                         COMMA_LOCATION_ARGS) :
@@ -13601,7 +13601,7 @@ GGS_pic_31__38_MacroMap GGS_pic_31__38_MacroMap::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_pic_31__38_MacroMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_pic_31__38_MacroMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -13613,36 +13613,36 @@ GGS_string GGS_pic_31__38_MacroMap::getter_description (UNUSED_LOCATION_ARGS) co
       s.appendCString ("s") ;
     }
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_pic_31__38_MacroMap::getter_contains (const GGS_string & inKey
+GGS_Bool GGS_pic_31__38_MacroMap::getter_contains (const GGS_String & inKey
                                                    COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
+  GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
+    result = GGS_Bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_pic_31__38_MacroMap::getter_count (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
+GGS_U_33__32_ GGS_pic_31__38_MacroMap::getter_count (UNUSED_LOCATION_ARGS) const {
+  GGS_U_33__32_ result ;
   if (isValid ()) {
-    result = GGS_u_33__32_ (uint32_t (mSharedRoot->count ())) ;
+    result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
   }
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_location GGS_pic_31__38_MacroMap::getter_locationForKey (const GGS_string & inKey,
+GGS_Location GGS_pic_31__38_MacroMap::getter_locationForKey (const GGS_String & inKey,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) const {
-  GGS_location result ;
+  GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
     const SharedGenericPtrWithValueSemantics <GGS_pic_31__38_MacroMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
@@ -13659,10 +13659,10 @@ GGS_location GGS_pic_31__38_MacroMap::getter_locationForKey (const GGS_string & 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_pic_31__38_MacroMap::getter_keyList (LOCATION_ARGS) const {
-  GGS__5B_lstring_5D_ result ;
+GGS__5B_LocatedString_5D_ GGS_pic_31__38_MacroMap::getter_keyList (LOCATION_ARGS) const {
+  GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (THERE) ;
+    result = GGS__5B_LocatedString_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -13703,14 +13703,14 @@ void GGS_pic_31__38_MacroMap::performInsert (const GGS_pic_31__38_MacroMap_2D_el
       existingNode
       COMMA_THERE
     ) ;
-    const GGS_lstring lkey = inElement.mProperty_lkey ;
+    const GGS_LocatedString lkey = inElement.mProperty_lkey ;
     if (existingNode.isNotNil ()) {
-      const GGS_location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
+      const GGS_Location lstring_existingKey_location = existingNode->mSharedInfo->mProperty_lkey.mProperty_location ;
       inCompiler->semanticErrorWith_K_L_message (lkey, inInsertErrorMessage, lstring_existingKey_location COMMA_THERE) ;
     }else if ((inShadowErrorMessage != nullptr) && (mSharedRoot->overriddenRoot ().isNotNil ())) {
       const auto existingInfo = mSharedRoot->overriddenRoot ()->infoForKey (lkey.mProperty_string.stringValue()) ;
       if (existingInfo.isNotNil ()) {
-        const GGS_location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
+        const GGS_Location lstring_existingKey_location = existingInfo->mProperty_lkey.mProperty_location ;
         inCompiler->semanticErrorWith_K_L_message (lkey, inShadowErrorMessage, lstring_existingKey_location COMMA_THERE) ;
       }
     }
@@ -13751,11 +13751,11 @@ GGS_pic_31__38_MacroMap::sortedInfoArray (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_stringset GGS_pic_31__38_MacroMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_pic_31__38_MacroMap::getter_keySet (Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) const {
-  GGS_stringset result ;
+  GGS_StringSet result ;
   if (isValid ()) {
-    result = GGS_stringset::init (THERE) ;
+    result = GGS_StringSet::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -13770,7 +13770,7 @@ void GGS_pic_31__38_MacroMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_MacroMap_2D_element_3F_ GGS_pic_31__38_MacroMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_pic_31__38_MacroMap_2D_element_3F_ GGS_pic_31__38_MacroMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_pic_31__38_MacroMap_2D_element_3F_ result ;
@@ -13791,8 +13791,8 @@ GGS_pic_31__38_MacroMap_2D_element_3F_ GGS_pic_31__38_MacroMap::readSubscript__3
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap::setter_insertKey (GGS_lstring inLKey,
-                                                GGS__5B_lstring_5D_ inArgument0,
+void GGS_pic_31__38_MacroMap::setter_insertKey (GGS_LocatedString inLKey,
+                                                GGS__5B_LocatedString_5D_ inArgument0,
                                                 GGS__5B_pic_31__38_PiccoloInstruction_5D_ inArgument1,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) {
@@ -13804,8 +13804,8 @@ void GGS_pic_31__38_MacroMap::setter_insertKey (GGS_lstring inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap::method_searchKey (GGS_lstring inLKey,
-                                                GGS__5B_lstring_5D_ & outArgument0,
+void GGS_pic_31__38_MacroMap::method_searchKey (GGS_LocatedString inLKey,
+                                                GGS__5B_LocatedString_5D_ & outArgument0,
                                                 GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument1,
                                                 Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) const {
@@ -13830,8 +13830,8 @@ void GGS_pic_31__38_MacroMap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_pic_31__38_MacroMap::setter_setMConstantNameListForKey (GGS__5B_lstring_5D_ inValue,
-                                                                 GGS_string inKey,
+void GGS_pic_31__38_MacroMap::setter_setMConstantNameListForKey (GGS__5B_LocatedString_5D_ inValue,
+                                                                 GGS_String inKey,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -13851,7 +13851,7 @@ void GGS_pic_31__38_MacroMap::setter_setMConstantNameListForKey (GGS__5B_lstring
 //--------------------------------------------------------------------------------------------------
 
 void GGS_pic_31__38_MacroMap::setter_setMInstructionListForKey (GGS__5B_pic_31__38_PiccoloInstruction_5D_ inValue,
-                                                                GGS_string inKey,
+                                                                GGS_String inKey,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
@@ -13886,13 +13886,13 @@ GGS_pic_31__38_MacroMap_2D_element DownEnumerator_pic_31__38_MacroMap::current (
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring DownEnumerator_pic_31__38_MacroMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_pic_31__38_MacroMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ DownEnumerator_pic_31__38_MacroMap::current_mConstantNameList (LOCATION_ARGS) const {
+GGS__5B_LocatedString_5D_ DownEnumerator_pic_31__38_MacroMap::current_mConstantNameList (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mConstantNameList ;
 }
 
@@ -13919,13 +13919,13 @@ GGS_pic_31__38_MacroMap_2D_element UpEnumerator_pic_31__38_MacroMap::current (LO
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_lstring UpEnumerator_pic_31__38_MacroMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_pic_31__38_MacroMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ UpEnumerator_pic_31__38_MacroMap::current_mConstantNameList (LOCATION_ARGS) const {
+GGS__5B_LocatedString_5D_ UpEnumerator_pic_31__38_MacroMap::current_mConstantNameList (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mConstantNameList ;
 }
 
@@ -13980,20 +13980,20 @@ static const char * gEnumNameArrayFor_programKind [4] = {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_bool GGS_programKind::is (const Enumeration inTestedValue) const {
-  return GGS_bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
+GGS_Bool GGS_programKind::is (const Enumeration inTestedValue) const {
+  return GGS_Bool (Enumeration::invalid != mEnumerationValue, inTestedValue == mEnumerationValue) ;
 } 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_programKind::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_programKind::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = gEnumNameArrayFor_programKind [size_t (mEnumerationValue)] ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14082,23 +14082,23 @@ GGS_pic_31__38_AST & GGS_pic_31__38_AST::operator = (const GGS_pic_31__38_AST & 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_pic_31__38_AST GGS_pic_31__38_AST::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (const GGS_lstring & in_mProgramName,
+GGS_pic_31__38_AST GGS_pic_31__38_AST::init_21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21__21_ (const GGS_LocatedString & in_mProgramName,
                                                                                                                  const GGS_programKind & in_mProgramKind,
-                                                                                                                 const GGS_lstring & in_mDeviceNameOrBootLoaderReference,
+                                                                                                                 const GGS_LocatedString & in_mDeviceNameOrBootLoaderReference,
                                                                                                                  const GGS__5B_configDefinition_5D_ & in_mConfigDefinitionList,
                                                                                                                  const GGS__5B_ramDefinition_5D_ & in_mRamDefinitionList,
-                                                                                                                 const GGS__5B_lstring_5D_ & in_mUnusedRegisterList,
+                                                                                                                 const GGS__5B_LocatedString_5D_ & in_mUnusedRegisterList,
                                                                                                                  const GGS__5B_checkpic_5D_ & in_mCheckpicList,
                                                                                                                  const GGS__5B_dataElement_5D_ & in_mDataList,
                                                                                                                  const GGS__5B_pic_31__38_InterruptDefinition_5D_ & in_mInterruptDefinitionList,
                                                                                                                  const GGS__5B_constantDefinition_5D_ & in_mConstantDefinitionList,
                                                                                                                  const GGS__5B_pic_31__38_RoutineDefinition_5D_ & in_mRoutineDefinitionList,
                                                                                                                  const GGS__5B_pic_31__38_MacroDefinition_5D_ & in_mMacroDefinitionList,
-                                                                                                                 const GGS__5B_lstring_5D_ & in_mUnusedRoutineList,
-                                                                                                                 const GGS__5B_lstring_5D_ & in_mInlinedRoutineList,
-                                                                                                                 const GGS_bool & in_mNeedsComputedGoto_32_,
-                                                                                                                 const GGS_bool & in_mNeedsComputedGoto_34_,
-                                                                                                                 const GGS_location & in_mEndOfProgram,
+                                                                                                                 const GGS__5B_LocatedString_5D_ & in_mUnusedRoutineList,
+                                                                                                                 const GGS__5B_LocatedString_5D_ & in_mInlinedRoutineList,
+                                                                                                                 const GGS_Bool & in_mNeedsComputedGoto_32_,
+                                                                                                                 const GGS_Bool & in_mNeedsComputedGoto_34_,
+                                                                                                                 const GGS_Location & in_mEndOfProgram,
                                                                                                                  Compiler * inCompiler
                                                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
   GGS_pic_31__38_AST result ;
@@ -14130,23 +14130,23 @@ void GGS_pic_31__38_AST::setInitializedProperties (Compiler * /* inCompiler */) 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_pic_31__38_AST::GGS_pic_31__38_AST (const GGS_lstring & inOperand0,
+GGS_pic_31__38_AST::GGS_pic_31__38_AST (const GGS_LocatedString & inOperand0,
                                         const GGS_programKind & inOperand1,
-                                        const GGS_lstring & inOperand2,
+                                        const GGS_LocatedString & inOperand2,
                                         const GGS__5B_configDefinition_5D_ & inOperand3,
                                         const GGS__5B_ramDefinition_5D_ & inOperand4,
-                                        const GGS__5B_lstring_5D_ & inOperand5,
+                                        const GGS__5B_LocatedString_5D_ & inOperand5,
                                         const GGS__5B_checkpic_5D_ & inOperand6,
                                         const GGS__5B_dataElement_5D_ & inOperand7,
                                         const GGS__5B_pic_31__38_InterruptDefinition_5D_ & inOperand8,
                                         const GGS__5B_constantDefinition_5D_ & inOperand9,
                                         const GGS__5B_pic_31__38_RoutineDefinition_5D_ & inOperand10,
                                         const GGS__5B_pic_31__38_MacroDefinition_5D_ & inOperand11,
-                                        const GGS__5B_lstring_5D_ & inOperand12,
-                                        const GGS__5B_lstring_5D_ & inOperand13,
-                                        const GGS_bool & inOperand14,
-                                        const GGS_bool & inOperand15,
-                                        const GGS_location & inOperand16) :
+                                        const GGS__5B_LocatedString_5D_ & inOperand12,
+                                        const GGS__5B_LocatedString_5D_ & inOperand13,
+                                        const GGS_Bool & inOperand14,
+                                        const GGS_Bool & inOperand15,
+                                        const GGS_Location & inOperand16) :
 mProperty_mProgramName (inOperand0),
 mProperty_mProgramKind (inOperand1),
 mProperty_mDeviceNameOrBootLoaderReference (inOperand2),
@@ -14196,13 +14196,13 @@ void GGS_pic_31__38_AST::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_string GGS_pic_31__38_AST::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_pic_31__38_AST::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
     s = "@pic18AST" ;
   }
-  return GGS_string (s) ;
+  return GGS_String (s) ;
 }
 

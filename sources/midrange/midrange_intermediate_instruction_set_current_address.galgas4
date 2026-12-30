@@ -2,13 +2,13 @@
 
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_instruction.setCurrentAddress (?!@u32 ioCurrentAddress ) {
+proc @midrange_intermediate_instruction.setCurrentAddress (?!@U32 ioCurrentAddress ) {
   ioCurrentAddress = ioCurrentAddress + self.instructionLength
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_pseudo_ORG.setCurrentAddress (?!@u32 ioCurrentAddress ) {
+override proc @midrange_intermediate_pseudo_ORG.setCurrentAddress (?!@U32 ioCurrentAddress ) {
   ioCurrentAddress = self.mOrigin
 }
 

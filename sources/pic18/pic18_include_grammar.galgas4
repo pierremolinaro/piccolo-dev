@@ -6,15 +6,15 @@ syntax communs
   ?![@pic18InterruptDefinition] interruptDefinitionList,
   ?![@pic18RoutineDefinition] routineDefinitionList,
   ?![@pic18MacroDefinition] ioMacroDefinitionList,
-  ?![@lstring] unusedRoutineList,
-  ?![@lstring] inlinedRoutineList,
+  ?![@LocatedString] unusedRoutineList,
+  ?![@LocatedString] inlinedRoutineList,
   ?![@ramDefinition] ramDefinitionList,
-  ?![@lstring] unusedRegisterList,
+  ?![@LocatedString] unusedRegisterList,
   ?![@configDefinition] configDefinitionList,
   ?![@constantDefinition] constantDefinitionList,
   ?![@checkpic] ioCheckpicList,
   ?![@dataElement] dataList,
-  ?!@bool needsComputedGoto2,
-  ?!@bool needsComputedGoto4)
+  ?!@Bool needsComputedGoto2,
+  ?!@Bool needsComputedGoto4)
 
 }

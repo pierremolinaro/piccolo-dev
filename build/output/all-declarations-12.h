@@ -13,7 +13,7 @@
 //   Routine buildProject?sourceFilePath
 //--------------------------------------------------------------------------------------------------
 
-void routine_buildProject_3F_sourceFilePath (const class GGS_string constinArgument0,
+void routine_buildProject_3F_sourceFilePath (const class GGS_String constinArgument0,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 

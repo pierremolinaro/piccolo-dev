@@ -649,115 +649,115 @@
     settings = {ATTRIBUTES = (); };
   };
 
-  38835DA0B6F6EA37BCF8BCB7 /* GGS_application.cpp */ = {
+  38835DA0B6F6EA37BCF8BCB7 /* GGS_AnyFilewrapper.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 4C37100777C7190B76D28233 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  1E7298BB9930789C8ED59D48 /* GGS_bigint.cpp */ = {
+  1E7298BB9930789C8ED59D48 /* GGS_Application.cpp */ = {
     isa = PBXBuildFile;
     fileRef = C689C1D0E3B9CCC3AB651BC5 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  C48A2CFB5F2217FBFB00722D /* GGS_binaryset.cpp */ = {
+  C48A2CFB5F2217FBFB00722D /* GGS_BigInt.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 6976570B0353203EC4474217 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  7931B6B7A7D29490FE5EC9F9 /* GGS_bool.cpp */ = {
+  7931B6B7A7D29490FE5EC9F9 /* GGS_BinarySet.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 362B8D27A1D8F8C7B78B4330 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  20B524AFDA05122893C2FE8E /* GGS_char.cpp */ = {
+  20B524AFDA05122893C2FE8E /* GGS_Bool.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 80CAB8C45637ABC7493ECDDD ;
     settings = {ATTRIBUTES = (); };
   };
 
-  45B2AD1094D42F4EF36764F6 /* GGS_data.cpp */ = {
+  45B2AD1094D42F4EF36764F6 /* GGS_Char.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 5C640289D0A29417BCB63A37 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  6E43BE4F209556518C2FCB54 /* GGS_f64.cpp */ = {
+  6E43BE4F209556518C2FCB54 /* GGS_Data.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 63A49DA13542E0726B7BB758 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  E6A13CF5EAA496D51FEA6406 /* GGS_filewrapper.cpp */ = {
+  E6A13CF5EAA496D51FEA6406 /* GGS_F64.cpp */ = {
     isa = PBXBuildFile;
     fileRef = D8F918A4AA29BE29D2C386FB ;
     settings = {ATTRIBUTES = (); };
   };
 
-  AD7F202F26C1A174C7357585 /* GGS_location.cpp */ = {
+  AD7F202F26C1A174C7357585 /* GGS_Location.cpp */ = {
     isa = PBXBuildFile;
     fileRef = DAA88A51F6CA8CFC1AC79B50 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  A7B6C95BD2B32ED45989C61F /* GGS_s32.cpp */ = {
+  A7B6C95BD2B32ED45989C61F /* GGS_S32.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 3860DB1D11B6ACCA57D8EA88 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  F378EFACC9B924EC161E7639 /* GGS_s64.cpp */ = {
+  F378EFACC9B924EC161E7639 /* GGS_S64.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 4A4D452035300F18B984988C ;
     settings = {ATTRIBUTES = (); };
   };
 
-  0A271FF252C1903E7132CD68 /* GGS_string-getters.cpp */ = {
+  0A271FF252C1903E7132CD68 /* GGS_String-getters.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 4F9E55D5E4E4F82F9F00E7D4 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  AEA0A9C4655800E8A7B9EA28 /* GGS_string.cpp */ = {
+  AEA0A9C4655800E8A7B9EA28 /* GGS_String.cpp */ = {
     isa = PBXBuildFile;
     fileRef = BF1BCFE8450A1A41C200364C ;
     settings = {ATTRIBUTES = (); };
   };
 
-  8217304975CCB23337BB5761 /* GGS_stringset.cpp */ = {
+  8217304975CCB23337BB5761 /* GGS_StringSet.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 035754953B57A32E2841BDA5 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  D2755B24C4E168C5FC2EBD40 /* GGS_timer.cpp */ = {
+  D2755B24C4E168C5FC2EBD40 /* GGS_Timer.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 55F636E4A163A5E3D16ADAB7 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  58DFA04AAF37F137A1D9D3E5 /* GGS_u16.cpp */ = {
+  58DFA04AAF37F137A1D9D3E5 /* GGS_U16.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 39A0CEFEE4967C67CCB099DC ;
     settings = {ATTRIBUTES = (); };
   };
 
-  A435B314A80BDCB024F8E422 /* GGS_u32.cpp */ = {
+  A435B314A80BDCB024F8E422 /* GGS_U32.cpp */ = {
     isa = PBXBuildFile;
     fileRef = C2B4AA3AD78BDD6B366CC179 ;
     settings = {ATTRIBUTES = (); };
   };
 
-  7CA4B7642959DC0C4C740AB6 /* GGS_u64.cpp */ = {
+  7CA4B7642959DC0C4C740AB6 /* GGS_U64.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 8F5BD0C393DA094E1967A72B ;
     settings = {ATTRIBUTES = (); };
   };
 
-  5D98B1A652EA7FD72D942DAC /* GGS_u8.cpp */ = {
+  5D98B1A652EA7FD72D942DAC /* GGS_U8.cpp */ = {
     isa = PBXBuildFile;
     fileRef = 2317B5F9259F82690AEEA4CD ;
     settings = {ATTRIBUTES = (); };
@@ -1565,174 +1565,174 @@
     sourceTree = "<group>";
   };
 
-  4C37100777C7190B76D28233 /* GGS_application.cpp */ = {
+  4C37100777C7190B76D28233 /* GGS_AnyFilewrapper.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_application.cpp";
-    path = "GGS_application.cpp";
+    name = "GGS_AnyFilewrapper.cpp";
+    path = "GGS_AnyFilewrapper.cpp";
     sourceTree = "<group>";
   };
 
-  C689C1D0E3B9CCC3AB651BC5 /* GGS_bigint.cpp */ = {
+  C689C1D0E3B9CCC3AB651BC5 /* GGS_Application.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_bigint.cpp";
-    path = "GGS_bigint.cpp";
+    name = "GGS_Application.cpp";
+    path = "GGS_Application.cpp";
     sourceTree = "<group>";
   };
 
-  6976570B0353203EC4474217 /* GGS_binaryset.cpp */ = {
+  6976570B0353203EC4474217 /* GGS_BigInt.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_binaryset.cpp";
-    path = "GGS_binaryset.cpp";
+    name = "GGS_BigInt.cpp";
+    path = "GGS_BigInt.cpp";
     sourceTree = "<group>";
   };
 
-  362B8D27A1D8F8C7B78B4330 /* GGS_bool.cpp */ = {
+  362B8D27A1D8F8C7B78B4330 /* GGS_BinarySet.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_bool.cpp";
-    path = "GGS_bool.cpp";
+    name = "GGS_BinarySet.cpp";
+    path = "GGS_BinarySet.cpp";
     sourceTree = "<group>";
   };
 
-  80CAB8C45637ABC7493ECDDD /* GGS_char.cpp */ = {
+  80CAB8C45637ABC7493ECDDD /* GGS_Bool.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_char.cpp";
-    path = "GGS_char.cpp";
+    name = "GGS_Bool.cpp";
+    path = "GGS_Bool.cpp";
     sourceTree = "<group>";
   };
 
-  5C640289D0A29417BCB63A37 /* GGS_data.cpp */ = {
+  5C640289D0A29417BCB63A37 /* GGS_Char.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_data.cpp";
-    path = "GGS_data.cpp";
+    name = "GGS_Char.cpp";
+    path = "GGS_Char.cpp";
     sourceTree = "<group>";
   };
 
-  63A49DA13542E0726B7BB758 /* GGS_f64.cpp */ = {
+  63A49DA13542E0726B7BB758 /* GGS_Data.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_f64.cpp";
-    path = "GGS_f64.cpp";
+    name = "GGS_Data.cpp";
+    path = "GGS_Data.cpp";
     sourceTree = "<group>";
   };
 
-  D8F918A4AA29BE29D2C386FB /* GGS_filewrapper.cpp */ = {
+  D8F918A4AA29BE29D2C386FB /* GGS_F64.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_filewrapper.cpp";
-    path = "GGS_filewrapper.cpp";
+    name = "GGS_F64.cpp";
+    path = "GGS_F64.cpp";
     sourceTree = "<group>";
   };
 
-  DAA88A51F6CA8CFC1AC79B50 /* GGS_location.cpp */ = {
+  DAA88A51F6CA8CFC1AC79B50 /* GGS_Location.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_location.cpp";
-    path = "GGS_location.cpp";
+    name = "GGS_Location.cpp";
+    path = "GGS_Location.cpp";
     sourceTree = "<group>";
   };
 
-  3860DB1D11B6ACCA57D8EA88 /* GGS_s32.cpp */ = {
+  3860DB1D11B6ACCA57D8EA88 /* GGS_S32.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_s32.cpp";
-    path = "GGS_s32.cpp";
+    name = "GGS_S32.cpp";
+    path = "GGS_S32.cpp";
     sourceTree = "<group>";
   };
 
-  4A4D452035300F18B984988C /* GGS_s64.cpp */ = {
+  4A4D452035300F18B984988C /* GGS_S64.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_s64.cpp";
-    path = "GGS_s64.cpp";
+    name = "GGS_S64.cpp";
+    path = "GGS_S64.cpp";
     sourceTree = "<group>";
   };
 
-  4F9E55D5E4E4F82F9F00E7D4 /* GGS_string-getters.cpp */ = {
+  4F9E55D5E4E4F82F9F00E7D4 /* GGS_String-getters.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_string-getters.cpp";
-    path = "GGS_string-getters.cpp";
+    name = "GGS_String-getters.cpp";
+    path = "GGS_String-getters.cpp";
     sourceTree = "<group>";
   };
 
-  BF1BCFE8450A1A41C200364C /* GGS_string.cpp */ = {
+  BF1BCFE8450A1A41C200364C /* GGS_String.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_string.cpp";
-    path = "GGS_string.cpp";
+    name = "GGS_String.cpp";
+    path = "GGS_String.cpp";
     sourceTree = "<group>";
   };
 
-  035754953B57A32E2841BDA5 /* GGS_stringset.cpp */ = {
+  035754953B57A32E2841BDA5 /* GGS_StringSet.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_stringset.cpp";
-    path = "GGS_stringset.cpp";
+    name = "GGS_StringSet.cpp";
+    path = "GGS_StringSet.cpp";
     sourceTree = "<group>";
   };
 
-  55F636E4A163A5E3D16ADAB7 /* GGS_timer.cpp */ = {
+  55F636E4A163A5E3D16ADAB7 /* GGS_Timer.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_timer.cpp";
-    path = "GGS_timer.cpp";
+    name = "GGS_Timer.cpp";
+    path = "GGS_Timer.cpp";
     sourceTree = "<group>";
   };
 
-  39A0CEFEE4967C67CCB099DC /* GGS_u16.cpp */ = {
+  39A0CEFEE4967C67CCB099DC /* GGS_U16.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_u16.cpp";
-    path = "GGS_u16.cpp";
+    name = "GGS_U16.cpp";
+    path = "GGS_U16.cpp";
     sourceTree = "<group>";
   };
 
-  C2B4AA3AD78BDD6B366CC179 /* GGS_u32.cpp */ = {
+  C2B4AA3AD78BDD6B366CC179 /* GGS_U32.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_u32.cpp";
-    path = "GGS_u32.cpp";
+    name = "GGS_U32.cpp";
+    path = "GGS_U32.cpp";
     sourceTree = "<group>";
   };
 
-  8F5BD0C393DA094E1967A72B /* GGS_u64.cpp */ = {
+  8F5BD0C393DA094E1967A72B /* GGS_U64.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_u64.cpp";
-    path = "GGS_u64.cpp";
+    name = "GGS_U64.cpp";
+    path = "GGS_U64.cpp";
     sourceTree = "<group>";
   };
 
-  2317B5F9259F82690AEEA4CD /* GGS_u8.cpp */ = {
+  2317B5F9259F82690AEEA4CD /* GGS_U8.cpp */ = {
     isa = PBXFileReference;
     fileEncoding = 4;
     lastKnownFileType = sourcecode.cpp.cpp;
-    name = "GGS_u8.cpp";
-    path = "GGS_u8.cpp";
+    name = "GGS_U8.cpp";
+    path = "GGS_U8.cpp";
     sourceTree = "<group>";
   };
 

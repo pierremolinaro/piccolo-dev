@@ -1,36 +1,36 @@
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_NULL.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_NULL.print (?!@String ioListFileContents ) {
   ioListFileContents += "-"
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_pseudo_PAGE.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_pseudo_PAGE.print (?!@String ioListFileContents ) {
   ioListFileContents += "ORG " + (self.mPage * 512).hexString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_pseudo_BEGIN_ROUTINE.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_pseudo_BEGIN_ROUTINE.print (?!@String ioListFileContents ) {
   ioListFileContents += "BEGIN OF ROUTINE " + self.mRoutineName
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_pseudo_END_ROUTINE.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_pseudo_END_ROUTINE.print (?!@String ioListFileContents ) {
   ioListFileContents += "END OF ROUTINE " + self.mRoutineName + " IN PAGE " + self.mPage
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_pseudo_LABEL.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_pseudo_LABEL.print (?!@String ioListFileContents ) {
   ioListFileContents += "LABEL " + self.mLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_instruction_FD.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_instruction_FD.print (?!@String ioListFileContents ) {
   ioListFileContents += self.mInstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString
   if self.m_W_isDestination then
     ioListFileContents += ", W"
@@ -39,19 +39,19 @@ override proc @baseline_intermediate_instruction_FD.print (?!@string ioListFileC
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_instruction_F.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_instruction_F.print (?!@String ioListFileContents ) {
   ioListFileContents += self.mInstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_instruction_FB.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_instruction_FB.print (?!@String ioListFileContents ) {
   ioListFileContents += self.mInstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber.string
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_instruction_BitTestSkip.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_instruction_BitTestSkip.print (?!@String ioListFileContents ) {
   if self.mSkipIfSet then
     ioListFileContents += "BTFSS"
   else
@@ -62,45 +62,45 @@ override proc @baseline_intermediate_instruction_BitTestSkip.print (?!@string io
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_GOTO.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_GOTO.print (?!@String ioListFileContents ) {
   ioListFileContents += "GOTO " + self.mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_JUMP.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_JUMP.print (?!@String ioListFileContents ) {
   ioListFileContents += "JUMP " + self.mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
 
-override proc @baseline_intermediate_CALL.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_CALL.print (?!@String ioListFileContents ) {
   ioListFileContents += "CALL " + self.mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
 
-override proc @baseline_intermediate_JSR.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_JSR.print (?!@String ioListFileContents ) {
   ioListFileContents += "JSR " + self.mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_instruction_literalOperation.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_instruction_literalOperation.print (?!@String ioListFileContents ) {
   ioListFileContents += self.mInstruction.mnemonic + " " + self.mLiteralValue.hexString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_instruction_MNOP.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_instruction_MNOP.print (?!@String ioListFileContents ) {
   ioListFileContents += "MNOP " + self.mOccurrenceFactor.u32.string
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_incDecRegisterInCondition.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_incDecRegisterInCondition.print (?!@String ioListFileContents ) {
   ioListFileContents += "JUMP "
   if self.mIncrement then
     ioListFileContents += "INCF "
@@ -121,13 +121,13 @@ override proc @baseline_intermediate_incDecRegisterInCondition.print (?!@string 
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_WO_OPERAND.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_WO_OPERAND.print (?!@String ioListFileContents ) {
   ioListFileContents += self.mInstruction.mnemonic
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_intermediate_TRIS.print (?!@string ioListFileContents ) {
+override proc @baseline_intermediate_TRIS.print (?!@String ioListFileContents ) {
   ioListFileContents += "TRIS " + self.mOperand
 }
 

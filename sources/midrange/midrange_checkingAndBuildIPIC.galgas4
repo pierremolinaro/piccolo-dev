@@ -3,48 +3,48 @@
 //----------------------------------------------------------------------------*
 
 proc @midrange_instruction.instructionUsesGOTOorCALL
-  (?!@bool _ioUsesGOTOorCALL ) {
+  (?!@Bool _ioUsesGOTOorCALL ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @midrange_instruction_FOREVER.instructionUsesGOTOorCALL
-  (?!@bool ioUsesGOTOorCALL ) {
+  (?!@Bool ioUsesGOTOorCALL ) {
   ioUsesGOTOorCALL = true
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @midrange_instruction_structured_if.instructionUsesGOTOorCALL
-  (?!@bool ioUsesGOTOorCALL ) {
+  (?!@Bool ioUsesGOTOorCALL ) {
   ioUsesGOTOorCALL = true
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @midrange_instruction_CALL.instructionUsesGOTOorCALL
-  (?!@bool ioUsesGOTOorCALL ) {
+  (?!@Bool ioUsesGOTOorCALL ) {
   ioUsesGOTOorCALL = true
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @midrange_instruction_JSR.instructionUsesGOTOorCALL
-  (?!@bool ioUsesGOTOorCALL ) {
+  (?!@Bool ioUsesGOTOorCALL ) {
   ioUsesGOTOorCALL = true
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @midrange_instruction_GOTO.instructionUsesGOTOorCALL
-  (?!@bool ioUsesGOTOorCALL ) {
+  (?!@Bool ioUsesGOTOorCALL ) {
   ioUsesGOTOorCALL = true
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @midrange_instruction_JUMP.instructionUsesGOTOorCALL
-  (?!@bool ioUsesGOTOorCALL ) {
+  (?!@Bool ioUsesGOTOorCALL ) {
   ioUsesGOTOorCALL = true
 }
 
@@ -56,15 +56,15 @@ proc handleMidrangeInstructionList
   let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  !@bool outContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  !@Bool outContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   outContinuesInSequence = true
   for i in inInstructionList do
     if not outContinuesInSequence then
@@ -94,19 +94,19 @@ override proc @midrange_instruction_nobanksel.build_midrange_ipic_instructionLis
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] _ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
   if inShouldPreserveBank then
     error self.mInstructionLocation: "cannot use \"nobank\" here: bank selection should be preserved (use it in a \"banksave\" construct)"
   end
-  ioCurrentBank = @u32. max
+  ioCurrentBank = @U32. max
 //--- Generates no code
 }
 
@@ -116,15 +116,15 @@ override proc @midrange_instruction_savebank.build_midrange_ipic_instructionList
   (let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool ioContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //--- Get values for STATUS register
   let status_register = @registerExpression (
      @("STATUS", .here),
@@ -134,7 +134,7 @@ override proc @midrange_instruction_savebank.build_midrange_ipic_instructionList
   let @midrange_intermediate_registerExpression status_ipicregisterdescription
   status_register.resolveMidrangeAccess
     (inTotalBankCount,
-    @u32.max, // No selected bank
+    @U32.max, // No selected bank
     inRegisterTable,
     inConstantMap,
     ?status_ipicregisterdescription,
@@ -145,7 +145,7 @@ override proc @midrange_instruction_savebank.build_midrange_ipic_instructionList
   let @midrange_intermediate_registerExpression save_IPICregisterDescription
   self.mRegister.resolveMidrangeAccess
     (inTotalBankCount,
-    @u32.max, // No selected bank
+    @U32.max, // No selected bank
     inRegisterTable,
     inConstantMap,
     ?save_IPICregisterDescription,
@@ -166,7 +166,7 @@ override proc @midrange_instruction_savebank.build_midrange_ipic_instructionList
     save_IPICregisterDescription
   )
 //--- Generate instruction list
-  var @u32 finalBank = ioCurrentBank
+  var @U32 finalBank = ioCurrentBank
   handleMidrangeInstructionList (
     self.mInstructionList,
     inRoutineMap,
@@ -206,15 +206,15 @@ override proc @midrange_instruction_banksel.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   if inShouldPreserveBank then
     error self.mInstructionLocation: "cannot use \"banksel\" here: bank selection should be preserved (use \"banksave\" instruction)"
   end
@@ -235,8 +235,8 @@ override proc @midrange_instruction_banksel.build_midrange_ipic_instructionList
     ?bitSliceTable,
     !?ioUsedRegisters
   )
-  let rp = @lstring ( "RP", self.mInstructionLocation)
-  bitSliceTable.searchKey (rp, ?let @u32 rpIndex, ?let @u32 sliceSize)
+  let rp = @LocatedString ( "RP", self.mInstructionLocation)
+  bitSliceTable.searchKey (rp, ?let @U32 rpIndex, ?let @U32 sliceSize)
   if sliceSize < (inTotalBankCount - 1).significantBitCount then
     error self.mInstructionLocation: "internal error: sliceSize == " + sliceSize.string + ", total bank count == " + inTotalBankCount.string
   end
@@ -247,9 +247,9 @@ override proc @midrange_instruction_banksel.build_midrange_ipic_instructionList
     end
   elsif self.mBankIndex.u32 >= inTotalBankCount then
     error self.mBankIndex:"the bank " + self.mBankIndex.u32.string + " does not exist (the device has " + inTotalBankCount.string + " bank(s))"
-  elsif ioCurrentBank == @u32. max then // No currenly selected bank : set all bits
-    var @u32 shiftedBank = self.mBankIndex.u32
-    var @u32 idx = 0
+  elsif ioCurrentBank == @U32. max then // No currenly selected bank : set all bits
+    var @U32 shiftedBank = self.mBankIndex.u32
+    var @U32 idx = 0
     loop while idx < sliceSize do
       let @midrange_bit_oriented_op op
       if (shiftedBank & 1) == 0 then
@@ -268,10 +268,10 @@ override proc @midrange_instruction_banksel.build_midrange_ipic_instructionList
     end
     ioCurrentBank = self.mBankIndex.u32
   else
-    let @bool optimize = @buildOptionValue.performOptimizations
-    var @u32 shiftedBank = self.mBankIndex.u32
-    var @u32 shiftedXorBank = self.mBankIndex.u32 ^ ioCurrentBank
-    var @u32 idx = 0
+    let @Bool optimize = @buildOptionValue.performOptimizations
+    var @U32 shiftedBank = self.mBankIndex.u32
+    var @U32 shiftedXorBank = self.mBankIndex.u32 ^ ioCurrentBank
+    var @U32 idx = 0
     loop while idx < sliceSize do
       let @midrange_bit_oriented_op op
       if ((shiftedBank & 1) == 0) then
@@ -305,15 +305,15 @@ override proc @midrange_instruction_banksel_register.build_midrange_ipic_instruc
   (let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   if inShouldPreserveBank then
     error self.mInstructionLocation: "cannot use \"banksel\" here: bank selection should be preserved (use \"banksave\" instruction)"
   end
@@ -332,24 +332,24 @@ override proc @midrange_instruction_banksel_register.build_midrange_ipic_instruc
     ?let @bitSliceTable bitSliceTable,
     !?ioUsedRegisters
   )
-  let rp = @lstring ( "RP", self.mInstructionLocation)
-  bitSliceTable.searchKey (rp, ?let @u32 rpIndex, ?let @u32 sliceSize)
+  let rp = @LocatedString ( "RP", self.mInstructionLocation)
+  bitSliceTable.searchKey (rp, ?let @U32 rpIndex, ?let @U32 sliceSize)
   if sliceSize < (inTotalBankCount - 1).significantBitCount then
     error self.mInstructionLocation: "internal error: sliceSize == " + sliceSize.string + ", total bank count == " + inTotalBankCount.string
   end
 //---
   inRegisterTable.searchKey
     (self.mRegister.mRegisterName,
-    ?let [@u32] registerAddressList,
-    ?let @u32 size,
+    ?let [@U32] registerAddressList,
+    ?let @U32 size,
     ?2*,
     ?let protection
   )
   inRegisterTable.checkPrivateAccess (self.mRegister.mRegisterName, !write:false, protection)
-  let @u32 address = registerAddressList.first
-  let @u32 newBank = address >> 7
+  let @U32 address = registerAddressList.first
+  let @U32 newBank = address >> 7
 //---
-  self.mRegister.mOffset.eval (inRegisterTable, inConstantMap, ?let @s64 offset, !?ioUsedRegisters)
+  self.mRegister.mOffset.eval (inRegisterTable, inConstantMap, ?let @S64 offset, !?ioUsedRegisters)
   if offset < 0 then
     error self.mRegister.mEndOfOffsetExpression : "index value (" + offset + ") should be <= 0 "
   elsif offset.u32 >= size then
@@ -362,9 +362,9 @@ override proc @midrange_instruction_banksel_register.build_midrange_ipic_instruc
     end
   elsif newBank >= inTotalBankCount then
     error self.mRegister.mRegisterName:"the bank " + newBank.string + " does not exist (the device has " + inTotalBankCount.string + " bank(s))"
-  elsif ioCurrentBank == @u32. max then // No currenly selected bank : set all bits
-    var @u32 shiftedBank = newBank
-    var @u32 idx = 0
+  elsif ioCurrentBank == @U32. max then // No currenly selected bank : set all bits
+    var @U32 shiftedBank = newBank
+    var @U32 idx = 0
     loop while idx < sliceSize do
       let @midrange_bit_oriented_op op
       if ((shiftedBank & 1) == 0) then
@@ -383,10 +383,10 @@ override proc @midrange_instruction_banksel_register.build_midrange_ipic_instruc
     end
     ioCurrentBank = newBank
   else
-    let @bool optimize = @buildOptionValue.performOptimizations
-    var @u32 shiftedBank = newBank
-    var @u32 shiftedXorBank = newBank ^ ioCurrentBank
-    var @u32 idx = 0
+    let @Bool optimize = @buildOptionValue.performOptimizations
+    var @U32 shiftedBank = newBank
+    var @U32 shiftedXorBank = newBank ^ ioCurrentBank
+    var @U32 idx = 0
     loop while idx < sliceSize do
       let @midrange_bit_oriented_op op
       if ((shiftedBank & 1) == 0) then
@@ -420,15 +420,15 @@ override proc @midrange_instruction_FD.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   self.mRegisterExpression.resolveMidrangeAccess
     (inTotalBankCount,
     ioCurrentBank,
@@ -452,15 +452,15 @@ override proc @midrange_instruction_F.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   let @midrange_intermediate_registerExpression ipicregisterdescription
   self.mRegisterExpression.resolveMidrangeAccess
     (inTotalBankCount,
@@ -484,15 +484,15 @@ override proc @midrange_instruction_FB.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters
+  ?!@StringSet ioUsedRegisters
 ) {
   self.mRegisterExpression.resolveMidrangeAccess
     (inTotalBankCount,
@@ -524,21 +524,21 @@ override proc @midrange_instruction_JSR.build_midrange_ipic_instructionList
   (let @routineMap inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
   inRoutineMap.searchKey (self.mTargetLabel, ?let isNoReturn, ?let requiredBank, ?let returnedBank, ?let preservesBank)
-  if (requiredBank != @u32. max) & (requiredBank != ioCurrentBank) then
-    var @string errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
+  if (requiredBank != @U32. max) & (requiredBank != ioCurrentBank) then
+    var @String errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
     errorMessage += ", but bank selection "
-    if ioCurrentBank == @u32. max then
+    if ioCurrentBank == @U32. max then
       errorMessage += "does contain any reliable value"
     else
       errorMessage += "is set to " + ioCurrentBank.string
@@ -566,19 +566,19 @@ override proc @midrangeInstruction_checkbank.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] _ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
   if self.mBankIndex > 15 then
     error self.mInstructionLocation:"Bank index should be <= 15"
-  elsif ioCurrentBank == @u32. max then
+  elsif ioCurrentBank == @U32. max then
     error self.mInstructionLocation:"checkbank fail: there is no selected bank"
   elsif ioCurrentBank != self.mBankIndex then
     error self.mInstructionLocation:"checkbank fail: the selected bank is " + ioCurrentBank + ", required bank is " + self.mBankIndex
@@ -592,19 +592,19 @@ override proc @midrangeInstruction_checknobank.build_midrange_ipic_instructionLi
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] _ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
-  if ioCurrentBank != @u32. max then
+  if ioCurrentBank != @U32. max then
     error self.mInstructionLocation:"checknobank fail: the " + ioCurrentBank + " bank is selected"
-    ioCurrentBank = @u32. max
+    ioCurrentBank = @U32. max
   end
 }
 
@@ -614,21 +614,21 @@ override proc @midrange_instruction_CALL.build_midrange_ipic_instructionList
   (let @routineMap inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 ///--- Check instruction
   inRoutineMap.searchKey (self.mTargetLabel, ?let isNoReturn, ?let requiredBank, ?let returnedBank, ?let preservesBank)
-  if (requiredBank != @u32. max) & (requiredBank != ioCurrentBank) then
-    var @string errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
+  if (requiredBank != @U32. max) & (requiredBank != ioCurrentBank) then
+    var @String errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
     errorMessage += ", but bank selection "
-    if ioCurrentBank == @u32. max then
+    if ioCurrentBank == @U32. max then
       errorMessage += "does contain any reliable value"
     else
       errorMessage += "is set to " + ioCurrentBank.string
@@ -654,21 +654,21 @@ override proc @midrange_instruction_JUMP.build_midrange_ipic_instructionList
   (let @routineMap inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
   inRoutineMap.searchKey (self.mTargetLabel, ?let isNoReturn, ?let requiredBank, ?*, ?*)
-  if (requiredBank != @u32. max) & (requiredBank != ioCurrentBank) then
-    var @string errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
+  if (requiredBank != @U32. max) & (requiredBank != ioCurrentBank) then
+    var @String errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
     errorMessage += ", but bank selection "
-    if ioCurrentBank == @u32. max then
+    if ioCurrentBank == @U32. max then
       errorMessage += "does contain any reliable value"
     else
       errorMessage += "is set to " + ioCurrentBank.string
@@ -694,21 +694,21 @@ override proc @midrange_instruction_GOTO.build_midrange_ipic_instructionList
   (let @routineMap inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //--- Check instruction
   inRoutineMap.searchKey (self.mTargetLabel, ?let isNoReturn, ?let requiredBank, ?*, ?*)
-  if (requiredBank != @u32. max) & (requiredBank != ioCurrentBank) then
-    var @string errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
+  if (requiredBank != @U32. max) & (requiredBank != ioCurrentBank) then
+    var @String errorMessage = "the routine '" + self.mTargetLabel + "' requires bank selection to be set to " + requiredBank.string
     errorMessage += ", but bank selection "
-    if ioCurrentBank == @u32. max then
+    if ioCurrentBank == @U32. max then
       errorMessage += "does contain any reliable value"
     else
       errorMessage += "is set to " + ioCurrentBank.string
@@ -732,15 +732,15 @@ override proc @midrange_instruction_CLRWDT.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
   ioGeneratedInstructionList ++= @midrange_intermediate_instruction_CLRWDT (
     self.mInstructionLocation)
 }
@@ -751,15 +751,15 @@ override proc @midrange_instruction_CLRW.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
   ioGeneratedInstructionList ++= @midrange_intermediate_instruction_CLRW (self.mInstructionLocation)
 }
 
@@ -769,15 +769,15 @@ override proc @midrange_instruction_NOP.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
   ioGeneratedInstructionList ++= @midrange_intermediate_instruction_NOP (
     self.mInstructionLocation)
 }
@@ -788,15 +788,15 @@ override proc @midrange_instruction_SLEEP.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
   ioGeneratedInstructionList ++= @midrange_intermediate_instruction_SLEEP (
     self.mInstructionLocation)
 }
@@ -807,16 +807,16 @@ override proc @midrange_instruction_literalOperation.build_midrange_ipic_instruc
   (let @routineMap _inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
-  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @s64 result, !?ioUsedRegisters)
+  ?!@StringSet ioUsedRegisters ) {
+  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @S64 result, !?ioUsedRegisters)
 //---
    if (result > 255) | (result < -128) then
      error self.mInstructionLocation:"immediate value is evaluated as " + result.string + " (should be betwween -128 and 255)"
@@ -835,15 +835,15 @@ override proc @midrange_instruction_MNOP.build_midrange_ipic_instructionList
   (let @routineMap _inRoutineMap,
   let @registerTable _inRegisterTable,
   let @constantMap _inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
+  ?!@U32 _ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  let @u32 _inTotalBankCount,
-  ?!@u32 _ioCurrentBank,
-  let @bool _inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String _ioListFileContents,
+  let @U32 _inTotalBankCount,
+  ?!@U32 _ioCurrentBank,
+  let @Bool _inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind _inRoutineKind,
-  ?!@stringset _ioUsedRegisters ) {
+  ?!@StringSet _ioUsedRegisters ) {
 //---
   if self.mOccurrenceFactor.u32 == 0 then
     warning self.mOccurrenceFactor:"occurrence argument is zero: no generated code"
@@ -861,15 +861,15 @@ override proc @midrange_instruction_FOREVER.build_midrange_ipic_instructionList
   (let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool ioContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   switch inRoutineKind
   case regularRoutine :
     error self.mInstructionLocation:"a regular routine does not accept the \"forever\" instruction"
@@ -878,8 +878,8 @@ override proc @midrange_instruction_FOREVER.build_midrange_ipic_instructionList
     error self.mInstructionLocation:"an interrupt routine does not accept the \"forever\" instruction"
   end
 //--- Check instruction list does not change bank
-  var @u32 finalBank = ioCurrentBank
-  let @string label0 = ".L" + ioLocalLabelIndex.string
+  var @U32 finalBank = ioCurrentBank
+  let @String label0 = ".L" + ioLocalLabelIndex.string
   ioLocalLabelIndex += 1
   ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL (@(label0, self.mInstructionLocation), true)
   handleMidrangeInstructionList (
@@ -903,7 +903,7 @@ override proc @midrange_instruction_FOREVER.build_midrange_ipic_instructionList
 //--- Generate JUMP to loop start
   ioGeneratedInstructionList ++= @midrange_intermediate_GOTO (
     self.mInstructionLocation,
-    @lstring (label0, self.mInstructionLocation)
+    @LocatedString (label0, self.mInstructionLocation)
   )
 //---
   ioContinuesInSequence = false
@@ -915,18 +915,18 @@ override proc @midrange_instruction_STATIC_REPEAT.build_midrange_ipic_instructio
   (let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool ioContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //--- Solve immediat expression
-  self.mLowerBoundExpression.eval (inRegisterTable, inConstantMap, ?let @s64 lowerBound, !?ioUsedRegisters)
-  self.mUpperBoundExpression.eval (inRegisterTable, inConstantMap, ?let @s64 upperBound, !?ioUsedRegisters)
+  self.mLowerBoundExpression.eval (inRegisterTable, inConstantMap, ?let @S64 lowerBound, !?ioUsedRegisters)
+  self.mUpperBoundExpression.eval (inRegisterTable, inConstantMap, ?let @S64 upperBound, !?ioUsedRegisters)
 //---
   if lowerBound > upperBound then
     error self.mInstructionLocation: "lower bound (" + lowerBound + ") greater then upper bound (" + upperBound + ")"
@@ -934,7 +934,7 @@ override proc @midrange_instruction_STATIC_REPEAT.build_midrange_ipic_instructio
     error self.mInstructionLocation:"repeat count (" + (upperBound - lowerBound) + ") too large (should be <= 0xFFFF)"
   end
 //--- First pass (for lower bound
-  var @u32 finalBank = ioCurrentBank
+  var @U32 finalBank = ioCurrentBank
   var tempConstantMap = inConstantMap
   !?tempConstantMap.insertKey (self.mConstantName, lowerBound)
   handleMidrangeInstructionList (
@@ -960,7 +960,7 @@ override proc @midrange_instruction_STATIC_REPEAT.build_midrange_ipic_instructio
   end
 //--- Other passes
   var idx = lowerBound + 1
-  loop while (idx <= upperBound) && (@application.errorCount == 0) do
+  loop while (idx <= upperBound) && (@Application.errorCount == 0) do
     var constantMap = inConstantMap
     !?constantMap.insertKey (self.mConstantName, idx)
     handleMidrangeInstructionList (
@@ -988,15 +988,15 @@ override proc @midrange_instruction_IF_BitTest.build_midrange_ipic_instructionLi
   (let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
   self.mRegisterExpression.resolveMidrangeAccess
     (inTotalBankCount,
     ioCurrentBank,
@@ -1020,7 +1020,7 @@ override proc @midrange_instruction_IF_BitTest.build_midrange_ipic_instructionLi
     bitNumber
   )
 //--- Append Instruction
-  var @bool unusedContinuesInSequence = true
+  var @Bool unusedContinuesInSequence = true
   self.mInstruction.build_midrange_ipic_instructionList
     (inRoutineMap,
     inRegisterTable,
@@ -1040,17 +1040,17 @@ override proc @midrange_instruction_IF_BitTest.build_midrange_ipic_instructionLi
 //----------------------------------------------------------------------------*
 
 override proc @midrange_incDecRegisterInCondition.buildIPICinstructionForCondition
-  (let @u32 inTotalBankCount,
-  let @u32 inCurrentBank,
+  (let @U32 inTotalBankCount,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
-  let @bool inComplementaryBranch,
-  let @location inInstructionLocation,
-  let @string inTargetLabel,
+  ?!@U32 _ioLocalLabelIndex,
+  let @Bool inComplementaryBranch,
+  let @Location inInstructionLocation,
+  let @String inTargetLabel,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  ?!@stringset ioUsedRegisters
+  ?!@String _ioListFileContents,
+  ?!@StringSet ioUsedRegisters
 ) {
   self.mRegisterExpression.resolveMidrangeAccess
     (inTotalBankCount,
@@ -1075,8 +1075,8 @@ override proc @midrange_incDecRegisterInCondition.buildIPICinstructionForConditi
 //----------------------------------------------------------------------------*
 
 override proc @midrange_incDecRegisterInCondition.computeInstructionCountForCondition
-  (let @bool inComplementaryBranch,
-  !@u32 outInstructionCount ) {
+  (let @Bool inComplementaryBranch,
+  !@U32 outInstructionCount ) {
   if self.mBranchIfZero ^ inComplementaryBranch then
     outInstructionCount = 3
   else
@@ -1087,17 +1087,17 @@ override proc @midrange_incDecRegisterInCondition.computeInstructionCountForCond
 //----------------------------------------------------------------------------*
 
 override proc @midrange_negateCondition.buildIPICinstructionForCondition
-  (let @u32 inTotalBankCount,
-  let @u32 inCurrentBank,
+  (let @U32 inTotalBankCount,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
-  let @bool inComplementaryBranch,
-  let @location inInstructionLocation,
-  let @string inTargetLabel,
+  ?!@U32 ioLocalLabelIndex,
+  let @Bool inComplementaryBranch,
+  let @Location inInstructionLocation,
+  let @String inTargetLabel,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@String ioListFileContents,
+  ?!@StringSet ioUsedRegisters ) {
   self.mCondition.buildIPICinstructionForCondition
     (inTotalBankCount,
     inCurrentBank,
@@ -1116,8 +1116,8 @@ override proc @midrange_negateCondition.buildIPICinstructionForCondition
 //----------------------------------------------------------------------------*
 
 override proc @midrange_negateCondition.computeInstructionCountForCondition
-  (let @bool inComplementaryBranch,
-  !@u32 outInstructionCount ) {
+  (let @Bool inComplementaryBranch,
+  !@U32 outInstructionCount ) {
   self.mCondition.computeInstructionCountForCondition
     (not inComplementaryBranch,
     ?outInstructionCount
@@ -1127,17 +1127,17 @@ override proc @midrange_negateCondition.computeInstructionCountForCondition
 //----------------------------------------------------------------------------*
 
 override proc @midrange_andCondition.buildIPICinstructionForCondition
-  (let @u32 inTotalBankCount,
-  let @u32 inCurrentBank,
+  (let @U32 inTotalBankCount,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
-  let @bool inComplementaryBranch,
-  let @location inInstructionLocation,
-  let @string inTargetLabel,
+  ?!@U32 ioLocalLabelIndex,
+  let @Bool inComplementaryBranch,
+  let @Location inInstructionLocation,
+  let @String inTargetLabel,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@String ioListFileContents,
+  ?!@StringSet ioUsedRegisters ) {
   if inComplementaryBranch then
     self.mLeftExpression.buildIPICinstructionForCondition
       (inTotalBankCount,
@@ -1166,7 +1166,7 @@ override proc @midrange_andCondition.buildIPICinstructionForCondition
       !?ioUsedRegisters
     )
   else
-    let @string label0 = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+    let @String label0 = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
     self.mLeftExpression.buildIPICinstructionForCondition
       (inTotalBankCount,
       inCurrentBank,
@@ -1193,15 +1193,15 @@ override proc @midrange_andCondition.buildIPICinstructionForCondition
       !?ioListFileContents,
       !?ioUsedRegisters
     )
-    ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL (@lstring ( label0, inInstructionLocation), true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL (@LocatedString ( label0, inInstructionLocation), true)
   end
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @midrange_andCondition.computeInstructionCountForCondition
-  (let @bool inComplementaryBranch,
-  !@u32 outInstructionCount ) {
+  (let @Bool inComplementaryBranch,
+  !@U32 outInstructionCount ) {
   self.mLeftExpression.computeInstructionCountForCondition
     (inComplementaryBranch,
     ?let countLeft
@@ -1216,17 +1216,17 @@ override proc @midrange_andCondition.computeInstructionCountForCondition
 //----------------------------------------------------------------------------*
 
 override proc @midrange_bitTest_in_structured_if_condition.buildIPICinstructionForCondition
-  (let @u32 inTotalBankCount,
-  let @u32 inCurrentBank,
+  (let @U32 inTotalBankCount,
+  let @U32 inCurrentBank,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 _ioLocalLabelIndex,
-  let @bool inComplementaryBranch,
-  let @location inInstructionLocation,
-  let @string inTargetLabel,
+  ?!@U32 _ioLocalLabelIndex,
+  let @Bool inComplementaryBranch,
+  let @Location inInstructionLocation,
+  let @String inTargetLabel,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string _ioListFileContents,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@String _ioListFileContents,
+  ?!@StringSet ioUsedRegisters ) {
   self.mRegisterExpression.resolveMidrangeAccess
     (inTotalBankCount,
     inCurrentBank,
@@ -1251,7 +1251,7 @@ override proc @midrange_bitTest_in_structured_if_condition.buildIPICinstructionF
   )
   ioGeneratedInstructionList ++= @midrange_intermediate_JUMP (
     inInstructionLocation,
-    @lstring (inTargetLabel, inInstructionLocation),
+    @LocatedString (inTargetLabel, inInstructionLocation),
     @midrange_call_goto_bit.noChange,
     @midrange_call_goto_bit.noChange
   )
@@ -1260,8 +1260,8 @@ override proc @midrange_bitTest_in_structured_if_condition.buildIPICinstructionF
 //----------------------------------------------------------------------------*
 
 override proc @midrange_bitTest_in_structured_if_condition.computeInstructionCountForCondition
-  (let @bool _inComplementaryBranch,
-  !@u32 outInstructionCount ) {
+  (let @Bool _inComplementaryBranch,
+  !@U32 outInstructionCount ) {
   outInstructionCount = 2
 }
 
@@ -1271,23 +1271,23 @@ override proc @midrange_instruction_structured_if.build_midrange_ipic_instructio
   (let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool ioContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
-  var @bool generateComplementaryCondition = false
+  ?!@StringSet ioUsedRegisters ) {
+  var @Bool generateComplementaryCondition = false
 //--- Direct Test Instruction Count
   if @buildOptionValue.performOptimizations then
-    var @u32 directCount ; self.mIfCondition.computeInstructionCountForCondition (true, ?directCount)
+    var @U32 directCount ; self.mIfCondition.computeInstructionCountForCondition (true, ?directCount)
     if self.mElseInstructionList.count > 0 then
       directCount += 1
     end
-    var @u32 complementaryCount ; self.mIfCondition.computeInstructionCountForCondition (false, ?complementaryCount)
+    var @U32 complementaryCount ; self.mIfCondition.computeInstructionCountForCondition (false, ?complementaryCount)
     if self.mThenInstructionList.count > 0 then
       complementaryCount += 1
     end
@@ -1301,14 +1301,14 @@ override proc @midrange_instruction_structured_if.build_midrange_ipic_instructio
       ioListFileContents += ")\n"
     end
   end
-  var @u32 elseBranchFinalBank = ioCurrentBank
-  var @u32 thenBranchFinalBank = ioCurrentBank
-  let @bool elseContinuesInSequence
-  let @bool thenContinuesInSequence
+  var @U32 elseBranchFinalBank = ioCurrentBank
+  var @U32 thenBranchFinalBank = ioCurrentBank
+  let @Bool elseContinuesInSequence
+  let @Bool thenContinuesInSequence
   if generateComplementaryCondition then
   //---
-    let @string label_nextCondition = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
-    let @string label_endOfIfinstruction = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+    let @String label_nextCondition = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+    let @String label_endOfIfinstruction = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
   //--- Translate condition
     self.mIfCondition.buildIPICinstructionForCondition
       (inTotalBankCount,
@@ -1341,9 +1341,9 @@ override proc @midrange_instruction_structured_if.build_midrange_ipic_instructio
     )
   //--- 'then' instructions
     if self.mThenInstructionList.count > 0 then
-      ioGeneratedInstructionList ++= @midrange_intermediate_GOTO (self.mInstructionLocation, @lstring (label_endOfIfinstruction, self.mInstructionLocation))
+      ioGeneratedInstructionList ++= @midrange_intermediate_GOTO (self.mInstructionLocation, @LocatedString (label_endOfIfinstruction, self.mInstructionLocation))
     end
-    ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL (@lstring (label_nextCondition, self.mInstructionLocation), true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL (@LocatedString (label_nextCondition, self.mInstructionLocation), true)
     handleMidrangeInstructionList (
       self.mThenInstructionList,
       inRoutineMap,
@@ -1364,8 +1364,8 @@ override proc @midrange_instruction_structured_if.build_midrange_ipic_instructio
     end
   else
   //---
-    let @string label_nextCondition = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
-    let @string label_endOfIfinstruction = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+    let @String label_nextCondition = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+    let @String label_endOfIfinstruction = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
   //--- Translate condition
     self.mIfCondition.buildIPICinstructionForCondition
       (inTotalBankCount,
@@ -1398,9 +1398,9 @@ override proc @midrange_instruction_structured_if.build_midrange_ipic_instructio
     )
   //--- 'else' instructions
     if self.mElseInstructionList.count > 0 then
-      ioGeneratedInstructionList ++= @midrange_intermediate_GOTO ( self.mInstructionLocation, @lstring ( label_endOfIfinstruction, self.mInstructionLocation))
+      ioGeneratedInstructionList ++= @midrange_intermediate_GOTO ( self.mInstructionLocation, @LocatedString ( label_endOfIfinstruction, self.mInstructionLocation))
     end
-    ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL ( @lstring ( label_nextCondition, self.mInstructionLocation), true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL ( @LocatedString ( label_nextCondition, self.mInstructionLocation), true)
     handleMidrangeInstructionList (
       self.mElseInstructionList,
       inRoutineMap,
@@ -1424,7 +1424,7 @@ override proc @midrange_instruction_structured_if.build_midrange_ipic_instructio
     ioCurrentBank = elseBranchFinalBank
   else
     error self.mEndOfElsePartLocation:"This branch does not leave bank selection value as the first one does"
-    elseBranchFinalBank = @u32. max // No available value for bank selection
+    elseBranchFinalBank = @U32. max // No available value for bank selection
   end
 //---
   ioContinuesInSequence = thenContinuesInSequence | elseContinuesInSequence
@@ -1436,21 +1436,21 @@ override proc @midrange_instruction_do_while.build_midrange_ipic_instructionList
   (let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool ioContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //--- Generate label
-  let @string labelInstructionBegin = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+  let @String labelInstructionBegin = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
 //--- Define label
   ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL (@(labelInstructionBegin, self.mInstructionLocation), true)
 //--- Repeated instructions
-  var @u32 finalBank = ioCurrentBank
+  var @U32 finalBank = ioCurrentBank
   handleMidrangeInstructionList (
     self.mRepeatedInstructionList,
     inRoutineMap,
@@ -1486,7 +1486,7 @@ override proc @midrange_instruction_do_while.build_midrange_ipic_instructionList
         !?ioUsedRegisters
       )
     else
-      let @string nextBranchLabel = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+      let @String nextBranchLabel = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
       w.mCondition.buildIPICinstructionForCondition
         (inTotalBankCount,
         ioCurrentBank,
@@ -1500,7 +1500,7 @@ override proc @midrange_instruction_do_while.build_midrange_ipic_instructionList
         !?ioListFileContents,
         !?ioUsedRegisters
       )
-      var @u32 bank = ioCurrentBank
+      var @U32 bank = ioCurrentBank
       handleMidrangeInstructionList (
         w.mInstructionList,
         inRoutineMap,
@@ -1519,8 +1519,8 @@ override proc @midrange_instruction_do_while.build_midrange_ipic_instructionList
       if ioCurrentBank != bank then
         error w.mEndOfPartLocation:"This branch does not leave bank selection value unchanged"
       end
-      ioGeneratedInstructionList ++= @midrange_intermediate_GOTO ( self.mInstructionLocation, @lstring ( labelInstructionBegin, self.mInstructionLocation))
-      ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL ( @lstring ( nextBranchLabel, self.mInstructionLocation), true)
+      ioGeneratedInstructionList ++= @midrange_intermediate_GOTO ( self.mInstructionLocation, @LocatedString ( labelInstructionBegin, self.mInstructionLocation))
+      ioGeneratedInstructionList ++= @midrange_intermediate_pseudo_LABEL ( @LocatedString ( nextBranchLabel, self.mInstructionLocation), true)
     end
   end
 }
@@ -1531,15 +1531,15 @@ override proc @midrange_instruction_IF_IncDec.build_midrange_ipic_instructionLis
   (let @routineMap inRoutineMap,
   let @registerTable inRegisterTable,
   let @constantMap inConstantMap,
-  ?!@u32 ioLocalLabelIndex,
+  ?!@U32 ioLocalLabelIndex,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  let @u32 inTotalBankCount,
-  ?!@u32 ioCurrentBank,
-  let @bool inShouldPreserveBank,
-  ?!@bool _ioContinuesInSequence,
+  ?!@String ioListFileContents,
+  let @U32 inTotalBankCount,
+  ?!@U32 ioCurrentBank,
+  let @Bool inShouldPreserveBank,
+  ?!@Bool _ioContinuesInSequence,
   let @routineKind inRoutineKind,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //---
   let @midrange_instruction_FD_base_code baseCode
   if self.mIncrement then
@@ -1565,7 +1565,7 @@ override proc @midrange_instruction_IF_IncDec.build_midrange_ipic_instructionLis
     self.m_W_isDestination
   )
 //---
-  var @bool unusedContinuesInSequence = true
+  var @Bool unusedContinuesInSequence = true
   self.mInstruction.build_midrange_ipic_instructionList
     (inRoutineMap,
     inRegisterTable,
@@ -1585,24 +1585,24 @@ override proc @midrange_instruction_IF_IncDec.build_midrange_ipic_instructionLis
 //----------------------------------------------------------------------------*
 
 proc build_midrange_assembly_instruction_list
-  (let @u32 inTotalPageCount,
-  let @u32 inTotalBankCount,
+  (let @U32 inTotalPageCount,
+  let @U32 inTotalBankCount,
   let @constantMap inConstantMap,
-  let @string inSharedRAMBankName,
+  let @String inSharedRAMBankName,
   let @registerTable inRegisterTable,
   let @midrange_model inPiccoloModel,
-  let @bool inHasInterrupt,
+  let @Bool inHasInterrupt,
   ![@midrange_intermediate_instruction] outGeneratedInstructionList,
-  ?!@string ioListFileContents,
-  ?!@stringset ioUsedRegisters ) {
-  var @string generationOptimizationMessages = ""
+  ?!@String ioListFileContents,
+  ?!@StringSet ioUsedRegisters ) {
+  var @String generationOptimizationMessages = ""
 //-------------------------------- Build routine map
   var routineMap =@routineMap ()
   for r in inPiccoloModel.mRoutineDefinitionList do
-    if (r.mRequiredBank.u32 != @u32.max) & (r.mRequiredBank.u32 > 15) then
+    if (r.mRequiredBank.u32 != @U32.max) & (r.mRequiredBank.u32 > 15) then
       error r.mRequiredBank:"the required bank value should be lower or equal to 15"
     end
-    if (r.mReturnedBank.u32 != @u32. max) & (r.mReturnedBank.u32 > 15) then
+    if (r.mReturnedBank.u32 != @U32. max) & (r.mReturnedBank.u32 > 15) then
       error r.mReturnedBank:"the returned bank value should be lower or equal to 15"
     end
     !?routineMap.insertKey (r.mRoutineName, r.mIsNoReturn, r.mRequiredBank.u32, r.mReturnedBank.u32, r.mPreservesBank)
@@ -1616,8 +1616,8 @@ proc build_midrange_assembly_instruction_list
   end
 //-------------------------------- Check the "main" routine is declared
   if routineMap.contains ("main") then
-    routineMap.searchKey (@lstring ( "main", @location.here), ?let @bool isNoReturn, ?let @u32 requiredBank, ?*, ?*)
-    let @location mainDeclarationLocation = routineMap.locationForKey("main")
+    routineMap.searchKey (@LocatedString ( "main", @Location.here), ?let @Bool isNoReturn, ?let @U32 requiredBank, ?*, ?*)
+    let @Location mainDeclarationLocation = routineMap.locationForKey("main")
     if not isNoReturn then
       error mainDeclarationLocation :"the \"main\" should be declared with \"noreturn\" qualifier: \"noreturn main bank:requires 0\""
     end
@@ -1628,7 +1628,7 @@ proc build_midrange_assembly_instruction_list
     error inPiccoloModel.mEndOfProgram: "the program should declare the \"main\" routine"
   end
 //-------------------------------- Handle interrupt routine
-  var @u32 localLabelIndex = 0
+  var @U32 localLabelIndex = 0
   handleInterruptRoutine (
     inPiccoloModel,
     inHasInterrupt,
@@ -1645,16 +1645,16 @@ proc build_midrange_assembly_instruction_list
     !?ioUsedRegisters
   )
 //-------------------------------- Check and translate routines
-  var @u32 currentPage = 0
+  var @U32 currentPage = 0
   loop while currentPage < inTotalPageCount do
-    var @bool orgGenerated = currentPage == 0 // No Org for first page
+    var @Bool orgGenerated = currentPage == 0 // No Org for first page
     for r in inPiccoloModel.mRoutineDefinitionList do
       if r.mPage.u32 == currentPage then
         if not orgGenerated then
           outGeneratedInstructionList ++= @midrange_intermediate_pseudo_ORG (currentPage * 2048)
           orgGenerated = true
         end
-        var @u32 currentBank = r.mRequiredBank.u32
+        var @U32 currentBank = r.mRequiredBank.u32
         let @routineKind routineKind
         if r.mIsNoReturn then
           routineKind = @routineKind. noReturnRoutine
@@ -1677,7 +1677,7 @@ proc build_midrange_assembly_instruction_list
           routineKind,
           !?ioUsedRegisters
         )
-        if (not r.mIsNoReturn) & (r.mReturnedBank.u32 != @u32. max) & (currentBank != r.mReturnedBank.u32) then
+        if (not r.mIsNoReturn) & (r.mReturnedBank.u32 != @U32. max) & (currentBank != r.mReturnedBank.u32) then
           error r.mRoutineName:"execution will not set bank selection to " + r.mReturnedBank.u32.string
         end
         if r.mIsNoReturn & continuesInSequence then
@@ -1697,8 +1697,8 @@ proc build_midrange_assembly_instruction_list
     ioListFileContents += "*" + "IPIC INSTRUCTION LIST".leftAndRightPadding (117, ' ') + "*\n"
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
     ioListFileContents += "Generated intermediate code:\n"
-    var @u32 idx = 0
-    var @u32 currentAddress = 0
+    var @U32 idx = 0
+    var @U32 currentAddress = 0
     for i in outGeneratedInstructionList do
       i.setCurrentAddress (!?currentAddress)
       ioListFileContents += idx.string.leftPadding (5, ' ') + ": "
@@ -1715,9 +1715,9 @@ proc build_midrange_assembly_instruction_list
 
 proc interruptRoutineShouldSavePCLATH
   (let @midrange_model inPiccoloModel,
-  let @u32 inTotalPageCount,
-  ?!@string ioListFileContents,
-  !@bool outShouldSavePCLATH ) {
+  let @U32 inTotalPageCount,
+  ?!@String ioListFileContents,
+  !@Bool outShouldSavePCLATH ) {
   ioListFileContents += "PCLATH should be saved ?\n"
 //--- Program uses several pages ?
   outShouldSavePCLATH = false
@@ -1757,24 +1757,24 @@ proc interruptRoutineShouldSavePCLATH
 
 proc handleInterruptRoutine
   (let @midrange_model inPiccoloModel,
-  let @bool inHasInterrupt,
+  let @Bool inHasInterrupt,
   let @registerTable inRegisterTable,
-  let @string inSharedRAMBankName,
+  let @String inSharedRAMBankName,
   let @routineMap inRoutineMap,
-  let @u32 inTotalBankCount,
+  let @U32 inTotalBankCount,
   let @constantMap inConstantMap,
-  let @u32 inTotalPageCount,
-  ?!@string ioGenerationOptimizationMessages,
-  ?!@u32 ioLocalLabelIndex,
-  ?!@string ioListFileContents,
+  let @U32 inTotalPageCount,
+  ?!@String ioGenerationOptimizationMessages,
+  ?!@U32 ioLocalLabelIndex,
+  ?!@String ioListFileContents,
   ![@midrange_intermediate_instruction] outGeneratedInstructionList,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@StringSet ioUsedRegisters ) {
 //-------------------------------- Check and translate interrupt routine
   outGeneratedInstructionList = [@midrange_intermediate_instruction] ()
 //--- At zero, generate 'jump main' instruction
   outGeneratedInstructionList ++= @midrange_intermediate_JUMP (
-    @location.here,
-    @lstring ( "main", @location.here),
+    @Location.here,
+    @LocatedString ( "main", @Location.here),
     @midrange_call_goto_bit. noChange,
     @midrange_call_goto_bit. noChange
   )
@@ -1788,7 +1788,7 @@ proc handleInterruptRoutine
       inPiccoloModel,
       inTotalPageCount,
       !?ioListFileContents,
-      ?let @bool shouldSavePCLATH
+      ?let @Bool shouldSavePCLATH
     )
   //---
     outGeneratedInstructionList ++= @midrange_intermediate_pseudo_ORG (0x4)
@@ -1833,23 +1833,23 @@ proc handleInterruptRoutine
 //----------------------------------------------------------------------------*
 
 proc generateInterruptRoutineForControllerWithSharedRAM
-  (let @u32 inTotalBankCount,
+  (let @U32 inTotalBankCount,
   let @registerTable inRegisterTable,
-  let @lstring inFirstSaveRegister,
-  let @lstring inSecondSaveRegister,
-  let @bool inNeedsToSavePCLATH,
+  let @LocatedString inFirstSaveRegister,
+  let @LocatedString inSecondSaveRegister,
+  let @Bool inNeedsToSavePCLATH,
   let [@midrange_instruction] inInterruptRoutineInstructionList,
   let @routineMap inRoutineMap,
   let @constantMap inConstantMap,
-  let @location inEndOfInterruptLocation,
+  let @Location inEndOfInterruptLocation,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@u32 ioLocalLabelIndex,
-  ?!@string ioGenerationOptimizationMessages,
-  ?!@stringset ioUsedRegisters ) {
+  ?!@U32 ioLocalLabelIndex,
+  ?!@String ioGenerationOptimizationMessages,
+  ?!@StringSet ioUsedRegisters ) {
 //--- Check firstSaveRegister register is defined in RAM, is accessible from any bank, and has a size of 1
-  inRegisterTable.searchKey (inFirstSaveRegister, ?[@u32] registerAddressList, ?@u32 size, ?2*, ?let firstProtection)
+  inRegisterTable.searchKey (inFirstSaveRegister, ?[@U32] registerAddressList, ?@U32 size, ?2*, ?let firstProtection)
   inRegisterTable.checkPrivateAccess (inFirstSaveRegister, !write:true, firstProtection)
-  var @u32 bankAccessibility = 0
+  var @U32 bankAccessibility = 0
   for entry in registerAddressList do
     bankAccessibility = bankAccessibility | (1 << (entry >> 7))
   end
@@ -1875,7 +1875,7 @@ proc generateInterruptRoutineForControllerWithSharedRAM
     error inSecondSaveRegister: "the '" + inSecondSaveRegister + "' variable size is " + size.string + " (it should be 1)"
   end
 //--- Generate save context instructions
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     let first_register = @registerExpression (
       inFirstSaveRegister,
       @immediatInteger ( @(0, .here)),
@@ -1906,23 +1906,23 @@ proc generateInterruptRoutineForControllerWithSharedRAM
     )
   //--- Get values for STATUS register
     let status_register = @registerExpression (
-      @lstring ( "STATUS", .here),
+      @LocatedString ( "STATUS", .here),
       @immediatInteger ( @(0, .here)),
       .here
     )
     status_register.resolveMidrangeAccess
       (inTotalBankCount,
-      @u32.max,
+      @U32.max,
       inRegisterTable,
       inConstantMap,
       ?let status_ipicregisterdescription,
       ?*,
       !?ioUsedRegisters
     )
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf, first_IPICregisterDescription)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, status_ipicregisterdescription, true)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. clrf, status_ipicregisterdescription)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf, second_IPICregisterDescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf, first_IPICregisterDescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, status_ipicregisterdescription, true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. clrf, status_ipicregisterdescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf, second_IPICregisterDescription)
     if inNeedsToSavePCLATH then
       let reg = @registerExpression (
         inSecondSaveRegister,
@@ -1940,25 +1940,25 @@ proc generateInterruptRoutineForControllerWithSharedRAM
       )
     //--- Get values for PCLATH register
       let pclath_register = @registerExpression (
-        @lstring ( "PCLATH", @location.here),
+        @LocatedString ( "PCLATH", @Location.here),
         @immediatInteger ( @(0, .here)),
         .here
        )
       pclath_register.resolveMidrangeAccess
         (inTotalBankCount,
-        @u32. max,
+        @U32. max,
         inRegisterTable,
         inConstantMap,
         ?let pclath_ipicregisterdescription,
         ?*,
         !?ioUsedRegisters
       )
-      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. movf, pclath_ipicregisterdescription, true)
-      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf, register_for_saving_PCLATH_description)
-      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. clrf, pclath_ipicregisterdescription)
+      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. movf, pclath_ipicregisterdescription, true)
+      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf, register_for_saving_PCLATH_description)
+      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. clrf, pclath_ipicregisterdescription)
     end
   //--- Parse instruction list
-    var @u32 currentBank = 0 // Bank 0 is selected
+    var @U32 currentBank = 0 // Bank 0 is selected
     handleMidrangeInstructionList (
       inInterruptRoutineInstructionList,
       inRoutineMap,
@@ -1994,55 +1994,55 @@ proc generateInterruptRoutineForControllerWithSharedRAM
       )
     //--- Get values for PCLATH register
       let pclath_register = @registerExpression (
-        @lstring ( "PCLATH", @location.here),
+        @LocatedString ( "PCLATH", @Location.here),
         @immediatInteger ( @(0, .here)),
         .here
       )
       pclath_register.resolveMidrangeAccess
         (inTotalBankCount,
-        @u32. max,
+        @U32. max,
         inRegisterTable,
         inConstantMap,
         ?let pclath_ipicregisterdescription,
         ?*,
         !?ioUsedRegisters
       )
-      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. movf, register_for_saving_PCLATH_description, true)
-      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf, pclath_ipicregisterdescription)
+      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. movf, register_for_saving_PCLATH_description, true)
+      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf, pclath_ipicregisterdescription)
     end
   //--- Restore context
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, second_IPICregisterDescription, true)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf, status_ipicregisterdescription)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, false)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, second_IPICregisterDescription, true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf, status_ipicregisterdescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, false)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, true)
   //--- Add REFFIE
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_RETFIE ( @location.here)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_RETFIE ( @Location.here)
   end
 }
 
 //----------------------------------------------------------------------------*
 
 proc generateInterruptRoutineForControllerWithoutSharedRAM
-  (let @u32 inTotalBankCount,
+  (let @U32 inTotalBankCount,
   let @registerTable inRegisterTable,
-  let @lstring inFirstSaveRegister,
-  let @lstring inSecondSaveRegister,
-  let @bool inNeedsToSavePCLATH,
+  let @LocatedString inFirstSaveRegister,
+  let @LocatedString inSecondSaveRegister,
+  let @Bool inNeedsToSavePCLATH,
   let [@midrange_instruction] inInterruptRoutineInstructionList,
   let @routineMap inRoutineMap,
   let @constantMap inConstantMap,
-  let @location inEndOfInterruptLocation,
+  let @Location inEndOfInterruptLocation,
   ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@u32 ioLocalLabelIndex,
-  ?!@string ioGenerationOptimizationMessages,
-  ?!@stringset ioUsedRegisters
+  ?!@U32 ioLocalLabelIndex,
+  ?!@String ioGenerationOptimizationMessages,
+  ?!@StringSet ioUsedRegisters
 ) {
 //--- Check firstSaveRegister register is defined in RAM, is accessible from bank 0, and has a size of 1
   ioUsedRegisters ++= inFirstSaveRegister.string
-  inRegisterTable.searchKey (inFirstSaveRegister, ?var registerAddressList, ?@u32 size, ?2*, ?let firstProtection)
+  inRegisterTable.searchKey (inFirstSaveRegister, ?var registerAddressList, ?@U32 size, ?2*, ?let firstProtection)
   inRegisterTable.checkPrivateAccess (inFirstSaveRegister, !write:true, firstProtection)
-  var @bool accessibleFromBank0 = false
-  var @u32 offset = 0 // Any value
+  var @Bool accessibleFromBank0 = false
+  var @U32 offset = 0 // Any value
   for entry in  registerAddressList while not accessibleFromBank0 do
     offset = entry & 0x7F
     accessibleFromBank0 = (entry & 0xF80) == 0
@@ -2056,7 +2056,7 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
     error inFirstSaveRegister: "the '" + inFirstSaveRegister + "' variable size is " + size.string + " (it should be 2)"
   end
 //--- Check secondSaveRegister register is defined in RAM, is accessible from bank 1, and has a size of 1
-  var [@u32] saveStatusRegisterAddressList = registerAddressList
+  var [@U32] saveStatusRegisterAddressList = registerAddressList
   ioUsedRegisters ++= inSecondSaveRegister.string
   inRegisterTable.searchKey (inSecondSaveRegister, ?registerAddressList, ?size, ?2*, ?let secondProtection)
   inRegisterTable.checkPrivateAccess (inSecondSaveRegister, !write:true, secondProtection)
@@ -2065,7 +2065,7 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
     error inSecondSaveRegister: "the '" + inSecondSaveRegister + "' variable size is " + size.string + " (it should be 1)"
   end
 //--- Check the second save register is in bank 1
-  var @bool accessibleFromBank1 = false
+  var @Bool accessibleFromBank1 = false
   for entry in registerAddressList while not accessibleFromBank1 do
     accessibleFromBank1 = (entry & 0xF80) == 0x80
   end
@@ -2073,7 +2073,7 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
     error inSecondSaveRegister: "the '" + inSecondSaveRegister + "' variable cannot be accessed from bank 1"
   end
 //--- Check offset of second save register in bank 1 == offset of first save register in bank 0
-  var @bool offsetOk = true
+  var @Bool offsetOk = true
   for entry in  registerAddressList while offsetOk do
     offsetOk = offset == (entry & 0x7F)
     if not offsetOk then
@@ -2083,7 +2083,7 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
     end
   end
 //--- Generate save context instructions
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     let first_register = @registerExpression (
       inFirstSaveRegister,
       @immediatInteger ( @(0, .here)),
@@ -2100,7 +2100,7 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
     )
     let first_register_second_byte = @registerExpression (
       inFirstSaveRegister,
-      @immediatInteger ( @(1, @location.here)),
+      @immediatInteger ( @(1, @Location.here)),
       .here
     )
     first_register_second_byte.resolveMidrangeAccess
@@ -2114,27 +2114,27 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
     )
   //--- Get values for STATUS register
     let status_register = @registerExpression (
-      @lstring ( "STATUS", @location.here),
-      @immediatInteger ( @(0, @location.here)),
+      @LocatedString ( "STATUS", @Location.here),
+      @immediatInteger ( @(0, @Location.here)),
       .here
     )
     status_register.resolveMidrangeAccess
       (inTotalBankCount,
-      @u32. max,
+      @U32. max,
       inRegisterTable,
       inConstantMap,
       ?let status_ipicregisterdescription,
       ?*,
       !?ioUsedRegisters
     )
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf,  first_IPICregisterDescription)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, status_ipicregisterdescription, true)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. clrf, status_ipicregisterdescription)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf,  first_reg_second_byte_IPICregisterDescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf,  first_IPICregisterDescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, status_ipicregisterdescription, true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. clrf, status_ipicregisterdescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf,  first_reg_second_byte_IPICregisterDescription)
     if inNeedsToSavePCLATH then
       let first_register_third_byte = @registerExpression (
         inFirstSaveRegister,
-        @immediatInteger ( @(0, @location.here)),
+        @immediatInteger ( @(0, @Location.here)),
         .here
       )
       first_register_third_byte.resolveMidrangeAccess
@@ -2148,13 +2148,13 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
       )
     //--- Get values for PCLATH register
       let pclath_register =@registerExpression (
-        @lstring ( "PCLATH", @location.here),
-        @immediatInteger ( @(0, @location.here)),
+        @LocatedString ( "PCLATH", @Location.here),
+        @immediatInteger ( @(0, @Location.here)),
         .here
       )
       pclath_register.resolveMidrangeAccess
         (inTotalBankCount,
-        @u32. max,
+        @U32. max,
         inRegisterTable,
         inConstantMap,
         ?let pclath_ipicregisterdescription,
@@ -2166,7 +2166,7 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
       ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F (.here, .clrf, pclath_ipicregisterdescription)
     end
   //--- Parse instruction list
-    var @u32 currentBank = 0 // Bank 0 is selected
+    var @U32 currentBank = 0 // Bank 0 is selected
     handleMidrangeInstructionList (
       inInterruptRoutineInstructionList,
       inRoutineMap,
@@ -2188,7 +2188,7 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
     if inNeedsToSavePCLATH then
       let first_register_third_byte = @registerExpression (
         inFirstSaveRegister,
-        @immediatInteger ( @(2, @location.here)),
+        @immediatInteger ( @(2, @Location.here)),
         .here
       )
       first_register_third_byte.resolveMidrangeAccess
@@ -2202,28 +2202,28 @@ proc generateInterruptRoutineForControllerWithoutSharedRAM
       )
     //--- Get values for PCLATH register
       let pclath_register = @registerExpression (
-        @lstring ("PCLATH", @location.here),
-        @immediatInteger ( @(0, @location.here)),
+        @LocatedString ("PCLATH", @Location.here),
+        @immediatInteger ( @(0, @Location.here)),
         .here
       )
       let @midrange_intermediate_registerExpression pclath_ipicregisterdescription
       pclath_register.resolveMidrangeAccess
         (inTotalBankCount,
-        @u32. max,
+        @U32. max,
         inRegisterTable,
         inConstantMap,
         ?pclath_ipicregisterdescription,
         ?*,
         !?ioUsedRegisters
       )
-      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. movf, first_var_second_byte_IPICregisterDescription, true)
-      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf, pclath_ipicregisterdescription)
+      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. movf, first_var_second_byte_IPICregisterDescription, true)
+      ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf, pclath_ipicregisterdescription)
     end
   //--- Restore context
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, first_reg_second_byte_IPICregisterDescription, true)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @location.here, @midrange_F_instruction_base_code. movwf, status_ipicregisterdescription)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, false)
-    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, first_reg_second_byte_IPICregisterDescription, true)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_F ( @Location.here, @midrange_F_instruction_base_code. movwf, status_ipicregisterdescription)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, false)
+    ioGeneratedInstructionList ++= @midrange_intermediate_instruction_FD ( @Location.here, @midrange_instruction_FD_base_code. swapf, first_IPICregisterDescription, true)
   //--- Add REFFIE
     ioGeneratedInstructionList ++= @midrange_intermediate_instruction_RETFIE (.here)
   end

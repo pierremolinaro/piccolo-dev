@@ -4,9 +4,9 @@ syntax baseline_program : piccolo_lexique {
 
 rule <section_list>
   (?![@baseline_routineDefinition] ioRoutineDefinitionList,
-  ?![@lstring] ioUnusedRoutineList,
+  ?![@LocatedString] ioUnusedRoutineList,
   ?![@ramDefinition] ioRamDefinitionList,
-  ?![@lstring] unusedRegisterList,
+  ?![@LocatedString] unusedRegisterList,
   ?![@configDefinition] ioConfigDefinitionList,
   ?![@constantDefinition] ioConstantDefinitionList)
 
@@ -14,13 +14,13 @@ rule <section_list>
 
 rule <start_symbol> () {
   $baseline$
-  $identifier$ (?let @lstring programName)
-  $literal_string$ (?let @lstring deviceName)
+  $identifier$ (?let @LocatedString programName)
+  $literal_string$ (?let @LocatedString deviceName)
   $:$
   var routineDefinitionList = [@baseline_routineDefinition] ()
   var ramDefinitionList = [@ramDefinition] ()
-  var unusedRegisterList = [@lstring] ()
-  var unusedRoutineList = [@lstring] ()
+  var unusedRegisterList = [@LocatedString] ()
+  var unusedRoutineList = [@LocatedString] ()
   var configDefinitionList = [@configDefinition] ()
   var constantDefinitionList = [@constantDefinition] ()
   <section_list>(
@@ -32,7 +32,7 @@ rule <start_symbol> () {
     !?constantDefinitionList)
   $end$
 //--- Semantic analysis
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     let piccoloModel = @baseline_model (
       programName,
       deviceName,
@@ -42,32 +42,32 @@ rule <start_symbol> () {
       constantDefinitionList,
       routineDefinitionList,
       unusedRoutineList,
-      @location.here
+      @Location.here
     )
-    baseline_analysis ( piccoloModel, @string. stringWithSourceFilePath )
+    baseline_analysis ( piccoloModel, @String. stringWithSourceFilePath )
   else
-    let @string hexDestinationFile = @string.stringWithSourceFilePath.deletingPathExtension + ".hex"
+    let @String hexDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".hex"
     if hexDestinationFile.fileExists then
-      @string.deleteFile (hexDestinationFile)
+      @String.deleteFile (hexDestinationFile)
     end
-    let @string asmDestinationFile = @string.stringWithSourceFilePath.deletingPathExtension + ".asm"
+    let @String asmDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".asm"
     if asmDestinationFile.fileExists then
-      @string.deleteFile (asmDestinationFile)
+      @String.deleteFile (asmDestinationFile)
     end
   end
 }
 label importBootloaderSpecification
   (!@piccoloDeviceModel outPiccoloDeviceModel,
-  !@string outDeviceName,
-  !@u32 outAccessBankSplitOffset,
+  !@String outDeviceName,
+  !@U32 outAccessBankSplitOffset,
   !@ramBankTable outRamBank,
   !@registerTable outRegisterTable,
   !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
   ![@routineDeclaration] outBootloaderRoutineDeclarationList,
   ![@routineDeclaration] outUserRoutineDeclarationList,
-  !@lu32 outBootloaderReservedROMsize ) {
+  !@LocatedU32 outBootloaderReservedROMsize ) {
   $baseline$
-  $identifier$ (?let @lstring programName)
+  $identifier$ (?let @LocatedString programName)
   error programName: "this file does not define a bootloader specification"
    spoil outPiccoloDeviceModel, outAccessBankSplitOffset, outRamBank, outRegisterTable,
       outBootloaderReservedRAMmap, outBootloaderRoutineDeclarationList,

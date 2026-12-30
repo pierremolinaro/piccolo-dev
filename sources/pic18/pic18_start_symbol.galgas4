@@ -6,23 +6,23 @@ rule <body>
   (?![@pic18InterruptDefinition] interruptDefinitionList,
   ?![@pic18RoutineDefinition] routineDefinitionList,
   ?![@pic18MacroDefinition] ioMacroDefinitionList,
-  ?![@lstring] unusedRoutineList,
-  ?![@lstring] inlinedRoutineList,
+  ?![@LocatedString] unusedRoutineList,
+  ?![@LocatedString] inlinedRoutineList,
   ?![@ramDefinition] ramDefinitionList,
-  ?![@lstring] unusedRegisterList,
+  ?![@LocatedString] unusedRegisterList,
   ?![@configDefinition] configDefinitionList,
   ?![@constantDefinition] constantDefinitionList,
   ?![@checkpic] ioCheckpicList,
   ?![@dataElement] dataList,
-  ?!@bool needsComputedGoto2,
-  ?!@bool needsComputedGoto4
+  ?!@Bool needsComputedGoto2,
+  ?!@Bool needsComputedGoto4
 
 //----------------------------------------------------*
 
 )rule <start_symbol> () {
   $pic18$
-  $identifier$ (?let @lstring programName)
-  let @lstring deviceNameOrBootloaderReference
+  $identifier$ (?let @LocatedString programName)
+  let @LocatedString deviceNameOrBootloaderReference
   let @programKind programKind
   select
     programKind = @programKind. regularProgram
@@ -40,16 +40,16 @@ rule <body>
   var interruptDefinitionList = [@pic18InterruptDefinition] ()
   var routineDefinitionList = [@pic18RoutineDefinition] ()
   var [@pic18MacroDefinition] macroDefinitionList = @()
-  var unusedRoutineList =[@lstring] ()
+  var unusedRoutineList =[@LocatedString] ()
   var ramDefinitionList =[@ramDefinition] ()
-  var unusedRegisterList =[@lstring] ()
+  var unusedRegisterList =[@LocatedString] ()
   var configDefinitionList =[@configDefinition] ()
   var constantDefinitionList =[@constantDefinition] ()
   var dataList = [@dataElement] ()
   var checkpicList = [@checkpic] ()
-  var inlinedRoutineList =[@lstring] ()
-  var @bool needsComputedGoto2 = false
-  var @bool needsComputedGoto4 = false
+  var inlinedRoutineList =[@LocatedString] ()
+  var @Bool needsComputedGoto2 = false
+  var @Bool needsComputedGoto4 = false
   <body>(
     !?interruptDefinitionList,
     !?routineDefinitionList,
@@ -66,7 +66,7 @@ rule <body>
     !?needsComputedGoto4)
   $end$
 //--- Semantic analysis
-  if @application.errorCount == 0 then
+  if @Application.errorCount == 0 then
     let piccoloModel = @pic18AST (
       programName,
       programKind,
@@ -84,32 +84,32 @@ rule <body>
       inlinedRoutineList,
       needsComputedGoto2,
       needsComputedGoto4,
-      @location.here
+      @Location.here
     )
-    pic18_analyze (piccoloModel, @string.stringWithSourceFilePath)
+    pic18_analyze (piccoloModel, @String.stringWithSourceFilePath)
   else
-    let @string hexDestinationFile = @string.stringWithSourceFilePath.deletingPathExtension + ".hex"
+    let @String hexDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".hex"
     if hexDestinationFile.fileExists then
-      @string.deleteFile (hexDestinationFile)
+      @String.deleteFile (hexDestinationFile)
     end
-    let @string asmDestinationFile = @string.stringWithSourceFilePath.deletingPathExtension + ".asm"
+    let @String asmDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".asm"
     if asmDestinationFile.fileExists then
-      @string.deleteFile (asmDestinationFile)
+      @String.deleteFile (asmDestinationFile)
     end
   end
 }
 label importBootloaderSpecification
   (!@piccoloDeviceModel outPiccoloDeviceModel,
-  !@string outDeviceName,
-  !@u32 outAccessBankSplitOffset,
+  !@String outDeviceName,
+  !@U32 outAccessBankSplitOffset,
   !@ramBankTable outRamBank,
   !@registerTable outRegisterTable,
   !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
   ![@routineDeclaration] outBootloaderRoutineDeclarationList,
   ![@routineDeclaration] outUserRoutineDeclarationList,
-  !@lu32 outBootloaderReservedROMsize ) {
+  !@LocatedU32 outBootloaderReservedROMsize ) {
   $pic18$
-  $identifier$ (?let @lstring programName)
+  $identifier$ (?let @LocatedString programName)
   error programName: "this file does not define a bootloader specification"
    spoil outPiccoloDeviceModel, outAccessBankSplitOffset, outRamBank, outRegisterTable,
       outBootloaderReservedRAMmap, outDeviceName,

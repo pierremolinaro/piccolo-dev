@@ -1,9 +1,9 @@
 lexique piccoloDevice_lexique {
 
-  var @string identifierString
-  var @u32 uint32value
-  var @char charValue
-  var @string tokenString
+  var @String identifierString
+  var @U32 uint32value
+  var @Char charValue
+  var @String tokenString
 
 
 // -------------------------- identifier or key word --------------------

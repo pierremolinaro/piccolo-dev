@@ -8,10 +8,10 @@ map @declaredByteMap {
 //----------------------------------------------------*
 
 map @registerTable {
-  public let [@u32] mRegisterAddressList
-  public let @u32 mSize
+  public let [@U32] mRegisterAddressList
+  public let @U32 mSize
   public let @bitSliceTable mBitSliceTable
-  public let @string mBitDefinitionString
+  public let @String mBitDefinitionString
   public let @registerProtection mProtection
   #insertSetter insertKey #errorMessage "the '%K' register is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' register is not declared"
@@ -20,8 +20,8 @@ map @registerTable {
 //----------------------------------------------------*
 
 proc @registerTable.checkPrivateAccess
-  (let @lstring inKey,
-  ?write:let @bool inWriteAccess,
+  (let @LocatedString inKey,
+  ?write:let @Bool inWriteAccess,
   let @registerProtection inRegisterProtection
  ) {
   switch inRegisterProtection
@@ -46,10 +46,10 @@ proc @registerTable.checkPrivateAccess
 //----------------------------------------------------*
 
 map @ramBankTable {
-  public let @u32 mFirstAddress
-  public let @u32 mFirstFreeAddress
-  public let @u32 mLastAddressPlusOne
-  public let [@u32] mMirrorOffsetList
+  public let @U32 mFirstAddress
+  public let @U32 mFirstFreeAddress
+  public let @U32 mLastAddressPlusOne
+  public let [@U32] mMirrorOffsetList
   #insertSetter insertKey #errorMessage "the '%K' bank ram is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' bank ram is not declared"
 }
@@ -63,16 +63,16 @@ enum @processorType {
 //----------------------------------------------------*
 
 struct @illegalMask {
-  public let @lu32 mIllegalValue
-  public let @lu32 mIllegalMask
-  public let @lstring mDescription
+  public let @LocatedU32 mIllegalValue
+  public let @LocatedU32 mIllegalMask
+  public let @LocatedString mDescription
 }
 
 //----------------------------------------------------*
 
 map @fieldSettingMap {
-  public let @u32 mValue
-  public let @u32 mMask
+  public let @U32 mValue
+  public let @U32 mMask
   #insertSetter insertKey #errorMessage "the '%K' configuration register setting is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' configuration register setting is not declared"
 }
@@ -80,8 +80,8 @@ map @fieldSettingMap {
 //----------------------------------------------------*
 
 map @configRegisterMaskMap {
-  public let @lu32 mMaskValue
-  public let @lstring mDescription
+  public let @LocatedU32 mMaskValue
+  public let @LocatedString mDescription
   public let @fieldSettingMap mFieldSettingMap
   #insertSetter insertKey #errorMessage "the '%K' configuration register mask is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' configuration register mask is not declared"
@@ -90,8 +90,8 @@ map @configRegisterMaskMap {
 //----------------------------------------------------*
 
 map @configRegisterMap {
-  public let @lu32 mRegisterAddress
-  public let @lu32 mRegisterWidth
+  public let @LocatedU32 mRegisterAddress
+  public let @LocatedU32 mRegisterWidth
   public let @configRegisterMaskMap mConfigRegisterMaskMap
   public let [@illegalMask] mIllegalMaskList
   #insertSetter insertKey #errorMessage "the '%K' configuration register is already declared in %L"
@@ -101,16 +101,16 @@ map @configRegisterMap {
 //----------------------------------------------------*
 
 struct @piccoloDeviceModel {
-  public let @lstring mDeviceName
+  public let @LocatedString mDeviceName
   public let @processorType mProcessorType
-  public let @lu32 mRomSize
-  public let @lu32 mBankCount
+  public let @LocatedU32 mRomSize
+  public let @LocatedU32 mBankCount
   public let @registerTable mRegisterTable
   public let @ramBankTable mRamBankTable
-  public let @u32 mEepromSize // 0 if no EEPROM
-  public let @u32 mEepromAddress // 0 if no EEPROM
+  public let @U32 mEepromSize // 0 if no EEPROM
+  public let @U32 mEepromAddress // 0 if no EEPROM
   public let @configRegisterMap mConfigRegisterMap
-  public let @string mSharedBankName
+  public let @String mSharedBankName
 }
 
 //----------------------------------------------------*

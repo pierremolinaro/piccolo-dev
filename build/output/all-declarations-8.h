@@ -13,7 +13,7 @@
 //  Extension func @pic18RegisterComparison.mnemonic (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string extensionGetter_mnemonic (const class GGS_pic_31__38_RegisterComparison & inObject,
+class GGS_String extensionGetter_mnemonic (const class GGS_pic_31__38_RegisterComparison & inObject,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -21,7 +21,7 @@ class GGS_string extensionGetter_mnemonic (const class GGS_pic_31__38_RegisterCo
 //  Extension func @FA_instruction_base_code.mnemonic (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_string extensionGetter_mnemonic (const class GGS_FA_5F_instruction_5F_base_5F_code & inObject,
+class GGS_String extensionGetter_mnemonic (const class GGS_FA_5F_instruction_5F_base_5F_code & inObject,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -30,14 +30,14 @@ class GGS_string extensionGetter_mnemonic (const class GGS_FA_5F_instruction_5F_
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_analyzeSimpleInstruction (class cPtr_pic_31__38_PiccoloSimpleInstruction * inObject,
-                                                   const class GGS_u_33__32_ constin__5F_inAccessBankSplitOffset,
+                                                   const class GGS_U_33__32_ constin__5F_inAccessBankSplitOffset,
                                                    const class GGS_routineMap constin__5F_inRoutineMap,
                                                    const class GGS_registerTable constin__5F_inRegisterTable,
                                                    const class GGS_pic_31__38__5F_dataMap constin__5F_inDataMap,
                                                    const class GGS_constantMap constin__5F_inConstantMap,
-                                                   class GGS_u_33__32_ & io__5F_ioCurrentBank,
-                                                   const class GGS_bool constin__5F_inShouldPreserveBSR,
-                                                   class GGS_stringset & io_ioUsedRegisters,
+                                                   class GGS_U_33__32_ & io__5F_ioCurrentBank,
+                                                   const class GGS_Bool constin__5F_inShouldPreserveBSR,
+                                                   class GGS_StringSet & io_ioUsedRegisters,
                                                    class GGS_ipic_31__38_SequentialInstruction & out_outInstruction,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
@@ -57,13 +57,13 @@ class cGrammar_piccoloDevice_5F_grammar : public cParser_piccoloDevice_5F_syntax
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
-                                                 GGS_lstring inFileName,
+                                                 GGS_LocatedString inFileName,
                                                  GGS_piccoloDeviceModel & outArgument0
                                                  COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
-                                                    GGS_string inSourceString,
-                                                    GGS_string inNameString,
+                                                    GGS_String inSourceString,
+                                                    GGS_String inNameString,
                                                     GGS_piccoloDeviceModel & outArgument0
                                                     COMMA_LOCATION_ARGS) ;
 
@@ -120,10 +120,10 @@ class cGrammar_piccoloDevice_5F_grammar : public cParser_piccoloDevice_5F_syntax
 
 void callExtensionMethod_optimizeGOTO (class cPtr_baseline_5F_intermediate_5F_GOTO * inObject,
                                        const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
-                                       const class GGS_u_33__32_ constin_inLineIndex,
+                                       const class GGS_U_33__32_ constin_inLineIndex,
                                        class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                       class GGS_string & io_ioListFileContents,
-                                       class GGS_bool & io_ioOptimizationsDone,
+                                       class GGS_String & io_ioListFileContents,
+                                       class GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -131,7 +131,7 @@ void callExtensionMethod_optimizeGOTO (class cPtr_baseline_5F_intermediate_5F_GO
 //   Routine findBaselineFirstInstructionFromAddress??!
 //--------------------------------------------------------------------------------------------------
 
-void routine_findBaselineFirstInstructionFromAddress_3F__3F__21_ (const class GGS_u_33__32_ constinArgument0,
+void routine_findBaselineFirstInstructionFromAddress_3F__3F__21_ (const class GGS_U_33__32_ constinArgument0,
                                                                   const class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ constinArgument1,
                                                                   class GGS_baseline_5F_intermediate_5F_instruction & outArgument2,
                                                                   Compiler * inCompiler
@@ -141,10 +141,10 @@ void routine_findBaselineFirstInstructionFromAddress_3F__3F__21_ (const class GG
 //   Routine findBaselineFirstInstructionOrLabelFromAddress??!!
 //--------------------------------------------------------------------------------------------------
 
-void routine_findBaselineFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (const class GGS_u_33__32_ constinArgument0,
+void routine_findBaselineFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (const class GGS_U_33__32_ constinArgument0,
                                                                              const class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ constinArgument1,
                                                                              class GGS_baseline_5F_intermediate_5F_instruction & outArgument2,
-                                                                             class GGS_stringset & outArgument3,
+                                                                             class GGS_StringSet & outArgument3,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
 
@@ -154,10 +154,10 @@ void routine_findBaselineFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (con
 
 void callExtensionMethod_optimizeJUMP (class cPtr_baseline_5F_intermediate_5F_JUMP * inObject,
                                        const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
-                                       const class GGS_u_33__32_ constin_inLineIndex,
+                                       const class GGS_U_33__32_ constin_inLineIndex,
                                        class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                       class GGS_string & io_ioListFileContents,
-                                       class GGS_bool & io_ioOptimizationsDone,
+                                       class GGS_String & io_ioListFileContents,
+                                       class GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -167,10 +167,10 @@ void callExtensionMethod_optimizeJUMP (class cPtr_baseline_5F_intermediate_5F_JU
 
 void callExtensionMethod_optimizeCALL (class cPtr_baseline_5F_intermediate_5F_CALL * inObject,
                                        const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
-                                       const class GGS_u_33__32_ constin_inLineIndex,
+                                       const class GGS_U_33__32_ constin_inLineIndex,
                                        class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                       class GGS_string & io_ioListFileContents,
-                                       class GGS_bool & io_ioOptimizationsDone,
+                                       class GGS_String & io_ioListFileContents,
+                                       class GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -180,10 +180,10 @@ void callExtensionMethod_optimizeCALL (class cPtr_baseline_5F_intermediate_5F_CA
 
 void callExtensionMethod_optimizeJSR (class cPtr_baseline_5F_intermediate_5F_JSR * inObject,
                                       const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
-                                      const class GGS_u_33__32_ constin_inLineIndex,
+                                      const class GGS_U_33__32_ constin_inLineIndex,
                                       class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                      class GGS_string & io_ioListFileContents,
-                                      class GGS_bool & io_ioOptimizationsDone,
+                                      class GGS_String & io_ioListFileContents,
+                                      class GGS_Bool & io_ioOptimizationsDone,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
 
@@ -192,10 +192,10 @@ void callExtensionMethod_optimizeJSR (class cPtr_baseline_5F_intermediate_5F_JSR
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_optimizeBEGIN_5F_ROUTINE (class cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE * inObject,
-                                                   const class GGS_u_33__32_ constin_inLineIndex,
+                                                   const class GGS_U_33__32_ constin_inLineIndex,
                                                    class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                                   class GGS_string & io_ioListFileContents,
-                                                   class GGS_bool & io_ioOptimizationsDone,
+                                                   class GGS_String & io_ioListFileContents,
+                                                   class GGS_Bool & io_ioOptimizationsDone,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
@@ -205,10 +205,10 @@ void callExtensionMethod_optimizeBEGIN_5F_ROUTINE (class cPtr_baseline_5F_interm
 
 void callExtensionMethod_optimizeTestDecInc (class cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition * inObject,
                                              const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
-                                             const class GGS_u_33__32_ constin_inLineIndex,
+                                             const class GGS_U_33__32_ constin_inLineIndex,
                                              class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
-                                             class GGS_string & io_ioListFileContents,
-                                             class GGS_bool & io_ioOptimizationsDone,
+                                             class GGS_String & io_ioListFileContents,
+                                             class GGS_Bool & io_ioOptimizationsDone,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) ;
 
@@ -272,7 +272,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_ (const GGS_lstring inArgument0,
+  public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_ (const GGS_LocatedString inArgument0,
                                                                         GGS_baseline_5F_instruction & outArgument1,
                                                                         GGS_labelMap & ioArgument2,
                                                                         Lexique_piccolo_5F_lexique * inCompiler) ;
@@ -371,7 +371,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_optional_5F_w_5F_as_5F_dest_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_optional_5F_w_5F_as_5F_dest_ (GGS_bool & outArgument0,
+  public: virtual void nt_optional_5F_w_5F_as_5F_dest_ (GGS_Bool & outArgument0,
                                                         Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'ram_definition' non terminal
@@ -396,31 +396,31 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
 
 //----------- '' label
   public: virtual void nt_section_5F_list_ (GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
-                                            GGS__5B_lstring_5D_ & ioArgument1,
+                                            GGS__5B_LocatedString_5D_ & ioArgument1,
                                             GGS__5B_ramDefinition_5D_ & ioArgument2,
-                                            GGS__5B_lstring_5D_ & ioArgument3,
+                                            GGS__5B_LocatedString_5D_ & ioArgument3,
                                             GGS__5B_configDefinition_5D_ & ioArgument4,
                                             GGS__5B_constantDefinition_5D_ & ioArgument5,
                                             Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
-                                                 GGS_lstring inFileName,
+                                                 GGS_LocatedString inFileName,
                                                  GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
-                                                 GGS__5B_lstring_5D_ & ioArgument1,
+                                                 GGS__5B_LocatedString_5D_ & ioArgument1,
                                                  GGS__5B_ramDefinition_5D_ & ioArgument2,
-                                                 GGS__5B_lstring_5D_ & ioArgument3,
+                                                 GGS__5B_LocatedString_5D_ & ioArgument3,
                                                  GGS__5B_configDefinition_5D_ & ioArgument4,
                                                  GGS__5B_constantDefinition_5D_ & ioArgument5
                                                  COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
-                                                    GGS_string inSourceString,
-                                                    GGS_string inNameString,
+                                                    GGS_String inSourceString,
+                                                    GGS_String inNameString,
                                                     GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
-                                                    GGS__5B_lstring_5D_ & ioArgument1,
+                                                    GGS__5B_LocatedString_5D_ & ioArgument1,
                                                     GGS__5B_ramDefinition_5D_ & ioArgument2,
-                                                    GGS__5B_lstring_5D_ & ioArgument3,
+                                                    GGS__5B_LocatedString_5D_ & ioArgument3,
                                                     GGS__5B_configDefinition_5D_ & ioArgument4,
                                                     GGS__5B_constantDefinition_5D_ & ioArgument5
                                                     COMMA_LOCATION_ARGS) ;
@@ -552,7 +552,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
 //   Routine println?
 //--------------------------------------------------------------------------------------------------
 
-void routine_println_3F_ (const class GGS_string constinArgument0,
+void routine_println_3F_ (const class GGS_String constinArgument0,
                           Compiler * inCompiler
                           COMMA_LOCATION_ARGS) ;
 
@@ -560,7 +560,7 @@ void routine_println_3F_ (const class GGS_string constinArgument0,
 //   Routine print?
 //--------------------------------------------------------------------------------------------------
 
-void routine_print_3F_ (const class GGS_string constinArgument0,
+void routine_print_3F_ (const class GGS_String constinArgument0,
                         Compiler * inCompiler
                         COMMA_LOCATION_ARGS) ;
 
@@ -575,7 +575,7 @@ void routine_initCodeGenerator (Compiler * inCompiler
 //   Routine setEmitAddress?
 //--------------------------------------------------------------------------------------------------
 
-void routine_setEmitAddress_3F_ (const class GGS_u_33__32_ constinArgument0,
+void routine_setEmitAddress_3F_ (const class GGS_U_33__32_ constinArgument0,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
@@ -583,7 +583,7 @@ void routine_setEmitAddress_3F_ (const class GGS_u_33__32_ constinArgument0,
 //   Routine currentEmitAddress!
 //--------------------------------------------------------------------------------------------------
 
-void routine_currentEmitAddress_21_ (class GGS_u_33__32_ & outArgument0,
+void routine_currentEmitAddress_21_ (class GGS_U_33__32_ & outArgument0,
                                      Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
 
@@ -591,7 +591,7 @@ void routine_currentEmitAddress_21_ (class GGS_u_33__32_ & outArgument0,
 //   Routine emitByte?
 //--------------------------------------------------------------------------------------------------
 
-void routine_emitByte_3F_ (const class GGS_u_33__32_ constinArgument0,
+void routine_emitByte_3F_ (const class GGS_U_33__32_ constinArgument0,
                            Compiler * inCompiler
                            COMMA_LOCATION_ARGS) ;
 
@@ -599,7 +599,7 @@ void routine_emitByte_3F_ (const class GGS_u_33__32_ constinArgument0,
 //   Routine getGeneratedContents!
 //--------------------------------------------------------------------------------------------------
 
-void routine_getGeneratedContents_21_ (class GGS_string & outArgument0,
+void routine_getGeneratedContents_21_ (class GGS_String & outArgument0,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -607,8 +607,8 @@ void routine_getGeneratedContents_21_ (class GGS_string & outArgument0,
 //   Routine get_C_ArrayImplementation?!
 //--------------------------------------------------------------------------------------------------
 
-void routine_get_5F_C_5F_ArrayImplementation_3F__21_ (const class GGS_string constinArgument0,
-                                                      class GGS_string & outArgument1,
+void routine_get_5F_C_5F_ArrayImplementation_3F__21_ (const class GGS_String constinArgument0,
+                                                      class GGS_String & outArgument1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -616,8 +616,8 @@ void routine_get_5F_C_5F_ArrayImplementation_3F__21_ (const class GGS_string con
 //   Routine get_C_ArrayHeader?!
 //--------------------------------------------------------------------------------------------------
 
-void routine_get_5F_C_5F_ArrayHeader_3F__21_ (const class GGS_string constinArgument0,
-                                              class GGS_string & outArgument1,
+void routine_get_5F_C_5F_ArrayHeader_3F__21_ (const class GGS_String constinArgument0,
+                                              class GGS_String & outArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
@@ -625,7 +625,7 @@ void routine_get_5F_C_5F_ArrayHeader_3F__21_ (const class GGS_string constinArgu
 //   Routine checkCurrentEmitAddress?
 //--------------------------------------------------------------------------------------------------
 
-void routine_checkCurrentEmitAddress_3F_ (const class GGS_u_33__32_ constinArgument0,
+void routine_checkCurrentEmitAddress_3F_ (const class GGS_U_33__32_ constinArgument0,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
 
@@ -634,7 +634,7 @@ void routine_checkCurrentEmitAddress_3F_ (const class GGS_u_33__32_ constinArgum
 //--------------------------------------------------------------------------------------------------
 
 void routine_print_5F_constant_5F_definition_3F__26_ (const class GGS_constantMap constinArgument0,
-                                                      class GGS_string & ioArgument1,
+                                                      class GGS_String & ioArgument1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
 
@@ -643,7 +643,7 @@ void routine_print_5F_constant_5F_definition_3F__26_ (const class GGS_constantMa
 //--------------------------------------------------------------------------------------------------
 
 void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const class GGS__5B_midrange_5F_instruction_5D_ constinArgument0,
-                                                                 class GGS_stringset & ioArgument1,
+                                                                 class GGS_StringSet & ioArgument1,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
 
@@ -651,7 +651,7 @@ void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const class GGS
 //  Function midrange_computeUsedRoutines
 //--------------------------------------------------------------------------------------------------
 
-class GGS_stringset function_midrange_5F_computeUsedRoutines (const class GGS__5B_midrange_5F_interruptDefinition_5D_ & constinArgument0,
+class GGS_StringSet function_midrange_5F_computeUsedRoutines (const class GGS__5B_midrange_5F_interruptDefinition_5D_ & constinArgument0,
                                                               const class GGS__5B_midrange_5F_routineDefinition_5D_ & constinArgument1,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;

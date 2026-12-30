@@ -1,21 +1,21 @@
 //---------------------------------------------------------------------------------------------------
 
 struct @baseline_intermediate_registerExpression {
-  public let @string mAssemblyString
-  public let @u32 mRegisterAddress // xxx bit full address
+  public let @String mAssemblyString
+  public let @U32 mRegisterAddress // xxx bit full address
 }
 
 //---------------------------------------------------------------------------------------------------
 
 abstract class @baseline_intermediate_instruction {
 
-  abstract func length () -> @u32
+  abstract func length () -> @U32
 
   abstract proc generateAssemblyCode (let @baseline_intermediate_registerExpression inSTATUSregister,
                                       let @bitSliceTable inStatusRegisterBitSliceTable,
                                       ?![@baseline_assembly_instruction] ioAssemblyInstructionList)
 
-  abstract proc print (?!@string ioListFileContents)
+  abstract proc print (?!@String ioListFileContents)
 
 }
 
@@ -32,33 +32,33 @@ abstract class @baseline_intermediate_pseudo : @baseline_intermediate_instructio
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_pseudo_PAGE : @baseline_intermediate_pseudo {
-  public let @u32 mPage
+  public let @U32 mPage
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_pseudo_LABEL : @baseline_intermediate_pseudo {
-  public let @lstring mLabel
+  public let @LocatedString mLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_pseudo_BEGIN_ROUTINE : @baseline_intermediate_pseudo {
-  public let @lstring mRoutineName
-  public let @bool mIsRegular
+  public let @LocatedString mRoutineName
+  public let @Bool mIsRegular
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_pseudo_END_ROUTINE : @baseline_intermediate_pseudo {
-  public let @lstring mRoutineName
-  public let @u32 mPage
+  public let @LocatedString mRoutineName
+  public let @U32 mPage
 }
 
 //---------------------------------------------------------------------------------------------------
 
 abstract class @baseline_intermediate_actualInstruction : @baseline_intermediate_instruction {
-  public let @location mInstructionLocation
+  public let @Location mInstructionLocation
 }
 
 //---------------------------------------------------------------------------------------------------
@@ -66,7 +66,7 @@ abstract class @baseline_intermediate_actualInstruction : @baseline_intermediate
 class @baseline_intermediate_instruction_FD : @baseline_intermediate_actualInstruction {
   public let @baseline_instruction_FD_base_code mInstruction
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @bool m_W_isDestination
+  public let @Bool m_W_isDestination
 }
 
 //---------------------------------------------------------------------------------------------------
@@ -81,43 +81,43 @@ class @baseline_intermediate_instruction_F : @baseline_intermediate_actualInstru
 class @baseline_intermediate_instruction_FB : @baseline_intermediate_actualInstruction {
   public let @baseline_bit_oriented_op mInstruction
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @u32 mBitNumber
+  public let @U32 mBitNumber
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_instruction_BitTestSkip : @baseline_intermediate_actualInstruction {
-  public let @bool mSkipIfSet
+  public let @Bool mSkipIfSet
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @u32 mBitNumber
+  public let @U32 mBitNumber
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_GOTO : @baseline_intermediate_actualInstruction {
-  public let @lstring mTargetLabel
+  public let @LocatedString mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_JUMP : @baseline_intermediate_actualInstruction {
-  public let @lstring mTargetLabel
-  public let @u32 mCurrentPage
-  public let @u32 mTargetPage
+  public let @LocatedString mTargetLabel
+  public let @U32 mCurrentPage
+  public let @U32 mTargetPage
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_CALL : @baseline_intermediate_actualInstruction {
-  public let @lstring mTargetLabel
+  public let @LocatedString mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_JSR : @baseline_intermediate_actualInstruction {
-  public let @lstring mTargetLabel
-  public let @u32 mCurrentPage
-  public let @u32 mTargetPage
+  public let @LocatedString mTargetLabel
+  public let @U32 mCurrentPage
+  public let @U32 mTargetPage
 }
 
 //----------------------------------------------------*
@@ -129,31 +129,31 @@ class @baseline_intermediate_WO_OPERAND : @baseline_intermediate_actualInstructi
 //----------------------------------------------------*
 
 class @baseline_intermediate_TRIS : @baseline_intermediate_actualInstruction {
-  public let @lstring mOperand
-  public let @u32 mOpcode
+  public let @LocatedString mOperand
+  public let @U32 mOpcode
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_instruction_literalOperation : @baseline_intermediate_actualInstruction {
   public let @baseline_literal_instruction_opcode mInstruction
-  public let @u32 mLiteralValue
+  public let @U32 mLiteralValue
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_instruction_MNOP : @baseline_intermediate_actualInstruction {
-  public let @lu32 mOccurrenceFactor
+  public let @LocatedU32 mOccurrenceFactor
 }
 
 //---------------------------------------------------------------------------------------------------
 
 class @baseline_intermediate_incDecRegisterInCondition : @baseline_intermediate_actualInstruction {
   public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @string mTargetLabel
-  public let @bool mIncrement
-  public let @bool m_W_isDestination
-  public let @bool mBranchIfZero
+  public let @String mTargetLabel
+  public let @Bool mIncrement
+  public let @Bool m_W_isDestination
+  public let @Bool mBranchIfZero
 }
 
 //---------------------------------------------------------------------------------------------------

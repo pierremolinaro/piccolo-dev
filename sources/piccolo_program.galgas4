@@ -7,14 +7,14 @@ before {
    | @buildOptionValue.outputBaselineDeviceList
    | @buildOptionValue.outputMidrangeDeviceList then
   //--- Enumerate devices
-    let [@string] allDevices = @embeddedDevices.contents ().allTextFilePaths
-    var pic18_devices = [@string] ()
-    var midrange_devices = [@string] ()
-    var baseline_devices = [@string] ()
+    let [@String] allDevices = @embeddedDevices.contents ().allTextFilePaths
+    var pic18_devices = [@String] ()
+    var midrange_devices = [@String] ()
+    var baseline_devices = [@String] ()
   //--- Parse them
     for d in allDevices do
-      let @string name = d.lastPathComponent.deletingPathExtension
-      parseDeviceDefinition (@(name, @location.here), ?let @piccoloDeviceModel piccoloDeviceModel )
+      let @String name = d.lastPathComponent.deletingPathExtension
+      parseDeviceDefinition (@(name, @Location.here), ?let @piccoloDeviceModel piccoloDeviceModel )
       switch piccoloDeviceModel.mProcessorType
       case pic18_60, pic18_80 :
         pic18_devices ++= name
@@ -26,8 +26,8 @@ before {
     end
   //--- Print baseline device list
     if @buildOptionValue.outputDeviceList | @buildOptionValue.outputBaselineDeviceList then
-      print (baseline_devices.count.string + " baseline devices supported by Piccolo " + @application.projectVersionString + ":\n")
-      var @u32 idx = 0
+      print (baseline_devices.count.string + " baseline devices supported by Piccolo " + @Application.projectVersionString + ":\n")
+      var @U32 idx = 0
       for d in baseline_devices do
         print (d.rightPadding (15, ' '))
         idx += 1
@@ -42,8 +42,8 @@ before {
     end
   //--- Print mid-range device list
     if @buildOptionValue.outputDeviceList | @buildOptionValue.outputMidrangeDeviceList then
-      print (midrange_devices.count.string + " mid-range devices supported by Piccolo " + @application.projectVersionString + ":\n")
-      var @u32 idx = 0
+      print (midrange_devices.count.string + " mid-range devices supported by Piccolo " + @Application.projectVersionString + ":\n")
+      var @U32 idx = 0
       for d in midrange_devices do
         print (d.rightPadding (15, ' '))
         idx += 1
@@ -58,8 +58,8 @@ before {
     end
   //--- Print pic18 device list
     if @buildOptionValue.outputDeviceList | @buildOptionValue.outputPic18DeviceList then
-      print (pic18_devices.count.string + " pic18 devices supported by Piccolo " + @application.projectVersionString + ":\n")
-      var @u32 idx = 0
+      print (pic18_devices.count.string + " pic18 devices supported by Piccolo " + @Application.projectVersionString + ":\n")
+      var @U32 idx = 0
       for d in pic18_devices do
         print (d.rightPadding (15, ' '))
         idx += 1
@@ -76,25 +76,25 @@ before {
   end
 //------------------------------------------------ Export Device definition files
   if @buildOptionValue.exportDeviceFiles.count > 0 then
-    let @string dir = @buildOptionValue.exportDeviceFiles
+    let @String dir = @buildOptionValue.exportDeviceFiles
     if not dir.directoryExists then
       dir.makeDirectory ()
     end
-    let @filewrapper fw = @embeddedDevices.contents ()
-    let [@string] allDevices = @embeddedDevices.contents ().allTextFilePaths
+    let @AnyFilewrapper fw = @embeddedDevices.contents ()
+    let [@String] allDevices = @embeddedDevices.contents ().allTextFilePaths
     for d in allDevices do
-      let @string definitionString = fw.textFileContentsAtPath (d)
+      let @String definitionString = fw.textFileContentsAtPath (d)
       definitionString.writeToFile (dir + d)
     end
     print (allDevices.count.string + " devices copied in '" + dir + "' directory\n")
   end
 //------------------------------------------------ Print RAM description
-  let @string deviceForMemoryDescription = @buildOptionValue.memoryDescription
+  let @String deviceForMemoryDescription = @buildOptionValue.memoryDescription
   if deviceForMemoryDescription.count > 0 then
-    let @string devicePath = "/" + deviceForMemoryDescription + ".piccoloDevice"
+    let @String devicePath = "/" + deviceForMemoryDescription + ".piccoloDevice"
     if @embeddedDevices.contents ().fileExistsAtPath (devicePath) then
-      parseDeviceDefinition (@lstring ( deviceForMemoryDescription, @location.here), ?let piccoloDeviceModel)
-      var @u32 totalRam = 0
+      parseDeviceDefinition (@LocatedString ( deviceForMemoryDescription, @Location.here), ?let piccoloDeviceModel)
+      var @U32 totalRam = 0
       for r in piccoloDeviceModel.mRamBankTable do
         totalRam  = totalRam  + r.mLastAddressPlusOne - r.mFirstFreeAddress
       end
@@ -115,8 +115,8 @@ before {
       case pic18_60, pic18_80 :
         print ("  ROM size: " + piccoloDeviceModel.mRomSize.u32.string + " bytes\n")
       case midrange :
-        let @u32 pageCount = (piccoloDeviceModel.mRomSize.u32 + 2047) / 2048
-        var @string s = ""
+        let @U32 pageCount = (piccoloDeviceModel.mRomSize.u32 + 2047) / 2048
+        var @String s = ""
         if pageCount > 1 then
           s = "s"
         end
@@ -136,14 +136,14 @@ before {
     end
   end
 //------------------------------------------------ Print REGISTERS description
-  let @string deviceForRegistersDescription = @buildOptionValue.registerDescription
+  let @String deviceForRegistersDescription = @buildOptionValue.registerDescription
   if deviceForRegistersDescription.count > 0 then
-    let @string devicePath = "/" + deviceForRegistersDescription + ".piccoloDevice"
+    let @String devicePath = "/" + deviceForRegistersDescription + ".piccoloDevice"
     if @embeddedDevices.contents ().fileExistsAtPath (devicePath) then
-      parseDeviceDefinition (@lstring (  deviceForRegistersDescription, @location.here), ?let piccoloDeviceModel)
+      parseDeviceDefinition (@LocatedString (  deviceForRegistersDescription, @Location.here), ?let piccoloDeviceModel)
       print (deviceForRegistersDescription + " has " + piccoloDeviceModel.mRegisterTable.count.string + " special registers:\n")
       for register in  piccoloDeviceModel.mRegisterTable do
-        var @string s = "  '" + register.lkey + "' at "
+        var @String s = "  '" + register.lkey + "' at "
         for address in  register.mRegisterAddressList
         do s += address.hexString
         between s += ", "
@@ -156,14 +156,14 @@ before {
     end
   end
 //------------------------------------------------ Print CONFIGURATION description
-  let @string deviceForConfigDescription = @buildOptionValue.configDescription
+  let @String deviceForConfigDescription = @buildOptionValue.configDescription
   if deviceForConfigDescription.count > 0 then
-    let @string devicePath = "/" + deviceForConfigDescription + ".piccoloDevice"
+    let @String devicePath = "/" + deviceForConfigDescription + ".piccoloDevice"
     if @embeddedDevices.contents ().fileExistsAtPath (devicePath) then
-      parseDeviceDefinition (@lstring (  deviceForConfigDescription, @location.here), ?let piccoloDeviceModel)
+      parseDeviceDefinition (@LocatedString (  deviceForConfigDescription, @Location.here), ?let piccoloDeviceModel)
       print (deviceForConfigDescription + " has " + piccoloDeviceModel.mConfigRegisterMap.count.string + " configuration registers:\n")
       for d in piccoloDeviceModel.mConfigRegisterMap do
-        var @string s = "REGISTER '" + d.lkey + "' at " + d.mRegisterAddress.u32.hexString + ", width " + d.mRegisterWidth.u32.string + "\n"
+        var @String s = "REGISTER '" + d.lkey + "' at " + d.mRegisterAddress.u32.hexString + ", width " + d.mRegisterWidth.u32.string + "\n"
         for im in d.mIllegalMaskList do
           s += "  illegal value " + im.mIllegalValue.u32.hexString + " mask " + im.mIllegalMask.u32.hexString + " description \"" + im.mDescription + "\"\n"
         end
@@ -186,7 +186,7 @@ before {
 //case . "piccolo"
 //#errorMessage "a source text file with the .piccolo extension"
 //grammar pic18_grammar
-proc buildProject (?sourceFilePath: @string _inSourceFile) {
+proc buildProject (?sourceFilePath: @String _inSourceFile) {
 //  grammar pic18_grammar () in inSourceFile.nowhere
 }
 

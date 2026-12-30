@@ -7,15 +7,15 @@ map @blockMapForStackComputation {
 //------------------------------------------------------------------------------*
 
 map @routineCallMap {
-  public let @stringset mCalledRoutineSet
-  public let @u32 mTerminatorStackNeeds
+  public let @StringSet mCalledRoutineSet
+  public let @U32 mTerminatorStackNeeds
   #insertSetter insertKey #errorMessage "the '%K' entry is already declared in %L"
 }
 
 //------------------------------------------------------------------------------*
 
 map @routineStackRequirementMap {
-  public let @u32 mLevels
+  public let @U32 mLevels
   #insertSetter insertKey #errorMessage "the '%K' entry is already declared in %L"
   #searchMethod searchKey #errorMessage "the '%K' entry is not declared"
 }
@@ -23,9 +23,9 @@ map @routineStackRequirementMap {
 //----------------------------------------------------------------------------*
 
 override proc @ipic18AbstractConditionTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset ioBlockToExploreSet,
-  ?!@stringset ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet ioBlockToExploreSet,
+  ?!@StringSet ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   self.mSingleInstructionTerminatorIfConditionTrue.exploreAccessibleBlocksForStackComputations
     (!?ioBlockToExploreSet,
@@ -43,9 +43,9 @@ override proc @ipic18AbstractConditionTerminator.exploreAccessibleBlocksForStack
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ComputedBraTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset ioBlockToExploreSet,
-  ?!@stringset ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet ioBlockToExploreSet,
+  ?!@StringSet ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   for entry in self.mTargetLabels do
     if not ioExploredBlockSet.contains (entry.string) then
@@ -58,9 +58,9 @@ override proc @ipic18ComputedBraTerminator.exploreAccessibleBlocksForStackComput
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ComputedGotoTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset ioBlockToExploreSet,
-  ?!@stringset ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet ioBlockToExploreSet,
+  ?!@StringSet ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   for entry in self.mTargetLabels do
     if not ioExploredBlockSet.contains (entry.string) then
@@ -73,9 +73,9 @@ override proc @ipic18ComputedGotoTerminator.exploreAccessibleBlocksForStackCompu
 //----------------------------------------------------------------------------*
 
 override proc @ipic18JumpTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset ioBlockToExploreSet,
-  ?!@stringset ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet ioBlockToExploreSet,
+  ?!@StringSet ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   if not ioExploredBlockSet.contains (self.mLabel.string) then
     ioBlockToExploreSet ++= self.mLabel.string
@@ -86,9 +86,9 @@ override proc @ipic18JumpTerminator.exploreAccessibleBlocksForStackComputations
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ConditionalJumpTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset ioBlockToExploreSet,
-  ?!@stringset ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet ioBlockToExploreSet,
+  ?!@StringSet ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   if not ioExploredBlockSet.contains (self.mTargetLabelWhenTrue.string) then
     ioBlockToExploreSet ++= self.mTargetLabelWhenTrue.string
@@ -102,9 +102,9 @@ override proc @ipic18ConditionalJumpTerminator.exploreAccessibleBlocksForStackCo
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ComputedRETLWTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset _ioBlockToExploreSet,
-  ?!@stringset _ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet _ioBlockToExploreSet,
+  ?!@StringSet _ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   outStackNeeds = 1
 }
@@ -112,9 +112,9 @@ override proc @ipic18ComputedRETLWTerminator.exploreAccessibleBlocksForStackComp
 //----------------------------------------------------------------------------*
 
 override proc @ipic18ReturnTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset _ioBlockToExploreSet,
-  ?!@stringset _ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet _ioBlockToExploreSet,
+  ?!@StringSet _ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   outStackNeeds = 0
 }
@@ -122,9 +122,9 @@ override proc @ipic18ReturnTerminator.exploreAccessibleBlocksForStackComputation
 //----------------------------------------------------------------------------*
 
 override proc @ipic18RetlwTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset _ioBlockToExploreSet,
-  ?!@stringset _ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet _ioBlockToExploreSet,
+  ?!@StringSet _ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   outStackNeeds = 0
 }
@@ -132,9 +132,9 @@ override proc @ipic18RetlwTerminator.exploreAccessibleBlocksForStackComputations
 //----------------------------------------------------------------------------*
 
 override proc @ipic18RetfieTerminator.exploreAccessibleBlocksForStackComputations
-  (?!@stringset _ioBlockToExploreSet,
-  ?!@stringset _ioExploredBlockSet,
-  !@u32 outStackNeeds
+  (?!@StringSet _ioBlockToExploreSet,
+  ?!@StringSet _ioExploredBlockSet,
+  !@U32 outStackNeeds
 ) {
   outStackNeeds = 0
 }
@@ -146,21 +146,21 @@ override proc @ipic18RetfieTerminator.exploreAccessibleBlocksForStackComputation
 //----------------------------------------------------------------------------*
 
 proc @ipic18SequentialInstruction.buildCalledRoutineSetForStackComputations
-  (?!@stringset _ioRoutineCalledSet
+  (?!@StringSet _ioRoutineCalledSet
 ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18_intermediate_JSR.buildCalledRoutineSetForStackComputations
-  (?!@stringset ioRoutineCalledSet ) {
+  (?!@StringSet ioRoutineCalledSet ) {
   ioRoutineCalledSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
 override proc @ipic18_intermediate_instruction_computed_rcall.buildCalledRoutineSetForStackComputations
-  (?!@stringset ioRoutineCalledSet ) {
+  (?!@StringSet ioRoutineCalledSet ) {
   for instr in  self.mTargetInstructions do
     instr.mInstruction.buildCalledRoutineSetForStackComputations (!?ioRoutineCalledSet)
   end
@@ -169,7 +169,7 @@ override proc @ipic18_intermediate_instruction_computed_rcall.buildCalledRoutine
 //----------------------------------------------------------------------------*
 
 override proc @ipic18_condition_skip_instruction.buildCalledRoutineSetForStackComputations
-  (?!@stringset ioRoutineCalledSet ) {
+  (?!@StringSet ioRoutineCalledSet ) {
   self.mEmbeddedInstruction.buildCalledRoutineSetForStackComputations (!?ioRoutineCalledSet)
 }
 
@@ -180,17 +180,17 @@ override proc @ipic18_condition_skip_instruction.buildCalledRoutineSetForStackCo
 //----------------------------------------------------------------------------*
 
 proc ipic18StackComputations
-  (?!@string ioListFileContents,
+  (?!@String ioListFileContents,
   let [@ipic18Block] inBlockList
 ) {
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "STACK COMPUTATIONS".leftAndRightPadding (117, ' ') + "*\n"
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
 //--- Find all absolute blocks
-  var startLabelsToExplore =@stringset ()
+  var startLabelsToExplore =@StringSet ()
   var blockMapForStackComputation = @blockMapForStackComputation ()
   for b in inBlockList do
-    if b.mAddress != @u32.max then // Absolute block
+    if b.mAddress != @U32.max then // Absolute block
       startLabelsToExplore ++= b.mLabel.string
     end
     !?blockMapForStackComputation.insertKey (b.mLabel, b)
@@ -202,14 +202,14 @@ proc ipic18StackComputations
     let startLabel = startLabelsToExplore.any
     !?startLabelsToExplore.removeKey (startLabel)
   //--- Explore accessible blocks
-    var blockToExploreSet =@stringset ()
+    var blockToExploreSet =@StringSet ()
     blockToExploreSet ++= startLabel
-    var @stringset exploredBlockSet = @()
-    var @stringset calledRoutineSet = @()
-    var @u32 terminatorStackNeeds = 0
+    var @StringSet exploredBlockSet = @()
+    var @StringSet calledRoutineSet = @()
+    var @U32 terminatorStackNeeds = 0
     loop while blockToExploreSet.count > 0
     do
-      let @string b = blockToExploreSet.any
+      let @String b = blockToExploreSet.any
       !?blockToExploreSet.removeKey (b)
       exploredBlockSet ++= b
       blockMapForStackComputation.searchKey (b.nowhere, ?let @ipic18Block aBlock)
@@ -241,12 +241,12 @@ proc ipic18StackComputations
     let @routineCallMap tempRoutineCallMap = routineCallMap
     routineCallMap = @()
     for r in tempRoutineCallMap do
-      var @u32 levels = r.mTerminatorStackNeeds
-      var @bool solved = true
+      var @U32 levels = r.mTerminatorStackNeeds
+      var @Bool solved = true
       for key in r.mCalledRoutineSet while solved do
         solved = routineStackRequirementMap.contains (key)
         if solved then
-          routineStackRequirementMap.searchKey (key.nowhere, ?let @u32 rLevel)
+          routineStackRequirementMap.searchKey (key.nowhere, ?let @U32 rLevel)
           if levels <= rLevel then
             levels = rLevel + 1
           end
@@ -266,10 +266,10 @@ proc ipic18StackComputations
   end
   ioListFileContents += "\n"
 //--- Recursive routines
-  let @bool noRecursiveRoutine = routineCallMap.count == 0
+  let @Bool noRecursiveRoutine = routineCallMap.count == 0
   if not noRecursiveRoutine then
     if not @buildOptionValue.doNotWarnRecursive then
-      warning @location. nowhere: "There are recursive routines"
+      warning @Location. nowhere: "There are recursive routines"
     end
     ioListFileContents += "The following routines are recursive:\n"
     for routineCall in routineCallMap do
@@ -279,19 +279,19 @@ proc ipic18StackComputations
   end
 //--- Total stack requirements
   if noRecursiveRoutine then
-    routineStackRequirementMap.searchKey (".START".nowhere, ?let @u32 mainLevels)
-    var @u32 totalLevels = mainLevels
+    routineStackRequirementMap.searchKey (".START".nowhere, ?let @U32 mainLevels)
+    var @U32 totalLevels = mainLevels
     if routineStackRequirementMap.contains (".HIGH_INTERRUPT") then
-      routineStackRequirementMap.searchKey (".HIGH_INTERRUPT".nowhere, ?let @u32 highIntLevels)
+      routineStackRequirementMap.searchKey (".HIGH_INTERRUPT".nowhere, ?let @U32 highIntLevels)
       totalLevels = totalLevels + highIntLevels + 1
     end
     if routineStackRequirementMap.contains (".LOW_INTERRUPT") then
-      routineStackRequirementMap.searchKey (".LOW_INTERRUPT".nowhere, ?let @u32 lowIntLevels)
+      routineStackRequirementMap.searchKey (".LOW_INTERRUPT".nowhere, ?let @U32 lowIntLevels)
       totalLevels = totalLevels + lowIntLevels + 1
     end
     print ("Max stack depth: " + totalLevels + "\n\n")
     if totalLevels > 31 then
-      error @location. nowhere: "Max stack depth is greater than 31"
+      error @Location. nowhere: "Max stack depth is greater than 31"
     end
   end
 }

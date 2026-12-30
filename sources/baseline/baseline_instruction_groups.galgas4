@@ -5,7 +5,7 @@ enum @baseline_instruction_FD_base_code #equatable {
   case addwf  case andwf  case comf  case decf  case decfsz  case incf  case incfsz  case iorwf  case movf  case rlf  case rrf  case subwf  case swapf  case xorwf
 }
 
-func @baseline_instruction_FD_base_code.mnemonic () -> @string {
+func @baseline_instruction_FD_base_code.mnemonic () -> @String {
   switch self
     case addwf : result = "ADDWF"
     case andwf : result = "ANDWF"
@@ -30,7 +30,7 @@ enum @baseline_F_instruction_base_code {
   case clrf  case movwf
 }
 
-func @baseline_F_instruction_base_code.mnemonic () -> @string {
+func @baseline_F_instruction_base_code.mnemonic () -> @String {
   switch self
     case clrf   : result = "CLRF"
     case movwf  : result = "MOVWF"
@@ -45,7 +45,7 @@ enum @baseline_bit_oriented_op {
 
 //----------------------------------------------------*
 
-func @baseline_bit_oriented_op.mnemonic () -> @string {
+func @baseline_bit_oriented_op.mnemonic () -> @String {
   switch self
     case bcf : result = "BCF"
     case bsf : result = "BSF"
@@ -60,7 +60,7 @@ enum @baseline_literal_instruction_opcode #equatable {
 
 //----------------------------------------------------*
 
-func @baseline_literal_instruction_opcode.mnemonic () -> @string {
+func @baseline_literal_instruction_opcode.mnemonic () -> @String {
   switch self
     case andlw : result = "ANDLW"
     case iorlw : result = "IORLW"
@@ -78,7 +78,7 @@ enum @baseline_WO_OPERAND_group {
 
 //----------------------------------------------------*
 
-func @baseline_WO_OPERAND_group.mnemonic () -> @string {
+func @baseline_WO_OPERAND_group.mnemonic () -> @String {
   switch self
   case nop     : result = "NOP"
   case clrw    : result = "CLRW"

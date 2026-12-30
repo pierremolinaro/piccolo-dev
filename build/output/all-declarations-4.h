@@ -27,15 +27,15 @@ class DownEnumerator_declaredRoutineMap final {
 
   public: inline void gotoNextObject (void) { mIndex -= 1 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mRequiredBank (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mRequiredBank (LOCATION_ARGS) const ;
 
-  public: class GGS_lu_33__32_ current_mReturnedBank (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mReturnedBank (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mPreservesBank (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mPreservesBank (LOCATION_ARGS) const ;
 
-  public: class GGS_bool current_mIsNoReturn (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mIsNoReturn (LOCATION_ARGS) const ;
 
   public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ current_mInstructionList (LOCATION_ARGS) const ;
 
@@ -61,11 +61,11 @@ class UpEnumerator_declaredRoutineMap final {
 
   public: inline void rewind (void) { mIndex = 0 ; }
 
-  public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mRequiredBank (LOCATION_ARGS) const ;
-  public: class GGS_lu_33__32_ current_mReturnedBank (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mPreservesBank (LOCATION_ARGS) const ;
-  public: class GGS_bool current_mIsNoReturn (LOCATION_ARGS) const ;
+  public: class GGS_LocatedString current_lkey (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mRequiredBank (LOCATION_ARGS) const ;
+  public: class GGS_LocatedU_33__32_ current_mReturnedBank (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mPreservesBank (LOCATION_ARGS) const ;
+  public: class GGS_Bool current_mIsNoReturn (LOCATION_ARGS) const ;
   public: class GGS__5B_pic_31__38_PiccoloInstruction_5D_ current_mInstructionList (LOCATION_ARGS) const ;
   public: class GGS_declaredRoutineMap_2D_element current (LOCATION_ARGS) const ;
 
@@ -130,51 +130,51 @@ class GGS_declaredRoutineMap final {
   public: static GGS_declaredRoutineMap init (LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
-  public: void setter_insertKey (class GGS_lstring constinArgument0,
-                                 class GGS_lu_33__32_ constinArgument1,
-                                 class GGS_lu_33__32_ constinArgument2,
-                                 class GGS_bool constinArgument3,
-                                 class GGS_bool constinArgument4,
+  public: void setter_insertKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_LocatedU_33__32_ constinArgument1,
+                                 class GGS_LocatedU_33__32_ constinArgument2,
+                                 class GGS_Bool constinArgument3,
+                                 class GGS_Bool constinArgument4,
                                  class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
   public: void setter_setMInstructionListForKey (class GGS__5B_pic_31__38_PiccoloInstruction_5D_ constinArgument0,
-                                                 class GGS_string constinArgument1,
+                                                 class GGS_String constinArgument1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMIsNoReturnForKey (class GGS_bool constinArgument0,
-                                            class GGS_string constinArgument1,
+  public: void setter_setMIsNoReturnForKey (class GGS_Bool constinArgument0,
+                                            class GGS_String constinArgument1,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMPreservesBankForKey (class GGS_bool constinArgument0,
-                                               class GGS_string constinArgument1,
+  public: void setter_setMPreservesBankForKey (class GGS_Bool constinArgument0,
+                                               class GGS_String constinArgument1,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMRequiredBankForKey (class GGS_lu_33__32_ constinArgument0,
-                                              class GGS_string constinArgument1,
+  public: void setter_setMRequiredBankForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                              class GGS_String constinArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
-  public: void setter_setMReturnedBankForKey (class GGS_lu_33__32_ constinArgument0,
-                                              class GGS_string constinArgument1,
+  public: void setter_setMReturnedBankForKey (class GGS_LocatedU_33__32_ constinArgument0,
+                                              class GGS_String constinArgument1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
 
 
 //--------------------------------- Instance Methods
-  public: void method_searchKey (class GGS_lstring constinArgument0,
-                                 class GGS_lu_33__32_ & outArgument1,
-                                 class GGS_lu_33__32_ & outArgument2,
-                                 class GGS_bool & outArgument3,
-                                 class GGS_bool & outArgument4,
+  public: void method_searchKey (class GGS_LocatedString constinArgument0,
+                                 class GGS_LocatedU_33__32_ & outArgument1,
+                                 class GGS_LocatedU_33__32_ & outArgument2,
+                                 class GGS_Bool & outArgument3,
+                                 class GGS_Bool & outArgument4,
                                  class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument5,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) const ;
@@ -182,23 +182,23 @@ class GGS_declaredRoutineMap final {
 //--------------------------------- Class Methods
 
 //--------------------------------- Getters
-  public: class GGS_bool getter_contains (const class GGS_string & constinOperand0
+  public: class GGS_Bool getter_contains (const class GGS_String & constinOperand0
                                           COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
+  public: class GGS_U_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
+  public: class GGS__5B_LocatedString_5D_ getter_keyList (LOCATION_ARGS) const ;
 
-  public: class GGS_stringset getter_keySet (Compiler * inCompiler
+  public: class GGS_StringSet getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
+  public: class GGS_Location getter_locationForKey (const class GGS_String & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
 
 //--------------------------------- Read subcripts
-  public: class GGS_declaredRoutineMap_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_declaredRoutineMap_2D_element_3F_ readSubscript__3F_ (const class GGS_String & in0,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) const ;
 
@@ -217,28 +217,28 @@ class GGS_declaredRoutineMap final {
 
 class GGS_declaredRoutineMap_2D_element final {
 //--------------------------------- Properties
-  public: GGS_lstring mProperty_lkey ;
-  public: inline GGS_lstring readProperty_lkey (void) const {
+  public: GGS_LocatedString mProperty_lkey ;
+  public: inline GGS_LocatedString readProperty_lkey (void) const {
     return mProperty_lkey ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mRequiredBank ;
-  public: inline GGS_lu_33__32_ readProperty_mRequiredBank (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mRequiredBank ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mRequiredBank (void) const {
     return mProperty_mRequiredBank ;
   }
 
-  public: GGS_lu_33__32_ mProperty_mReturnedBank ;
-  public: inline GGS_lu_33__32_ readProperty_mReturnedBank (void) const {
+  public: GGS_LocatedU_33__32_ mProperty_mReturnedBank ;
+  public: inline GGS_LocatedU_33__32_ readProperty_mReturnedBank (void) const {
     return mProperty_mReturnedBank ;
   }
 
-  public: GGS_bool mProperty_mPreservesBank ;
-  public: inline GGS_bool readProperty_mPreservesBank (void) const {
+  public: GGS_Bool mProperty_mPreservesBank ;
+  public: inline GGS_Bool readProperty_mPreservesBank (void) const {
     return mProperty_mPreservesBank ;
   }
 
-  public: GGS_bool mProperty_mIsNoReturn ;
-  public: inline GGS_bool readProperty_mIsNoReturn (void) const {
+  public: GGS_Bool mProperty_mIsNoReturn ;
+  public: inline GGS_Bool readProperty_mIsNoReturn (void) const {
     return mProperty_mIsNoReturn ;
   }
 
@@ -255,23 +255,23 @@ class GGS_declaredRoutineMap_2D_element final {
   public: GGS_declaredRoutineMap_2D_element (void) ;
 
 //--------------------------------- Property setters
-  public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setLkey (const GGS_LocatedString & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_lkey = inValue ;
   }
 
-  public: inline void setter_setMRequiredBank (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMRequiredBank (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mRequiredBank = inValue ;
   }
 
-  public: inline void setter_setMReturnedBank (const GGS_lu_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMReturnedBank (const GGS_LocatedU_33__32_ & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mReturnedBank = inValue ;
   }
 
-  public: inline void setter_setMPreservesBank (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMPreservesBank (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mPreservesBank = inValue ;
   }
 
-  public: inline void setter_setMIsNoReturn (const GGS_bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
+  public: inline void setter_setMIsNoReturn (const GGS_Bool & inValue COMMA_UNUSED_LOCATION_ARGS) {
     mProperty_mIsNoReturn = inValue ;
   }
 
@@ -283,11 +283,11 @@ class GGS_declaredRoutineMap_2D_element final {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_declaredRoutineMap_2D_element (const GGS_lstring & in_lkey,
-                                             const GGS_lu_33__32_ & in_mRequiredBank,
-                                             const GGS_lu_33__32_ & in_mReturnedBank,
-                                             const GGS_bool & in_mPreservesBank,
-                                             const GGS_bool & in_mIsNoReturn,
+  public: GGS_declaredRoutineMap_2D_element (const GGS_LocatedString & in_lkey,
+                                             const GGS_LocatedU_33__32_ & in_mRequiredBank,
+                                             const GGS_LocatedU_33__32_ & in_mReturnedBank,
+                                             const GGS_Bool & in_mPreservesBank,
+                                             const GGS_Bool & in_mIsNoReturn,
                                              const GGS__5B_pic_31__38_PiccoloInstruction_5D_ & in_mInstructionList) ;
 
 //--------------------------------- Copy constructor
@@ -299,17 +299,17 @@ class GGS_declaredRoutineMap_2D_element final {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_declaredRoutineMap_2D_element init_21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                 const class GGS_lu_33__32_ & inOperand1,
-                                                                                 const class GGS_lu_33__32_ & inOperand2,
-                                                                                 const class GGS_bool & inOperand3,
-                                                                                 const class GGS_bool & inOperand4,
+  public: static GGS_declaredRoutineMap_2D_element init_21__21__21__21__21__21_ (const class GGS_LocatedString & inOperand0,
+                                                                                 const class GGS_LocatedU_33__32_ & inOperand1,
+                                                                                 const class GGS_LocatedU_33__32_ & inOperand2,
+                                                                                 const class GGS_Bool & inOperand3,
+                                                                                 const class GGS_Bool & inOperand4,
                                                                                  const class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & inOperand5,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_LOCATION_ARGS) ;
 
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -352,12 +352,12 @@ class GGS_declaredRoutineMap_2D_element_3F_ {
   }
 
 //--------------------------------- GALGAS read only properties
-  public: inline GGS_bool readProperty_isNil (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
+  public: inline GGS_Bool readProperty_isNil (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::isNil) ;
   }
 
-  public: inline GGS_bool readProperty_isSome (void) const {
-    return GGS_bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
+  public: inline GGS_Bool readProperty_isSome (void) const {
+    return GGS_Bool (mState != OptionalState::invalid, mState == OptionalState::valuated) ;
   }
 
   
@@ -370,7 +370,7 @@ class GGS_declaredRoutineMap_2D_element_3F_ {
 
 //--------------------------------- Initializers
 //--------------------------------- 'description' getter
-  public: GGS_string getter_description (LOCATION_ARGS) const ;
+  public: GGS_String getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -392,9 +392,9 @@ class GGS_declaredRoutineMap_2D_element_3F_ {
 //--------------------------------------------------------------------------------------------------
 
 void callExtensionMethod_performInlining (class cPtr_pic_31__38_PiccoloInstruction * inObject,
-                                          const class GGS_stringset constin__5F_inInlinedRoutineSet,
+                                          const class GGS_StringSet constin__5F_inInlinedRoutineSet,
                                           const class GGS_declaredRoutineMap constin__5F_inDeclaredRoutineMap,
-                                          const class GGS_stringset constin__5F_inCurrentlyInlinedRoutineSet,
+                                          const class GGS_StringSet constin__5F_inCurrentlyInlinedRoutineSet,
                                           class GGS__5B_pic_31__38_PiccoloInstruction_5D_ & io_ioInstructionList,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) ;
@@ -1374,7 +1374,7 @@ class GGS_embeddedDevices final {
 //-- Start of package generic part
 
 //--------------------------------- GALGAS class getters
-  public: static class GGS_filewrapper class_func_contents (LOCATION_ARGS) ;
+  public: static class GGS_AnyFilewrapper class_func_contents (LOCATION_ARGS) ;
 
 //--------------------------------- Class Methods
 

@@ -15,7 +15,7 @@ rule <configuration_definition>
   (!@registerExpression outRegisterExpression
 
 )rule <optional_w_as_dest>
-  (!@bool out_W_isDestination
+  (!@Bool out_W_isDestination
 
 )rule <bit_number_parsing>
   (!@bitNumberExpression outBitNumber
@@ -27,9 +27,9 @@ rule <configuration_definition>
 
 )rule <section_list>
   (?![@baseline_routineDefinition] ioRoutineDefinitionList,
-  ?![@lstring] ioUnusedRoutineList,
+  ?![@LocatedString] ioUnusedRoutineList,
   ?![@ramDefinition] ioRamDefinitionList,
-  ?![@lstring] unusedRegisterList,
+  ?![@LocatedString] unusedRegisterList,
   ?![@configDefinition] ioConfigDefinitionList,
   ?![@constantDefinition] ioConstantDefinitionList ) {
   repeat
@@ -37,7 +37,7 @@ rule <configuration_definition>
     $unused$
     $byte$
     repeat
-      $identifier$ (?let @lstring unusedRegister)
+      $identifier$ (?let @LocatedString unusedRegister)
       unusedRegisterList ++= unusedRegister
     while
       $,$
@@ -46,7 +46,7 @@ rule <configuration_definition>
     $unused$
     $routine$
     repeat
-      $identifier$ (?let @lstring unusedRoutine)
+      $identifier$ (?let @LocatedString unusedRoutine)
       ioUnusedRoutineList ++= unusedRoutine
     while
       $,$
@@ -85,7 +85,7 @@ rule <baseline_instruction_list>
 
 rule <baseline_routine_definition>
   (?![@baseline_routineDefinition] ioRoutineDefinitionList ) {
-  let @bool noreturn
+  let @Bool noreturn
   select
     noreturn = false
   or
@@ -93,11 +93,11 @@ rule <baseline_routine_definition>
     noreturn = true
   end
   $routine$
-  $identifier$ (?let @lstring routineName )indexing (routineDefinition)
+  $identifier$ (?let @LocatedString routineName )indexing (routineDefinition)
 //--- Page
-  let @lu32 page
+  let @LocatedU32 page
   select
-    page = @lu32 ( 0, @location.here)
+    page = @LocatedU32 ( 0, @Location.here)
   or
     $page$
     $integer$ (? page)
@@ -114,7 +114,7 @@ rule <baseline_routine_definition>
     page,
     noreturn,
     instructionList,
-    @location.here)
+    @Location.here)
 }
 
 //----------------------------------------------------*
@@ -125,14 +125,14 @@ rule <baseline_structured_instruction>
 ) {
   select
     $do$
-    let @lstring doLabel
+    let @LocatedString doLabel
     select
       doLabel = @("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let @location instructionLocation = @location.here
+    let @Location instructionLocation = @Location.here
     $($
     $identifier$ (?let constantName)
     $:$
@@ -150,7 +150,7 @@ rule <baseline_structured_instruction>
       .here
     )
     $end$
-    let @lstring endDoLabel
+    let @LocatedString endDoLabel
     select
       endDoLabel = @("", .here)
     or
@@ -162,31 +162,31 @@ rule <baseline_structured_instruction>
     end
   or
     $jump$
-    let @location instructionLocation = @location.here
-    $identifier$ (?let @lstring targetLabelName)
+    let @Location instructionLocation = @Location.here
+    $identifier$ (?let @LocatedString targetLabelName)
     outInstruction = @baseline_instruction_JUMP (
       instructionLocation,
       targetLabelName)
   or
     $jsr$
-    let @location instructionLocation = @location.here
-    $identifier$ (?let @lstring targetLabelName)
+    let @Location instructionLocation = @Location.here
+    $identifier$ (?let @LocatedString targetLabelName)
     outInstruction = @baseline_instruction_JSR (
       instructionLocation,
       targetLabelName)
   or
     $forever$
-    let @lstring foreverLabel
+    let @LocatedString foreverLabel
     select
       foreverLabel = @("", .here)
     or
       $label$ (?foreverLabel)
       !?ioLabelMap.insertKey (foreverLabel)
     end
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <baseline_instruction_list> (?let instructionList, !?ioLabelMap)
     $end$
-    let @lstring endForeverLabel
+    let @LocatedString endForeverLabel
     select
       endForeverLabel = @("", .here)
     or
@@ -199,14 +199,14 @@ rule <baseline_structured_instruction>
     outInstruction = @baseline_instruction_FOREVER (
       instructionLocation,
       instructionList,
-      @location.here
+      @Location.here
     )
   or
     $if$
-    let @location instructionLocation = @location.here
+    let @Location instructionLocation = @Location.here
     let @registerExpression registerExpression
     let @bitNumberExpression bitNumberExpression
-    let @bool skipIfSet
+    let @Bool skipIfSet
     select
       $!$
       <register_parsing> (? registerExpression)
@@ -229,22 +229,22 @@ rule <baseline_structured_instruction>
       bitNumberExpression)
   or
     $if$
-    let @location instructionLocation = @location.here
-    let @bool increment
+    let @Location instructionLocation = @Location.here
+    let @Bool increment
     select
       $decf$ ; increment = false
     or
       $incf$ ; increment = true
     end
     <register_parsing> (?let registerExpression)
-    let @bool w_isTarget
+    let @Bool w_isTarget
     select
       w_isTarget = false
     or
       $,$ ; $w$ ; w_isTarget = true
     end
-    $identifier$ (?let @lstring conditionString)
-    let @string condition = conditionString.string.uppercased
+    $identifier$ (?let @LocatedString conditionString)
+    let @String condition = conditionString.string.uppercased
     if condition != "NZ" then
       error conditionString:"invalid '" + condition + "' condition; it should be 'nz'"
     end
@@ -259,7 +259,7 @@ rule <baseline_structured_instruction>
     )
   or
     $if$
-    let @lstring ifLabel
+    let @LocatedString ifLabel
     select
       ifLabel = @("", .here)
     or
@@ -268,7 +268,7 @@ rule <baseline_structured_instruction>
     end
     <baseline_structured_if_instruction> (ifLabel, ?outInstruction, !?ioLabelMap)
     $end$
-    let @lstring endIfLabel
+    let @LocatedString endIfLabel
     select
       endIfLabel = @("", .here)
     or
@@ -280,20 +280,20 @@ rule <baseline_structured_instruction>
     end
   or
     $do$
-    let @lstring doLabel
+    let @LocatedString doLabel
     select
       doLabel = @("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <baseline_instruction_list> (?let repeatedInstructionList, !?ioLabelMap)
-    let endOfRepeatedInstructionList = @location.here
+    let endOfRepeatedInstructionList = @Location.here
     var whilePartList = [@baseline_part] ()
     repeat
       $while$
-      let @lstring whileLabel
+      let @LocatedString whileLabel
       select
         whileLabel = @("", .here)
       or
@@ -305,11 +305,11 @@ rule <baseline_structured_instruction>
       end
       <baseline_condition_expression> (?let whileCondition)
       <baseline_instruction_list> (?let instructionList, !?ioLabelMap)
-      whilePartList ++= @(whileCondition, instructionList, @location.here)
+      whilePartList ++= @(whileCondition, instructionList, @Location.here)
     while
     end
     $end$
-    let @lstring endDoLabel
+    let @LocatedString endDoLabel
     select
       endDoLabel = @("", .here)
     or
@@ -326,8 +326,8 @@ rule <baseline_structured_instruction>
       whilePartList)
   or
     $mnop$
-    let @location instructionLocation = @location.here
-    $integer$ (?let @lu32 occurrenceFactor)
+    let @Location instructionLocation = @Location.here
+    $integer$ (?let @LocatedU32 occurrenceFactor)
     outInstruction = @baseline_instruction_MNOP ( instructionLocation, occurrenceFactor)
   end
 }
@@ -335,11 +335,11 @@ rule <baseline_structured_instruction>
 //----------------------------------------------------*
 
 rule <baseline_structured_if_instruction>
-  (let @lstring ifLabel,
+  (let @LocatedString ifLabel,
   !@baseline_instruction outInstruction,
   ?!@labelMap ioLabelMap
  ) {
-  let @location instructionLocation = @location.here
+  let @Location instructionLocation = @Location.here
   <baseline_condition_expression> (?let structured_if_condition)
   <baseline_instruction_list> (?let thenInstructionList, !?ioLabelMap)
   var [@baseline_instruction] elseInstructionList
@@ -347,7 +347,7 @@ rule <baseline_structured_if_instruction>
     elseInstructionList = [@baseline_instruction] ()
   or
     $elsif$
-    let @lstring elsifIfLabel
+    let @LocatedString elsifIfLabel
     select
       elsifIfLabel = @("", .here)
     or
@@ -362,7 +362,7 @@ rule <baseline_structured_if_instruction>
     elseInstructionList ++= elsifPartInstruction
   or
     $else$
-    let @lstring elseLabel
+    let @LocatedString elseLabel
     select
       elseLabel = @("", .here)
     or
@@ -374,7 +374,7 @@ rule <baseline_structured_if_instruction>
     end
     <baseline_instruction_list> (?elseInstructionList, !?ioLabelMap)
   end
-  let @location endOfElsePartLocation = @location.here
+  let @Location endOfElsePartLocation = @Location.here
   outInstruction = @baseline_instruction_structured_if (
     instructionLocation,
     structured_if_condition,
@@ -425,7 +425,7 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
       $xorwf$
       baseCode = .xorwf
     end
-    let instructionLocation = @location.here
+    let instructionLocation = @Location.here
     <register_parsing> (?let registerExpression)
     <optional_w_as_dest> (?let w_isdestination)
     outInstruction = @baseline_instruction_FD (
@@ -441,7 +441,7 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
     end
   or
     $movf$
-    let @location instructionLocation = .here
+    let @Location instructionLocation = .here
     $*$
     $,$
     <register_parsing> (?let registerName)
@@ -460,7 +460,7 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
       $movwf$
       fainstruction = @baseline_F_instruction_base_code. movwf
     end
-    let @location instructionLocation = @location.here
+    let @Location instructionLocation = @Location.here
     <register_parsing> (?let registerExpression)
     outInstruction = @baseline_instruction_F (
       instructionLocation,
@@ -473,7 +473,7 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
     or
       $bsf$ ; bitOrientedOp = @baseline_bit_oriented_op. bsf
     end
-    let @location instructionLocation = @location.here
+    let @Location instructionLocation = @Location.here
     <register_parsing> (?let registerExpression)
     $.$
     <bit_number_parsing> (?let bitNumberExpression)
@@ -484,37 +484,37 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
       bitNumberExpression)
   or
     $goto$
-    let @location instructionLocation = @location.here
-    $identifier$ (?let @lstring targetLabelName )indexing (routineCall)
+    let @Location instructionLocation = @Location.here
+    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
     outInstruction = @baseline_instruction_GOTO (
       instructionLocation,
       targetLabelName)
   or
     $call$
-    let @location instructionLocation = @location.here
-    $identifier$ (?let @lstring targetLabelName )indexing (routineCall)
+    let @Location instructionLocation = @Location.here
+    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
     outInstruction = @baseline_instruction_CALL (
       instructionLocation,
       targetLabelName)
   or
     $clrw$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. clrw)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. clrw)
   or
     $clrwdt$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. clrwdt)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. clrwdt)
   or
     $nop$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. nop)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. nop)
   or
     $option$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. option_)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. option_)
   or
     $sleep$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @location.here, @baseline_WO_OPERAND_group. sleep)
+    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. sleep)
   or
     $tris$
-    $identifier$ (?let @lstring operand)
-    outInstruction = @baseline_instruction_TRIS ( @location.here, operand)
+    $identifier$ (?let @LocatedString operand)
+    outInstruction = @baseline_instruction_TRIS ( @Location.here, operand)
   or
     let @baseline_literal_instruction_opcode literalInstruction
     select
@@ -526,7 +526,7 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
     or
       $xorlw$ ; literalInstruction = @baseline_literal_instruction_opcode. xorlw
     end
-    let @location instructionLocation = @location.here
+    let @Location instructionLocation = @Location.here
     <immediate_expression> (?let expression)
     outInstruction = @baseline_instruction_literalOperation (
       instructionLocation,
@@ -556,22 +556,22 @@ rule <baseline_condition_factor>
 rule <baseline_condition_factor>
   (!@baseline_conditionExpression outCondition ) {
   select
-    let @bool isIncrement
+    let @Bool isIncrement
     select
       $incf$ ; isIncrement = true
     or
       $decf$ ; isIncrement = false
     end
     <register_parsing> (?let registerExpression)
-    let @bool w_isdestination
+    let @Bool w_isdestination
     select
       w_isdestination = false
     or
       $,$ ; $w$ ; w_isdestination = true
     end
-    $identifier$ (?let @lstring conditionString)
-    let @string condition = conditionString.string.uppercased
-    let @bool branchIfZero
+    $identifier$ (?let @LocatedString conditionString)
+    let @String condition = conditionString.string.uppercased
+    let @Bool branchIfZero
     if condition == "Z" then
       branchIfZero = true
     elsif condition == "NZ" then
