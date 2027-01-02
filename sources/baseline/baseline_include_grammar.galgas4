@@ -3,11 +3,11 @@ syntax baseline_syntax
 syntax communs
 
  <section_list> (
-  ?![@baseline_routineDefinition] ioRoutineDefinitionList,
-  ?![@LocatedString] ioUnusedRoutineList,
-  ?![@ramDefinition] ioRamDefinitionList,
-  ?![@LocatedString] unusedRegisterList,
-  ?![@configDefinition] ioConfigDefinitionList,
-  ?![@constantDefinition] ioConstantDefinitionList
+  ?!ioRoutineDefinitionList : [Baseline_routineDefinition],
+  ?!ioUnusedRoutineList : [LocatedString],
+  ?!ioRamDefinitionList : [RamDefinition],
+  ?!unusedRegisterList : [LocatedString],
+  ?!ioConfigDefinitionList : [ConfigDefinition],
+  ?!ioConstantDefinitionList : [ConstantDefinition]
   )
 }

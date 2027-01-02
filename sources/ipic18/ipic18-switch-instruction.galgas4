@@ -2,72 +2,72 @@
 //! AST
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @pic18SimpleConstantCaseItem : @pic18AbstractCaseItem {
-  public let @immediatExpression mCaseExpression
-  public let @Location mCaseExpressionLocation
+class Pic18SimpleConstantCaseItem : Pic18AbstractCaseItem {
+  public let mCaseExpression : ImmediatExpression
+  public let mCaseExpressionLocation : Location
 }
 
 //·······················································································································
 
-class @pic18IntervalCaseItem : @pic18AbstractCaseItem {
-  public let @immediatExpression mMinExpression
-  public let @immediatExpression mMaxExpression
-  public let @Location mCaseExpressionLocation
+class Pic18IntervalCaseItem : Pic18AbstractCaseItem {
+  public let mMinExpression : ImmediatExpression
+  public let mMaxExpression : ImmediatExpression
+  public let mCaseExpressionLocation : Location
 }
 
 //·······················································································································
 
-struct @pic18SwitchInstructionCase {
-  public let @Location mStartOfCase
-  public let [@pic18AbstractCaseItem] mCaseExpressionList
-  public let [@pic18PiccoloInstruction] mInstructionList
+struct Pic18SwitchInstructionCase {
+  public let mStartOfCase : Location
+  public let mCaseExpressionList : [Pic18AbstractCaseItem]
+  public let mInstructionList : [Pic18PiccoloInstruction]
 }
 
 //·······················································································································
 
-class @pic18Instruction_switch : @pic18PiccoloInstruction {
-  public let [@pic18SwitchInstructionCase] mCaseList
-  public let @Location mElseBranchStartLocation
-  public let [@pic18PiccoloInstruction] mElseInstructionList
+class Pic18Instruction_switch : Pic18PiccoloInstruction {
+  public let mCaseList : [Pic18SwitchInstructionCase]
+  public let mElseBranchStartLocation : Location
+  public let mElseInstructionList : [Pic18PiccoloInstruction]
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 //! ANALYZE
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-override proc @pic18Instruction_switch.analyze
-  (let @U32 inAccessBankSplitOffset,
-  ?![@ipic18Block] ioGeneratedBlockList,
-  let @routineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @pic18_dataMap inDataMap,
-  let @constantMap inConstantMap,
-  let @pic18MacroMap inMacroMap,
-  ?!@U32 ioLocalLabelIndex,
-  ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?!@LocatedString ioBlockLabel,
-  ?!@String ioListFileContents,
-  ?!@U32 ioCurrentBank,
-  let @Bool inShouldPreserveBSR,
-  let @routineKind inRoutineKind,
-  ?!@StringSet ioUsedRegisters
+override proc Pic18Instruction_switch.analyze
+  (let inAccessBankSplitOffset : U32,
+  ?!ioGeneratedBlockList : [Ipic18Block],
+  let inRoutineMap : RoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inDataMap : Pic18_dataMap,
+  let inConstantMap : ConstantMap,
+  let inMacroMap : Pic18MacroMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Ipic18SequentialInstructionWithMinMax],
+  ?!ioBlockLabel : LocatedString,
+  ?!ioListFileContents : String,
+  ?!ioCurrentBank : U32,
+  let inShouldPreserveBSR : Bool,
+  let inRoutineKind : RoutineKind,
+  ?!ioUsedRegisters : StringSet
 ) {
-  var caseConstantMap =@caseConstantMap ()
+  var caseConstantMap =CaseConstantMap ()
 //--- Labels
-  let exitLabel = @LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
+  let exitLabel = LocatedString ( ".L" + ioLocalLabelIndex.string, self.mInstructionLocation)
   ioLocalLabelIndex += 1
 //--- Comparison value
-  var @S64 lastComparisonValue = 0
+  var lastComparisonValue : S64 = 0
 //--- By default, do not continue in sequence
-  var @Bool continuesInSequence = false
+  var continuesInSequence : Bool = false
 //---
   let initialBankSetting = ioCurrentBank
-  var @U32 finalBankSetting = .max // Any value
+  var finalBankSetting : U32 = .max // Any value
   var finalBankSettingDefined = false
 //---
   for aCase in self.mCaseList do
   //--- Label
-    let conditionTrueLabel = @LocatedString ( ".L.accepted." + ioLocalLabelIndex.string, self.mInstructionLocation)
+    let conditionTrueLabel = LocatedString ( ".L.accepted." + ioLocalLabelIndex.string, self.mInstructionLocation)
   //--- Generate test blocks
     for c in aCase.mCaseExpressionList do
       let conditionLabel = ioLocalLabelIndex.string
@@ -86,9 +86,9 @@ override proc @pic18Instruction_switch.analyze
       )
     end
   //--- Analyze instruction list
-    let @LocatedString conditionFalseLabel = ioBlockLabel
+    let conditionFalseLabel : LocatedString = ioBlockLabel
     ioBlockLabel = conditionTrueLabel
-    var @U32 branchFinalBank = initialBankSetting
+    var branchFinalBank : U32 = initialBankSetting
     analyzeInstructionList (
       aCase.mInstructionList,
       !?ioGeneratedBlockList,
@@ -109,32 +109,32 @@ override proc @pic18Instruction_switch.analyze
     )
     if ioBlockLabel.string != "" then
       continuesInSequence = true
-      ioGeneratedBlockList ++= @ipic18Block (
-        @U32.max, // relocatable
+      ioGeneratedBlockList ++= Ipic18Block (
+        U32.max, // relocatable
         ioBlockLabel,
         ioGeneratedInstructionList,
-        @ipic18JumpTerminator ( self.mInstructionLocation, exitLabel, @jumpInstructionKind. ipicRelative),
-        @U32.max,
+        Ipic18JumpTerminator ( self.mInstructionLocation, exitLabel, JumpInstructionKind. ipicRelative),
+        U32.max,
         0
       )
     end
     if finalBankSettingDefined then
       if finalBankSetting != branchFinalBank then
         error aCase.mStartOfCase: "this branch leaves bank setting to "
-        + if branchFinalBank == @U32. max then "'no selection'" else branchFinalBank.string end
+        + if branchFinalBank == U32. max then "'no selection'" else branchFinalBank.string end
         + ", but first branch leaves bank setting to "
-        + if finalBankSetting == @U32. max then "'no selection'" else finalBankSetting.string end
+        + if finalBankSetting == U32. max then "'no selection'" else finalBankSetting.string end
         + " (should be the same setting)"
       end
     else
       finalBankSettingDefined = true
       finalBankSetting = branchFinalBank
     end
-    ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
+    ioGeneratedInstructionList = [Ipic18SequentialInstructionWithMinMax] ()
     ioBlockLabel = conditionFalseLabel
   end
 //--- "else" instruction list
-  var @U32 branchFinalBank = initialBankSetting
+  var branchFinalBank : U32 = initialBankSetting
   analyzeInstructionList (
     self.mElseInstructionList,
     !?ioGeneratedBlockList,
@@ -153,24 +153,24 @@ override proc @pic18Instruction_switch.analyze
     inRoutineKind,
     !?ioUsedRegisters
   )
-  let @Bool thenContinuesInSequence = ioBlockLabel.string != ""
+  let thenContinuesInSequence : Bool = ioBlockLabel.string != ""
   if thenContinuesInSequence then
-    ioGeneratedBlockList ++= @ipic18Block (
-      @U32.max, // relocatable
+    ioGeneratedBlockList ++= Ipic18Block (
+      U32.max, // relocatable
       ioBlockLabel,
       ioGeneratedInstructionList,
-      @ipic18JumpTerminator ( self.mInstructionLocation, exitLabel, .ipicRelative),
-      @U32.max,
+      Ipic18JumpTerminator ( self.mInstructionLocation, exitLabel, .ipicRelative),
+      U32.max,
       0
     )
   end
-  ioGeneratedInstructionList = @()
+  ioGeneratedInstructionList = .()
 //--- Bank setting
   if finalBankSetting != branchFinalBank then
     error self.mElseBranchStartLocation: "the 'else' branch leaves bank setting to "
-    + if branchFinalBank == @U32. max then "'no selection'" else branchFinalBank.string end
+    + if branchFinalBank == U32. max then "'no selection'" else branchFinalBank.string end
     + ", but first branch leaves bank setting to "
-    + if finalBankSetting == @U32. max then "'no selection'" else finalBankSetting.string end
+    + if finalBankSetting == U32. max then "'no selection'" else finalBankSetting.string end
     + " (should be the same setting)"
   end
 //---
@@ -184,25 +184,25 @@ override proc @pic18Instruction_switch.analyze
 
 //·······················································································································
 
-map @caseConstantMap {
+map CaseConstantMap {
   #insertSetter insertKey #errorMessage "the '%K' constant is already declared in %L"
 }
 
 //·······················································································································
 
-override proc @pic18SimpleConstantCaseItem.analyzeCaseItem
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  let @LocatedString inConditionTrueLabel,
-  let @String inIndexForLabels,
-  ?!@StringSet ioUsedRegisters,
-  ?!@caseConstantMap ioCaseConstantMap,
-  ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?![@ipic18Block] ioGeneratedBlockList,
-  ?!@LocatedString ioBlockLabel,
-  ?!@S64 ioLastComparisonValue
+override proc Pic18SimpleConstantCaseItem.analyzeCaseItem
+  (let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  let inConditionTrueLabel : LocatedString,
+  let inIndexForLabels : String,
+  ?!ioUsedRegisters : StringSet,
+  ?!ioCaseConstantMap : CaseConstantMap,
+  ?!ioGeneratedInstructionList : [Ipic18SequentialInstructionWithMinMax],
+  ?!ioGeneratedBlockList : [Ipic18Block],
+  ?!ioBlockLabel : LocatedString,
+  ?!ioLastComparisonValue : S64
 ) {
-  self.mCaseExpression.eval (inRegisterTable, inConstantMap, ?let @S64 result, !?ioUsedRegisters)
+  self.mCaseExpression.eval (inRegisterTable, inConstantMap, ?let S64 result, !?ioUsedRegisters)
 //---
   if (result > 255) | (result < 0) then
     error self.mCaseExpressionLocation:"case value is evaluated as " + result + " (should be between 0 and 255)"
@@ -212,24 +212,24 @@ override proc @pic18SimpleConstantCaseItem.analyzeCaseItem
     error self.mCaseExpressionLocation : "the '" + result + "' constant is already used in switch instruction"
     error ioCaseConstantMap.locationForKey (result.string) : "the '" + result + "' constant is used here"
   else
-    !?ioCaseConstantMap.insertKey ( @( result.string, self.mCaseExpressionLocation))
+    !?ioCaseConstantMap.insertKey ( .( result.string, self.mCaseExpressionLocation))
   end
 //--- Generate addlw instruction
-  ioGeneratedInstructionList ++= @(
-    @ipic18_intermediate_instruction_literalOperation (
+  ioGeneratedInstructionList ++= .(
+    Ipic18_intermediate_instruction_literalOperation (
       self.mCaseExpressionLocation,
       .addlw,
       ((ioLastComparisonValue - result) & 0xFF).u32
     ),
-    @U32.max,
+    U32.max,
     0
   )
 //--- Update comparison value
   ioLastComparisonValue = result
 //--- Condition false label
-  let conditionFalseLabel = @LocatedString ( ".L.value.rejected." + inIndexForLabels, self.mCaseExpressionLocation)
+  let conditionFalseLabel = LocatedString ( ".L.value.rejected." + inIndexForLabels, self.mCaseExpressionLocation)
 //--- Terminate current block with a BZ instruction
-  let @ipic18AbstractBlockTerminator t = @ipic18ConditionalJumpTerminator (
+  let t : Ipic18AbstractBlockTerminator = Ipic18ConditionalJumpTerminator (
     self.mCaseExpressionLocation,
     .bz,
     inConditionTrueLabel,
@@ -238,34 +238,34 @@ override proc @pic18SimpleConstantCaseItem.analyzeCaseItem
     .native
    )
 //--- Save current block block
-  ioGeneratedBlockList ++= @ipic18Block (
-    @U32.max, // relocatable
+  ioGeneratedBlockList ++= Ipic18Block (
+    U32.max, // relocatable
     ioBlockLabel,
     ioGeneratedInstructionList,
     t,
-    @U32.max,
+    U32.max,
     0
   )
-  ioGeneratedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
+  ioGeneratedInstructionList = [Ipic18SequentialInstructionWithMinMax] ()
   ioBlockLabel = conditionFalseLabel
 }
 
 //·······················································································································
 
-override proc @pic18IntervalCaseItem.analyzeCaseItem
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  let @LocatedString inConditionTrueLabel,
-  let @String inIndexForLabels,
-  ?!@StringSet ioUsedRegisters,
-  ?!@caseConstantMap ioCaseConstantMap,
-  ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-  ?![@ipic18Block] ioGeneratedBlockList,
-  ?!@LocatedString ioBlockLabel,
-  ?!@S64 ioLastComparisonValue
+override proc Pic18IntervalCaseItem.analyzeCaseItem
+  (let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  let inConditionTrueLabel : LocatedString,
+  let inIndexForLabels : String,
+  ?!ioUsedRegisters : StringSet,
+  ?!ioCaseConstantMap : CaseConstantMap,
+  ?!ioGeneratedInstructionList : [Ipic18SequentialInstructionWithMinMax],
+  ?!ioGeneratedBlockList : [Ipic18Block],
+  ?!ioBlockLabel : LocatedString,
+  ?!ioLastComparisonValue : S64
 ) {
-  self.mMinExpression.eval (inRegisterTable, inConstantMap, ?let @S64 minBound, !?ioUsedRegisters)
-  self.mMaxExpression.eval (inRegisterTable, inConstantMap, ?let @S64 maxBound, !?ioUsedRegisters)
+  self.mMinExpression.eval (inRegisterTable, inConstantMap, ?let S64 minBound, !?ioUsedRegisters)
+  self.mMaxExpression.eval (inRegisterTable, inConstantMap, ?let S64 maxBound, !?ioUsedRegisters)
 //---
   var ok = true
   if (minBound > 255) | (minBound < 0) then
@@ -291,21 +291,21 @@ override proc @pic18IntervalCaseItem.analyzeCaseItem
         error self.mCaseExpressionLocation : "the '" + n + "' constant is already used in switch instruction"
         error ioCaseConstantMap.locationForKey (n.string) : "the '" + n + "' constant is used here"
       else
-        !?ioCaseConstantMap.insertKey (@LocatedString ( n.string, self.mCaseExpressionLocation))
+        !?ioCaseConstantMap.insertKey (LocatedString ( n.string, self.mCaseExpressionLocation))
       end
     end
   //--- Labels
-    let firstConditionAcceptedLabel = @LocatedString ( ".L.first.accepted." + inIndexForLabels, self.mCaseExpressionLocation)
-    let firstConditionRejectedLabel = @LocatedString ( ".L.first.rejected." + inIndexForLabels, self.mCaseExpressionLocation)
-    let intervalRejectedLabel = @LocatedString ( ".L.interval.rejected." + inIndexForLabels, self.mCaseExpressionLocation)
+    let firstConditionAcceptedLabel = LocatedString ( ".L.first.accepted." + inIndexForLabels, self.mCaseExpressionLocation)
+    let firstConditionRejectedLabel = LocatedString ( ".L.first.rejected." + inIndexForLabels, self.mCaseExpressionLocation)
+    let intervalRejectedLabel = LocatedString ( ".L.interval.rejected." + inIndexForLabels, self.mCaseExpressionLocation)
   //--- Second sublw instruction
-    let @ipic18SequentialInstruction secondTestInstruction = @ipic18_intermediate_instruction_literalOperation (
+    let secondTestInstruction : Ipic18SequentialInstruction = Ipic18_intermediate_instruction_literalOperation (
       self.mCaseExpressionLocation,
       .addlw,
       (maxBound - minBound + 1).u32
     )
   //---------------------- First test
-    ioGeneratedInstructionList ++= @(@ipic18_intermediate_instruction_literalOperation (
+    ioGeneratedInstructionList ++= .(Ipic18_intermediate_instruction_literalOperation (
         self.mCaseExpressionLocation,
         .addlw,
         ((ioLastComparisonValue + 255 - maxBound) & 0xFF).u32
@@ -314,7 +314,7 @@ override proc @pic18IntervalCaseItem.analyzeCaseItem
       0
     )
   //--- Terminate current block with a BC instruction
-    let @ipic18AbstractBlockTerminator t = @ipic18ConditionalJumpTerminator (
+    let t : Ipic18AbstractBlockTerminator = Ipic18ConditionalJumpTerminator (
       self.mCaseExpressionLocation,
       .bnc,
       firstConditionAcceptedLabel,
@@ -323,25 +323,25 @@ override proc @pic18IntervalCaseItem.analyzeCaseItem
       .native
     )
   //--- Save current block
-    ioGeneratedBlockList ++= @ipic18Block (
+    ioGeneratedBlockList ++= Ipic18Block (
       .max, // relocatable
       ioBlockLabel,
       ioGeneratedInstructionList,
       t,
-      @U32.max,
+      U32.max,
       0
     )
   //---------------------- First test reject
-    ioGeneratedBlockList ++= @ipic18Block (
+    ioGeneratedBlockList ++= Ipic18Block (
       .max, // relocatable
       firstConditionRejectedLabel,
-      [@(secondTestInstruction, .max, 0)],
-      @ipic18JumpTerminator (self.mCaseExpressionLocation, intervalRejectedLabel, .relative),
+      [.(secondTestInstruction, .max, 0)],
+      Ipic18JumpTerminator (self.mCaseExpressionLocation, intervalRejectedLabel, .relative),
       .max,
       0
     )
   //---------------------- First test accepted
-    let @ipic18AbstractBlockTerminator t2 = @ipic18ConditionalJumpTerminator (
+    let t2 : Ipic18AbstractBlockTerminator = Ipic18ConditionalJumpTerminator (
       self.mCaseExpressionLocation,
       .bc,
       inConditionTrueLabel,
@@ -350,16 +350,16 @@ override proc @pic18IntervalCaseItem.analyzeCaseItem
       .native
     )
   //--- Save current block
-    ioGeneratedBlockList ++= @ipic18Block (
+    ioGeneratedBlockList ++= Ipic18Block (
       .max, // relocatable
       firstConditionAcceptedLabel,
-      [@(secondTestInstruction, .max, 0)],
+      [.(secondTestInstruction, .max, 0)],
       t2,
       .max,
       0
     )
   //----------------------
-    ioGeneratedInstructionList = @()
+    ioGeneratedInstructionList = .()
     ioBlockLabel = intervalRejectedLabel
   //--- Update comparison value
     ioLastComparisonValue = minBound
@@ -368,9 +368,9 @@ override proc @pic18IntervalCaseItem.analyzeCaseItem
 
 //·······················································································································
 
-override proc @pic18Instruction_switch.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_switch.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   for aCase in  self.mCaseList do
     addPic18UsedRoutinesFromInstructionList (aCase.mInstructionList, inMacroMap, !?ioUsedRoutines )

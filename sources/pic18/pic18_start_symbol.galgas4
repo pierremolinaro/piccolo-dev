@@ -3,54 +3,55 @@ syntax pic18_start_symbol : piccolo_lexique {
 //----------------------------------------------------*
 
 rule <body>
-  (?![@pic18InterruptDefinition] interruptDefinitionList,
-  ?![@pic18RoutineDefinition] routineDefinitionList,
-  ?![@pic18MacroDefinition] ioMacroDefinitionList,
-  ?![@LocatedString] unusedRoutineList,
-  ?![@LocatedString] inlinedRoutineList,
-  ?![@ramDefinition] ramDefinitionList,
-  ?![@LocatedString] unusedRegisterList,
-  ?![@configDefinition] configDefinitionList,
-  ?![@constantDefinition] constantDefinitionList,
-  ?![@checkpic] ioCheckpicList,
-  ?![@dataElement] dataList,
-  ?!@Bool needsComputedGoto2,
-  ?!@Bool needsComputedGoto4
+  (?!interruptDefinitionList : [Pic18InterruptDefinition],
+  ?!routineDefinitionList : [Pic18RoutineDefinition],
+  ?!ioMacroDefinitionList : [Pic18MacroDefinition],
+  ?!unusedRoutineList : [LocatedString],
+  ?!inlinedRoutineList : [LocatedString],
+  ?!ramDefinitionList : [RamDefinition],
+  ?!unusedRegisterList : [LocatedString],
+  ?!configDefinitionList : [ConfigDefinition],
+  ?!constantDefinitionList : [ConstantDefinition],
+  ?!ioCheckpicList : [Checkpic],
+  ?!dataList : [DataElement],
+  ?!needsComputedGoto2 : Bool,
+  ?!needsComputedGoto4 : Bool
+)
 
 //----------------------------------------------------*
 
-)rule <start_symbol> () {
+rule <start_symbol> () {
   $pic18$
-  $identifier$ (?let @LocatedString programName)
-  let @LocatedString deviceNameOrBootloaderReference
-  let @programKind programKind
+  $identifier$ (?let programName : LocatedString)
+  let deviceNameOrBootloaderReference : LocatedString
+  let programKind : ProgramKind
   select
-    programKind = @programKind. regularProgram
+    programKind = ProgramKind. regularProgram
   or
     $implements$
     $bootloader$
-    programKind = @programKind. bootloaderProgram
+    programKind = ProgramKind. bootloaderProgram
   or
     $uses$
     $bootloader$
-    programKind = @programKind. userProgram
+    programKind = ProgramKind. userProgram
   end
   $literal_string$ (? deviceNameOrBootloaderReference)
   $:$
-  var interruptDefinitionList = [@pic18InterruptDefinition] ()
-  var routineDefinitionList = [@pic18RoutineDefinition] ()
-  var [@pic18MacroDefinition] macroDefinitionList = @()
-  var unusedRoutineList =[@LocatedString] ()
-  var ramDefinitionList =[@ramDefinition] ()
-  var unusedRegisterList =[@LocatedString] ()
-  var configDefinitionList =[@configDefinition] ()
-  var constantDefinitionList =[@constantDefinition] ()
-  var dataList = [@dataElement] ()
-  var checkpicList = [@checkpic] ()
-  var inlinedRoutineList =[@LocatedString] ()
-  var @Bool needsComputedGoto2 = false
-  var @Bool needsComputedGoto4 = false
-  <body>(
+  var interruptDefinitionList = [Pic18InterruptDefinition] ()
+  var routineDefinitionList = [Pic18RoutineDefinition] ()
+  var macroDefinitionList : [Pic18MacroDefinition] = .()
+  var unusedRoutineList =[LocatedString] ()
+  var ramDefinitionList =[RamDefinition] ()
+  var unusedRegisterList =[LocatedString] ()
+  var configDefinitionList =[ConfigDefinition] ()
+  var constantDefinitionList =[ConstantDefinition] ()
+  var dataList = [DataElement] ()
+  var checkpicList = [Checkpic] ()
+  var inlinedRoutineList =[LocatedString] ()
+  var needsComputedGoto2 : Bool = false
+  var needsComputedGoto4 : Bool = false
+  <body> (
     !?interruptDefinitionList,
     !?routineDefinitionList,
     !?macroDefinitionList,
@@ -66,8 +67,8 @@ rule <body>
     !?needsComputedGoto4)
   $end$
 //--- Semantic analysis
-  if @Application.errorCount == 0 then
-    let piccoloModel = @pic18AST (
+  if Application.errorCount == 0 then
+    let piccoloModel = Pic18AST (
       programName,
       programKind,
       deviceNameOrBootloaderReference,
@@ -84,32 +85,32 @@ rule <body>
       inlinedRoutineList,
       needsComputedGoto2,
       needsComputedGoto4,
-      @Location.here
+      Location.here
     )
-    pic18_analyze (piccoloModel, @String.stringWithSourceFilePath)
+    pic18_analyze (piccoloModel, String.stringWithSourceFilePath)
   else
-    let @String hexDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".hex"
+    let hexDestinationFile : String = String.stringWithSourceFilePath.deletingPathExtension + ".hex"
     if hexDestinationFile.fileExists then
-      @String.deleteFile (hexDestinationFile)
+      String.deleteFile (hexDestinationFile)
     end
-    let @String asmDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".asm"
+    let asmDestinationFile : String = String.stringWithSourceFilePath.deletingPathExtension + ".asm"
     if asmDestinationFile.fileExists then
-      @String.deleteFile (asmDestinationFile)
+      String.deleteFile (asmDestinationFile)
     end
   end
 }
 label importBootloaderSpecification
-  (!@piccoloDeviceModel outPiccoloDeviceModel,
-  !@String outDeviceName,
-  !@U32 outAccessBankSplitOffset,
-  !@ramBankTable outRamBank,
-  !@registerTable outRegisterTable,
-  !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
-  ![@routineDeclaration] outBootloaderRoutineDeclarationList,
-  ![@routineDeclaration] outUserRoutineDeclarationList,
-  !@LocatedU32 outBootloaderReservedROMsize ) {
+  (!outPiccoloDeviceModel : PiccoloDeviceModel,
+  !outDeviceName : String,
+  !outAccessBankSplitOffset : U32,
+  !outRamBank : RamBankTable,
+  !outRegisterTable : RegisterTable,
+  !outBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+  !outBootloaderRoutineDeclarationList : [RoutineDeclaration],
+  !outUserRoutineDeclarationList : [RoutineDeclaration],
+  !outBootloaderReservedROMsize : LocatedU32 ) {
   $pic18$
-  $identifier$ (?let @LocatedString programName)
+  $identifier$ (?let programName : LocatedString)
   error programName: "this file does not define a bootloader specification"
    spoil outPiccoloDeviceModel, outAccessBankSplitOffset, outRamBank, outRegisterTable,
       outBootloaderReservedRAMmap, outDeviceName,
@@ -124,10 +125,9 @@ label importBootloaderSpecification
     $uses$
     $bootloader$
   end
-  $literal_string$ (? *)
+  $literal_string$ (? _)
   $:$
-//   parse<body>
-   <body> (!?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from false, !?#from false)
+  <body> (!?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from false, !?#from false)
   $end$
 }
 

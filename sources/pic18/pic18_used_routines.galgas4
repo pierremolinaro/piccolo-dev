@@ -1,154 +1,143 @@
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_IF_BitTest.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_IF_BitTest.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   self.mEmbeddedInstruction.addUsedRoutines (inMacroMap, !?ioUsedRoutines)
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_IF_FA_SEMI_COLON.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_IF_FA_SEMI_COLON.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   self.mEmbeddedInstruction.addUsedRoutines (inMacroMap, !?ioUsedRoutines)
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_IF_IncDec.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_IF_IncDec.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   self.mEmbeddedInstruction.addUsedRoutines (inMacroMap, !?ioUsedRoutines)
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_JUMP.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_JUMP.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   ioUsedRoutines ++= self.mTargetLabel.string
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_JUMPCC.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_JUMPCC.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   ioUsedRoutines ++= self.mTargetLabel.string
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_FOREVER.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_FOREVER.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   addPic18UsedRoutinesFromInstructionList (self.mInstructionList, inMacroMap, !?ioUsedRoutines )
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_repetitionStatique.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_repetitionStatique.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   addPic18UsedRoutinesFromInstructionList (self.mInstructionList, inMacroMap, !?ioUsedRoutines )
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_checkbank.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_checkbank.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_LDATA16PTR.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_LDATA16PTR.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_LDATA8PTR.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_LDATA8PTR.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_LTBLPTR.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_LTBLPTR.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_MNOP.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_MNOP.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_NOPBRA.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_NOPBRA.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_banksel.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_banksel.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_checknobank.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_checknobank.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_banksel_register.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_banksel_register.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_computed_bra.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet ioUsedRoutines
-) {
-  for entry in self.mTargetLabels do
-    ioUsedRoutines ++= entry.string
-  end
-}
-
-//---------------------------------------------------------------------------*
-
-override proc @pic18Instruction_computed_goto.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_computed_bra.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   for entry in self.mTargetLabels do
     ioUsedRoutines ++= entry.string
@@ -157,9 +146,9 @@ override proc @pic18Instruction_computed_goto.addUsedRoutines
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_computed_rcall.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_computed_goto.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   for entry in self.mTargetLabels do
     ioUsedRoutines ++= entry.string
@@ -168,17 +157,28 @@ override proc @pic18Instruction_computed_rcall.addUsedRoutines
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_computed_retlw.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_computed_rcall.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
+) {
+  for entry in self.mTargetLabels do
+    ioUsedRoutines ++= entry.string
+  end
+}
+
+//---------------------------------------------------------------------------*
+
+override proc Pic18Instruction_computed_retlw.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_do_while.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_do_while.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   addPic18UsedRoutinesFromInstructionList (self.mRepeatedInstructionList, inMacroMap, !?ioUsedRoutines )
   for whilePart in  self.mWhilePartList do
@@ -188,26 +188,26 @@ override proc @pic18Instruction_do_while.addUsedRoutines
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_nobanksel.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_nobanksel.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_savebank.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_savebank.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   addPic18UsedRoutinesFromInstructionList ( self.mInstructionList, inMacroMap, !?ioUsedRoutines )
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_structured_if.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_structured_if.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   addPic18UsedRoutinesFromInstructionList (self.mThenInstructionList, inMacroMap, !?ioUsedRoutines )
   addPic18UsedRoutinesFromInstructionList (self.mElseInstructionList, inMacroMap, !?ioUsedRoutines )
@@ -215,108 +215,108 @@ override proc @pic18Instruction_structured_if.addUsedRoutines
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_macro.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_macro.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
-  inMacroMap.searchKey (self.mMacroName, ?*, ?let instructionList)
+  inMacroMap.searchKey (self.mMacroName, ?_, ?let instructionList)
   addPic18UsedRoutinesFromInstructionList (instructionList, inMacroMap, !?ioUsedRoutines)
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_FA.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_FA.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_FBA.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_FBA.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_FDA.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_FDA.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_JSR.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_JSR.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   ioUsedRoutines ++= self.mTargetLabel.string
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_LFSR.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_LFSR.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_MOVFF.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_MOVFF.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_TBLWT.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_TBLWT.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_TBLRD.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_TBLRD.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_literalOperation.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_literalOperation.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_fnop.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_fnop.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_withNoOperand.addUsedRoutines
-  (let @pic18MacroMap _inMacroMap,
-  ?!@StringSet _ioUsedRoutines
+override proc Pic18Instruction_withNoOperand.addUsedRoutines
+  (let _inMacroMap : Pic18MacroMap,
+  ?!_ioUsedRoutines : StringSet
 ) {
 }
 
 //---------------------------------------------------------------------------*
 
-override proc @pic18Instruction_block.addUsedRoutines
-  (let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+override proc Pic18Instruction_block.addUsedRoutines
+  (let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   for b in self.mBlockList do
     addPic18UsedRoutinesFromInstructionList (b.mInstructionList, inMacroMap, !?ioUsedRoutines )
@@ -326,9 +326,9 @@ override proc @pic18Instruction_block.addUsedRoutines
 //---------------------------------------------------------------------------*
 
 proc addPic18UsedRoutinesFromInstructionList
-  (let [@pic18PiccoloInstruction] inInstructionList,
-  let @pic18MacroMap inMacroMap,
-  ?!@StringSet ioUsedRoutines
+  (let inInstructionList : [Pic18PiccoloInstruction],
+  let inMacroMap : Pic18MacroMap,
+  ?!ioUsedRoutines : StringSet
 ) {
   for i in inInstructionList do
     i.addUsedRoutines (inMacroMap, !?ioUsedRoutines)
@@ -338,14 +338,14 @@ proc addPic18UsedRoutinesFromInstructionList
 //---------------------------------------------------------------------------*
 
 func pic18_computeUsedRoutines
-  (?let [@pic18InterruptDefinition] inInterruptDefinitionList,
-  ?let [@pic18RoutineDefinition] inRoutineDefinitionList,
-  ?let @pic18MacroMap inMacroMap,
-  ?let [@routineDeclaration] inBootloaderRoutineDeclarationListForBootloaderImplementation,
-  ?let [@routineDeclaration] inUserRoutineDeclarationListForUserProgramImplementation
-  ) -> @StringSet {
+  (?let inInterruptDefinitionList : [Pic18InterruptDefinition],
+  ?let inRoutineDefinitionList : [Pic18RoutineDefinition],
+  ?let inMacroMap : Pic18MacroMap,
+  ?let inBootloaderRoutineDeclarationListForBootloaderImplementation : [RoutineDeclaration],
+  ?let inUserRoutineDeclarationListForUserProgramImplementation : [RoutineDeclaration]
+  ) -> StringSet {
 //--- Main routine is used
-  result = @StringSet (!string: "main")
+  result = StringSet (!string: "main")
 //--- Routines called by interrupt routines are used
   for it in  inInterruptDefinitionList do
     addPic18UsedRoutinesFromInstructionList (
@@ -363,7 +363,7 @@ func pic18_computeUsedRoutines
     result ++= r.mRoutineName.string
   end
 //--- Loop for accumulating used routines
-  var s = @StringSet ()
+  var s = StringSet ()
   loop while s != result do
     s = result
     for r in inRoutineDefinitionList do

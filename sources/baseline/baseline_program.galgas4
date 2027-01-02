@@ -3,26 +3,26 @@ syntax baseline_program : piccolo_lexique {
 //----------------------------------------------------*
 
 rule <section_list>
-  (?![@baseline_routineDefinition] ioRoutineDefinitionList,
-  ?![@LocatedString] ioUnusedRoutineList,
-  ?![@ramDefinition] ioRamDefinitionList,
-  ?![@LocatedString] unusedRegisterList,
-  ?![@configDefinition] ioConfigDefinitionList,
-  ?![@constantDefinition] ioConstantDefinitionList)
+  (?!ioRoutineDefinitionList : [Baseline_routineDefinition],
+  ?!ioUnusedRoutineList : [LocatedString],
+  ?!ioRamDefinitionList : [RamDefinition],
+  ?!unusedRegisterList : [LocatedString],
+  ?!ioConfigDefinitionList : [ConfigDefinition],
+  ?!ioConstantDefinitionList : [ConstantDefinition])
 
 //----------------------------------------------------*
 
 rule <start_symbol> () {
   $baseline$
-  $identifier$ (?let @LocatedString programName)
-  $literal_string$ (?let @LocatedString deviceName)
+  $identifier$ (?let programName : LocatedString)
+  $literal_string$ (?let deviceName : LocatedString)
   $:$
-  var routineDefinitionList = [@baseline_routineDefinition] ()
-  var ramDefinitionList = [@ramDefinition] ()
-  var unusedRegisterList = [@LocatedString] ()
-  var unusedRoutineList = [@LocatedString] ()
-  var configDefinitionList = [@configDefinition] ()
-  var constantDefinitionList = [@constantDefinition] ()
+  var routineDefinitionList = [Baseline_routineDefinition] ()
+  var ramDefinitionList = [RamDefinition] ()
+  var unusedRegisterList = [LocatedString] ()
+  var unusedRoutineList = [LocatedString] ()
+  var configDefinitionList = [ConfigDefinition] ()
+  var constantDefinitionList = [ConstantDefinition] ()
   <section_list>(
     !?routineDefinitionList,
     !?unusedRoutineList,
@@ -32,8 +32,8 @@ rule <start_symbol> () {
     !?constantDefinitionList)
   $end$
 //--- Semantic analysis
-  if @Application.errorCount == 0 then
-    let piccoloModel = @baseline_model (
+  if Application.errorCount == 0 then
+    let piccoloModel = Baseline_model (
       programName,
       deviceName,
       configDefinitionList,
@@ -42,41 +42,41 @@ rule <start_symbol> () {
       constantDefinitionList,
       routineDefinitionList,
       unusedRoutineList,
-      @Location.here
+      Location.here
     )
-    baseline_analysis ( piccoloModel, @String. stringWithSourceFilePath )
+    baseline_analysis ( piccoloModel, String. stringWithSourceFilePath )
   else
-    let @String hexDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".hex"
+    let hexDestinationFile : String = String.stringWithSourceFilePath.deletingPathExtension + ".hex"
     if hexDestinationFile.fileExists then
-      @String.deleteFile (hexDestinationFile)
+      String.deleteFile (hexDestinationFile)
     end
-    let @String asmDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".asm"
+    let asmDestinationFile : String = String.stringWithSourceFilePath.deletingPathExtension + ".asm"
     if asmDestinationFile.fileExists then
-      @String.deleteFile (asmDestinationFile)
+      String.deleteFile (asmDestinationFile)
     end
   end
 }
 label importBootloaderSpecification
-  (!@piccoloDeviceModel outPiccoloDeviceModel,
-  !@String outDeviceName,
-  !@U32 outAccessBankSplitOffset,
-  !@ramBankTable outRamBank,
-  !@registerTable outRegisterTable,
-  !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
-  ![@routineDeclaration] outBootloaderRoutineDeclarationList,
-  ![@routineDeclaration] outUserRoutineDeclarationList,
-  !@LocatedU32 outBootloaderReservedROMsize ) {
+  (!outPiccoloDeviceModel : PiccoloDeviceModel,
+  !outDeviceName : String,
+  !outAccessBankSplitOffset : U32,
+  !outRamBank : RamBankTable,
+  !outRegisterTable : RegisterTable,
+  !outBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+  !outBootloaderRoutineDeclarationList : [RoutineDeclaration],
+  !outUserRoutineDeclarationList : [RoutineDeclaration],
+  !outBootloaderReservedROMsize : LocatedU32 ) {
   $baseline$
-  $identifier$ (?let @LocatedString programName)
+  $identifier$ (?let programName : LocatedString)
   error programName: "this file does not define a bootloader specification"
    spoil outPiccoloDeviceModel, outAccessBankSplitOffset, outRamBank, outRegisterTable,
       outBootloaderReservedRAMmap, outBootloaderRoutineDeclarationList,
       outUserRoutineDeclarationList, outDeviceName,
       outBootloaderReservedROMsize
-  $literal_string$ (? *)
+  $literal_string$ (? _)
   $:$
 //   parse<section_list>
-   <section_list> (!?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @(), !?#from @())
+   <section_list> (!?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .(), !?#from .())
   $end$
 }
 

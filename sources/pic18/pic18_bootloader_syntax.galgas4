@@ -3,53 +3,53 @@ syntax pic18_bootloader_syntax : piccolo_lexique {
 //----------------------------------------------------*
 
 rule <ram_definition>
-  (?![@ramDefinition] ioRamDefinitionList)
+  (?!ioRamDefinitionList : [RamDefinition])
 
 rule <start_symbol> ()
 label importBootloaderSpecification
-  (!@piccoloDeviceModel outPiccoloDeviceModel,
-  !@String outDeviceName,
-  !@U32 outAccessBankSplitOffset,
-  !@ramBankTable outRamBank,
-  !@registerTable outRegisterTable,
-  !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
-  ![@routineDeclaration] outBootloaderRoutineDeclarationList,
-  ![@routineDeclaration] outUserRoutineDeclarationList,
-  !@LocatedU32 outBootloaderReservedROMsize)
+  (!outPiccoloDeviceModel : PiccoloDeviceModel,
+  !outDeviceName : String,
+  !outAccessBankSplitOffset : U32,
+  !outRamBank : RamBankTable,
+  !outRegisterTable : RegisterTable,
+  !outBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+  !outBootloaderRoutineDeclarationList : [RoutineDeclaration],
+  !outUserRoutineDeclarationList : [RoutineDeclaration],
+  !outBootloaderReservedROMsize : LocatedU32)
 
-rule <routine_declaration> (?![@routineDeclaration] ioRoutineDefinitionList
+rule <routine_declaration> (?!ioRoutineDefinitionList : [RoutineDeclaration]
 
 //----------------------------------------------------*
 
 )rule <parse_bootloader>
-  (!@LocatedString outBootloaderName,
-  !@LocatedString outDeviceName,
-  ![@routineDeclaration] outBootloaderRoutineDeclarationList,
-  !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
-  !@LocatedU32 outReservedRomSize,
-  ![@routineDeclaration] outUserRoutineDeclarationList,
-  ![@ramDefinition] outSharedRamDefinitionList,
-  !@String outListFileContents,
-  !@piccoloDeviceModel outPiccoloDeviceModel,
-  !@U32 outAccessBankSplitOffset,
-  !@ramBankTable outRamBank,
-  !@registerTable outRegisterTable ) {
+  (!outBootloaderName : LocatedString,
+  !outDeviceName : LocatedString,
+  !outBootloaderRoutineDeclarationList : [RoutineDeclaration],
+  !outBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+  !outReservedRomSize : LocatedU32,
+  !outUserRoutineDeclarationList : [RoutineDeclaration],
+  !outSharedRamDefinitionList : [RamDefinition],
+  !outListFileContents : String,
+  !outPiccoloDeviceModel : PiccoloDeviceModel,
+  !outAccessBankSplitOffset : U32,
+  !outRamBank : RamBankTable,
+  !outRegisterTable : RegisterTable ) {
   $pic18$
   $bootloader$
   $identifier$ (? outBootloaderName)
   $literal_string$ (? outDeviceName)
 //--- First part
   ${$
-  outBootloaderRoutineDeclarationList = [@routineDeclaration] ()
-  outBootloaderReservedRAMmap = @bootloaderReservedRAMmap ()
-  outReservedRomSize = @LocatedU32 ( 0, @Location.here)
+  outBootloaderRoutineDeclarationList = [RoutineDeclaration] ()
+  outBootloaderReservedRAMmap = BootloaderReservedRAMmap ()
+  outReservedRomSize = LocatedU32 ( 0, Location.here)
   repeat
   while
     <routine_declaration> (!?outBootloaderRoutineDeclarationList)
   while
     $rom$
     $=$
-    $integer$ (?let @LocatedU32 rs)
+    $integer$ (?let rs : LocatedU32)
     if outReservedRomSize.u32 != 0 then
       error rs : "ROM size already defined"
     elsif rs.u32 == 0 then
@@ -61,9 +61,9 @@ rule <routine_declaration> (?![@routineDeclaration] ioRoutineDefinitionList
     end
   while
     $ram$
-    $identifier$ (?let @LocatedString bankName)
+    $identifier$ (?let bankName : LocatedString)
     $=$
-    $integer$ (?let @LocatedU32 rs)
+    $integer$ (?let rs : LocatedU32)
     if outBootloaderReservedRAMmap.contains (bankName.string) then
       error rs : "RAM size already defined for '" + bankName + "' bank"
     elsif rs.u32 == 0 then
@@ -75,14 +75,14 @@ rule <routine_declaration> (?![@routineDeclaration] ioRoutineDefinitionList
   $}$
 //--- Second part
   ${$
-  outUserRoutineDeclarationList = [@routineDeclaration] ()
+  outUserRoutineDeclarationList = [RoutineDeclaration] ()
   repeat
   while
     <routine_declaration> (!? outUserRoutineDeclarationList)
   end
   $}$
 //--- Third part
-  outSharedRamDefinitionList = [@ramDefinition] ()
+  outSharedRamDefinitionList = [RamDefinition] ()
   ${$
   repeat
   while
@@ -91,7 +91,7 @@ rule <routine_declaration> (?![@routineDeclaration] ioRoutineDefinitionList
   $}$
 //--- Semantic analysis
   pic18BootloaderSpecificationAnalysis (
-    @String. stringWithSourceFilePath,
+    String. stringWithSourceFilePath,
     outBootloaderName,
     outDeviceName,
     outBootloaderRoutineDeclarationList,
@@ -124,27 +124,27 @@ rule <start_symbol> () {
     ?let _ramBank,
     ?let _registerTable)
 //--- Semantic analysis
-  let @String listingFile = @String.stringWithSourceFilePath.deletingPathExtension + ".list"
-  if (@Application.errorCount == 0) & @buildOptionValue.ouputListingFile then
-    listFileContents.writeToFileWhenDifferentContents (listingFile, ?*)
+  let listingFile : String = String.stringWithSourceFilePath.deletingPathExtension + ".list"
+  if (Application.errorCount == 0) & BuildOptionValue.ouputListingFile then
+    listFileContents.writeToFileWhenDifferentContents (listingFile, ?_)
   end
-  if @Application.errorCount > 0 then
-    @String.deleteFileIfExists (listingFile)
+  if Application.errorCount > 0 then
+    String.deleteFileIfExists (listingFile)
   end
 }
 label importBootloaderSpecification
-  (!@piccoloDeviceModel outPiccoloDeviceModel,
-  !@String outDeviceName,
-  !@U32 outAccessBankSplitOffset,
-  !@ramBankTable outRamBank,
-  !@registerTable outRegisterTable,
-  !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
-  ![@routineDeclaration] outBootloaderRoutineDeclarationList,
-  ![@routineDeclaration] outUserRoutineDeclarationList,
-  !@LocatedU32 outBootloaderReservedROMsize ) {
+  (!outPiccoloDeviceModel : PiccoloDeviceModel,
+  !outDeviceName : String,
+  !outAccessBankSplitOffset : U32,
+  !outRamBank : RamBankTable,
+  !outRegisterTable : RegisterTable,
+  !outBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+  !outBootloaderRoutineDeclarationList : [RoutineDeclaration],
+  !outUserRoutineDeclarationList : [RoutineDeclaration],
+  !outBootloaderReservedROMsize : LocatedU32 ) {
   <parse_bootloader>(
     ?let _bootloaderName,
-    ?let @LocatedString deviceName,
+    ?let LocatedString deviceName,
     ?outBootloaderRoutineDeclarationList,
     ?outBootloaderReservedRAMmap,
     ?outBootloaderReservedROMsize,
@@ -161,8 +161,8 @@ label importBootloaderSpecification
 //----------------------------------------------------*
 
 rule <routine_declaration>
-  (?![@routineDeclaration] ioRoutineDefinitionList ) {
-  let @Bool noreturn
+  (?!ioRoutineDefinitionList : [RoutineDeclaration] ) {
+  let noreturn : Bool
   select
     noreturn = false
   or
@@ -170,13 +170,13 @@ rule <routine_declaration>
     noreturn = true
   end
   $routine$
-  $identifier$ (?let @LocatedString routineName)
-  let @LocatedU32 requiredBank
-  let @LocatedU32 returnedBank
-  let @Bool preservesBank
+  $identifier$ (?let routineName : LocatedString)
+  let requiredBank : LocatedU32
+  let returnedBank : LocatedU32
+  let preservesBank : Bool
   select
-    requiredBank = @LocatedU32 ( @U32. max, @Location.here)
-    returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+    requiredBank = LocatedU32 ( U32. max, Location.here)
+    returnedBank = LocatedU32 ( U32. max, Location.here)
     preservesBank = false
   or
     $bank$
@@ -184,36 +184,36 @@ rule <routine_declaration>
     select
       $preserved$
       if noreturn then
-        error @Location.here: "a \"noreturn\" routine cannot accept \"bank:preserved\" setting"
+        error Location.here: "a \"noreturn\" routine cannot accept \"bank:preserved\" setting"
       end
       preservesBank = true
-      requiredBank = @LocatedU32 ( @U32. max, @Location.here)
-      returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+      requiredBank = LocatedU32 ( U32. max, Location.here)
+      returnedBank = LocatedU32 ( U32. max, Location.here)
     or
       $requires$
       $integer$ (? requiredBank)
       preservesBank = false
       select
-        returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+        returnedBank = LocatedU32 ( U32. max, Location.here)
       or
         $ensures$
         $integer$ (? returnedBank)
         if noreturn then
-          error @Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
+          error Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
         end
       end
     or
       $ensures$
       $integer$ (? returnedBank)
       if noreturn then
-        error @Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
+        error Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
       end
       preservesBank = false
-      requiredBank = @LocatedU32 ( @U32. max, @Location.here)
+      requiredBank = LocatedU32 ( U32. max, Location.here)
     end
   end
 //---
-  ioRoutineDefinitionList ++= @(routineName, requiredBank, returnedBank, preservesBank, noreturn)
+  ioRoutineDefinitionList ++= .(routineName, requiredBank, returnedBank, preservesBank, noreturn)
 }
 
 //----------------------------------------------------*

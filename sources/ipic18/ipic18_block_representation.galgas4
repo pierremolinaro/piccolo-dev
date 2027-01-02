@@ -1,88 +1,88 @@
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-map @pic18_dataMap {
-  public let [@U32] mData
-  public let @Bool mIsData8 // true: data8, false: data16
+map Pic18_dataMap {
+  public let mData : [U32]
+  public let mIsData8 : Bool // true: data8, false: data16
   #insertSetter insertKey #errorMessage "the '%K' data is already declared"
-  #searchMethod searchKey #errorMessage "the '%K' data is not declared"
+  #searchProc searchKey #errorMessage "the '%K' data is not declared"
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-abstract class @ipic18SequentialInstruction {
-  public let @Location mInstructionLocation
+abstract class Ipic18SequentialInstruction {
+  public let mInstructionLocation : Location
 
-  abstract func instructionDisplay () -> [@String]
+  abstract func instructionDisplay () -> [String]
 
-  abstract proc generateCode (let @U32 inAddress,
-                              let @symbolTableForRelativesResolution inSymbolTable,
-                              let @pic18_dataAddressMap inDataMap,
-                              ![@code] outCode)
-
-}
-
-//——————————————————————————————————————————————————————————————————————————————————————————————
-
-struct @ipic18SequentialInstructionWithMinMax {
-  public let @ipic18SequentialInstruction mInstruction
-  public let @U32 mMin
-  public let @U32 mMax
-}
-
-//——————————————————————————————————————————————————————————————————————————————————————————————
-
-abstract class @ipic18AbstractBlockTerminator {
-  public let @Location mInstructionLocation
-
-  abstract func terminatorDisplay (?let @String inNextBlockLabel) ->@String
-
-  abstract func terminatorSize (?let @String inNextBlockLabel) -> @U32
-
-  abstract func needToInsertJumpInstruction (?let @String inNextBlockLabel) -> @Bool
-
-  abstract func isEqualToTerminator (?let @ipic18AbstractBlockTerminator inTerminator) -> @Bool
-
-  abstract proc enterTerminatorReferencedLabels (let @symbolTableForBlockOptimization inSymbolTable,
-                                                 let [@ipic18Block] inBlockList,
-                                                 ?!@StringSet ioReferencedBlockSet)
-
-  abstract proc optimizeTerminator (let @symbolTableForBlockOptimization inSymbolTable,
-                                    let @optimizeFlagStruct inOptimizeFlagStruct,
-                                    let [@ipic18Block] inBlockList,
-                                    let @String _inBlockLabel,
-                                    ?!@Bool ioOptimizationDone,
-                                    ?!@String ioListFileContents,
-                                    !@ipic18AbstractBlockTerminator outOptimizedTerminator)
-
-  abstract proc buildTerminatorInvocationGraph (let @LocatedString inBlockLabel,
-                                                ?!@String ioGraphVizString,
-                                                let @Bool inDottedArrow)
-
-  abstract proc generateTerminatorCode (let @U32 inAddress,
-                                        let @symbolTableForRelativesResolution inSymbolTable,
-                                        let @String inNextBlockLabel,
-                                        ![@code] outCode)
-
-  abstract proc terminatorMinMaxDuration (let @blockDurationMap inExploredBlockMap,
-                                          let @String inNextLabel,
-                                          !@U32 outMin,
-                                          !@U32 outMax)
-
-  abstract proc exploreAccessibleBlocksForStackComputations (?!@StringSet _ioBlockToExploreSet,
-                                                             ?!@StringSet _ioExploredBlockSet,
-                                                             !@U32 outStackNeeds)
+  abstract proc generateCode (let inAddress : U32,
+                              let inSymbolTable : SymbolTableForRelativesResolution,
+                              let inDataMap : Pic18_dataAddressMap,
+                              !outCode : [Code])
 
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @ipic18Block {
-  public let @U32 mAddress // [@U32 max] if relocatable
-  public let @LocatedString mLabel
-  public let [@ipic18SequentialInstructionWithMinMax] mInstructionList
-  public let @ipic18AbstractBlockTerminator mTerminator
-  public let @U32 mTerminatorMin
-  public let @U32 mTerminatorMax
+struct Ipic18SequentialInstructionWithMinMax {
+  public let mInstruction : Ipic18SequentialInstruction
+  public let mMin : U32
+  public let mMax : U32
+}
+
+//——————————————————————————————————————————————————————————————————————————————————————————————
+
+abstract class Ipic18AbstractBlockTerminator {
+  public let mInstructionLocation : Location
+
+  abstract func terminatorDisplay (?let inNextBlockLabel : String) ->String
+
+  abstract func terminatorSize (?let inNextBlockLabel : String) -> U32
+
+  abstract func needToInsertJumpInstruction (?let inNextBlockLabel : String) -> Bool
+
+  abstract func isEqualToTerminator (?let inTerminator : Ipic18AbstractBlockTerminator) -> Bool
+
+  abstract proc enterTerminatorReferencedLabels (let inSymbolTable : SymbolTableForBlockOptimization,
+                                                 let inBlockList : [Ipic18Block],
+                                                 ?!ioReferencedBlockSet : StringSet)
+
+  abstract proc optimizeTerminator (let inSymbolTable : SymbolTableForBlockOptimization,
+                                    let inOptimizeFlagStruct : OptimizeFlagStruct,
+                                    let inBlockList : [Ipic18Block],
+                                    let _inBlockLabel : String,
+                                    ?!ioOptimizationDone : Bool,
+                                    ?!ioListFileContents : String,
+                                    !outOptimizedTerminator : Ipic18AbstractBlockTerminator)
+
+  abstract proc buildTerminatorInvocationGraph (let inBlockLabel : LocatedString,
+                                                ?!ioGraphVizString : String,
+                                                let inDottedArrow : Bool)
+
+  abstract proc generateTerminatorCode (let inAddress : U32,
+                                        let inSymbolTable : SymbolTableForRelativesResolution,
+                                        let inNextBlockLabel : String,
+                                        !outCode : [Code])
+
+  abstract proc terminatorMinMaxDuration (let inExploredBlockMap : BlockDurationMap,
+                                          let inNextLabel : String,
+                                          !outMin : U32,
+                                          !outMax : U32)
+
+  abstract proc exploreAccessibleBlocksForStackComputations (?!_ioBlockToExploreSet : StringSet,
+                                                             ?!_ioExploredBlockSet : StringSet,
+                                                             !outStackNeeds : U32)
+
+}
+
+//——————————————————————————————————————————————————————————————————————————————————————————————
+
+struct Ipic18Block {
+  public let mAddress : U32 // [@U32 max] if relocatable
+  public let mLabel : LocatedString
+  public let mInstructionList : [Ipic18SequentialInstructionWithMinMax]
+  public let mTerminator : Ipic18AbstractBlockTerminator
+  public let mTerminatorMin : U32
+  public let mTerminatorMax : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
@@ -91,55 +91,55 @@ struct @ipic18Block {
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-abstract class @ipic18SingleInstructionTerminator : @ipic18AbstractBlockTerminator {
+abstract class Ipic18SingleInstructionTerminator : Ipic18AbstractBlockTerminator {
 
-  abstract proc duration (let @blockDurationMap _inExploredBlockMap,
-                          let @String _inNextLabel,
-                          !@U32 outMin,
-                          !@U32 outMax)
+  abstract proc duration (let _inExploredBlockMap : BlockDurationMap,
+                          let _inNextLabel : String,
+                          !outMin : U32,
+                          !outMax : U32)
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18ReturnTerminator : @ipic18SingleInstructionTerminator {
+class Ipic18ReturnTerminator : Ipic18SingleInstructionTerminator {
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18RetlwTerminator : @ipic18SingleInstructionTerminator {
-  public let @U32 mLiteralValue
+class Ipic18RetlwTerminator : Ipic18SingleInstructionTerminator {
+  public let mLiteralValue : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18RetfieTerminator : @ipic18SingleInstructionTerminator {
-  public let @Bool mFastReturn
+class Ipic18RetfieTerminator : Ipic18SingleInstructionTerminator {
+  public let mFastReturn : Bool
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18JumpTerminator : @ipic18SingleInstructionTerminator {
-  public let @LocatedString mLabel
-  public let @jumpInstructionKind mKind
+class Ipic18JumpTerminator : Ipic18SingleInstructionTerminator {
+  public let mLabel : LocatedString
+  public let mKind : JumpInstructionKind
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18ComputedGotoTerminator : @ipic18AbstractBlockTerminator {
-  public let [@LocatedString] mTargetLabels
-  public let @Bool mUsesRCALL
+class Ipic18ComputedGotoTerminator : Ipic18AbstractBlockTerminator {
+  public let mTargetLabels : [LocatedString]
+  public let mUsesRCALL : Bool
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18ComputedRETLWTerminator : @ipic18AbstractBlockTerminator {
-  public let [@U32] mLiteralValues
-  public let @Bool mUsesRCALL
+class Ipic18ComputedRETLWTerminator : Ipic18AbstractBlockTerminator {
+  public let mLiteralValues : [U32]
+  public let mUsesRCALL : Bool
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-enum @conditionalBranchMode #equatable {
+enum ConditionalBranchMode #equatable {
   case native  // Use Bcc instruction only
   case ipicBRA  // Use BRA if possible (Bcc + BRA)
   case ipicGOTO // use GOTO (Bcc + GOTO)
@@ -147,24 +147,24 @@ enum @conditionalBranchMode #equatable {
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18ConditionalJumpTerminator : @ipic18AbstractBlockTerminator {
-  public let @conditional_branch mConditionalBranch
-  public let @LocatedString mTargetLabelWhenTrue
-  public let @conditionalBranchMode mBranchModeOnTrueLabel
-  public let @LocatedString mTargetLabelWhenFalse
-  public let @conditionalBranchMode mBranchModeOnFalseLabel
+class Ipic18ConditionalJumpTerminator : Ipic18AbstractBlockTerminator {
+  public let mConditionalBranch : Conditional_branch
+  public let mTargetLabelWhenTrue : LocatedString
+  public let mBranchModeOnTrueLabel : ConditionalBranchMode
+  public let mTargetLabelWhenFalse : LocatedString
+  public let mBranchModeOnFalseLabel : ConditionalBranchMode
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18ComputedBraTerminator : @ipic18AbstractBlockTerminator {
-  public let [@LocatedString] mTargetLabels
-  public let @Bool mUsesRCALL
+class Ipic18ComputedBraTerminator : Ipic18AbstractBlockTerminator {
+  public let mTargetLabels : [LocatedString]
+  public let mUsesRCALL : Bool
 }
 
 //----------------------------------------------------*
 
-enum @ipic18RegisterComparison #equatable {
+enum Ipic18RegisterComparison #equatable {
   case registerEqualsToW
   case registerGreaterThanW
   case registerLowerThanW
@@ -172,37 +172,37 @@ enum @ipic18RegisterComparison #equatable {
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-abstract class @ipic18AbstractConditionTerminator : @ipic18AbstractBlockTerminator {
-  public let @ipic18SingleInstructionTerminator mSingleInstructionTerminatorIfConditionTrue
-  public let @ipic18SingleInstructionTerminator mSingleInstructionTerminatorIfConditionFalse
+abstract class Ipic18AbstractConditionTerminator : Ipic18AbstractBlockTerminator {
+  public let mSingleInstructionTerminatorIfConditionTrue : Ipic18SingleInstructionTerminator
+  public let mSingleInstructionTerminatorIfConditionFalse : Ipic18SingleInstructionTerminator
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @pic18RegisterComparisonTerminator : @ipic18AbstractConditionTerminator {
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
-  public let @ipic18RegisterComparison mComparison
+class Pic18RegisterComparisonTerminator : Ipic18AbstractConditionTerminator {
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
+  public let mComparison : Ipic18RegisterComparison
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18IncDecRegisterTerminator : @ipic18AbstractConditionTerminator {
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
-  public let @Bool mIncrement
-  public let @Bool m_W_isDestination
+class Ipic18IncDecRegisterTerminator : Ipic18AbstractConditionTerminator {
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
+  public let mIncrement : Bool
+  public let m_W_isDestination : Bool
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @pic18TestRegisterTerminator : @ipic18AbstractConditionTerminator {
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
+class Pic18TestRegisterTerminator : Ipic18AbstractConditionTerminator {
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @pic18BitTestTerminator : @ipic18AbstractConditionTerminator {
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
-  public let @U32 mBitNumber
+class Pic18BitTestTerminator : Ipic18AbstractConditionTerminator {
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
+  public let mBitNumber : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
@@ -211,23 +211,23 @@ class @pic18BitTestTerminator : @ipic18AbstractConditionTerminator {
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18InstructionWithNoOperand : @ipic18SequentialInstruction {
-  public let @pic18InstructionWithNoOperandKind mKind
+class Ipic18InstructionWithNoOperand : Ipic18SequentialInstruction {
+  public let mKind : Pic18InstructionWithNoOperandKind
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @ipic18_intermediate_registerExpression {
-  public let @String mAssemblyString
-  public let @U32 mRegisterAddress // 12 bit full address
-  public let @Bool mNeedsBSR
+struct Ipic18_intermediate_registerExpression {
+  public let mAssemblyString : String
+  public let mRegisterAddress : U32 // 12 bit full address
+  public let mNeedsBSR : Bool
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-func @ipic18_intermediate_registerExpression.isEqualToRegister
-  (?let @ipic18_intermediate_registerExpression inRegister
-  ) -> @Bool {
+func Ipic18_intermediate_registerExpression.isEqualToRegister
+  (?let inRegister : Ipic18_intermediate_registerExpression
+  ) -> Bool {
   result = self.mAssemblyString == inRegister.mAssemblyString
   if result then
     result = self.mRegisterAddress == inRegister.mRegisterAddress
@@ -239,163 +239,163 @@ func @ipic18_intermediate_registerExpression.isEqualToRegister
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_FDA : @ipic18SequentialInstruction {
-  public let @pic18Instruction_FDA_base_code_AST mInstruction_FDA_base_code
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
-  public let @Bool m_W_isDestination
+class Ipic18_intermediate_instruction_FDA : Ipic18SequentialInstruction {
+  public let mInstruction_FDA_base_code : Pic18Instruction_FDA_base_code_AST
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
+  public let m_W_isDestination : Bool
 }
 
 //----------------------------------------------------*
 
-enum @FA_sequential_instruction_base_code {
+enum FA_sequential_instruction_base_code {
   case clrf  case movwf  case mulwf  case negf  case setf
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_FA : @ipic18SequentialInstruction {
-  public let @FA_sequential_instruction_base_code mFAinstruction
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
+class Ipic18_intermediate_instruction_FA : Ipic18SequentialInstruction {
+  public let mFAinstruction : FA_sequential_instruction_base_code
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @ipic18_intermediate_registerExpressionWithoutBSRIndication {
-  public let @String mAssemblyString
-  public let @U32 mRegisterAddress // 12 bit full address
+struct Ipic18_intermediate_registerExpressionWithoutBSRIndication {
+  public let mAssemblyString : String
+  public let mRegisterAddress : U32 // 12 bit full address
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_MOVFF : @ipic18SequentialInstruction {
-  public let @ipic18_intermediate_registerExpressionWithoutBSRIndication mSourceRegisterDescription
-  public let @ipic18_intermediate_registerExpressionWithoutBSRIndication mDestinationRegisterDescription
+class Ipic18_intermediate_instruction_MOVFF : Ipic18SequentialInstruction {
+  public let mSourceRegisterDescription : Ipic18_intermediate_registerExpressionWithoutBSRIndication
+  public let mDestinationRegisterDescription : Ipic18_intermediate_registerExpressionWithoutBSRIndication
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_literalOperation : @ipic18SequentialInstruction {
-  public let @literal_instruction_opcode mLiteralInstruction
-  public let @U32 mLiteralValue
+class Ipic18_intermediate_instruction_literalOperation : Ipic18SequentialInstruction {
+  public let mLiteralInstruction : Literal_instruction_opcode
+  public let mLiteralValue : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_LFSR : @ipic18SequentialInstruction {
-  public let @LocatedU32 mFSRindex
-  public let @U32 mValue
+class Ipic18_intermediate_instruction_LFSR : Ipic18SequentialInstruction {
+  public let mFSRindex : LocatedU32
+  public let mValue : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_FBA : @ipic18SequentialInstruction {
-  public let @bit_oriented_op mBitOrientedOp
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
-  public let @U32 mBitNumber
+class Ipic18_intermediate_instruction_FBA : Ipic18SequentialInstruction {
+  public let mBitOrientedOp : Bit_oriented_op
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
+  public let mBitNumber : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_JSR : @ipic18SequentialInstruction {
-  public let @LocatedString mTargetLabel
-  public let @jumpInstructionKind mKind
+class Ipic18_intermediate_JSR : Ipic18SequentialInstruction {
+  public let mTargetLabel : LocatedString
+  public let mKind : JumpInstructionKind
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_MOVLB : @ipic18SequentialInstruction {
-  public let @LocatedU32 mBankIndex
+class Ipic18_intermediate_instruction_MOVLB : Ipic18SequentialInstruction {
+  public let mBankIndex : LocatedU32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_FNOP : @ipic18SequentialInstruction {
-  public let @U32 mBlankValue
+class Ipic18_intermediate_instruction_FNOP : Ipic18SequentialInstruction {
+  public let mBlankValue : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_BLANK : @ipic18SequentialInstruction {
-  public let @U32 mBlankValue
+class Ipic18_intermediate_instruction_BLANK : Ipic18SequentialInstruction {
+  public let mBlankValue : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_TBLRD : @ipic18SequentialInstruction {
-  public let @tableAccessOption mOption
+class Ipic18_intermediate_instruction_TBLRD : Ipic18SequentialInstruction {
+  public let mOption : TableAccessOption
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_TBLWT : @ipic18SequentialInstruction {
-  public let @tableAccessOption mOption
+class Ipic18_intermediate_instruction_TBLWT : Ipic18SequentialInstruction {
+  public let mOption : TableAccessOption
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_MNOP : @ipic18SequentialInstruction {
-  public let @LocatedU32 mOccurrenceFactor
+class Ipic18_intermediate_instruction_MNOP : Ipic18SequentialInstruction {
+  public let mOccurrenceFactor : LocatedU32
 }
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_NOPBRA : @ipic18SequentialInstruction {
-  public let @LocatedU32 mOccurrenceFactor
-}
-
-//——————————————————————————————————————————————————————————————————————————————————————————————
-
-class @ipic18_intermediate_MOV_LABEL_W : @ipic18SequentialInstruction {
-  public let @LocatedString mLabel
-  public let @U32 mOffset
-  public let @U32 mRightShift
+class Ipic18_intermediate_instruction_NOPBRA : Ipic18SequentialInstruction {
+  public let mOccurrenceFactor : LocatedU32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_intermediate_instruction_computed_rcall : @ipic18SequentialInstruction {
-  public let [@ipic18SequentialInstructionWithMinMax] mTargetInstructions
-  public let @Bool mUsesRCALL
+class Ipic18_intermediate_MOV_LABEL_W : Ipic18SequentialInstruction {
+  public let mLabel : LocatedString
+  public let mOffset : U32
+  public let mRightShift : U32
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-abstract class @ipic18_condition_skip_instruction : @ipic18SequentialInstruction {
-  public let @ipic18SequentialInstruction mEmbeddedInstruction
+class Ipic18_intermediate_instruction_computed_rcall : Ipic18SequentialInstruction {
+  public let mTargetInstructions : [Ipic18SequentialInstructionWithMinMax]
+  public let mUsesRCALL : Bool
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_skip_instruction_BitTestSkip : @ipic18_condition_skip_instruction {
-  public let @Bool mSkipIfSet
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
-  public let @U32 mBitNumber
+abstract class Ipic18_condition_skip_instruction : Ipic18SequentialInstruction {
+  public let mEmbeddedInstruction : Ipic18SequentialInstruction
+}
+
+//——————————————————————————————————————————————————————————————————————————————————————————————
+
+class Ipic18_skip_instruction_BitTestSkip : Ipic18_condition_skip_instruction {
+  public let mSkipIfSet : Bool
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
+  public let mBitNumber : U32
 }
 
 //----------------------------------------------------*
 
-enum @ipic18_compare_register_instruction_base_code {
+enum Ipic18_compare_register_instruction_base_code {
   case cpfseq  case cpfsgt  case cpfslt  case tstfsz
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_skip_instruction_compare_register : @ipic18_condition_skip_instruction {
-  public let @ipic18_compare_register_instruction_base_code mCompareInstruction
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
+class Ipic18_skip_instruction_compare_register : Ipic18_condition_skip_instruction {
+  public let mCompareInstruction : Ipic18_compare_register_instruction_base_code
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
 }
 
 //----------------------------------------------------*
 
-enum @skip_instruction_FDA_base_code {
+enum Skip_instruction_FDA_base_code {
   case decfsz  case dcfsnz  case incfsz  case infsnz
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-class @ipic18_skip_instruction_FDA : @ipic18_condition_skip_instruction {
-  public let @skip_instruction_FDA_base_code mInstruction_FDA_base_code
-  public let @ipic18_intermediate_registerExpression mRegisterDescription
-  public let @Bool m_W_isDestination
+class Ipic18_skip_instruction_FDA : Ipic18_condition_skip_instruction {
+  public let mInstruction_FDA_base_code : Skip_instruction_FDA_base_code
+  public let mRegisterDescription : Ipic18_intermediate_registerExpression
+  public let m_W_isDestination : Bool
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
@@ -404,10 +404,10 @@ class @ipic18_skip_instruction_FDA : @ipic18_condition_skip_instruction {
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-map @symbolTableForBlockOptimization {
-  public let @U32 mDefinitionBlockIndex
+map SymbolTableForBlockOptimization {
+  public let mDefinitionBlockIndex : U32
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' label is not declared"
+  #searchProc searchKey #errorMessage "the '%K' label is not declared"
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
@@ -416,21 +416,21 @@ map @symbolTableForBlockOptimization {
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-map @symbolTableForClusterOrdering {
-  public let @U32 mCluster
+map SymbolTableForClusterOrdering {
+  public let mCluster : U32
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' label is not declared"
+  #searchProc searchKey #errorMessage "the '%K' label is not declared"
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @branchOverflowMap {
-  private(set) var [@String : [@String]] dictionary = @()
+struct BranchOverflowMap {
+  private(set) var dictionary : [String : [String]] = .()
 
   //·····························································································
 
-  mutating proc insertKey (let @String inKey,
-                           let @String inValue) {
+  mutating proc insertKey (let inKey : String,
+                           let inValue : String) {
 //    if self.dictionary.contains (inKey) then
 //      self.dictionary.searchKey (inKey, ?var aList)
 //      !?aList.append (inValue)
@@ -438,20 +438,20 @@ struct @branchOverflowMap {
 //    else
 //      self.dictionary ++= @(inKey, [inValue])
 //    end
-    var aList = self.dictionary [inKey, !default: @()]
+    var aList = self.dictionary [inKey, !default: .()]
     aList ++= inValue
     self.dictionary [inKey] = aList
   }
 
   //·····························································································
 
-  func listForKey (?let @String inKey ) -> [@String] {
+  func listForKey (?let inKey : String ) -> [String] {
 //    if self.dictionary.contains (inKey) then
 //      self.dictionary.searchKey (inKey, ?result)
 //   else
 //      result = @()
 //    end
-    result = self.dictionary [inKey, !default: @()]
+    result = self.dictionary [inKey, !default: .()]
   }
 
   //·····························································································
@@ -460,21 +460,21 @@ struct @branchOverflowMap {
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-proc @ipic18SequentialInstruction.instructionRelativeBranchOverflow
-  (let @U32 _inAddress,
-  let @String _inBlockLabel,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  ?!@branchOverflowMap _ioOverflowMap ) {
+proc Ipic18SequentialInstruction.instructionRelativeBranchOverflow
+  (let _inAddress : U32,
+  let _inBlockLabel : String,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  ?!_ioOverflowMap : BranchOverflowMap ) {
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-proc @ipic18AbstractBlockTerminator.terminatorRelativeBranchOverflow
-  (let @U32 _inAddress,
-  let @String _inBlockLabel,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@branchOverflowMap _ioOverflowMap ) {
+proc Ipic18AbstractBlockTerminator.terminatorRelativeBranchOverflow
+  (let _inAddress : U32,
+  let _inBlockLabel : String,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!_ioOverflowMap : BranchOverflowMap ) {
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
@@ -483,73 +483,73 @@ proc @ipic18AbstractBlockTerminator.terminatorRelativeBranchOverflow
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-proc @ipic18AbstractBlockTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 _inAddress,
-  let @String _inBlockLabel,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@U32 _ioConversionCount,
-  ?!@String _ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
+proc Ipic18AbstractBlockTerminator.performTerminatorRelativeBranchResolution
+  (let _inAddress : U32,
+  let _inBlockLabel : String,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!_ioConversionCount : U32,
+  ?!_ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
   outModifiedTerminator = self
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-map @symbolTableForRelativesResolution {
-  public let @U32 mLabelAddress
+map SymbolTableForRelativesResolution {
+  public let mLabelAddress : U32
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' label is not declared"
+  #searchProc searchKey #errorMessage "the '%K' label is not declared"
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @code {
-  public let @String mAssemblyCode
-  public let [@U32] mBinaryCode
+struct Code {
+  public let mAssemblyCode : String
+  public let mBinaryCode : [U32]
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-map @pic18_dataAddressMap {
-  public let @U32 mDataAddress
+map Pic18_dataAddressMap {
+  public let mDataAddress : U32
   #insertSetter insertKey #errorMessage "the '%K' data is already declared"
-  #searchMethod searchKey #errorMessage "the '%K' data is not declared"
+  #searchProc searchKey #errorMessage "the '%K' data is not declared"
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_checkBCC
-  (?let @symbolTableForRelativesResolution inSymbolTable,
-  ?let @LocatedString inTargetLabel,
-  ?let @U32 inCurrentAddress
-  ) ->@Bool {
-  inSymbolTable.searchKey (inTargetLabel, ?let @U32 targetAddress)
-  let @S32 displacement = (targetAddress.s32 - 2 - inCurrentAddress.s32) >> 1
+  (?let inSymbolTable : SymbolTableForRelativesResolution,
+  ?let inTargetLabel : LocatedString,
+  ?let inCurrentAddress : U32
+  ) ->Bool {
+  inSymbolTable.searchKey (inTargetLabel, ?let U32 targetAddress)
+  let displacement : S32 = (targetAddress.s32 - 2 - inCurrentAddress.s32) >> 1
   result =  (displacement <= 127) & (displacement >= - 128)
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_checkBRA_RCALL
-  (?let @symbolTableForRelativesResolution inSymbolTable,
-  ?let @LocatedString inTargetLabel,
-  ?let @U32 inCurrentAddress
-  ) ->@Bool {
+  (?let inSymbolTable : SymbolTableForRelativesResolution,
+  ?let inTargetLabel : LocatedString,
+  ?let inCurrentAddress : U32
+  ) ->Bool {
 //--- The target label is not defined if
-  inSymbolTable.searchKey (inTargetLabel, ?let @U32 targetAddress)
-  let @S32 displacement = (targetAddress.s32 - 2 - inCurrentAddress.s32) >> 1
+  inSymbolTable.searchKey (inTargetLabel, ?let U32 targetAddress)
+  let displacement : S32 = (targetAddress.s32 - 2 - inCurrentAddress.s32) >> 1
   result =  (displacement <= 1023) & (displacement >= - 1024)
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_BRA_RCALL_displacement
-  (?let @symbolTableForRelativesResolution inSymbolTable,
-  ?let @LocatedString inTargetLabel,
-  ?let @U32 inCurrentAddress
-  ) -> @S32 {
-  inSymbolTable.searchKey (inTargetLabel, ?let @U32 targetAddress)
+  (?let inSymbolTable : SymbolTableForRelativesResolution,
+  ?let inTargetLabel : LocatedString,
+  ?let inCurrentAddress : U32
+  ) -> S32 {
+  inSymbolTable.searchKey (inTargetLabel, ?let U32 targetAddress)
   result = (targetAddress.s32 - 2 - inCurrentAddress.s32) >> 1
 }
 
@@ -560,35 +560,35 @@ func pic18_BRA_RCALL_displacement
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_Bcc_instruction_code
-  (?let @U32 inConditionalBranchInstructionAddress,
-  ?let @U32 inTargetAddress,
-  ?let @LocatedString inTargetLabel,
-  ?let @conditional_branch inConditionalBranch,
-  ?let @Bool inComplemented
-  ) ->[@code] {
-  let @S32 displacement = (inTargetAddress.s32 - 2 - inConditionalBranchInstructionAddress.s32) >> 1
+  (?let inConditionalBranchInstructionAddress : U32,
+  ?let inTargetAddress : U32,
+  ?let inTargetLabel : LocatedString,
+  ?let inConditionalBranch : Conditional_branch,
+  ?let inComplemented : Bool
+  ) ->[Code] {
+  let displacement : S32 = (inTargetAddress.s32 - 2 - inConditionalBranchInstructionAddress.s32) >> 1
   if (displacement > 127) | (displacement < - 128) then
     error inTargetLabel: "** INTERNAL ERROR ** displacement too large for conditional branch instruction"
   end
 
-  let @conditional_branch conditionalBranch
+  let conditionalBranch : Conditional_branch
   if inComplemented then
     switch inConditionalBranch
-    case bz   : conditionalBranch = @conditional_branch. bnz
-    case bnz  : conditionalBranch = @conditional_branch. bz
-    case bn   : conditionalBranch = @conditional_branch. bnn
-    case bnn  : conditionalBranch = @conditional_branch. bn
-    case bc   : conditionalBranch = @conditional_branch. bnc
-    case bnc  : conditionalBranch = @conditional_branch. bc
-    case bov  : conditionalBranch = @conditional_branch. bnov
-    case bnov : conditionalBranch = @conditional_branch. bov
+    case bz   : conditionalBranch = Conditional_branch. bnz
+    case bnz  : conditionalBranch = Conditional_branch. bz
+    case bn   : conditionalBranch = Conditional_branch. bnn
+    case bnn  : conditionalBranch = Conditional_branch. bn
+    case bc   : conditionalBranch = Conditional_branch. bnc
+    case bnc  : conditionalBranch = Conditional_branch. bc
+    case bov  : conditionalBranch = Conditional_branch. bnov
+    case bnov : conditionalBranch = Conditional_branch. bov
   end
   else
     conditionalBranch = inConditionalBranch
   end
 
-  let @U32 baseCode
-  let @String mnemonic
+  let baseCode : U32
+  let mnemonic : String
   switch conditionalBranch
   case bz   : baseCode = 0xE000 ; mnemonic = "BZ"
   case bnz  : baseCode = 0xE100 ; mnemonic = "BNZ"
@@ -599,7 +599,7 @@ func pic18_Bcc_instruction_code
   case bov  : baseCode = 0xE400 ; mnemonic = "BOV"
   case bnov : baseCode = 0xE500 ; mnemonic = "BNOV"
   end
-  result = [@code] [@(
+  result = [Code] [.(
     "    " + mnemonic + " " + inTargetLabel,
     [baseCode | (displacement & 0x0FF).u32]
   )]
@@ -608,16 +608,16 @@ func pic18_Bcc_instruction_code
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_RCALL_instruction_code
-  (?let @U32 inRCALLinstructionAddress,
-  ?let @U32 inTargetAddress,
-  ?let @LocatedString inTargetLabel
-  ) ->[@code] {
-  let @S32 displacement = (inTargetAddress.s32 - 2 - inRCALLinstructionAddress.s32) >> 1
+  (?let inRCALLinstructionAddress : U32,
+  ?let inTargetAddress : U32,
+  ?let inTargetLabel : LocatedString
+  ) ->[Code] {
+  let displacement : S32 = (inTargetAddress.s32 - 2 - inRCALLinstructionAddress.s32) >> 1
   if (displacement > 1023) | (displacement < - 1024) then
     error inTargetLabel: "** INTERNAL ERROR ** displacement too large ("+ displacement.string
     + ") for RCALL instruction to '" + inTargetLabel + "' (should be between -1024 and 1023)"
   end
-  result = [@code] [@(
+  result = [Code] [.(
     "    RCALL " + inTargetLabel,
     [0xD800 | (displacement & 0x07FF).u32]
   )]
@@ -626,49 +626,49 @@ func pic18_RCALL_instruction_code
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_BRA_instruction_code
-  (?let @U32 inRCALLinstructionAddress,
-  ?let @U32 inTargetAddress,
-  ?let @LocatedString inTargetLabel
-  ) ->[@code] {
-  let @S32 displacement = (inTargetAddress.s32 - 2 - inRCALLinstructionAddress.s32) >> 1
+  (?let inRCALLinstructionAddress : U32,
+  ?let inTargetAddress : U32,
+  ?let inTargetLabel : LocatedString
+  ) ->[Code] {
+  let displacement : S32 = (inTargetAddress.s32 - 2 - inRCALLinstructionAddress.s32) >> 1
   if (displacement > 1023) | (displacement < - 1024) then
     error inTargetLabel: "** INTERNAL ERROR ** displacement too large ("+ displacement.string
     + ") for BRA instruction to '" + inTargetLabel + "' (should be between -1024 and 1023)"
   end
-  result = [@code] [@(
+  result = [Code] [.(
     "    BRA " + inTargetLabel,
-    [@U32] [0xD000 | (displacement & 0x07FF).u32]
+    [U32] [0xD000 | (displacement & 0x07FF).u32]
   )]
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_CALL_instruction_code
-  (?let @U32 inTargetAddress,
-  ?let @LocatedString inTargetLabel
-  ) ->[@code] {
-  var binaryCode =[@U32] ()
+  (?let inTargetAddress : U32,
+  ?let inTargetLabel : LocatedString
+  ) ->[Code] {
+  var binaryCode =[U32] ()
   binaryCode ++= 0xEC00 | ((inTargetAddress >> 1) & 255)
   binaryCode ++= 0xF000 | (inTargetAddress >> 9)
-  result = [@code] [@("    CALL " + inTargetLabel, binaryCode)]
+  result = [Code] [.("    CALL " + inTargetLabel, binaryCode)]
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
 func pic18_GOTO_instruction_code
-  (?let @U32 inTargetAddress,
-  ?let @LocatedString inTargetLabel
-  ) ->[@code] {
-  var binaryCode = [@U32] ()
+  (?let inTargetAddress : U32,
+  ?let inTargetLabel : LocatedString
+  ) ->[Code] {
+  var binaryCode = [U32] ()
   binaryCode ++= 0xEF00 | ((inTargetAddress >> 1) & 255)
   binaryCode ++= 0xF000 | (inTargetAddress >> 9)
-  result = [@code] [@("    GOTO " + inTargetLabel, binaryCode)]
+  result = [Code] [.("    GOTO " + inTargetLabel, binaryCode)]
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————
 
-func pic18_definition_label (?let @LocatedString inTargetLabel) -> [@code] {
-  result = [@code] [@(inTargetLabel.string + ":", [])]
+func pic18_definition_label (?let inTargetLabel : LocatedString) -> [Code] {
+  result = [Code] [.(inTargetLabel.string + ":", [])]
 }
 
 //——————————————————————————————————————————————————————————————————————————————————————————————

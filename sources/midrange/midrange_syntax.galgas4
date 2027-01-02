@@ -3,51 +3,51 @@ syntax midrange_syntax : piccolo_lexique {
 //----------------------------------------------------*
 
 rule <configuration_definition>
-  (?![@configDefinition] ioConfigDefinitionList
+  (?!ioConfigDefinitionList : [ConfigDefinition]
 
 )rule <declaration_in_ram>
-  (!@declarationInRam outDeclaration
+  (!outDeclaration : DeclarationInRam
 
 )rule <ram_definition>
-  (?![@ramDefinition] ioRamDefinitionList
+  (?!ioRamDefinitionList : [RamDefinition]
 
 )rule <constant_definition>
-  (?![@constantDefinition] ioConstantDefinitionList
+  (?!ioConstantDefinitionList : [ConstantDefinition]
 
 )rule <register_parsing>
-  (!@registerExpression outRegisterExpression
+  (!outRegisterExpression : RegisterExpression
 
 )rule <optional_w_as_dest>
-  (!@Bool out_W_isDestination
+  (!out_W_isDestination : Bool
 
 )rule <bit_number_parsing>
-  (!@bitNumberExpression outBitNumber
+  (!outBitNumber : BitNumberExpression
 
 )rule <immediate_expression>
-  (!@immediatExpression outExpression
+  (!outExpression : ImmediatExpression
 
 //----------------------------------------------------*
 
 )rule <start_symbol> () {
   $midrange$
-  $identifier$ (?let @LocatedString programName)
-  $literal_string$ (?let @LocatedString deviceName)
+  $identifier$ (?let programName : LocatedString)
+  $literal_string$ (?let deviceName : LocatedString)
   $:$
-  var interruptDefinitionList = [@midrange_interruptDefinition] ()
-  var routineDefinitionList = [@midrange_routineDefinition] ()
-  var ramDefinitionList =[@ramDefinition] ()
-  var unusedRegisterList =[@LocatedString] ()
-  var unusedRoutineList =[@LocatedString] ()
-  var configDefinitionList =[@configDefinition] ()
-  var constantDefinitionList =[@constantDefinition] ()
-  var @Bool needsComputedGoto2 = false
-  var @Bool needsComputedGoto4 = false
+  var interruptDefinitionList = [Midrange_interruptDefinition] ()
+  var routineDefinitionList = [Midrange_routineDefinition] ()
+  var ramDefinitionList =[RamDefinition] ()
+  var unusedRegisterList =[LocatedString] ()
+  var unusedRoutineList =[LocatedString] ()
+  var configDefinitionList =[ConfigDefinition] ()
+  var constantDefinitionList =[ConstantDefinition] ()
+  var needsComputedGoto2 : Bool = false
+  var needsComputedGoto4 : Bool = false
   repeat
   while
     $unused$
     $byte$
     repeat
-      $identifier$ (?let @LocatedString unusedRegister)
+      $identifier$ (?let unusedRegister : LocatedString)
       unusedRegisterList ++= unusedRegister
     while
       $,$
@@ -56,7 +56,7 @@ rule <configuration_definition>
     $unused$
     $routine$
     repeat
-      $identifier$ (?let @LocatedString unusedRoutine)
+      $identifier$ (?let unusedRoutine : LocatedString)
       unusedRoutineList ++= unusedRoutine
     while
       $,$
@@ -80,8 +80,8 @@ rule <configuration_definition>
   end
   $end$
 //--- Semantic analysis
-  if @Application.errorCount == 0 then
-    let piccoloModel = @midrange_model (
+  if Application.errorCount == 0 then
+    let piccoloModel = Midrange_model (
       programName,
       deviceName,
       configDefinitionList,
@@ -93,45 +93,45 @@ rule <configuration_definition>
       unusedRoutineList,
       needsComputedGoto2,
       needsComputedGoto4,
-      @Location.here
+      Location.here
     )
-    midrange_analyze ( piccoloModel, @String. stringWithSourceFilePath )
+    midrange_analyze ( piccoloModel, String. stringWithSourceFilePath )
   else
-    let @String hexDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".hex"
+    let hexDestinationFile : String = String.stringWithSourceFilePath.deletingPathExtension + ".hex"
     if hexDestinationFile.fileExists then
-      @String.deleteFile (hexDestinationFile)
+      String.deleteFile (hexDestinationFile)
     end
-    let @String asmDestinationFile = @String.stringWithSourceFilePath.deletingPathExtension + ".asm"
+    let asmDestinationFile : String = String.stringWithSourceFilePath.deletingPathExtension + ".asm"
     if asmDestinationFile.fileExists then
-      @String.deleteFile (asmDestinationFile)
+      String.deleteFile (asmDestinationFile)
     end
   end
 }
 label importBootloaderSpecification
-  (!@piccoloDeviceModel outPiccoloDeviceModel,
-  !@String outDeviceName,
-  !@U32 outAccessBankSplitOffset,
-  !@ramBankTable outRamBank,
-  !@registerTable outRegisterTable,
-  !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
-  ![@routineDeclaration] outBootloaderRoutineDeclarationList,
-  ![@routineDeclaration] outUserRoutineDeclarationList,
-  !@LocatedU32 outBootloaderReservedROMsize ) {
+  (!outPiccoloDeviceModel : PiccoloDeviceModel,
+  !outDeviceName : String,
+  !outAccessBankSplitOffset : U32,
+  !outRamBank : RamBankTable,
+  !outRegisterTable : RegisterTable,
+  !outBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+  !outBootloaderRoutineDeclarationList : [RoutineDeclaration],
+  !outUserRoutineDeclarationList : [RoutineDeclaration],
+  !outBootloaderReservedROMsize : LocatedU32 ) {
   $midrange$
-  $identifier$ (?let @LocatedString programName)
+  $identifier$ (?let programName : LocatedString)
   error programName: "this file does not define a bootloader specification"
    spoil outPiccoloDeviceModel, outAccessBankSplitOffset, outRamBank, outRegisterTable,
       outBootloaderReservedRAMmap, outBootloaderRoutineDeclarationList,
       outUserRoutineDeclarationList, outDeviceName,
       outBootloaderReservedROMsize
-  $literal_string$ (? *)
+  $literal_string$ (? _)
   $:$
   repeat
   while
     $unused$
     $byte$
     repeat
-      $identifier$ (?*)
+      $identifier$ (?_)
     while
       $,$
     end
@@ -139,25 +139,25 @@ label importBootloaderSpecification
     $unused$
     $routine$
     repeat
-      $identifier$ (?*)
+      $identifier$ (?_)
     while
       $,$
     end
   while
   //   parse<configuration_definition>
-    <configuration_definition> (!?#from @())
+    <configuration_definition> (!?#from .())
   while
    //  parse<ram_definition>
-   <ram_definition> (!?#from @())
+   <ram_definition> (!?#from .())
   while
    //  parse<constant_definition>
-   <constant_definition> (!?#from @())
+   <constant_definition> (!?#from .())
   while
    //  parse<midrange_interrupt_definition>
-   <midrange_interrupt_definition> (!?#from @(), !?#from false, !?#from false)
+   <midrange_interrupt_definition> (!?#from .(), !?#from false, !?#from false)
   while
 //     parse<midrange_routine_definition>
-   <midrange_routine_definition> (!?#from @(), !?#from false, !?#from false)
+   <midrange_routine_definition> (!?#from .(), !?#from false, !?#from false)
   end
   $end$
 }
@@ -165,12 +165,12 @@ label importBootloaderSpecification
 //----------------------------------------------------*
 
 rule <midrange_instruction_list>
-  (![@midrange_instruction] outInstructionList,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4,
-  ?!@labelMap ioLabelMap
+  (!outInstructionList : [Midrange_instruction],
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool,
+  ?!ioLabelMap : LabelMap
   ) {
-  outInstructionList = [@midrange_instruction] ()
+  outInstructionList = [Midrange_instruction] ()
   repeat
   while
     <midrange_simple_instruction> (?let instruction)
@@ -188,24 +188,24 @@ rule <midrange_instruction_list>
 //----------------------------------------------------*
 
 rule <midrange_interrupt_definition>
-  (?![@midrange_interruptDefinition] ioInterruptDefinitionList,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4 ) {
+  (?!ioInterruptDefinitionList : [Midrange_interruptDefinition],
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool ) {
   $interrupt$
-  let @Location interruptionLocation = @Location.here
+  let interruptionLocation : Location = Location.here
   $contextsave$
-  $identifier$ (?let @LocatedString firstSaveRegister)
+  $identifier$ (?let firstSaveRegister : LocatedString)
   $,$
-  $identifier$ (?let @LocatedString secondSaveRegister)
+  $identifier$ (?let secondSaveRegister : LocatedString)
   ${$
-  var @labelMap labelMap = @()
+  var labelMap : LabelMap = .()
   <midrange_instruction_list>(
     ?let instructionList,
     !?ioNeedsComputedGoto2,
     !?ioNeedsComputedGoto4,
     !?labelMap)
   $}$
-  ioInterruptDefinitionList ++= @(
+  ioInterruptDefinitionList ++= .(
    interruptionLocation,
    instructionList,
    firstSaveRegister,
@@ -216,11 +216,11 @@ rule <midrange_interrupt_definition>
 //----------------------------------------------------*
 
 rule <midrange_routine_definition>
-  (?![@midrange_routineDefinition] ioRoutineDefinitionList,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4
+  (?!ioRoutineDefinitionList : [Midrange_routineDefinition],
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool
 ) {
-  let @Bool noreturn
+  let noreturn : Bool
   select
     noreturn = false
   or
@@ -228,22 +228,22 @@ rule <midrange_routine_definition>
     noreturn = true
   end
   $routine$
-  $identifier$ (?let @LocatedString routineName )indexing (routineDefinition)
+  $identifier$ (?let routineName : LocatedString )indexing (routineDefinition)
 //--- Page
-  let @LocatedU32 page
+  let page : LocatedU32
   select
-    page = @LocatedU32 ( 0, @Location.here)
+    page = LocatedU32 ( 0, Location.here)
   or
     $page$
     $integer$ (? page)
   end
 //--- Bank
-  let @LocatedU32 requiredBank
-  let @LocatedU32 returnedBank
-  let @Bool preservesBank
+  let requiredBank : LocatedU32
+  let returnedBank : LocatedU32
+  let preservesBank : Bool
   select
-    requiredBank = @LocatedU32 ( @U32. max, @Location.here)
-    returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+    requiredBank = LocatedU32 ( U32. max, Location.here)
+    returnedBank = LocatedU32 ( U32. max, Location.here)
     preservesBank = false
   or
     $bank$
@@ -251,43 +251,43 @@ rule <midrange_routine_definition>
     select
       $preserved$
       if noreturn then
-        error @Location.here: "a \"noreturn\" routine cannot accept \"bank:preserved\" setting"
+        error Location.here: "a \"noreturn\" routine cannot accept \"bank:preserved\" setting"
       end
       preservesBank = true
-      requiredBank = @LocatedU32 ( @U32. max, @Location.here)
-      returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+      requiredBank = LocatedU32 ( U32. max, Location.here)
+      returnedBank = LocatedU32 ( U32. max, Location.here)
     or
       $requires$
       $integer$ (? requiredBank)
       preservesBank = false
       select
-        returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+        returnedBank = LocatedU32 ( U32. max, Location.here)
       or
         $ensures$
         $integer$ (? returnedBank)
         if noreturn then
-          error @Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
+          error Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
         end
       end
     or
       $ensures$
       $integer$ (? returnedBank)
       if noreturn then
-        error @Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
+        error Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
       end
       preservesBank = false
-      requiredBank = @LocatedU32 ( @U32. max, @Location.here)
+      requiredBank = LocatedU32 ( U32. max, Location.here)
     end
   end
   ${$
-  var @labelMap labelMap = @()
+  var labelMap : LabelMap = .()
   <midrange_instruction_list>(
     ?let instructionList,
     !?ioNeedsComputedGoto2,
     !?ioNeedsComputedGoto4,
     !?labelMap)
   $}$
-  ioRoutineDefinitionList ++= @(
+  ioRoutineDefinitionList ++= .(
     routineName,
     page,
     requiredBank,
@@ -295,50 +295,50 @@ rule <midrange_routine_definition>
     preservesBank,
     noreturn,
     instructionList,
-    @Location.here)
+    Location.here)
 }
 
 //----------------------------------------------------*
 
 rule <midrange_structured_instruction>
-  (!@midrange_instruction outInstruction,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4,
-  ?!@labelMap ioLabelMap
+  (!outInstruction : Midrange_instruction,
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool,
+  ?!ioLabelMap : LabelMap
  ) {
   select
     $do$
-    let @LocatedString doLabel
+    let doLabel : LocatedString
     select
-      doLabel = @("", .here)
+      doLabel = .("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     $($
     $identifier$ (?let constantName)
     $:$
-    <immediate_expression> (?let @immediatExpression lowBoundExpression)
+    <immediate_expression> (?let ImmediatExpression lowBoundExpression)
     $...$
-    <immediate_expression> (?let @immediatExpression highBoundExpression)
+    <immediate_expression> (?let ImmediatExpression highBoundExpression)
     $)$
     <midrange_instruction_list>(
-      ?let [@midrange_instruction] instructionList,
+      ?let [Midrange_instruction] instructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
-    outInstruction = @midrange_instruction_STATIC_REPEAT (
+    outInstruction = Midrange_instruction_STATIC_REPEAT (
       instructionLocation,
       constantName,
       lowBoundExpression,
       highBoundExpression,
       instructionList,
-      @Location.here)
+      Location.here)
     $end$
-    let @LocatedString endDoLabel
+    let endDoLabel : LocatedString
     select
-      endDoLabel = @("", .here)
+      endDoLabel = .("", .here)
     or
       $label$ (?endDoLabel)
     end
@@ -348,16 +348,16 @@ rule <midrange_structured_instruction>
     end
   or
     $checkbank$
-    $integer$ (?let @LocatedU32 bankIndex)
-    outInstruction = @midrangeInstruction_checkbank ( bankIndex.location, bankIndex.u32)
+    $integer$ (?let bankIndex : LocatedU32)
+    outInstruction = MidrangeInstruction_checkbank ( bankIndex.location, bankIndex.u32)
   or
     $checknobank$
-    outInstruction = @midrangeInstruction_checknobank ( @Location.here)
+    outInstruction = MidrangeInstruction_checknobank ( Location.here)
   or
     $banksel$
-    let @Location instructionLocation = @Location.here
-    <register_parsing> (?let @registerExpression register)
-    let @Bool warningOnUselessBanksel
+    let instructionLocation : Location = Location.here
+    <register_parsing> (?let RegisterExpression register)
+    let warningOnUselessBanksel : Bool
     select
       warningOnUselessBanksel = true
     or
@@ -365,12 +365,12 @@ rule <midrange_structured_instruction>
       $*$
       warningOnUselessBanksel = false
     end
-    outInstruction = @midrange_instruction_banksel_register ( instructionLocation, register, warningOnUselessBanksel)
+    outInstruction = Midrange_instruction_banksel_register ( instructionLocation, register, warningOnUselessBanksel)
   or
     $banksel$
-    let @Location instructionLocation = @Location.here
-    $integer$ (?let @LocatedU32 bank)
-    let @Bool warningOnUselessBanksel
+    let instructionLocation : Location = Location.here
+    $integer$ (?let bank : LocatedU32)
+    let warningOnUselessBanksel : Bool
     select
       warningOnUselessBanksel = true
     or
@@ -378,44 +378,44 @@ rule <midrange_structured_instruction>
       $*$
       warningOnUselessBanksel = false
     end
-    outInstruction = @midrange_instruction_banksel ( instructionLocation, bank, warningOnUselessBanksel)
+    outInstruction = Midrange_instruction_banksel ( instructionLocation, bank, warningOnUselessBanksel)
   or
     $banksave$
-    let @Location instructionLocation = @Location.here
-    <register_parsing> (?let @registerExpression register)
+    let instructionLocation : Location = Location.here
+    <register_parsing> (?let RegisterExpression register)
     <midrange_instruction_list>(
       ?let instructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
     $end$
-    outInstruction = @midrange_instruction_savebank (
+    outInstruction = Midrange_instruction_savebank (
       instructionLocation,
       register,
       instructionList,
-      @Location.here)
+      Location.here)
   or
     $nobank$
-    outInstruction = @midrange_instruction_nobanksel ( @Location.here)
+    outInstruction = Midrange_instruction_nobanksel ( Location.here)
   or
     $forever$
-    let @LocatedString foreverLabel
+    let foreverLabel : LocatedString
     select
-      foreverLabel = @("", .here)
+      foreverLabel = .("", .here)
     or
       $label$ (?foreverLabel)
       !?ioLabelMap.insertKey (foreverLabel)
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <midrange_instruction_list>(
       ?let instructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
     $end$
-    let @LocatedString endForeverLabel
+    let endForeverLabel : LocatedString
     select
-      endForeverLabel = @("", .here)
+      endForeverLabel = .("", .here)
     or
       $label$ (?endForeverLabel)
     end
@@ -423,16 +423,16 @@ rule <midrange_structured_instruction>
       error endForeverLabel : "'end' label does not match 'fovever' label, it should be "
          + (if foreverLabel.string != "" then foreverLabel.string else "empty" end)
     end
-    outInstruction = @midrange_instruction_FOREVER (
+    outInstruction = Midrange_instruction_FOREVER (
       instructionLocation,
       instructionList,
-      @Location.here)
+      Location.here)
   or
     $if$
-    let @Location instructionLocation = @Location.here
-    let @registerExpression registerExpression
-    let @bitNumberExpression bitNumberExpression
-    let @Bool skipIfSet
+    let instructionLocation : Location = Location.here
+    let registerExpression : RegisterExpression
+    let bitNumberExpression : BitNumberExpression
+    let skipIfSet : Bool
     select
       $!$
       <register_parsing> (? registerExpression)
@@ -447,7 +447,7 @@ rule <midrange_structured_instruction>
     end
     $:$
     <midrange_simple_instruction> (?let instruction)
-    outInstruction = @midrange_instruction_IF_BitTest (
+    outInstruction = Midrange_instruction_IF_BitTest (
       instructionLocation,
       instruction,
       skipIfSet,
@@ -455,28 +455,28 @@ rule <midrange_structured_instruction>
       bitNumberExpression)
   or
     $if$
-    let @Location instructionLocation = @Location.here
-    let @Bool increment
+    let instructionLocation : Location = Location.here
+    let increment : Bool
     select
       $decf$ ; increment = false
     or
       $incf$ ; increment = true
     end
     <register_parsing> (?let registerExpression)
-    let @Bool w_isTarget
+    let w_isTarget : Bool
     select
       w_isTarget = false
     or
       $,$ ; $w$ ; w_isTarget = true
     end
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
     if condition != "NZ" then
       error conditionString:"invalid '" + condition + "' condition; it should be 'nz'"
     end
     $:$
     <midrange_simple_instruction> (?let instruction)
-    outInstruction = @midrange_instruction_IF_IncDec (
+    outInstruction = Midrange_instruction_IF_IncDec (
       instructionLocation,
       instruction,
       increment,
@@ -485,9 +485,9 @@ rule <midrange_structured_instruction>
     )
   or
     $if$
-    let @LocatedString ifLabel
+    let ifLabel : LocatedString
     select
-      ifLabel = @("", .here)
+      ifLabel = .("", .here)
     or
       $label$ (?ifLabel)
       !?ioLabelMap.insertKey (ifLabel)
@@ -499,9 +499,9 @@ rule <midrange_structured_instruction>
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
     $end$
-    let @LocatedString endIfLabel
+    let endIfLabel : LocatedString
     select
-      endIfLabel = @("", .here)
+      endIfLabel = .("", .here)
     or
       $label$ (?endIfLabel)
     end
@@ -511,26 +511,26 @@ rule <midrange_structured_instruction>
     end
   or
     $do$
-    let @LocatedString doLabel
+    let doLabel : LocatedString
     select
-      doLabel = @("", .here)
+      doLabel = .("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <midrange_instruction_list>(
       ?let repeatedInstructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
-    let @Location endOfRepeatedInstructionList = @Location.here
-    var whilePartList = [@midrange_part] ()
+    let endOfRepeatedInstructionList : Location = Location.here
+    var whilePartList = [Midrange_part] ()
     repeat
       $while$
-      let @LocatedString whileLabel
+      let whileLabel : LocatedString
       select
-        whileLabel = @("", .here)
+        whileLabel = .("", .here)
       or
         $label$ (?whileLabel)
       end
@@ -544,13 +544,13 @@ rule <midrange_structured_instruction>
         !?ioNeedsComputedGoto2,
         !?ioNeedsComputedGoto4,
       !?ioLabelMap)
-      whilePartList ++= @(whileCondition, instructionList, @Location.here)
+      whilePartList ++= .(whileCondition, instructionList, Location.here)
     while
     end
     $end$
-    let @LocatedString endDoLabel
+    let endDoLabel : LocatedString
     select
-      endDoLabel = @("", .here)
+      endDoLabel = .("", .here)
     or
       $label$ (?endDoLabel)
     end
@@ -558,28 +558,28 @@ rule <midrange_structured_instruction>
       error endDoLabel : "'end' label does not match 'do' label, it should be "
          + (if doLabel.string != "" then doLabel.string else "empty" end)
     end
-    outInstruction = @midrange_instruction_do_while (
+    outInstruction = Midrange_instruction_do_while (
       instructionLocation,
       repeatedInstructionList,
       endOfRepeatedInstructionList,
       whilePartList)
   or
     $mnop$
-    let @Location instructionLocation = @Location.here
-    $integer$ (?let @LocatedU32 occurrenceFactor)
-    outInstruction = @midrange_instruction_MNOP ( instructionLocation, occurrenceFactor)
+    let instructionLocation : Location = Location.here
+    $integer$ (?let occurrenceFactor : LocatedU32)
+    outInstruction = Midrange_instruction_MNOP ( instructionLocation, occurrenceFactor)
   or
     $jsr$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName)
-    outInstruction = @midrange_instruction_JSR (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString)
+    outInstruction = Midrange_instruction_JSR (
       instructionLocation,
       targetLabelName)
   or
     $jump$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName)
-    outInstruction = @midrange_instruction_JUMP (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString)
+    outInstruction = Midrange_instruction_JUMP (
       instructionLocation,
       targetLabelName)
   end
@@ -588,28 +588,28 @@ rule <midrange_structured_instruction>
 //----------------------------------------------------*
 
 rule <midrange_structured_if_instruction>
-  (let @LocatedString ifLabel,
-  !@midrange_instruction outInstruction,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4,
-  ?!@labelMap ioLabelMap
+  (let ifLabel : LocatedString,
+  !outInstruction : Midrange_instruction,
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool,
+  ?!ioLabelMap : LabelMap
 
 ) {
-  let @Location instructionLocation = @Location.here
+  let instructionLocation : Location = Location.here
   <midrange_condition_expression> (?let structured_if_condition)
   <midrange_instruction_list>(
     ?let thenInstructionList,
     !?ioNeedsComputedGoto2,
     !?ioNeedsComputedGoto4,
     !?ioLabelMap)
-  var [@midrange_instruction] elseInstructionList
+  var elseInstructionList : [Midrange_instruction]
   select
-    elseInstructionList = [@midrange_instruction] ()
+    elseInstructionList = [Midrange_instruction] ()
   or
     $elsif$
-    let @LocatedString elsifIfLabel
+    let elsifIfLabel : LocatedString
     select
-      elsifIfLabel = @("", .here)
+      elsifIfLabel = .("", .here)
     or
       $label$ (?elsifIfLabel)
     end
@@ -623,13 +623,13 @@ rule <midrange_structured_if_instruction>
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
-    elseInstructionList = [@midrange_instruction] ()
+    elseInstructionList = [Midrange_instruction] ()
     elseInstructionList ++= elsifPartInstruction
   or
     $else$
-    let @LocatedString elseLabel
+    let elseLabel : LocatedString
     select
-      elseLabel = @("", .here)
+      elseLabel = .("", .here)
     or
       $label$ (?elseLabel)
     end
@@ -643,8 +643,8 @@ rule <midrange_structured_if_instruction>
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
   end
-  let @Location endOfElsePartLocation = @Location.here
-  outInstruction = @midrange_instruction_structured_if (
+  let endOfElsePartLocation : Location = Location.here
+  outInstruction = Midrange_instruction_structured_if (
     instructionLocation,
     structured_if_condition,
     thenInstructionList,
@@ -654,9 +654,9 @@ rule <midrange_structured_if_instruction>
 
 //----------------------------------------------------*
 
-rule <midrange_simple_instruction> (!@midrange_instruction outInstruction ) {
+rule <midrange_simple_instruction> (!outInstruction : Midrange_instruction ) {
   select
-    let @midrange_instruction_FD_base_code baseCode
+    let baseCode : Midrange_instruction_FD_base_code
     select
       $addwf$
       baseCode = .addwf
@@ -694,10 +694,10 @@ rule <midrange_simple_instruction> (!@midrange_instruction outInstruction ) {
       $xorwf$
       baseCode = .xorwf
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     <register_parsing> (?let registerExpression)
     <optional_w_as_dest> (?let w_isdestination)
-    outInstruction = @midrange_instruction_FD (
+    outInstruction = Midrange_instruction_FD (
       instructionLocation,
       baseCode,
       registerExpression,
@@ -710,91 +710,91 @@ rule <midrange_simple_instruction> (!@midrange_instruction outInstruction ) {
     end
   or
     $movf$
-    let @Location instructionLocation = .here
+    let instructionLocation : Location = .here
     $*$
     $,$
     <register_parsing> (?let registerName)
-    outInstruction = @midrange_instruction_FD (
+    outInstruction = Midrange_instruction_FD (
       instructionLocation,
       .movf,
       registerName,
       false // W is not destination
     )
   or
-    let @midrange_F_instruction_base_code fainstruction
+    let fainstruction : Midrange_F_instruction_base_code
     select
       $clrf$
-      fainstruction = @midrange_F_instruction_base_code. clrf
+      fainstruction = Midrange_F_instruction_base_code. clrf
     or
       $movwf$
-      fainstruction = @midrange_F_instruction_base_code. movwf
+      fainstruction = Midrange_F_instruction_base_code. movwf
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <register_parsing> (?let registerExpression)
-    outInstruction = @midrange_instruction_F (
+    outInstruction = Midrange_instruction_F (
       instructionLocation,
       fainstruction,
       registerExpression)
   or
-    let @midrange_bit_oriented_op bitOrientedOp
+    let bitOrientedOp : Midrange_bit_oriented_op
     select
-      $bcf$ ; bitOrientedOp = @midrange_bit_oriented_op. bcf
+      $bcf$ ; bitOrientedOp = Midrange_bit_oriented_op. bcf
     or
-      $bsf$ ; bitOrientedOp = @midrange_bit_oriented_op. bsf
+      $bsf$ ; bitOrientedOp = Midrange_bit_oriented_op. bsf
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <register_parsing> (?let registerExpression)
     $.$
     <bit_number_parsing> (?let bitNumberExpression)
-    outInstruction = @midrange_instruction_FB (
+    outInstruction = Midrange_instruction_FB (
       instructionLocation,
       bitOrientedOp,
       registerExpression,
       bitNumberExpression)
   or
     $goto$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @midrange_instruction_GOTO (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Midrange_instruction_GOTO (
       instructionLocation,
       targetLabelName)
   or
     $call$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @midrange_instruction_CALL (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Midrange_instruction_CALL (
       instructionLocation,
       targetLabelName)
   or
     $clrw$
-    outInstruction = @midrange_instruction_CLRW ( @Location.here)
+    outInstruction = Midrange_instruction_CLRW ( Location.here)
   or
     $clrwdt$
-    outInstruction = @midrange_instruction_CLRWDT ( @Location.here)
+    outInstruction = Midrange_instruction_CLRWDT ( Location.here)
   or
     $nop$
-    outInstruction = @midrange_instruction_NOP ( @Location.here)
+    outInstruction = Midrange_instruction_NOP ( Location.here)
   or
     $sleep$
-    outInstruction = @midrange_instruction_SLEEP ( @Location.here)
+    outInstruction = Midrange_instruction_SLEEP ( Location.here)
   or
-    let @midrange_literal_instruction_opcode literalInstruction
+    let literalInstruction : Midrange_literal_instruction_opcode
     select
-      $addlw$ ; literalInstruction = @midrange_literal_instruction_opcode. addlw
+      $addlw$ ; literalInstruction = Midrange_literal_instruction_opcode. addlw
     or
-      $andlw$ ; literalInstruction = @midrange_literal_instruction_opcode. andlw
+      $andlw$ ; literalInstruction = Midrange_literal_instruction_opcode. andlw
     or
-      $iorlw$ ; literalInstruction = @midrange_literal_instruction_opcode. iorlw
+      $iorlw$ ; literalInstruction = Midrange_literal_instruction_opcode. iorlw
     or
-      $movlw$ ; literalInstruction = @midrange_literal_instruction_opcode. movlw
+      $movlw$ ; literalInstruction = Midrange_literal_instruction_opcode. movlw
     or
-      $sublw$ ; literalInstruction = @midrange_literal_instruction_opcode. sublw
+      $sublw$ ; literalInstruction = Midrange_literal_instruction_opcode. sublw
     or
-      $xorlw$ ; literalInstruction = @midrange_literal_instruction_opcode. xorlw
+      $xorlw$ ; literalInstruction = Midrange_literal_instruction_opcode. xorlw
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <immediate_expression> (?let expression)
-    outInstruction = @midrange_instruction_literalOperation (
+    outInstruction = Midrange_instruction_literalOperation (
       instructionLocation,
       literalInstruction,
       expression)
@@ -804,40 +804,40 @@ rule <midrange_simple_instruction> (!@midrange_instruction outInstruction ) {
 //----------------------------------------------------*
 
 rule <midrange_condition_factor>
-  (!@midrange_conditionExpression outCondition ) {
+  (!outCondition : Midrange_conditionExpression ) {
   $!$
   <midrange_condition_factor> (?let condition)
-  outCondition = @midrange_negateCondition ( condition)
+  outCondition = Midrange_negateCondition ( condition)
 }
 
 //----------------------------------------------------*
 
 rule <midrange_condition_factor>
-  (!@midrange_conditionExpression outCondition ) {
+  (!outCondition : Midrange_conditionExpression ) {
   <midrange_condition_expression> (? outCondition)
 }
 
 //----------------------------------------------------*
 
 rule <midrange_condition_factor>
-  (!@midrange_conditionExpression outCondition ) {
+  (!outCondition : Midrange_conditionExpression ) {
   select
-    let @Bool isIncrement
+    let isIncrement : Bool
     select
       $incf$ ; isIncrement = true
     or
       $decf$ ; isIncrement = false
     end
     <register_parsing> (?let registerExpression)
-    let @Bool w_isdestination
+    let w_isdestination : Bool
     select
       w_isdestination = false
     or
       $,$ ; $w$ ; w_isdestination = true
     end
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
-    let @Bool branchIfZero
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
+    let branchIfZero : Bool
     if condition == "Z" then
       branchIfZero = true
     elsif condition == "NZ" then
@@ -847,7 +847,7 @@ rule <midrange_condition_factor>
       + "' condition; valid ones are: 'z' and 'nz'"
       spoil branchIfZero
     end
-    outCondition = @midrange_incDecRegisterInCondition (
+    outCondition = Midrange_incDecRegisterInCondition (
       registerExpression,
       isIncrement,
       w_isdestination,
@@ -856,7 +856,7 @@ rule <midrange_condition_factor>
     <register_parsing> (?let registerExpression)
     $.$
     <bit_number_parsing> (?let bitNumberExpression)
-    outCondition = @midrange_bitTest_in_structured_if_condition (
+    outCondition = Midrange_bitTest_in_structured_if_condition (
       registerExpression,
       bitNumberExpression
     )
@@ -866,16 +866,16 @@ rule <midrange_condition_factor>
 //----------------------------------------------------*
 
 rule <midrange_condition_expression>
-  (!@midrange_conditionExpression outCondition ) {
+  (!outCondition : Midrange_conditionExpression ) {
   $($
   <midrange_condition_term> (? outCondition)
   repeat
   while
     $|$
     <midrange_condition_term> (?let c)
-    let @midrange_conditionExpression rc = @midrange_negateCondition ( c)
-    let @midrange_conditionExpression lc = @midrange_negateCondition ( outCondition)
-    outCondition = @midrange_negateCondition ( @midrange_andCondition ( lc, rc))
+    let rc : Midrange_conditionExpression = Midrange_negateCondition ( c)
+    let lc : Midrange_conditionExpression = Midrange_negateCondition ( outCondition)
+    outCondition = Midrange_negateCondition ( Midrange_andCondition ( lc, rc))
   end
   $)$
 }
@@ -883,13 +883,13 @@ rule <midrange_condition_expression>
 //----------------------------------------------------*
 
 rule <midrange_condition_term>
-  (!@midrange_conditionExpression outCondition ) {
+  (!outCondition : Midrange_conditionExpression ) {
   <midrange_condition_factor> (? outCondition)
   repeat
   while
     $&$
     <midrange_condition_factor> (?let c)
-    outCondition = @midrange_andCondition ( outCondition, c)
+    outCondition = Midrange_andCondition ( outCondition, c)
   end
 }
 

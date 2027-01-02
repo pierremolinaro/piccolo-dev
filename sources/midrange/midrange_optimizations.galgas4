@@ -4,19 +4,19 @@
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-func @midrange_intermediate_instruction.isLABELorORG () -> @Bool {
+func Midrange_intermediate_instruction.isLABELorORG () -> Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_pseudo_ORG.isLABELorORG () -> @Bool {
+override func Midrange_intermediate_pseudo_ORG.isLABELorORG () -> Bool {
   result = true
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_pseudo_LABEL.isLABELorORG () -> @Bool {
+override func Midrange_intermediate_pseudo_LABEL.isLABELorORG () -> Bool {
   result = true
 }
 
@@ -26,13 +26,13 @@ override func @midrange_intermediate_pseudo_LABEL.isLABELorORG () -> @Bool {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-func @midrange_intermediate_instruction.isNULL () -> @Bool {
+func Midrange_intermediate_instruction.isNULL () -> Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_NULL.isNULL () -> @Bool {
+override func Midrange_intermediate_NULL.isNULL () -> Bool {
   result = true
 }
 
@@ -42,36 +42,36 @@ override func @midrange_intermediate_NULL.isNULL () -> @Bool {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_instruction.enterReferencedLabel (?!@StringSet _ioReferencedLabelSet ) {
+proc Midrange_intermediate_instruction.enterReferencedLabel (?!_ioReferencedLabelSet : StringSet ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_JUMP.enterReferencedLabel (?!@StringSet ioReferencedLabelSet ) {
+override proc Midrange_intermediate_JUMP.enterReferencedLabel (?!ioReferencedLabelSet : StringSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_GOTO.enterReferencedLabel (?!@StringSet ioReferencedLabelSet ) {
+override proc Midrange_intermediate_GOTO.enterReferencedLabel (?!ioReferencedLabelSet : StringSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_CALL.enterReferencedLabel (?!@StringSet ioReferencedLabelSet ) {
+override proc Midrange_intermediate_CALL.enterReferencedLabel (?!ioReferencedLabelSet : StringSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_JSR.enterReferencedLabel (?!@StringSet ioReferencedLabelSet ) {
+override proc Midrange_intermediate_JSR.enterReferencedLabel (?!ioReferencedLabelSet : StringSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel.string
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_incDecRegisterInCondition.enterReferencedLabel (?!@StringSet ioReferencedLabelSet ) {
+override proc Midrange_intermediate_incDecRegisterInCondition.enterReferencedLabel (?!ioReferencedLabelSet : StringSet ) {
   ioReferencedLabelSet ++= self.mTargetLabel
 }
 
@@ -81,14 +81,14 @@ override proc @midrange_intermediate_incDecRegisterInCondition.enterReferencedLa
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-func @midrange_intermediate_instruction.isSkippingInstruction () -> @Bool {
+func Midrange_intermediate_instruction.isSkippingInstruction () -> Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
 override
-func @midrange_intermediate_instruction_BitTestSkip.isSkippingInstruction () -> @Bool {
+func Midrange_intermediate_instruction_BitTestSkip.isSkippingInstruction () -> Bool {
   result = true
 }
 
@@ -99,38 +99,38 @@ func @midrange_intermediate_instruction_BitTestSkip.isSkippingInstruction () -> 
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-func @midrange_intermediate_instruction.nextInstructionIsReachable () -> @Bool {
+func Midrange_intermediate_instruction.nextInstructionIsReachable () -> Bool {
   result = true
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_JUMP.nextInstructionIsReachable () -> @Bool {
+override func Midrange_intermediate_JUMP.nextInstructionIsReachable () -> Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_GOTO.nextInstructionIsReachable () -> @Bool {
+override func Midrange_intermediate_GOTO.nextInstructionIsReachable () -> Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_instruction_RETURN.nextInstructionIsReachable () -> @Bool {
+override func Midrange_intermediate_instruction_RETURN.nextInstructionIsReachable () -> Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_instruction_RETFIE.nextInstructionIsReachable () -> @Bool {
+override func Midrange_intermediate_instruction_RETFIE.nextInstructionIsReachable () -> Bool {
   result = false
 }
 
 //----------------------------------------------------------------------------*
 
-override func @midrange_intermediate_instruction_literalOperation.nextInstructionIsReachable () -> @Bool {
-  result = self.mLiteralInstruction != @midrange_literal_instruction_opcode. retlw
+override func Midrange_intermediate_instruction_literalOperation.nextInstructionIsReachable () -> Bool {
+  result = self.mLiteralInstruction != Midrange_literal_instruction_opcode. retlw
 }
 
 //----------------------------------------------------------------------------*
@@ -139,34 +139,34 @@ override func @midrange_intermediate_instruction_literalOperation.nextInstructio
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_instruction.defineLabel
-  (?!@symbolTableForOptimizations _ioRoutineSymbolTable,
-  let @U32 _inLineIndex ) {
+proc Midrange_intermediate_instruction.defineLabel
+  (?!_ioRoutineSymbolTable : SymbolTableForOptimizations,
+  let _inLineIndex : U32 ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_LABEL.defineLabel
-  (?!@symbolTableForOptimizations ioRoutineSymbolTable,
-  let @U32 inLineIndex ) {
+proc Midrange_intermediate_pseudo_LABEL.defineLabel
+  (?!ioRoutineSymbolTable : SymbolTableForOptimizations,
+  let inLineIndex : U32 ) {
   !?ioRoutineSymbolTable.insertKey (self.mLabel, inLineIndex, self.mIsDeletable)
 }
 
 //----------------------------------------------------------------------------*
 
 proc findMidRangeFirstInstructionFromAddress
-  (let @U32 inLineIndex,
-  let [@midrange_intermediate_instruction] inGeneratedInstructionList,
-  !@midrange_intermediate_instruction outFirstInstruction ) {
+  (let inLineIndex : U32,
+  let inGeneratedInstructionList : [Midrange_intermediate_instruction],
+  !outFirstInstruction : Midrange_intermediate_instruction ) {
 //--- Line Index
-  var @U32 currentAddress = inLineIndex
+  var currentAddress : U32 = inLineIndex
 //--- Find first executable instruction
-  outFirstInstruction = @midrange_intermediate_NULL () // By default, no instruction
-  var @Bool found = false
+  outFirstInstruction = Midrange_intermediate_NULL () // By default, no instruction
+  var found : Bool = false
   loop while (currentAddress < inGeneratedInstructionList.count) & not found
   do
-    if let instr = inGeneratedInstructionList [currentAddress] as? @midrange_intermediate_actualInstruction then
+    if let instr = inGeneratedInstructionList [currentAddress] as? Midrange_intermediate_actualInstruction then
       outFirstInstruction = instr
       found = true
     else
@@ -178,25 +178,25 @@ proc findMidRangeFirstInstructionFromAddress
 //----------------------------------------------------------------------------*
 
 proc findMidRangeFirstInstructionOrLabelFromAddress
-  (let @U32 inLineIndex,
-  let [@midrange_intermediate_instruction] inGeneratedInstructionList,
-  !@midrange_intermediate_instruction outFirstInstruction,
-  !@StringSet outReachedLabelSet ) {
-  outReachedLabelSet = @StringSet ()
+  (let inLineIndex : U32,
+  let inGeneratedInstructionList : [Midrange_intermediate_instruction],
+  !outFirstInstruction : Midrange_intermediate_instruction,
+  !outReachedLabelSet : StringSet ) {
+  outReachedLabelSet = StringSet ()
 //--- Line Index
-  var @U32 currentAddress = inLineIndex
+  var currentAddress : U32 = inLineIndex
 //--- Find first executable instruction
-  outFirstInstruction = @midrange_intermediate_NULL () // By default, no instruction
-  var @Bool found = false
+  outFirstInstruction = Midrange_intermediate_NULL () // By default, no instruction
+  var found : Bool = false
   loop while (currentAddress < inGeneratedInstructionList.count) & not found do
     let instruction = inGeneratedInstructionList [currentAddress]
-    if let instr = instruction as? @midrange_intermediate_actualInstruction then
+    if let instr = instruction as? Midrange_intermediate_actualInstruction then
       outFirstInstruction = instr
       found = true
-    elsif let instr = instruction as? @midrange_intermediate_pseudo_ORG then
+    elsif let instr = instruction as? Midrange_intermediate_pseudo_ORG then
       outFirstInstruction = instr
       found = true
-    elsif let instr = instruction as? @midrange_intermediate_pseudo_LABEL then
+    elsif let instr = instruction as? Midrange_intermediate_pseudo_LABEL then
       outFirstInstruction = instr
       outReachedLabelSet ++= instr.mLabel.string
       currentAddress += 1
@@ -212,39 +212,39 @@ proc findMidRangeFirstInstructionOrLabelFromAddress
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_JUMP.optimizeJUMP
-  (let @symbolTableForOptimizations inSymbolTable,
-  let @U32 inLineIndex,
-  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioOptimizationsDone ) {
+proc Midrange_intermediate_JUMP.optimizeJUMP
+  (let inSymbolTable : SymbolTableForOptimizations,
+  let inLineIndex : U32,
+  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioOptimizationsDone : Bool ) {
 //--- The JUMP goes to the next instruction ?
-  findMidRangeFirstInstructionOrLabelFromAddress ( inLineIndex+1, ioGeneratedInstructionList, ?*, ?let reachedLabelSet )
+  findMidRangeFirstInstructionOrLabelFromAddress ( inLineIndex+1, ioGeneratedInstructionList, ?_, ?let reachedLabelSet )
 //  log  as? @ ; log inLineIndex ;
   if reachedLabelSet.contains (self.mTargetLabel.string) then
-    ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_NULL ()
+    ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_NULL ()
     ioListFileContents += "  line " + inLineIndex.string + ": JUMP branching to next instruction deleted\n"
   else
   //--- Find destination label definition line
-    inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 line, ?*)
+    inSymbolTable.searchKey (self.mTargetLabel, ?let U32 line, ?_)
   //--- Find first executable instruction
     findMidRangeFirstInstructionFromAddress ( line + 1, ioGeneratedInstructionList, ?let firstInstruction )
   //--- Optimization from found first instruction
-    if let * = firstInstruction as? @midrange_intermediate_instruction_RETURN then
-      ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_instruction_RETURN (self.mInstructionLocation)
+    if let _ = firstInstruction as? Midrange_intermediate_instruction_RETURN then
+      ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_instruction_RETURN (self.mInstructionLocation)
       ioOptimizationsDone = true
       ioListFileContents += "  line " + inLineIndex.string + ": JUMP branching to RETURN replaced by RETURN\n"
-    elsif let literalOp = firstInstruction as? @midrange_intermediate_instruction_literalOperation then
+    elsif let literalOp = firstInstruction as? Midrange_intermediate_instruction_literalOperation then
 //    case == @midrange_intermediate_instruction_literalOperation literalOp :
-      if literalOp.mLiteralInstruction == @midrange_literal_instruction_opcode. retlw then
+      if literalOp.mLiteralInstruction == Midrange_literal_instruction_opcode. retlw then
         ioGeneratedInstructionList [inLineIndex] = literalOp
         ioOptimizationsDone = true
         ioListFileContents += "  line " + inLineIndex.string + ": JUMP branching to RETLW replaced by RETLW\n"
       end
-    elsif let jump = firstInstruction as? @midrange_intermediate_JUMP then
+    elsif let jump = firstInstruction as? Midrange_intermediate_JUMP then
 //    case == @midrange_intermediate_JUMP jump :
       if self.mTargetLabel != jump.mTargetLabel then
-        ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_JUMP (self.mInstructionLocation, jump.mTargetLabel, .noChange, .noChange)
+        ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_JUMP (self.mInstructionLocation, jump.mTargetLabel, .noChange, .noChange)
         ioOptimizationsDone = true
         ioListFileContents += "  line " + inLineIndex.string + ": JUMP branching to JUMP replaced by JUMP\n"
       end
@@ -255,50 +255,50 @@ proc @midrange_intermediate_JUMP.optimizeJUMP
 
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_GOTO.optimizeGOTO
-  (let @symbolTableForOptimizations inSymbolTable,
-  let @U32 inLineIndex,
-  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioOptimizationsDone ) {
+proc Midrange_intermediate_GOTO.optimizeGOTO
+  (let inSymbolTable : SymbolTableForOptimizations,
+  let inLineIndex : U32,
+  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioOptimizationsDone : Bool ) {
 //  message "GOTO (line " . inLineIndex.string . ")\n" ;
 //--- The GOTO goes to the next instruction ?
-  findMidRangeFirstInstructionOrLabelFromAddress ( inLineIndex+1, ioGeneratedInstructionList, ?*, ?let reachedLabelSet)
+  findMidRangeFirstInstructionOrLabelFromAddress ( inLineIndex+1, ioGeneratedInstructionList, ?_, ?let reachedLabelSet)
 //  log reachedLabelSet ; log inLineIndex ;
   if reachedLabelSet.contains (self.mTargetLabel.string) then
-    ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_NULL ()
+    ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_NULL ()
     ioListFileContents += "  line " + inLineIndex.string + ": GOTO branching to next instruction deleted\n"
   else
   //--- Find destination label definition line
-    inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 line, ?*)
+    inSymbolTable.searchKey (self.mTargetLabel, ?let U32 line, ?_)
   //--- Find first executable instruction
     findMidRangeFirstInstructionFromAddress ( line + 1, ioGeneratedInstructionList, ?let firstInstruction )
   //--- Optimization from found first instruction
 //    log firstInstruction ;
-    if let * = firstInstruction as? @midrange_intermediate_instruction_RETURN then
+    if let _ = firstInstruction as? Midrange_intermediate_instruction_RETURN then
 //    cast firstInstruction
 //    case == @midrange_intermediate_instruction_RETURN :
-      ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_instruction_RETURN (self.mInstructionLocation)
+      ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_instruction_RETURN (self.mInstructionLocation)
       ioOptimizationsDone = true
       ioListFileContents += "  line " + inLineIndex.string + ": GOTO branching to RETURN replaced by RETURN\n"
-    elsif let literalOp = firstInstruction as? @midrange_intermediate_instruction_literalOperation then
+    elsif let literalOp = firstInstruction as? Midrange_intermediate_instruction_literalOperation then
 //    case == @midrange_intermediate_instruction_literalOperation literalOp :
-      if literalOp.mLiteralInstruction == @midrange_literal_instruction_opcode. retlw then
+      if literalOp.mLiteralInstruction == Midrange_literal_instruction_opcode. retlw then
         ioGeneratedInstructionList [inLineIndex] = literalOp
         ioOptimizationsDone = true
         ioListFileContents += "  line " + inLineIndex.string + ": GOTO branching to RETLW replaced by RETLW\n"
       end
-    elsif let jump = firstInstruction as? @midrange_intermediate_JUMP then
+    elsif let jump = firstInstruction as? Midrange_intermediate_JUMP then
 //    case == @midrange_intermediate_JUMP jump :
       if self.mTargetLabel != jump.mTargetLabel then
-        ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_JUMP (self.mInstructionLocation, jump.mTargetLabel, .noChange, .noChange)
+        ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_JUMP (self.mInstructionLocation, jump.mTargetLabel, .noChange, .noChange)
         ioOptimizationsDone = true
         ioListFileContents += "  line " + inLineIndex.string + ": GOTO branching to JUMP replaced by JUMP\n"
       end
-    elsif let goto = firstInstruction as? @midrange_intermediate_GOTO then
+    elsif let goto = firstInstruction as? Midrange_intermediate_GOTO then
 //    case == @midrange_intermediate_GOTO goto :
       if self.mTargetLabel != goto.mTargetLabel then
-        ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_GOTO ( self.mInstructionLocation, goto.mTargetLabel)
+        ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_GOTO ( self.mInstructionLocation, goto.mTargetLabel)
         ioOptimizationsDone = true
         ioListFileContents += "  line " + inLineIndex.string + ": GOTO branching to GOTO replaced by GOTO\n"
       end
@@ -309,19 +309,19 @@ proc @midrange_intermediate_GOTO.optimizeGOTO
 
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_instruction_literalOperation.optimizeMOVLW
-  (let @U32 inLineIndex,
-  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioOptimizationsDone ) {
-  if self.mLiteralInstruction == @midrange_literal_instruction_opcode. movlw then
+proc Midrange_intermediate_instruction_literalOperation.optimizeMOVLW
+  (let inLineIndex : U32,
+  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioOptimizationsDone : Bool ) {
+  if self.mLiteralInstruction == Midrange_literal_instruction_opcode. movlw then
   //--- Find first executable instruction
     findMidRangeFirstInstructionFromAddress ( inLineIndex + 1, ioGeneratedInstructionList, ?let firstInstruction )
   //--- Optimization from found first instruction
-    if let * = firstInstruction as? @midrange_intermediate_instruction_RETURN then
+    if let _ = firstInstruction as? Midrange_intermediate_instruction_RETURN then
 //    cast firstInstruction
 //    case == @midrange_intermediate_instruction_RETURN :
-      ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_instruction_literalOperation (self.mInstructionLocation, .retlw, self.mLiteralValue)
+      ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_instruction_literalOperation (self.mInstructionLocation, .retlw, self.mLiteralValue)
       ioOptimizationsDone = true
       ioListFileContents += "  line " + inLineIndex.string + ": MOVLW followed by RETURN replaced by RETLW\n"
 //    else
@@ -331,23 +331,23 @@ proc @midrange_intermediate_instruction_literalOperation.optimizeMOVLW
 
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_incDecRegisterInCondition.optimizeTestDecInc
-  (let @symbolTableForOptimizations inSymbolTable,
-  let @U32 inLineIndex,
-  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioOptimizationsDone ) {
+proc Midrange_intermediate_incDecRegisterInCondition.optimizeTestDecInc
+  (let inSymbolTable : SymbolTableForOptimizations,
+  let inLineIndex : U32,
+  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioOptimizationsDone : Bool ) {
 //  message "optimizeTestDecInc " . inLineIndex.string . "\n" ;
 //--- Find destination label definition line
-  inSymbolTable.searchKey (@LocatedString ( self.mTargetLabel, @Location.here), ?let @U32 line, ?*)
+  inSymbolTable.searchKey (LocatedString ( self.mTargetLabel, Location.here), ?let U32 line, ?_)
 //--- Find first executable instruction
   findMidRangeFirstInstructionFromAddress ( line + 1, ioGeneratedInstructionList, ?let firstInstruction )
 //--- Optimization from found first instruction
 //  log firstInstruction ;
-  if let jump = firstInstruction as? @midrange_intermediate_JUMP then
+  if let jump = firstInstruction as? Midrange_intermediate_JUMP then
 //  cast firstInstruction
 //  case == @midrange_intermediate_JUMP jump :
-    ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_incDecRegisterInCondition (
+    ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_incDecRegisterInCondition (
       self.mInstructionLocation,
       self.mRegisterDescription,
       jump.mTargetLabel.string,
@@ -373,9 +373,9 @@ proc @midrange_intermediate_incDecRegisterInCondition.optimizeTestDecInc
       ioListFileContents += "NZ"
     end
     ioListFileContents += ": branching to JUMP replaced by second JUMP label\n"
-  elsif let goto = firstInstruction as? @midrange_intermediate_GOTO then
+  elsif let goto = firstInstruction as? Midrange_intermediate_GOTO then
 //  case == @midrange_intermediate_GOTO goto :
-    ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_incDecRegisterInCondition (
+    ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_incDecRegisterInCondition (
       self.mInstructionLocation,
       self.mRegisterDescription,
       goto.mTargetLabel.string,
@@ -407,16 +407,16 @@ proc @midrange_intermediate_incDecRegisterInCondition.optimizeTestDecInc
 
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_instruction_BitTestSkip.optimizeBitTestSkip
-  (let @U32 inLineIndex,
-  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioOptimizationsDone
+proc Midrange_intermediate_instruction_BitTestSkip.optimizeBitTestSkip
+  (let inLineIndex : U32,
+  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioOptimizationsDone : Bool
 ) {
 //--- First following instruction is a JUMP ?
   var jumpLabel = "" // No By default
   var ok = false
-  if let jump = ioGeneratedInstructionList [inLineIndex + 1] as? @midrange_intermediate_JUMP then
+  if let jump = ioGeneratedInstructionList [inLineIndex + 1] as? Midrange_intermediate_JUMP then
 //  cast [ioGeneratedInstructionList mInstructionAtIndex !inLineIndex + 1]
 //  case == @midrange_intermediate_JUMP jump :
     jumpLabel = jump.mTargetLabel.string
@@ -425,7 +425,7 @@ proc @midrange_intermediate_instruction_BitTestSkip.optimizeBitTestSkip
   end
 //--- Get second following instruction
   if (ok) then
-    if let instruction = ioGeneratedInstructionList [inLineIndex + 2] as? @midrange_intermediate_actualInstruction then
+    if let instruction = ioGeneratedInstructionList [inLineIndex + 2] as? Midrange_intermediate_actualInstruction then
 //    cast [ioGeneratedInstructionList mInstructionAtIndex !inLineIndex + 2]
 //    case >= @midrange_intermediate_actualInstruction instruction :
       ok = instruction.instructionLength == 1
@@ -436,20 +436,20 @@ proc @midrange_intermediate_instruction_BitTestSkip.optimizeBitTestSkip
 //--- Get third following instruction
   if (ok) then
 //    let @midrange_intermediate_instruction thirdInstruction = @midrange_intermediate_NULL.new
-    findMidRangeFirstInstructionOrLabelFromAddress ( inLineIndex+3, ioGeneratedInstructionList, ?*, ?let reachedLabelSet )
+    findMidRangeFirstInstructionOrLabelFromAddress ( inLineIndex+3, ioGeneratedInstructionList, ?_, ?let reachedLabelSet )
     ok = reachedLabelSet.contains (jumpLabel)
   end
 //--- If Ok, perform optimization
   if ok then
   //--- Complement Bit test instruction (at inLineIndex)
-    ioGeneratedInstructionList [inLineIndex] = @midrange_intermediate_instruction_BitTestSkip (
+    ioGeneratedInstructionList [inLineIndex] = Midrange_intermediate_instruction_BitTestSkip (
       self.mInstructionLocation,
       not self.mSkipIfSet,
       self.mRegisterDescription,
       self.mBitNumber
     )
   //--- Delete instruction at (inLineIndex + 1)
-    ioGeneratedInstructionList [inLineIndex + 1] = @midrange_intermediate_NULL ()
+    ioGeneratedInstructionList [inLineIndex + 1] = Midrange_intermediate_NULL ()
   //---
     ioOptimizationsDone = true
   //--- Log
@@ -465,68 +465,68 @@ proc @midrange_intermediate_instruction_BitTestSkip.optimizeBitTestSkip
 //----------------------------------------------------------------------------*
 
 proc perform_midrange_optimizations
-  (?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents ) {
+  (?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  ?!ioListFileContents : String ) {
 //-------------------------------- List file
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "CODE OPTIMIZATION".leftAndRightPadding (117, ' ') + "*\n"
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
 //-------------------------------- Build label map
-  var symbolTable =@symbolTableForOptimizations ()
+  var symbolTable =SymbolTableForOptimizations ()
   for i in ioGeneratedInstructionList do(lineIndex)
     i.defineLabel (!?symbolTable, lineIndex)
   end
 //-------------------------------- Iterative optimizations
-  var @Bool optimizationsDone = true
-  var @U32 iteration = 0
+  var optimizationsDone : Bool = true
+  var iteration : U32 = 0
   loop while optimizationsDone do
     optimizationsDone = false
     iteration += 1
     ioListFileContents += "Pass " + iteration.string + ":\n"
   //--- Optimization loop
-    var @U32 idx = 0
+    var idx : U32 = 0
     loop while idx < ioGeneratedInstructionList.count do
       let instruction = ioGeneratedInstructionList [idx]
-      if let ipic_GOTO = instruction as? @midrange_intermediate_GOTO then
+      if let ipic_GOTO = instruction as? Midrange_intermediate_GOTO then
         ipic_GOTO.optimizeGOTO (symbolTable, idx, !?ioGeneratedInstructionList, !?ioListFileContents, !?optimizationsDone)
-      elsif let ipic_JUMP = instruction as? @midrange_intermediate_JUMP then
+      elsif let ipic_JUMP = instruction as? Midrange_intermediate_JUMP then
         ipic_JUMP.optimizeJUMP (symbolTable, idx, !?ioGeneratedInstructionList, !?ioListFileContents, !?optimizationsDone)
-      elsif let ipic_literal = instruction as? @midrange_intermediate_instruction_literalOperation then
+      elsif let ipic_literal = instruction as? Midrange_intermediate_instruction_literalOperation then
         ipic_literal.optimizeMOVLW (idx, !?ioGeneratedInstructionList, !?ioListFileContents, !?optimizationsDone)
-      elsif let ipic_decInc = instruction as? @midrange_intermediate_incDecRegisterInCondition then
+      elsif let ipic_decInc = instruction as? Midrange_intermediate_incDecRegisterInCondition then
         ipic_decInc.optimizeTestDecInc (symbolTable, idx, !?ioGeneratedInstructionList, !?ioListFileContents, !?optimizationsDone)
-      elsif let ipic_bitTestSkip = instruction as? @midrange_intermediate_instruction_BitTestSkip then
+      elsif let ipic_bitTestSkip = instruction as? Midrange_intermediate_instruction_BitTestSkip then
         ipic_bitTestSkip.optimizeBitTestSkip (idx, !?ioGeneratedInstructionList, !?ioListFileContents, !?optimizationsDone)
       end
       idx = idx + 1
     end
   //--- Delete non referenced labels
-    var referencedLabels =@StringSet ()
+    var referencedLabels =StringSet ()
     for i in ioGeneratedInstructionList do
       i.enterReferencedLabel (!?referencedLabels)
     end
     for s in symbolTable do
       if not referencedLabels.contains (s.lkey.string) then
-        symbolTable.searchKey (s.lkey, ?let @U32 definitionLine, ?*)
+        symbolTable.searchKey (s.lkey, ?let U32 definitionLine, ?_)
         ioListFileContents += "  line " + definitionLine.string + ": unreferenced label '" + s.lkey + "' is deleted\n"
-        ioGeneratedInstructionList [definitionLine] = @midrange_intermediate_NULL ()
-        !?symbolTable.removeKey (s.lkey, ?*, ?*)
+        ioGeneratedInstructionList [definitionLine] = Midrange_intermediate_NULL ()
+        !?symbolTable.removeKey (s.lkey, ?_, ?_)
       end
     end
   //--- Dead code elimination
-    var @Bool reachable = true
-    var @Bool skippingInstruction = false
-    var @Bool previousWasSkippingInstruction = false
+    var reachable : Bool = true
+    var skippingInstruction : Bool = false
+    var previousWasSkippingInstruction : Bool = false
     for i in ioGeneratedInstructionList do(idx)
        if reachable | previousWasSkippingInstruction then
          reachable = i.nextInstructionIsReachable
          previousWasSkippingInstruction = skippingInstruction
          skippingInstruction = i.isSkippingInstruction
        else
-         let @Bool isLABELorORG = i.isLABELorORG
+         let isLABELorORG : Bool = i.isLABELorORG
          if (not isLABELorORG) & (not i.isNULL) then
            ioListFileContents += "  line " + idx.string + ": unreachable instruction is deleted\n"
-           ioGeneratedInstructionList [idx] = @midrange_intermediate_NULL ()
+           ioGeneratedInstructionList [idx] = Midrange_intermediate_NULL ()
          elsif isLABELorORG then
            reachable = true
            previousWasSkippingInstruction = false
@@ -537,7 +537,7 @@ proc perform_midrange_optimizations
     if not optimizationsDone then
       ioListFileContents += "  No optimization\n\n"
     //--- Compute code size
-      var @U32 currentAddress = 0
+      var currentAddress : U32 = 0
       for i in ioGeneratedInstructionList do
         i.setCurrentAddress (!?currentAddress)
       end

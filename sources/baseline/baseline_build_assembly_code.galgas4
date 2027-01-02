@@ -4,46 +4,46 @@
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_NULL.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] _ioAssemblyInstructionList ) {
+override proc Baseline_intermediate_NULL.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!_ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_pseudo_PAGE.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_pseudo_ORG ( self.mPage * 512)
+override proc Baseline_intermediate_pseudo_PAGE.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_pseudo_ORG ( self.mPage * 512)
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_pseudo_BEGIN_ROUTINE.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_pseudo_BEGINOFROUTINE ( self.mRoutineName, self.mIsRegular)
+override proc Baseline_intermediate_pseudo_BEGIN_ROUTINE.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_pseudo_BEGINOFROUTINE ( self.mRoutineName, self.mIsRegular)
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_pseudo_END_ROUTINE.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_pseudo_ENDOFROUTINE ( self.mRoutineName, self.mPage)
+override proc Baseline_intermediate_pseudo_END_ROUTINE.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_pseudo_ENDOFROUTINE ( self.mRoutineName, self.mPage)
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_instruction_FD.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_instruction_FD (
+override proc Baseline_intermediate_instruction_FD.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_instruction_FD (
     self.mInstructionLocation,
     self.mInstruction,
     self.mRegisterDescription,
@@ -53,11 +53,11 @@ override proc @baseline_intermediate_instruction_FD.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_instruction_F.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_instruction_F (
+override proc Baseline_intermediate_instruction_F.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_instruction_F (
     self.mInstructionLocation,
     self.mInstruction,
     self.mRegisterDescription
@@ -66,11 +66,11 @@ override proc @baseline_intermediate_instruction_F.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_instruction_FB.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_instruction_FB (
+override proc Baseline_intermediate_instruction_FB.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_instruction_FB (
     self.mInstructionLocation,
     self.mInstruction,
     self.mRegisterDescription,
@@ -80,11 +80,11 @@ override proc @baseline_intermediate_instruction_FB.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_instruction_BitTestSkip.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_instruction_BitTestSkip (
+override proc Baseline_intermediate_instruction_BitTestSkip.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_instruction_BitTestSkip (
     self.mInstructionLocation,
     self.mSkipIfSet,
     self.mRegisterDescription,
@@ -94,11 +94,11 @@ override proc @baseline_intermediate_instruction_BitTestSkip.generateAssemblyCod
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_WO_OPERAND.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_WO_OPERAND (
+override proc Baseline_intermediate_WO_OPERAND.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_WO_OPERAND (
     self.mInstructionLocation,
     self.mInstruction
   )
@@ -106,11 +106,11 @@ override proc @baseline_intermediate_WO_OPERAND.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_TRIS.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_TRIS (
+override proc Baseline_intermediate_TRIS.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_TRIS (
     self.mInstructionLocation,
     self.mOperand,
     self.mOpcode
@@ -119,11 +119,11 @@ override proc @baseline_intermediate_TRIS.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_instruction_literalOperation.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_instruction_literalOperation (
+override proc Baseline_intermediate_instruction_literalOperation.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_instruction_literalOperation (
     self.mInstructionLocation,
     self.mInstruction,
     self.mLiteralValue
@@ -132,28 +132,28 @@ override proc @baseline_intermediate_instruction_literalOperation.generateAssemb
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_pseudo_LABEL.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_pseudo_LABEL (self.mLabel)
+override proc Baseline_intermediate_pseudo_LABEL.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_pseudo_LABEL (self.mLabel)
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_instruction_MNOP.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
+override proc Baseline_intermediate_instruction_MNOP.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
   if self.mOccurrenceFactor.u32 == 0 then
     warning self.mOccurrenceFactor: "No generated code"
   end
-  var @U32 idx = 0
+  var idx : U32 = 0
   loop while idx < self.mOccurrenceFactor.u32
   do
-    ioAssemblyInstructionList ++= @baseline_assembly_WO_OPERAND (
+    ioAssemblyInstructionList ++= Baseline_assembly_WO_OPERAND (
       self.mInstructionLocation,
-      @baseline_WO_OPERAND_group. nop
+      Baseline_WO_OPERAND_group. nop
     )
     idx += 1
   end
@@ -161,11 +161,11 @@ override proc @baseline_intermediate_instruction_MNOP.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_GOTO.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_GOTO (
+override proc Baseline_intermediate_GOTO.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_GOTO (
     self.mInstructionLocation,
     self.mTargetLabel
   )
@@ -173,22 +173,22 @@ override proc @baseline_intermediate_GOTO.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_JUMP.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression inSTATUSregister,
-  let @bitSliceTable inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
+override proc Baseline_intermediate_JUMP.generateAssemblyCode
+  (let inSTATUSregister : Baseline_intermediate_registerExpression,
+  let inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
 //---
-  var @U32 pageChangeFlags = self.mCurrentPage ^ self.mTargetPage
-  var @U32 targetPageFlags = self.mTargetPage
-  var @U32 idx = 0
+  var pageChangeFlags : U32 = self.mCurrentPage ^ self.mTargetPage
+  var targetPageFlags : U32 = self.mTargetPage
+  var idx : U32 = 0
   loop while pageChangeFlags != 0 do
     if (pageChangeFlags & 1) != 0 then
-      let @U32 bitIndex
+      let bitIndex : U32
       if inStatusRegisterBitSliceTable.contains ("PA") then
         inStatusRegisterBitSliceTable.searchKey
-          (@LocatedString ( "PA", self.mInstructionLocation),
-          ?let @U32 sliceIndex,
-          ?let @U32 sliceSize
+          (LocatedString ( "PA", self.mInstructionLocation),
+          ?let U32 sliceIndex,
+          ?let U32 sliceSize
         )
         if idx >= sliceSize then
           error self.mInstructionLocation : "internal error, idx (" + idx + ") >= sliceSize (" + sliceSize + ")"
@@ -196,9 +196,9 @@ override proc @baseline_intermediate_JUMP.generateAssemblyCode
         bitIndex = sliceIndex + idx
       elsif inStatusRegisterBitSliceTable.contains ("PA"+ idx) then
         inStatusRegisterBitSliceTable.searchKey
-          (@LocatedString ( "PA"+ idx, self.mInstructionLocation),
-          ?let @U32 sliceIndex,
-          ?let @U32 sliceSize
+          (LocatedString ( "PA"+ idx, self.mInstructionLocation),
+          ?let U32 sliceIndex,
+          ?let U32 sliceSize
         )
         if sliceSize != 1 then
           error self.mInstructionLocation : "internal error: sliceSize (" + sliceSize + ") != 1"
@@ -207,9 +207,9 @@ override proc @baseline_intermediate_JUMP.generateAssemblyCode
       else
         error self.mInstructionLocation : "internal error, cannot solve page bit addressing" spoil bitIndex
       end
-      ioAssemblyInstructionList ++= @baseline_assembly_instruction_FB (
+      ioAssemblyInstructionList ++= Baseline_assembly_instruction_FB (
         self.mInstructionLocation,
-        if (targetPageFlags & 1) != 0 then @baseline_bit_oriented_op. bsf else @baseline_bit_oriented_op. bcf end,
+        if (targetPageFlags & 1) != 0 then Baseline_bit_oriented_op. bsf else Baseline_bit_oriented_op. bcf end,
         inSTATUSregister,
         bitIndex
       )
@@ -218,7 +218,7 @@ override proc @baseline_intermediate_JUMP.generateAssemblyCode
     targetPageFlags = targetPageFlags / 2
     idx = idx + 1
   end
-  ioAssemblyInstructionList ++= @baseline_assembly_GOTO (
+  ioAssemblyInstructionList ++= Baseline_assembly_GOTO (
     self.mInstructionLocation,
     self.mTargetLabel
   )
@@ -226,11 +226,11 @@ override proc @baseline_intermediate_JUMP.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_CALL.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_CALL (
+override proc Baseline_intermediate_CALL.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_CALL (
     self.mInstructionLocation,
     self.mTargetLabel
   )
@@ -238,23 +238,23 @@ override proc @baseline_intermediate_CALL.generateAssemblyCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_intermediate_JSR.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression inSTATUSregister,
-  let @bitSliceTable inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
+override proc Baseline_intermediate_JSR.generateAssemblyCode
+  (let inSTATUSregister : Baseline_intermediate_registerExpression,
+  let inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
 //---
-  var @U32 pageChangeFlags = self.mCurrentPage ^ self.mTargetPage
-  var @U32 targetPageFlags = self.mTargetPage
-  var @U32 idx = 0
-  var pageRestoreInstructions =[@baseline_assembly_instruction] ()
+  var pageChangeFlags : U32 = self.mCurrentPage ^ self.mTargetPage
+  var targetPageFlags : U32 = self.mTargetPage
+  var idx : U32 = 0
+  var pageRestoreInstructions =[Baseline_assembly_instruction] ()
   loop while pageChangeFlags != 0 do
     if (pageChangeFlags & 1) != 0 then
-      let @U32 bitIndex
+      let bitIndex : U32
       if inStatusRegisterBitSliceTable.contains ("PA") then
         inStatusRegisterBitSliceTable.searchKey
-          (@LocatedString ( "PA", self.mInstructionLocation),
-          ?let @U32 sliceIndex,
-          ?let @U32 sliceSize
+          (LocatedString ( "PA", self.mInstructionLocation),
+          ?let U32 sliceIndex,
+          ?let U32 sliceSize
         )
         if idx >= sliceSize then
           error self.mInstructionLocation : "internal error, idx (" + idx + ") >= sliceSize (" + sliceSize + ")"
@@ -262,9 +262,9 @@ override proc @baseline_intermediate_JSR.generateAssemblyCode
         bitIndex = sliceIndex + idx
       elsif inStatusRegisterBitSliceTable.contains ("PA"+ idx) then
         inStatusRegisterBitSliceTable.searchKey
-          (@LocatedString ( "PA"+ idx, self.mInstructionLocation),
-          ?let @U32 sliceIndex,
-          ?let @U32 sliceSize
+          (LocatedString ( "PA"+ idx, self.mInstructionLocation),
+          ?let U32 sliceIndex,
+          ?let U32 sliceSize
         )
         if sliceSize != 1 then
           error self.mInstructionLocation : "internal error: sliceSize (" + sliceSize + ") != 1"
@@ -273,15 +273,15 @@ override proc @baseline_intermediate_JSR.generateAssemblyCode
       else
         error self.mInstructionLocation : "internal error, cannot solve page bit addressing" spoil bitIndex
       end
-      ioAssemblyInstructionList ++= @baseline_assembly_instruction_FB (
+      ioAssemblyInstructionList ++= Baseline_assembly_instruction_FB (
         self.mInstructionLocation,
-        if (targetPageFlags & 1) != 0 then @baseline_bit_oriented_op. bsf else @baseline_bit_oriented_op. bcf end,
+        if (targetPageFlags & 1) != 0 then Baseline_bit_oriented_op. bsf else Baseline_bit_oriented_op. bcf end,
         inSTATUSregister,
         bitIndex
       )
-      pageRestoreInstructions ++= @baseline_assembly_instruction_FB (
+      pageRestoreInstructions ++= Baseline_assembly_instruction_FB (
         self.mInstructionLocation,
-        if (targetPageFlags & 1) == 0 then @baseline_bit_oriented_op. bsf else @baseline_bit_oriented_op. bcf end,
+        if (targetPageFlags & 1) == 0 then Baseline_bit_oriented_op. bsf else Baseline_bit_oriented_op. bcf end,
         inSTATUSregister,
         bitIndex
       )
@@ -290,7 +290,7 @@ override proc @baseline_intermediate_JSR.generateAssemblyCode
     targetPageFlags = targetPageFlags / 2
     idx = idx + 1
   end
-  ioAssemblyInstructionList ++= @baseline_assembly_CALL (
+  ioAssemblyInstructionList ++= Baseline_assembly_CALL (
     self.mInstructionLocation,
     self.mTargetLabel
   )
@@ -301,11 +301,11 @@ override proc @baseline_intermediate_JSR.generateAssemblyCode
 
 //----------------------------------------------------*
 
-override proc @baseline_intermediate_incDecRegisterInCondition.generateAssemblyCode
-  (let @baseline_intermediate_registerExpression _inSTATUSregister,
-  let @bitSliceTable _inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
-  ioAssemblyInstructionList ++= @baseline_assembly_incDecRegisterInCondition (
+override proc Baseline_intermediate_incDecRegisterInCondition.generateAssemblyCode
+  (let _inSTATUSregister : Baseline_intermediate_registerExpression,
+  let _inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
+  ioAssemblyInstructionList ++= Baseline_assembly_incDecRegisterInCondition (
     self.mInstructionLocation,
     self.mRegisterDescription,
     self.mIncrement,
@@ -313,12 +313,12 @@ override proc @baseline_intermediate_incDecRegisterInCondition.generateAssemblyC
   )
 //---
   if self.mBranchIfZero then
-    ioAssemblyInstructionList ++= @baseline_assembly_SKIP (self.mInstructionLocation)
+    ioAssemblyInstructionList ++= Baseline_assembly_SKIP (self.mInstructionLocation)
   end
 //--- Generate GOTO instruction
-  ioAssemblyInstructionList ++= @baseline_assembly_GOTO (
+  ioAssemblyInstructionList ++= Baseline_assembly_GOTO (
     self.mInstructionLocation,
-    @LocatedString (self.mTargetLabel, self.mInstructionLocation)
+    LocatedString (self.mTargetLabel, self.mInstructionLocation)
   )
 }
 
@@ -328,11 +328,11 @@ override proc @baseline_intermediate_incDecRegisterInCondition.generateAssemblyC
 //----------------------------------------------------------------------------*
 
 proc build_baseline_assembly_code
-  (let [@baseline_intermediate_instruction] inGeneratedInstructionList,
-  let @actualConfigurationMap inActualConfigurationMap,
-  let @baseline_intermediate_registerExpression inSTATUSregister,
-  let @bitSliceTable inStatusRegisterBitSliceTable,
-  ?![@baseline_assembly_instruction] ioAssemblyInstructionList ) {
+  (let inGeneratedInstructionList : [Baseline_intermediate_instruction],
+  let inActualConfigurationMap : ActualConfigurationMap,
+  let inSTATUSregister : Baseline_intermediate_registerExpression,
+  let inStatusRegisterBitSliceTable : BitSliceTable,
+  ?!ioAssemblyInstructionList : [Baseline_assembly_instruction] ) {
 //-------------------------------- Build assembly code
   for i in  inGeneratedInstructionList do
     i.generateAssemblyCode (inSTATUSregister, inStatusRegisterBitSliceTable, !?ioAssemblyInstructionList)

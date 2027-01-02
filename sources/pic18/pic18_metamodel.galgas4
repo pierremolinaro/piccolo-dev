@@ -4,165 +4,163 @@
 //                                                                           *
 //---------------------------------------------------------------------------*
 
-map @bootloaderReservedRAMmap {
-  public let @LocatedU32 mReservedSize
+map BootloaderReservedRAMmap {
+  public let mReservedSize : LocatedU32
   #insertSetter insertKey #errorMessage "the reserved size for the '%K' bank is already declared"
-  #searchMethod searchKey #errorMessage "the reserved size for the '%K' bank is not declared"
+  #searchProc searchKey #errorMessage "the reserved size for the '%K' bank is not declared"
 }
 
 //----------------------------------------------------*
 
-abstract class @pic18PiccoloInstruction {
-  public let @Location mInstructionLocation
+abstract class Pic18PiccoloInstruction {
+  public let mInstructionLocation : Location
 
-  abstract proc analyze (let @U32 inAccessBankSplitOffset,
-                         ?![@ipic18Block] ioGeneratedBlockList,
-                         let @routineMap inRoutineMap,
-                         let @registerTable inRegisterTable,
-                         let @pic18_dataMap inDataMap,
-                         let @constantMap inConstantMap,
-                         let @pic18MacroMap inMacroMap,
-                         ?!@U32 ioLocalLabelIndex,
-                         ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-                         ?!@LocatedString ioBlockLabel,
-                         ?!@String ioListFileContents,
-                         ?!@U32 ioCurrentBank,
-                         let @Bool inShouldPreserveBSR,
-                         let @routineKind inRoutineKind,
-                         ?!@StringSet ioUsedRegisters)
+  abstract proc analyze (let inAccessBankSplitOffset : U32,
+                         ?!ioGeneratedBlockList : [Ipic18Block],
+                         let inRoutineMap : RoutineMap,
+                         let inRegisterTable : RegisterTable,
+                         let inDataMap : Pic18_dataMap,
+                         let inConstantMap : ConstantMap,
+                         let inMacroMap : Pic18MacroMap,
+                         ?!ioLocalLabelIndex : U32,
+                         ?!ioGeneratedInstructionList : [Ipic18SequentialInstructionWithMinMax],
+                         ?!ioBlockLabel : LocatedString,
+                         ?!ioListFileContents : String,
+                         ?!ioCurrentBank : U32,
+                         let inShouldPreserveBSR : Bool,
+                         let inRoutineKind : RoutineKind,
+                         ?!ioUsedRegisters : StringSet)
 
-  abstract proc addUsedRoutines (let @pic18MacroMap inMacroMap,
-                                 ?!@StringSet ioUsedRoutines)
-
-}
-
-//----------------------------------------------------*
-
-class @pic18Instruction_nobanksel : @pic18PiccoloInstruction {
-}
-
-//----------------------------------------------------*
-
-class @pic18Instruction_checknobank : @pic18PiccoloInstruction {
-}
-
-//----------------------------------------------------*
-
-class @pic18Instruction_checkbank : @pic18PiccoloInstruction {
-  public let @U32 mBankIndex
-}
-
-//----------------------------------------------------*
-
-abstract class @pic18PiccoloSimpleInstruction : @pic18PiccoloInstruction {
-
-  abstract proc analyzeSimpleInstruction (let @U32 _inAccessBankSplitOffset,
-                                          let @routineMap _inRoutineMap,
-                                          let @registerTable _inRegisterTable,
-                                          let @pic18_dataMap _inDataMap,
-                                          let @constantMap _inConstantMap,
-                                          ?!@U32 _ioCurrentBank,
-                                          let @Bool _inShouldPreserveBSR,
-                                          ?!@StringSet ioUsedRegisters,
-                                          !@ipic18SequentialInstruction outInstruction)
-}
-
-//----------------------------------------------------*
-
-class @pic18Instruction_banksel : @pic18PiccoloInstruction {
-  public let @LocatedU32 mBankIndex
-  public let @Bool mWarningOnUselessBanksel
-}
-
-//----------------------------------------------------*
-
-class @pic18Instruction_banksel_register : @pic18PiccoloInstruction {
-  public let @registerExpression mRegisterExpression
-  public let @Bool mWarningOnUselessBanksel
-}
-
-//----------------------------------------------------*
-
-class @pic18Instruction_savebank : @pic18PiccoloInstruction {
-  public let @registerExpression mRegister
-  public let [@pic18PiccoloInstruction] mInstructionList
-  public let @Location mEndOfSaveBankInstruction
-}
-
-//----------------------------------------------------*
-
-class @pic18Instruction_repetitionStatique : @pic18PiccoloInstruction {
-  public let @LocatedString mConstantName
-  public let @immediatExpression mLowerBoundExpression
-  public let @immediatExpression mUpperBoundExpression
-  public let [@pic18PiccoloInstruction] mInstructionList
-  public let @Location mEndOfInstruction
-}
-
-//----------------------------------------------------*
-
-//!Block Instruction
-
-//----------------------------------------------------*
-
-abstract class @abstractBlockTerminationForBlockInstruction {
-
-  abstract proc generateBlock (let @U32 inAccessBankSplitOffset,
-                               let @U32 inCurrentBank,
-                               let @registerTable inRegisterTable,
-                               let @constantMap inConstantMap,
-                               ?!@U32 ioLocalLabelIndex,
-                               ?![@ipic18Block] ioGeneratedBlockList,
-                               ?!@StringSet ioUsedRegisters,
-                               let @String inLabelForBlock,
-                               !@ipic18AbstractBlockTerminator outTerminator)
-
-  abstract proc addVisitedBlocks (?!@StringSet ioVisitedBlockSet,
-                                  let @blockInstructionBlockMap inBlockMap,
-                                  let @String inCurrentBlockName,
-                                  let @U32 inInitialBlockSetting,
-                                  ?!@blockInitialBankSelectionMap ioBlockInitialBankSelectionMap,
-                                  ?!@Bool ioContinuesInSequence,
-                                  ?!@Bool ioContinueAccessibilityExploration)
+  abstract proc addUsedRoutines (let inMacroMap : Pic18MacroMap,
+                                 ?!ioUsedRoutines : StringSet)
 
 }
 
 //----------------------------------------------------*
 
-class @exitBlockTerminationForBlockInstruction : @abstractBlockTerminationForBlockInstruction {
-  public let @Location mLocation
+class Pic18Instruction_nobanksel : Pic18PiccoloInstruction {
 }
 
 //----------------------------------------------------*
 
-class @gotoTerminationForBlockInstruction : @abstractBlockTerminationForBlockInstruction {
-  public let @LocatedString mNextBlock
+class Pic18Instruction_checknobank : Pic18PiccoloInstruction {
 }
 
 //----------------------------------------------------*
 
-class @testTerminationForBlockInstruction : @abstractBlockTerminationForBlockInstruction {
-  public let @pic18ConditionExpression mCondition
-  public let @abstractBlockTerminationForBlockInstruction mTrueTermination
-  public let @abstractBlockTerminationForBlockInstruction mFalseTermination
-  public let @Location mLocation
+class Pic18Instruction_checkbank : Pic18PiccoloInstruction {
+  public let mBankIndex : U32
 }
 
 //----------------------------------------------------*
 
-struct @pic18BlockInstructionBlock {
-  public let @LocatedString mBlockName
-  public let [@pic18PiccoloInstruction] mInstructionList
-  public let @abstractBlockTerminationForBlockInstruction mBlockTerminaisonForBlockInstruction
-  public let @Location mEndOfBlock
+abstract class Pic18PiccoloSimpleInstruction : Pic18PiccoloInstruction {
+
+  abstract proc analyzeSimpleInstruction (let _inAccessBankSplitOffset : U32,
+                                          let _inRoutineMap : RoutineMap,
+                                          let _inRegisterTable : RegisterTable,
+                                          let _inDataMap : Pic18_dataMap,
+                                          let _inConstantMap : ConstantMap,
+                                          ?!_ioCurrentBank : U32,
+                                          let _inShouldPreserveBSR : Bool,
+                                          ?!ioUsedRegisters : StringSet,
+                                          !outInstruction : Ipic18SequentialInstruction)
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_block : @pic18PiccoloInstruction {
-  public let @LocatedString mStartBlockName
-  public let [@pic18BlockInstructionBlock] mBlockList
-  public let @Location mEndOfBlockInstruction
+class Pic18Instruction_banksel : Pic18PiccoloInstruction {
+  public let mBankIndex : LocatedU32
+  public let mWarningOnUselessBanksel : Bool
+}
+
+//----------------------------------------------------*
+
+class Pic18Instruction_banksel_register : Pic18PiccoloInstruction {
+  public let mRegisterExpression : RegisterExpression
+  public let mWarningOnUselessBanksel : Bool
+}
+
+//----------------------------------------------------*
+
+class Pic18Instruction_savebank : Pic18PiccoloInstruction {
+  public let mRegister : RegisterExpression
+  public let mInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfSaveBankInstruction : Location
+}
+
+//----------------------------------------------------*
+
+class Pic18Instruction_repetitionStatique : Pic18PiccoloInstruction {
+  public let mConstantName : LocatedString
+  public let mLowerBoundExpression : ImmediatExpression
+  public let mUpperBoundExpression : ImmediatExpression
+  public let mInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfInstruction : Location
+}
+
+//----------------------------------------------------*
+//!   Block Instruction
+//----------------------------------------------------*
+
+abstract class AbstractBlockTerminationForBlockInstruction {
+
+  abstract proc generateBlock (let inAccessBankSplitOffset : U32,
+                               let inCurrentBank : U32,
+                               let inRegisterTable : RegisterTable,
+                               let inConstantMap : ConstantMap,
+                               ?!ioLocalLabelIndex : U32,
+                               ?!ioGeneratedBlockList : [Ipic18Block],
+                               ?!ioUsedRegisters : StringSet,
+                               let inLabelForBlock : String,
+                               !outTerminator : Ipic18AbstractBlockTerminator)
+
+  abstract proc addVisitedBlocks (?!ioVisitedBlockSet : StringSet,
+                                  let inBlockMap : BlockInstructionBlockMap,
+                                  let inCurrentBlockName : String,
+                                  let inInitialBlockSetting : U32,
+                                  ?!ioBlockInitialBankSelectionMap : BlockInitialBankSelectionMap,
+                                  ?!ioContinuesInSequence : Bool,
+                                  ?!ioContinueAccessibilityExploration : Bool)
+
+}
+
+//----------------------------------------------------*
+
+class ExitBlockTerminationForBlockInstruction : AbstractBlockTerminationForBlockInstruction {
+  public let mLocation : Location
+}
+
+//----------------------------------------------------*
+
+class GotoTerminationForBlockInstruction : AbstractBlockTerminationForBlockInstruction {
+  public let mNextBlock : LocatedString
+}
+
+//----------------------------------------------------*
+
+class TestTerminationForBlockInstruction : AbstractBlockTerminationForBlockInstruction {
+  public let mCondition : Pic18ConditionExpression
+  public let mTrueTermination : AbstractBlockTerminationForBlockInstruction
+  public let mFalseTermination : AbstractBlockTerminationForBlockInstruction
+  public let mLocation : Location
+}
+
+//----------------------------------------------------*
+
+struct Pic18BlockInstructionBlock {
+  public let mBlockName : LocatedString
+  public let mInstructionList : [Pic18PiccoloInstruction]
+  public let mBlockTerminaisonForBlockInstruction : AbstractBlockTerminationForBlockInstruction
+  public let mEndOfBlock : Location
+}
+
+//----------------------------------------------------*
+
+class Pic18Instruction_block : Pic18PiccoloInstruction {
+  public let mStartBlockName : LocatedString
+  public let mBlockList : [Pic18BlockInstructionBlock]
+  public let mEndOfBlockInstruction : Location
 }
 
 //----------------------------------------------------*
@@ -171,23 +169,23 @@ class @pic18Instruction_block : @pic18PiccoloInstruction {
 
 //----------------------------------------------------*
 
-abstract class @pic18AbstractCaseItem {
+abstract class Pic18AbstractCaseItem {
 
-  abstract proc analyzeCaseItem (let @registerTable inRegisterTable,
-                                 let @constantMap inConstantMap,
-                                 let @LocatedString inConditionTrueLabel,
-                                 let @String inIndexForLabels,
-                                 ?!@StringSet ioUsedRegisters,
-                                 ?!@caseConstantMap ioCaseConstantMap,
-                                 ?![@ipic18SequentialInstructionWithMinMax] ioGeneratedInstructionList,
-                                 ?![@ipic18Block] ioGeneratedBlockList,
-                                 ?!@LocatedString ioBlockLabel,
-                                 ?!@S64 ioLastComparisonValue)
+  abstract proc analyzeCaseItem (let inRegisterTable : RegisterTable,
+                                 let inConstantMap : ConstantMap,
+                                 let inConditionTrueLabel : LocatedString,
+                                 let inIndexForLabels : String,
+                                 ?!ioUsedRegisters : StringSet,
+                                 ?!ioCaseConstantMap : CaseConstantMap,
+                                 ?!ioGeneratedInstructionList : [Ipic18SequentialInstructionWithMinMax],
+                                 ?!ioGeneratedBlockList : [Ipic18Block],
+                                 ?!ioBlockLabel : LocatedString,
+                                 ?!ioLastComparisonValue : S64)
 }
 
 //----------------------------------------------------*
 
-enum @pic18Instruction_FDA_base_code_AST #equatable {
+enum Pic18Instruction_FDA_base_code_AST #equatable {
   case addwf  case addwfc  case andwf  case comf  case decf  case incf
   case iorwf  case movf  case rlcf  case rlncf  case rrcf  case rrncf
   case subfwb  case subwf  case subwfb  case swapf  case xorwf
@@ -195,55 +193,55 @@ enum @pic18Instruction_FDA_base_code_AST #equatable {
 
 //----------------------------------------------------*
 
-class @pic18Instruction_FDA : @pic18PiccoloSimpleInstruction {
-  public let @pic18Instruction_FDA_base_code_AST mInstruction_FDA_base_code
-  public let @registerExpression mRegisterExpression
-  public let @Bool m_W_isDestination
+class Pic18Instruction_FDA : Pic18PiccoloSimpleInstruction {
+  public let mInstruction_FDA_base_code : Pic18Instruction_FDA_base_code_AST
+  public let mRegisterExpression : RegisterExpression
+  public let m_W_isDestination : Bool
 }
 
 //----------------------------------------------------*
 
-enum @FA_instruction_base_code {
+enum FA_instruction_base_code {
   case clrf  case cpfseq  case cpfsgt  case cpfslt  case movwf  case mulwf  case negf  case setf  case tstfsz
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_FA : @pic18PiccoloSimpleInstruction {
-  public let @FA_instruction_base_code mFAinstruction
-  public let @registerExpression mRegisterExpression
+class Pic18Instruction_FA : Pic18PiccoloSimpleInstruction {
+  public let mFAinstruction : FA_instruction_base_code
+  public let mRegisterExpression : RegisterExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_MOVFF : @pic18PiccoloSimpleInstruction {
-  public let @registerExpression mSourceRegisterName
-  public let @registerExpression mDestinationRegisterName
+class Pic18Instruction_MOVFF : Pic18PiccoloSimpleInstruction {
+  public let mSourceRegisterName : RegisterExpression
+  public let mDestinationRegisterName : RegisterExpression
 }
 
 //----------------------------------------------------*
 
-enum @bit_oriented_op {
+enum Bit_oriented_op {
   case bcf  case bsf  case btg
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_FBA : @pic18PiccoloSimpleInstruction {
-  public let @bit_oriented_op mBitOrientedOp
-  public let @registerExpression mRegisterExpression
-  public let @bitNumberExpression mBitNumber
+class Pic18Instruction_FBA : Pic18PiccoloSimpleInstruction {
+  public let mBitOrientedOp : Bit_oriented_op
+  public let mRegisterExpression : RegisterExpression
+  public let mBitNumber : BitNumberExpression
 }
 
 //----------------------------------------------------*
 
-enum @conditional_branch #equatable {
+enum Conditional_branch #equatable {
   case bz  case bnz  case bn  case bnn  case bc  case bnc  case bov  case bnov
 }
 
 //----------------------------------------------------*
 
-enum @jumpInstructionKind #equatable {
+enum JumpInstructionKind #equatable {
   case ipicRelative
   case relative
   case absolute
@@ -251,36 +249,36 @@ enum @jumpInstructionKind #equatable {
 
 //----------------------------------------------------*
 
-class @pic18Instruction_JSR : @pic18PiccoloSimpleInstruction {
-  public let @LocatedString mTargetLabel
-  public let @jumpInstructionKind mKind
+class Pic18Instruction_JSR : Pic18PiccoloSimpleInstruction {
+  public let mTargetLabel : LocatedString
+  public let mKind : JumpInstructionKind
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_macro : @pic18PiccoloInstruction {
-  public let @LocatedString mMacroName
-  public let [@immediatLocatedExpression] mExpressionList
+class Pic18Instruction_macro : Pic18PiccoloInstruction {
+  public let mMacroName : LocatedString
+  public let mExpressionList : [ImmediatLocatedExpression]
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_JUMP : @pic18PiccoloInstruction {
-  public let @LocatedString mTargetLabel
-  public let @jumpInstructionKind mKind
+class Pic18Instruction_JUMP : Pic18PiccoloInstruction {
+  public let mTargetLabel : LocatedString
+  public let mKind : JumpInstructionKind
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_JUMPCC : @pic18PiccoloInstruction {
-  public let @LocatedString mTargetLabel
-  public let @conditional_branch mConditionalBranch
-  public let @Bool mIsBcc
+class Pic18Instruction_JUMPCC : Pic18PiccoloInstruction {
+  public let mTargetLabel : LocatedString
+  public let mConditionalBranch : Conditional_branch
+  public let mIsBcc : Bool
 }
 
 //----------------------------------------------------*
 
-enum @pic18InstructionWithNoOperandKind {
+enum Pic18InstructionWithNoOperandKind {
   case clrwdt
   case daw
   case nop
@@ -292,348 +290,348 @@ enum @pic18InstructionWithNoOperandKind {
 
 //----------------------------------------------------*
 
-class @pic18Instruction_withNoOperand : @pic18PiccoloSimpleInstruction {
-  public let @pic18InstructionWithNoOperandKind mKind
+class Pic18Instruction_withNoOperand : Pic18PiccoloSimpleInstruction {
+  public let mKind : Pic18InstructionWithNoOperandKind
 }
 
 //----------------------------------------------------*
 
-enum @literal_instruction_opcode #equatable {
+enum Literal_instruction_opcode #equatable {
   case addlw  case andlw  case iorlw  case movlw  case mullw  case sublw  case xorlw
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_literalOperation : @pic18PiccoloSimpleInstruction {
-  public let @literal_instruction_opcode mLiteralInstruction
-  public let @immediatExpression mImmediatExpression
+class Pic18Instruction_literalOperation : Pic18PiccoloSimpleInstruction {
+  public let mLiteralInstruction : Literal_instruction_opcode
+  public let mImmediatExpression : ImmediatExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_fnop : @pic18PiccoloSimpleInstruction {
-  public let @immediatExpression mImmediatExpression
+class Pic18Instruction_fnop : Pic18PiccoloSimpleInstruction {
+  public let mImmediatExpression : ImmediatExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_LFSR : @pic18PiccoloSimpleInstruction {
-  public let @LocatedU32 mFSRindex
-  public let @immediatExpression mImmediatExpression
+class Pic18Instruction_LFSR : Pic18PiccoloSimpleInstruction {
+  public let mFSRindex : LocatedU32
+  public let mImmediatExpression : ImmediatExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_LTBLPTR : @pic18PiccoloInstruction {
-  public let @immediatExpression mImmediatExpression
+class Pic18Instruction_LTBLPTR : Pic18PiccoloInstruction {
+  public let mImmediatExpression : ImmediatExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_LDATA8PTR : @pic18PiccoloInstruction {
-  public let @LocatedString mDataName
-  public let @LocatedU32 mDataIndex
+class Pic18Instruction_LDATA8PTR : Pic18PiccoloInstruction {
+  public let mDataName : LocatedString
+  public let mDataIndex : LocatedU32
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_LDATA16PTR : @pic18PiccoloInstruction {
-  public let @LocatedString mDataName
-  public let @LocatedU32 mDataIndex
+class Pic18Instruction_LDATA16PTR : Pic18PiccoloInstruction {
+  public let mDataName : LocatedString
+  public let mDataIndex : LocatedU32
 }
 
 //----------------------------------------------------*
 
-enum @tableAccessOption {
+enum TableAccessOption {
   case simpleAccess  case postIncrement  case postDecrement  case preIncrement
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_TBLRD : @pic18PiccoloSimpleInstruction {
-  public let @tableAccessOption mOption
+class Pic18Instruction_TBLRD : Pic18PiccoloSimpleInstruction {
+  public let mOption : TableAccessOption
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_TBLWT : @pic18PiccoloSimpleInstruction {
-  public let @tableAccessOption mOption
+class Pic18Instruction_TBLWT : Pic18PiccoloSimpleInstruction {
+  public let mOption : TableAccessOption
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_MNOP : @pic18PiccoloInstruction {
-  public let @LocatedU32 mOccurrenceFactor
+class Pic18Instruction_MNOP : Pic18PiccoloInstruction {
+  public let mOccurrenceFactor : LocatedU32
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_NOPBRA : @pic18PiccoloInstruction {
-  public let @LocatedU32 mOccurrenceFactor
+class Pic18Instruction_NOPBRA : Pic18PiccoloInstruction {
+  public let mOccurrenceFactor : LocatedU32
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_FOREVER : @pic18PiccoloInstruction {
-  public let [@pic18PiccoloInstruction] mInstructionList
-  public let @Location mEndOfInstructionList
+class Pic18Instruction_FOREVER : Pic18PiccoloInstruction {
+  public let mInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfInstructionList : Location
 }
 
 //----------------------------------------------------*
 
-enum @if_semi_colon_op {
+enum If_semi_colon_op {
   case cpfseq  case cpfsgt  case cpfslt  case tstfsz
 }
 
 //----------------------------------------------------*
 
-abstract class @pic18Instruction_IF_SEMI_COLON : @pic18PiccoloInstruction {
-  public let @pic18PiccoloSimpleInstruction mEmbeddedInstruction
+abstract class Pic18Instruction_IF_SEMI_COLON : Pic18PiccoloInstruction {
+  public let mEmbeddedInstruction : Pic18PiccoloSimpleInstruction
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_IF_FA_SEMI_COLON : @pic18Instruction_IF_SEMI_COLON {
-  public let @if_semi_colon_op mOpCode
-  public let @registerExpression mRegisterExpression
+class Pic18Instruction_IF_FA_SEMI_COLON : Pic18Instruction_IF_SEMI_COLON {
+  public let mOpCode : If_semi_colon_op
+  public let mRegisterExpression : RegisterExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_IF_BitTest : @pic18Instruction_IF_SEMI_COLON {
-  public let @Bool mSkipIfSet
-  public let @registerExpression mRegisterExpression
-  public let @bitNumberExpression mBitNumber
+class Pic18Instruction_IF_BitTest : Pic18Instruction_IF_SEMI_COLON {
+  public let mSkipIfSet : Bool
+  public let mRegisterExpression : RegisterExpression
+  public let mBitNumber : BitNumberExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_IF_IncDec : @pic18Instruction_IF_SEMI_COLON {
-  public let @Bool mIncrement
-  public let @Bool mSkipIfZero
-  public let @registerExpression mRegisterExpression
-  public let @Bool m_W_isDestination
+class Pic18Instruction_IF_IncDec : Pic18Instruction_IF_SEMI_COLON {
+  public let mIncrement : Bool
+  public let mSkipIfZero : Bool
+  public let mRegisterExpression : RegisterExpression
+  public let m_W_isDestination : Bool
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_computed_retlw : @pic18PiccoloInstruction {
-  public let @immediatExpression mSizeExpression
-  public let [@immediatLocatedExpression] mImmediateExpressionList
-  public let @Bool mUsesRelativeCall
+class Pic18Instruction_computed_retlw : Pic18PiccoloInstruction {
+  public let mSizeExpression : ImmediatExpression
+  public let mImmediateExpressionList : [ImmediatLocatedExpression]
+  public let mUsesRelativeCall : Bool
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_computed_bra : @pic18PiccoloInstruction {
-  public let @immediatExpression mSizeExpression
-  public let [@LocatedString] mTargetLabels
-  public let @Bool mUsesRelativeCall
+class Pic18Instruction_computed_bra : Pic18PiccoloInstruction {
+  public let mSizeExpression : ImmediatExpression
+  public let mTargetLabels : [LocatedString]
+  public let mUsesRelativeCall : Bool
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_computed_goto : @pic18PiccoloInstruction {
-  public let @immediatExpression mSizeExpression
-  public let [@LocatedString] mTargetLabels
-  public let @Bool mUsesRelativeCall
+class Pic18Instruction_computed_goto : Pic18PiccoloInstruction {
+  public let mSizeExpression : ImmediatExpression
+  public let mTargetLabels : [LocatedString]
+  public let mUsesRelativeCall : Bool
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_computed_rcall : @pic18PiccoloInstruction {
-  public let @immediatExpression mSizeExpression
-  public let [@LocatedString] mTargetLabels
-  public let @Bool mUsesRelativeCall
+class Pic18Instruction_computed_rcall : Pic18PiccoloInstruction {
+  public let mSizeExpression : ImmediatExpression
+  public let mTargetLabels : [LocatedString]
+  public let mUsesRelativeCall : Bool
 }
 
 //----------------------------------------------------*
 
-abstract class @pic18ConditionExpression {
+abstract class Pic18ConditionExpression {
 
-  abstract proc analyzeCondition (let @U32 inAccessBankSplitOffset,
-                                  let @U32 inCurrentBank,
-                                  let @registerTable inRegisterTable,
-                                  let @constantMap inConstantMap,
-                                  ?!@U32 ioLocalLabelIndex,
-                                  ?![@ipic18Block] ioGeneratedBlockList,
-                                  let @LocatedString inConditionTrueLabel,
-                                  let @LocatedString inConditionFalseLabel,
-                                  ?!@StringSet ioUsedRegisters,
-                                  !@ipic18AbstractBlockTerminator outCurrentBlockTerminator)
+  abstract proc analyzeCondition (let inAccessBankSplitOffset : U32,
+                                  let inCurrentBank : U32,
+                                  let inRegisterTable : RegisterTable,
+                                  let inConstantMap : ConstantMap,
+                                  ?!ioLocalLabelIndex : U32,
+                                  ?!ioGeneratedBlockList : [Ipic18Block],
+                                  let inConditionTrueLabel : LocatedString,
+                                  let inConditionFalseLabel : LocatedString,
+                                  ?!ioUsedRegisters : StringSet,
+                                  !outCurrentBlockTerminator : Ipic18AbstractBlockTerminator)
 
 }
 
 //----------------------------------------------------*
 
-class @pic18RegisterTestCondition : @pic18ConditionExpression {
-  public let @registerExpression mRegisterExpression
-  public let @Bool mBranchIfZero
+class Pic18RegisterTestCondition : Pic18ConditionExpression {
+  public let mRegisterExpression : RegisterExpression
+  public let mBranchIfZero : Bool
 }
 
 //----------------------------------------------------*
 
-enum @pic18RegisterComparison {
+enum Pic18RegisterComparison {
   case notEqual  case equal  case greaterOrEqual  case greater  case lowerOrEqual  case lower
 }
 
 //----------------------------------------------------*
 
-class @pic18RegisterComparisonCondition : @pic18ConditionExpression {
-  public let @registerExpression mRegisterExpression
-  public let @pic18RegisterComparison mComparison
+class Pic18RegisterComparisonCondition : Pic18ConditionExpression {
+  public let mRegisterExpression : RegisterExpression
+  public let mComparison : Pic18RegisterComparison
 }
 
 //----------------------------------------------------*
 
-class @pic18IncDecRegisterInCondition : @pic18ConditionExpression {
-  public let @registerExpression mRegisterExpression
-  public let @Bool mIncrement
-  public let @Bool m_W_isDestination
-  public let @Bool mBranchIfZero
+class Pic18IncDecRegisterInCondition : Pic18ConditionExpression {
+  public let mRegisterExpression : RegisterExpression
+  public let mIncrement : Bool
+  public let m_W_isDestination : Bool
+  public let mBranchIfZero : Bool
 }
 
 //----------------------------------------------------*
 
-class @pic18BccInStructuredCondition : @pic18ConditionExpression {
-  public let @Location mConditionLocation
-  public let @conditional_branch mCondition
+class Pic18BccInStructuredCondition : Pic18ConditionExpression {
+  public let mConditionLocation : Location
+  public let mCondition : Conditional_branch
 }
 
 //----------------------------------------------------*
 
-class @pic18NegateCondition : @pic18ConditionExpression {
-  public let @pic18ConditionExpression mCondition
+class Pic18NegateCondition : Pic18ConditionExpression {
+  public let mCondition : Pic18ConditionExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18AndCondition : @pic18ConditionExpression {
-  public let @pic18ConditionExpression mLeftExpression
-  public let @pic18ConditionExpression mRightExpression
+class Pic18AndCondition : Pic18ConditionExpression {
+  public let mLeftExpression : Pic18ConditionExpression
+  public let mRightExpression : Pic18ConditionExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18BitTestInStructuredCondition : @pic18ConditionExpression {
-  public let @registerExpression mRegisterExpression
-  public let @bitNumberExpression mBitNumber
+class Pic18BitTestInStructuredCondition : Pic18ConditionExpression {
+  public let mRegisterExpression : RegisterExpression
+  public let mBitNumber : BitNumberExpression
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_structured_if : @pic18PiccoloInstruction {
-  public let @pic18ConditionExpression mIfCondition
-  public let [@pic18PiccoloInstruction] mThenInstructionList
-  public let [@pic18PiccoloInstruction] mElseInstructionList
-  public let @Location mEndOfElsePartLocation
+class Pic18Instruction_structured_if : Pic18PiccoloInstruction {
+  public let mIfCondition : Pic18ConditionExpression
+  public let mThenInstructionList : [Pic18PiccoloInstruction]
+  public let mElseInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfElsePartLocation : Location
 }
 
 //----------------------------------------------------*
 
-struct @pic18DoWhilePart {
-  public let @pic18ConditionExpression mCondition
-  public let [@pic18PiccoloInstruction] mInstructionList
-  public let @Location mEndOfPartLocation
+struct Pic18DoWhilePart {
+  public let mCondition : Pic18ConditionExpression
+  public let mInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfPartLocation : Location
 }
 
 //----------------------------------------------------*
 
-class @pic18Instruction_do_while : @pic18PiccoloInstruction {
-  public let [@pic18PiccoloInstruction] mRepeatedInstructionList
-  public let @Location mEndOfRepeatedInstructionList
-  public let [@pic18DoWhilePart] mWhilePartList
+class Pic18Instruction_do_while : Pic18PiccoloInstruction {
+  public let mRepeatedInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfRepeatedInstructionList : Location
+  public let mWhilePartList : [Pic18DoWhilePart]
 }
 
 //----------------------------------------------------*
 
-struct @pic18InterruptDefinition {
-  public let @LocatedString mInterruptName
-  public let @Bool mFastReturn
-  public let [@pic18PiccoloInstruction] mInstructionList
-  public let @Location mEndOfInterruptLocation
+struct Pic18InterruptDefinition {
+  public let mInterruptName : LocatedString
+  public let mFastReturn : Bool
+  public let mInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfInterruptLocation : Location
 }
 
 //----------------------------------------------------*
 
-struct @pic18RoutineDefinition {
-  public let @LocatedString mRoutineName
-  public let @LocatedU32 mRequiredBank
-  public let @LocatedU32 mReturnedBank
-  public let @Bool mPreservesBank
-  public let @Bool mIsNoReturn
-  public let [@pic18PiccoloInstruction] mInstructionList
-  public let @Location mEndOfRoutineLocation
+struct Pic18RoutineDefinition {
+  public let mRoutineName : LocatedString
+  public let mRequiredBank : LocatedU32
+  public let mReturnedBank : LocatedU32
+  public let mPreservesBank : Bool
+  public let mIsNoReturn : Bool
+  public let mInstructionList : [Pic18PiccoloInstruction]
+  public let mEndOfRoutineLocation : Location
 }
 
 //----------------------------------------------------*
 
-struct @pic18MacroDefinition {
-  public let @LocatedString mMacroName
-  public let [@LocatedString] mConstantNameList
-  public let [@pic18PiccoloInstruction] mInstructionList
+struct Pic18MacroDefinition {
+  public let mMacroName : LocatedString
+  public let mConstantNameList : [LocatedString]
+  public let mInstructionList : [Pic18PiccoloInstruction]
 }
 
 //----------------------------------------------------*
 
-map @pic18MacroMap {
-  public let [@LocatedString] mConstantNameList
-  public let [@pic18PiccoloInstruction] mInstructionList
+map Pic18MacroMap {
+  public let mConstantNameList : [LocatedString]
+  public let mInstructionList : [Pic18PiccoloInstruction]
   #insertSetter insertKey #errorMessage "the '%K' macro is already declared in %L"
-  #searchMethod searchKey #errorMessage "there is no '%K' macro"
+  #searchProc searchKey #errorMessage "there is no '%K' macro"
 }
 
 //----------------------------------------------------*
 
-struct @routineDeclaration {
-  public let @LocatedString mRoutineName
-  public let @LocatedU32 mRequiredBank
-  public let @LocatedU32 mReturnedBank
-  public let @Bool mPreservesBank
-  public let @Bool mIsNoReturn
+struct RoutineDeclaration {
+  public let mRoutineName : LocatedString
+  public let mRequiredBank : LocatedU32
+  public let mReturnedBank : LocatedU32
+  public let mPreservesBank : Bool
+  public let mIsNoReturn : Bool
 }
 
 //----------------------------------------------------*
 
-enum @programKind #equatable {
+enum ProgramKind #equatable {
   case regularProgram  case bootloaderProgram  case userProgram
 }
 
 //----------------------------------------------------*
 
-struct @dataElement {
-  public let @LocatedString mDataName
-  public let [@immediatLocatedExpression] mValueList
-  public let @Bool mIsByteList // true: data8, false: data16
+struct DataElement {
+  public let mDataName : LocatedString
+  public let mValueList : [ImmediatLocatedExpression]
+  public let mIsByteList : Bool // true: data8, false: data16
 }
 
 //----------------------------------------------------*
 
-struct @checkpic {
-  public let @Location mErrorLocation
-  public let [@LocatedString] mValueList
+struct Checkpic {
+  public let mErrorLocation : Location
+  public let mValueList : [LocatedString]
 }
 
 //----------------------------------------------------*
 
-struct @pic18AST {
-  public let @LocatedString mProgramName
-  public let @programKind mProgramKind
-  public let @LocatedString mDeviceNameOrBootLoaderReference
-  public let [@configDefinition] mConfigDefinitionList
-  public let [@ramDefinition] mRamDefinitionList
-  public let [@LocatedString] mUnusedRegisterList
-  public let [@checkpic] mCheckpicList
-  public let [@dataElement] mDataList
-  public let [@pic18InterruptDefinition] mInterruptDefinitionList
-  public let [@constantDefinition] mConstantDefinitionList
-  public let [@pic18RoutineDefinition] mRoutineDefinitionList
-  public let [@pic18MacroDefinition] mMacroDefinitionList
-  public let [@LocatedString] mUnusedRoutineList
-  public let [@LocatedString] mInlinedRoutineList
-  public let @Bool mNeedsComputedGoto2
-  public let @Bool mNeedsComputedGoto4
-  public let @Location mEndOfProgram
+struct Pic18AST {
+  public let mProgramName : LocatedString
+  public let mProgramKind : ProgramKind
+  public let mDeviceNameOrBootLoaderReference : LocatedString
+  public let mConfigDefinitionList : [ConfigDefinition]
+  public let mRamDefinitionList : [RamDefinition]
+  public let mUnusedRegisterList : [LocatedString]
+  public let mCheckpicList : [Checkpic]
+  public let mDataList : [DataElement]
+  public let mInterruptDefinitionList : [Pic18InterruptDefinition]
+  public let mConstantDefinitionList : [ConstantDefinition]
+  public let mRoutineDefinitionList : [Pic18RoutineDefinition]
+  public let mMacroDefinitionList : [Pic18MacroDefinition]
+  public let mUnusedRoutineList : [LocatedString]
+  public let mInlinedRoutineList : [LocatedString]
+  public let mNeedsComputedGoto2 : Bool
+  public let mNeedsComputedGoto4 : Bool
+  public let mEndOfProgram : Location
 }
 
 //----------------------------------------------------*

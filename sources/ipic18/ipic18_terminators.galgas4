@@ -4,36 +4,36 @@
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ReturnTerminator.terminatorDisplay
-  (?let @String _inNextBlockLabel
-  ) ->@String {
+override func Ipic18ReturnTerminator.terminatorDisplay
+  (?let _inNextBlockLabel : String
+  ) ->String {
   result = "RETURN"
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ReturnTerminator.terminatorSize
-  (?let @String _inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18ReturnTerminator.terminatorSize
+  (?let _inNextBlockLabel : String
+  ) -> U32 {
   result = 2
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ReturnTerminator.generateTerminatorCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @String _inNextBlockLabel,
-  ![@code] outCode ) {
-  outCode = [@code] [@( "    RETURN", [@U32] [0x0012])]
+override proc Ipic18ReturnTerminator.generateTerminatorCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  outCode = [Code] [.( "    RETURN", [U32] [0x0012])]
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ReturnTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @ipic18ReturnTerminator)
+override func Ipic18ReturnTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Ipic18ReturnTerminator)
 }
 
 //----------------------------------------------------------------------------*
@@ -42,9 +42,9 @@ override func @ipic18ReturnTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18RetfieTerminator.terminatorDisplay
-  (?let @String _inNextBlockLabel
-  ) ->@String {
+override func Ipic18RetfieTerminator.terminatorDisplay
+  (?let _inNextBlockLabel : String
+  ) ->String {
   result = "RETFIE"
   if self.mFastReturn then
     result += " FAST"
@@ -53,31 +53,31 @@ override func @ipic18RetfieTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18RetfieTerminator.terminatorSize
-  (?let @String _inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18RetfieTerminator.terminatorSize
+  (?let _inNextBlockLabel : String
+  ) -> U32 {
   result = 2
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18RetfieTerminator.generateTerminatorCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode ) {
-  outCode = [@code] [@(
+override proc Ipic18RetfieTerminator.generateTerminatorCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  outCode = [Code] [.(
     "    " + self.terminatorDisplay (inNextBlockLabel),
-    [@U32] [if self.mFastReturn then 0x0011 else 0x0010 end]
+    [U32] [if self.mFastReturn then 0x0011 else 0x0010 end]
   )]
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18RetfieTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @ipic18RetfieTerminator)
+override func Ipic18RetfieTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Ipic18RetfieTerminator)
 }
 
 //----------------------------------------------------------------------------*
@@ -86,40 +86,40 @@ override func @ipic18RetfieTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18RetlwTerminator.terminatorDisplay
-  (?let @String _inNextBlockLabel
-  ) ->@String {
+override func Ipic18RetlwTerminator.terminatorDisplay
+  (?let _inNextBlockLabel : String
+  ) ->String {
   result = "RETLW " + self.mLiteralValue.hexString
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18RetlwTerminator.terminatorSize
-  (?let @String _inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18RetlwTerminator.terminatorSize
+  (?let _inNextBlockLabel : String
+  ) -> U32 {
   result = 2
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18RetlwTerminator.generateTerminatorCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode ) {
-  outCode = [@code] [@(
+override proc Ipic18RetlwTerminator.generateTerminatorCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  outCode = [Code] [.(
     "    " +self.terminatorDisplay (inNextBlockLabel),
-    [@U32] [0x0C00 | self.mLiteralValue]
+    [U32] [0x0C00 | self.mLiteralValue]
   )]
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18RetlwTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
+override func Ipic18RetlwTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
 
-  if let t = inTerminator as? @ipic18RetlwTerminator then
+  if let t = inTerminator as? Ipic18RetlwTerminator then
     result = self.mLiteralValue == t.mLiteralValue
   else
     result = false
@@ -132,9 +132,9 @@ override func @ipic18RetlwTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18JumpTerminator.terminatorSize
-  (?let @String inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18JumpTerminator.terminatorSize
+  (?let inNextBlockLabel : String
+  ) -> U32 {
   if self.mLabel.string == inNextBlockLabel then
     result = 0
   else
@@ -149,12 +149,12 @@ override func @ipic18JumpTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18JumpTerminator.terminatorRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@branchOverflowMap ioOverflowMap
+override proc Ipic18JumpTerminator.terminatorRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioOverflowMap : BranchOverflowMap
 ) {
   if self.mLabel.string != inNextBlockLabel then
     switch self.mKind
@@ -169,14 +169,14 @@ override proc @ipic18JumpTerminator.terminatorRelativeBranchOverflow
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18JumpTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
+override proc Ipic18JumpTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
   outModifiedTerminator = self
   if inNextBlockLabel != self.mLabel.string then
     switch self.mKind
@@ -184,7 +184,7 @@ override proc @ipic18JumpTerminator.performTerminatorRelativeBranchResolution
       if not pic18_checkBRA_RCALL (inSymbolTable, self.mLabel, inAddress) then
         ioConversionCount += 1
         ioListFileContents += "  " + inBlockLabel + ": JUMP " + self.mLabel + " --> GOTO " + self.mLabel + "\n"
-        outModifiedTerminator = @ipic18JumpTerminator ( self.mInstructionLocation, self.mLabel, @jumpInstructionKind. absolute)
+        outModifiedTerminator = Ipic18JumpTerminator ( self.mInstructionLocation, self.mLabel, JumpInstructionKind. absolute)
       end
     case relative :
       if not pic18_checkBRA_RCALL (inSymbolTable, self.mLabel, inAddress) then
@@ -199,10 +199,10 @@ override proc @ipic18JumpTerminator.performTerminatorRelativeBranchResolution
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18JumpTerminator.terminatorDisplay
-  (?let @String inNextBlockLabel
-  ) ->@String {
-  let @String name
+override func Ipic18JumpTerminator.terminatorDisplay
+  (?let inNextBlockLabel : String
+  ) ->String {
+  let name : String
   switch self.mKind
     case ipicRelative : name = "JUMP "
     case relative     : name = "BRA "
@@ -217,15 +217,15 @@ override func @ipic18JumpTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18JumpTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode ) {
+override proc Ipic18JumpTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code] ) {
   if self.mLabel.string == inNextBlockLabel then
-    outCode = [@code] ()
+    outCode = [Code] ()
   else
-    inSymbolTable.searchKey (self.mLabel, ?let @U32 targetAddress)
+    inSymbolTable.searchKey (self.mLabel, ?let U32 targetAddress)
     switch self.mKind
     case ipicRelative, relative :
       outCode = pic18_BRA_instruction_code (inAddress, targetAddress, self.mLabel)
@@ -237,10 +237,10 @@ override proc @ipic18JumpTerminator.generateTerminatorCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18JumpTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  if let t = inTerminator as? @ipic18JumpTerminator then
+override func Ipic18JumpTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  if let t = inTerminator as? Ipic18JumpTerminator then
     result = (self.mLabel.string == t.mLabel.string) & (self.mKind == t.mKind)
   else
     result = false
@@ -253,9 +253,9 @@ override func @ipic18JumpTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18AbstractConditionTerminator.terminatorSize
-  (?let @String inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18AbstractConditionTerminator.terminatorSize
+  (?let inNextBlockLabel : String
+  ) -> U32 {
   result = 2
     + self.mSingleInstructionTerminatorIfConditionTrue.terminatorSize (inNextBlockLabel)
     + self.mSingleInstructionTerminatorIfConditionFalse.terminatorSize (inNextBlockLabel)
@@ -263,12 +263,12 @@ override func @ipic18AbstractConditionTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18AbstractConditionTerminator.terminatorRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@branchOverflowMap ioOverflowMap ) {
+override proc Ipic18AbstractConditionTerminator.terminatorRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioOverflowMap : BranchOverflowMap ) {
   self.mSingleInstructionTerminatorIfConditionTrue.terminatorRelativeBranchOverflow
     (inAddress,
     inBlockLabel,
@@ -291,9 +291,9 @@ override proc @ipic18AbstractConditionTerminator.terminatorRelativeBranchOverflo
 
 //----------------------------------------------------------------------------*
 
-override func @pic18RegisterComparisonTerminator.terminatorSize
-  (?let @String inNextBlockLabel
-  ) -> @U32 {
+override func Pic18RegisterComparisonTerminator.terminatorSize
+  (?let inNextBlockLabel : String
+  ) -> U32 {
   result = 2
     + self.mSingleInstructionTerminatorIfConditionTrue.terminatorSize (inNextBlockLabel)
     + self.mSingleInstructionTerminatorIfConditionFalse.terminatorSize ("")
@@ -301,9 +301,9 @@ override func @pic18RegisterComparisonTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override func @pic18RegisterComparisonTerminator.terminatorDisplay
-  (?let @String inNextBlockLabel
-  ) ->@String {
+override func Pic18RegisterComparisonTerminator.terminatorDisplay
+  (?let inNextBlockLabel : String
+  ) ->String {
   result = self.mRegisterDescription.mAssemblyString + " "
   switch self.mComparison
   case registerEqualsToW :
@@ -321,15 +321,15 @@ override func @pic18RegisterComparisonTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18RegisterComparisonTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
-  let @U32 n = ioConversionCount
+override proc Pic18RegisterComparisonTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
+  let n : U32 = ioConversionCount
   self.mSingleInstructionTerminatorIfConditionTrue.performTerminatorRelativeBranchResolution
     (inAddress,
     inBlockLabel,
@@ -337,7 +337,7 @@ override proc @pic18RegisterComparisonTerminator.performTerminatorRelativeBranch
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedTrueTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedTrueTerminator
   )
   self.mSingleInstructionTerminatorIfConditionFalse.performTerminatorRelativeBranchResolution
     (inAddress,
@@ -346,15 +346,15 @@ override proc @pic18RegisterComparisonTerminator.performTerminatorRelativeBranch
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedFalseTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedFalseTerminator
   )
   if ioConversionCount == n then
     outModifiedTerminator = self
   else
-    outModifiedTerminator = @pic18RegisterComparisonTerminator (
+    outModifiedTerminator = Pic18RegisterComparisonTerminator (
       self.mInstructionLocation,
-      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
-      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedTrueTerminator as! Ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! Ipic18SingleInstructionTerminator,
       self.mRegisterDescription,
       self.mComparison)
   end
@@ -362,14 +362,14 @@ override proc @pic18RegisterComparisonTerminator.performTerminatorRelativeBranch
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18RegisterComparisonTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode
+override proc Pic18RegisterComparisonTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code]
 ) {
-  var @U32 binCode
-  var @String assemblyCode
+  var binCode : U32
+  var assemblyCode : String
   switch self.mComparison
   case registerEqualsToW :
     binCode = 0x6200
@@ -387,31 +387,31 @@ override proc @pic18RegisterComparisonTerminator.generateTerminatorCode
     binCode = binCode | 0x0100
     assemblyCode += ", BSR_ACCESS"
   end
-  outCode = [@code] [@(assemblyCode, [binCode])]
+  outCode = [Code] [.(assemblyCode, [binCode])]
   self.mSingleInstructionTerminatorIfConditionFalse.generateTerminatorCode
     (inAddress + 2,
     inSymbolTable,
     "",
-    ?let [@code] falseTerminatorCode
+    ?let [Code] falseTerminatorCode
    )
    outCode += falseTerminatorCode
   self.mSingleInstructionTerminatorIfConditionTrue.generateTerminatorCode
     (inAddress + 2 + self.mSingleInstructionTerminatorIfConditionFalse.terminatorSize (""),
     inSymbolTable,
     inNextBlockLabel,
-    ?let [@code] trueTerminatorCode
+    ?let [Code] trueTerminatorCode
    )
    outCode += trueTerminatorCode
 }
 
 //----------------------------------------------------------------------------*
 
-override func @pic18RegisterComparisonTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @pic18RegisterComparisonTerminator)
+override func Pic18RegisterComparisonTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Pic18RegisterComparisonTerminator)
   if result then
-    let @pic18RegisterComparisonTerminator t = inTerminator as! @pic18RegisterComparisonTerminator
+    let t : Pic18RegisterComparisonTerminator = inTerminator as! Pic18RegisterComparisonTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -431,9 +431,9 @@ override func @pic18RegisterComparisonTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @pic18TestRegisterTerminator.terminatorSize
-  (?let @String inNextBlockLabel
-  ) -> @U32 {
+override func Pic18TestRegisterTerminator.terminatorSize
+  (?let inNextBlockLabel : String
+  ) -> U32 {
   result = 2
     + self.mSingleInstructionTerminatorIfConditionTrue.terminatorSize (inNextBlockLabel)
     + self.mSingleInstructionTerminatorIfConditionFalse.terminatorSize ("")
@@ -441,9 +441,9 @@ override func @pic18TestRegisterTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override func @pic18TestRegisterTerminator.terminatorDisplay
-  (?let @String inNextBlockLabel
-  ) ->@String {
+override func Pic18TestRegisterTerminator.terminatorDisplay
+  (?let inNextBlockLabel : String
+  ) ->String {
   result = self.mRegisterDescription.mAssemblyString
   result += " Z ? "
   result += self.mSingleInstructionTerminatorIfConditionTrue.terminatorDisplay (inNextBlockLabel)
@@ -453,15 +453,15 @@ override func @pic18TestRegisterTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18TestRegisterTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
-  let @U32 n = ioConversionCount
+override proc Pic18TestRegisterTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
+  let n : U32 = ioConversionCount
   self.mSingleInstructionTerminatorIfConditionTrue.performTerminatorRelativeBranchResolution
     (inAddress,
     inBlockLabel,
@@ -469,7 +469,7 @@ override proc @pic18TestRegisterTerminator.performTerminatorRelativeBranchResolu
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedTrueTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedTrueTerminator
   )
   self.mSingleInstructionTerminatorIfConditionFalse.performTerminatorRelativeBranchResolution
     (inAddress,
@@ -478,59 +478,59 @@ override proc @pic18TestRegisterTerminator.performTerminatorRelativeBranchResolu
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedFalseTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedFalseTerminator
   )
   if ioConversionCount == n then
     outModifiedTerminator = self
   else
-    outModifiedTerminator = @pic18TestRegisterTerminator (
+    outModifiedTerminator = Pic18TestRegisterTerminator (
       self.mInstructionLocation,
-      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
-      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedTrueTerminator as! Ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! Ipic18SingleInstructionTerminator,
       self.mRegisterDescription)
   end
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18TestRegisterTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode ) {
-  var @U32 binCode = 0x6600
-  var @String assemblyCode = "    TSTFSZ " + self.mRegisterDescription.mAssemblyString
+override proc Pic18TestRegisterTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  var binCode : U32 = 0x6600
+  var assemblyCode : String = "    TSTFSZ " + self.mRegisterDescription.mAssemblyString
   binCode = binCode | (self.mRegisterDescription.mRegisterAddress & 255)
   if self.mRegisterDescription.mNeedsBSR then
     binCode = binCode | 0x0100
     assemblyCode += ", BSR_ACCESS"
   end
-  outCode = [@code] [@(assemblyCode, [binCode])]
+  outCode = [Code] [.(assemblyCode, [binCode])]
 //--- Generate complementary code (true terminator first terminator)
   self.mSingleInstructionTerminatorIfConditionFalse.generateTerminatorCode
     (inAddress + 2,
     inSymbolTable,
     "",
-    ?let [@code] falseTerminatorCode
+    ?let [Code] falseTerminatorCode
    )
    outCode += falseTerminatorCode
   self.mSingleInstructionTerminatorIfConditionTrue.generateTerminatorCode
     (inAddress + 2 + self.mSingleInstructionTerminatorIfConditionFalse.terminatorSize (""),
     inSymbolTable,
     inNextBlockLabel,
-    ?let [@code] trueTerminatorCode
+    ?let [Code] trueTerminatorCode
    )
    outCode += trueTerminatorCode
 }
 
 //----------------------------------------------------------------------------*
 
-override func @pic18TestRegisterTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @pic18TestRegisterTerminator)
+override func Pic18TestRegisterTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Pic18TestRegisterTerminator)
   if result then
-    let @pic18TestRegisterTerminator t = inTerminator as! @pic18TestRegisterTerminator
+    let t : Pic18TestRegisterTerminator = inTerminator as! Pic18TestRegisterTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -547,9 +547,9 @@ override func @pic18TestRegisterTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @pic18BitTestTerminator.terminatorDisplay
-  (?let @String inNextBlockLabel
-  ) ->@String {
+override func Pic18BitTestTerminator.terminatorDisplay
+  (?let inNextBlockLabel : String
+  ) ->String {
   result = self.mRegisterDescription.mAssemblyString + "." + self.mBitNumber.string + " ? "
   result += self.mSingleInstructionTerminatorIfConditionTrue.terminatorDisplay (inNextBlockLabel)
   result += " : "
@@ -558,15 +558,15 @@ override func @pic18BitTestTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18BitTestTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
-  let @U32 n = ioConversionCount
+override proc Pic18BitTestTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
+  let n : U32 = ioConversionCount
   self.mSingleInstructionTerminatorIfConditionTrue.performTerminatorRelativeBranchResolution
     (inAddress,
     inBlockLabel,
@@ -574,7 +574,7 @@ override proc @pic18BitTestTerminator.performTerminatorRelativeBranchResolution
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedTrueTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedTrueTerminator
   )
   self.mSingleInstructionTerminatorIfConditionFalse.performTerminatorRelativeBranchResolution
     (inAddress,
@@ -583,15 +583,15 @@ override proc @pic18BitTestTerminator.performTerminatorRelativeBranchResolution
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedFalseTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedFalseTerminator
   )
   if ioConversionCount == n then
     outModifiedTerminator = self
   else
-    outModifiedTerminator = @pic18BitTestTerminator (
+    outModifiedTerminator = Pic18BitTestTerminator (
       self.mInstructionLocation,
-      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
-      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedTrueTerminator as! Ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! Ipic18SingleInstructionTerminator,
       self.mRegisterDescription,
       self.mBitNumber)
   end
@@ -599,56 +599,56 @@ override proc @pic18BitTestTerminator.performTerminatorRelativeBranchResolution
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18BitTestTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode
+override proc Pic18BitTestTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code]
 ) {
   if self.mSingleInstructionTerminatorIfConditionTrue.terminatorSize (inNextBlockLabel) == 0 then
   //--- Generate direct code (no code for true terminator)
-    var @U32 binCode = 0xB000
-    var @String assemblyCode = "    BTFSC " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber
+    var binCode : U32 = 0xB000
+    var assemblyCode : String = "    BTFSC " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber
     binCode = binCode | (self.mRegisterDescription.mRegisterAddress & 255)
     binCode = binCode | (self.mBitNumber << 9)
     if self.mRegisterDescription.mNeedsBSR then
       binCode = binCode | 0x0100
       assemblyCode += ", BSR_ACCESS"
     end
-    outCode = [@code] [@(
+    outCode = [Code] [.(
       assemblyCode,
-      [@U32] [binCode]
+      [U32] [binCode]
     )]
     self.mSingleInstructionTerminatorIfConditionFalse.generateTerminatorCode
       (inAddress + 2,
       inSymbolTable,
       inNextBlockLabel,
-      ?let [@code] falseTerminatorCode
+      ?let [Code] falseTerminatorCode
      )
      outCode += falseTerminatorCode
   else
   //--- Generate complementary code (true terminator first terminator)
-    var @U32 binCode = 0xA000
-    var @String assemblyCode = "    BTFSS " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber
+    var binCode : U32 = 0xA000
+    var assemblyCode : String = "    BTFSS " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber
     binCode = binCode | (self.mRegisterDescription.mRegisterAddress & 255)
     binCode = binCode | (self.mBitNumber << 9)
     if self.mRegisterDescription.mNeedsBSR then
       binCode = binCode | 0x0100
       assemblyCode += ", BSR_ACCESS"
     end
-    outCode = [@code] [@(assemblyCode, [binCode])]
+    outCode = [Code] [.(assemblyCode, [binCode])]
     self.mSingleInstructionTerminatorIfConditionTrue.generateTerminatorCode (
       inAddress + 2,
       inSymbolTable,
       "",
-      ?let [@code] trueTerminatorCode
+      ?let [Code] trueTerminatorCode
      )
      outCode += trueTerminatorCode
     self.mSingleInstructionTerminatorIfConditionFalse.generateTerminatorCode
       (inAddress + 2 + self.mSingleInstructionTerminatorIfConditionTrue.terminatorSize (inNextBlockLabel),
       inSymbolTable,
       inNextBlockLabel,
-      ?let [@code] falseTerminatorCode
+      ?let [Code] falseTerminatorCode
      )
      outCode += falseTerminatorCode
   end
@@ -656,12 +656,12 @@ override proc @pic18BitTestTerminator.generateTerminatorCode
 
 //----------------------------------------------------------------------------*
 
-override func @pic18BitTestTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @pic18BitTestTerminator)
+override func Pic18BitTestTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Pic18BitTestTerminator)
   if result then
-    let @pic18BitTestTerminator t = inTerminator as! @pic18BitTestTerminator
+    let t : Pic18BitTestTerminator = inTerminator as! Pic18BitTestTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -681,9 +681,9 @@ override func @pic18BitTestTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18IncDecRegisterTerminator.terminatorDisplay
-  (?let @String inNextBlockLabel
-  ) ->@String {
+override func Ipic18IncDecRegisterTerminator.terminatorDisplay
+  (?let inNextBlockLabel : String
+  ) ->String {
   if self.mIncrement then
     result = "INCF "
   else
@@ -703,15 +703,15 @@ override func @ipic18IncDecRegisterTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18IncDecRegisterTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
-  let @U32 n = ioConversionCount
+override proc Ipic18IncDecRegisterTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
+  let n : U32 = ioConversionCount
   self.mSingleInstructionTerminatorIfConditionTrue.performTerminatorRelativeBranchResolution
     (inAddress,
     inBlockLabel,
@@ -719,7 +719,7 @@ override proc @ipic18IncDecRegisterTerminator.performTerminatorRelativeBranchRes
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedTrueTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedTrueTerminator
   )
   self.mSingleInstructionTerminatorIfConditionFalse.performTerminatorRelativeBranchResolution
     (inAddress,
@@ -728,15 +728,15 @@ override proc @ipic18IncDecRegisterTerminator.performTerminatorRelativeBranchRes
     inNextBlockLabel,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator outModifiedFalseTerminator
+    ?let Ipic18AbstractBlockTerminator outModifiedFalseTerminator
   )
   if ioConversionCount == n then
     outModifiedTerminator = self
   else
-    outModifiedTerminator = @ipic18IncDecRegisterTerminator (
+    outModifiedTerminator = Ipic18IncDecRegisterTerminator (
       self.mInstructionLocation,
-      outModifiedTrueTerminator as! @ipic18SingleInstructionTerminator,
-      outModifiedFalseTerminator as! @ipic18SingleInstructionTerminator,
+      outModifiedTrueTerminator as! Ipic18SingleInstructionTerminator,
+      outModifiedFalseTerminator as! Ipic18SingleInstructionTerminator,
       self.mRegisterDescription,
       self.mIncrement,
       self.m_W_isDestination)
@@ -745,15 +745,15 @@ override proc @ipic18IncDecRegisterTerminator.performTerminatorRelativeBranchRes
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18IncDecRegisterTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode ) {
+override proc Ipic18IncDecRegisterTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code] ) {
   if self.mSingleInstructionTerminatorIfConditionTrue.terminatorSize (inNextBlockLabel) == 0 then
   //--- Generate direct code (no code for true terminator)
-    var @U32 binCode =        if self.mIncrement then 0x3C00   else 0x2C00 end
-    var @String assemblyCode = if self.mIncrement then "    INCFSZ" else "    DECFSZ" end
+    var binCode : U32 =        if self.mIncrement then 0x3C00   else 0x2C00 end
+    var assemblyCode : String = if self.mIncrement then "    INCFSZ" else "    DECFSZ" end
     assemblyCode += " " + self.mRegisterDescription.mAssemblyString
     binCode = binCode | (self.mRegisterDescription.mRegisterAddress & 255)
     if self.m_W_isDestination then
@@ -766,18 +766,18 @@ override proc @ipic18IncDecRegisterTerminator.generateTerminatorCode
       binCode = binCode | 0x0100
       assemblyCode += ", BSR_ACCESS"
     end
-    outCode = [@code] [@(assemblyCode, [binCode])]
+    outCode = [Code] [.(assemblyCode, [binCode])]
     self.mSingleInstructionTerminatorIfConditionFalse.generateTerminatorCode
       (inAddress + 2,
       inSymbolTable,
       inNextBlockLabel,
-      ?let [@code] falseTerminatorCode
+      ?let [Code] falseTerminatorCode
      )
      outCode += falseTerminatorCode
   else
   //--- Generate complementary code (true terminator first terminator)
-    var @U32 binCode =        if self.mIncrement then 0x4800   else 0x4C00 end
-    var @String assemblyCode = if self.mIncrement then "    INFSNZ" else "    DCFSNZ" end
+    var binCode : U32 =        if self.mIncrement then 0x4800   else 0x4C00 end
+    var assemblyCode : String = if self.mIncrement then "    INFSNZ" else "    DCFSNZ" end
     assemblyCode += " " + self.mRegisterDescription.mAssemblyString
     binCode = binCode | (self.mRegisterDescription.mRegisterAddress & 255)
     if self.m_W_isDestination then
@@ -790,19 +790,19 @@ override proc @ipic18IncDecRegisterTerminator.generateTerminatorCode
       binCode = binCode | 0x0100
       assemblyCode += ", BSR_ACCESS"
     end
-    outCode = [@code] [@(assemblyCode, [binCode])]
+    outCode = [Code] [.(assemblyCode, [binCode])]
     self.mSingleInstructionTerminatorIfConditionTrue.generateTerminatorCode
       (inAddress + 2,
       inSymbolTable,
       "",
-      ?let [@code] trueTerminatorCode
+      ?let [Code] trueTerminatorCode
      )
      outCode += trueTerminatorCode
     self.mSingleInstructionTerminatorIfConditionFalse.generateTerminatorCode
       (inAddress + 2 + self.mSingleInstructionTerminatorIfConditionTrue.terminatorSize (inNextBlockLabel),
       inSymbolTable,
       inNextBlockLabel,
-      ?let [@code] falseTerminatorCode
+      ?let [Code] falseTerminatorCode
      )
      outCode += falseTerminatorCode
   end
@@ -810,12 +810,12 @@ override proc @ipic18IncDecRegisterTerminator.generateTerminatorCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18IncDecRegisterTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @ipic18IncDecRegisterTerminator)
+override func Ipic18IncDecRegisterTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Ipic18IncDecRegisterTerminator)
   if result then
-    let @ipic18IncDecRegisterTerminator t = inTerminator as! @ipic18IncDecRegisterTerminator
+    let t : Ipic18IncDecRegisterTerminator = inTerminator as! Ipic18IncDecRegisterTerminator
     result = self.mSingleInstructionTerminatorIfConditionTrue.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionTrue)
     if result then
       result = self.mSingleInstructionTerminatorIfConditionFalse.isEqualToTerminator (t.mSingleInstructionTerminatorIfConditionFalse)
@@ -838,9 +838,9 @@ override func @ipic18IncDecRegisterTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedRETLWTerminator.terminatorSize
-  (?let @String _inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18ComputedRETLWTerminator.terminatorSize
+  (?let _inNextBlockLabel : String
+  ) -> U32 {
   if self.mUsesRCALL then
     result = 2
   else
@@ -851,9 +851,9 @@ override func @ipic18ComputedRETLWTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedRETLWTerminator.terminatorDisplay
-  (?let @String _inNextBlockLabel
-  ) ->@String {
+override func Ipic18ComputedRETLWTerminator.terminatorDisplay
+  (?let _inNextBlockLabel : String
+  ) ->String {
   result = "COMPUTED RETLW"
   for entry in  self.mLiteralValues do
     result += " " + entry.hexString
@@ -862,32 +862,32 @@ override func @ipic18ComputedRETLWTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedRETLWTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
+override proc Ipic18ComputedRETLWTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
   outModifiedTerminator = self
   if self.mUsesRCALL then
     if not pic18_checkBRA_RCALL (inSymbolTable, "_computed_goto_2".nowhere, inAddress) then
       ioConversionCount += 1
       ioListFileContents += "  " + inBlockLabel + ": computed RETLW needs CALL _computed_goto_2\n"
-      outModifiedTerminator = @ipic18ComputedRETLWTerminator ( self.mInstructionLocation, self.mLiteralValues, false)
+      outModifiedTerminator = Ipic18ComputedRETLWTerminator ( self.mInstructionLocation, self.mLiteralValues, false)
     end
   end
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedRETLWTerminator.terminatorRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@branchOverflowMap ioOverflowMap ) {
+override proc Ipic18ComputedRETLWTerminator.terminatorRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!ioOverflowMap : BranchOverflowMap ) {
   if self.mUsesRCALL then
     if not pic18_checkBRA_RCALL (inSymbolTable, "_computed_goto_2".nowhere, inAddress) then
       !?ioOverflowMap.insertKey (inBlockLabel, "_computed_goto_2")
@@ -897,20 +897,20 @@ override proc @ipic18ComputedRETLWTerminator.terminatorRelativeBranchOverflow
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedRETLWTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ![@code] outCode ) {
-  let @LocatedString goto2label = "_computed_goto_2".nowhere
-  inSymbolTable.searchKey (goto2label, ?let @U32 targetAddress)
+override proc Ipic18ComputedRETLWTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  let goto2label : LocatedString = "_computed_goto_2".nowhere
+  inSymbolTable.searchKey (goto2label, ?let U32 targetAddress)
   if self.mUsesRCALL then
     outCode = pic18_RCALL_instruction_code (inAddress, targetAddress, goto2label)
   else
     outCode = pic18_CALL_instruction_code (targetAddress, goto2label)
   end
   for entry in  self.mLiteralValues do
-    outCode ++= @(
+    outCode ++= .(
       "    RETLW " + entry.hexString,
       [0x0C00 | entry]
     )
@@ -919,12 +919,12 @@ override proc @ipic18ComputedRETLWTerminator.generateTerminatorCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedRETLWTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @ipic18ComputedRETLWTerminator)
+override func Ipic18ComputedRETLWTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Ipic18ComputedRETLWTerminator)
   if result then
-    let @ipic18ComputedRETLWTerminator t = inTerminator as! @ipic18ComputedRETLWTerminator
+    let t : Ipic18ComputedRETLWTerminator = inTerminator as! Ipic18ComputedRETLWTerminator
     result = self.mLiteralValues.count == t.mLiteralValues.count
     for literal in self.mLiteralValues, other in  t.mLiteralValues while result do
       result = literal == other
@@ -938,9 +938,9 @@ override func @ipic18ComputedRETLWTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedGotoTerminator.terminatorDisplay
-  (?let @String _inNextBlockLabel
-  ) ->@String {
+override func Ipic18ComputedGotoTerminator.terminatorDisplay
+  (?let _inNextBlockLabel : String
+  ) ->String {
   result = "COMPUTED GOTO "
   if self.mUsesRCALL then
     result += " (uses RCALL)"
@@ -954,9 +954,9 @@ override func @ipic18ComputedGotoTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedGotoTerminator.terminatorSize
-  (?let @String _inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18ComputedGotoTerminator.terminatorSize
+  (?let _inNextBlockLabel : String
+  ) -> U32 {
   if self.mUsesRCALL then
     result = 2
   else
@@ -967,32 +967,32 @@ override func @ipic18ComputedGotoTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedGotoTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
+override proc Ipic18ComputedGotoTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
   outModifiedTerminator = self
   if self.mUsesRCALL then
     if not pic18_checkBRA_RCALL (inSymbolTable, "_computed_goto_2".nowhere, inAddress) then
       ioConversionCount += 1
       ioListFileContents += "  " + inBlockLabel + ": computed GOTO needs CALL _computed_goto_4\n"
-      outModifiedTerminator = @ipic18ComputedGotoTerminator ( self.mInstructionLocation, self.mTargetLabels, false)
+      outModifiedTerminator = Ipic18ComputedGotoTerminator ( self.mInstructionLocation, self.mTargetLabels, false)
     end
   end
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedGotoTerminator.terminatorRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@branchOverflowMap ioOverflowMap ) {
+override proc Ipic18ComputedGotoTerminator.terminatorRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!ioOverflowMap : BranchOverflowMap ) {
   if self.mUsesRCALL then
     if not pic18_checkBRA_RCALL (inSymbolTable, "_computed_goto_4".nowhere, inAddress) then
       !?ioOverflowMap.insertKey (inBlockLabel, "_computed_goto_4")
@@ -1002,32 +1002,32 @@ override proc @ipic18ComputedGotoTerminator.terminatorRelativeBranchOverflow
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedGotoTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ![@code] outCode ) {
-  let @LocatedString goto4label = "_computed_goto_4".nowhere
-  inSymbolTable.searchKey (goto4label, ?let @U32 targetAddress)
+override proc Ipic18ComputedGotoTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  let goto4label : LocatedString = "_computed_goto_4".nowhere
+  inSymbolTable.searchKey (goto4label, ?let U32 targetAddress)
   if self.mUsesRCALL then
     outCode = pic18_RCALL_instruction_code (inAddress, targetAddress, goto4label)
   else
     outCode = pic18_CALL_instruction_code (targetAddress, goto4label)
   end
   for entry in  self.mTargetLabels do
-    inSymbolTable.searchKey (entry, ?let @U32 targetLabelAddress)
+    inSymbolTable.searchKey (entry, ?let U32 targetLabelAddress)
     outCode += pic18_GOTO_instruction_code (targetLabelAddress, entry)
   end
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedGotoTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @ipic18ComputedGotoTerminator)
+override func Ipic18ComputedGotoTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Ipic18ComputedGotoTerminator)
   if result then
-    let @ipic18ComputedGotoTerminator t = inTerminator as! @ipic18ComputedGotoTerminator
+    let t : Ipic18ComputedGotoTerminator = inTerminator as! Ipic18ComputedGotoTerminator
     result = self.mTargetLabels.count == t.mTargetLabels.count
     for entry in self.mTargetLabels, other in t.mTargetLabels while result do
       result = entry.string == other.string
@@ -1041,9 +1041,9 @@ override func @ipic18ComputedGotoTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedBraTerminator.terminatorSize
-  (?let @String _inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18ComputedBraTerminator.terminatorSize
+  (?let _inNextBlockLabel : String
+  ) -> U32 {
   if self.mUsesRCALL then
     result = 2
   else
@@ -1054,9 +1054,9 @@ override func @ipic18ComputedBraTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedBraTerminator.terminatorDisplay
-  (?let @String _inNextBlockLabel
-  ) ->@String {
+override func Ipic18ComputedBraTerminator.terminatorDisplay
+  (?let _inNextBlockLabel : String
+  ) ->String {
   result = "COMPUTED BRA"
   for entry in  self.mTargetLabels do
     result += " " + entry
@@ -1065,14 +1065,14 @@ override func @ipic18ComputedBraTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedBraTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
+override proc Ipic18ComputedBraTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
   for entry in self.mTargetLabels do
     if not pic18_checkBRA_RCALL (inSymbolTable, entry, inAddress) then
       error self.mInstructionLocation: "displacement ("
@@ -1085,20 +1085,20 @@ override proc @ipic18ComputedBraTerminator.performTerminatorRelativeBranchResolu
     if not pic18_checkBRA_RCALL (inSymbolTable, "_computed_goto_2".nowhere, inAddress ) then
       ioConversionCount += 1
       ioListFileContents += "  " + inBlockLabel + ": computed RETLW needs CALL _computed_goto_2\n"
-      outModifiedTerminator = @ipic18ComputedBraTerminator ( self.mInstructionLocation, self.mTargetLabels, false)
+      outModifiedTerminator = Ipic18ComputedBraTerminator ( self.mInstructionLocation, self.mTargetLabels, false)
     end
   end
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedBraTerminator.terminatorRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ?!@branchOverflowMap ioOverflowMap ) {
-  var @U32 address
+override proc Ipic18ComputedBraTerminator.terminatorRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  ?!ioOverflowMap : BranchOverflowMap ) {
+  var address : U32
   if self.mUsesRCALL then
     if not pic18_checkBRA_RCALL (inSymbolTable, "_computed_goto_2".nowhere, inAddress) then
       !?ioOverflowMap.insertKey (inBlockLabel, "_computed_goto_2")
@@ -1117,14 +1117,14 @@ override proc @ipic18ComputedBraTerminator.terminatorRelativeBranchOverflow
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedBraTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String _inNextBlockLabel,
-  ![@code] outCode ) {
-  let @LocatedString goto2label = "_computed_goto_2".nowhere
-  inSymbolTable.searchKey (goto2label, ?let @U32 targetAddress)
-  var @U32 address
+override proc Ipic18ComputedBraTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  let goto2label : LocatedString = "_computed_goto_2".nowhere
+  inSymbolTable.searchKey (goto2label, ?let U32 targetAddress)
+  var address : U32
   if self.mUsesRCALL then
     outCode = pic18_RCALL_instruction_code (inAddress, targetAddress, goto2label)
     address = inAddress + 2
@@ -1133,7 +1133,7 @@ override proc @ipic18ComputedBraTerminator.generateTerminatorCode
     address = inAddress + 4
   end
   for entry in  self.mTargetLabels do
-    inSymbolTable.searchKey (entry, ?let @U32 labelAddress)
+    inSymbolTable.searchKey (entry, ?let U32 labelAddress)
     outCode += pic18_BRA_instruction_code (address, labelAddress, entry)
     address = address + 2
   end
@@ -1141,12 +1141,12 @@ override proc @ipic18ComputedBraTerminator.generateTerminatorCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ComputedBraTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @ipic18ComputedBraTerminator)
+override func Ipic18ComputedBraTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Ipic18ComputedBraTerminator)
   if result then
-    let @ipic18ComputedBraTerminator t = inTerminator as! @ipic18ComputedBraTerminator
+    let t : Ipic18ComputedBraTerminator = inTerminator as! Ipic18ComputedBraTerminator
     result = self.mTargetLabels.count == t.mTargetLabels.count
     for entry in self.mTargetLabels, other in t.mTargetLabels while result do
       result = entry.string == other.string
@@ -1165,9 +1165,9 @@ override func @ipic18ComputedBraTerminator.isEqualToTerminator
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ConditionalJumpTerminator.terminatorDisplay
-  (?let @String inNextBlockLabel
-  ) ->@String {
+override func Ipic18ConditionalJumpTerminator.terminatorDisplay
+  (?let inNextBlockLabel : String
+  ) ->String {
   switch self.mConditionalBranch
   case bz : result = "Z"
   case bn  : result = "N"
@@ -1194,26 +1194,26 @@ override func @ipic18ConditionalJumpTerminator.terminatorDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outModifiedTerminator ) {
-  var @conditionalBranchMode branchModeOnFalseLabel = self.mBranchModeOnFalseLabel
-  var @conditionalBranchMode branchModeOnTrueLabel = self.mBranchModeOnTrueLabel
+override proc Ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedTerminator : Ipic18AbstractBlockTerminator ) {
+  var branchModeOnFalseLabel : ConditionalBranchMode = self.mBranchModeOnFalseLabel
+  var branchModeOnTrueLabel : ConditionalBranchMode = self.mBranchModeOnTrueLabel
   if self.mTargetLabelWhenTrue.string == inNextBlockLabel then
     switch self.mBranchModeOnFalseLabel
     case native : // !Bcc F
       if not pic18_checkBCC (inSymbolTable, self.mTargetLabelWhenFalse, inAddress) then
-        branchModeOnFalseLabel = @conditionalBranchMode. ipicBRA
+        branchModeOnFalseLabel = ConditionalBranchMode. ipicBRA
         ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenFalse + "\n"
       end
     case ipicBRA : // Bcc Z ; BRA F ; Z:
       if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenFalse, inAddress + 2) then
-        branchModeOnFalseLabel = @conditionalBranchMode. ipicGOTO
+        branchModeOnFalseLabel = ConditionalBranchMode. ipicGOTO
         ioListFileContents += "  " + inBlockLabel + ", terminator will use GOTO " + self.mTargetLabelWhenFalse + "\n"
       end
     case ipicGOTO : // Bcc Z ; GOTO F ; Z:
@@ -1222,12 +1222,12 @@ override proc @ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchRe
     switch self.mBranchModeOnTrueLabel
     case native : // Bcc T
       if not pic18_checkBCC (inSymbolTable, self.mTargetLabelWhenTrue, inAddress) then
-        branchModeOnTrueLabel = @conditionalBranchMode. ipicBRA
+        branchModeOnTrueLabel = ConditionalBranchMode. ipicBRA
         ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenFalse + "\n"
       end
     case ipicBRA : // !Bcc Z ; BRA T ; Z:
       if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenTrue, inAddress + 2) then
-        branchModeOnTrueLabel = @conditionalBranchMode. ipicGOTO
+        branchModeOnTrueLabel = ConditionalBranchMode. ipicGOTO
         ioListFileContents += "  " + inBlockLabel + ", terminator will use GOTO " + self.mTargetLabelWhenTrue + "\n"
       end
     case ipicGOTO : // !Bcc Z ; GOTO T ; Z:
@@ -1238,11 +1238,11 @@ override proc @ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchRe
       switch self.mBranchModeOnTrueLabel
       case native, ipicBRA : // !Bcc F ; BRA T
         if not pic18_checkBCC (inSymbolTable, self.mTargetLabelWhenFalse, inAddress) then
-          branchModeOnFalseLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnFalseLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenFalse + "\n"
         end
         if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenTrue, inAddress+2) then
-          branchModeOnTrueLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnTrueLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenTrue + "\n"
         end
       case ipicGOTO : // !Bcc F ; GOTO T
@@ -1251,25 +1251,25 @@ override proc @ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchRe
       switch self.mBranchModeOnTrueLabel
       case native   : // Bcc T ; BRA F
         if not pic18_checkBCC (inSymbolTable, self.mTargetLabelWhenTrue, inAddress) then
-          branchModeOnTrueLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnTrueLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenTrue + "\n"
         end
         if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenFalse, inAddress+2) then
-          branchModeOnFalseLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnFalseLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenFalse + "\n"
         end
       case ipicBRA  : // Bcc Z ; BRA F ; Z: BRA T
         if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenFalse, inAddress+2) then
-          branchModeOnFalseLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnFalseLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenFalse + "\n"
         end
         if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenTrue, inAddress+4) then
-          branchModeOnTrueLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnTrueLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenTrue + "\n"
         end
       case ipicGOTO : // Bcc Z ; BRA F ; Z: GOTO T
         if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenFalse, inAddress+2) then
-          branchModeOnFalseLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnFalseLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenFalse + "\n"
         end
       end
@@ -1277,12 +1277,12 @@ override proc @ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchRe
       switch self.mBranchModeOnTrueLabel
       case native   : // Bcc T ; GOTO F
         if not pic18_checkBCC (inSymbolTable, self.mTargetLabelWhenTrue, inAddress) then
-          branchModeOnTrueLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnTrueLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenTrue + "\n"
         end
       case ipicBRA  : // Bcc Z ; GOTO F ; Z: BRA T
         if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabelWhenTrue, inAddress+6) then
-          branchModeOnTrueLabel = @conditionalBranchMode. ipicBRA
+          branchModeOnTrueLabel = ConditionalBranchMode. ipicBRA
           ioListFileContents += "  " + inBlockLabel + ", terminator will use BRA " + self.mTargetLabelWhenTrue + "\n"
         end
       case ipicGOTO : // Bcc Z ; GOTO F ; Z: GOTO T
@@ -1292,7 +1292,7 @@ override proc @ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchRe
   if (branchModeOnFalseLabel == self.mBranchModeOnFalseLabel) & (branchModeOnTrueLabel == self.mBranchModeOnTrueLabel) then
     outModifiedTerminator = self
   else
-    outModifiedTerminator = @ipic18ConditionalJumpTerminator (
+    outModifiedTerminator = Ipic18ConditionalJumpTerminator (
       self.mInstructionLocation,
       self.mConditionalBranch,
       self.mTargetLabelWhenTrue,
@@ -1305,12 +1305,12 @@ override proc @ipic18ConditionalJumpTerminator.performTerminatorRelativeBranchRe
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ConditionalJumpTerminator.terminatorRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ?!@branchOverflowMap ioOverflowMap ) {
+override proc Ipic18ConditionalJumpTerminator.terminatorRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  ?!ioOverflowMap : BranchOverflowMap ) {
   if self.mTargetLabelWhenTrue.string == inNextBlockLabel then
     switch self.mBranchModeOnFalseLabel
     case native : // !Bcc F
@@ -1389,9 +1389,9 @@ override proc @ipic18ConditionalJumpTerminator.terminatorRelativeBranchOverflow
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ConditionalJumpTerminator.terminatorSize
-  (?let @String inNextBlockLabel
-  ) -> @U32 {
+override func Ipic18ConditionalJumpTerminator.terminatorSize
+  (?let inNextBlockLabel : String
+  ) -> U32 {
   if self.mTargetLabelWhenTrue.string == inNextBlockLabel then
     switch self.mBranchModeOnFalseLabel
     case native  : result = 2  // !Bcc F
@@ -1429,14 +1429,14 @@ override func @ipic18ConditionalJumpTerminator.terminatorSize
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ConditionalJumpTerminator.generateTerminatorCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @String inNextBlockLabel,
-  ![@code] outCode ) {
-  inSymbolTable.searchKey (self.mTargetLabelWhenTrue, ?let @U32 trueTargetAddress)
-  inSymbolTable.searchKey (self.mTargetLabelWhenFalse, ?let @U32 falseTargetAddress)
-  let zlabel = @LocatedString ( "_Bcc_" + inAddress.xString, self.mInstructionLocation)
+override proc Ipic18ConditionalJumpTerminator.generateTerminatorCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inNextBlockLabel : String,
+  !outCode : [Code] ) {
+  inSymbolTable.searchKey (self.mTargetLabelWhenTrue, ?let U32 trueTargetAddress)
+  inSymbolTable.searchKey (self.mTargetLabelWhenFalse, ?let U32 falseTargetAddress)
+  let zlabel = LocatedString ( "_Bcc_" + inAddress.xString, self.mInstructionLocation)
   if self.mTargetLabelWhenTrue.string == inNextBlockLabel then
     switch self.mBranchModeOnFalseLabel
     case native : // !Bcc F
@@ -1512,12 +1512,12 @@ override proc @ipic18ConditionalJumpTerminator.generateTerminatorCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18ConditionalJumpTerminator.isEqualToTerminator
-  (?let @ipic18AbstractBlockTerminator inTerminator
-  ) -> @Bool {
-  result = (inTerminator is @ipic18ConditionalJumpTerminator)
+override func Ipic18ConditionalJumpTerminator.isEqualToTerminator
+  (?let inTerminator : Ipic18AbstractBlockTerminator
+  ) -> Bool {
+  result = (inTerminator is Ipic18ConditionalJumpTerminator)
   if result then
-    let @ipic18ConditionalJumpTerminator t = inTerminator as! @ipic18ConditionalJumpTerminator
+    let t : Ipic18ConditionalJumpTerminator = inTerminator as! Ipic18ConditionalJumpTerminator
     result = self.mConditionalBranch == t.mConditionalBranch
     if result then
       result = self.mTargetLabelWhenTrue.string == t.mTargetLabelWhenTrue.string

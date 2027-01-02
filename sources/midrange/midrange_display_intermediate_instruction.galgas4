@@ -1,28 +1,28 @@
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_NULL.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_NULL.print (?!ioListFileContents : String ) {
   ioListFileContents += "-"
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_ORG.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_pseudo_ORG.print (?!ioListFileContents : String ) {
   ioListFileContents += "ORG " + self.mOrigin.hexString
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_LABEL.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_pseudo_LABEL.print (?!ioListFileContents : String ) {
   ioListFileContents += self.mLabel.string + ":"
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_FD.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_FD.print (?!ioListFileContents : String ) {
   ioListFileContents += self.mInstruction_FD_base_code.mnemonic + " " + self.mRegisterDescription.mAssemblyString
   if self.m_W_isDestination then
     ioListFileContents += ", W"
@@ -32,21 +32,21 @@ proc @midrange_intermediate_instruction_FD.print (?!@String ioListFileContents )
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_F.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_F.print (?!ioListFileContents : String ) {
   ioListFileContents += self.mFinstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_FB.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_FB.print (?!ioListFileContents : String ) {
   ioListFileContents += self.mBitOrientedOp.mnemonic + " " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber.string
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_BitTestSkip.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_BitTestSkip.print (?!ioListFileContents : String ) {
   if self.mSkipIfSet then
     ioListFileContents += "BTFSS"
   else
@@ -58,42 +58,42 @@ proc @midrange_intermediate_instruction_BitTestSkip.print (?!@String ioListFileC
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_JUMP.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_JUMP.print (?!ioListFileContents : String ) {
   ioListFileContents += "JUMP " + self.mTargetLabel
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_GOTO.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_GOTO.print (?!ioListFileContents : String ) {
   ioListFileContents += "GOTO " + self.mTargetLabel
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_CALL.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_CALL.print (?!ioListFileContents : String ) {
   ioListFileContents += "CALL " + self.mTargetLabel
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_JSR.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_JSR.print (?!ioListFileContents : String ) {
   ioListFileContents += "JSR " + self.mTargetLabel
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_CLRWDT.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_CLRWDT.print (?!ioListFileContents : String ) {
   ioListFileContents += "CLRWDT"
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_CLRW.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_CLRW.print (?!ioListFileContents : String ) {
   ioListFileContents += "CLRW"
 }
 
@@ -101,49 +101,49 @@ proc @midrange_intermediate_instruction_CLRW.print (?!@String ioListFileContents
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_NOP.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_NOP.print (?!ioListFileContents : String ) {
   ioListFileContents += "NOP"
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_RETURN.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_RETURN.print (?!ioListFileContents : String ) {
   ioListFileContents += "RETURN"
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_RETFIE.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_RETFIE.print (?!ioListFileContents : String ) {
   ioListFileContents += "RETFIE"
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_SLEEP.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_SLEEP.print (?!ioListFileContents : String ) {
   ioListFileContents += "SLEEP"
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_literalOperation.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_literalOperation.print (?!ioListFileContents : String ) {
   ioListFileContents += self.mLiteralInstruction.mnemonic + " " + self.mLiteralValue.hexString
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_instruction_MNOP.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_instruction_MNOP.print (?!ioListFileContents : String ) {
   ioListFileContents += "MNOP " + self.mOccurrenceFactor.u32.string
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_incDecRegisterInCondition.print (?!@String ioListFileContents ) {
+proc Midrange_intermediate_incDecRegisterInCondition.print (?!ioListFileContents : String ) {
   ioListFileContents += "JUMP "
   if self.mIncrement then
     ioListFileContents += "INCF "

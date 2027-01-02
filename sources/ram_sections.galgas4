@@ -4,25 +4,25 @@
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-override proc @byteDeclarationInRam.handleDeclaration
-  (let @constantMap inConstantMap,
-  ?!@StringSet ioUsedRegisters,
-  ?!@ramBankTable ioRamBank,
-  ?!@registerTable ioRegisterTable,
-  let @LocatedString inCurrentRamBank,
-  ?!@declaredByteMap ioDeclaredByteMap
+override proc ByteDeclarationInRam.handleDeclaration
+  (let inConstantMap : ConstantMap,
+  ?!ioUsedRegisters : StringSet,
+  ?!ioRamBank : RamBankTable,
+  ?!ioRegisterTable : RegisterTable,
+  let inCurrentRamBank : LocatedString,
+  ?!ioDeclaredByteMap : DeclaredByteMap
 ) {
-  let @U32 lastAddressPlusOne
-  var @U32 firstFreeAddress
-  let [@U32] mirrorOffsetList
-  ioRamBank.searchKey (inCurrentRamBank, ?*, ?firstFreeAddress, ?lastAddressPlusOne, ?mirrorOffsetList)
-  self.mSizeExpression.eval (ioRegisterTable, inConstantMap, ?let @S64 size, !?ioUsedRegisters)
+  let lastAddressPlusOne : U32
+  var firstFreeAddress : U32
+  let mirrorOffsetList : [U32]
+  ioRamBank.searchKey (inCurrentRamBank, ?_, ?firstFreeAddress, ?lastAddressPlusOne, ?mirrorOffsetList)
+  self.mSizeExpression.eval (ioRegisterTable, inConstantMap, ?let S64 size, !?ioUsedRegisters)
   if size <= 0 then
     error self.mName: "size expression should be > 0"
   elsif size > 4096 then
     error self.mName: "size expression should be < 4096"
   else
-    var [@U32] addressList = [firstFreeAddress]
+    var addressList : [U32] = [firstFreeAddress]
     for mo in mirrorOffsetList do
       addressList ++= firstFreeAddress + mo
     end
@@ -54,16 +54,16 @@ override proc @byteDeclarationInRam.handleDeclaration
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc analyze_ram_sections (let @String inListingTitle,
-                           let [@ramDefinition] inRamDefinitionList,
-                           let @constantMap inConstantMap,
-                           ?!@StringSet ioUsedRegisters,
-                           ?!@ramBankTable ioRamBankTable,
-                           let @registerTable inSpecialRegisterTable,
-                           ?!@String ioListFileContents,
-                           ?!@registerTable ioAllRegisters,
-                           !@declaredByteMap outDeclaredByteMap) {
-  outDeclaredByteMap = @()
+proc analyze_ram_sections (let inListingTitle : String,
+                           let inRamDefinitionList : [RamDefinition],
+                           let inConstantMap : ConstantMap,
+                           ?!ioUsedRegisters : StringSet,
+                           ?!ioRamBankTable : RamBankTable,
+                           let inSpecialRegisterTable : RegisterTable,
+                           ?!ioListFileContents : String,
+                           ?!ioAllRegisters : RegisterTable,
+                           !outDeclaredByteMap : DeclaredByteMap) {
+  outDeclaredByteMap = .()
   for r in inRamDefinitionList do
     for d in r.mDeclaration do
       d.handleDeclaration
@@ -76,7 +76,7 @@ proc analyze_ram_sections (let @String inListingTitle,
       )
     end
   end
-  if @buildOptionValue.ouputListingFile then
+  if BuildOptionValue.ouputListingFile then
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
     ioListFileContents += "*" + inListingTitle.leftAndRightPadding (117, ' ') + "*\n"
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"

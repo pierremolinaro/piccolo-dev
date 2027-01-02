@@ -3,49 +3,49 @@ syntax pic18_syntax : piccolo_lexique {
 //----------------------------------------------------*
 
 rule <configuration_definition>
-  (?![@configDefinition] ioConfigDefinitionList)
+  (?!ioConfigDefinitionList : [ConfigDefinition])
 
 rule <ram_definition>
-  (?![@ramDefinition] ioRamDefinitionList)
+  (?!ioRamDefinitionList : [RamDefinition])
 
 rule <constant_definition>
-  (?![@constantDefinition] ioConstantDefinitionList)
+  (?!ioConstantDefinitionList : [ConstantDefinition])
 
 rule <immediate_expression>
-  (!@immediatExpression outExpression)
+  (!outExpression : ImmediatExpression)
 
 rule <register_parsing>
-  (!@registerExpression outRegisterExpression)
+  (!outRegisterExpression : RegisterExpression)
 
 rule <optional_w_as_dest>
-  (!@Bool out_W_isDestination)
+  (!out_W_isDestination : Bool)
 
 rule <bit_number_parsing>
-  (!@bitNumberExpression outBitNumber)
+  (!outBitNumber : BitNumberExpression)
 
 //----------------------------------------------------*
 
 rule <body>
-  (?![@pic18InterruptDefinition] interruptDefinitionList,
-  ?![@pic18RoutineDefinition] routineDefinitionList,
-  ?![@pic18MacroDefinition] ioMacroDefinitionList,
-  ?![@LocatedString] unusedRoutineList,
-  ?![@LocatedString] inlinedRoutineList,
-  ?![@ramDefinition] ramDefinitionList,
-  ?![@LocatedString] unusedRegisterList,
-  ?![@configDefinition] configDefinitionList,
-  ?![@constantDefinition] constantDefinitionList,
-  ?![@checkpic] ioCheckpicList,
-  ?![@dataElement] dataList,
-  ?!@Bool needsComputedGoto2,
-  ?!@Bool needsComputedGoto4
+  (?!interruptDefinitionList : [Pic18InterruptDefinition],
+  ?!routineDefinitionList : [Pic18RoutineDefinition],
+  ?!ioMacroDefinitionList : [Pic18MacroDefinition],
+  ?!unusedRoutineList : [LocatedString],
+  ?!inlinedRoutineList : [LocatedString],
+  ?!ramDefinitionList : [RamDefinition],
+  ?!unusedRegisterList : [LocatedString],
+  ?!configDefinitionList : [ConfigDefinition],
+  ?!constantDefinitionList : [ConstantDefinition],
+  ?!ioCheckpicList : [Checkpic],
+  ?!dataList : [DataElement],
+  ?!needsComputedGoto2 : Bool,
+  ?!needsComputedGoto4 : Bool
 ) {
   repeat
   while
     $unused$
     $byte$
     repeat
-      $identifier$ (?let @LocatedString unusedRegister)
+      $identifier$ (?let unusedRegister : LocatedString)
       unusedRegisterList ++= unusedRegister
     while
       $,$
@@ -54,7 +54,7 @@ rule <body>
     $unused$
     $routine$
     repeat
-      $identifier$ (?let @LocatedString unusedRoutine)
+      $identifier$ (?let unusedRoutine : LocatedString)
       unusedRoutineList ++= unusedRoutine
     while
       $,$
@@ -62,7 +62,7 @@ rule <body>
   while
     $inline$
     repeat
-      $identifier$ (?let @LocatedString inlinedRoutine)
+      $identifier$ (?let inlinedRoutine : LocatedString)
       inlinedRoutineList ++= inlinedRoutine
     while
       $,$
@@ -89,7 +89,7 @@ rule <body>
     <checkpic_definition> (!?ioCheckpicList)
   while
     $include$
-    $literal_string$ (?let @LocatedString includedFilePath)
+    $literal_string$ (?let includedFilePath : LocatedString)
     grammar pic18_include_grammar (
       !?interruptDefinitionList,
       !?routineDefinitionList,
@@ -109,7 +109,7 @@ rule <body>
     $macro$
     $identifier$ (?let macroName)
     $($
-    var [@LocatedString] constantNameList = @()
+    var constantNameList : [LocatedString] = .()
     repeat
       $identifier$ (?let constantName)
       constantNameList ++= constantName
@@ -118,14 +118,14 @@ rule <body>
     end
     $)$
     ${$
-    var @labelMap labelMap = @()
+    var labelMap : LabelMap = .()
     <instruction_list>(
-      ?let [@pic18PiccoloInstruction] instructionList,
+      ?let [Pic18PiccoloInstruction] instructionList,
       !?needsComputedGoto2,
       !?needsComputedGoto4,
       !?labelMap)
     $}$
-    ioMacroDefinitionList ++= @(
+    ioMacroDefinitionList ++= .(
       macroName,
       constantNameList,
       instructionList)
@@ -134,70 +134,70 @@ rule <body>
 
 //----------------------------------------------------*
 
-rule <checkpic_definition> (?![@checkpic] ioList ) {
+rule <checkpic_definition> (?!ioList : [Checkpic] ) {
   $checkpic$
-  let @Location loc = @Location.here
-  var valueList = [@LocatedString] ()
+  let loc : Location = Location.here
+  var valueList = [LocatedString] ()
   repeat
-    $literal_string$ (?let @LocatedString s)
+    $literal_string$ (?let s : LocatedString)
     valueList ++= s
   while
     $,$
   end
-  ioList ++= @(loc, valueList)
+  ioList ++= .(loc, valueList)
 }
 
 //----------------------------------------------------*
 
-rule <data_definition> (?![@dataElement] ioDataList ) {
+rule <data_definition> (?!ioDataList : [DataElement] ) {
   select
     $data$
     warning .here : "obsolete keyword" fixit #replaceBy "data16"
   or
     $data16$
   end
-  $identifier$ (?let @LocatedString dataName)
+  $identifier$ (?let dataName : LocatedString)
   ${$
-  var [@immediatLocatedExpression] valueList = @()
+  var valueList : [ImmediatLocatedExpression] = .()
   repeat
-    <immediate_expression> (?let @immediatExpression expression)
-    valueList ++= @(expression, @Location.here)
+    <immediate_expression> (?let ImmediatExpression expression)
+    valueList ++= .(expression, Location.here)
   while
     $,$
   end
   $}$
-  ioDataList ++= @(dataName, valueList, false)
+  ioDataList ++= .(dataName, valueList, false)
 }
 
 //----------------------------------------------------*
 
-rule <data_definition> (?![@dataElement] ioDataList ) {
+rule <data_definition> (?!ioDataList : [DataElement] ) {
   $data8$
-  $identifier$ (?let @LocatedString dataName)
+  $identifier$ (?let dataName : LocatedString)
   ${$
-  var [@immediatLocatedExpression] valueList = @()
+  var valueList : [ImmediatLocatedExpression] = .()
   repeat
-    <immediate_expression> (?let @immediatExpression expression)
-    valueList ++= @(expression, @Location.here)
+    <immediate_expression> (?let ImmediatExpression expression)
+    valueList ++= .(expression, Location.here)
   while
     $,$
   end
   $}$
-  ioDataList ++= @(dataName, valueList, true)
+  ioDataList ++= .(dataName, valueList, true)
 }
 
 //----------------------------------------------------*
 
 rule <instruction_list>
-  (![@pic18PiccoloInstruction] outInstructionList,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4,
-  ?!@labelMap ioLabelMap
+  (!outInstructionList : [Pic18PiccoloInstruction],
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool,
+  ?!ioLabelMap : LabelMap
 ) {
-  outInstructionList = [@pic18PiccoloInstruction] ()
+  outInstructionList = [Pic18PiccoloInstruction] ()
   repeat
   while
-    <simple_instruction> (?let @pic18PiccoloSimpleInstruction instruction)
+    <simple_instruction> (?let Pic18PiccoloSimpleInstruction instruction)
     outInstructionList ++= instruction
   while
     <structured_instruction>(
@@ -212,13 +212,13 @@ rule <instruction_list>
 //----------------------------------------------------*
 
 rule <interrupt_definition>
-  (?![@pic18InterruptDefinition] ioInterruptDefinitionList,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4
+  (?!ioInterruptDefinitionList : [Pic18InterruptDefinition],
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool
 ) {
   $interrupt$
-  $identifier$ (?let @LocatedString interruptName)
-  let @Bool isFast
+  $identifier$ (?let interruptName : LocatedString)
+  let isFast : Bool
   select
     isFast = false
   or
@@ -226,23 +226,23 @@ rule <interrupt_definition>
     isFast = true
   end
   ${$
-  var @labelMap labelMap = @()
+  var labelMap : LabelMap = .()
   <instruction_list>(
     ?let instructionList,
     !?ioNeedsComputedGoto2,
     !?ioNeedsComputedGoto4,
     !?labelMap)
   $}$
-  ioInterruptDefinitionList ++= @(interruptName, isFast, instructionList, @Location.here)
+  ioInterruptDefinitionList ++= .(interruptName, isFast, instructionList, Location.here)
 }
 
 //----------------------------------------------------*
 
 rule <routine_definition>
-  (?![@pic18RoutineDefinition] ioRoutineDefinitionList,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4 ) {
-  let @Bool noreturn
+  (?!ioRoutineDefinitionList : [Pic18RoutineDefinition],
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool ) {
+  let noreturn : Bool
   select
     noreturn = false
   or
@@ -250,13 +250,13 @@ rule <routine_definition>
     noreturn = true
   end
   $routine$
-  $identifier$ (?let @LocatedString routineName )indexing (routineDefinition)
-  let @LocatedU32 requiredBank
-  let @LocatedU32 returnedBank
-  let @Bool preservesBank
+  $identifier$ (?let routineName : LocatedString )indexing (routineDefinition)
+  let requiredBank : LocatedU32
+  let returnedBank : LocatedU32
+  let preservesBank : Bool
   select
-    requiredBank = @LocatedU32 ( @U32. max, @Location.here)
-    returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+    requiredBank = LocatedU32 ( U32. max, Location.here)
+    returnedBank = LocatedU32 ( U32. max, Location.here)
     preservesBank = false
   or
     $bank$
@@ -264,82 +264,82 @@ rule <routine_definition>
     select
       $preserved$
       if noreturn then
-        error @Location.here: "a \"noreturn\" routine cannot accept \"bank:preserved\" setting"
+        error Location.here: "a \"noreturn\" routine cannot accept \"bank:preserved\" setting"
       end
       preservesBank = true
-      requiredBank = @LocatedU32 ( @U32. max, @Location.here)
-      returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+      requiredBank = LocatedU32 ( U32. max, Location.here)
+      returnedBank = LocatedU32 ( U32. max, Location.here)
     or
       $requires$
       $integer$ (? requiredBank)
       preservesBank = false
       select
-        returnedBank = @LocatedU32 ( @U32. max, @Location.here)
+        returnedBank = LocatedU32 ( U32. max, Location.here)
       or
         $ensures$
         $integer$ (? returnedBank)
         if noreturn then
-          error @Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
+          error Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
         end
       end
     or
       $ensures$
       $integer$ (? returnedBank)
       if noreturn then
-        error @Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
+        error Location.here: "a \"noreturn\" routine cannot accept \"bank:returned\" setting"
       end
       preservesBank = false
-      requiredBank = @LocatedU32 ( @U32. max, @Location.here)
+      requiredBank = LocatedU32 ( U32. max, Location.here)
     end
   end
   ${$
-  var @labelMap labelMap = @()
+  var labelMap : LabelMap = .()
   <instruction_list>(
-    ?let [@pic18PiccoloInstruction] instructionList,
+    ?let [Pic18PiccoloInstruction] instructionList,
     !?ioNeedsComputedGoto2,
     !?ioNeedsComputedGoto4,
     !?labelMap)
   $}$
-  ioRoutineDefinitionList ++= @(routineName, requiredBank, returnedBank, preservesBank, noreturn, instructionList, @Location.here)
+  ioRoutineDefinitionList ++= .(routineName, requiredBank, returnedBank, preservesBank, noreturn, instructionList, Location.here)
 }
 
 //----------------------------------------------------*
 
 rule <condition_factor>
-  (!@pic18ConditionExpression outCondition ) {
+  (!outCondition : Pic18ConditionExpression ) {
   $!$
   <condition_factor> (?let condition)
-  outCondition = @pic18NegateCondition ( condition)
+  outCondition = Pic18NegateCondition ( condition)
 }
 
 //----------------------------------------------------*
 
 rule <condition_factor>
-  (!@pic18ConditionExpression outCondition ) {
+  (!outCondition : Pic18ConditionExpression ) {
   <condition_expression> (? outCondition)
 }
 
 //----------------------------------------------------*
 
 rule <condition_factor>
-  (!@pic18ConditionExpression outCondition ) {
+  (!outCondition : Pic18ConditionExpression ) {
   select
-    let @Bool isIncrement
+    let isIncrement : Bool
     select
       $incf$ ; isIncrement = true
     or
       $decf$ ; isIncrement = false
     end
     <register_parsing> (?let registerExpression)
-    let @Bool w_isdestination
+    let w_isdestination : Bool
     select
       w_isdestination = false
     or
       $,$ ; $w$ ; w_isdestination = true
     end
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
-    let @Bool branchIfZero
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
+    let branchIfZero : Bool
     if condition == "Z" then
       branchIfZero = true
     elsif condition == "NZ" then
@@ -349,43 +349,43 @@ rule <condition_factor>
       + "' condition; valid ones are: 'z' and 'nz'"
       spoil branchIfZero
     end
-    outCondition = @pic18IncDecRegisterInCondition (
+    outCondition = Pic18IncDecRegisterInCondition (
       registerExpression,
       isIncrement,
       w_isdestination,
       branchIfZero)
   or
     <register_parsing> (?let registerExpression)
-    let @pic18RegisterComparison comparison
+    let comparison : Pic18RegisterComparison
     select
-      $!=$ ; $w$ ; comparison = @pic18RegisterComparison. notEqual
+      $!=$ ; $w$ ; comparison = Pic18RegisterComparison. notEqual
     or
-      $==$ ; $w$ ; comparison = @pic18RegisterComparison. equal
+      $==$ ; $w$ ; comparison = Pic18RegisterComparison. equal
     or
-      $<=$ ; $w$ ; comparison = @pic18RegisterComparison. lowerOrEqual
+      $<=$ ; $w$ ; comparison = Pic18RegisterComparison. lowerOrEqual
     or
-      $>=$ ; $w$ ; comparison = @pic18RegisterComparison. greaterOrEqual
+      $>=$ ; $w$ ; comparison = Pic18RegisterComparison. greaterOrEqual
     or
-      $<$ ; $w$ ; comparison = @pic18RegisterComparison. lower
+      $<$ ; $w$ ; comparison = Pic18RegisterComparison. lower
     or
-      $>$ ; $w$ ; comparison = @pic18RegisterComparison. greater
+      $>$ ; $w$ ; comparison = Pic18RegisterComparison. greater
     end
-    outCondition = @pic18RegisterComparisonCondition (
+    outCondition = Pic18RegisterComparisonCondition (
       registerExpression,
       comparison)
   or
     <register_parsing> (?let registerExpression)
     $.$
     <bit_number_parsing> (?let bitNumberExpression)
-    outCondition = @pic18BitTestInStructuredCondition (
+    outCondition = Pic18BitTestInStructuredCondition (
       registerExpression,
       bitNumberExpression
     )
   or
     <register_parsing> (?let registerName)
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
-    let @Bool branchIfZero
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
+    let branchIfZero : Bool
     if condition == "Z" then
       branchIfZero = true
     elsif condition == "NZ" then
@@ -395,49 +395,49 @@ rule <condition_factor>
       + "' condition; valid ones are: 'z' and 'nz'"
       spoil branchIfZero
     end
-    outCondition = @pic18RegisterTestCondition ( registerName, branchIfZero)
+    outCondition = Pic18RegisterTestCondition ( registerName, branchIfZero)
   or
-    let @conditional_branch conditional_branch
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
+    let conditional_branch : Conditional_branch
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
     if condition == "Z" then
-      conditional_branch = @conditional_branch. bz
+      conditional_branch = Conditional_branch. bz
     elsif condition == "NZ" then
-      conditional_branch = @conditional_branch. bnz
+      conditional_branch = Conditional_branch. bnz
     elsif condition == "NN" then
-      conditional_branch = @conditional_branch. bnn
+      conditional_branch = Conditional_branch. bnn
     elsif condition == "N" then
-      conditional_branch = @conditional_branch. bn
+      conditional_branch = Conditional_branch. bn
     elsif condition == "C" then
-      conditional_branch = @conditional_branch. bc
+      conditional_branch = Conditional_branch. bc
     elsif condition == "NC" then
-      conditional_branch = @conditional_branch. bnc
+      conditional_branch = Conditional_branch. bnc
     elsif condition == "OV" then
-      conditional_branch = @conditional_branch. bov
+      conditional_branch = Conditional_branch. bov
     elsif condition == "NOV" then
-      conditional_branch = @conditional_branch. bnov
+      conditional_branch = Conditional_branch. bnov
     else
       error conditionString: "invalid '" + conditionString
       + "' condition; valid ones are: 'z', 'nz', 'n', 'nn', 'c', 'nc', 'ov' and 'nov'"
       spoil conditional_branch
     end
-    outCondition = @pic18BccInStructuredCondition ( conditionString.location, conditional_branch)
+    outCondition = Pic18BccInStructuredCondition ( conditionString.location, conditional_branch)
   end
 }
 
 //----------------------------------------------------*
 
 rule <condition_expression>
-  (!@pic18ConditionExpression outCondition ) {
+  (!outCondition : Pic18ConditionExpression ) {
   $($
   <condition_term> (? outCondition)
   repeat
   while
     $|$
     <condition_term> (?let c)
-    let @pic18ConditionExpression rc = @pic18NegateCondition ( c)
-    let @pic18ConditionExpression lc = @pic18NegateCondition ( outCondition)
-    outCondition = @pic18NegateCondition ( @pic18AndCondition ( lc, rc))
+    let rc : Pic18ConditionExpression = Pic18NegateCondition ( c)
+    let lc : Pic18ConditionExpression = Pic18NegateCondition ( outCondition)
+    outCondition = Pic18NegateCondition ( Pic18AndCondition ( lc, rc))
   end
   $)$
 }
@@ -445,70 +445,70 @@ rule <condition_expression>
 //----------------------------------------------------*
 
 rule <condition_term>
-  (!@pic18ConditionExpression outCondition ) {
+  (!outCondition : Pic18ConditionExpression ) {
   <condition_factor> (? outCondition)
   repeat
   while
     $&$
-    <condition_factor> (?let @pic18ConditionExpression c)
-    outCondition = @pic18AndCondition ( outCondition, c)
+    <condition_factor> (?let Pic18ConditionExpression c)
+    outCondition = Pic18AndCondition ( outCondition, c)
   end
 }
 
 //----------------------------------------------------*
 
 rule <block_termination>
-  (!@abstractBlockTerminationForBlockInstruction outBlockTermination ) {
+  (!outBlockTermination : AbstractBlockTerminationForBlockInstruction ) {
   $-$
-  outBlockTermination = @exitBlockTerminationForBlockInstruction ( @Location.here)
+  outBlockTermination = ExitBlockTerminationForBlockInstruction ( Location.here)
 }
 
 //----------------------------------------------------*
 
 rule <block_termination>
-  (!@abstractBlockTerminationForBlockInstruction outBlockTermination ) {
-  $identifier$ (?let @LocatedString nextBlockName)
-  outBlockTermination = @gotoTerminationForBlockInstruction ( nextBlockName)
+  (!outBlockTermination : AbstractBlockTerminationForBlockInstruction ) {
+  $identifier$ (?let nextBlockName : LocatedString)
+  outBlockTermination = GotoTerminationForBlockInstruction ( nextBlockName)
 }
 
 //----------------------------------------------------*
 
 rule <block_termination>
-  (!@abstractBlockTerminationForBlockInstruction outBlockTermination ) {
-  let @Location location = @Location.here
-   <condition_expression> (?let @pic18ConditionExpression condition)
+  (!outBlockTermination : AbstractBlockTerminationForBlockInstruction ) {
+  let location : Location = Location.here
+   <condition_expression> (?let Pic18ConditionExpression condition)
    $?$
-   <block_termination> (?let @abstractBlockTerminationForBlockInstruction terminationIfTrue)
+   <block_termination> (?let AbstractBlockTerminationForBlockInstruction terminationIfTrue)
    $:$
-   <block_termination> (?let @abstractBlockTerminationForBlockInstruction terminationIfFalse)
-   outBlockTermination = @testTerminationForBlockInstruction ( condition, terminationIfTrue, terminationIfFalse, location)
+   <block_termination> (?let AbstractBlockTerminationForBlockInstruction terminationIfFalse)
+   outBlockTermination = TestTerminationForBlockInstruction ( condition, terminationIfTrue, terminationIfFalse, location)
 }
 
 //----------------------------------------------------*
 
 rule <structured_instruction>
-  (!@pic18PiccoloInstruction outInstruction,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4,
-  ?!@labelMap ioLabelMap
+  (!outInstruction : Pic18PiccoloInstruction,
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool,
+  ?!ioLabelMap : LabelMap
 ) {
   select
     $switch$
-    let @LocatedString switchLabel
+    let switchLabel : LocatedString
     select
-      switchLabel = @("", .here)
+      switchLabel = .("", .here)
     or
       $label$ (?switchLabel)
       !?ioLabelMap.insertKey (switchLabel)
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     $w$
-    var [@pic18SwitchInstructionCase] caseList = @()
+    var caseList : [Pic18SwitchInstructionCase] = .()
     repeat
       $case$
-      let @LocatedString caseLabel
+      let caseLabel : LocatedString
       select
-        caseLabel = @("", .here)
+        caseLabel = .("", .here)
       or
         $label$ (?caseLabel)
       end
@@ -516,42 +516,42 @@ rule <structured_instruction>
         error caseLabel : "'case' label does not match 'switch' label, it should be "
            + (if switchLabel.string != "" then switchLabel.string else "empty" end)
       end
-      let @Location caseLocation = @Location.here
-      var caseExpressionList = [@pic18AbstractCaseItem] ()
+      let caseLocation : Location = Location.here
+      var caseExpressionList = [Pic18AbstractCaseItem] ()
       repeat
         select
-          <immediate_expression> (?let @immediatExpression caseExpression)
-          caseExpressionList ++= @pic18SimpleConstantCaseItem ( caseExpression, @Location.here)
+          <immediate_expression> (?let ImmediatExpression caseExpression)
+          caseExpressionList ++= Pic18SimpleConstantCaseItem ( caseExpression, Location.here)
         or
           $[$
-          <immediate_expression> (?let @immediatExpression minExpression)
+          <immediate_expression> (?let ImmediatExpression minExpression)
           $,$
-          <immediate_expression> (?let @immediatExpression maxExpression)
+          <immediate_expression> (?let ImmediatExpression maxExpression)
           $]$
-          caseExpressionList ++= @pic18IntervalCaseItem ( minExpression, maxExpression, @Location.here)
+          caseExpressionList ++= Pic18IntervalCaseItem ( minExpression, maxExpression, Location.here)
         end
       while
         $,$
       end
       $:$
       <instruction_list>(
-        ?let [@pic18PiccoloInstruction] instructionList,
+        ?let [Pic18PiccoloInstruction] instructionList,
         !?ioNeedsComputedGoto2,
         !?ioNeedsComputedGoto4,
         !?ioLabelMap)
-      caseList ++= @(caseLocation, caseExpressionList, instructionList)
+      caseList ++= .(caseLocation, caseExpressionList, instructionList)
     while
     end
-    let [@pic18PiccoloInstruction] elseInstructionList
-    let @Location elseLocation
+    let elseInstructionList : [Pic18PiccoloInstruction]
+    let elseLocation : Location
     select
-      elseLocation = @Location.here
-      elseInstructionList = [@pic18PiccoloInstruction] ()
+      elseLocation = Location.here
+      elseInstructionList = [Pic18PiccoloInstruction] ()
     or
       $else$
-      let @LocatedString elseLabel
+      let elseLabel : LocatedString
       select
-        elseLabel = @("", .here)
+        elseLabel = .("", .here)
       or
         $label$ (?elseLabel)
       end
@@ -559,22 +559,22 @@ rule <structured_instruction>
         error elseLabel : "'else' label does not match 'switch' label, it should be "
            + (if switchLabel.string != "" then switchLabel.string else "empty" end)
       end
-      elseLocation = @Location.here
+      elseLocation = Location.here
       <instruction_list>(
         ?elseInstructionList,
         !?ioNeedsComputedGoto2,
         !?ioNeedsComputedGoto4,
         !?ioLabelMap)
     end
-    outInstruction = @pic18Instruction_switch (
+    outInstruction = Pic18Instruction_switch (
       instructionLocation,
       caseList,
       elseLocation,
       elseInstructionList)
     $end$
-    let @LocatedString endSwitchLabel
+    let endSwitchLabel : LocatedString
     select
-      endSwitchLabel = @("", .here)
+      endSwitchLabel = .("", .here)
     or
       $label$ (?endSwitchLabel)
     end
@@ -584,64 +584,64 @@ rule <structured_instruction>
     end
   or
     $block$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString startBlockName)
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let startBlockName : LocatedString)
     $:$
-    var blockList = [@pic18BlockInstructionBlock] ()
+    var blockList = [Pic18BlockInstructionBlock] ()
     repeat
-      $identifier$ (?let @LocatedString blockName)
+      $identifier$ (?let blockName : LocatedString)
       ${$
       <instruction_list>(
-        ?let [@pic18PiccoloInstruction] instructionList,
+        ?let [Pic18PiccoloInstruction] instructionList,
         !?ioNeedsComputedGoto2,
         !?ioNeedsComputedGoto4,
         !?ioLabelMap)
       $}$
-      let @Location endOfBlock = @Location.here
-      <block_termination> (?let @abstractBlockTerminationForBlockInstruction blockTermination)
-      blockList ++= @(blockName, instructionList, blockTermination, endOfBlock)
+      let endOfBlock : Location = Location.here
+      <block_termination> (?let AbstractBlockTerminationForBlockInstruction blockTermination)
+      blockList ++= .(blockName, instructionList, blockTermination, endOfBlock)
     while
     end
-    outInstruction = @pic18Instruction_block (
+    outInstruction = Pic18Instruction_block (
       instructionLocation,
       startBlockName,
       blockList,
-      @Location.here)
+      Location.here)
     $end$
   or
     $do$
-    let @LocatedString doLabel
+    let doLabel : LocatedString
     select
-      doLabel = @("", .here)
+      doLabel = .("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     $($
     $identifier$ (?let constantName)
     $:$
-    <immediate_expression> (?let @immediatExpression lowBoundExpression)
+    <immediate_expression> (?let ImmediatExpression lowBoundExpression)
     $...$
-    <immediate_expression> (?let @immediatExpression highBoundExpression)
+    <immediate_expression> (?let ImmediatExpression highBoundExpression)
     $)$
     <instruction_list>(
-      ?let [@pic18PiccoloInstruction] instructionList,
+      ?let [Pic18PiccoloInstruction] instructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
-    outInstruction = @pic18Instruction_repetitionStatique (
+    outInstruction = Pic18Instruction_repetitionStatique (
       instructionLocation,
       constantName,
       lowBoundExpression,
       highBoundExpression,
       instructionList,
-      @Location.here
+      Location.here
     )
     $end$
-    let @LocatedString endDoLabel
+    let endDoLabel : LocatedString
     select
-      endDoLabel = @("", .here)
+      endDoLabel = .("", .here)
     or
       $label$ (?endDoLabel)
     end
@@ -651,11 +651,11 @@ rule <structured_instruction>
     end
   or
     $checkbank$
-    $integer$ (?let @LocatedU32 bankIndex)
-    outInstruction = @pic18Instruction_checkbank ( bankIndex.location, bankIndex.u32)
+    $integer$ (?let bankIndex : LocatedU32)
+    outInstruction = Pic18Instruction_checkbank ( bankIndex.location, bankIndex.u32)
   or
     $checknobank$
-    outInstruction = @pic18Instruction_checknobank ( @Location.here)
+    outInstruction = Pic18Instruction_checknobank ( Location.here)
   or
     select
       $ldataptr$
@@ -663,30 +663,30 @@ rule <structured_instruction>
     or
       $ldata16ptr$
     end
-    let @Location instructionLocation = .here
-    $identifier$ (?let @LocatedString dataName)
+    let instructionLocation : Location = .here
+    $identifier$ (?let dataName : LocatedString)
     $[$
-    $integer$ (?let @LocatedU32 dataIndex)
+    $integer$ (?let dataIndex : LocatedU32)
     $]$
-    outInstruction = @pic18Instruction_LDATA16PTR ( instructionLocation, dataName, dataIndex)
+    outInstruction = Pic18Instruction_LDATA16PTR ( instructionLocation, dataName, dataIndex)
   or
     $ldata8ptr$
-    let @Location instructionLocation = .here
-    $identifier$ (?let @LocatedString dataName)
+    let instructionLocation : Location = .here
+    $identifier$ (?let dataName : LocatedString)
     $[$
-    $integer$ (?let @LocatedU32 dataIndex)
+    $integer$ (?let dataIndex : LocatedU32)
     $]$
-    outInstruction = @pic18Instruction_LDATA8PTR ( instructionLocation, dataName, dataIndex)
+    outInstruction = Pic18Instruction_LDATA8PTR ( instructionLocation, dataName, dataIndex)
   or
     $ltblptr$
-    let @Location instructionLocation = @Location.here
-    <immediate_expression> (?let @immediatExpression expression)
-    outInstruction = @pic18Instruction_LTBLPTR ( instructionLocation, expression)
+    let instructionLocation : Location = Location.here
+    <immediate_expression> (?let ImmediatExpression expression)
+    outInstruction = Pic18Instruction_LTBLPTR ( instructionLocation, expression)
   or
     $banksel$
-    let @Location instructionLocation = @Location.here
-    $integer$ (?let @LocatedU32 bank)
-    let @Bool warningOnUselessBanksel
+    let instructionLocation : Location = Location.here
+    $integer$ (?let bank : LocatedU32)
+    let warningOnUselessBanksel : Bool
     select
       warningOnUselessBanksel = true
     or
@@ -694,12 +694,12 @@ rule <structured_instruction>
       $*$
       warningOnUselessBanksel = false
     end
-    outInstruction = @pic18Instruction_banksel (  instructionLocation, bank, warningOnUselessBanksel)
+    outInstruction = Pic18Instruction_banksel (  instructionLocation, bank, warningOnUselessBanksel)
   or
     $banksel$
-    let @Location instructionLocation = @Location.here
-    <register_parsing> (?let @registerExpression register)
-    let @Bool warningOnUselessBanksel
+    let instructionLocation : Location = Location.here
+    <register_parsing> (?let RegisterExpression register)
+    let warningOnUselessBanksel : Bool
     select
       warningOnUselessBanksel = true
     or
@@ -707,42 +707,42 @@ rule <structured_instruction>
       $*$
       warningOnUselessBanksel = false
     end
-    outInstruction = @pic18Instruction_banksel_register ( instructionLocation, register, warningOnUselessBanksel)
+    outInstruction = Pic18Instruction_banksel_register ( instructionLocation, register, warningOnUselessBanksel)
   or
     $nobank$
-    outInstruction = @pic18Instruction_nobanksel ( @Location.here)
+    outInstruction = Pic18Instruction_nobanksel ( Location.here)
   or
     $banksave$
-    let @Location instructionLocation = @Location.here
-    <register_parsing> (?let @registerExpression register)
+    let instructionLocation : Location = Location.here
+    <register_parsing> (?let RegisterExpression register)
     <instruction_list>(
-      ?let [@pic18PiccoloInstruction] instructionList,
+      ?let [Pic18PiccoloInstruction] instructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
     $end$
-    outInstruction = @pic18Instruction_savebank (
+    outInstruction = Pic18Instruction_savebank (
       instructionLocation,
       register,
       instructionList,
-      @Location.here
+      Location.here
     )
   or
     $computed$
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     $[$
     <immediate_expression> (?let sizeExpression)
     $]$
     select
       $retlw$
-      var argumentList =[@immediatLocatedExpression] ()
+      var argumentList =[ImmediatLocatedExpression] ()
       repeat
         <immediate_expression> (?let expression)
-        argumentList ++= @(expression, @Location.here)
+        argumentList ++= .(expression, Location.here)
       while
         $,$
       end
-      outInstruction = @pic18Instruction_computed_retlw (
+      outInstruction = Pic18Instruction_computed_retlw (
         instructionLocation,
         sizeExpression,
         argumentList,
@@ -750,14 +750,14 @@ rule <structured_instruction>
       ioNeedsComputedGoto2 = true
     or
       $bra$
-      var argumentList =[@LocatedString] ()
+      var argumentList =[LocatedString] ()
       repeat
-        $identifier$ (?let @LocatedString targetRoutine )indexing (routineCall)
+        $identifier$ (?let targetRoutine : LocatedString )indexing (routineCall)
         argumentList ++= targetRoutine
       while
         $,$
      end
-       outInstruction = @pic18Instruction_computed_bra (
+       outInstruction = Pic18Instruction_computed_bra (
         instructionLocation,
         sizeExpression,
         argumentList,
@@ -765,14 +765,14 @@ rule <structured_instruction>
       ioNeedsComputedGoto2 = true
     or
       $goto$
-      var argumentList =[@LocatedString] ()
+      var argumentList =[LocatedString] ()
       repeat
-        $identifier$ (?let @LocatedString targetRoutine )indexing (routineCall)
+        $identifier$ (?let targetRoutine : LocatedString )indexing (routineCall)
         argumentList ++= targetRoutine
       while
         $,$
       end
-      outInstruction = @pic18Instruction_computed_goto (
+      outInstruction = Pic18Instruction_computed_goto (
         instructionLocation,
         sizeExpression,
         argumentList,
@@ -780,14 +780,14 @@ rule <structured_instruction>
       ioNeedsComputedGoto4 = true
     or
       $rcall$
-      var argumentList =[@LocatedString] ()
+      var argumentList =[LocatedString] ()
       repeat
-        $identifier$ (?let @LocatedString targetRoutine )indexing (routineCall)
+        $identifier$ (?let targetRoutine : LocatedString )indexing (routineCall)
         argumentList ++= targetRoutine
       while
         $,$
       end
-      outInstruction = @pic18Instruction_computed_rcall (
+      outInstruction = Pic18Instruction_computed_rcall (
         instructionLocation,
         sizeExpression,
         argumentList,
@@ -796,23 +796,23 @@ rule <structured_instruction>
     end
   or
     $forever$
-    let @LocatedString foreverLabel
+    let foreverLabel : LocatedString
     select
-      foreverLabel = @("", .here)
+      foreverLabel = .("", .here)
     or
       $label$ (?foreverLabel)
       !?ioLabelMap.insertKey (foreverLabel)
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     <instruction_list>(
       ?let instructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
     $end$
-    let @LocatedString endForeverLabel
+    let endForeverLabel : LocatedString
     select
-      endForeverLabel = @("", .here)
+      endForeverLabel = .("", .here)
     or
       $label$ (?endForeverLabel)
     end
@@ -820,43 +820,43 @@ rule <structured_instruction>
       error endForeverLabel : "'end' label does not match 'fovever' label, it should be "
          + (if foreverLabel.string != "" then foreverLabel.string else "empty" end)
     end
-    outInstruction = @pic18Instruction_FOREVER (
+    outInstruction = Pic18Instruction_FOREVER (
       instructionLocation,
       instructionList,
-      @Location.here
+      Location.here
     )
   or
     $if$
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <register_parsing> (?let registerName)
-    let @if_semi_colon_op opCode
+    let opCode : If_semi_colon_op
     select
-      $!=$ ; $w$ ; opCode = @if_semi_colon_op. cpfseq
+      $!=$ ; $w$ ; opCode = If_semi_colon_op. cpfseq
     or
-      $<=$ ; $w$ ; opCode = @if_semi_colon_op. cpfsgt
+      $<=$ ; $w$ ; opCode = If_semi_colon_op. cpfsgt
     or
-      $>=$ ; $w$ ; opCode = @if_semi_colon_op. cpfslt
+      $>=$ ; $w$ ; opCode = If_semi_colon_op. cpfslt
     or
-      $identifier$ (?let @LocatedString conditionString)
-      let @String condition = conditionString.string.uppercased
+      $identifier$ (?let conditionString : LocatedString)
+      let condition : String = conditionString.string.uppercased
       if condition != "NZ" then
         error conditionString:"invalid '" + condition + "' condition; it should be 'nz'"
       end
-      opCode = @if_semi_colon_op. tstfsz
+      opCode = If_semi_colon_op. tstfsz
     end
     $:$
-    <simple_instruction> (?let @pic18PiccoloSimpleInstruction instruction)
-    outInstruction = @pic18Instruction_IF_FA_SEMI_COLON (
+    <simple_instruction> (?let Pic18PiccoloSimpleInstruction instruction)
+    outInstruction = Pic18Instruction_IF_FA_SEMI_COLON (
       instructionLocation,
       instruction,
       opCode,
       registerName)
   or
     $if$
-    let @Location instructionLocation = @Location.here
-    let @registerExpression registerName
-    let @bitNumberExpression bitNumber
-    let @Bool skipIfSet
+    let instructionLocation : Location = Location.here
+    let registerName : RegisterExpression
+    let bitNumber : BitNumberExpression
+    let skipIfSet : Bool
     select
       $!$
       <register_parsing> (?registerName)
@@ -870,8 +870,8 @@ rule <structured_instruction>
       skipIfSet = false
     end
     $:$
-    <simple_instruction> (?let @pic18PiccoloSimpleInstruction instruction)
-    outInstruction = @pic18Instruction_IF_BitTest (
+    <simple_instruction> (?let Pic18PiccoloSimpleInstruction instruction)
+    outInstruction = Pic18Instruction_IF_BitTest (
       instructionLocation,
       instruction,
       skipIfSet,
@@ -880,23 +880,23 @@ rule <structured_instruction>
     )
   or
     $if$
-    let @Location instructionLocation = @Location.here
-    let @Bool increment
+    let instructionLocation : Location = Location.here
+    let increment : Bool
     select
       $decf$ ; increment = false
     or
       $incf$ ; increment = true
     end
     <register_parsing> (?let registerName)
-    let @Bool w_isTarget
+    let w_isTarget : Bool
     select
       w_isTarget = false
     or
       $,$ ; $w$ ; w_isTarget = true
     end
-    let @Bool skipIfZero
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
+    let skipIfZero : Bool
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
     if condition == "Z" then
       skipIfZero = false
     elsif condition == "NZ" then
@@ -905,8 +905,8 @@ rule <structured_instruction>
       error conditionString:"invalid '" + condition + "' condition; it should be 'z' or 'nz'" spoil skipIfZero
     end
     $:$
-    <simple_instruction> (?let @pic18PiccoloSimpleInstruction instruction)
-    outInstruction = @pic18Instruction_IF_IncDec (
+    <simple_instruction> (?let Pic18PiccoloSimpleInstruction instruction)
+    outInstruction = Pic18Instruction_IF_IncDec (
       instructionLocation,
       instruction,
       increment,
@@ -915,9 +915,9 @@ rule <structured_instruction>
       w_isTarget)
   or
     $if$
-    let @LocatedString ifLabel
+    let ifLabel : LocatedString
     select
-      ifLabel = @("", .here)
+      ifLabel = .("", .here)
     or
       $label$ (?ifLabel)
       !?ioLabelMap.insertKey (ifLabel)
@@ -929,9 +929,9 @@ rule <structured_instruction>
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
     $end$
-    let @LocatedString endIfLabel
+    let endIfLabel : LocatedString
     select
-      endIfLabel = @("", .here)
+      endIfLabel = .("", .here)
     or
       $label$ (?endIfLabel)
     end
@@ -941,26 +941,26 @@ rule <structured_instruction>
     end
   or
     $do$
-    let @LocatedString doLabel
+    let doLabel : LocatedString
     select
-      doLabel = @("", .here)
+      doLabel = .("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <instruction_list>(
       ?let repeatedInstructionList,
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
-    let endOfRepeatedInstructionList = @Location.here
-    var whilePartList = [@pic18DoWhilePart] ()
+    let endOfRepeatedInstructionList = Location.here
+    var whilePartList = [Pic18DoWhilePart] ()
     repeat
       $while$
-      let @LocatedString whileLabel
+      let whileLabel : LocatedString
       select
-        whileLabel = @("", .here)
+        whileLabel = .("", .here)
       or
         $label$ (?whileLabel)
       end
@@ -974,13 +974,13 @@ rule <structured_instruction>
         !?ioNeedsComputedGoto2,
         !?ioNeedsComputedGoto4,
         !?ioLabelMap)
-      whilePartList ++= @(whileCondition, instructionList, @Location.here)
+      whilePartList ++= .(whileCondition, instructionList, Location.here)
     while
     end
     $end$
-    let @LocatedString endDoLabel
+    let endDoLabel : LocatedString
     select
-      endDoLabel = @("", .here)
+      endDoLabel = .("", .here)
     or
       $label$ (?endDoLabel)
     end
@@ -988,7 +988,7 @@ rule <structured_instruction>
       error endDoLabel : "'end' label does not match 'do' label, it should be "
          + (if doLabel.string != "" then doLabel.string else "empty" end)
     end
-    outInstruction = @pic18Instruction_do_while (
+    outInstruction = Pic18Instruction_do_while (
       instructionLocation,
       repeatedInstructionList,
       endOfRepeatedInstructionList,
@@ -996,111 +996,111 @@ rule <structured_instruction>
     )
   or
     $mnop$
-    let @Location instructionLocation = @Location.here
-    $integer$ (?let @LocatedU32 occurrenceFactor)
-    outInstruction = @pic18Instruction_MNOP ( instructionLocation, occurrenceFactor)
+    let instructionLocation : Location = Location.here
+    $integer$ (?let occurrenceFactor : LocatedU32)
+    outInstruction = Pic18Instruction_MNOP ( instructionLocation, occurrenceFactor)
   or
     $nopbra$
-    let instructionLocation = @Location.here
-    $integer$ (?let @LocatedU32 occurrenceFactor)
-    outInstruction = @pic18Instruction_NOPBRA (instructionLocation, occurrenceFactor)
+    let instructionLocation = Location.here
+    $integer$ (?let occurrenceFactor : LocatedU32)
+    outInstruction = Pic18Instruction_NOPBRA (instructionLocation, occurrenceFactor)
   or
-    let @conditional_branch condition
+    let condition : Conditional_branch
     select
-      $bc$ ; condition = @conditional_branch. bc
+      $bc$ ; condition = Conditional_branch. bc
     or
-      $bnc$ ; condition = @conditional_branch. bnc
+      $bnc$ ; condition = Conditional_branch. bnc
     or
-      $bn$ ; condition = @conditional_branch. bn
+      $bn$ ; condition = Conditional_branch. bn
     or
-      $bnn$ ; condition = @conditional_branch. bnn
+      $bnn$ ; condition = Conditional_branch. bnn
     or
-      $bov$ ; condition = @conditional_branch. bov
+      $bov$ ; condition = Conditional_branch. bov
     or
-      $bnov$ ; condition = @conditional_branch. bnov
+      $bnov$ ; condition = Conditional_branch. bnov
     or
-      $bz$ ; condition = @conditional_branch. bz
+      $bz$ ; condition = Conditional_branch. bz
     or
-      $bnz$ ; condition = @conditional_branch. bnz
+      $bnz$ ; condition = Conditional_branch. bnz
     end
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JUMPCC (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JUMPCC (
       instructionLocation,
       targetLabelName,
       condition,
       true)
   or
     $jump$
-    let @Location instructionLocation = @Location.here
-    let @conditional_branch conditional_branch
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
+    let instructionLocation : Location = Location.here
+    let conditional_branch : Conditional_branch
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
     if condition == "Z" then
-      conditional_branch = @conditional_branch. bz
+      conditional_branch = Conditional_branch. bz
     elsif condition == "NZ" then
-      conditional_branch = @conditional_branch. bnz
+      conditional_branch = Conditional_branch. bnz
     elsif condition == "NN" then
-      conditional_branch = @conditional_branch. bnn
+      conditional_branch = Conditional_branch. bnn
     elsif condition == "N" then
-      conditional_branch = @conditional_branch. bn
+      conditional_branch = Conditional_branch. bn
     elsif condition == "C" then
-      conditional_branch = @conditional_branch. bc
+      conditional_branch = Conditional_branch. bc
     elsif condition == "NC" then
-      conditional_branch = @conditional_branch. bnc
+      conditional_branch = Conditional_branch. bnc
     elsif condition == "OV" then
-      conditional_branch = @conditional_branch. bov
+      conditional_branch = Conditional_branch. bov
     elsif condition == "NOV" then
-      conditional_branch = @conditional_branch. bnov
+      conditional_branch = Conditional_branch. bnov
     else
       error conditionString: "invalid '" + conditionString
       + "' condition; valid ones are: 'z', 'nz', 'n', 'nn', 'c', 'nc', 'ov' and 'nov'"
       spoil conditional_branch
     end
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JUMPCC (
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JUMPCC (
       instructionLocation,
       targetLabelName,
       conditional_branch,
       false)
   or
     $jump$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JUMP (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JUMP (
       instructionLocation,
       targetLabelName,
-      @jumpInstructionKind. ipicRelative)
+      JumpInstructionKind. ipicRelative)
   or
     $goto$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JUMP (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JUMP (
       instructionLocation,
       targetLabelName,
-      @jumpInstructionKind. absolute)
+      JumpInstructionKind. absolute)
   or
     $bra$
-    let instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JUMP (
+    let instructionLocation = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JUMP (
       instructionLocation,
       targetLabelName,
-      @jumpInstructionKind.relative
+      JumpInstructionKind.relative
     )
   or
     $macro$
     $identifier$ (?let macroName)
     $($
-    var [@immediatLocatedExpression] immediatExpressionList = @()
+    var immediatExpressionList : [ImmediatLocatedExpression] = .()
     repeat
-      <immediate_expression> (?let @immediatExpression constantExpression)
-      immediatExpressionList ++= @(constantExpression, .here)
+      <immediate_expression> (?let ImmediatExpression constantExpression)
+      immediatExpressionList ++= .(constantExpression, .here)
     while
       $,$
     end
     $)$
-    outInstruction = @pic18Instruction_macro (
+    outInstruction = Pic18Instruction_macro (
       macroName.location,
       macroName,
       immediatExpressionList
@@ -1111,27 +1111,27 @@ rule <structured_instruction>
 //----------------------------------------------------*
 
 rule <structured_if_instruction>
-  (let @LocatedString ifLabel,
-  !@pic18PiccoloInstruction outInstruction,
-  ?!@Bool ioNeedsComputedGoto2,
-  ?!@Bool ioNeedsComputedGoto4,
-  ?!@labelMap ioLabelMap
+  (let ifLabel : LocatedString,
+  !outInstruction : Pic18PiccoloInstruction,
+  ?!ioNeedsComputedGoto2 : Bool,
+  ?!ioNeedsComputedGoto4 : Bool,
+  ?!ioLabelMap : LabelMap
 ) {
-  let @Location instructionLocation = @Location.here
+  let instructionLocation : Location = Location.here
   <condition_expression> (?let structured_if_condition)
   <instruction_list>(
     ?let thenInstructionList,
     !?ioNeedsComputedGoto2,
     !?ioNeedsComputedGoto4,
     !?ioLabelMap)
-  var [@pic18PiccoloInstruction] elseInstructionList
+  var elseInstructionList : [Pic18PiccoloInstruction]
   select
-    elseInstructionList = [@pic18PiccoloInstruction] ()
+    elseInstructionList = [Pic18PiccoloInstruction] ()
   or
     $elsif$
-    let @LocatedString elsifIfLabel
+    let elsifIfLabel : LocatedString
     select
-      elsifIfLabel = @("", .here)
+      elsifIfLabel = .("", .here)
     or
       $label$ (?elsifIfLabel)
     end
@@ -1145,13 +1145,13 @@ rule <structured_if_instruction>
       !?ioNeedsComputedGoto2,
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
-    elseInstructionList = [@pic18PiccoloInstruction] ()
+    elseInstructionList = [Pic18PiccoloInstruction] ()
     elseInstructionList ++= elsifPartInstruction
   or
     $else$
-    let @LocatedString elsifLabel
+    let elsifLabel : LocatedString
     select
-      elsifLabel = @("", .here)
+      elsifLabel = .("", .here)
     or
       $label$ (?elsifLabel)
     end
@@ -1165,8 +1165,8 @@ rule <structured_if_instruction>
       !?ioNeedsComputedGoto4,
       !?ioLabelMap)
   end
-  let @Location endOfElsePartLocation = @Location.here
-  outInstruction = @pic18Instruction_structured_if (
+  let endOfElsePartLocation : Location = Location.here
+  outInstruction = Pic18Instruction_structured_if (
     instructionLocation,
     structured_if_condition,
     thenInstructionList,
@@ -1176,9 +1176,9 @@ rule <structured_if_instruction>
 
 //----------------------------------------------------*
 
-rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
+rule <simple_instruction> (!outInstruction : Pic18PiccoloSimpleInstruction ) {
   select
-    let @pic18Instruction_FDA_base_code_AST baseCode
+    let baseCode : Pic18Instruction_FDA_base_code_AST
     select
       $addwf$
       baseCode = .addwf
@@ -1231,10 +1231,10 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
       $xorwf$
       baseCode = .xorwf
     end
-    let @Location instructionLocation = .here
+    let instructionLocation : Location = .here
     <register_parsing> (?let registerName)
     <optional_w_as_dest> (?let w_isdestination)
-    outInstruction = @pic18Instruction_FDA (
+    outInstruction = Pic18Instruction_FDA (
       instructionLocation,
       baseCode,
       registerName,
@@ -1247,64 +1247,64 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
     end
   or
     $movf$
-    let @Location instructionLocation = .here
+    let instructionLocation : Location = .here
     $*$
     $,$
     <register_parsing> (?let registerName)
-    outInstruction = @pic18Instruction_FDA (
+    outInstruction = Pic18Instruction_FDA (
       instructionLocation,
       .movf,
       registerName,
       false // W is not destination
     )
   or
-    let @FA_instruction_base_code fainstruction
+    let fainstruction : FA_instruction_base_code
     select
       $clrf$
-      fainstruction = @FA_instruction_base_code. clrf
+      fainstruction = FA_instruction_base_code. clrf
     or
       $movwf$
-      fainstruction = @FA_instruction_base_code. movwf
+      fainstruction = FA_instruction_base_code. movwf
     or
       $mulwf$
-      fainstruction = @FA_instruction_base_code. mulwf
+      fainstruction = FA_instruction_base_code. mulwf
     or
       $negf$
-      fainstruction = @FA_instruction_base_code. negf
+      fainstruction = FA_instruction_base_code. negf
     or
       $setf$
-      fainstruction = @FA_instruction_base_code. setf
+      fainstruction = FA_instruction_base_code. setf
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <register_parsing> (?let registerName)
-    outInstruction = @pic18Instruction_FA (
+    outInstruction = Pic18Instruction_FA (
       instructionLocation,
       fainstruction,
       registerName)
   or
     $movff$
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <register_parsing> (?let sourceRegisterName)
     $,$
     <register_parsing> (?let destinationRegisterName)
-    outInstruction = @pic18Instruction_MOVFF (
+    outInstruction = Pic18Instruction_MOVFF (
       instructionLocation,
       sourceRegisterName,
       destinationRegisterName)
   or
-    let @bit_oriented_op bitOrientedOp
+    let bitOrientedOp : Bit_oriented_op
     select
-      $bcf$ ; bitOrientedOp = @bit_oriented_op. bcf
+      $bcf$ ; bitOrientedOp = Bit_oriented_op. bcf
     or
-      $bsf$ ; bitOrientedOp = @bit_oriented_op. bsf
+      $bsf$ ; bitOrientedOp = Bit_oriented_op. bsf
     or
-      $btg$ ; bitOrientedOp = @bit_oriented_op. btg
+      $btg$ ; bitOrientedOp = Bit_oriented_op. btg
     end
-    let @Location instructionLocation = @Location.here
-    <register_parsing> (?let @registerExpression registerName)
+    let instructionLocation : Location = Location.here
+    <register_parsing> (?let RegisterExpression registerName)
     $.$
-    <bit_number_parsing> (?let @bitNumberExpression bitNumber)
-    outInstruction = @pic18Instruction_FBA (
+    <bit_number_parsing> (?let BitNumberExpression bitNumber)
+    outInstruction = Pic18Instruction_FBA (
       instructionLocation,
       bitOrientedOp,
       registerName,
@@ -1312,122 +1312,122 @@ rule <simple_instruction> (!@pic18PiccoloSimpleInstruction outInstruction ) {
     )
   or
     $jsr$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JSR (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JSR (
       instructionLocation,
       targetLabelName,
-      @jumpInstructionKind. ipicRelative)
+      JumpInstructionKind. ipicRelative)
   or
     $call$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JSR (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JSR (
       instructionLocation,
       targetLabelName,
-      @jumpInstructionKind. absolute)
+      JumpInstructionKind. absolute)
   or
     $rcall$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @pic18Instruction_JSR (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Pic18Instruction_JSR (
       instructionLocation,
       targetLabelName,
-      @jumpInstructionKind. relative)
+      JumpInstructionKind. relative)
   or
     $clrwdt$
-    outInstruction = @pic18Instruction_withNoOperand ( @Location.here, @pic18InstructionWithNoOperandKind. clrwdt)
+    outInstruction = Pic18Instruction_withNoOperand ( Location.here, Pic18InstructionWithNoOperandKind. clrwdt)
   or
     $daw$
-    outInstruction = @pic18Instruction_withNoOperand ( @Location.here, @pic18InstructionWithNoOperandKind. daw)
+    outInstruction = Pic18Instruction_withNoOperand ( Location.here, Pic18InstructionWithNoOperandKind. daw)
   or
     $nop$
-    outInstruction = @pic18Instruction_withNoOperand ( @Location.here, @pic18InstructionWithNoOperandKind. nop)
+    outInstruction = Pic18Instruction_withNoOperand ( Location.here, Pic18InstructionWithNoOperandKind. nop)
   or
     $pop$
-    outInstruction = @pic18Instruction_withNoOperand ( @Location.here, @pic18InstructionWithNoOperandKind. pop)
+    outInstruction = Pic18Instruction_withNoOperand ( Location.here, Pic18InstructionWithNoOperandKind. pop)
   or
     $push$
-    outInstruction = @pic18Instruction_withNoOperand ( @Location.here, @pic18InstructionWithNoOperandKind. push)
+    outInstruction = Pic18Instruction_withNoOperand ( Location.here, Pic18InstructionWithNoOperandKind. push)
   or
     $reset$
-    outInstruction = @pic18Instruction_withNoOperand ( @Location.here, @pic18InstructionWithNoOperandKind. reset)
+    outInstruction = Pic18Instruction_withNoOperand ( Location.here, Pic18InstructionWithNoOperandKind. reset)
   or
     $sleep$
-    outInstruction = @pic18Instruction_withNoOperand ( @Location.here, @pic18InstructionWithNoOperandKind. sleep)
+    outInstruction = Pic18Instruction_withNoOperand ( Location.here, Pic18InstructionWithNoOperandKind. sleep)
   or
     $fnop$
-    let @Location instructionLocation = @Location.here
-    <immediate_expression> (?let @immediatExpression expression)
-    outInstruction = @pic18Instruction_fnop (
+    let instructionLocation : Location = Location.here
+    <immediate_expression> (?let ImmediatExpression expression)
+    outInstruction = Pic18Instruction_fnop (
       instructionLocation,
       expression)
   or
-    let @literal_instruction_opcode literalInstruction
+    let literalInstruction : Literal_instruction_opcode
     select
-      $addlw$ ; literalInstruction = @literal_instruction_opcode. addlw
+      $addlw$ ; literalInstruction = Literal_instruction_opcode. addlw
     or
-      $andlw$ ; literalInstruction = @literal_instruction_opcode. andlw
+      $andlw$ ; literalInstruction = Literal_instruction_opcode. andlw
     or
-      $iorlw$ ; literalInstruction = @literal_instruction_opcode. iorlw
+      $iorlw$ ; literalInstruction = Literal_instruction_opcode. iorlw
     or
-      $movlw$ ; literalInstruction = @literal_instruction_opcode. movlw
+      $movlw$ ; literalInstruction = Literal_instruction_opcode. movlw
     or
-      $mullw$ ; literalInstruction = @literal_instruction_opcode. mullw
+      $mullw$ ; literalInstruction = Literal_instruction_opcode. mullw
     or
-      $sublw$ ; literalInstruction = @literal_instruction_opcode. sublw
+      $sublw$ ; literalInstruction = Literal_instruction_opcode. sublw
     or
-      $xorlw$ ; literalInstruction = @literal_instruction_opcode. xorlw
+      $xorlw$ ; literalInstruction = Literal_instruction_opcode. xorlw
     end
-    let @Location instructionLocation = @Location.here
-    <immediate_expression> (?let @immediatExpression expression)
-    outInstruction = @pic18Instruction_literalOperation (
+    let instructionLocation : Location = Location.here
+    <immediate_expression> (?let ImmediatExpression expression)
+    outInstruction = Pic18Instruction_literalOperation (
       instructionLocation,
       literalInstruction,
       expression)
   or
     $lfsr$
-    let @Location instructionLocation = @Location.here
-    $integer$ (?let @LocatedU32 fsrindex)
+    let instructionLocation : Location = Location.here
+    $integer$ (?let fsrindex : LocatedU32)
     $,$
     <immediate_expression> (?let expression)
-    outInstruction = @pic18Instruction_LFSR ( instructionLocation, fsrindex, expression)
+    outInstruction = Pic18Instruction_LFSR ( instructionLocation, fsrindex, expression)
   or
     $tblrd$
-    let @Location instructionLocation = @Location.here
-    let @tableAccessOption accessOption
+    let instructionLocation : Location = Location.here
+    let accessOption : TableAccessOption
     select
       $*$
-      accessOption = @tableAccessOption. simpleAccess
+      accessOption = TableAccessOption. simpleAccess
     or
       $*+$
-      accessOption = @tableAccessOption. postIncrement
+      accessOption = TableAccessOption. postIncrement
     or
       $*-$
-      accessOption = @tableAccessOption. postDecrement
+      accessOption = TableAccessOption. postDecrement
     or
       $+*$
-      accessOption = @tableAccessOption. preIncrement
+      accessOption = TableAccessOption. preIncrement
     end
-    outInstruction = @pic18Instruction_TBLRD ( instructionLocation, accessOption)
+    outInstruction = Pic18Instruction_TBLRD ( instructionLocation, accessOption)
   or
     $tblwt$
-    let @Location instructionLocation = @Location.here
-    let @tableAccessOption accessOption
+    let instructionLocation : Location = Location.here
+    let accessOption : TableAccessOption
     select
       $*$
-      accessOption = @tableAccessOption. simpleAccess
+      accessOption = TableAccessOption. simpleAccess
     or
       $*+$
-      accessOption = @tableAccessOption. postIncrement
+      accessOption = TableAccessOption. postIncrement
     or
       $*-$
-      accessOption = @tableAccessOption. postDecrement
+      accessOption = TableAccessOption. postDecrement
     or
       $+*$
-      accessOption = @tableAccessOption. preIncrement
+      accessOption = TableAccessOption. preIncrement
     end
-    outInstruction = @pic18Instruction_TBLWT ( instructionLocation, accessOption)
+    outInstruction = Pic18Instruction_TBLWT ( instructionLocation, accessOption)
   end
 }
 

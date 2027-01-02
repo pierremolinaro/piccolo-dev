@@ -1,8 +1,8 @@
 //----------------------------------------------------------------------------*
 
-map @baseline_declaredRoutineMap {
+map Baseline_declaredRoutineMap {
   #insertSetter insertKey #errorMessage "the '%K' routine is already declared"
-  #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
+  #searchProc searchKey #errorMessage "the '%K' routine is not declared"
 }
 
 //----------------------------------------------------------------------------*
@@ -11,42 +11,42 @@ map @baseline_declaredRoutineMap {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @baseline_instruction.shouldTerminateWithMOVLW
-  (let @String inErrorMessage ) {
+proc Baseline_instruction.shouldTerminateWithMOVLW
+  (let inErrorMessage : String ) {
   error self.mInstructionLocation : inErrorMessage
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_instruction_literalOperation.shouldTerminateWithMOVLW
-  (let @String inErrorMessage ) {
-  if self.mLiteralInstruction != @baseline_literal_instruction_opcode. movlw then
+override proc Baseline_instruction_literalOperation.shouldTerminateWithMOVLW
+  (let inErrorMessage : String ) {
+  if self.mLiteralInstruction != Baseline_literal_instruction_opcode. movlw then
     error self.mInstructionLocation : inErrorMessage
   end
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_instruction_CALL.shouldTerminateWithMOVLW
-  (let @String _inErrorMessage ) {
+override proc Baseline_instruction_CALL.shouldTerminateWithMOVLW
+  (let _inErrorMessage : String ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_instruction_structured_if.shouldTerminateWithMOVLW
-  (let @String _inErrorMessage ) {
+override proc Baseline_instruction_structured_if.shouldTerminateWithMOVLW
+  (let _inErrorMessage : String ) {
 //--- THEN branch
   if self.mThenInstructionList.count == 0 then
     error self.mInstructionLocation : "the 'then' branch of this 'if' instruction does not have any instruction; it must terminate with a MOVLW instruction"
   else
-   let @baseline_instruction lastInstruction = self.mThenInstructionList.last
+   let lastInstruction : Baseline_instruction = self.mThenInstructionList.last
    lastInstruction.shouldTerminateWithMOVLW ("the 'then' branch of this 'if' instruction must terminate with a MOVLW instruction")
   end
 //--- ELSE branch
   if self.mElseInstructionList.count == 0 then
     error self.mInstructionLocation : "the 'else' branch of this 'if' instruction does not have any instruction; it must terminate with a MOVLW instruction"
   else
-   let @baseline_instruction lastInstruction = self.mElseInstructionList.last
+   let lastInstruction : Baseline_instruction = self.mElseInstructionList.last
    lastInstruction.shouldTerminateWithMOVLW ("the 'else' branch of this 'if' instruction must terminate with a MOVLW instruction")
   end
 
@@ -58,26 +58,26 @@ override proc @baseline_instruction_structured_if.shouldTerminateWithMOVLW
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @baseline_instruction.shouldNotContinueInSequence (let @String inErrorMessage ) {
+proc Baseline_instruction.shouldNotContinueInSequence (let inErrorMessage : String ) {
   error self.mInstructionLocation : inErrorMessage
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_instruction_GOTO.shouldNotContinueInSequence
-  (let @String _inErrorMessage ) {
+override proc Baseline_instruction_GOTO.shouldNotContinueInSequence
+  (let _inErrorMessage : String ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_instruction_JUMP.shouldNotContinueInSequence
-  (let @String _inErrorMessage ) {
+override proc Baseline_instruction_JUMP.shouldNotContinueInSequence
+  (let _inErrorMessage : String ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_instruction_FOREVER.shouldNotContinueInSequence
-  (let @String _inErrorMessage ) {
+override proc Baseline_instruction_FOREVER.shouldNotContinueInSequence
+  (let _inErrorMessage : String ) {
 }
 
 //----------------------------------------------------------------------------*
@@ -87,14 +87,14 @@ override proc @baseline_instruction_FOREVER.shouldNotContinueInSequence
 //----------------------------------------------------------------------------*
 
 proc baseline_analysis
-  (let @baseline_model inPiccoloModel,
-  let @String inSourceFileName ) {
-  let @String sourceFileBaseName = inSourceFileName.lastPathComponent.deletingPathExtension
+  (let inPiccoloModel : Baseline_model,
+  let inSourceFileName : String ) {
+  let sourceFileBaseName : String = inSourceFileName.lastPathComponent.deletingPathExtension
   if sourceFileBaseName != inPiccoloModel.mProgramName.string then
     error inPiccoloModel.mProgramName: "the program name ('" + inPiccoloModel.mProgramName
     + "') should be identical to the file base name '" + sourceFileBaseName + "'"
   end
-  var @String listFileContents = ""
+  var listFileContents : String = ""
 //-------------------------------- Analyze Device
   parseDeviceDefinition ( inPiccoloModel.mDeviceName, ?let piccoloDeviceModel )
   switch piccoloDeviceModel.mProcessorType
@@ -110,12 +110,12 @@ proc baseline_analysis
     ?let actualConfigurationMap
   )
 //-------------------------------- Build constant map
-  var @constantMap constantMap = @()
-  var @registerTable registerTable = piccoloDeviceModel.mRegisterTable
+  var constantMap : ConstantMap = .()
+  var registerTable : RegisterTable = piccoloDeviceModel.mRegisterTable
 //--- Add declared constants
-  var @StringSet usedRegisters = @()
+  var usedRegisters : StringSet = .()
   for c in inPiccoloModel.mConstantDefinitionList do
-    c.mExpression.eval (registerTable, constantMap, ?let @S64 result, !?usedRegisters)
+    c.mExpression.eval (registerTable, constantMap, ?let S64 result, !?usedRegisters)
     if registerTable.contains (c.mConstantName.string) then
       error c.mConstantName: "'" + c.mConstantName + "' is already declared as ram register or special register"
     else
@@ -123,7 +123,7 @@ proc baseline_analysis
     end
   end
 //-------------------------------- Ram definition
-  var @ramBankTable ramBank = piccoloDeviceModel.mRamBankTable
+  var ramBank : RamBankTable = piccoloDeviceModel.mRamBankTable
   analyze_ram_sections (
     "DECLARED VARIABLES",
     inPiccoloModel.mRamDefinitionList,
@@ -133,15 +133,15 @@ proc baseline_analysis
     piccoloDeviceModel.mRegisterTable,
     !?listFileContents,
     !?registerTable,
-    ?let @declaredByteMap declaredByteMap
+    ?let DeclaredByteMap declaredByteMap
   )
 //-------------------------------- Build routine map
-  var routineMap = @baselineRoutineMap ()
+  var routineMap = BaselineRoutineMap ()
   for r in inPiccoloModel.mRoutineDefinitionList do
     !?routineMap.insertKey (r.mRoutineName, r.mIsNoReturn, r.mPage)
   end
 //-------------------------------- Print constant map
-  if @buildOptionValue.ouputListingFile then
+  if BuildOptionValue.ouputListingFile then
     print_constant_definition (
       constantMap,
       !?listFileContents
@@ -149,7 +149,7 @@ proc baseline_analysis
   end
 //-------------------------------- Check the "main" routine is declared
   if routineMap.contains ("main") then
-    routineMap.searchKey (@LocatedString ( "main", @Location.here), ?let @Bool isNoReturn, ?let @LocatedU32 page)
+    routineMap.searchKey (LocatedString ( "main", Location.here), ?let Bool isNoReturn, ?let LocatedU32 page)
     if not isNoReturn then
       error routineMap.locationForKey ("main") :"the \"main\" should be declared with \"noreturn\" qualifier: \"noreturn main page 0\""
     end
@@ -160,8 +160,8 @@ proc baseline_analysis
     error inPiccoloModel.mEndOfProgram: "the program should declare the \"main\" routine"
   end
 //-------------------------------- Check page routine specification is compatible with device
-  var @Bool needsToSavePCLATH = false
-  let @U32 totalPageCount = (piccoloDeviceModel.mRomSize.u32 + 511) / 512
+  var needsToSavePCLATH : Bool = false
+  let totalPageCount : U32 = (piccoloDeviceModel.mRomSize.u32 + 511) / 512
   for r in inPiccoloModel.mRoutineDefinitionList do
     if r.mPage.u32 > 0 then
       needsToSavePCLATH = true
@@ -171,11 +171,11 @@ proc baseline_analysis
     end
   end
 //-------------------------------- Order routines to place "main" routine first
-  var sortedRoutineDefinitionList = [@baseline_routineDefinition] ()
+  var sortedRoutineDefinitionList = [Baseline_routineDefinition] ()
   for r in inPiccoloModel.mRoutineDefinitionList do
     if r.mRoutineName.string == "main" then
       !?sortedRoutineDefinitionList.insert (
-        @(r.mRoutineName,
+        .(r.mRoutineName,
         r.mPage,
         r.mIsNoReturn,
         r.mInstructionList,
@@ -183,7 +183,7 @@ proc baseline_analysis
         !at: 0
       )
     else
-      sortedRoutineDefinitionList ++= @(
+      sortedRoutineDefinitionList ++= .(
         r.mRoutineName,
         r.mPage,
         r.mIsNoReturn,
@@ -192,44 +192,44 @@ proc baseline_analysis
     end
   end
 //-------------------------------- Check and translate routines
-  var intermediateInstructionList = [@baseline_intermediate_instruction] ()
-  if @Application.errorCount == 0 then
-    var @U32 currentPage = 0
-    var @U32 localLabelIndex = 0
+  var intermediateInstructionList = [Baseline_intermediate_instruction] ()
+  if Application.errorCount == 0 then
+    var currentPage : U32 = 0
+    var localLabelIndex : U32 = 0
     loop while currentPage < totalPageCount do
-      var @Bool pseudo_PAGE_generated = false
+      var pseudo_PAGE_generated : Bool = false
       for r in sortedRoutineDefinitionList do
         if r.mPage.u32 == currentPage then
         //---
           if not pseudo_PAGE_generated then
             pseudo_PAGE_generated = true
-            intermediateInstructionList ++= @baseline_intermediate_pseudo_PAGE (currentPage)
+            intermediateInstructionList ++= Baseline_intermediate_pseudo_PAGE (currentPage)
           end
         //---
-          let @routineKind routineKind
+          let routineKind : RoutineKind
           if r.mIsNoReturn then
-            routineKind = @routineKind.noReturnRoutine
+            routineKind = RoutineKind.noReturnRoutine
           //--- Check does not continue in sequence
             if r.mInstructionList.count == 0 then
               error r.mRoutineName : "a noreturn routine should terminate by a GOTO or a FOREVER loop"
             else
-             let @baseline_instruction lastInstruction = r.mInstructionList.last
+             let lastInstruction : Baseline_instruction = r.mInstructionList.last
              lastInstruction.shouldNotContinueInSequence ("a noreturn routine should terminate by a GOTO or a FOREVER loop")
             end
           else
-            routineKind = @routineKind. regularRoutine
+            routineKind = RoutineKind. regularRoutine
           //--- Check instruction list terminates by a MOVLW instruction
             if r.mInstructionList.count == 0 then
               error r.mRoutineName : "a baseline routine must end with a MOVLW instruction"
             else
-             let @baseline_instruction lastInstruction = r.mInstructionList.last
+             let lastInstruction : Baseline_instruction = r.mInstructionList.last
              lastInstruction.shouldTerminateWithMOVLW ("the last routine instruction should be MOVLW")
             end
           end
         //--- Check and translate instructions
           if r.mRoutineName.string != "main" then
-            intermediateInstructionList ++= @baseline_intermediate_pseudo_BEGIN_ROUTINE (r.mRoutineName, not r.mIsNoReturn)
-            intermediateInstructionList ++= @baseline_intermediate_pseudo_LABEL (r.mRoutineName)
+            intermediateInstructionList ++= Baseline_intermediate_pseudo_BEGIN_ROUTINE (r.mRoutineName, not r.mIsNoReturn)
+            intermediateInstructionList ++= Baseline_intermediate_pseudo_LABEL (r.mRoutineName)
           end
           handleBaselineInstructionList (
             currentPage,
@@ -240,12 +240,12 @@ proc baseline_analysis
             !?localLabelIndex,
             !?intermediateInstructionList,
             !?listFileContents,
-            ?let @Bool continuesInSequence,
+            ?let Bool continuesInSequence,
             routineKind,
             not r.mIsNoReturn, // Last instruction should be RETLW ?
             !?usedRegisters
           )
-          intermediateInstructionList ++= @baseline_intermediate_pseudo_END_ROUTINE (r.mRoutineName, currentPage)
+          intermediateInstructionList ++= Baseline_intermediate_pseudo_END_ROUTINE (r.mRoutineName, currentPage)
           if r.mIsNoReturn & continuesInSequence then
             error r.mRoutineName:"execution should not reach the end of a \"noreturn\" routine"
           end
@@ -255,15 +255,15 @@ proc baseline_analysis
     end
   end
 //-------------------------------- Compute used routine set
-  let @StringSet usedRoutineSet = baseline_computeUsedRoutines (
+  let usedRoutineSet : StringSet = baseline_computeUsedRoutines (
     inPiccoloModel.mRoutineDefinitionList
   )
-  var declaredRoutineMap =@baseline_declaredRoutineMap ()
+  var declaredRoutineMap =Baseline_declaredRoutineMap ()
   for r in inPiccoloModel.mRoutineDefinitionList do
     !?declaredRoutineMap.insertKey (r.mRoutineName)
   end
 //-------------------------------- Check used routines
-  var unusedRoutineDeclarationUnicity =@StringSet ()
+  var unusedRoutineDeclarationUnicity =StringSet ()
   for r in inPiccoloModel.mUnusedRoutineList do
     if not declaredRoutineMap.contains (r.string) then
       error r : "the '" + r + "' routine is not declared"
@@ -280,7 +280,7 @@ proc baseline_analysis
     end
   end
 //----------------------------------------------------------- Check declared bytes are used
-  var unusedDeclarationUnicity =@StringSet ()
+  var unusedDeclarationUnicity =StringSet ()
   for r in  inPiccoloModel.mUnusedRegisterList do
     if not registerTable.contains (r.string) then
       error r : "the '" + r + "' byte is not declared"
@@ -297,13 +297,13 @@ proc baseline_analysis
     end
   end
 //-------------------------------- Print intermediate Instruction List
-  if (@Application.errorCount == 0) & @buildOptionValue.ouputListingFile then
+  if (Application.errorCount == 0) & BuildOptionValue.ouputListingFile then
     listFileContents += "".leftAndRightPadding (119, '*') + "\n"
     listFileContents += "*" + "INTERMEDIATE INSTRUCTION LIST".leftAndRightPadding (117, ' ') + "*\n"
     listFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
     listFileContents += "Generated intermediate code:\n"
     listFileContents += " Line Length Mnemonic\n"
-    var @U32 currentAddress = 0
+    var currentAddress : U32 = 0
     for i in intermediateInstructionList do(idx)
       listFileContents += idx.string.leftPadding (5, ' ') + " "
       listFileContents += i.length.string.leftPadding (6, ' ') + " "
@@ -315,25 +315,25 @@ proc baseline_analysis
     listFileContents += "Code size without optimization: " + currentAddress.string + " words.\n\n"
   end
 //-------------------------------- Perform Code Optimization
-  if (@Application.errorCount == 0) & @buildOptionValue.performOptimizations then
+  if (Application.errorCount == 0) & BuildOptionValue.performOptimizations then
     perform_baseline_optimizations ( !?intermediateInstructionList, !?listFileContents )
   end
 //-------------------------------- Build assembly instruction list
   initCodeGenerator ()
-  let sr = @registerExpression (
-     @("STATUS", .here),
-    @immediatInteger ( @(0, .here)),
+  let sr = RegisterExpression (
+     .("STATUS", .here),
+    ImmediatInteger ( .(0, .here)),
     .here
   )
   sr.resolveBaselineAccess
     (registerTable,
     constantMap,
-    ?let @baseline_intermediate_registerExpression statusRegister,
-    ?let @bitSliceTable statusRegisterBitSliceTable,
+    ?let Baseline_intermediate_registerExpression statusRegister,
+    ?let BitSliceTable statusRegisterBitSliceTable,
     !?usedRegisters
   )
-  var assemblyInstructionList = [@baseline_assembly_instruction] ()
-  if @Application.errorCount == 0 then
+  var assemblyInstructionList = [Baseline_assembly_instruction] ()
+  if Application.errorCount == 0 then
     build_baseline_assembly_code (
       intermediateInstructionList,
       actualConfigurationMap,
@@ -343,7 +343,7 @@ proc baseline_analysis
     )
   end
 //-------------------------------- Build binary code
-  if @Application.errorCount == 0 then
+  if Application.errorCount == 0 then
     listFileContents += "".leftAndRightPadding (119, '*') + "\n"
     listFileContents += "*" + "GENERATED CODE".leftAndRightPadding (117, ' ') + "*\n"
     listFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
@@ -352,39 +352,39 @@ proc baseline_analysis
       assemblyInstructionList,
       piccoloDeviceModel.mRomSize.u32,
       !?listFileContents,
-      ?let @U32 _usedROMsize
+      ?let U32 _usedROMsize
     )
   end
 //-------------------------------- Listing file
-  if @buildOptionValue.ouputListingFile then
-    let @String listFile = inSourceFileName.deletingPathExtension + ".list"
-    listFileContents.writeToFileWhenDifferentContents (listFile, ?*)
+  if BuildOptionValue.ouputListingFile then
+    let listFile : String = inSourceFileName.deletingPathExtension + ".list"
+    listFileContents.writeToFileWhenDifferentContents (listFile, ?_)
   end
 //-------------------------------- Code generation
 //--- If no error, generate object file(s)
-  if @Application.errorCount == 0 then
-    getGeneratedContents (?var @String contents)
-    var @String destinationFile = inSourceFileName.deletingPathExtension + ".hex"
-    contents.writeToFileWhenDifferentContents (destinationFile, ?*)
-    if @buildOptionValue.output_C_Array then
-      let @String baseName = inSourceFileName.lastPathComponent.deletingPathExtension
+  if Application.errorCount == 0 then
+    getGeneratedContents (?var String contents)
+    var destinationFile : String = inSourceFileName.deletingPathExtension + ".hex"
+    contents.writeToFileWhenDifferentContents (destinationFile, ?_)
+    if BuildOptionValue.output_C_Array then
+      let baseName : String = inSourceFileName.lastPathComponent.deletingPathExtension
       get_C_ArrayImplementation ( baseName, ?contents )
       destinationFile = inSourceFileName.deletingPathExtension + ".c"
-      contents.writeToFileWhenDifferentContents (destinationFile, ?*)
+      contents.writeToFileWhenDifferentContents (destinationFile, ?_)
       get_C_ArrayHeader ( baseName, ?contents )
       destinationFile = inSourceFileName.deletingPathExtension + ".h"
-      contents.writeToFileWhenDifferentContents (destinationFile, ?*)
+      contents.writeToFileWhenDifferentContents (destinationFile, ?_)
     end
   //--- Generate asm file, if corresponding option enabled
-    if @buildOptionValue.generateAssembly then
-      var @String assemblyCode = "  processor " + inPiccoloModel.mDeviceName + "\n\n"
+    if BuildOptionValue.generateAssembly then
+      var assemblyCode : String = "  processor " + inPiccoloModel.mDeviceName + "\n\n"
       for i in assemblyInstructionList do
         i.print (!?assemblyCode)
         assemblyCode += "\n"
       end
       assemblyCode += "\n;--- Registers\n"
       for r in registerTable do
-        let @U32 address = r.mRegisterAddressList.first
+        let address : U32 = r.mRegisterAddressList.first
         assemblyCode += r.lkey.string + " EQU " + address.hexString + "\n"
       end
       assemblyCode += "W EQU 0\n\n"
@@ -393,17 +393,17 @@ proc baseline_analysis
         assemblyCode += "  __config " + a.mRegisterAddress.hexString + ", " + (a.mRegisterValue & 255).hexString + "\n"
       end
       assemblyCode += "\n  END\n"
-      let @String asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
-      assemblyCode.writeToFileWhenDifferentContents (asmDestinationFile, ?*)
+      let asmDestinationFile : String = inSourceFileName.deletingPathExtension + ".asm"
+      assemblyCode.writeToFileWhenDifferentContents (asmDestinationFile, ?_)
     end
   else // There are errors : delete hex and asm files
-    let @String hexDestinationFile = inSourceFileName.deletingPathExtension + ".hex"
+    let hexDestinationFile : String = inSourceFileName.deletingPathExtension + ".hex"
     if hexDestinationFile.fileExists then
-      @String.deleteFile (hexDestinationFile)
+      String.deleteFile (hexDestinationFile)
     end
-    let @String asmDestinationFile = inSourceFileName.deletingPathExtension + ".asm"
+    let asmDestinationFile : String = inSourceFileName.deletingPathExtension + ".asm"
     if asmDestinationFile.fileExists then
-      @String.deleteFile (asmDestinationFile)
+      String.deleteFile (asmDestinationFile)
     end
   end
 }

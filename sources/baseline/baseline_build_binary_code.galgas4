@@ -1,10 +1,10 @@
 //----------------------------------------------------------------------------*
 
 proc emitBaselineCodeAtWordAddress
-  (let @U32 inCode,
-  ?!@U32 ioWordAddress,
-  let @baseline_assembly_instruction inInstruction,
-  ?!@String ioListFileContents ) {
+  (let inCode : U32,
+  ?!ioWordAddress : U32,
+  let inInstruction : Baseline_assembly_instruction,
+  ?!ioListFileContents : String ) {
   ioListFileContents += "   " + (ioWordAddress * 2).x4String
   ioListFileContents += " " + inCode.x4String + " "
   inInstruction.print (!?ioListFileContents)
@@ -16,9 +16,9 @@ proc emitBaselineCodeAtWordAddress
 //----------------------------------------------------------------------------*
 
 proc emitNoBaselineCodeAtWordAddress
-  (let @U32 inWordAddress,
-  let @baseline_assembly_instruction inInstruction,
-  ?!@String ioListFileContents ) {
+  (let inWordAddress : U32,
+  let inInstruction : Baseline_assembly_instruction,
+  ?!ioListFileContents : String ) {
   ioListFileContents += "   " + (inWordAddress * 2).x4String
   ioListFileContents += "      "
   inInstruction.print (!?ioListFileContents)
@@ -27,10 +27,10 @@ proc emitNoBaselineCodeAtWordAddress
 
 //----------------------------------------------------------------------------*
 
-map @baseline_symbolTable {
-  public let @U32 mRoutineAddress
+map Baseline_symbolTable {
+  public let mRoutineAddress : U32
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' label is not declared"
+  #searchProc searchKey #errorMessage "the '%K' label is not declared"
 }
 
 //----------------------------------------------------------------------------*
@@ -39,32 +39,32 @@ map @baseline_symbolTable {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @baseline_assembly_instruction.enterLabelAtAddress
-  (?!@baseline_symbolTable _ioRoutineSymbolTable,
-  ?!@U32 _ioWordAddress ) {
+proc Baseline_assembly_instruction.enterLabelAtAddress
+  (?!_ioRoutineSymbolTable : Baseline_symbolTable,
+  ?!_ioWordAddress : U32 ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_pseudo_LABEL.enterLabelAtAddress
-  (?!@baseline_symbolTable ioRoutineSymbolTable,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_pseudo_LABEL.enterLabelAtAddress
+  (?!ioRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioWordAddress : U32 ) {
   !?ioRoutineSymbolTable.insertKey (self.mLabel, ioWordAddress)
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_pseudo_ORG.enterLabelAtAddress
-  (?!@baseline_symbolTable _ioRoutineSymbolTable,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_pseudo_ORG.enterLabelAtAddress
+  (?!_ioRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioWordAddress : U32 ) {
   ioWordAddress = self.mOrigin
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_actualInstruction.enterLabelAtAddress
-  (?!@baseline_symbolTable _ioRoutineSymbolTable,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_actualInstruction.enterLabelAtAddress
+  (?!_ioRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioWordAddress : U32 ) {
   ioWordAddress = ioWordAddress  + self.length
 }
 
@@ -74,10 +74,10 @@ override proc @baseline_assembly_actualInstruction.enterLabelAtAddress
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_pseudo_BEGINOFROUTINE.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_pseudo_BEGINOFROUTINE.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
   if self.mIsRegular & ((ioWordAddress & 0x0100) != 0) then
     error self.mRoutineName : "the 8th bit of the routine address is not 0; a regular routine should be begin in the first half of a page"
   end
@@ -86,10 +86,10 @@ override proc @baseline_assembly_pseudo_BEGINOFROUTINE.generateBinaryCodeAtAddre
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_pseudo_ENDOFROUTINE.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_pseudo_ENDOFROUTINE.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
   if ioWordAddress > (self.mPage * 512 + 512) then
     error self.mRoutineName : "the routine is too large, it does not lie in page " + self.mPage + " (" + (ioWordAddress - (self.mPage * 512 + 512)) + " word(s) in excess)"
   end
@@ -98,10 +98,10 @@ override proc @baseline_assembly_pseudo_ENDOFROUTINE.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_pseudo_ORG.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_pseudo_ORG.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
   ioWordAddress = self.mOrigin
   setEmitAddress ( self.mOrigin * 2 )
   emitNoBaselineCodeAtWordAddress ( ioWordAddress, self, !?ioListFileContents )
@@ -109,12 +109,12 @@ override proc @baseline_assembly_pseudo_ORG.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_instruction_FD.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_instruction_FD.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
 //--- Emit Code
-  var @U32 code
+  var code : U32
   switch self.mInstruction
   case addwf  : code = 0x01C0
   case andwf  : code = 0x0140
@@ -140,11 +140,11 @@ override proc @baseline_assembly_instruction_FD.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_instruction_F.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
-  var @U32 code
+override proc Baseline_assembly_instruction_F.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
+  var code : U32
   switch self.mInstruction
     case clrf   : code = 0x0060
     case movwf  : code = 0x0020
@@ -155,11 +155,11 @@ override proc @baseline_assembly_instruction_F.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_instruction_FB.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
-  var @U32 code
+override proc Baseline_assembly_instruction_FB.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
+  var code : U32
   switch self.mInstruction
     case bcf : code = 0x0400
     case bsf : code = 0x0500
@@ -171,12 +171,12 @@ override proc @baseline_assembly_instruction_FB.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_instruction_BitTestSkip.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_instruction_BitTestSkip.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
 //--- Emit Code
-  var @U32 code
+  var code : U32
   if self.mSkipIfSet then
     code = 0x0700 // "BTFSS"
   else
@@ -189,31 +189,31 @@ override proc @baseline_assembly_instruction_BitTestSkip.generateBinaryCodeAtAdd
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_GOTO.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_GOTO.generateBinaryCodeAtAddress
+  (let inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
 //---
-  inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let @U32 targetAddress)
+  inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let U32 targetAddress)
 //---
   emitBaselineCodeAtWordAddress ( 0x0A00 | (targetAddress & 0x1FF), !?ioWordAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_SKIP.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_SKIP.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
   emitBaselineCodeAtWordAddress ( 0x0A00 | ((ioWordAddress + 2) & 0x1FF), !?ioWordAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_CALL.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_CALL.generateBinaryCodeAtAddress
+  (let inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
 //---
   inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //---
@@ -222,11 +222,11 @@ override proc @baseline_assembly_CALL.generateBinaryCodeAtAddress
 
 //----------------------------------------------------*
 
-override proc @baseline_assembly_incDecRegisterInCondition.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
-  var @U32 code
+override proc Baseline_assembly_incDecRegisterInCondition.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
+  var code : U32
   if self.mIncrement then
     code = 0x03C0 // INCFSZ
   else
@@ -241,11 +241,11 @@ override proc @baseline_assembly_incDecRegisterInCondition.generateBinaryCodeAtA
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_WO_OPERAND.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
-  let @U32 code
+override proc Baseline_assembly_WO_OPERAND.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
+  let code : U32
   switch self.mInstruction
   case clrw    : code = 0x0040
   case nop     : code = 0x0000
@@ -258,20 +258,20 @@ override proc @baseline_assembly_WO_OPERAND.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_TRIS.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_TRIS.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
   emitBaselineCodeAtWordAddress ( self.mOpcode, !?ioWordAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_instruction_literalOperation.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
-  var @U32 code
+override proc Baseline_assembly_instruction_literalOperation.generateBinaryCodeAtAddress
+  (let _inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
+  var code : U32
   switch self.mInstruction
   case andlw : code = 0x0E00
   case iorlw : code = 0x0D00
@@ -285,10 +285,10 @@ override proc @baseline_assembly_instruction_literalOperation.generateBinaryCode
 
 //----------------------------------------------------------------------------*
 
-override proc @baseline_assembly_pseudo_LABEL.generateBinaryCodeAtAddress
-  (let @baseline_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioWordAddress ) {
+override proc Baseline_assembly_pseudo_LABEL.generateBinaryCodeAtAddress
+  (let inRoutineSymbolTable : Baseline_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioWordAddress : U32 ) {
   inRoutineSymbolTable.searchKey (self.mLabel, ?let targetAddress)
   if (targetAddress != ioWordAddress) then
     error self.mLabel: "Internal second pass error: the '" + self.mLabel
@@ -305,17 +305,17 @@ override proc @baseline_assembly_pseudo_LABEL.generateBinaryCodeAtAddress
 //----------------------------------------------------------------------------*
 
 proc build_baseline_binary_code
-  (let [@baseline_assembly_instruction] inAssemblyInstructionList,
-  let @U32 inROMsize,
-  ?!@String ioListFileContents,
-  !@U32 outUsedROMsize ) {
+  (let inAssemblyInstructionList : [Baseline_assembly_instruction],
+  let inROMsize : U32,
+  ?!ioListFileContents : String,
+  !outUsedROMsize : U32 ) {
 //-------------------------------- First pass: build label map
-  var symbolTable =@baseline_symbolTable ()
-  var @U32 currentWordAddress = 0
+  var symbolTable =Baseline_symbolTable ()
+  var currentWordAddress : U32 = 0
   for i in inAssemblyInstructionList do
     i.enterLabelAtAddress (!?symbolTable, !?currentWordAddress)
   end
-  let @U32 lastAddressForFirstPass = currentWordAddress
+  let lastAddressForFirstPass : U32 = currentWordAddress
   outUsedROMsize = currentWordAddress
 //-------------------------------- Second pass: generate code
   currentWordAddress = 0
@@ -329,11 +329,11 @@ proc build_baseline_binary_code
     checkCurrentEmitAddress ( currentWordAddress * 2 )
   end
   if lastAddressForFirstPass != currentWordAddress then
-    error @Location.here: "Internal second pass error: the last address gets " + currentWordAddress.hexString
+    error Location.here: "Internal second pass error: the last address gets " + currentWordAddress.hexString
     + " value in second pass, while it gets "
     + lastAddressForFirstPass.hexString + " value in first pass"
   elsif lastAddressForFirstPass > inROMsize then
-    error @Location.here: "Program too large: " + lastAddressForFirstPass.string
+    error Location.here: "Program too large: " + lastAddressForFirstPass.string
     + " bytes (rom size is "
     + inROMsize.string + " bytes)"
   end

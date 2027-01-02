@@ -1,80 +1,80 @@
 //----------------------------------------------------*
 
-abstract class @midrange_instruction {
-  public let @Location mInstructionLocation
+abstract class Midrange_instruction {
+  public let mInstructionLocation : Location
 
-  abstract proc build_midrange_ipic_instructionList (let @routineMap _inRoutineMap,
-                                                     let @registerTable inRegisterTable,
-                                                     let @constantMap inConstantMap,
-                                                     ?!@U32 ioLocalLabelIndex,
-                                                     ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-                                                     ?!@String ioListFileContents,
-                                                     let @U32 inTotalBankCount,
-                                                     ?!@U32 ioCurrentBank,
-                                                     let @Bool inShouldPreserveBank,
-                                                     ?!@Bool ioContinuesInSequence,
-                                                     let @routineKind inRoutineKind,
-                                                     ?!@StringSet ioUsedRegisters)
+  abstract proc build_midrange_ipic_instructionList (let _inRoutineMap : RoutineMap,
+                                                     let inRegisterTable : RegisterTable,
+                                                     let inConstantMap : ConstantMap,
+                                                     ?!ioLocalLabelIndex : U32,
+                                                     ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+                                                     ?!ioListFileContents : String,
+                                                     let inTotalBankCount : U32,
+                                                     ?!ioCurrentBank : U32,
+                                                     let inShouldPreserveBank : Bool,
+                                                     ?!ioContinuesInSequence : Bool,
+                                                     let inRoutineKind : RoutineKind,
+                                                     ?!ioUsedRegisters : StringSet)
 
-  abstract proc addUsedRoutines (?!@StringSet ioUsedRoutines)
+  abstract proc addUsedRoutines (?!ioUsedRoutines : StringSet)
 
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_nobanksel : @midrange_instruction {
+class Midrange_instruction_nobanksel : Midrange_instruction {
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_banksel : @midrange_instruction {
-  public let @LocatedU32 mBankIndex
-  public let @Bool mWarningOnUselessBanksel
+class Midrange_instruction_banksel : Midrange_instruction {
+  public let mBankIndex : LocatedU32
+  public let mWarningOnUselessBanksel : Bool
 }
 
 //----------------------------------------------------*
 
-class @midrangeInstruction_checkbank : @midrange_instruction {
-  public let @U32 mBankIndex
+class MidrangeInstruction_checkbank : Midrange_instruction {
+  public let mBankIndex : U32
 }
 
 //----------------------------------------------------*
 
-class @midrangeInstruction_checknobank : @midrange_instruction {
+class MidrangeInstruction_checknobank : Midrange_instruction {
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_banksel_register : @midrange_instruction {
-  public let @registerExpression mRegister
-  public let @Bool mWarningOnUselessBanksel
+class Midrange_instruction_banksel_register : Midrange_instruction {
+  public let mRegister : RegisterExpression
+  public let mWarningOnUselessBanksel : Bool
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_savebank : @midrange_instruction {
-  public let @registerExpression mRegister
-  public let [@midrange_instruction] mInstructionList
-  public let @Location mEndOfSaveBankInstruction
+class Midrange_instruction_savebank : Midrange_instruction {
+  public let mRegister : RegisterExpression
+  public let mInstructionList : [Midrange_instruction]
+  public let mEndOfSaveBankInstruction : Location
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_STATIC_REPEAT : @midrange_instruction {
-  public let @LocatedString mConstantName
-  public let @immediatExpression mLowerBoundExpression
-  public let @immediatExpression mUpperBoundExpression
-  public let [@midrange_instruction] mInstructionList
-  public let @Location mEndOfInstruction
+class Midrange_instruction_STATIC_REPEAT : Midrange_instruction {
+  public let mConstantName : LocatedString
+  public let mLowerBoundExpression : ImmediatExpression
+  public let mUpperBoundExpression : ImmediatExpression
+  public let mInstructionList : [Midrange_instruction]
+  public let mEndOfInstruction : Location
 }
 
 //----------------------------------------------------*
 
-enum @midrange_instruction_FD_base_code #equatable {
+enum Midrange_instruction_FD_base_code #equatable {
   case addwf  case andwf  case comf  case decf  case decfsz  case incf  case incfsz  case iorwf  case movf  case rlf  case rrf  case subwf  case swapf  case xorwf
 }
 
-func @midrange_instruction_FD_base_code.mnemonic () -> @String {
+func Midrange_instruction_FD_base_code.mnemonic () -> String {
   switch self
     case addwf : result = "ADDWF"
     case andwf : result = "ANDWF"
@@ -95,19 +95,19 @@ func @midrange_instruction_FD_base_code.mnemonic () -> @String {
 
 //----------------------------------------------------*
 
-class @midrange_instruction_FD : @midrange_instruction {
-  public let @midrange_instruction_FD_base_code mInstruction_FD_base_code
-  public let @registerExpression mRegisterExpression
-  public let @Bool m_W_isDestination
+class Midrange_instruction_FD : Midrange_instruction {
+  public let mInstruction_FD_base_code : Midrange_instruction_FD_base_code
+  public let mRegisterExpression : RegisterExpression
+  public let m_W_isDestination : Bool
 }
 
 //----------------------------------------------------*
 
-enum @midrange_F_instruction_base_code {
+enum Midrange_F_instruction_base_code {
   case clrf  case movwf
 }
 
-func @midrange_F_instruction_base_code.mnemonic () -> @String {
+func Midrange_F_instruction_base_code.mnemonic () -> String {
   switch self
     case clrf   : result = "CLRF"
     case movwf  : result = "MOVWF"
@@ -116,18 +116,18 @@ func @midrange_F_instruction_base_code.mnemonic () -> @String {
 
 //----------------------------------------------------*
 
-class @midrange_instruction_F : @midrange_instruction {
-  public let @midrange_F_instruction_base_code mFAinstruction
-  public let @registerExpression mRegisterExpression
+class Midrange_instruction_F : Midrange_instruction {
+  public let mFAinstruction : Midrange_F_instruction_base_code
+  public let mRegisterExpression : RegisterExpression
 }
 
 //----------------------------------------------------*
 
-enum @midrange_bit_oriented_op {
+enum Midrange_bit_oriented_op {
   case bcf  case bsf
 }
 
-func @midrange_bit_oriented_op.mnemonic () -> @String {
+func Midrange_bit_oriented_op.mnemonic () -> String {
   switch self
     case bcf : result = "BCF"
     case bsf : result = "BSF"
@@ -136,63 +136,63 @@ func @midrange_bit_oriented_op.mnemonic () -> @String {
 
 //----------------------------------------------------*
 
-class @midrange_instruction_FB : @midrange_instruction {
-  public let @midrange_bit_oriented_op mBitOrientedOp
-  public let @registerExpression mRegisterExpression
-  public let @bitNumberExpression mBitNumber
+class Midrange_instruction_FB : Midrange_instruction {
+  public let mBitOrientedOp : Midrange_bit_oriented_op
+  public let mRegisterExpression : RegisterExpression
+  public let mBitNumber : BitNumberExpression
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_CALL : @midrange_instruction {
-  public let @LocatedString mTargetLabel
+class Midrange_instruction_CALL : Midrange_instruction {
+  public let mTargetLabel : LocatedString
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_JSR : @midrange_instruction {
-  public let @LocatedString mTargetLabel
+class Midrange_instruction_JSR : Midrange_instruction {
+  public let mTargetLabel : LocatedString
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_JUMP : @midrange_instruction {
-  public let @LocatedString mTargetLabel
+class Midrange_instruction_JUMP : Midrange_instruction {
+  public let mTargetLabel : LocatedString
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_GOTO : @midrange_instruction {
-  public let @LocatedString mTargetLabel
+class Midrange_instruction_GOTO : Midrange_instruction {
+  public let mTargetLabel : LocatedString
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_CLRWDT : @midrange_instruction {
+class Midrange_instruction_CLRWDT : Midrange_instruction {
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_CLRW : @midrange_instruction {
+class Midrange_instruction_CLRW : Midrange_instruction {
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_NOP : @midrange_instruction {
+class Midrange_instruction_NOP : Midrange_instruction {
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_SLEEP : @midrange_instruction {
+class Midrange_instruction_SLEEP : Midrange_instruction {
 }
 
 //----------------------------------------------------*
 
-enum @midrange_literal_instruction_opcode #equatable {
+enum Midrange_literal_instruction_opcode #equatable {
   case addlw  case andlw  case iorlw  case movlw  case retlw  case sublw  case xorlw
 }
 
-func @midrange_literal_instruction_opcode.mnemonic () -> @String {
+func Midrange_literal_instruction_opcode.mnemonic () -> String {
   switch self
     case addlw : result = "ADDLW"
     case andlw : result = "ANDLW"
@@ -206,39 +206,39 @@ func @midrange_literal_instruction_opcode.mnemonic () -> @String {
 
 //----------------------------------------------------*
 
-class @midrange_instruction_literalOperation : @midrange_instruction {
-  public let @midrange_literal_instruction_opcode mLiteralInstruction
-  public let @immediatExpression mImmediatExpression
+class Midrange_instruction_literalOperation : Midrange_instruction {
+  public let mLiteralInstruction : Midrange_literal_instruction_opcode
+  public let mImmediatExpression : ImmediatExpression
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_MNOP : @midrange_instruction {
-  public let @LocatedU32 mOccurrenceFactor
+class Midrange_instruction_MNOP : Midrange_instruction {
+  public let mOccurrenceFactor : LocatedU32
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_FOREVER : @midrange_instruction {
-  public let [@midrange_instruction] mInstructionList
-  public let @Location mEndOfInstructionList
+class Midrange_instruction_FOREVER : Midrange_instruction {
+  public let mInstructionList : [Midrange_instruction]
+  public let mEndOfInstructionList : Location
 }
 
 //----------------------------------------------------*
 
-abstract class @midrange_instruction_IF_SEMI_COLON : @midrange_instruction {
-  public let @midrange_instruction mInstruction
+abstract class Midrange_instruction_IF_SEMI_COLON : Midrange_instruction {
+  public let mInstruction : Midrange_instruction
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_IF_BitTest : @midrange_instruction_IF_SEMI_COLON {
-  public let @Bool mSkipIfSet
-  public let @registerExpression mRegisterExpression
-  public let @bitNumberExpression mBitNumber
+class Midrange_instruction_IF_BitTest : Midrange_instruction_IF_SEMI_COLON {
+  public let mSkipIfSet : Bool
+  public let mRegisterExpression : RegisterExpression
+  public let mBitNumber : BitNumberExpression
 }
 
-proc @midrange_instruction_IF_BitTest.getBaseCode (!@U32 outBaseCode ) {
+proc Midrange_instruction_IF_BitTest.getBaseCode (!outBaseCode : U32 ) {
   if self.mSkipIfSet then
     outBaseCode = 0x1C00 // BTFSS
   else
@@ -246,7 +246,7 @@ proc @midrange_instruction_IF_BitTest.getBaseCode (!@U32 outBaseCode ) {
   end
 }
 
-proc @midrange_instruction_IF_BitTest.getMnemonic (!@String outMnemonic ) {
+proc Midrange_instruction_IF_BitTest.getMnemonic (!outMnemonic : String ) {
   if self.mSkipIfSet then
     outMnemonic = "BTFSS"
   else
@@ -257,125 +257,125 @@ proc @midrange_instruction_IF_BitTest.getMnemonic (!@String outMnemonic ) {
 
 //----------------------------------------------------*
 
-class @midrange_instruction_IF_IncDec : @midrange_instruction_IF_SEMI_COLON {
-  public let @Bool mIncrement
-  public let @registerExpression mRegisterExpression
-  public let @Bool m_W_isDestination
+class Midrange_instruction_IF_IncDec : Midrange_instruction_IF_SEMI_COLON {
+  public let mIncrement : Bool
+  public let mRegisterExpression : RegisterExpression
+  public let m_W_isDestination : Bool
 }
 
 //----------------------------------------------------*
 
-abstract class @midrange_conditionExpression {
+abstract class Midrange_conditionExpression {
 
-  abstract proc buildIPICinstructionForCondition (let @U32 inTotalBankCount,
-                                                  let @U32 inCurrentBank,
-                                                  let @registerTable inRegisterTable,
-                                                  let @constantMap inConstantMap,
-                                                  ?!@U32 ioLocalLabelIndex,
-                                                  let @Bool inComplementaryBranch,
-                                                  let @Location inInstructionLocation,
-                                                  let @String inTargetLabel,
-                                                  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-                                                  ?!@String _ioListFileContents,
-                                                  ?!@StringSet ioUsedRegisters)
+  abstract proc buildIPICinstructionForCondition (let inTotalBankCount : U32,
+                                                  let inCurrentBank : U32,
+                                                  let inRegisterTable : RegisterTable,
+                                                  let inConstantMap : ConstantMap,
+                                                  ?!ioLocalLabelIndex : U32,
+                                                  let inComplementaryBranch : Bool,
+                                                  let inInstructionLocation : Location,
+                                                  let inTargetLabel : String,
+                                                  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+                                                  ?!_ioListFileContents : String,
+                                                  ?!ioUsedRegisters : StringSet)
 
-  abstract proc computeInstructionCountForCondition (let @Bool inComplementaryBranch,
-                                                     !@U32 outInstructionCount)
+  abstract proc computeInstructionCountForCondition (let inComplementaryBranch : Bool,
+                                                     !outInstructionCount : U32)
 }
 
 //----------------------------------------------------*
 
-class @midrange_incDecRegisterInCondition : @midrange_conditionExpression {
-  public let @registerExpression mRegisterExpression
-  public let @Bool mIncrement
-  public let @Bool m_W_isDestination
-  public let @Bool mBranchIfZero
+class Midrange_incDecRegisterInCondition : Midrange_conditionExpression {
+  public let mRegisterExpression : RegisterExpression
+  public let mIncrement : Bool
+  public let m_W_isDestination : Bool
+  public let mBranchIfZero : Bool
 }
 
 //----------------------------------------------------*
 
-class @midrange_negateCondition : @midrange_conditionExpression {
-  public let @midrange_conditionExpression mCondition
+class Midrange_negateCondition : Midrange_conditionExpression {
+  public let mCondition : Midrange_conditionExpression
 }
 
 //----------------------------------------------------*
 
-class @midrange_andCondition : @midrange_conditionExpression {
-  public let @midrange_conditionExpression mLeftExpression
-  public let @midrange_conditionExpression mRightExpression
+class Midrange_andCondition : Midrange_conditionExpression {
+  public let mLeftExpression : Midrange_conditionExpression
+  public let mRightExpression : Midrange_conditionExpression
 }
 
 //----------------------------------------------------*
 
-class @midrange_bitTest_in_structured_if_condition : @midrange_conditionExpression {
-  public let @registerExpression mRegisterExpression
-  public let @bitNumberExpression mBitNumber
+class Midrange_bitTest_in_structured_if_condition : Midrange_conditionExpression {
+  public let mRegisterExpression : RegisterExpression
+  public let mBitNumber : BitNumberExpression
 //  @Bool mBTFSSinstruction
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_structured_if : @midrange_instruction {
-  public let @midrange_conditionExpression mIfCondition
-  public let [@midrange_instruction] mThenInstructionList
-  public let [@midrange_instruction] mElseInstructionList
-  public let @Location mEndOfElsePartLocation
+class Midrange_instruction_structured_if : Midrange_instruction {
+  public let mIfCondition : Midrange_conditionExpression
+  public let mThenInstructionList : [Midrange_instruction]
+  public let mElseInstructionList : [Midrange_instruction]
+  public let mEndOfElsePartLocation : Location
 }
 
 //----------------------------------------------------*
 
-struct @midrange_part {
-  public let @midrange_conditionExpression mCondition
-  public let [@midrange_instruction] mInstructionList
-  public let @Location mEndOfPartLocation
+struct Midrange_part {
+  public let mCondition : Midrange_conditionExpression
+  public let mInstructionList : [Midrange_instruction]
+  public let mEndOfPartLocation : Location
 }
 
 //----------------------------------------------------*
 
-class @midrange_instruction_do_while : @midrange_instruction {
-  public let [@midrange_instruction] mRepeatedInstructionList
-  public let @Location mEndOfRepeatedInstructionList
-  public let [@midrange_part] mWhilePartList
+class Midrange_instruction_do_while : Midrange_instruction {
+  public let mRepeatedInstructionList : [Midrange_instruction]
+  public let mEndOfRepeatedInstructionList : Location
+  public let mWhilePartList : [Midrange_part]
 }
 
 //----------------------------------------------------*
 
-struct @midrange_interruptDefinition {
-  public let @Location mInterruptLocation
-  public let [@midrange_instruction] mInstructionList
-  public let @LocatedString mFirstSaveRegister
-  public let @LocatedString mSecondSaveRegister
-  public let @Location mEndOfInterruptLocation
+struct Midrange_interruptDefinition {
+  public let mInterruptLocation : Location
+  public let mInstructionList : [Midrange_instruction]
+  public let mFirstSaveRegister : LocatedString
+  public let mSecondSaveRegister : LocatedString
+  public let mEndOfInterruptLocation : Location
 }
 
 //----------------------------------------------------*
 
-struct @midrange_routineDefinition {
-  public let @LocatedString mRoutineName
-  public let @LocatedU32 mPage
-  public let @LocatedU32 mRequiredBank
-  public let @LocatedU32 mReturnedBank
-  public let @Bool mPreservesBank
-  public let @Bool mIsNoReturn
-  public let [@midrange_instruction] mInstructionList
-  public let @Location mEndOfRoutineLocation
+struct Midrange_routineDefinition {
+  public let mRoutineName : LocatedString
+  public let mPage : LocatedU32
+  public let mRequiredBank : LocatedU32
+  public let mReturnedBank : LocatedU32
+  public let mPreservesBank : Bool
+  public let mIsNoReturn : Bool
+  public let mInstructionList : [Midrange_instruction]
+  public let mEndOfRoutineLocation : Location
 }
 
 //----------------------------------------------------*
 
-struct @midrange_model {
-  public let @LocatedString mProgramName
-  public let @LocatedString mDeviceName
-  public let [@configDefinition] mConfigDefinitionList
-  public let [@ramDefinition] mRamDefinitionList
-  public let [@LocatedString] mUnusedRegisterList
-  public let [@midrange_interruptDefinition] mInterruptDefinitionList
-  public let [@constantDefinition] mConstantDefinitionList
-  public let [@midrange_routineDefinition] mRoutineDefinitionList
-  public let [@LocatedString] mUnusedRoutineList
-  public let @Bool mNeedsComputedGoto2
-  public let @Bool mNeedsComputedGoto4
-  public let @Location mEndOfProgram
+struct Midrange_model {
+  public let mProgramName : LocatedString
+  public let mDeviceName : LocatedString
+  public let mConfigDefinitionList : [ConfigDefinition]
+  public let mRamDefinitionList : [RamDefinition]
+  public let mUnusedRegisterList : [LocatedString]
+  public let mInterruptDefinitionList : [Midrange_interruptDefinition]
+  public let mConstantDefinitionList : [ConstantDefinition]
+  public let mRoutineDefinitionList : [Midrange_routineDefinition]
+  public let mUnusedRoutineList : [LocatedString]
+  public let mNeedsComputedGoto2 : Bool
+  public let mNeedsComputedGoto4 : Bool
+  public let mEndOfProgram : Location
 }
 
 //----------------------------------------------------*

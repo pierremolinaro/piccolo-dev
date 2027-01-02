@@ -2,32 +2,32 @@
 //                BUILD ASSEMBLY CODE                 *
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_NULL.buildAssemblyCode
-  (?!@String _ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_NULL.buildAssemblyCode
+  (?!_ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_pseudo_ORG.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_pseudo_ORG.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  ORG " + self.mOrigin.hexString + "\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_pseudo_LABEL.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_pseudo_LABEL.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += self.mLabel.string + ":\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_FD.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_FD.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  " + self.mInstruction_FD_base_code.mnemonic + " " + self.mRegisterDescription.mAssemblyString
   if self.m_W_isDestination then
     ioString += ", W"
@@ -39,9 +39,9 @@ override proc @midrange_intermediate_instruction_FD.buildAssemblyCode
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_FB.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_FB.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  " + self.mBitOrientedOp.mnemonic
   ioString += "  " + self.mRegisterDescription.mAssemblyString
   ioString += ", " + self.mBitNumber.string
@@ -50,9 +50,9 @@ override proc @midrange_intermediate_instruction_FB.buildAssemblyCode
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_BitTestSkip.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_BitTestSkip.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  "
   if self.mSkipIfSet then
     ioString += "BTFSS"
@@ -66,18 +66,18 @@ override proc @midrange_intermediate_instruction_BitTestSkip.buildAssemblyCode
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_F.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_F.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  " + self.mFinstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString
   ioString += "\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_incDecRegisterInCondition.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 ioLocalLabelIndex ) {
+override proc Midrange_intermediate_incDecRegisterInCondition.buildAssemblyCode
+  (?!ioString : String,
+  ?!ioLocalLabelIndex : U32 ) {
   if self.mIncrement then
     ioString += "  " + "INCFSZ "
   else
@@ -91,7 +91,7 @@ override proc @midrange_intermediate_incDecRegisterInCondition.buildAssemblyCode
   end
   ioString += "\n"
   if self.mBranchIfZero then
-    let @String localLabel = ".LL" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+    let localLabel : String = ".LL" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
     ioString += "  GOTO " + localLabel + "\n"
     ioString += "  GOTO " + self.mTargetLabel + "\n"
     ioString += localLabel + ":\n"
@@ -102,9 +102,9 @@ override proc @midrange_intermediate_incDecRegisterInCondition.buildAssemblyCode
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_JUMP.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_JUMP.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   switch self.mBit11
   case set   : ioString += "  BSF PCLATH, 3\n"
   case clear : ioString += "  BCF PCLATH, 3\n"
@@ -120,17 +120,17 @@ override proc @midrange_intermediate_JUMP.buildAssemblyCode
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_GOTO.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_GOTO.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  GOTO   " + self.mTargetLabel.string + "\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_JSR.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_JSR.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   switch self.mBit11
   case set   : ioString += "  BSF PCLATH, 3\n"
   case clear : ioString += "  BCF PCLATH, 3\n"
@@ -156,77 +156,77 @@ override proc @midrange_intermediate_JSR.buildAssemblyCode
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_CALL.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_CALL.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  CALL  " + self.mTargetLabel.string + "\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_CLRWDT.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_CLRWDT.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  CLRWDT\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_CLRW.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_CLRW.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  CLRW\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_NOP.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_NOP.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  NOP\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_RETURN.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_RETURN.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  RETURN\n"
 }
 
 //----------------------------------------------------*
 
- override proc @midrange_intermediate_instruction_RETFIE.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+ override proc Midrange_intermediate_instruction_RETFIE.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  RETFIE\n"
 }
 
 //----------------------------------------------------*
 
- override proc @midrange_intermediate_instruction_SLEEP.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+ override proc Midrange_intermediate_instruction_SLEEP.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  SLEEP\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_literalOperation.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_literalOperation.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   ioString += "  " + self.mLiteralInstruction.mnemonic + " " + self.mLiteralValue.hexString + "\n"
 }
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_MNOP.buildAssemblyCode
-  (?!@String ioString,
-  ?!@U32 _ioLocalLabelIndex ) {
+override proc Midrange_intermediate_instruction_MNOP.buildAssemblyCode
+  (?!ioString : String,
+  ?!_ioLocalLabelIndex : U32 ) {
   if self.mOccurrenceFactor.u32 == 0 then
     warning self.mOccurrenceFactor: "No generated code"
   end
-  var @U32 idx = 0
+  var idx : U32 = 0
   loop while idx < self.mOccurrenceFactor.u32
   do
     ioString += "  NOP\n"
@@ -237,19 +237,19 @@ override proc @midrange_intermediate_instruction_MNOP.buildAssemblyCode
 //----------------------------------------------------*
 
 proc midrange_build_assembly_code
-  (let @String inProcessorName,
-  let @registerTable inPredefinedRegisters,
-  let @registerTable inAllRegisters,
-  let [@midrange_intermediate_instruction] inInstructionList,
-  let @actualConfigurationMap inActualConfigurationMap,
-  !@String outAssemblyCode ) {
+  (let inProcessorName : String,
+  let inPredefinedRegisters : RegisterTable,
+  let inAllRegisters : RegisterTable,
+  let inInstructionList : [Midrange_intermediate_instruction],
+  let inActualConfigurationMap : ActualConfigurationMap,
+  !outAssemblyCode : String ) {
   outAssemblyCode = "  errorlevel -302 ; No Warning on registers not in bank 0\n"
   outAssemblyCode += "  errorlevel -306 ; No Warning on crossing page boundary\n\n"
   outAssemblyCode += "  PROCESSOR " + inProcessorName + "\n\n"
 //--- Code
   outAssemblyCode += ";--- Code\n"
   outAssemblyCode += "  ORG 0\n"
-  var @U32 bccLabelIndex = 0
+  var bccLabelIndex : U32 = 0
   for i in inInstructionList do
     i.buildAssemblyCode (!?outAssemblyCode, !?bccLabelIndex)
   end
@@ -257,7 +257,7 @@ proc midrange_build_assembly_code
 //--- Prefined registers
   outAssemblyCode += ";--- Prefefined registers\n"
   for r in inPredefinedRegisters do
-    let @U32 firstRegister = r.mRegisterAddressList.first
+    let firstRegister : U32 = r.mRegisterAddressList.first
     outAssemblyCode += r.lkey.string + " EQU " + firstRegister.hexString + "\n"
   end
   outAssemblyCode += "\n"
@@ -265,7 +265,7 @@ proc midrange_build_assembly_code
   outAssemblyCode += ";--- User defined registers (in RAM)\n"
   for r in inAllRegisters do
     if not inPredefinedRegisters.contains (r.lkey.string) then
-      let @U32 firstRegister = r.mRegisterAddressList.first
+      let firstRegister : U32 = r.mRegisterAddressList.first
       outAssemblyCode += r.lkey.string + " EQU " + firstRegister.hexString + "\n"
     end
   end

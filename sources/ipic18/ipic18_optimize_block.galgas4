@@ -1,49 +1,49 @@
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedBraTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] _inBlockList,
-  let @String _inBlockLabel,
-  ?!@Bool _ioOptimizationDone,
-  ?!@String _ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
+override proc Ipic18ComputedBraTerminator.optimizeTerminator
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let _inBlockList : [Ipic18Block],
+  let _inBlockLabel : String,
+  ?!_ioOptimizationDone : Bool,
+  ?!_ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
   outOptimizedTerminator = self
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedGotoTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] _inBlockList,
-  let @String _inBlockLabel,
-  ?!@Bool _ioOptimizationDone,
-  ?!@String _ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
+override proc Ipic18ComputedGotoTerminator.optimizeTerminator
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let _inBlockList : [Ipic18Block],
+  let _inBlockLabel : String,
+  ?!_ioOptimizationDone : Bool,
+  ?!_ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
   outOptimizedTerminator = self
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18JumpTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @String inBlockLabel,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
+override proc Ipic18JumpTerminator.optimizeTerminator
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : String,
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
   outOptimizedTerminator = self
   if inBlockLabel != self.mLabel.string then
-    inSymbolTable.searchKey (self.mLabel, ?let @U32 targetBlockIndex)
-    let @ipic18Block targetBlock = inBlockList [targetBlockIndex]
-    if (targetBlock.mAddress == @U32.max) // Relocatable
+    inSymbolTable.searchKey (self.mLabel, ?let U32 targetBlockIndex)
+    let targetBlock : Ipic18Block = inBlockList [targetBlockIndex]
+    if (targetBlock.mAddress == U32.max) // Relocatable
      & (targetBlock.mInstructionList.count == 0) // Empty block
-     & (targetBlock.mTerminator is @ipic18SingleInstructionTerminator) then
-      let @Bool optimize
-      if (targetBlock.mTerminator is @ipic18JumpTerminator) then
-        let @ipic18JumpTerminator candidate = targetBlock.mTerminator as! @ipic18JumpTerminator
+     & (targetBlock.mTerminator is Ipic18SingleInstructionTerminator) then
+      let optimize : Bool
+      if (targetBlock.mTerminator is Ipic18JumpTerminator) then
+        let candidate : Ipic18JumpTerminator = targetBlock.mTerminator as! Ipic18JumpTerminator
         optimize = self.mLabel.string != candidate.mLabel.string
       else
         optimize = true
@@ -63,35 +63,35 @@ override proc @ipic18JumpTerminator.optimizeTerminator
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ConditionalJumpTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @String inBlockLabel,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator
+override proc Ipic18ConditionalJumpTerminator.optimizeTerminator
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : String,
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator
 ) {
 //---- Useless condition ?
   if self.mTargetLabelWhenTrue.string == self.mTargetLabelWhenFalse.string then
-    outOptimizedTerminator = @ipic18JumpTerminator (
+    outOptimizedTerminator = Ipic18JumpTerminator (
       self.mInstructionLocation,
       self.mTargetLabelWhenFalse,
-      @jumpInstructionKind.ipicRelative
+      JumpInstructionKind.ipicRelative
     )
     ioOptimizationDone = true
     ioListFileContents += "  [U] " + inBlockLabel + ", useless terminator condition: replaced by JUMP " + self.mTargetLabelWhenFalse + "\n"
     warning self.mInstructionLocation : "useless condition deleted"
   else
-    var @Bool optimized = false
+    var optimized : Bool = false
   //--- Optimize true label
-    var @LocatedString targetLabelWhenTrue = self.mTargetLabelWhenTrue
+    var targetLabelWhenTrue : LocatedString = self.mTargetLabelWhenTrue
     if inBlockLabel != self.mTargetLabelWhenTrue.string then
-      inSymbolTable.searchKey (self.mTargetLabelWhenTrue, ?let @U32 targetBlockIndex)
-      let @ipic18Block targetBlock = inBlockList [targetBlockIndex]
-      if targetBlock.mAddress == @U32.max, // Relocatable
+      inSymbolTable.searchKey (self.mTargetLabelWhenTrue, ?let U32 targetBlockIndex)
+      let targetBlock : Ipic18Block = inBlockList [targetBlockIndex]
+      if targetBlock.mAddress == U32.max, // Relocatable
              targetBlock.mInstructionList.count == 0, // Empty block
-             let targetBlockJumpTerminator = targetBlock.mTerminator as? @ipic18JumpTerminator then
+             let targetBlockJumpTerminator = targetBlock.mTerminator as? Ipic18JumpTerminator then
         targetLabelWhenTrue = targetBlockJumpTerminator.mLabel
         if self.mTargetLabelWhenTrue.string != targetLabelWhenTrue.string then
           optimized = true
@@ -104,13 +104,13 @@ override proc @ipic18ConditionalJumpTerminator.optimizeTerminator
       end
     end
   //--- Optimize false label
-    var @LocatedString targetLabelWhenFalse = self.mTargetLabelWhenFalse
+    var targetLabelWhenFalse : LocatedString = self.mTargetLabelWhenFalse
     if inBlockLabel != self.mTargetLabelWhenFalse.string then
-      inSymbolTable.searchKey (self.mTargetLabelWhenFalse, ?let @U32 targetBlockIndex)
-      let @ipic18Block targetBlock = inBlockList [targetBlockIndex]
-      if targetBlock.mAddress == @U32.max, // Relocatable
+      inSymbolTable.searchKey (self.mTargetLabelWhenFalse, ?let U32 targetBlockIndex)
+      let targetBlock : Ipic18Block = inBlockList [targetBlockIndex]
+      if targetBlock.mAddress == U32.max, // Relocatable
             targetBlock.mInstructionList.count == 0, // Empty block
-            let targetBlockJumpTerminator = targetBlock.mTerminator as? @ipic18JumpTerminator then
+            let targetBlockJumpTerminator = targetBlock.mTerminator as? Ipic18JumpTerminator then
          targetLabelWhenFalse = targetBlockJumpTerminator.mLabel
          if self.mTargetLabelWhenFalse.string != targetLabelWhenFalse.string then
           optimized = true
@@ -125,7 +125,7 @@ override proc @ipic18ConditionalJumpTerminator.optimizeTerminator
   //--- Optimized ?
     if optimized then
       ioOptimizationDone = true
-      outOptimizedTerminator = @ipic18ConditionalJumpTerminator (
+      outOptimizedTerminator = Ipic18ConditionalJumpTerminator (
         self.mInstructionLocation,
         self.mConditionalBranch,
         targetLabelWhenTrue,
@@ -140,16 +140,16 @@ override proc @ipic18ConditionalJumpTerminator.optimizeTerminator
 
 //----------------------------------------------------------------------------*
 
-proc @ipic18AbstractConditionTerminator.getOptimizedTerminators
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @String inBlockLabel,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18SingleInstructionTerminator outOptimizedTrueTerminator,
-  !@ipic18SingleInstructionTerminator outOptimizedFalseTerminator,
-  !@Bool outIdenticalTerminators
+proc Ipic18AbstractConditionTerminator.getOptimizedTerminators
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : String,
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedTrueTerminator : Ipic18SingleInstructionTerminator,
+  !outOptimizedFalseTerminator : Ipic18SingleInstructionTerminator,
+  !outIdenticalTerminators : Bool
 ) {
 //---
   self.mSingleInstructionTerminatorIfConditionTrue.optimizeTerminator
@@ -159,9 +159,9 @@ proc @ipic18AbstractConditionTerminator.getOptimizedTerminators
     inBlockLabel,
     !?ioOptimizationDone,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator optimizedTrueTerminator
+    ?let Ipic18AbstractBlockTerminator optimizedTrueTerminator
   )
-  outOptimizedTrueTerminator = optimizedTrueTerminator as! @ipic18SingleInstructionTerminator
+  outOptimizedTrueTerminator = optimizedTrueTerminator as! Ipic18SingleInstructionTerminator
 //---
   self.mSingleInstructionTerminatorIfConditionFalse.optimizeTerminator
     (inSymbolTable,
@@ -170,19 +170,19 @@ proc @ipic18AbstractConditionTerminator.getOptimizedTerminators
     inBlockLabel,
     !?ioOptimizationDone,
     !?ioListFileContents,
-    ?let @ipic18AbstractBlockTerminator optimizedFalseTerminator
+    ?let Ipic18AbstractBlockTerminator optimizedFalseTerminator
   )
-  outOptimizedFalseTerminator = optimizedFalseTerminator as! @ipic18SingleInstructionTerminator
+  outOptimizedFalseTerminator = optimizedFalseTerminator as! Ipic18SingleInstructionTerminator
 //---- Useless condition ?
-  if (outOptimizedTrueTerminator is @ipic18ReturnTerminator) & (outOptimizedFalseTerminator is @ipic18ReturnTerminator) then
+  if (outOptimizedTrueTerminator is Ipic18ReturnTerminator) & (outOptimizedFalseTerminator is Ipic18ReturnTerminator) then
     outIdenticalTerminators = true
-  elsif (outOptimizedTrueTerminator is @ipic18RetlwTerminator) & (outOptimizedFalseTerminator is @ipic18RetlwTerminator) then
-    let @ipic18RetlwTerminator t = outOptimizedTrueTerminator as! @ipic18RetlwTerminator
-    let @ipic18RetlwTerminator f = outOptimizedFalseTerminator as! @ipic18RetlwTerminator
+  elsif (outOptimizedTrueTerminator is Ipic18RetlwTerminator) & (outOptimizedFalseTerminator is Ipic18RetlwTerminator) then
+    let t : Ipic18RetlwTerminator = outOptimizedTrueTerminator as! Ipic18RetlwTerminator
+    let f : Ipic18RetlwTerminator = outOptimizedFalseTerminator as! Ipic18RetlwTerminator
     outIdenticalTerminators = t.mLiteralValue == f.mLiteralValue
-  elsif (outOptimizedTrueTerminator is @ipic18JumpTerminator) & (outOptimizedFalseTerminator is @ipic18JumpTerminator) then
-    let @ipic18JumpTerminator t = outOptimizedTrueTerminator as! @ipic18JumpTerminator
-    let @ipic18JumpTerminator f = outOptimizedFalseTerminator as! @ipic18JumpTerminator
+  elsif (outOptimizedTrueTerminator is Ipic18JumpTerminator) & (outOptimizedFalseTerminator is Ipic18JumpTerminator) then
+    let t : Ipic18JumpTerminator = outOptimizedTrueTerminator as! Ipic18JumpTerminator
+    let f : Ipic18JumpTerminator = outOptimizedFalseTerminator as! Ipic18JumpTerminator
     outIdenticalTerminators = t.mLabel == f.mLabel
   else
     outIdenticalTerminators = false
@@ -191,15 +191,15 @@ proc @ipic18AbstractConditionTerminator.getOptimizedTerminators
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18IncDecRegisterTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @String inBlockLabel,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
-  var @Bool optimization = false
+override proc Ipic18IncDecRegisterTerminator.optimizeTerminator
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : String,
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
+  var optimization : Bool = false
 //---
   self.getOptimizedTerminators
     (inSymbolTable,
@@ -208,15 +208,15 @@ override proc @ipic18IncDecRegisterTerminator.optimizeTerminator
     inBlockLabel,
     !?optimization,
     !?ioListFileContents,
-    ?let @ipic18SingleInstructionTerminator optimizedTrueTerminator,
-    ?let @ipic18SingleInstructionTerminator optimizedFalseTerminator,
-    ?let @Bool identicalTerminators
+    ?let Ipic18SingleInstructionTerminator optimizedTrueTerminator,
+    ?let Ipic18SingleInstructionTerminator optimizedFalseTerminator,
+    ?let Bool identicalTerminators
   )
   if identicalTerminators then
     outOptimizedTerminator = self
     error self.mInstructionLocation : "useless decf/incf condition should be replaced by decf/incf instruction"
   elsif optimization then
-    outOptimizedTerminator = @ipic18IncDecRegisterTerminator (
+    outOptimizedTerminator = Ipic18IncDecRegisterTerminator (
       self.mInstructionLocation,
       optimizedTrueTerminator,
       optimizedFalseTerminator,
@@ -231,15 +231,15 @@ override proc @ipic18IncDecRegisterTerminator.optimizeTerminator
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18BitTestTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @String inBlockLabel,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
-  var @Bool optimization = false
+override proc Pic18BitTestTerminator.optimizeTerminator
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : String,
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
+  var optimization : Bool = false
 //---
   self.getOptimizedTerminators
     (inSymbolTable,
@@ -248,9 +248,9 @@ override proc @pic18BitTestTerminator.optimizeTerminator
     inBlockLabel,
     !?optimization,
     !?ioListFileContents,
-    ?let @ipic18SingleInstructionTerminator optimizedTrueTerminator,
-    ?let @ipic18SingleInstructionTerminator optimizedFalseTerminator,
-    ?let @Bool identicalTerminators
+    ?let Ipic18SingleInstructionTerminator optimizedTrueTerminator,
+    ?let Ipic18SingleInstructionTerminator optimizedFalseTerminator,
+    ?let Bool identicalTerminators
   )
   if identicalTerminators then
     outOptimizedTerminator = optimizedTrueTerminator
@@ -258,7 +258,7 @@ override proc @pic18BitTestTerminator.optimizeTerminator
     ioListFileContents += "  [U] " + inBlockLabel + ", useless terminator condition: replaced by " + optimizedTrueTerminator.terminatorDisplay ("") + "\n"
     warning self.mInstructionLocation : "useless condition deleted"
   elsif optimization then
-    outOptimizedTerminator = @pic18BitTestTerminator (
+    outOptimizedTerminator = Pic18BitTestTerminator (
       self.mInstructionLocation,
       optimizedTrueTerminator,
       optimizedFalseTerminator,
@@ -272,15 +272,15 @@ override proc @pic18BitTestTerminator.optimizeTerminator
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18RegisterComparisonTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @String inBlockLabel,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
-  var @Bool optimization = false
+override proc Pic18RegisterComparisonTerminator.optimizeTerminator
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : String,
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
+  var optimization : Bool = false
   self.getOptimizedTerminators
     (inSymbolTable,
     inOptimizeFlagStruct,
@@ -288,9 +288,9 @@ override proc @pic18RegisterComparisonTerminator.optimizeTerminator
     inBlockLabel,
     !?optimization,
     !?ioListFileContents,
-    ?let @ipic18SingleInstructionTerminator optimizedTrueTerminator,
-    ?let @ipic18SingleInstructionTerminator optimizedFalseTerminator,
-    ?let @Bool identicalTerminators
+    ?let Ipic18SingleInstructionTerminator optimizedTrueTerminator,
+    ?let Ipic18SingleInstructionTerminator optimizedFalseTerminator,
+    ?let Bool identicalTerminators
   )
   if identicalTerminators then
     outOptimizedTerminator = optimizedTrueTerminator
@@ -298,7 +298,7 @@ override proc @pic18RegisterComparisonTerminator.optimizeTerminator
     ioListFileContents += "  [U] " + inBlockLabel + ", useless terminator condition: replaced by " + optimizedTrueTerminator.terminatorDisplay ("") + "\n"
     warning self.mInstructionLocation : "useless condition deleted"
   elsif optimization then
-    outOptimizedTerminator = @pic18RegisterComparisonTerminator (
+    outOptimizedTerminator = Pic18RegisterComparisonTerminator (
       self.mInstructionLocation,
       optimizedTrueTerminator,
       optimizedFalseTerminator,
@@ -312,15 +312,15 @@ override proc @pic18RegisterComparisonTerminator.optimizeTerminator
 
 //----------------------------------------------------------------------------*
 
-override proc @pic18TestRegisterTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @String inBlockLabel,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
-  var @Bool optimization = false
+override proc Pic18TestRegisterTerminator.optimizeTerminator
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : String,
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
+  var optimization : Bool = false
   self.getOptimizedTerminators
     (inSymbolTable,
     inOptimizeFlagStruct,
@@ -328,9 +328,9 @@ override proc @pic18TestRegisterTerminator.optimizeTerminator
     inBlockLabel,
     !?optimization,
     !?ioListFileContents,
-    ?let @ipic18SingleInstructionTerminator optimizedTrueTerminator,
-    ?let @ipic18SingleInstructionTerminator optimizedFalseTerminator,
-    ?let @Bool identicalTerminators
+    ?let Ipic18SingleInstructionTerminator optimizedTrueTerminator,
+    ?let Ipic18SingleInstructionTerminator optimizedFalseTerminator,
+    ?let Bool identicalTerminators
   )
   if identicalTerminators then
     outOptimizedTerminator = optimizedTrueTerminator
@@ -338,7 +338,7 @@ override proc @pic18TestRegisterTerminator.optimizeTerminator
     ioListFileContents += "  [U] " + inBlockLabel + ", useless terminator condition: replaced by " + optimizedTrueTerminator.terminatorDisplay ("") + "\n"
     warning self.mInstructionLocation : "useless condition deleted"
   elsif optimization then
-    outOptimizedTerminator = @pic18TestRegisterTerminator (
+    outOptimizedTerminator = Pic18TestRegisterTerminator (
       self.mInstructionLocation,
       optimizedTrueTerminator,
       optimizedFalseTerminator,
@@ -351,53 +351,53 @@ override proc @pic18TestRegisterTerminator.optimizeTerminator
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18RetfieTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] _inBlockList,
-  let @String _inBlockLabel,
-  ?!@Bool _ioOptimizationDone,
-  ?!@String _ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
+override proc Ipic18RetfieTerminator.optimizeTerminator
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let _inBlockList : [Ipic18Block],
+  let _inBlockLabel : String,
+  ?!_ioOptimizationDone : Bool,
+  ?!_ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
   outOptimizedTerminator = self
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18RetlwTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] _inBlockList,
-  let @String _inBlockLabel,
-  ?!@Bool _ioOptimizationDone,
-  ?!@String _ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
+override proc Ipic18RetlwTerminator.optimizeTerminator
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let _inBlockList : [Ipic18Block],
+  let _inBlockLabel : String,
+  ?!_ioOptimizationDone : Bool,
+  ?!_ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
   outOptimizedTerminator = self
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ReturnTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] _inBlockList,
-  let @String _inBlockLabel,
-  ?!@Bool _ioOptimizationDone,
-  ?!@String _ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
+override proc Ipic18ReturnTerminator.optimizeTerminator
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let _inBlockList : [Ipic18Block],
+  let _inBlockLabel : String,
+  ?!_ioOptimizationDone : Bool,
+  ?!_ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
   outOptimizedTerminator = self
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedRETLWTerminator.optimizeTerminator
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] _inBlockList,
-  let @String _inBlockLabel,
-  ?!@Bool _ioOptimizationDone,
-  ?!@String _ioListFileContents,
-  !@ipic18AbstractBlockTerminator outOptimizedTerminator ) {
+override proc Ipic18ComputedRETLWTerminator.optimizeTerminator
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let _inBlockList : [Ipic18Block],
+  let _inBlockLabel : String,
+  ?!_ioOptimizationDone : Bool,
+  ?!_ioListFileContents : String,
+  !outOptimizedTerminator : Ipic18AbstractBlockTerminator ) {
   outOptimizedTerminator = self
 }
 
@@ -408,13 +408,13 @@ override proc @ipic18ComputedRETLWTerminator.optimizeTerminator
 //----------------------------------------------------------------------------*
 
 proc enterGoto2block
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   if not ioReferencedBlockSet.contains ("_computed_goto_2") then
     ioReferencedBlockSet ++= "_computed_goto_2"
-    inSymbolTable.searchKey ("_computed_goto_2".nowhere, ?let @U32 blockIndex)
-    let @ipic18Block b = inBlockList [blockIndex]
+    inSymbolTable.searchKey ("_computed_goto_2".nowhere, ?let U32 blockIndex)
+    let b : Ipic18Block = inBlockList [blockIndex]
     b.enterReferencedLabels
       (inSymbolTable,
       inBlockList,
@@ -426,13 +426,13 @@ proc enterGoto2block
 //----------------------------------------------------------------------------*
 
 proc enterGoto4block
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   if not ioReferencedBlockSet.contains ("_computed_goto_4") then
     ioReferencedBlockSet ++= "_computed_goto_4"
-    inSymbolTable.searchKey ("_computed_goto_4".nowhere, ?let @U32 blockIndex)
-    let @ipic18Block b = inBlockList [blockIndex]
+    inSymbolTable.searchKey ("_computed_goto_4".nowhere, ?let U32 blockIndex)
+    let b : Ipic18Block = inBlockList [blockIndex]
     b.enterReferencedLabels
       (inSymbolTable,
       inBlockList,
@@ -443,10 +443,10 @@ proc enterGoto4block
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedRETLWTerminator.enterTerminatorReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18ComputedRETLWTerminator.enterTerminatorReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   enterGoto2block (
     inSymbolTable,
     inBlockList,
@@ -456,10 +456,10 @@ override proc @ipic18ComputedRETLWTerminator.enterTerminatorReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedBraTerminator.enterTerminatorReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18ComputedBraTerminator.enterTerminatorReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   enterGoto2block (
     inSymbolTable,
     inBlockList,
@@ -468,8 +468,8 @@ override proc @ipic18ComputedBraTerminator.enterTerminatorReferencedLabels
   for t in self.mTargetLabels do
     if not ioReferencedBlockSet.contains (t.string) then
       ioReferencedBlockSet ++= t.string
-      inSymbolTable.searchKey (t, ?let @U32 blockIndex)
-      let @ipic18Block b = inBlockList [blockIndex]
+      inSymbolTable.searchKey (t, ?let U32 blockIndex)
+      let b : Ipic18Block = inBlockList [blockIndex]
       b.enterReferencedLabels (
         inSymbolTable,
         inBlockList,
@@ -481,10 +481,10 @@ override proc @ipic18ComputedBraTerminator.enterTerminatorReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ComputedGotoTerminator.enterTerminatorReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18ComputedGotoTerminator.enterTerminatorReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   enterGoto4block (
     inSymbolTable,
     inBlockList,
@@ -493,8 +493,8 @@ override proc @ipic18ComputedGotoTerminator.enterTerminatorReferencedLabels
   for t in self.mTargetLabels do
     if not ioReferencedBlockSet.contains (t.string) then
       ioReferencedBlockSet ++= t.string
-      inSymbolTable.searchKey (t, ?let @U32 blockIndex)
-      let @ipic18Block b = inBlockList [blockIndex]
+      inSymbolTable.searchKey (t, ?let U32 blockIndex)
+      let b : Ipic18Block = inBlockList [blockIndex]
       b.enterReferencedLabels (
         inSymbolTable,
         inBlockList,
@@ -506,14 +506,14 @@ override proc @ipic18ComputedGotoTerminator.enterTerminatorReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18JumpTerminator.enterTerminatorReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18JumpTerminator.enterTerminatorReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   if not ioReferencedBlockSet.contains (self.mLabel.string) then
     ioReferencedBlockSet ++= self.mLabel.string
-    inSymbolTable.searchKey (self.mLabel, ?let @U32 blockIndex)
-    let @ipic18Block b = inBlockList [blockIndex]
+    inSymbolTable.searchKey (self.mLabel, ?let U32 blockIndex)
+    let b : Ipic18Block = inBlockList [blockIndex]
     b.enterReferencedLabels
       (inSymbolTable,
       inBlockList,
@@ -524,14 +524,14 @@ override proc @ipic18JumpTerminator.enterTerminatorReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18ConditionalJumpTerminator.enterTerminatorReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18ConditionalJumpTerminator.enterTerminatorReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   if not ioReferencedBlockSet.contains (self.mTargetLabelWhenTrue.string) then
     ioReferencedBlockSet ++= self.mTargetLabelWhenTrue.string
-    inSymbolTable.searchKey (self.mTargetLabelWhenTrue, ?let @U32 blockIndex)
-    let @ipic18Block b = inBlockList [blockIndex]
+    inSymbolTable.searchKey (self.mTargetLabelWhenTrue, ?let U32 blockIndex)
+    let b : Ipic18Block = inBlockList [blockIndex]
     b.enterReferencedLabels
       (inSymbolTable,
       inBlockList,
@@ -540,8 +540,8 @@ override proc @ipic18ConditionalJumpTerminator.enterTerminatorReferencedLabels
   end
   if not ioReferencedBlockSet.contains (self.mTargetLabelWhenFalse.string) then
     ioReferencedBlockSet ++= self.mTargetLabelWhenFalse.string
-    inSymbolTable.searchKey (self.mTargetLabelWhenFalse, ?let @U32 blockIndex)
-    let @ipic18Block b = inBlockList [blockIndex]
+    inSymbolTable.searchKey (self.mTargetLabelWhenFalse, ?let U32 blockIndex)
+    let b : Ipic18Block = inBlockList [blockIndex]
     b.enterReferencedLabels
       (inSymbolTable,
       inBlockList,
@@ -552,18 +552,18 @@ override proc @ipic18ConditionalJumpTerminator.enterTerminatorReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18SingleInstructionTerminator.enterTerminatorReferencedLabels
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let [@ipic18Block] _inBlockList,
-  ?!@StringSet _ioReferencedBlockSet ) {
+override proc Ipic18SingleInstructionTerminator.enterTerminatorReferencedLabels
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inBlockList : [Ipic18Block],
+  ?!_ioReferencedBlockSet : StringSet ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18AbstractConditionTerminator.enterTerminatorReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18AbstractConditionTerminator.enterTerminatorReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   self.mSingleInstructionTerminatorIfConditionTrue.enterTerminatorReferencedLabels (inSymbolTable, inBlockList, !?ioReferencedBlockSet)
   self.mSingleInstructionTerminatorIfConditionFalse.enterTerminatorReferencedLabels (inSymbolTable, inBlockList, !?ioReferencedBlockSet)
 }
@@ -574,22 +574,22 @@ override proc @ipic18AbstractConditionTerminator.enterTerminatorReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-proc @ipic18SequentialInstruction.enterInstructionReferencedLabels
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let [@ipic18Block] _inBlockList,
-  ?!@StringSet _ioReferencedBlockSet ) {
+proc Ipic18SequentialInstruction.enterInstructionReferencedLabels
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inBlockList : [Ipic18Block],
+  ?!_ioReferencedBlockSet : StringSet ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_JSR.enterInstructionReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18_intermediate_JSR.enterInstructionReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   if not ioReferencedBlockSet.contains (self.mTargetLabel.string) then
     ioReferencedBlockSet ++= self.mTargetLabel.string
-    inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 blockIndex)
-    let @ipic18Block b = inBlockList [blockIndex]
+    inSymbolTable.searchKey (self.mTargetLabel, ?let U32 blockIndex)
+    let b : Ipic18Block = inBlockList [blockIndex]
     b.enterReferencedLabels
       (inSymbolTable,
       inBlockList,
@@ -600,10 +600,10 @@ override proc @ipic18_intermediate_JSR.enterInstructionReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_computed_rcall.enterInstructionReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18_intermediate_instruction_computed_rcall.enterInstructionReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   enterGoto4block (
     inSymbolTable,
     inBlockList,
@@ -620,10 +620,10 @@ override proc @ipic18_intermediate_instruction_computed_rcall.enterInstructionRe
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_condition_skip_instruction.enterInstructionReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+override proc Ipic18_condition_skip_instruction.enterInstructionReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   self.mEmbeddedInstruction.enterInstructionReferencedLabels
     (inSymbolTable,
     inBlockList,
@@ -637,15 +637,15 @@ override proc @ipic18_condition_skip_instruction.enterInstructionReferencedLabel
 
 //----------------------------------------------------------------------------*
 
-proc @ipic18SequentialInstruction.optimizeInstruction
-  (let @symbolTableForBlockOptimization _inSymbolTable,
-  let @optimizeFlagStruct _inOptimizeFlagStruct,
-  let [@ipic18Block] _inBlockList,
-  let @LocatedString _inBlockLabel,
-  !@Bool outOptimizationDone,
-  ?!@String _ioListFileContents,
-  !@ipic18SequentialInstruction outOptimizedInstruction,
-  !@Bool outNOPsubstitution ) {
+proc Ipic18SequentialInstruction.optimizeInstruction
+  (let _inSymbolTable : SymbolTableForBlockOptimization,
+  let _inOptimizeFlagStruct : OptimizeFlagStruct,
+  let _inBlockList : [Ipic18Block],
+  let _inBlockLabel : LocatedString,
+  !outOptimizationDone : Bool,
+  ?!_ioListFileContents : String,
+  !outOptimizedInstruction : Ipic18SequentialInstruction,
+  !outNOPsubstitution : Bool ) {
   outOptimizedInstruction = self
   outOptimizationDone = false
   outNOPsubstitution = false
@@ -653,52 +653,52 @@ proc @ipic18SequentialInstruction.optimizeInstruction
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_JSR.optimizeInstruction
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @LocatedString inBlockLabel,
-  !@Bool outOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outOptimizedInstruction,
-  !@Bool outNOPsubstitution
+override proc Ipic18_intermediate_JSR.optimizeInstruction
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : LocatedString,
+  !outOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedInstruction : Ipic18SequentialInstruction,
+  !outNOPsubstitution : Bool
 ) {
   outOptimizedInstruction = self
   outOptimizationDone = false
   outNOPsubstitution = false
 //---
-  inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 targetBlockIndex)
-  let @ipic18Block targetBloc = inBlockList [targetBlockIndex]
+  inSymbolTable.searchKey (self.mTargetLabel, ?let U32 targetBlockIndex)
+  let targetBloc : Ipic18Block = inBlockList [targetBlockIndex]
 //--- Remove empty routine calls
   if inOptimizeFlagStruct.mRemoveEmptyRoutine
    & (targetBloc.mInstructionList.count == 0) // Empty block
-   & (targetBloc.mAddress == @U32. max) // Relocatable
-   & (targetBloc.mTerminator is @ipic18ReturnTerminator) then // Ends with RETURN
+   & (targetBloc.mAddress == U32. max) // Relocatable
+   & (targetBloc.mTerminator is Ipic18ReturnTerminator) then // Ends with RETURN
     outOptimizationDone = true
     ioListFileContents += "  [E] " + inBlockLabel + ": "
     ioListFileContents += "call to empty " + self.mTargetLabel + " routine deleted"
     ioListFileContents += "\n"
-    outOptimizedInstruction = @ipic18InstructionWithNoOperand ( self.mInstructionLocation, @pic18InstructionWithNoOperandKind. nop)
+    outOptimizedInstruction = Ipic18InstructionWithNoOperand ( self.mInstructionLocation, Pic18InstructionWithNoOperandKind. nop)
     outNOPsubstitution = true
 //--- Replace call to a RETLW routine with a MOVLW instruction
   elsif inOptimizeFlagStruct.mJSRtoRETLWreplacedByMOVLW
        & (targetBloc.mInstructionList.count == 0) // Empty Block
-       & (targetBloc.mAddress == @U32. max) // Relocatable
-       & (targetBloc.mTerminator is @ipic18RetlwTerminator) then // Ends with RETLW
-    let @ipic18RetlwTerminator t = targetBloc.mTerminator as! @ipic18RetlwTerminator
+       & (targetBloc.mAddress == U32. max) // Relocatable
+       & (targetBloc.mTerminator is Ipic18RetlwTerminator) then // Ends with RETLW
+    let t : Ipic18RetlwTerminator = targetBloc.mTerminator as! Ipic18RetlwTerminator
     outOptimizationDone = true
     ioListFileContents += "  [R] " + inBlockLabel + ": "
     ioListFileContents += "call to RETLW " + self.mTargetLabel + " routine transformed to MOVLW"
     ioListFileContents += "\n"
-    outOptimizedInstruction = @ipic18_intermediate_instruction_literalOperation (
+    outOptimizedInstruction = Ipic18_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
-      @literal_instruction_opcode. movlw,
+      Literal_instruction_opcode. movlw,
       t.mLiteralValue)
 //--- Replace call to a single instruction routine with the routine instruction
   elsif inOptimizeFlagStruct.mJSRtoOneInstructionRoutineReplacedByInstruction
       & (targetBloc.mInstructionList.count == 1) // One instruction bloc
-      & (targetBloc.mAddress == @U32. max) // Relocatable
-      & (targetBloc.mTerminator is @ipic18ReturnTerminator) then // Ends with Return
+      & (targetBloc.mAddress == U32. max) // Relocatable
+      & (targetBloc.mTerminator is Ipic18ReturnTerminator) then // Ends with Return
     outOptimizedInstruction = targetBloc.mInstructionList [0].mInstruction
     outOptimizationDone = true
     ioListFileContents += "  [I] " + inBlockLabel + ", "
@@ -709,43 +709,43 @@ override proc @ipic18_intermediate_JSR.optimizeInstruction
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_computed_rcall.optimizeInstruction
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @LocatedString inBlockLabel,
-  !@Bool outOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outOptimizedInstruction,
-  !@Bool outNOPsubstitution
+override proc Ipic18_intermediate_instruction_computed_rcall.optimizeInstruction
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : LocatedString,
+  !outOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedInstruction : Ipic18SequentialInstruction,
+  !outNOPsubstitution : Bool
 ) {
   outOptimizationDone = false
   outNOPsubstitution = false
 //---
-  var [@ipic18SequentialInstructionWithMinMax] optimizedInstructionList = @()
+  var optimizedInstructionList : [Ipic18SequentialInstructionWithMinMax] = .()
   for i in self.mTargetInstructions do
-    var @Bool opt = false
-    if (i.mInstruction is @ipic18_intermediate_JSR) then
-      let @ipic18_intermediate_JSR jsr = i.mInstruction as! @ipic18_intermediate_JSR
-      inSymbolTable.searchKey (jsr.mTargetLabel, ?let @U32 targetBlockIndex)
-      let @ipic18Block targetBloc = inBlockList [targetBlockIndex]
-      if (targetBloc.mTerminator is @ipic18ReturnTerminator) // One instruction bloc
-       & (targetBloc.mAddress == @U32. max) then // Relocatable bloc
+    var opt : Bool = false
+    if (i.mInstruction is Ipic18_intermediate_JSR) then
+      let jsr : Ipic18_intermediate_JSR = i.mInstruction as! Ipic18_intermediate_JSR
+      inSymbolTable.searchKey (jsr.mTargetLabel, ?let U32 targetBlockIndex)
+      let targetBloc : Ipic18Block = inBlockList [targetBlockIndex]
+      if (targetBloc.mTerminator is Ipic18ReturnTerminator) // One instruction bloc
+       & (targetBloc.mAddress == U32. max) then // Relocatable bloc
         if inOptimizeFlagStruct.mJSRtoEmptyRoutineInComputedRCALLreplacedByBlank
          & targetBloc.mInstructionList.count == 0 then // Empty block, replace by NOP
           opt = true
           outOptimizationDone = true
-          optimizedInstructionList ++= @(@ipic18_intermediate_instruction_BLANK ( jsr.mInstructionLocation, 0), @U32.max, 0)
+          optimizedInstructionList ++= .(Ipic18_intermediate_instruction_BLANK ( jsr.mInstructionLocation, 0), U32.max, 0)
           ioListFileContents += "  [e] " + inBlockLabel + ", "
           ioListFileContents += "JSR " + jsr.mTargetLabel + " to empty routine replaced by BLANK 0"
           ioListFileContents += "\n"
         elsif inOptimizeFlagStruct.mJSRtoOneInstructionRoutineInComputedRCALLreplacedByInstruction
          & (targetBloc.mInstructionList.count == 1) then // One instruction block
-          let @ipic18SequentialInstruction inst = targetBloc.mInstructionList [0].mInstruction
+          let inst : Ipic18SequentialInstruction = targetBloc.mInstructionList [0].mInstruction
           if inst.instructionSize == 2 then // Instruction size == 2, perform replacement
             opt = true
             outOptimizationDone = true
-            optimizedInstructionList ++= @(inst, @U32.max, 0)
+            optimizedInstructionList ++= .(inst, U32.max, 0)
             ioListFileContents += "  [i] " + inBlockLabel + ", "
             ioListFileContents += "JSR " + jsr.mTargetLabel + " to one instruction routine replaced by routine instruction"
             ioListFileContents += "\n"
@@ -754,11 +754,11 @@ override proc @ipic18_intermediate_instruction_computed_rcall.optimizeInstructio
       end
     end
     if not opt then
-      optimizedInstructionList ++= @(i.mInstruction, @U32.max, 0)
+      optimizedInstructionList ++= .(i.mInstruction, U32.max, 0)
     end
   end
   if outOptimizationDone then
-    outOptimizedInstruction = @ipic18_intermediate_instruction_computed_rcall (
+    outOptimizedInstruction = Ipic18_intermediate_instruction_computed_rcall (
       self.mInstructionLocation,
       optimizedInstructionList,
       self.mUsesRCALL)
@@ -769,15 +769,15 @@ override proc @ipic18_intermediate_instruction_computed_rcall.optimizeInstructio
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_BitTestSkip.optimizeInstruction
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @LocatedString inBlockLabel,
-  !@Bool outOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outOptimizedInstruction,
-  !@Bool outNOPsubstitution ) {
+override proc Ipic18_skip_instruction_BitTestSkip.optimizeInstruction
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : LocatedString,
+  !outOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedInstruction : Ipic18SequentialInstruction,
+  !outNOPsubstitution : Bool ) {
   outNOPsubstitution = false
 //---
   self.mEmbeddedInstruction.optimizeInstruction
@@ -787,11 +787,11 @@ override proc @ipic18_skip_instruction_BitTestSkip.optimizeInstruction
     inBlockLabel,
     ?outOptimizationDone,
     !?ioListFileContents,
-    ?let @ipic18SequentialInstruction optimizedEmbeddedInstruction,
-    ?*
+    ?let Ipic18SequentialInstruction optimizedEmbeddedInstruction,
+    ?_
   )
   if outOptimizationDone then
-    outOptimizedInstruction = @ipic18_skip_instruction_BitTestSkip (
+    outOptimizedInstruction = Ipic18_skip_instruction_BitTestSkip (
       self.mInstructionLocation,
       optimizedEmbeddedInstruction,
       self.mSkipIfSet,
@@ -804,15 +804,15 @@ override proc @ipic18_skip_instruction_BitTestSkip.optimizeInstruction
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_compare_register.optimizeInstruction
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @LocatedString inBlockLabel,
-  !@Bool outOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outOptimizedInstruction,
-  !@Bool outNOPsubstitution ) {
+override proc Ipic18_skip_instruction_compare_register.optimizeInstruction
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : LocatedString,
+  !outOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedInstruction : Ipic18SequentialInstruction,
+  !outNOPsubstitution : Bool ) {
   outNOPsubstitution = false
 //---
   self.mEmbeddedInstruction.optimizeInstruction
@@ -822,11 +822,11 @@ override proc @ipic18_skip_instruction_compare_register.optimizeInstruction
     inBlockLabel,
     ?outOptimizationDone,
     !?ioListFileContents,
-    ?let @ipic18SequentialInstruction optimizedEmbeddedInstruction,
-    ?*
+    ?let Ipic18SequentialInstruction optimizedEmbeddedInstruction,
+    ?_
   )
   if outOptimizationDone then
-    outOptimizedInstruction = @ipic18_skip_instruction_compare_register (
+    outOptimizedInstruction = Ipic18_skip_instruction_compare_register (
       self.mInstructionLocation,
       optimizedEmbeddedInstruction,
       self.mCompareInstruction,
@@ -838,15 +838,15 @@ override proc @ipic18_skip_instruction_compare_register.optimizeInstruction
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_FDA.optimizeInstruction
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let @LocatedString inBlockLabel,
-  !@Bool outOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outOptimizedInstruction,
-  !@Bool outNOPsubstitution ) {
+override proc Ipic18_skip_instruction_FDA.optimizeInstruction
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inBlockLabel : LocatedString,
+  !outOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedInstruction : Ipic18SequentialInstruction,
+  !outNOPsubstitution : Bool ) {
   outNOPsubstitution = false
 //---
   self.mEmbeddedInstruction.optimizeInstruction
@@ -856,11 +856,11 @@ override proc @ipic18_skip_instruction_FDA.optimizeInstruction
     inBlockLabel,
     ?outOptimizationDone,
     !?ioListFileContents,
-    ?let @ipic18SequentialInstruction optimizedEmbeddedInstruction,
-    ?*
+    ?let Ipic18SequentialInstruction optimizedEmbeddedInstruction,
+    ?_
   )
   if outOptimizationDone then
-    outOptimizedInstruction = @ipic18_skip_instruction_FDA (
+    outOptimizedInstruction = Ipic18_skip_instruction_FDA (
       self.mInstructionLocation,
       optimizedEmbeddedInstruction,
       self.mInstruction_FDA_base_code,
@@ -878,32 +878,32 @@ override proc @ipic18_skip_instruction_FDA.optimizeInstruction
 //----------------------------------------------------------------------------*
 
 proc instructionListOptimization
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  let [@ipic18SequentialInstructionWithMinMax] inInstructionList,
-  let @LocatedString inBlockLabel,
-  !@Bool outOptimizationDone,
-  ?!@String ioListFileContents,
-  ![@ipic18SequentialInstructionWithMinMax] outOptimizedInstructionList ) {
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  let inInstructionList : [Ipic18SequentialInstructionWithMinMax],
+  let inBlockLabel : LocatedString,
+  !outOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedInstructionList : [Ipic18SequentialInstructionWithMinMax] ) {
   outOptimizationDone = false
-  outOptimizedInstructionList = [@ipic18SequentialInstructionWithMinMax] ()
+  outOptimizedInstructionList = [Ipic18SequentialInstructionWithMinMax] ()
   for i in inInstructionList do
     i.mInstruction.optimizeInstruction
       (inSymbolTable,
       inOptimizeFlagStruct,
       inBlockList,
       inBlockLabel,
-      ?let @Bool optimizationDone,
+      ?let Bool optimizationDone,
       !?ioListFileContents,
-      ?let @ipic18SequentialInstruction optimizedInstruction,
-      ?let @Bool nopsubstitution
+      ?let Ipic18SequentialInstruction optimizedInstruction,
+      ?let Bool nopsubstitution
     )
     if optimizationDone then
       outOptimizationDone = true
     end
     if not nopsubstitution then
-      outOptimizedInstructionList ++= @(optimizedInstruction, @U32.max, 0)
+      outOptimizedInstructionList ++= .(optimizedInstruction, U32.max, 0)
     end
   end
 }
@@ -914,10 +914,10 @@ proc instructionListOptimization
 
 //----------------------------------------------------------------------------*
 
-proc [@ipic18SequentialInstructionWithMinMax].enterInstructionReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+proc [Ipic18SequentialInstructionWithMinMax].enterInstructionReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   for i in self do
     i.mInstruction.enterInstructionReferencedLabels
       (inSymbolTable,
@@ -929,10 +929,10 @@ proc [@ipic18SequentialInstructionWithMinMax].enterInstructionReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-proc @ipic18Block.enterReferencedLabels
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let [@ipic18Block] inBlockList,
-  ?!@StringSet ioReferencedBlockSet ) {
+proc Ipic18Block.enterReferencedLabels
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inBlockList : [Ipic18Block],
+  ?!ioReferencedBlockSet : StringSet ) {
   self.mInstructionList.enterInstructionReferencedLabels
     (inSymbolTable,
     inBlockList,
@@ -947,13 +947,13 @@ proc @ipic18Block.enterReferencedLabels
 
 //----------------------------------------------------------------------------*
 
-proc @ipic18Block.optimize
-  (let @symbolTableForBlockOptimization inSymbolTable,
-  let @optimizeFlagStruct inOptimizeFlagStruct,
-  let [@ipic18Block] inBlockList,
-  ?!@Bool ioOptimizationDone,
-  ?!@String ioListFileContents,
-  !@ipic18Block outOptimizedBlock ) {
+proc Ipic18Block.optimize
+  (let inSymbolTable : SymbolTableForBlockOptimization,
+  let inOptimizeFlagStruct : OptimizeFlagStruct,
+  let inBlockList : [Ipic18Block],
+  ?!ioOptimizationDone : Bool,
+  ?!ioListFileContents : String,
+  !outOptimizedBlock : Ipic18Block ) {
 //----- Optimize instruction list
   instructionListOptimization (
     inSymbolTable,
@@ -961,28 +961,28 @@ proc @ipic18Block.optimize
     inBlockList,
     self.mInstructionList,
     self.mLabel,
-    ?var @Bool optimized,
+    ?var Bool optimized,
     !?ioListFileContents,
-    ?var [@ipic18SequentialInstructionWithMinMax] optimizedInstructionList
+    ?var [Ipic18SequentialInstructionWithMinMax] optimizedInstructionList
   )
 //--- Transform MOVLW k ; RETURN to RETLW
-  var @ipic18AbstractBlockTerminator optimizedTerminator = self.mTerminator
-  if (optimizedInstructionList.count > 0) & (self.mTerminator is @ipic18ReturnTerminator) then
-    let @ipic18SequentialInstruction lastInstruction = optimizedInstructionList.last.mInstruction
-    if let op = lastInstruction as? @ipic18_intermediate_instruction_literalOperation then
+  var optimizedTerminator : Ipic18AbstractBlockTerminator = self.mTerminator
+  if (optimizedInstructionList.count > 0) & (self.mTerminator is Ipic18ReturnTerminator) then
+    let lastInstruction : Ipic18SequentialInstruction = optimizedInstructionList.last.mInstruction
+    if let op = lastInstruction as? Ipic18_intermediate_instruction_literalOperation then
 //    case == @ipic18_intermediate_instruction_literalOperation op :
-      if inOptimizeFlagStruct.mMOVLWfollowedByRETreplacedByRETLW & (op.mLiteralInstruction == @literal_instruction_opcode. movlw) then
-        !?optimizedInstructionList.removeLast (?*)
-        optimizedTerminator = @ipic18RetlwTerminator ( op.mInstructionLocation, op.mLiteralValue)
+      if inOptimizeFlagStruct.mMOVLWfollowedByRETreplacedByRETLW & (op.mLiteralInstruction == Literal_instruction_opcode. movlw) then
+        !?optimizedInstructionList.removeLast (?_)
+        optimizedTerminator = Ipic18RetlwTerminator ( op.mInstructionLocation, op.mLiteralValue)
         optimized = true
         ioListFileContents += "  [M] " + self.mLabel + ": MOVLW k ; RETURN --> RETLW k\n"
       end
   //--- Transform JSR label ; RETURN to JUMP label
-    elsif let jsr = lastInstruction as? @ipic18_intermediate_JSR then
+    elsif let jsr = lastInstruction as? Ipic18_intermediate_JSR then
 //    case == @ipic18_intermediate_JSR jsr :
       if inOptimizeFlagStruct.mJSRfollowedByRETreplacedByJUMP then
-        !?optimizedInstructionList.removeLast (?*)
-        optimizedTerminator = @ipic18JumpTerminator (jsr.mInstructionLocation, jsr.mTargetLabel, jsr.mKind)
+        !?optimizedInstructionList.removeLast (?_)
+        optimizedTerminator = Ipic18JumpTerminator (jsr.mInstructionLocation, jsr.mTargetLabel, jsr.mKind)
         optimized = true
         ioListFileContents += "  [J] " + self.mLabel + ": JSR " + jsr.mTargetLabel + " ; RETURN --> JUMP " + jsr.mTargetLabel + "\n"
       end
@@ -1017,12 +1017,12 @@ proc @ipic18Block.optimize
 //--- Return optimized block
   if optimized then
     ioOptimizationDone = true
-    outOptimizedBlock = @ipic18Block (
+    outOptimizedBlock = Ipic18Block (
       self.mAddress,
       self.mLabel,
       optimizedInstructionList,
       optimizedTerminator,
-      @U32.max,
+      U32.max,
       0
     )
   else
@@ -1036,36 +1036,36 @@ proc @ipic18Block.optimize
 
 //----------------------------------------------------------------------------*
 
-struct @optimizeFlagStruct {
- public let @Bool mRemoveEmptyRoutine // [E]
- public let @Bool mJSRtoRETLWreplacedByMOVLW // [R]
- public let @Bool mJSRfollowedByRETreplacedByJUMP // [J]
- public let @Bool mMOVLWfollowedByRETreplacedByRETLW // [M]
- public let @Bool mJSRtoOneInstructionRoutineReplacedByInstruction // [I]
- public let @Bool mJSRtoOneInstructionRoutineInComputedRCALLreplacedByInstruction // [i]
- public let @Bool mJSRtoEmptyRoutineInComputedRCALLreplacedByBlank // [e]
+struct OptimizeFlagStruct {
+ public let mRemoveEmptyRoutine : Bool // [E]
+ public let mJSRtoRETLWreplacedByMOVLW : Bool // [R]
+ public let mJSRfollowedByRETreplacedByJUMP : Bool // [J]
+ public let mMOVLWfollowedByRETreplacedByRETLW : Bool // [M]
+ public let mJSRtoOneInstructionRoutineReplacedByInstruction : Bool // [I]
+ public let mJSRtoOneInstructionRoutineInComputedRCALLreplacedByInstruction : Bool // [i]
+ public let mJSRtoEmptyRoutineInComputedRCALLreplacedByBlank : Bool // [e]
 }
 
 //----------------------------------------------------------------------------*
 
-func @Bool.flagValue () ->@String {
+func Bool.flagValue () ->String {
   result = if self then "enabled" else "disabled" end
 }
 
 //----------------------------------------------------------------------------*
 
 proc ipic18OptimizeBlocks
-  (?!@String ioListFileContents,
-  ?![@ipic18Block] ioGeneratedBlockList ) {
+  (?!ioListFileContents : String,
+  ?!ioGeneratedBlockList : [Ipic18Block] ) {
 //--- Optimization flags
-  let optimizeFlagStruct = @optimizeFlagStruct (
-    @buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('E'), // [E]
-    @buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('R'), // [R]
-    @buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('J'), // [J]
-    @buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('M'), // [M]
-    @buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('I'), // [I]
-    @buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('i'), // [i]
-    @buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('e')  // [e]
+  let optimizeFlagStruct = OptimizeFlagStruct (
+    BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('E'), // [E]
+    BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('R'), // [R]
+    BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('J'), // [J]
+    BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('M'), // [M]
+    BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('I'), // [I]
+    BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('i'), // [i]
+    BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('e')  // [e]
   )
 //---
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
@@ -1085,23 +1085,23 @@ proc ipic18OptimizeBlocks
   ioListFileContents += "  [U] Useless test elimination: always enabled\n"
   print ("Optimizations:\n")
 //--- Optimizations loops
-  var @Bool optimizationDone = true
-  var @U32 optimizationPass = 0
-  loop while optimizationDone & (@Application.errorCount == 0) do
+  var optimizationDone : Bool = true
+  var optimizationPass : U32 = 0
+  loop while optimizationDone & (Application.errorCount == 0) do
     optimizationDone = false
     optimizationPass = optimizationPass + 1
     ioListFileContents += "\n--- Pass " + optimizationPass + " (" + ioGeneratedBlockList.count + " blocks)\n"
-    let @U32 blockCountBeforeOptimization = ioGeneratedBlockList.count
+    let blockCountBeforeOptimization : U32 = ioGeneratedBlockList.count
     print ("  Pass " + optimizationPass + " : " + blockCountBeforeOptimization + " blocks.\n")
   //-------------------------------- Build label map
-    var symbolTable =@symbolTableForBlockOptimization ()
+    var symbolTable =SymbolTableForBlockOptimization ()
     for b in ioGeneratedBlockList do(blockIndex)
       !?symbolTable.insertKey (b.mLabel, blockIndex)
     end
   //-------------------------------- Build referenced label set
-    var referencedBlockSet =@StringSet ()
+    var referencedBlockSet =StringSet ()
     for b in ioGeneratedBlockList do
-      if b.mAddress != @U32. max then // Only absolute blocks
+      if b.mAddress != U32. max then // Only absolute blocks
         b.enterReferencedLabels (
           symbolTable,
           ioGeneratedBlockList,
@@ -1110,16 +1110,16 @@ proc ipic18OptimizeBlocks
       end
     end
   //-------------------------------- Optimize blocks
-    var optimizedBlockList =[@ipic18Block] ()
+    var optimizedBlockList =[Ipic18Block] ()
     for b in ioGeneratedBlockList do
-      if referencedBlockSet.contains (b.mLabel.string) | (b.mAddress != @U32. max) then
+      if referencedBlockSet.contains (b.mLabel.string) | (b.mAddress != U32. max) then
         b.optimize (
           symbolTable,
           optimizeFlagStruct,
           ioGeneratedBlockList,
           !?optimizationDone,
           !?ioListFileContents,
-          ?let @ipic18Block optimizedBlock
+          ?let Ipic18Block optimizedBlock
         )
         optimizedBlockList ++= optimizedBlock
       else

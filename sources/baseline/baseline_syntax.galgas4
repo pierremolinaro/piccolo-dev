@@ -3,41 +3,41 @@ syntax baseline_syntax : piccolo_lexique {
 //----------------------------------------------------*
 
 rule <configuration_definition>
-  (?![@configDefinition] ioConfigDefinitionList
+  (?!ioConfigDefinitionList : [ConfigDefinition]
 
 )rule <ram_definition>
-  (?![@ramDefinition] ioRamDefinitionList
+  (?!ioRamDefinitionList : [RamDefinition]
 
 )rule <constant_definition>
-  (?![@constantDefinition] ioConstantDefinitionList
+  (?!ioConstantDefinitionList : [ConstantDefinition]
 
 )rule <register_parsing>
-  (!@registerExpression outRegisterExpression
+  (!outRegisterExpression : RegisterExpression
 
 )rule <optional_w_as_dest>
-  (!@Bool out_W_isDestination
+  (!out_W_isDestination : Bool
 
 )rule <bit_number_parsing>
-  (!@bitNumberExpression outBitNumber
+  (!outBitNumber : BitNumberExpression
 
 )rule <immediate_expression>
-  (!@immediatExpression outExpression
+  (!outExpression : ImmediatExpression
 
 //----------------------------------------------------*
 
 )rule <section_list>
-  (?![@baseline_routineDefinition] ioRoutineDefinitionList,
-  ?![@LocatedString] ioUnusedRoutineList,
-  ?![@ramDefinition] ioRamDefinitionList,
-  ?![@LocatedString] unusedRegisterList,
-  ?![@configDefinition] ioConfigDefinitionList,
-  ?![@constantDefinition] ioConstantDefinitionList ) {
+  (?!ioRoutineDefinitionList : [Baseline_routineDefinition],
+  ?!ioUnusedRoutineList : [LocatedString],
+  ?!ioRamDefinitionList : [RamDefinition],
+  ?!unusedRegisterList : [LocatedString],
+  ?!ioConfigDefinitionList : [ConfigDefinition],
+  ?!ioConstantDefinitionList : [ConstantDefinition] ) {
   repeat
   while
     $unused$
     $byte$
     repeat
-      $identifier$ (?let @LocatedString unusedRegister)
+      $identifier$ (?let unusedRegister : LocatedString)
       unusedRegisterList ++= unusedRegister
     while
       $,$
@@ -46,7 +46,7 @@ rule <configuration_definition>
     $unused$
     $routine$
     repeat
-      $identifier$ (?let @LocatedString unusedRoutine)
+      $identifier$ (?let unusedRoutine : LocatedString)
       ioUnusedRoutineList ++= unusedRoutine
     while
       $,$
@@ -65,10 +65,10 @@ rule <configuration_definition>
 //----------------------------------------------------*
 
 rule <baseline_instruction_list>
-  (![@baseline_instruction] outInstructionList,
-  ?!@labelMap ioLabelMap
+  (!outInstructionList : [Baseline_instruction],
+  ?!ioLabelMap : LabelMap
 ) {
-  outInstructionList = [@baseline_instruction] ()
+  outInstructionList = [Baseline_instruction] ()
   repeat
   while
     <baseline_simple_instruction> (?let instruction)
@@ -84,8 +84,8 @@ rule <baseline_instruction_list>
 //----------------------------------------------------*
 
 rule <baseline_routine_definition>
-  (?![@baseline_routineDefinition] ioRoutineDefinitionList ) {
-  let @Bool noreturn
+  (?!ioRoutineDefinitionList : [Baseline_routineDefinition] ) {
+  let noreturn : Bool
   select
     noreturn = false
   or
@@ -93,55 +93,55 @@ rule <baseline_routine_definition>
     noreturn = true
   end
   $routine$
-  $identifier$ (?let @LocatedString routineName )indexing (routineDefinition)
+  $identifier$ (?let routineName : LocatedString )indexing (routineDefinition)
 //--- Page
-  let @LocatedU32 page
+  let page : LocatedU32
   select
-    page = @LocatedU32 ( 0, @Location.here)
+    page = LocatedU32 ( 0, Location.here)
   or
     $page$
     $integer$ (? page)
   end
 //---
   ${$
-  var @labelMap labelMap = @()
+  var labelMap : LabelMap = .()
   <baseline_instruction_list>(
     ?let instructionList,
     !?labelMap)
   $}$
-  ioRoutineDefinitionList ++= @(
+  ioRoutineDefinitionList ++= .(
     routineName,
     page,
     noreturn,
     instructionList,
-    @Location.here)
+    Location.here)
 }
 
 //----------------------------------------------------*
 
 rule <baseline_structured_instruction>
-  (!@baseline_instruction outInstruction,
-  ?!@labelMap ioLabelMap
+  (!outInstruction : Baseline_instruction,
+  ?!ioLabelMap : LabelMap
 ) {
   select
     $do$
-    let @LocatedString doLabel
+    let doLabel : LocatedString
     select
-      doLabel = @("", .here)
+      doLabel = .("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     $($
     $identifier$ (?let constantName)
     $:$
-    <immediate_expression> (?let @immediatExpression lowBoundExpression)
+    <immediate_expression> (?let ImmediatExpression lowBoundExpression)
     $...$
-    <immediate_expression> (?let @immediatExpression highBoundExpression)
+    <immediate_expression> (?let ImmediatExpression highBoundExpression)
     $)$
-    <baseline_instruction_list> (?let [@baseline_instruction] instructionList, !?ioLabelMap)
-    outInstruction = @baseline_instruction_STATIC_REPEAT (
+    <baseline_instruction_list> (?let [Baseline_instruction] instructionList, !?ioLabelMap)
+    outInstruction = Baseline_instruction_STATIC_REPEAT (
       instructionLocation,
       constantName,
       lowBoundExpression,
@@ -150,9 +150,9 @@ rule <baseline_structured_instruction>
       .here
     )
     $end$
-    let @LocatedString endDoLabel
+    let endDoLabel : LocatedString
     select
-      endDoLabel = @("", .here)
+      endDoLabel = .("", .here)
     or
       $label$ (?endDoLabel)
     end
@@ -162,33 +162,33 @@ rule <baseline_structured_instruction>
     end
   or
     $jump$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName)
-    outInstruction = @baseline_instruction_JUMP (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString)
+    outInstruction = Baseline_instruction_JUMP (
       instructionLocation,
       targetLabelName)
   or
     $jsr$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName)
-    outInstruction = @baseline_instruction_JSR (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString)
+    outInstruction = Baseline_instruction_JSR (
       instructionLocation,
       targetLabelName)
   or
     $forever$
-    let @LocatedString foreverLabel
+    let foreverLabel : LocatedString
     select
-      foreverLabel = @("", .here)
+      foreverLabel = .("", .here)
     or
       $label$ (?foreverLabel)
       !?ioLabelMap.insertKey (foreverLabel)
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     <baseline_instruction_list> (?let instructionList, !?ioLabelMap)
     $end$
-    let @LocatedString endForeverLabel
+    let endForeverLabel : LocatedString
     select
-      endForeverLabel = @("", .here)
+      endForeverLabel = .("", .here)
     or
       $label$ (?endForeverLabel)
     end
@@ -196,17 +196,17 @@ rule <baseline_structured_instruction>
       error endForeverLabel : "'end' label does not match 'fovever' label, it should be "
          + (if foreverLabel.string != "" then foreverLabel.string else "empty" end)
     end
-    outInstruction = @baseline_instruction_FOREVER (
+    outInstruction = Baseline_instruction_FOREVER (
       instructionLocation,
       instructionList,
-      @Location.here
+      Location.here
     )
   or
     $if$
-    let @Location instructionLocation = @Location.here
-    let @registerExpression registerExpression
-    let @bitNumberExpression bitNumberExpression
-    let @Bool skipIfSet
+    let instructionLocation : Location = Location.here
+    let registerExpression : RegisterExpression
+    let bitNumberExpression : BitNumberExpression
+    let skipIfSet : Bool
     select
       $!$
       <register_parsing> (? registerExpression)
@@ -221,7 +221,7 @@ rule <baseline_structured_instruction>
     end
     $:$
     <baseline_simple_instruction> (?let instruction)
-    outInstruction = @baseline_instruction_IF_BitTest (
+    outInstruction = Baseline_instruction_IF_BitTest (
       instructionLocation,
       instruction,
       skipIfSet,
@@ -229,28 +229,28 @@ rule <baseline_structured_instruction>
       bitNumberExpression)
   or
     $if$
-    let @Location instructionLocation = @Location.here
-    let @Bool increment
+    let instructionLocation : Location = Location.here
+    let increment : Bool
     select
       $decf$ ; increment = false
     or
       $incf$ ; increment = true
     end
     <register_parsing> (?let registerExpression)
-    let @Bool w_isTarget
+    let w_isTarget : Bool
     select
       w_isTarget = false
     or
       $,$ ; $w$ ; w_isTarget = true
     end
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
     if condition != "NZ" then
       error conditionString:"invalid '" + condition + "' condition; it should be 'nz'"
     end
     $:$
     <baseline_simple_instruction> (?let instruction)
-    outInstruction = @baseline_instruction_IF_IncDec (
+    outInstruction = Baseline_instruction_IF_IncDec (
       instructionLocation,
       instruction,
       increment,
@@ -259,18 +259,18 @@ rule <baseline_structured_instruction>
     )
   or
     $if$
-    let @LocatedString ifLabel
+    let ifLabel : LocatedString
     select
-      ifLabel = @("", .here)
+      ifLabel = .("", .here)
     or
       $label$ (?ifLabel)
       !?ioLabelMap.insertKey (ifLabel)
     end
     <baseline_structured_if_instruction> (ifLabel, ?outInstruction, !?ioLabelMap)
     $end$
-    let @LocatedString endIfLabel
+    let endIfLabel : LocatedString
     select
-      endIfLabel = @("", .here)
+      endIfLabel = .("", .here)
     or
       $label$ (?endIfLabel)
     end
@@ -280,22 +280,22 @@ rule <baseline_structured_instruction>
     end
   or
     $do$
-    let @LocatedString doLabel
+    let doLabel : LocatedString
     select
-      doLabel = @("", .here)
+      doLabel = .("", .here)
     or
       $label$ (?doLabel)
       !?ioLabelMap.insertKey (doLabel)
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     <baseline_instruction_list> (?let repeatedInstructionList, !?ioLabelMap)
-    let endOfRepeatedInstructionList = @Location.here
-    var whilePartList = [@baseline_part] ()
+    let endOfRepeatedInstructionList = Location.here
+    var whilePartList = [Baseline_part] ()
     repeat
       $while$
-      let @LocatedString whileLabel
+      let whileLabel : LocatedString
       select
-        whileLabel = @("", .here)
+        whileLabel = .("", .here)
       or
         $label$ (?whileLabel)
       end
@@ -305,13 +305,13 @@ rule <baseline_structured_instruction>
       end
       <baseline_condition_expression> (?let whileCondition)
       <baseline_instruction_list> (?let instructionList, !?ioLabelMap)
-      whilePartList ++= @(whileCondition, instructionList, @Location.here)
+      whilePartList ++= .(whileCondition, instructionList, Location.here)
     while
     end
     $end$
-    let @LocatedString endDoLabel
+    let endDoLabel : LocatedString
     select
-      endDoLabel = @("", .here)
+      endDoLabel = .("", .here)
     or
       $label$ (?endDoLabel)
     end
@@ -319,37 +319,37 @@ rule <baseline_structured_instruction>
       error endDoLabel : "'end' label does not match 'do' label, it should be "
          + (if doLabel.string != "" then doLabel.string else "empty" end)
     end
-    outInstruction = @baseline_instruction_do_while (
+    outInstruction = Baseline_instruction_do_while (
       instructionLocation,
       repeatedInstructionList,
       endOfRepeatedInstructionList,
       whilePartList)
   or
     $mnop$
-    let @Location instructionLocation = @Location.here
-    $integer$ (?let @LocatedU32 occurrenceFactor)
-    outInstruction = @baseline_instruction_MNOP ( instructionLocation, occurrenceFactor)
+    let instructionLocation : Location = Location.here
+    $integer$ (?let occurrenceFactor : LocatedU32)
+    outInstruction = Baseline_instruction_MNOP ( instructionLocation, occurrenceFactor)
   end
 }
 
 //----------------------------------------------------*
 
 rule <baseline_structured_if_instruction>
-  (let @LocatedString ifLabel,
-  !@baseline_instruction outInstruction,
-  ?!@labelMap ioLabelMap
+  (let ifLabel : LocatedString,
+  !outInstruction : Baseline_instruction,
+  ?!ioLabelMap : LabelMap
  ) {
-  let @Location instructionLocation = @Location.here
+  let instructionLocation : Location = Location.here
   <baseline_condition_expression> (?let structured_if_condition)
   <baseline_instruction_list> (?let thenInstructionList, !?ioLabelMap)
-  var [@baseline_instruction] elseInstructionList
+  var elseInstructionList : [Baseline_instruction]
   select
-    elseInstructionList = [@baseline_instruction] ()
+    elseInstructionList = [Baseline_instruction] ()
   or
     $elsif$
-    let @LocatedString elsifIfLabel
+    let elsifIfLabel : LocatedString
     select
-      elsifIfLabel = @("", .here)
+      elsifIfLabel = .("", .here)
     or
       $label$ (?elsifIfLabel)
     end
@@ -358,13 +358,13 @@ rule <baseline_structured_if_instruction>
          + (if ifLabel.string != "" then ifLabel.string else "empty" end)
     end
     <baseline_structured_if_instruction> (ifLabel, ?let elsifPartInstruction, !?ioLabelMap)
-    elseInstructionList = [@baseline_instruction] ()
+    elseInstructionList = [Baseline_instruction] ()
     elseInstructionList ++= elsifPartInstruction
   or
     $else$
-    let @LocatedString elseLabel
+    let elseLabel : LocatedString
     select
-      elseLabel = @("", .here)
+      elseLabel = .("", .here)
     or
       $label$ (?elseLabel)
     end
@@ -374,8 +374,8 @@ rule <baseline_structured_if_instruction>
     end
     <baseline_instruction_list> (?elseInstructionList, !?ioLabelMap)
   end
-  let @Location endOfElsePartLocation = @Location.here
-  outInstruction = @baseline_instruction_structured_if (
+  let endOfElsePartLocation : Location = Location.here
+  outInstruction = Baseline_instruction_structured_if (
     instructionLocation,
     structured_if_condition,
     thenInstructionList,
@@ -385,9 +385,9 @@ rule <baseline_structured_if_instruction>
 
 //----------------------------------------------------*
 
-rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
+rule <baseline_simple_instruction> (!outInstruction : Baseline_instruction ) {
   select
-    let @baseline_instruction_FD_base_code baseCode
+    let baseCode : Baseline_instruction_FD_base_code
     select
       $addwf$
       baseCode = .addwf
@@ -425,10 +425,10 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
       $xorwf$
       baseCode = .xorwf
     end
-    let instructionLocation = @Location.here
+    let instructionLocation = Location.here
     <register_parsing> (?let registerExpression)
     <optional_w_as_dest> (?let w_isdestination)
-    outInstruction = @baseline_instruction_FD (
+    outInstruction = Baseline_instruction_FD (
       instructionLocation,
       baseCode,
       registerExpression,
@@ -441,94 +441,94 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
     end
   or
     $movf$
-    let @Location instructionLocation = .here
+    let instructionLocation : Location = .here
     $*$
     $,$
     <register_parsing> (?let registerName)
-    outInstruction = @baseline_instruction_FD (
+    outInstruction = Baseline_instruction_FD (
       instructionLocation,
       .movf,
       registerName,
       false // W is not destination
     )
   or
-    let @baseline_F_instruction_base_code fainstruction
+    let fainstruction : Baseline_F_instruction_base_code
     select
       $clrf$
-      fainstruction = @baseline_F_instruction_base_code. clrf
+      fainstruction = Baseline_F_instruction_base_code. clrf
     or
       $movwf$
-      fainstruction = @baseline_F_instruction_base_code. movwf
+      fainstruction = Baseline_F_instruction_base_code. movwf
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <register_parsing> (?let registerExpression)
-    outInstruction = @baseline_instruction_F (
+    outInstruction = Baseline_instruction_F (
       instructionLocation,
       fainstruction,
       registerExpression)
   or
-    let @baseline_bit_oriented_op bitOrientedOp
+    let bitOrientedOp : Baseline_bit_oriented_op
     select
-      $bcf$ ; bitOrientedOp = @baseline_bit_oriented_op. bcf
+      $bcf$ ; bitOrientedOp = Baseline_bit_oriented_op. bcf
     or
-      $bsf$ ; bitOrientedOp = @baseline_bit_oriented_op. bsf
+      $bsf$ ; bitOrientedOp = Baseline_bit_oriented_op. bsf
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <register_parsing> (?let registerExpression)
     $.$
     <bit_number_parsing> (?let bitNumberExpression)
-    outInstruction = @baseline_instruction_FB (
+    outInstruction = Baseline_instruction_FB (
       instructionLocation,
       bitOrientedOp,
       registerExpression,
       bitNumberExpression)
   or
     $goto$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @baseline_instruction_GOTO (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Baseline_instruction_GOTO (
       instructionLocation,
       targetLabelName)
   or
     $call$
-    let @Location instructionLocation = @Location.here
-    $identifier$ (?let @LocatedString targetLabelName )indexing (routineCall)
-    outInstruction = @baseline_instruction_CALL (
+    let instructionLocation : Location = Location.here
+    $identifier$ (?let targetLabelName : LocatedString )indexing (routineCall)
+    outInstruction = Baseline_instruction_CALL (
       instructionLocation,
       targetLabelName)
   or
     $clrw$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. clrw)
+    outInstruction = Baseline_instruction_WO_OPERAND ( Location.here, Baseline_WO_OPERAND_group. clrw)
   or
     $clrwdt$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. clrwdt)
+    outInstruction = Baseline_instruction_WO_OPERAND ( Location.here, Baseline_WO_OPERAND_group. clrwdt)
   or
     $nop$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. nop)
+    outInstruction = Baseline_instruction_WO_OPERAND ( Location.here, Baseline_WO_OPERAND_group. nop)
   or
     $option$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. option_)
+    outInstruction = Baseline_instruction_WO_OPERAND ( Location.here, Baseline_WO_OPERAND_group. option_)
   or
     $sleep$
-    outInstruction = @baseline_instruction_WO_OPERAND ( @Location.here, @baseline_WO_OPERAND_group. sleep)
+    outInstruction = Baseline_instruction_WO_OPERAND ( Location.here, Baseline_WO_OPERAND_group. sleep)
   or
     $tris$
-    $identifier$ (?let @LocatedString operand)
-    outInstruction = @baseline_instruction_TRIS ( @Location.here, operand)
+    $identifier$ (?let operand : LocatedString)
+    outInstruction = Baseline_instruction_TRIS ( Location.here, operand)
   or
-    let @baseline_literal_instruction_opcode literalInstruction
+    let literalInstruction : Baseline_literal_instruction_opcode
     select
-      $andlw$ ; literalInstruction = @baseline_literal_instruction_opcode. andlw
+      $andlw$ ; literalInstruction = Baseline_literal_instruction_opcode. andlw
     or
-      $iorlw$ ; literalInstruction = @baseline_literal_instruction_opcode. iorlw
+      $iorlw$ ; literalInstruction = Baseline_literal_instruction_opcode. iorlw
     or
-      $movlw$ ; literalInstruction = @baseline_literal_instruction_opcode. movlw
+      $movlw$ ; literalInstruction = Baseline_literal_instruction_opcode. movlw
     or
-      $xorlw$ ; literalInstruction = @baseline_literal_instruction_opcode. xorlw
+      $xorlw$ ; literalInstruction = Baseline_literal_instruction_opcode. xorlw
     end
-    let @Location instructionLocation = @Location.here
+    let instructionLocation : Location = Location.here
     <immediate_expression> (?let expression)
-    outInstruction = @baseline_instruction_literalOperation (
+    outInstruction = Baseline_instruction_literalOperation (
       instructionLocation,
       literalInstruction,
       expression)
@@ -538,40 +538,40 @@ rule <baseline_simple_instruction> (!@baseline_instruction outInstruction ) {
 //----------------------------------------------------*
 
 rule <baseline_condition_factor>
-  (!@baseline_conditionExpression outCondition ) {
+  (!outCondition : Baseline_conditionExpression ) {
   $!$
   <baseline_condition_factor> (?let condition)
-  outCondition = @baseline_negateCondition ( condition)
+  outCondition = Baseline_negateCondition ( condition)
 }
 
 //----------------------------------------------------*
 
 rule <baseline_condition_factor>
-  (!@baseline_conditionExpression outCondition ) {
+  (!outCondition : Baseline_conditionExpression ) {
   <baseline_condition_expression> (? outCondition)
 }
 
 //----------------------------------------------------*
 
 rule <baseline_condition_factor>
-  (!@baseline_conditionExpression outCondition ) {
+  (!outCondition : Baseline_conditionExpression ) {
   select
-    let @Bool isIncrement
+    let isIncrement : Bool
     select
       $incf$ ; isIncrement = true
     or
       $decf$ ; isIncrement = false
     end
     <register_parsing> (?let registerExpression)
-    let @Bool w_isdestination
+    let w_isdestination : Bool
     select
       w_isdestination = false
     or
       $,$ ; $w$ ; w_isdestination = true
     end
-    $identifier$ (?let @LocatedString conditionString)
-    let @String condition = conditionString.string.uppercased
-    let @Bool branchIfZero
+    $identifier$ (?let conditionString : LocatedString)
+    let condition : String = conditionString.string.uppercased
+    let branchIfZero : Bool
     if condition == "Z" then
       branchIfZero = true
     elsif condition == "NZ" then
@@ -581,7 +581,7 @@ rule <baseline_condition_factor>
       + "' condition; valid ones are: 'z' and 'nz'"
       spoil branchIfZero
     end
-    outCondition = @baseline_incDecRegisterInCondition (
+    outCondition = Baseline_incDecRegisterInCondition (
       registerExpression,
       isIncrement,
       w_isdestination,
@@ -590,7 +590,7 @@ rule <baseline_condition_factor>
     <register_parsing> (?let registerExpression)
     $.$
     <bit_number_parsing> (?let bitNumberExpression)
-    outCondition = @baseline_bitTest_in_structured_if_condition (
+    outCondition = Baseline_bitTest_in_structured_if_condition (
       registerExpression,
       bitNumberExpression
     )
@@ -600,16 +600,16 @@ rule <baseline_condition_factor>
 //----------------------------------------------------*
 
 rule <baseline_condition_expression>
-  (!@baseline_conditionExpression outCondition ) {
+  (!outCondition : Baseline_conditionExpression ) {
   $($
   <baseline_condition_term> (? outCondition)
   repeat
   while
     $|$
     <baseline_condition_term> (?let c)
-    let @baseline_conditionExpression rc = @baseline_negateCondition ( c)
-    let @baseline_conditionExpression lc = @baseline_negateCondition ( outCondition)
-    outCondition = @baseline_negateCondition ( @baseline_andCondition ( lc, rc))
+    let rc : Baseline_conditionExpression = Baseline_negateCondition ( c)
+    let lc : Baseline_conditionExpression = Baseline_negateCondition ( outCondition)
+    outCondition = Baseline_negateCondition ( Baseline_andCondition ( lc, rc))
   end
   $)$
 }
@@ -617,13 +617,13 @@ rule <baseline_condition_expression>
 //----------------------------------------------------*
 
 rule <baseline_condition_term>
-  (!@baseline_conditionExpression outCondition ) {
+  (!outCondition : Baseline_conditionExpression ) {
   <baseline_condition_factor> (? outCondition)
   repeat
   while
     $&$
     <baseline_condition_factor> (?let c)
-    outCondition = @baseline_andCondition ( outCondition, c)
+    outCondition = Baseline_andCondition ( outCondition, c)
   end
 }
 

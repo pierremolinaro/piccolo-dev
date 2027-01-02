@@ -1,53 +1,53 @@
 //----------------------------------------------------------------------------*
 
-map @configFieldMap {
-  public let @LocatedString mRegisterName
-  public let @LocatedU32 mMaskValue
-  public let @LocatedString mDescription
-  public let @fieldSettingMap mFieldSettingMap
+map ConfigFieldMap {
+  public let mRegisterName : LocatedString
+  public let mMaskValue : LocatedU32
+  public let mDescription : LocatedString
+  public let mFieldSettingMap : FieldSettingMap
   #insertSetter insertKey #errorMessage "the '%K' configuration field is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' configuration field is not declared"
+  #searchProc searchKey #errorMessage "the '%K' configuration field is not declared"
 }
 
 //----------------------------------------------------*
 
 proc actualBuildConfig
- (let @configRegisterMap inConfigRegisterMap,
- let [@configDefinition] inConfigDefinitionList,
- ?!@String ioListFileContents,
- !@actualConfigurationMap outActualConfigurationMap ) {
+ (let inConfigRegisterMap : ConfigRegisterMap,
+ let inConfigDefinitionList : [ConfigDefinition],
+ ?!ioListFileContents : String,
+ !outActualConfigurationMap : ActualConfigurationMap ) {
 //--- From config description of device, build dictionary of all settings
 // This should succeed, since absence of potentiel setting name conflict has been
 // checked when parsing device definition string.
-  outActualConfigurationMap = @actualConfigurationMap ()
-  var configFieldMap =@configFieldMap ()
+  outActualConfigurationMap = ActualConfigurationMap ()
+  var configFieldMap =ConfigFieldMap ()
   for c in inConfigRegisterMap do
-    let @U32 defaultValue = (1 << c.mRegisterWidth.u32) - 1
+    let defaultValue : U32 = (1 << c.mRegisterWidth.u32) - 1
     !? outActualConfigurationMap.insertKey (c.lkey, c.mRegisterAddress.u32, defaultValue)
-    let @LocatedString registerName = c.lkey
+    let registerName : LocatedString = c.lkey
     for other in c.mConfigRegisterMaskMap do
       !?configFieldMap.insertKey (other.lkey, registerName, other.mMaskValue, other.mDescription, other.mFieldSettingMap)
     end
   end
 //--- Analyze config parts
-  var actualSettingNameSet =@StringSet ()
+  var actualSettingNameSet =StringSet ()
   for c in inConfigDefinitionList do
     for s in c.mSettingList do
       if actualSettingNameSet.contains (s.mSettingName.string) then
         error s.mSettingName: "the '" + s.mSettingName + "' setting is already defined"
       end
       actualSettingNameSet ++= s.mSettingName.string
-      configFieldMap.searchKey (s.mSettingName, ?let registerName, ?2*, ?let fieldSettingMap)
+      configFieldMap.searchKey (s.mSettingName, ?let registerName, ?2, ?let fieldSettingMap)
       if fieldSettingMap.contains (s.mSettingValue.string) then
         fieldSettingMap.searchKey (s.mSettingValue, ?let settingValue, ?let settingMask)
-        var @U32 registerValue
-        outActualConfigurationMap.searchKey (registerName, ?*, ?registerValue)
+        var registerValue : U32
+        outActualConfigurationMap.searchKey (registerName, ?_, ?registerValue)
         registerValue = (registerValue & ~ settingMask) | settingValue
         !?outActualConfigurationMap.setMRegisterValueForKey (registerValue, registerName.string)
       elsif fieldSettingMap.count > 0 then
         let errorMessage = "the '" + s.mSettingValue + "' value is not defined for configuration setting '"
         + s.mSettingName + "'"
-        var [@String] replacementSuggestions = @()
+        var replacementSuggestions : [String] = .()
         for field in  fieldSettingMap do
           replacementSuggestions ++= "\"" + field.lkey + "\""
         end
@@ -56,20 +56,20 @@ proc actualBuildConfig
     end
   end
 //--- Check if all settings are actually defined
-  let @StringSet notDefinedSetting = configFieldMap.keySet - actualSettingNameSet
+  let notDefinedSetting : StringSet = configFieldMap.keySet - actualSettingNameSet
   if notDefinedSetting.count > 0 then
-    var @String errorMessage = "the following configuration settings are not defined:"
+    var errorMessage : String = "the following configuration settings are not defined:"
     for key in notDefinedSetting do
       errorMessage += "\n-  " + key
     end
-    error @Location.here : errorMessage
+    error Location.here : errorMessage
   end
 //--- Display conguration information in log file
   for c in outActualConfigurationMap do
     ioListFileContents += "Register '" + c.lkey + "' at " + c.mRegisterAddress.hexString + " set to " + c.mRegisterValue.hexString + "\n"
-    inConfigRegisterMap.searchKey (c.lkey, ?*, ?*, ?let configRegisterMaskMap, ?*)
+    inConfigRegisterMap.searchKey (c.lkey, ?_, ?_, ?let configRegisterMaskMap, ?_)
     for others in configRegisterMaskMap do
-      let @LocatedString settingName = others.lkey
+      let settingName : LocatedString = others.lkey
       for second in others.mFieldSettingMap do
         if (c.mRegisterValue & others.mMaskValue.u32) == second.mValue then
           ioListFileContents += "  setting '" + settingName + "' set to " + second.mValue.hexString + " (\"" + second.lkey + "\")\n"
@@ -80,10 +80,10 @@ proc actualBuildConfig
   end
 //--- Detect illegal configurations
   for c in outActualConfigurationMap do
-    inConfigRegisterMap.searchKey (c.lkey, ?*, ?*, ?*, ?let illegalMaskList)
+    inConfigRegisterMap.searchKey (c.lkey, ?_, ?_, ?_, ?let illegalMaskList)
      for m in illegalMaskList do
       if (c.mRegisterValue & m.mIllegalMask.u32) == m.mIllegalValue.u32 then
-        error @Location.here:"illegal setting for '" + c.lkey + "' register: " + m.mDescription
+        error Location.here:"illegal setting for '" + c.lkey + "' register: " + m.mDescription
         ioListFileContents += "*** ILLEGAL SETTING for register '" + c.lkey + "' ***\n"
         ioListFileContents += "  message: " + m.mDescription + "\n\n"
       end
@@ -93,10 +93,10 @@ proc actualBuildConfig
 
 //----------------------------------------------------*
 
-proc buildConfig (let @configRegisterMap inConfigRegisterMap,
-                  let [@configDefinition] inConfigDefinitionList,
-                  ?!@String ioListFileContents,
-                  !@actualConfigurationMap outActualConfigurationMap ) {
+proc buildConfig (let inConfigRegisterMap : ConfigRegisterMap,
+                  let inConfigDefinitionList : [ConfigDefinition],
+                  ?!ioListFileContents : String,
+                  !outActualConfigurationMap : ActualConfigurationMap ) {
 //--- Log
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "MICROCONTROLLER CONFIGURATION".leftAndRightPadding (117, ' ') + "*\n"
@@ -110,7 +110,7 @@ proc buildConfig (let @configRegisterMap inConfigRegisterMap,
       ?outActualConfigurationMap
     )
   else
-    outActualConfigurationMap = @actualConfigurationMap ()
+    outActualConfigurationMap = ActualConfigurationMap ()
     ioListFileContents += "No configuration.\n\n"
   end
 }

@@ -1,30 +1,30 @@
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_pseudo_ORG.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_pseudo_ORG.print (?!ioListFileContents : String ) {
   ioListFileContents += "  ORG " + self.mOrigin.hexString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_pseudo_BEGINOFROUTINE.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_pseudo_BEGINOFROUTINE.print (?!ioListFileContents : String ) {
   ioListFileContents += ";  BEGIN OF ROUTINE " + self.mRoutineName
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_pseudo_ENDOFROUTINE.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_pseudo_ENDOFROUTINE.print (?!ioListFileContents : String ) {
   ioListFileContents += ";  END OF ROUTINE " + self.mRoutineName + " IN PAGE " + self.mPage
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_pseudo_LABEL.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_pseudo_LABEL.print (?!ioListFileContents : String ) {
   ioListFileContents += self.mLabel.string + ":"
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_instruction_FD.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_instruction_FD.print (?!ioListFileContents : String ) {
   ioListFileContents += "  " + self.mInstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString
   if self.m_W_isDestination then
     ioListFileContents += ", W"
@@ -35,19 +35,19 @@ override proc @baseline_assembly_instruction_FD.print (?!@String ioListFileConte
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_instruction_F.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_instruction_F.print (?!ioListFileContents : String ) {
   ioListFileContents += "  " + self.mInstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_instruction_FB.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_instruction_FB.print (?!ioListFileContents : String ) {
   ioListFileContents += "  " + self.mInstruction.mnemonic + " " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber.string
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_instruction_BitTestSkip.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_instruction_BitTestSkip.print (?!ioListFileContents : String ) {
   if self.mSkipIfSet then
     ioListFileContents += "  BTFSS "
   else
@@ -58,32 +58,32 @@ override proc @baseline_assembly_instruction_BitTestSkip.print (?!@String ioList
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_GOTO.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_GOTO.print (?!ioListFileContents : String ) {
   ioListFileContents += "  GOTO " + self.mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_SKIP.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_SKIP.print (?!ioListFileContents : String ) {
   ioListFileContents += "  GOTO * + 2"
 }
 
 //---------------------------------------------------------------------------------------------------
 
 
-override proc @baseline_assembly_CALL.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_CALL.print (?!ioListFileContents : String ) {
   ioListFileContents += "  CALL " + self.mTargetLabel
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_instruction_literalOperation.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_instruction_literalOperation.print (?!ioListFileContents : String ) {
   ioListFileContents += "  " + self.mInstruction.mnemonic + " " + self.mLiteralValue.hexString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_incDecRegisterInCondition.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_incDecRegisterInCondition.print (?!ioListFileContents : String ) {
   if self.mIncrement then
     ioListFileContents += "  INCFSZ "
   else
@@ -99,13 +99,13 @@ override proc @baseline_assembly_incDecRegisterInCondition.print (?!@String ioLi
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_WO_OPERAND.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_WO_OPERAND.print (?!ioListFileContents : String ) {
   ioListFileContents += "  " + self.mInstruction.mnemonic
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_assembly_TRIS.print (?!@String ioListFileContents ) {
+override proc Baseline_assembly_TRIS.print (?!ioListFileContents : String ) {
   ioListFileContents += "  TRIS " + self.mOperand
 }
 

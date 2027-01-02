@@ -2,19 +2,19 @@
 
 //----------------------------------------------------*
 
-filewrapper @embeddedDevices : "../deviceDefinitions" {
+filewrapper EmbeddedDevices : "../deviceDefinitions" {
   #textFileExtension "piccoloDevice"
 }
 
 //----------------------------------------------------*
 
 proc parseDeviceDefinition
-  (let @LocatedString inDeviceName,
-  !@piccoloDeviceModel outPiccoloDeviceModel ) {
-  let @AnyFilewrapper fw = @embeddedDevices.contents ()
-  let @String deviceFullName = inDeviceName.string + ".piccoloDevice"
+  (let inDeviceName : LocatedString,
+  !outPiccoloDeviceModel : PiccoloDeviceModel ) {
+  let fw : AnyFilewrapper = EmbeddedDevices.contents ()
+  let deviceFullName : String = inDeviceName.string + ".piccoloDevice"
   if fw.fileExistsAtPath (deviceFullName) then
-    let @String definitionString = fw.textFileContentsAtPath (deviceFullName)
+    let definitionString : String = fw.textFileContentsAtPath (deviceFullName)
     grammar piccoloDevice_grammar (?outPiccoloDeviceModel) on definitionString : deviceFullName
   else
     error 

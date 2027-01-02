@@ -1,28 +1,28 @@
 //----------------------------------------------------------------------------*
 
-map @declaredByteMap {
+map DeclaredByteMap {
   #insertSetter insertKey #errorMessage "the '%K' byte is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' byte is not declared"
+  #searchProc searchKey #errorMessage "the '%K' byte is not declared"
 }
 
 //----------------------------------------------------*
 
-map @registerTable {
-  public let [@U32] mRegisterAddressList
-  public let @U32 mSize
-  public let @bitSliceTable mBitSliceTable
-  public let @String mBitDefinitionString
-  public let @registerProtection mProtection
+map RegisterTable {
+  public let mRegisterAddressList : [U32]
+  public let mSize : U32
+  public let mBitSliceTable : BitSliceTable
+  public let mBitDefinitionString : String
+  public let mProtection : RegisterProtection
   #insertSetter insertKey #errorMessage "the '%K' register is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' register is not declared"
+  #searchProc searchKey #errorMessage "the '%K' register is not declared"
 }
 
 //----------------------------------------------------*
 
-proc @registerTable.checkPrivateAccess
-  (let @LocatedString inKey,
-  ?write:let @Bool inWriteAccess,
-  let @registerProtection inRegisterProtection
+proc RegisterTable.checkPrivateAccess
+  (let inKey : LocatedString,
+  ?write:let inWriteAccess : Bool,
+  let inRegisterProtection : RegisterProtection
  ) {
   switch inRegisterProtection
   case publicRegister :
@@ -45,72 +45,72 @@ proc @registerTable.checkPrivateAccess
 
 //----------------------------------------------------*
 
-map @ramBankTable {
-  public let @U32 mFirstAddress
-  public let @U32 mFirstFreeAddress
-  public let @U32 mLastAddressPlusOne
-  public let [@U32] mMirrorOffsetList
+map RamBankTable {
+  public let mFirstAddress : U32
+  public let mFirstFreeAddress : U32
+  public let mLastAddressPlusOne : U32
+  public let mMirrorOffsetList : [U32]
   #insertSetter insertKey #errorMessage "the '%K' bank ram is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' bank ram is not declared"
+  #searchProc searchKey #errorMessage "the '%K' bank ram is not declared"
 }
 
 //----------------------------------------------------*
 
-enum @processorType {
+enum ProcessorType {
   case pic18_60  case pic18_80  case midrange  case baseline
 }
 
 //----------------------------------------------------*
 
-struct @illegalMask {
-  public let @LocatedU32 mIllegalValue
-  public let @LocatedU32 mIllegalMask
-  public let @LocatedString mDescription
+struct IllegalMask {
+  public let mIllegalValue : LocatedU32
+  public let mIllegalMask : LocatedU32
+  public let mDescription : LocatedString
 }
 
 //----------------------------------------------------*
 
-map @fieldSettingMap {
-  public let @U32 mValue
-  public let @U32 mMask
+map FieldSettingMap {
+  public let mValue : U32
+  public let mMask : U32
   #insertSetter insertKey #errorMessage "the '%K' configuration register setting is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' configuration register setting is not declared"
+  #searchProc searchKey #errorMessage "the '%K' configuration register setting is not declared"
 }
 
 //----------------------------------------------------*
 
-map @configRegisterMaskMap {
-  public let @LocatedU32 mMaskValue
-  public let @LocatedString mDescription
-  public let @fieldSettingMap mFieldSettingMap
+map ConfigRegisterMaskMap {
+  public let mMaskValue : LocatedU32
+  public let mDescription : LocatedString
+  public let mFieldSettingMap : FieldSettingMap
   #insertSetter insertKey #errorMessage "the '%K' configuration register mask is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' configuration register mask is not declared"
+  #searchProc searchKey #errorMessage "the '%K' configuration register mask is not declared"
 }
 
 //----------------------------------------------------*
 
-map @configRegisterMap {
-  public let @LocatedU32 mRegisterAddress
-  public let @LocatedU32 mRegisterWidth
-  public let @configRegisterMaskMap mConfigRegisterMaskMap
-  public let [@illegalMask] mIllegalMaskList
+map ConfigRegisterMap {
+  public let mRegisterAddress : LocatedU32
+  public let mRegisterWidth : LocatedU32
+  public let mConfigRegisterMaskMap : ConfigRegisterMaskMap
+  public let mIllegalMaskList : [IllegalMask]
   #insertSetter insertKey #errorMessage "the '%K' configuration register is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' configuration register is not declared"
+  #searchProc searchKey #errorMessage "the '%K' configuration register is not declared"
 }
 
 //----------------------------------------------------*
 
-struct @piccoloDeviceModel {
-  public let @LocatedString mDeviceName
-  public let @processorType mProcessorType
-  public let @LocatedU32 mRomSize
-  public let @LocatedU32 mBankCount
-  public let @registerTable mRegisterTable
-  public let @ramBankTable mRamBankTable
-  public let @U32 mEepromSize // 0 if no EEPROM
-  public let @U32 mEepromAddress // 0 if no EEPROM
-  public let @configRegisterMap mConfigRegisterMap
-  public let @String mSharedBankName
+struct PiccoloDeviceModel {
+  public let mDeviceName : LocatedString
+  public let mProcessorType : ProcessorType
+  public let mRomSize : LocatedU32
+  public let mBankCount : LocatedU32
+  public let mRegisterTable : RegisterTable
+  public let mRamBankTable : RamBankTable
+  public let mEepromSize : U32 // 0 if no EEPROM
+  public let mEepromAddress : U32 // 0 if no EEPROM
+  public let mConfigRegisterMap : ConfigRegisterMap
+  public let mSharedBankName : String
 }
 
 //----------------------------------------------------*

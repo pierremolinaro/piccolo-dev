@@ -1,9 +1,9 @@
 lexique piccolo_lexique {
 
-  var @String identifierString
-  var @U32 uint32value
-  var @Char charValue
-  var @String tokenString
+  var identifierString : String
+  var uint32value : U32
+  var charValue : Char
+  var tokenString : String
 
 //--- Indexing keys
 indexing routineDefinition : "Routine Definition"

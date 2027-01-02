@@ -3,18 +3,18 @@ syntax pic18_syntax
 syntax communs
 
  <body> (
-  ?![@pic18InterruptDefinition] interruptDefinitionList,
-  ?![@pic18RoutineDefinition] routineDefinitionList,
-  ?![@pic18MacroDefinition] ioMacroDefinitionList,
-  ?![@LocatedString] unusedRoutineList,
-  ?![@LocatedString] inlinedRoutineList,
-  ?![@ramDefinition] ramDefinitionList,
-  ?![@LocatedString] unusedRegisterList,
-  ?![@configDefinition] configDefinitionList,
-  ?![@constantDefinition] constantDefinitionList,
-  ?![@checkpic] ioCheckpicList,
-  ?![@dataElement] dataList,
-  ?!@Bool needsComputedGoto2,
-  ?!@Bool needsComputedGoto4)
+  ?!interruptDefinitionList : [Pic18InterruptDefinition],
+  ?!routineDefinitionList : [Pic18RoutineDefinition],
+  ?!ioMacroDefinitionList : [Pic18MacroDefinition],
+  ?!unusedRoutineList : [LocatedString],
+  ?!inlinedRoutineList : [LocatedString],
+  ?!ramDefinitionList : [RamDefinition],
+  ?!unusedRegisterList : [LocatedString],
+  ?!configDefinitionList : [ConfigDefinition],
+  ?!constantDefinitionList : [ConstantDefinition],
+  ?!ioCheckpicList : [Checkpic],
+  ?!dataList : [DataElement],
+  ?!needsComputedGoto2 : Bool,
+  ?!needsComputedGoto4 : Bool)
 
 }

@@ -2,15 +2,15 @@
 //!Instruction size
 //----------------------------------------------------------------------------*
 
-func @ipic18SequentialInstruction.instructionSize
-  () -> @U32 {
+func Ipic18SequentialInstruction.instructionSize
+  () -> U32 {
   result = 2
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_condition_skip_instruction.instructionSize
-  () -> @U32 {
+override func Ipic18_condition_skip_instruction.instructionSize
+  () -> U32 {
   result = 2 + self.mEmbeddedInstruction.instructionSize
 }
 
@@ -20,23 +20,23 @@ override func @ipic18_condition_skip_instruction.instructionSize
 
 //----------------------------------------------------------------------------*
 
-proc @ipic18SequentialInstruction.performInstructionRelativeBranchResolution
-  (let @U32 _inAddress,
-  let @String _inBlockLabel,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  ?!@U32 _ioConversionCount,
-  ?!@String _ioListFileContents,
-  !@ipic18SequentialInstruction outModifiedInstruction ) {
+proc Ipic18SequentialInstruction.performInstructionRelativeBranchResolution
+  (let _inAddress : U32,
+  let _inBlockLabel : String,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  ?!_ioConversionCount : U32,
+  ?!_ioListFileContents : String,
+  !outModifiedInstruction : Ipic18SequentialInstruction ) {
   outModifiedInstruction = self
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_condition_skip_instruction.instructionRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@branchOverflowMap ioOverflowMap ) {
+override proc Ipic18_condition_skip_instruction.instructionRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioOverflowMap : BranchOverflowMap ) {
   self.mEmbeddedInstruction.instructionRelativeBranchOverflow
     (inAddress + 2,
     inBlockLabel,
@@ -51,8 +51,8 @@ override proc @ipic18_condition_skip_instruction.instructionRelativeBranchOverfl
 
 //----------------------------------------------------------------------------*
 
-func @pic18InstructionWithNoOperandKind.mnemonic
-  () ->@String {
+func Pic18InstructionWithNoOperandKind.mnemonic
+  () ->String {
   switch self
   case clrwdt : result = "CLRWDT"
   case daw : result = "DAW"
@@ -66,19 +66,19 @@ func @pic18InstructionWithNoOperandKind.mnemonic
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18InstructionWithNoOperand.instructionDisplay
-  () ->[@String] {
+override func Ipic18InstructionWithNoOperand.instructionDisplay
+  () ->[String] {
   result = [self.mKind.mnemonic]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18InstructionWithNoOperand.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  let @U32 c
+override proc Ipic18InstructionWithNoOperand.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  let c : U32
   switch self.mKind
   case clrwdt :
     c = 0x0004
@@ -95,7 +95,7 @@ override proc @ipic18InstructionWithNoOperand.generateCode
   case sleep :
     c = 0x0003
   end
-  outCode = [@code] [@("    " + self.mKind.mnemonic, [c])]
+  outCode = [Code] [.("    " + self.mKind.mnemonic, [c])]
 }
 
 //----------------------------------------------------------------------------*
@@ -104,9 +104,9 @@ override proc @ipic18InstructionWithNoOperand.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_FDA.instructionDisplay
-  () ->[@String] {
-  var @String s
+override func Ipic18_intermediate_instruction_FDA.instructionDisplay
+  () ->[String] {
+  var s : String
   switch self.mInstruction_FDA_base_code
     case addwf : s = "ADDWF"
     case addwfc : s = "ADDWFC"
@@ -141,12 +141,12 @@ override func @ipic18_intermediate_instruction_FDA.instructionDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_FDA.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  var @U32 code
+override proc Ipic18_intermediate_instruction_FDA.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code : U32
   switch self.mInstruction_FDA_base_code
   case addwf : code = 0x2400
   case addwfc : code = 0x2000
@@ -174,7 +174,7 @@ override proc @ipic18_intermediate_instruction_FDA.generateCode
     code = code | 0x0200
   end
   code = code | (self.mRegisterDescription.mRegisterAddress & 255)
-  outCode = [@code] [@("    " + self.instructionDisplay.first, [code])]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -183,8 +183,8 @@ override proc @ipic18_intermediate_instruction_FDA.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_FA.instructionDisplay () ->[@String] {
-  var @String s
+override func Ipic18_intermediate_instruction_FA.instructionDisplay () ->[String] {
+  var s : String
   switch self.mFAinstruction
   case clrf   : s = "CLRF"
   case movwf  : s = "MOVWF"
@@ -199,12 +199,12 @@ override func @ipic18_intermediate_instruction_FA.instructionDisplay () ->[@Stri
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_FA.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  var @U32 code
+override proc Ipic18_intermediate_instruction_FA.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code : U32
   switch self.mFAinstruction
   case clrf   : code = 0x6A00
   case movwf  : code = 0x6E00
@@ -217,7 +217,7 @@ override proc @ipic18_intermediate_instruction_FA.generateCode
     code = code | 0x0100
   end
   code = code | (self.mRegisterDescription.mRegisterAddress & 255)
-  outCode = [@code] [@("    " + self.instructionDisplay.first, [code])]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -226,30 +226,30 @@ override proc @ipic18_intermediate_instruction_FA.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_MOVFF.instructionSize
-  () -> @U32 {
+override func Ipic18_intermediate_instruction_MOVFF.instructionSize
+  () -> U32 {
   result = 4
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_MOVFF.instructionDisplay () ->[@String] {
-  let @String s = "MOVFF " + self.mSourceRegisterDescription.mAssemblyString
+override func Ipic18_intermediate_instruction_MOVFF.instructionDisplay () ->[String] {
+  let s : String = "MOVFF " + self.mSourceRegisterDescription.mAssemblyString
   + ", " + self.mDestinationRegisterDescription.mAssemblyString
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_MOVFF.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  var code =[@U32] ()
+override proc Ipic18_intermediate_instruction_MOVFF.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code =[U32] ()
   code ++= 0xC000 | self.mSourceRegisterDescription.mRegisterAddress
   code ++= 0xF000 | self.mDestinationRegisterDescription.mRegisterAddress
-  outCode = [@code] [@("    " + self.instructionDisplay.first, code)]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, code)]
 }
 
 //----------------------------------------------------------------------------*
@@ -258,19 +258,19 @@ override proc @ipic18_intermediate_instruction_MOVFF.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_literalOperation.instructionDisplay () ->[@String] {
-  let @String s = self.mLiteralInstruction.mnemonic + " " + self.mLiteralValue.hexString + " ; " + self.mLiteralValue
+override func Ipic18_intermediate_instruction_literalOperation.instructionDisplay () ->[String] {
+  let s : String = self.mLiteralInstruction.mnemonic + " " + self.mLiteralValue.hexString + " ; " + self.mLiteralValue
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_literalOperation.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  var @U32 code
+override proc Ipic18_intermediate_instruction_literalOperation.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code : U32
   switch self.mLiteralInstruction
   case addlw : code = 0x0F00
   case andlw : code = 0x0B00
@@ -281,7 +281,7 @@ override proc @ipic18_intermediate_instruction_literalOperation.generateCode
   case xorlw : code = 0x0A00
   end
   code = code | self.mLiteralValue
-  outCode = [@code] [@("    " + self.instructionDisplay.first, [code])]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -290,29 +290,29 @@ override proc @ipic18_intermediate_instruction_literalOperation.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_LFSR.instructionSize
-  () -> @U32 {
+override func Ipic18_intermediate_instruction_LFSR.instructionSize
+  () -> U32 {
   result = 4
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_LFSR.instructionDisplay () ->[@String] {
-  let @String s = "LFSR " + self.mFSRindex.u32.string + ", " + self.mValue.hexString
+override func Ipic18_intermediate_instruction_LFSR.instructionDisplay () ->[String] {
+  let s : String = "LFSR " + self.mFSRindex.u32.string + ", " + self.mValue.hexString
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_LFSR.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  var code =[@U32] ()
+override proc Ipic18_intermediate_instruction_LFSR.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code =[U32] ()
   code ++= 0xEE00 | (self.mFSRindex.u32 << 4) | (self.mValue >> 8)
   code ++= 0xF000 | (self.mValue & 255)
-  outCode = [@code] [@("    " + self.instructionDisplay.first, code)]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, code)]
 }
 
 //----------------------------------------------------------------------------*
@@ -321,19 +321,19 @@ override proc @ipic18_intermediate_instruction_LFSR.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_FBA.instructionDisplay () ->[@String] {
-  let @String s = self.mBitOrientedOp.mnemonic + " " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber.string
+override func Ipic18_intermediate_instruction_FBA.instructionDisplay () ->[String] {
+  let s : String = self.mBitOrientedOp.mnemonic + " " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber.string
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_FBA.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  var @U32 code
+override proc Ipic18_intermediate_instruction_FBA.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code : U32
   switch self.mBitOrientedOp
   case bcf : code = 0x9000
   case bsf : code = 0x8000
@@ -344,7 +344,7 @@ override proc @ipic18_intermediate_instruction_FBA.generateCode
   end
   code = code | (self.mRegisterDescription.mRegisterAddress & 255)
   code = code | (self.mBitNumber << 9)
-  outCode = [@code] [@("    " + self.instructionDisplay.first, [code])]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -353,20 +353,20 @@ override proc @ipic18_intermediate_instruction_FBA.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_MOVLB.instructionDisplay () ->[@String] {
-  let @String s = "MOVLB " + self.mBankIndex.u32.hexString
+override func Ipic18_intermediate_instruction_MOVLB.instructionDisplay () ->[String] {
+  let s : String = "MOVLB " + self.mBankIndex.u32.hexString
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_MOVLB.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  let @U32 code = 0x0100 | self.mBankIndex.u32
-  outCode = [@code] [@("    " + self.instructionDisplay.first, [code])]
+override proc Ipic18_intermediate_instruction_MOVLB.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  let code : U32 = 0x0100 | self.mBankIndex.u32
+  outCode = [Code] [.("    " + self.instructionDisplay.first, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -375,26 +375,26 @@ override proc @ipic18_intermediate_instruction_MOVLB.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_TBLRD.instructionDisplay () ->[@String] {
-  let @String s = "TBLRD " + self.mOption.mnemonic
+override func Ipic18_intermediate_instruction_TBLRD.instructionDisplay () ->[String] {
+  let s : String = "TBLRD " + self.mOption.mnemonic
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_TBLRD.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  let @U32 code
+override proc Ipic18_intermediate_instruction_TBLRD.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  let code : U32
   switch self.mOption
   case simpleAccess  : code = 0x0008
   case postIncrement : code = 0x0009
   case postDecrement : code = 0x000A
   case preIncrement  : code = 0x000B
   end
-  outCode = [@code] [@("    " + self.instructionDisplay.first, [code])]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -403,26 +403,26 @@ override proc @ipic18_intermediate_instruction_TBLRD.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_TBLWT.instructionDisplay () ->[@String] {
-  let @String s = "TBLWT " + self.mOption.mnemonic
+override func Ipic18_intermediate_instruction_TBLWT.instructionDisplay () ->[String] {
+  let s : String = "TBLWT " + self.mOption.mnemonic
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_TBLWT.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  let @U32 code
+override proc Ipic18_intermediate_instruction_TBLWT.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  let code : U32
   switch self.mOption
   case simpleAccess  : code = 0x000C
   case postIncrement : code = 0x000D
   case postDecrement : code = 0x000E
   case preIncrement  : code = 0x000F
   end
-  outCode = [@code] [@("    " + self.instructionDisplay.first, [code])]
+  outCode = [Code] [.("    " + self.instructionDisplay.first, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -431,32 +431,32 @@ override proc @ipic18_intermediate_instruction_TBLWT.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_MNOP.instructionSize
-  () -> @U32
+override func Ipic18_intermediate_instruction_MNOP.instructionSize
+  () -> U32
 {
   result = self.mOccurrenceFactor.u32 * 2
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_MNOP.instructionDisplay () ->[@String] {
+override func Ipic18_intermediate_instruction_MNOP.instructionDisplay () ->[String] {
   let s = "MNOP " + self.mOccurrenceFactor.u32
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_MNOP.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode
+override proc Ipic18_intermediate_instruction_MNOP.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code]
 ) {
-  outCode = [@code] ()
-  var @U32 idx = 0
+  outCode = [Code] ()
+  var idx : U32 = 0
   loop while idx < self.mOccurrenceFactor.u32
   do
-    outCode ++= @("    NOP", [0x0000])
+    outCode ++= .("    NOP", [0x0000])
     idx += 1
   end
 }
@@ -467,31 +467,31 @@ override proc @ipic18_intermediate_instruction_MNOP.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_NOPBRA.instructionSize
-  () -> @U32 {
+override func Ipic18_intermediate_instruction_NOPBRA.instructionSize
+  () -> U32 {
   result = self.mOccurrenceFactor.u32 * 2
 }
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_NOPBRA.instructionDisplay () ->[@String] {
+override func Ipic18_intermediate_instruction_NOPBRA.instructionDisplay () ->[String] {
   let s = "NOPBRA " + self.mOccurrenceFactor.u32
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_NOPBRA.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode
+override proc Ipic18_intermediate_instruction_NOPBRA.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code]
  ) {
-  outCode = @()
-  var @U32 idx = 0
+  outCode = .()
+  var idx : U32 = 0
   loop while idx < self.mOccurrenceFactor.u32
   do
-    outCode ++= @("    BRA $+2", [0xD000])
+    outCode ++= .("    BRA $+2", [0xD000])
     idx += 1
   end
 }
@@ -502,22 +502,22 @@ override proc @ipic18_intermediate_instruction_NOPBRA.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_MOV_LABEL_W.instructionDisplay () ->[@String] {
+override func Ipic18_intermediate_MOV_LABEL_W.instructionDisplay () ->[String] {
   let s = "MOVLW ((" + self.mLabel + " + " + self.mOffset + ") >> " + self.mRightShift + ") & 0xFF"
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_MOV_LABEL_W.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap inDataAddressMap,
-  ![@code] outCode ) {
-  inDataAddressMap.searchKey (self.mLabel, ?let @U32 address)
-  let @U32 code = ((address + self.mOffset) >> self.mRightShift) & 0xFF
-  let @U32 code_MOVLW = 0x0E00
-  outCode = [@code] [@(
+override proc Ipic18_intermediate_MOV_LABEL_W.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  inDataAddressMap.searchKey (self.mLabel, ?let U32 address)
+  let code : U32 = ((address + self.mOffset) >> self.mRightShift) & 0xFF
+  let code_MOVLW : U32 = 0x0E00
+  outCode = [Code] [.(
     "    MOVLW ((_data_" + self.mLabel + " + " + self.mOffset + ") >> " + self.mRightShift + ") & 0xFF",
     [code | code_MOVLW]
   )]
@@ -529,20 +529,20 @@ override proc @ipic18_intermediate_MOV_LABEL_W.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_BLANK.instructionDisplay () ->[@String] {
-  let @String s = "BLANK " + self.mBlankValue.hexString
+override func Ipic18_intermediate_instruction_BLANK.instructionDisplay () ->[String] {
+  let s : String = "BLANK " + self.mBlankValue.hexString
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_BLANK.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  let @U32 code = 0xF000 | self.mBlankValue
-  outCode = [@code] [@("    DW " + code.hexString, [code])]
+override proc Ipic18_intermediate_instruction_BLANK.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  let code : U32 = 0xF000 | self.mBlankValue
+  outCode = [Code] [.("    DW " + code.hexString, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -551,20 +551,20 @@ override proc @ipic18_intermediate_instruction_BLANK.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_FNOP.instructionDisplay () ->[@String] {
-  let @String s = "FNOP " + self.mBlankValue.hexString
+override func Ipic18_intermediate_instruction_FNOP.instructionDisplay () ->[String] {
+  let s : String = "FNOP " + self.mBlankValue.hexString
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_FNOP.generateCode
-  (let @U32 _inAddress,
-  let @symbolTableForRelativesResolution _inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  let @U32 code = 0xF000 | self.mBlankValue
-  outCode = [@code] [@("    DW " + code.hexString, [code])]
+override proc Ipic18_intermediate_instruction_FNOP.generateCode
+  (let _inAddress : U32,
+  let _inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  let code : U32 = 0xF000 | self.mBlankValue
+  outCode = [Code] [.("    DW " + code.hexString, [code])]
 }
 
 //----------------------------------------------------------------------------*
@@ -573,8 +573,8 @@ override proc @ipic18_intermediate_instruction_FNOP.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_skip_instruction_compare_register.instructionDisplay () ->[@String] {
-  var @String s = self.mRegisterDescription.mAssemblyString + " "
+override func Ipic18_skip_instruction_compare_register.instructionDisplay () ->[String] {
+  var s : String = self.mRegisterDescription.mAssemblyString + " "
   switch self.mCompareInstruction
   case cpfseq : s += "!= W"
   case cpfsgt : s += "<= W"
@@ -587,12 +587,12 @@ override func @ipic18_skip_instruction_compare_register.instructionDisplay () ->
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_compare_register.generateCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @pic18_dataAddressMap inDataAddressMap,
-  ![@code] outCode ) {
-  var @U32 code
+override proc Ipic18_skip_instruction_compare_register.generateCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code : U32
   switch self.mCompareInstruction
   case cpfseq : code = 0x6200
   case cpfsgt : code = 0x6400
@@ -605,7 +605,7 @@ override proc @ipic18_skip_instruction_compare_register.generateCode
   end
   code = code | (self.mRegisterDescription.mRegisterAddress & 255)
 //--- Assembly string
-  var @String s = "    "
+  var s : String = "    "
   switch self.mCompareInstruction
   case cpfseq : s += "CPFSEQ"
   case cpfsgt : s += "CPFSGT"
@@ -617,37 +617,37 @@ override proc @ipic18_skip_instruction_compare_register.generateCode
     s += ", BSR_ACCESS"
   end
 //---
-  outCode = [@code] [@(s, [code])]
+  outCode = [Code] [.(s, [code])]
   self.mEmbeddedInstruction.generateCode
     (inAddress + 2,
     inSymbolTable,
     inDataAddressMap,
-    ?let [@code] c
+    ?let [Code] c
   )
   outCode += c
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_compare_register.performInstructionRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outModifiedInstruction ) {
+override proc Ipic18_skip_instruction_compare_register.performInstructionRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedInstruction : Ipic18SequentialInstruction ) {
   outModifiedInstruction = self
-  let @U32 n = ioConversionCount
+  let n : U32 = ioConversionCount
   self.mEmbeddedInstruction.performInstructionRelativeBranchResolution
     (inAddress + 2,
     inBlockLabel,
     inSymbolTable,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18SequentialInstruction outModifiedEmbeddedInstruction
+    ?let Ipic18SequentialInstruction outModifiedEmbeddedInstruction
   )
   if n != ioConversionCount then
-    outModifiedInstruction = @ipic18_skip_instruction_compare_register (
+    outModifiedInstruction = Ipic18_skip_instruction_compare_register (
       self.mInstructionLocation,
       outModifiedEmbeddedInstruction,
       self.mCompareInstruction,
@@ -661,26 +661,26 @@ override proc @ipic18_skip_instruction_compare_register.performInstructionRelati
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_skip_instruction_BitTestSkip.instructionDisplay () ->[@String] {
-  var @String s = ""
+override func Ipic18_skip_instruction_BitTestSkip.instructionDisplay () ->[String] {
+  var s : String = ""
   if self.mSkipIfSet then
     s += "!"
   end
   s += self.mRegisterDescription.mAssemblyString + "." + self.mBitNumber.string
   + " ? "
-  let [@String] x = self.mEmbeddedInstruction.instructionDisplay
+  let x : [String] = self.mEmbeddedInstruction.instructionDisplay
   s += x.first
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_BitTestSkip.generateCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @pic18_dataAddressMap inDataAddressMap,
-  ![@code] outCode ) {
-  var @U32 code
+override proc Ipic18_skip_instruction_BitTestSkip.generateCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var code : U32
   if self.mSkipIfSet then
     code = 0xA000 // BTFSS
   else
@@ -692,7 +692,7 @@ override proc @ipic18_skip_instruction_BitTestSkip.generateCode
   code = code | (self.mRegisterDescription.mRegisterAddress & 255)
   code = code | (self.mBitNumber << 9)
 //--- Assembly string
-  var @String s = "    "
+  var s : String = "    "
   if self.mSkipIfSet then
     s += "BTFSS"
   else
@@ -700,37 +700,37 @@ override proc @ipic18_skip_instruction_BitTestSkip.generateCode
   end
   s += " " + self.mRegisterDescription.mAssemblyString + ", " + self.mBitNumber.string
 //---
-  outCode = [@code] [@(s, [code])]
+  outCode = [Code] [.(s, [code])]
   self.mEmbeddedInstruction.generateCode (
     inAddress + 2,
     inSymbolTable,
     inDataAddressMap,
-    ?let [@code] c
+    ?let [Code] c
   )
   outCode += c
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_BitTestSkip.performInstructionRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outModifiedInstruction ) {
+override proc Ipic18_skip_instruction_BitTestSkip.performInstructionRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedInstruction : Ipic18SequentialInstruction ) {
   outModifiedInstruction = self
-  let @U32 n = ioConversionCount
+  let n : U32 = ioConversionCount
   self.mEmbeddedInstruction.performInstructionRelativeBranchResolution
     (inAddress + 2,
     inBlockLabel,
     inSymbolTable,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18SequentialInstruction outModifiedEmbeddedInstruction
+    ?let Ipic18SequentialInstruction outModifiedEmbeddedInstruction
   )
   if n != ioConversionCount then
-    outModifiedInstruction = @ipic18_skip_instruction_BitTestSkip (
+    outModifiedInstruction = Ipic18_skip_instruction_BitTestSkip (
       self.mInstructionLocation,
       outModifiedEmbeddedInstruction,
       self.mSkipIfSet,
@@ -745,8 +745,8 @@ override proc @ipic18_skip_instruction_BitTestSkip.performInstructionRelativeBra
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_skip_instruction_FDA.instructionDisplay () ->[@String] {
-  var @String s
+override func Ipic18_skip_instruction_FDA.instructionDisplay () ->[String] {
+  var s : String
   switch self.mInstruction_FDA_base_code
   case decfsz : s = "DECFSZ"
   case dcfsnz : s = "DCFSNZ"
@@ -758,19 +758,19 @@ override func @ipic18_skip_instruction_FDA.instructionDisplay () ->[@String] {
     s += ", W"
   end
   s += " ? "
-  let [@String] x = self.mEmbeddedInstruction.instructionDisplay
+  let x : [String] = self.mEmbeddedInstruction.instructionDisplay
   s += x.first
   result = [s]
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_FDA.generateCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @pic18_dataAddressMap inDataAddressMap,
-  ![@code] outCode ) {
-  var @U32 binCode
+override proc Ipic18_skip_instruction_FDA.generateCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  var binCode : U32
   switch self.mInstruction_FDA_base_code
   case decfsz : binCode = 0x2C00
   case dcfsnz : binCode = 0x4C00
@@ -782,7 +782,7 @@ override proc @ipic18_skip_instruction_FDA.generateCode
   end
   binCode = binCode | (self.mRegisterDescription.mRegisterAddress & 255)
 //--- Assembly string
-  var @String assemblyCode = "    "
+  var assemblyCode : String = "    "
   switch self.mInstruction_FDA_base_code
   case decfsz : assemblyCode += "DECFSZ"
   case dcfsnz : assemblyCode += "DCFSNZ"
@@ -801,37 +801,37 @@ override proc @ipic18_skip_instruction_FDA.generateCode
     assemblyCode += ", BSR_ACCESS"
   end
 //---
-  outCode = [@code] [@(assemblyCode, [binCode])]
+  outCode = [Code] [.(assemblyCode, [binCode])]
   self.mEmbeddedInstruction.generateCode
     (inAddress + 2,
     inSymbolTable,
     inDataAddressMap,
-    ?let [@code] c
+    ?let [Code] c
   )
   outCode += c
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_skip_instruction_FDA.performInstructionRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outModifiedInstruction ) {
+override proc Ipic18_skip_instruction_FDA.performInstructionRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedInstruction : Ipic18SequentialInstruction ) {
   outModifiedInstruction = self
-  let @U32 n = ioConversionCount
+  let n : U32 = ioConversionCount
   self.mEmbeddedInstruction.performInstructionRelativeBranchResolution
     (inAddress + 2,
     inBlockLabel,
     inSymbolTable,
     !?ioConversionCount,
     !?ioListFileContents,
-    ?let @ipic18SequentialInstruction outModifiedEmbeddedInstruction
+    ?let Ipic18SequentialInstruction outModifiedEmbeddedInstruction
   )
   if n != ioConversionCount then
-    outModifiedInstruction = @ipic18_skip_instruction_FDA (
+    outModifiedInstruction = Ipic18_skip_instruction_FDA (
       self.mInstructionLocation,
       outModifiedEmbeddedInstruction,
       self.mInstruction_FDA_base_code,
@@ -846,8 +846,8 @@ override proc @ipic18_skip_instruction_FDA.performInstructionRelativeBranchResol
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_JSR.instructionSize
-  () -> @U32 {
+override func Ipic18_intermediate_JSR.instructionSize
+  () -> U32 {
   switch self.mKind
   case ipicRelative, relative :
     result = 2
@@ -858,11 +858,11 @@ override func @ipic18_intermediate_JSR.instructionSize
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_JSR.instructionRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@branchOverflowMap ioOverflowMap ) {
+override proc Ipic18_intermediate_JSR.instructionRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioOverflowMap : BranchOverflowMap ) {
   switch self.mKind
   case ipicRelative, relative :
     if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabel, inAddress) then
@@ -875,20 +875,20 @@ override proc @ipic18_intermediate_JSR.instructionRelativeBranchOverflow
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_JSR.performInstructionRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outModifiedInstruction ) {
+override proc Ipic18_intermediate_JSR.performInstructionRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedInstruction : Ipic18SequentialInstruction ) {
   outModifiedInstruction = self
   switch self.mKind
   case ipicRelative :
     if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabel, inAddress) then
       ioConversionCount += 1
       ioListFileContents += "  " + inBlockLabel + ": JSR " + self.mTargetLabel + " --> CALL " + self.mTargetLabel + "\n"
-      outModifiedInstruction = @ipic18_intermediate_JSR ( self.mInstructionLocation, self.mTargetLabel, @jumpInstructionKind. absolute)
+      outModifiedInstruction = Ipic18_intermediate_JSR ( self.mInstructionLocation, self.mTargetLabel, JumpInstructionKind. absolute)
     end
   case relative :
     if not pic18_checkBRA_RCALL (inSymbolTable, self.mTargetLabel, inAddress) then
@@ -902,8 +902,8 @@ override proc @ipic18_intermediate_JSR.performInstructionRelativeBranchResolutio
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_JSR.instructionDisplay () ->[@String] {
-    let @String s
+override func Ipic18_intermediate_JSR.instructionDisplay () ->[String] {
+    let s : String
     switch self.mKind
     case ipicRelative : s = "JSR " + self.mTargetLabel
     case relative     : s = "RCALL " + self.mTargetLabel
@@ -914,12 +914,12 @@ override func @ipic18_intermediate_JSR.instructionDisplay () ->[@String] {
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_JSR.generateCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @pic18_dataAddressMap _inDataAddressMap,
-  ![@code] outCode ) {
-  inSymbolTable.searchKey (self.mTargetLabel, ?let @U32 targetAddress)
+override proc Ipic18_intermediate_JSR.generateCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let _inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  inSymbolTable.searchKey (self.mTargetLabel, ?let U32 targetAddress)
   switch self.mKind
   case ipicRelative, relative :
     outCode = pic18_RCALL_instruction_code (inAddress, targetAddress, self.mTargetLabel)
@@ -934,8 +934,8 @@ override proc @ipic18_intermediate_JSR.generateCode
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_computed_rcall.instructionSize
-  () -> @U32 {
+override func Ipic18_intermediate_instruction_computed_rcall.instructionSize
+  () -> U32 {
   if self.mUsesRCALL then
     result = 2
   else
@@ -946,8 +946,8 @@ override func @ipic18_intermediate_instruction_computed_rcall.instructionSize
 
 //----------------------------------------------------------------------------*
 
-override func @ipic18_intermediate_instruction_computed_rcall.instructionDisplay () ->[@String] {
-  var @String s = "COMPUTED "
+override func Ipic18_intermediate_instruction_computed_rcall.instructionDisplay () ->[String] {
+  var s : String = "COMPUTED "
   if not self.mUsesRCALL then
     s += "(uses CALL)"
   end
@@ -961,12 +961,12 @@ override func @ipic18_intermediate_instruction_computed_rcall.instructionDisplay
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_computed_rcall.instructionRelativeBranchOverflow
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@branchOverflowMap ioOverflowMap ) {
-  var @U32 address = inAddress + if self.mUsesRCALL then 2 else 4 end
+override proc Ipic18_intermediate_instruction_computed_rcall.instructionRelativeBranchOverflow
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioOverflowMap : BranchOverflowMap ) {
+  var address : U32 = inAddress + if self.mUsesRCALL then 2 else 4 end
   for i in self.mTargetInstructions do
     i.mInstruction.instructionRelativeBranchOverflow (
       address,
@@ -985,17 +985,17 @@ override proc @ipic18_intermediate_instruction_computed_rcall.instructionRelativ
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_computed_rcall.performInstructionRelativeBranchResolution
-  (let @U32 inAddress,
-  let @String inBlockLabel,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  ?!@U32 ioConversionCount,
-  ?!@String ioListFileContents,
-  !@ipic18SequentialInstruction outModifiedInstruction ) {
+override proc Ipic18_intermediate_instruction_computed_rcall.performInstructionRelativeBranchResolution
+  (let inAddress : U32,
+  let inBlockLabel : String,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  ?!ioConversionCount : U32,
+  ?!ioListFileContents : String,
+  !outModifiedInstruction : Ipic18SequentialInstruction ) {
   outModifiedInstruction = self
-  var @U32 unusedConversionCount = 0
-  var @String unusedListing = ""
-  var @U32 address = inAddress + if self.mUsesRCALL then 2 else 4 end
+  var unusedConversionCount : U32 = 0
+  var unusedListing : String = ""
+  var address : U32 = inAddress + if self.mUsesRCALL then 2 else 4 end
   for i in self.mTargetInstructions do
     //--- NEVER CONVERT: ONLY PERFORM CHECKING
     i.mInstruction.performInstructionRelativeBranchResolution
@@ -1004,7 +1004,7 @@ override proc @ipic18_intermediate_instruction_computed_rcall.performInstruction
       inSymbolTable,
       !?unusedConversionCount,
       !?unusedListing,
-      ?* // ?@ipic18SequentialInstruction outModifiedInstruction
+      ?_ // ?@ipic18SequentialInstruction outModifiedInstruction
     )
     address = address + 4
   end
@@ -1012,7 +1012,7 @@ override proc @ipic18_intermediate_instruction_computed_rcall.performInstruction
     if not pic18_checkBRA_RCALL (inSymbolTable, "_computed_goto_4".nowhere, inAddress) then
       ioConversionCount += 1
       ioListFileContents += "  " + inBlockLabel + ": computed rcall needs to use CALL _computed_goto_4\n"
-      outModifiedInstruction = @ipic18_intermediate_instruction_computed_rcall (
+      outModifiedInstruction = Ipic18_intermediate_instruction_computed_rcall (
         self.mInstructionLocation,
         self.mTargetInstructions,
         false)
@@ -1022,16 +1022,16 @@ override proc @ipic18_intermediate_instruction_computed_rcall.performInstruction
 
 //----------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_computed_rcall.generateCode
-  (let @U32 inAddress,
-  let @symbolTableForRelativesResolution inSymbolTable,
-  let @pic18_dataAddressMap inDataAddressMap,
-  ![@code] outCode ) {
-  let target = @LocatedString ( "_computed_goto_4", self.mInstructionLocation)
+override proc Ipic18_intermediate_instruction_computed_rcall.generateCode
+  (let inAddress : U32,
+  let inSymbolTable : SymbolTableForRelativesResolution,
+  let inDataAddressMap : Pic18_dataAddressMap,
+  !outCode : [Code] ) {
+  let target = LocatedString ( "_computed_goto_4", self.mInstructionLocation)
 
-  inSymbolTable.searchKey (target, ?let @U32 computetedGoto4Address)
+  inSymbolTable.searchKey (target, ?let U32 computetedGoto4Address)
 
-  var @U32 currentInstructionAddress
+  var currentInstructionAddress : U32
   if self.mUsesRCALL then
     currentInstructionAddress = inAddress + 2
     outCode = pic18_RCALL_instruction_code (inAddress, computetedGoto4Address, target)
@@ -1039,16 +1039,16 @@ override proc @ipic18_intermediate_instruction_computed_rcall.generateCode
     currentInstructionAddress = inAddress + 4
     outCode = pic18_CALL_instruction_code (computetedGoto4Address, target)
   end
-  let @U32 instructionFollowingComputedRcallAddress = currentInstructionAddress + self.mTargetInstructions.count * 4 - 1
-  let nextInstructionLabel = @LocatedString ( "_computed_" + inAddress.xString, self.mInstructionLocation)
-  var @U32 idx = 0
+  let instructionFollowingComputedRcallAddress : U32 = currentInstructionAddress + self.mTargetInstructions.count * 4 - 1
+  let nextInstructionLabel = LocatedString ( "_computed_" + inAddress.xString, self.mInstructionLocation)
+  var idx : U32 = 0
   for i in self.mTargetInstructions do
     idx += 1
     i.mInstruction.generateCode (
       currentInstructionAddress,
       inSymbolTable,
       inDataAddressMap,
-      ?let [@code] instructionCode
+      ?let [Code] instructionCode
     )
     outCode += instructionCode
     currentInstructionAddress = currentInstructionAddress + 2

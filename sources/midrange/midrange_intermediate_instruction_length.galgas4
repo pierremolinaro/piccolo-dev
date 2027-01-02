@@ -2,37 +2,37 @@
 
 //----------------------------------------------------*
 
-override func @midrange_intermediate_NULL.instructionLength () -> @U32 {
+override func Midrange_intermediate_NULL.instructionLength () -> U32 {
   result = 0
 }
 
 //----------------------------------------------------*
 
-override func @midrange_intermediate_pseudo_ORG.instructionLength () -> @U32 {
+override func Midrange_intermediate_pseudo_ORG.instructionLength () -> U32 {
   result = 0
 }
 
 //----------------------------------------------------*
 
-override func @midrange_intermediate_pseudo_LABEL.instructionLength () -> @U32 {
+override func Midrange_intermediate_pseudo_LABEL.instructionLength () -> U32 {
   result = 0
 }
 
 //----------------------------------------------------*
 
-override func @midrange_intermediate_actualInstruction.instructionLength () -> @U32 {
+override func Midrange_intermediate_actualInstruction.instructionLength () -> U32 {
   result = 1
 }
 
 //----------------------------------------------------*
 
 override
-func @midrange_intermediate_JUMP.instructionLength () -> @U32 {
+func Midrange_intermediate_JUMP.instructionLength () -> U32 {
   result = 1
-  if self.mBit11 != @midrange_call_goto_bit. noChange then
+  if self.mBit11 != Midrange_call_goto_bit. noChange then
     result += 1
   end
-  if self.mBit12 != @midrange_call_goto_bit. noChange then
+  if self.mBit12 != Midrange_call_goto_bit. noChange then
     result += 1
   end
 }
@@ -40,12 +40,12 @@ func @midrange_intermediate_JUMP.instructionLength () -> @U32 {
 //----------------------------------------------------*
 
 override
-func @midrange_intermediate_JSR.instructionLength () -> @U32 {
+func Midrange_intermediate_JSR.instructionLength () -> U32 {
   result = 1
-  if self.mBit11 != @midrange_call_goto_bit. noChange then
+  if self.mBit11 != Midrange_call_goto_bit. noChange then
     result = result  + 2
   end
-  if self.mBit12 != @midrange_call_goto_bit. noChange then
+  if self.mBit12 != Midrange_call_goto_bit. noChange then
     result = result  + 2
   end
 }
@@ -53,14 +53,14 @@ func @midrange_intermediate_JSR.instructionLength () -> @U32 {
 //----------------------------------------------------*
 
 override
-func @midrange_intermediate_instruction_MNOP.instructionLength () -> @U32 {
+func Midrange_intermediate_instruction_MNOP.instructionLength () -> U32 {
   result = self.mOccurrenceFactor.u32
 }
 
 //----------------------------------------------------*
 
 override
-func @midrange_intermediate_incDecRegisterInCondition.instructionLength () -> @U32 {
+func Midrange_intermediate_incDecRegisterInCondition.instructionLength () -> U32 {
   if self.mBranchIfZero then
     result = 3
   else

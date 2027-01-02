@@ -1,21 +1,21 @@
 //----------------------------------------------------------------------------*
 
 proc pic18BootloaderSpecificationAnalysis
-  (let @String inSourceFileName,
-  let @LocatedString inBootloaderName,
-  let @LocatedString inDeviceName,
-  let [@routineDeclaration] inBootloaderRoutineDeclarationList,
-  let @bootloaderReservedRAMmap inBootloaderReservedRAMmap,
-  let @LocatedU32 inReservedRomSize,
-  let [@routineDeclaration] inUserRoutineDeclarationList,
-  let [@ramDefinition] inSharedRamDefinitionList,
-  !@String outListFileContents,
-  !@piccoloDeviceModel outPiccoloDeviceModel,
-  !@U32 outAccessBankSplitOffset,
-  !@ramBankTable outRamBank,
-  !@registerTable outRegisterTable ) {
+  (let inSourceFileName : String,
+  let inBootloaderName : LocatedString,
+  let inDeviceName : LocatedString,
+  let inBootloaderRoutineDeclarationList : [RoutineDeclaration],
+  let inBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+  let inReservedRomSize : LocatedU32,
+  let inUserRoutineDeclarationList : [RoutineDeclaration],
+  let inSharedRamDefinitionList : [RamDefinition],
+  !outListFileContents : String,
+  !outPiccoloDeviceModel : PiccoloDeviceModel,
+  !outAccessBankSplitOffset : U32,
+  !outRamBank : RamBankTable,
+  !outRegisterTable : RegisterTable ) {
 //-------------------------------- Check source file name
-  let @String sourceFileBaseName = inSourceFileName.lastPathComponent.deletingPathExtension
+  let sourceFileBaseName : String = inSourceFileName.lastPathComponent.deletingPathExtension
   if sourceFileBaseName != inBootloaderName.string then
     error inBootloaderName: "the bootloader name ('" + inBootloaderName
     + "') should be identical to the file base name '" + sourceFileBaseName + "'"
@@ -59,8 +59,8 @@ proc pic18BootloaderSpecificationAnalysis
   outListFileContents += "*" + "BOOTLOADER ROUTINES".leftAndRightPadding (117, ' ') + "*\n"
   outListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
   outListFileContents += "Routine".leftPadding (40, ' ') + " Entry point address\n"
-  var routineNameSet =@StringSet ()
-  var @U32 entryPointAddress = 0x4
+  var routineNameSet =StringSet ()
+  var entryPointAddress : U32 = 0x4
   for r in inBootloaderRoutineDeclarationList do
     if routineNameSet.contains (r.mRoutineName.string) then
       error r.mRoutineName:"This routine is already declared"
@@ -95,13 +95,13 @@ proc pic18BootloaderSpecificationAnalysis
   analyze_ram_sections (
     "SHARED VARIABLES",
     inSharedRamDefinitionList,
-    @(),
-    !? #from @(),
+    .(),
+    !? #from .(),
     !?outRamBank,
     outPiccoloDeviceModel.mRegisterTable,
     !?outListFileContents,
     !?outRegisterTable,
-    ?*
+    ?_
   )
   outListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
 }

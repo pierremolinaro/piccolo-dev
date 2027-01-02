@@ -4,17 +4,17 @@
 
 //----------------------------------------------------------------------------*
 
-proc @ipic18Block.display
-  (let @String inNextBlockLabel,
-  ?!@String ioListFileContents ) {
+proc Ipic18Block.display
+  (let inNextBlockLabel : String,
+  ?!ioListFileContents : String ) {
   ioListFileContents += "LABEL " + self.mLabel
-  if self.mAddress != @U32. max then
+  if self.mAddress != U32. max then
     ioListFileContents += ", ORG " + self.mAddress.hexString
   end
   ioListFileContents += ":\n"
 //--- Instruction list
   for i in  self.mInstructionList do
-    let [@String] d = i.mInstruction.instructionDisplay
+    let d : [String] = i.mInstruction.instructionDisplay
     for entry in  d do
       ioListFileContents += "  " + entry + "\n"
     end
@@ -32,14 +32,14 @@ proc @ipic18Block.display
 //----------------------------------------------------------------------------*
 
 proc displayBlockList
-  (let @String inTitle,
-  ?!@String ioListFileContents,
-  let [@ipic18Block] inGeneratedBlockList ) {
+  (let inTitle : String,
+  ?!ioListFileContents : String,
+  let inGeneratedBlockList : [Ipic18Block] ) {
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + inTitle.leftAndRightPadding (117, ' ') + "*\n"
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
   for b in inGeneratedBlockList do(blockIndex)
-    let @String nextBlockLabel
+    let nextBlockLabel : String
     if (blockIndex+1) < inGeneratedBlockList.count then
       nextBlockLabel = inGeneratedBlockList [blockIndex+1].mLabel.string
     else

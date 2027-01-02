@@ -1,9 +1,9 @@
 //----------------------------------------------------------------------------*
 
-map @midrange_symbolTableForConvertingRelatives {
-  public let @U32 mRoutineAddress
+map Midrange_symbolTableForConvertingRelatives {
+  public let mRoutineAddress : U32
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' label is not declared"
+  #searchProc searchKey #errorMessage "the '%K' label is not declared"
 }
 
 //----------------------------------------------------------------------------*
@@ -12,28 +12,28 @@ map @midrange_symbolTableForConvertingRelatives {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_instruction.defineLabelAtAddress
-  (?!@midrange_symbolTableForConvertingRelatives _ioRoutineSymbolTable,
-  ?!@U32 _ioAddress ) {
+proc Midrange_intermediate_instruction.defineLabelAtAddress
+  (?!_ioRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!_ioAddress : U32 ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_LABEL.defineLabelAtAddress
-  (?!@midrange_symbolTableForConvertingRelatives ioRoutineSymbolTable,
-  ?!@U32 ioAddress ) {
+proc Midrange_intermediate_pseudo_LABEL.defineLabelAtAddress
+  (?!ioRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!ioAddress : U32 ) {
   !?ioRoutineSymbolTable.insertKey (self.mLabel, ioAddress)
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_ORG.defineLabelAtAddress
-  (?!@midrange_symbolTableForConvertingRelatives _ioRoutineSymbolTable,
-  ?!@U32 ioAddress ) {
+proc Midrange_intermediate_pseudo_ORG.defineLabelAtAddress
+  (?!_ioRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!ioAddress : U32 ) {
   if (ioAddress > self.mOrigin) then
-    error @Location.here :"internal error: current address ("
+    error Location.here :"internal error: current address ("
      + ioAddress.hexString + ") is greater than origin (" + self.mOrigin.hexString + ")"
   end
   ioAddress = self.mOrigin
@@ -42,10 +42,10 @@ proc @midrange_intermediate_pseudo_ORG.defineLabelAtAddress
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_actualInstruction.defineLabelAtAddress
-  (?!@midrange_symbolTableForConvertingRelatives _ioRoutineSymbolTable,
-  ?!@U32 ioAddress ) {
-  let @U32 nextAddress = ioAddress  + self.instructionLength
+proc Midrange_intermediate_actualInstruction.defineLabelAtAddress
+  (?!_ioRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!ioAddress : U32 ) {
+  let nextAddress : U32 = ioAddress  + self.instructionLength
   if ((nextAddress ^ ioAddress) & 0xF800) != 0 then
     error self.mInstructionLocation:"Routine too long, crosses page boundary at this instruction"
   end
@@ -54,72 +54,72 @@ proc @midrange_intermediate_actualInstruction.defineLabelAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_NULL.compute
-  (let @midrange_symbolTableForConvertingRelatives _inRoutineSymbolTable,
-  ?!@U32 _ioAddress,
-  ?!@Bool _ioJUMP_or_JSR_fixed,
-  ?![@midrange_intermediate_instruction] _ioGeneratedInstructionList,
-  let @U32 _inIndex,
-  ?!@String _ioListFileContents ) {
+override proc Midrange_intermediate_NULL.compute
+  (let _inRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!_ioAddress : U32,
+  ?!_ioJUMP_or_JSR_fixed : Bool,
+  ?!_ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  let _inIndex : U32,
+  ?!_ioListFileContents : String ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_actualInstruction.compute
-  (let @midrange_symbolTableForConvertingRelatives _inRoutineSymbolTable,
-  ?!@U32 _ioAddress,
-  ?!@Bool _ioJUMP_or_JSR_fixed,
-  ?![@midrange_intermediate_instruction] _ioGeneratedInstructionList,
-  let @U32 _inIndex,
-  ?!@String _ioListFileContents ) {
+override proc Midrange_intermediate_actualInstruction.compute
+  (let _inRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!_ioAddress : U32,
+  ?!_ioJUMP_or_JSR_fixed : Bool,
+  ?!_ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  let _inIndex : U32,
+  ?!_ioListFileContents : String ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_ORG.compute
-  (let @midrange_symbolTableForConvertingRelatives _inRoutineSymbolTable,
-  ?!@U32 ioAddress,
-  ?!@Bool _ioJUMP_or_JSR_fixed,
-  ?![@midrange_intermediate_instruction] _ioGeneratedInstructionList,
-  let @U32 _inIndex,
-  ?!@String _ioListFileContents ) {
+proc Midrange_intermediate_pseudo_ORG.compute
+  (let _inRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!ioAddress : U32,
+  ?!_ioJUMP_or_JSR_fixed : Bool,
+  ?!_ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  let _inIndex : U32,
+  ?!_ioListFileContents : String ) {
   ioAddress = self.mOrigin
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_JUMP.compute
-  (let @midrange_symbolTableForConvertingRelatives inRoutineSymbolTable,
-  ?!@U32 ioAddress,
-  ?!@Bool ioJUMP_or_JSR_fixed,
-  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  let @U32 inIndex,
-  ?!@String ioListFileContents ) {
+override proc Midrange_intermediate_JUMP.compute
+  (let inRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!ioAddress : U32,
+  ?!ioJUMP_or_JSR_fixed : Bool,
+  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  let inIndex : U32,
+  ?!ioListFileContents : String ) {
 //--- Get target address
     inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //--- Change bit 11 ?
-   let @U32 flags = ioAddress ^ targetAddress
-   let @midrange_call_goto_bit bit11
+   let flags : U32 = ioAddress ^ targetAddress
+   let bit11 : Midrange_call_goto_bit
    if (flags & 0x800) == 0 then
-     bit11 = @midrange_call_goto_bit. noChange
+     bit11 = Midrange_call_goto_bit. noChange
    elsif (targetAddress & 0x800) == 0 then
-     bit11 = @midrange_call_goto_bit. clear
+     bit11 = Midrange_call_goto_bit. clear
    else
-     bit11 = @midrange_call_goto_bit. set
+     bit11 = Midrange_call_goto_bit. set
    end
 //--- Change bit 12 ?
-   let @midrange_call_goto_bit bit12
+   let bit12 : Midrange_call_goto_bit
    if (flags & 0x1000) == 0 then
-     bit12 = @midrange_call_goto_bit. noChange
+     bit12 = Midrange_call_goto_bit. noChange
    elsif (targetAddress & 0x1000) == 0 then
-     bit12 = @midrange_call_goto_bit. clear
+     bit12 = Midrange_call_goto_bit. clear
    else
-     bit12 = @midrange_call_goto_bit. set
+     bit12 = Midrange_call_goto_bit. set
    end
 //--- Change ?
   if (bit11 != self.mBit11) | (bit12 != self.mBit12) then
-    let @midrange_intermediate_actualInstruction instruction = @midrange_intermediate_JUMP (
+    let instruction : Midrange_intermediate_actualInstruction = Midrange_intermediate_JUMP (
       self.mInstructionLocation,
       self.mTargetLabel,
       bit11,
@@ -133,37 +133,37 @@ override proc @midrange_intermediate_JUMP.compute
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_JSR.compute
-  (let @midrange_symbolTableForConvertingRelatives inRoutineSymbolTable,
-  ?!@U32 ioAddress,
-  ?!@Bool ioJUMP_or_JSR_fixed,
-  ?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  let @U32 inIndex,
-  ?!@String ioListFileContents ) {
+override proc Midrange_intermediate_JSR.compute
+  (let inRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!ioAddress : U32,
+  ?!ioJUMP_or_JSR_fixed : Bool,
+  ?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  let inIndex : U32,
+  ?!ioListFileContents : String ) {
 //--- Get target address
     inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //--- Change bit 11 ?
-   let @U32 flags = ioAddress ^ targetAddress
-   let @midrange_call_goto_bit bit11
+   let flags : U32 = ioAddress ^ targetAddress
+   let bit11 : Midrange_call_goto_bit
    if (flags & 0x800) == 0 then
-     bit11 = @midrange_call_goto_bit. noChange
+     bit11 = Midrange_call_goto_bit. noChange
    elsif (targetAddress & 0x800) == 0 then
-     bit11 = @midrange_call_goto_bit. clear
+     bit11 = Midrange_call_goto_bit. clear
    else
-     bit11 = @midrange_call_goto_bit. set
+     bit11 = Midrange_call_goto_bit. set
    end
 //--- Change bit 12 ?
-   let @midrange_call_goto_bit bit12
+   let bit12 : Midrange_call_goto_bit
    if (flags & 0x1000) == 0 then
-     bit12 = @midrange_call_goto_bit. noChange
+     bit12 = Midrange_call_goto_bit. noChange
    elsif (targetAddress & 0x1000) == 0 then
-     bit12 = @midrange_call_goto_bit. clear
+     bit12 = Midrange_call_goto_bit. clear
    else
-     bit12 = @midrange_call_goto_bit. set
+     bit12 = Midrange_call_goto_bit. set
    end
 //--- Change ?
   if (bit11 != self.mBit11) | (bit12 != self.mBit12) then
-    let @midrange_intermediate_actualInstruction instruction = @midrange_intermediate_JSR (
+    let instruction : Midrange_intermediate_actualInstruction = Midrange_intermediate_JSR (
       self.mInstructionLocation,
       self.mTargetLabel,
       bit11,
@@ -177,13 +177,13 @@ override proc @midrange_intermediate_JSR.compute
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_pseudo_LABEL.compute
-  (let @midrange_symbolTableForConvertingRelatives inRoutineSymbolTable,
-  ?!@U32 ioAddress,
-  ?!@Bool _ioJUMP_or_JSR_fixed,
-  ?![@midrange_intermediate_instruction] _ioGeneratedInstructionList,
-  let @U32 _inIndex,
-  ?!@String _ioListFileContents ) {
+override proc Midrange_intermediate_pseudo_LABEL.compute
+  (let inRoutineSymbolTable : Midrange_symbolTableForConvertingRelatives,
+  ?!ioAddress : U32,
+  ?!_ioJUMP_or_JSR_fixed : Bool,
+  ?!_ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  let _inIndex : U32,
+  ?!_ioListFileContents : String ) {
   inRoutineSymbolTable.searchKey (self.mLabel, ?let targetAddress)
   if (targetAddress != ioAddress) then
     error self.mLabel: "Internal second pass error: the '" + self.mLabel
@@ -199,25 +199,25 @@ override proc @midrange_intermediate_pseudo_LABEL.compute
 //----------------------------------------------------------------------------*
 
 proc midrange_compute_JSR_JUMP
-  (?![@midrange_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents ) {
+  (?!ioGeneratedInstructionList : [Midrange_intermediate_instruction],
+  ?!ioListFileContents : String ) {
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "COMPUTE JSR and JUMP".leftAndRightPadding (117, ' ') + "*\n"
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
-  var @Bool jump_or_jsr_fixed = true
-  var @U32 iteration = 0
-  loop while jump_or_jsr_fixed & (@Application.errorCount == 0)
+  var jump_or_jsr_fixed : Bool = true
+  var iteration : U32 = 0
+  loop while jump_or_jsr_fixed & (Application.errorCount == 0)
   do
     jump_or_jsr_fixed = false
     iteration += 1
     ioListFileContents += "Pass " + iteration.string + ":\n"
   //-------------------------------- First pass: build label map
-    var symbolTable =@midrange_symbolTableForConvertingRelatives ()
-    var @U32 currentAddress = 0
+    var symbolTable =Midrange_symbolTableForConvertingRelatives ()
+    var currentAddress : U32 = 0
     for i in ioGeneratedInstructionList do
       i.defineLabelAtAddress (!?symbolTable, !?currentAddress)
     end
-    let @U32 lastAddressForFirstPass = currentAddress
+    let lastAddressForFirstPass : U32 = currentAddress
   //-------------------------------- Second pass: generate code
     currentAddress = 0
     for i in ioGeneratedInstructionList do(idx)
@@ -225,7 +225,7 @@ proc midrange_compute_JSR_JUMP
       currentAddress = currentAddress + i.instructionLength
     end
     if lastAddressForFirstPass != currentAddress then
-      error @Location.here: "Internal second pass error: the last address gets " + currentAddress.hexString
+      error Location.here: "Internal second pass error: the last address gets " + currentAddress.hexString
       + " value when checking relative branches, while it gets "
       + lastAddressForFirstPass.hexString + " value when computing routine map"
     end

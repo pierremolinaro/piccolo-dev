@@ -1,18 +1,18 @@
 
-map @blockDurationMap {
-  public let @U32 mMinDuration
-  public let @U32 mMaxDuration
+map BlockDurationMap {
+  public let mMinDuration : U32
+  public let mMaxDuration : U32
   #insertSetter insertKey #errorMessage "the '%K' entry is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' entry is not declared"
+  #searchProc searchKey #errorMessage "the '%K' entry is not declared"
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18ReturnTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap _inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18ReturnTerminator.terminatorMinMaxDuration
+  (let _inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -20,11 +20,11 @@ override proc @ipic18ReturnTerminator.terminatorMinMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18RetlwTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap _inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18RetlwTerminator.terminatorMinMaxDuration
+  (let _inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -32,11 +32,11 @@ override proc @ipic18RetlwTerminator.terminatorMinMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18RetfieTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap _inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18RetfieTerminator.terminatorMinMaxDuration
+  (let _inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -44,14 +44,14 @@ override proc @ipic18RetfieTerminator.terminatorMinMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18JumpTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18JumpTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   if inExploredBlockMap.contains (self.mLabel.string) then // Solved
-    inExploredBlockMap.searchKey (self.mLabel, ?let @U32 min, ?let @U32 max)
+    inExploredBlockMap.searchKey (self.mLabel, ?let U32 min, ?let U32 max)
     if self.mLabel.string == inNextLabel then
       outMin = min
       outMax = max
@@ -60,18 +60,18 @@ override proc @ipic18JumpTerminator.terminatorMinMaxDuration
       outMax = 2 + max
     end
   else // Unknown
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @pic18TestRegisterTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Pic18TestRegisterTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   self.mSingleInstructionTerminatorIfConditionTrue.duration (inExploredBlockMap, inNextLabel, ?let trueMin, ?let trueMax)
   self.mSingleInstructionTerminatorIfConditionFalse.duration (inExploredBlockMap, "", ?let falseMin, ?let falseMax)
@@ -92,18 +92,18 @@ override proc @pic18TestRegisterTerminator.terminatorMinMaxDuration
       outMax = if falseBranchMaxDuration > trueBranchMaxDuration then falseBranchMaxDuration else trueBranchMaxDuration end
     end
   else // Not solved
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @pic18RegisterComparisonTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Pic18RegisterComparisonTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   self.mSingleInstructionTerminatorIfConditionTrue.duration (inExploredBlockMap, inNextLabel, ?let trueMin, ?let trueMax)
   self.mSingleInstructionTerminatorIfConditionFalse.duration (inExploredBlockMap, inNextLabel, ?let falseMin, ?let falseMax)
@@ -124,18 +124,18 @@ override proc @pic18RegisterComparisonTerminator.terminatorMinMaxDuration
       outMax = if falseBranchMaxDuration > trueBranchMaxDuration then falseBranchMaxDuration else trueBranchMaxDuration end
     end
   else // Not solved
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @pic18BitTestTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Pic18BitTestTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   self.mSingleInstructionTerminatorIfConditionTrue.duration (inExploredBlockMap, inNextLabel, ?let trueMin, ?let trueMax)
   self.mSingleInstructionTerminatorIfConditionFalse.duration (inExploredBlockMap, inNextLabel, ?let falseMin, ?let falseMax)
@@ -163,18 +163,18 @@ override proc @pic18BitTestTerminator.terminatorMinMaxDuration
       outMax = if trueBranchMaxDuration > falseBranchMaxDuration then trueBranchMaxDuration else falseBranchMaxDuration end
     end
   else // Not solved
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18ConditionalJumpTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18ConditionalJumpTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   if inExploredBlockMap.contains (self.mTargetLabelWhenTrue.string) && inExploredBlockMap.contains (self.mTargetLabelWhenFalse.string) then
     inExploredBlockMap.searchKey (self.mTargetLabelWhenTrue, ?let trueMin, ?let trueMax)
@@ -202,18 +202,18 @@ override proc @ipic18ConditionalJumpTerminator.terminatorMinMaxDuration
       outMax = if trueBranchMaxDuration > falseBranchMaxDuration then trueBranchMaxDuration else falseBranchMaxDuration end
     end
   else // Not solved
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18IncDecRegisterTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18IncDecRegisterTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   self.mSingleInstructionTerminatorIfConditionTrue.duration (inExploredBlockMap, inNextLabel, ?let trueMin, ?let trueMax)
   self.mSingleInstructionTerminatorIfConditionFalse.duration (inExploredBlockMap, inNextLabel, ?let falseMin, ?let falseMax)
@@ -241,20 +241,20 @@ override proc @ipic18IncDecRegisterTerminator.terminatorMinMaxDuration
       outMax = if trueBranchMaxDuration > falseBranchMaxDuration then trueBranchMaxDuration else falseBranchMaxDuration end
     end
   else // Not solved
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18ComputedGotoTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18ComputedGotoTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
-  outMin = @U32.max
+  outMin = U32.max
   outMax = 0
 //---
   var solved = true
@@ -280,11 +280,11 @@ override proc @ipic18ComputedGotoTerminator.terminatorMinMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18ComputedRETLWTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap _inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18ComputedRETLWTerminator.terminatorMinMaxDuration
+  (let _inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 11 // RCALL (2), _computed_goto2 (7), RETLW (2)
   if not self.mUsesRCALL then
@@ -295,13 +295,13 @@ override proc @ipic18ComputedRETLWTerminator.terminatorMinMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18ComputedBraTerminator.terminatorMinMaxDuration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18ComputedBraTerminator.terminatorMinMaxDuration
+  (let inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
-  outMin = @U32.max
+  outMin = U32.max
   outMax = 0
 //---
   var solved = true
@@ -327,11 +327,11 @@ override proc @ipic18ComputedBraTerminator.terminatorMinMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18ReturnTerminator.duration
-  (let @blockDurationMap _inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18ReturnTerminator.duration
+  (let _inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -339,11 +339,11 @@ override proc @ipic18ReturnTerminator.duration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18RetlwTerminator.duration
-  (let @blockDurationMap _inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18RetlwTerminator.duration
+  (let _inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -351,11 +351,11 @@ override proc @ipic18RetlwTerminator.duration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18RetfieTerminator.duration
-  (let @blockDurationMap _inExploredBlockMap,
-  let @String _inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18RetfieTerminator.duration
+  (let _inExploredBlockMap : BlockDurationMap,
+  let _inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -363,11 +363,11 @@ override proc @ipic18RetfieTerminator.duration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18JumpTerminator.duration
-  (let @blockDurationMap inExploredBlockMap,
-  let @String inNextLabel,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18JumpTerminator.duration
+  (let inExploredBlockMap : BlockDurationMap,
+  let inNextLabel : String,
+  !outMin : U32,
+  !outMax : U32
 ) {
   if inExploredBlockMap.contains (self.mLabel.string) then
     inExploredBlockMap.searchKey (self.mLabel, ?let min, ?let max)
@@ -378,7 +378,7 @@ override proc @ipic18JumpTerminator.duration
       outMax = outMax + 2
     end
   else
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
@@ -387,10 +387,10 @@ override proc @ipic18JumpTerminator.duration
 //! minMaxDuration
 //----------------------------------------------------------------------------------------------------------------------*
 
-proc @ipic18SequentialInstruction.minMaxDuration
-  (@blockDurationMap _inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+proc Ipic18SequentialInstruction.minMaxDuration
+  (_inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 1
   outMax = 1
@@ -398,10 +398,10 @@ proc @ipic18SequentialInstruction.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_TBLRD.minMaxDuration
-  (@blockDurationMap _inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_instruction_TBLRD.minMaxDuration
+  (_inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -409,10 +409,10 @@ override proc @ipic18_intermediate_instruction_TBLRD.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_TBLWT.minMaxDuration
-  (@blockDurationMap _inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_instruction_TBLWT.minMaxDuration
+  (_inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -420,10 +420,10 @@ override proc @ipic18_intermediate_instruction_TBLWT.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_MNOP.minMaxDuration
-  (@blockDurationMap _inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_instruction_MNOP.minMaxDuration
+  (_inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = self.mOccurrenceFactor.u32
   outMax = self.mOccurrenceFactor.u32
@@ -431,10 +431,10 @@ override proc @ipic18_intermediate_instruction_MNOP.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_NOPBRA.minMaxDuration
-  (@blockDurationMap _inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_instruction_NOPBRA.minMaxDuration
+  (_inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = self.mOccurrenceFactor.u32 * 2
   outMax = self.mOccurrenceFactor.u32 * 2
@@ -442,10 +442,10 @@ override proc @ipic18_intermediate_instruction_NOPBRA.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_LFSR.minMaxDuration
-  (@blockDurationMap _inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_instruction_LFSR.minMaxDuration
+  (_inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -453,10 +453,10 @@ override proc @ipic18_intermediate_instruction_LFSR.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_MOVFF.minMaxDuration
-  (@blockDurationMap _inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_instruction_MOVFF.minMaxDuration
+  (_inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   outMin = 2
   outMax = 2
@@ -464,27 +464,27 @@ override proc @ipic18_intermediate_instruction_MOVFF.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_JSR.minMaxDuration
-  (@blockDurationMap inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_JSR.minMaxDuration
+  (inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   if inExploredBlockMap.contains (self.mTargetLabel.string) then
     inExploredBlockMap.searchKey (self.mTargetLabel, ?outMin, ?outMax)
     outMin = outMin + 2
     outMax = outMax + 2
   else
-    outMin = @U32.max
+    outMin = U32.max
     outMax = 0
   end
 }
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_condition_skip_instruction.minMaxDuration
-  (@blockDurationMap inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_condition_skip_instruction.minMaxDuration
+  (inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
   self.mEmbeddedInstruction.minMaxDuration (inExploredBlockMap, ?outMin, ?outMax)
   if outMin <= outMax then
@@ -495,12 +495,12 @@ override proc @ipic18_condition_skip_instruction.minMaxDuration
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-override proc @ipic18_intermediate_instruction_computed_rcall.minMaxDuration
-  (@blockDurationMap inExploredBlockMap,
-  !@U32 outMin,
-  !@U32 outMax
+override proc Ipic18_intermediate_instruction_computed_rcall.minMaxDuration
+  (inExploredBlockMap : BlockDurationMap,
+  !outMin : U32,
+  !outMax : U32
 ) {
-  outMin = @U32.max
+  outMin = U32.max
   outMax = 0
   var solved = true
   for instr in self.mTargetInstructions while solved do
@@ -509,7 +509,7 @@ override proc @ipic18_intermediate_instruction_computed_rcall.minMaxDuration
   end
   if solved then
     for instr in self.mTargetInstructions do (idx)
-      instr.mInstruction.minMaxDuration (inExploredBlockMap, ?@U32 min, ?@U32 max)
+      instr.mInstruction.minMaxDuration (inExploredBlockMap, ?U32 min, ?U32 max)
     //--- For all branches (but the last one) add BRA execution (2 cycles)
       if idx < (self.mTargetInstructions.count - 1) then
         min = min + 2
@@ -535,23 +535,23 @@ override proc @ipic18_intermediate_instruction_computed_rcall.minMaxDuration
 //----------------------------------------------------------------------------------------------------------------------*
 
 proc ipic18DurationComputations
-  (?![@ipic18Block] ioBlockList,
-  !@blockDurationMap outBlockDurationMap
+  (?!ioBlockList : [Ipic18Block],
+  !outBlockDurationMap : BlockDurationMap
 ) {
 //--- Next label list
-  var [@String] nextLabelList = @()
+  var nextLabelList : [String] = .()
   for b in ioBlockList do
     nextLabelList ++= b.mLabel.string
   end
   nextLabelList ++= ""
-  !?nextLabelList.removeFirst (?*)
+  !?nextLabelList.removeFirst (?_)
 //--- Compute durations
-  outBlockDurationMap = @()
+  outBlockDurationMap = .()
   var continue = true
   loop while continue do
     continue = false
     let tempBlockList = ioBlockList
-    ioBlockList = @()
+    ioBlockList = .()
     for aBlock in tempBlockList, nextLabel in nextLabelList do
       aBlock.computeDuration (!?outBlockDurationMap, nextLabel, ?let newBlock, !?continue)
       ioBlockList ++= newBlock
@@ -561,11 +561,11 @@ proc ipic18DurationComputations
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-proc @ipic18Block.computeDuration (
-  ?!@blockDurationMap ioExploredBlockMap,
-  @String inNextLabel,
-  !@ipic18Block outNewBlock,
-  ?!@Bool ioContinue
+proc Ipic18Block.computeDuration (
+  ?!ioExploredBlockMap : BlockDurationMap,
+  inNextLabel : String,
+  !outNewBlock : Ipic18Block,
+  ?!ioContinue : Bool
 ) {
   if self.mTerminatorMin <= self.mTerminatorMax then // Already solved
     outNewBlock = self
@@ -573,25 +573,25 @@ proc @ipic18Block.computeDuration (
     self.mTerminator.terminatorMinMaxDuration (ioExploredBlockMap, inNextLabel, ?let terminatorMin, ?let terminatorMax)
     var min = terminatorMin
     var max = terminatorMax
-    var [@ipic18SequentialInstructionWithMinMax] computedInstructionList = @()
+    var computedInstructionList : [Ipic18SequentialInstructionWithMinMax] = .()
     var ok = min <= max
     for > instr in self.mInstructionList  do
       instr.mInstruction.minMaxDuration
         (ioExploredBlockMap,
-        ?let @U32 instructionMin,
-        ?let @U32 instructionMax
+        ?let U32 instructionMin,
+        ?let U32 instructionMax
       )
       if ok && (instructionMin <= instructionMax) then
         min = min + instructionMin
         max = max + instructionMax
-        !?computedInstructionList.insert (@(instr.mInstruction, min, max), !at: 0)
+        !?computedInstructionList.insert (.(instr.mInstruction, min, max), !at: 0)
       else
         ok = false
-        !?computedInstructionList.insert (@(instr.mInstruction, @U32.max, 0), !at: 0)
+        !?computedInstructionList.insert (.(instr.mInstruction, U32.max, 0), !at: 0)
       end
     end
     if ok then // Solved
-      outNewBlock = @ipic18Block (
+      outNewBlock = Ipic18Block (
         self.mAddress,
         self.mLabel,
         computedInstructionList,
@@ -609,8 +609,8 @@ proc @ipic18Block.computeDuration (
 
 //----------------------------------------------------------------------------------------------------------------------*
 
-proc ipic18PrintDurations (?!@String ioListFileContents,
-                           let @blockDurationMap inBlockDurationMap) {
+proc ipic18PrintDurations (?!ioListFileContents : String,
+                           let inBlockDurationMap : BlockDurationMap) {
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
   ioListFileContents += "*" + "TIMINGS".leftAndRightPadding (117, ' ') + "*\n"
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"

@@ -1,123 +1,123 @@
 //---------------------------------------------------------------------------------------------------
 
-abstract class @baseline_assembly_instruction {
+abstract class Baseline_assembly_instruction {
 
-  abstract func length () -> @U32
+  abstract func length () -> U32
 
-  abstract proc print (?!@String ioListFileContents)
+  abstract proc print (?!ioListFileContents : String)
 
-  abstract proc generateBinaryCodeAtAddress (let @baseline_symbolTable _inRoutineSymbolTable,
-                                             ?!@String ioListFileContents,
-                                             ?!@U32 ioWordAddress)
+  abstract proc generateBinaryCodeAtAddress (let _inRoutineSymbolTable : Baseline_symbolTable,
+                                             ?!ioListFileContents : String,
+                                             ?!ioWordAddress : U32)
 
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_pseudo_ORG : @baseline_assembly_instruction {
-  public let @U32 mOrigin
+class Baseline_assembly_pseudo_ORG : Baseline_assembly_instruction {
+  public let mOrigin : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_pseudo_BEGINOFROUTINE : @baseline_assembly_instruction {
-  public let @LocatedString mRoutineName
-  public let @Bool mIsRegular
+class Baseline_assembly_pseudo_BEGINOFROUTINE : Baseline_assembly_instruction {
+  public let mRoutineName : LocatedString
+  public let mIsRegular : Bool
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_pseudo_ENDOFROUTINE : @baseline_assembly_instruction {
-  public let @LocatedString mRoutineName
-  public let @U32 mPage
+class Baseline_assembly_pseudo_ENDOFROUTINE : Baseline_assembly_instruction {
+  public let mRoutineName : LocatedString
+  public let mPage : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_pseudo_LABEL : @baseline_assembly_instruction {
-  public let @LocatedString mLabel
+class Baseline_assembly_pseudo_LABEL : Baseline_assembly_instruction {
+  public let mLabel : LocatedString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-abstract class @baseline_assembly_actualInstruction : @baseline_assembly_instruction {
-  public let @Location mInstructionLocation
+abstract class Baseline_assembly_actualInstruction : Baseline_assembly_instruction {
+  public let mInstructionLocation : Location
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_instruction_FD : @baseline_assembly_actualInstruction {
-  public let @baseline_instruction_FD_base_code mInstruction
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @Bool m_W_isDestination
+class Baseline_assembly_instruction_FD : Baseline_assembly_actualInstruction {
+  public let mInstruction : Baseline_instruction_FD_base_code
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let m_W_isDestination : Bool
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_instruction_F : @baseline_assembly_actualInstruction {
-  public let @baseline_F_instruction_base_code mInstruction
-  public let @baseline_intermediate_registerExpression mRegisterDescription
+class Baseline_assembly_instruction_F : Baseline_assembly_actualInstruction {
+  public let mInstruction : Baseline_F_instruction_base_code
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_instruction_FB : @baseline_assembly_actualInstruction {
-  public let @baseline_bit_oriented_op mInstruction
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @U32 mBitNumber
+class Baseline_assembly_instruction_FB : Baseline_assembly_actualInstruction {
+  public let mInstruction : Baseline_bit_oriented_op
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let mBitNumber : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_instruction_BitTestSkip : @baseline_assembly_actualInstruction {
-  public let @Bool mSkipIfSet
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @U32 mBitNumber
+class Baseline_assembly_instruction_BitTestSkip : Baseline_assembly_actualInstruction {
+  public let mSkipIfSet : Bool
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let mBitNumber : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_GOTO : @baseline_assembly_actualInstruction {
-  public let @LocatedString mTargetLabel
+class Baseline_assembly_GOTO : Baseline_assembly_actualInstruction {
+  public let mTargetLabel : LocatedString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_SKIP : @baseline_assembly_actualInstruction {
+class Baseline_assembly_SKIP : Baseline_assembly_actualInstruction {
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_CALL : @baseline_assembly_actualInstruction {
-  public let @LocatedString mTargetLabel
+class Baseline_assembly_CALL : Baseline_assembly_actualInstruction {
+  public let mTargetLabel : LocatedString
 }
 
 //----------------------------------------------------*
 
-class @baseline_assembly_WO_OPERAND : @baseline_assembly_actualInstruction {
-  public let @baseline_WO_OPERAND_group mInstruction
+class Baseline_assembly_WO_OPERAND : Baseline_assembly_actualInstruction {
+  public let mInstruction : Baseline_WO_OPERAND_group
 }
 
 //----------------------------------------------------*
 
-class @baseline_assembly_TRIS : @baseline_assembly_actualInstruction {
-  public let @LocatedString mOperand
-  public let @U32 mOpcode
+class Baseline_assembly_TRIS : Baseline_assembly_actualInstruction {
+  public let mOperand : LocatedString
+  public let mOpcode : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_instruction_literalOperation : @baseline_assembly_actualInstruction {
-  public let @baseline_literal_instruction_opcode mInstruction
-  public let @U32 mLiteralValue
+class Baseline_assembly_instruction_literalOperation : Baseline_assembly_actualInstruction {
+  public let mInstruction : Baseline_literal_instruction_opcode
+  public let mLiteralValue : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_assembly_incDecRegisterInCondition : @baseline_assembly_actualInstruction {
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @Bool mIncrement
-  public let @Bool m_W_isDestination
+class Baseline_assembly_incDecRegisterInCondition : Baseline_assembly_actualInstruction {
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let mIncrement : Bool
+  public let m_W_isDestination : Bool
 }
 
 //---------------------------------------------------------------------------------------------------

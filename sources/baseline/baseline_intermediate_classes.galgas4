@@ -1,159 +1,159 @@
 //---------------------------------------------------------------------------------------------------
 
-struct @baseline_intermediate_registerExpression {
-  public let @String mAssemblyString
-  public let @U32 mRegisterAddress // xxx bit full address
+struct Baseline_intermediate_registerExpression {
+  public let mAssemblyString : String
+  public let mRegisterAddress : U32 // xxx bit full address
 }
 
 //---------------------------------------------------------------------------------------------------
 
-abstract class @baseline_intermediate_instruction {
+abstract class Baseline_intermediate_instruction {
 
-  abstract func length () -> @U32
+  abstract func length () -> U32
 
-  abstract proc generateAssemblyCode (let @baseline_intermediate_registerExpression inSTATUSregister,
-                                      let @bitSliceTable inStatusRegisterBitSliceTable,
-                                      ?![@baseline_assembly_instruction] ioAssemblyInstructionList)
+  abstract proc generateAssemblyCode (let inSTATUSregister : Baseline_intermediate_registerExpression,
+                                      let inStatusRegisterBitSliceTable : BitSliceTable,
+                                      ?!ioAssemblyInstructionList : [Baseline_assembly_instruction])
 
-  abstract proc print (?!@String ioListFileContents)
+  abstract proc print (?!ioListFileContents : String)
 
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_NULL : @baseline_intermediate_instruction {
+class Baseline_intermediate_NULL : Baseline_intermediate_instruction {
 }
 
 //---------------------------------------------------------------------------------------------------
 
-abstract class @baseline_intermediate_pseudo : @baseline_intermediate_instruction {
+abstract class Baseline_intermediate_pseudo : Baseline_intermediate_instruction {
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_pseudo_PAGE : @baseline_intermediate_pseudo {
-  public let @U32 mPage
+class Baseline_intermediate_pseudo_PAGE : Baseline_intermediate_pseudo {
+  public let mPage : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_pseudo_LABEL : @baseline_intermediate_pseudo {
-  public let @LocatedString mLabel
+class Baseline_intermediate_pseudo_LABEL : Baseline_intermediate_pseudo {
+  public let mLabel : LocatedString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_pseudo_BEGIN_ROUTINE : @baseline_intermediate_pseudo {
-  public let @LocatedString mRoutineName
-  public let @Bool mIsRegular
+class Baseline_intermediate_pseudo_BEGIN_ROUTINE : Baseline_intermediate_pseudo {
+  public let mRoutineName : LocatedString
+  public let mIsRegular : Bool
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_pseudo_END_ROUTINE : @baseline_intermediate_pseudo {
-  public let @LocatedString mRoutineName
-  public let @U32 mPage
+class Baseline_intermediate_pseudo_END_ROUTINE : Baseline_intermediate_pseudo {
+  public let mRoutineName : LocatedString
+  public let mPage : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-abstract class @baseline_intermediate_actualInstruction : @baseline_intermediate_instruction {
-  public let @Location mInstructionLocation
+abstract class Baseline_intermediate_actualInstruction : Baseline_intermediate_instruction {
+  public let mInstructionLocation : Location
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_instruction_FD : @baseline_intermediate_actualInstruction {
-  public let @baseline_instruction_FD_base_code mInstruction
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @Bool m_W_isDestination
+class Baseline_intermediate_instruction_FD : Baseline_intermediate_actualInstruction {
+  public let mInstruction : Baseline_instruction_FD_base_code
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let m_W_isDestination : Bool
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_instruction_F : @baseline_intermediate_actualInstruction {
-  public let @baseline_F_instruction_base_code mInstruction
-  public let @baseline_intermediate_registerExpression mRegisterDescription
+class Baseline_intermediate_instruction_F : Baseline_intermediate_actualInstruction {
+  public let mInstruction : Baseline_F_instruction_base_code
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_instruction_FB : @baseline_intermediate_actualInstruction {
-  public let @baseline_bit_oriented_op mInstruction
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @U32 mBitNumber
+class Baseline_intermediate_instruction_FB : Baseline_intermediate_actualInstruction {
+  public let mInstruction : Baseline_bit_oriented_op
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let mBitNumber : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_instruction_BitTestSkip : @baseline_intermediate_actualInstruction {
-  public let @Bool mSkipIfSet
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @U32 mBitNumber
+class Baseline_intermediate_instruction_BitTestSkip : Baseline_intermediate_actualInstruction {
+  public let mSkipIfSet : Bool
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let mBitNumber : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_GOTO : @baseline_intermediate_actualInstruction {
-  public let @LocatedString mTargetLabel
+class Baseline_intermediate_GOTO : Baseline_intermediate_actualInstruction {
+  public let mTargetLabel : LocatedString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_JUMP : @baseline_intermediate_actualInstruction {
-  public let @LocatedString mTargetLabel
-  public let @U32 mCurrentPage
-  public let @U32 mTargetPage
+class Baseline_intermediate_JUMP : Baseline_intermediate_actualInstruction {
+  public let mTargetLabel : LocatedString
+  public let mCurrentPage : U32
+  public let mTargetPage : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_CALL : @baseline_intermediate_actualInstruction {
-  public let @LocatedString mTargetLabel
+class Baseline_intermediate_CALL : Baseline_intermediate_actualInstruction {
+  public let mTargetLabel : LocatedString
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_JSR : @baseline_intermediate_actualInstruction {
-  public let @LocatedString mTargetLabel
-  public let @U32 mCurrentPage
-  public let @U32 mTargetPage
+class Baseline_intermediate_JSR : Baseline_intermediate_actualInstruction {
+  public let mTargetLabel : LocatedString
+  public let mCurrentPage : U32
+  public let mTargetPage : U32
 }
 
 //----------------------------------------------------*
 
-class @baseline_intermediate_WO_OPERAND : @baseline_intermediate_actualInstruction {
-  public let @baseline_WO_OPERAND_group mInstruction
+class Baseline_intermediate_WO_OPERAND : Baseline_intermediate_actualInstruction {
+  public let mInstruction : Baseline_WO_OPERAND_group
 }
 
 //----------------------------------------------------*
 
-class @baseline_intermediate_TRIS : @baseline_intermediate_actualInstruction {
-  public let @LocatedString mOperand
-  public let @U32 mOpcode
+class Baseline_intermediate_TRIS : Baseline_intermediate_actualInstruction {
+  public let mOperand : LocatedString
+  public let mOpcode : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_instruction_literalOperation : @baseline_intermediate_actualInstruction {
-  public let @baseline_literal_instruction_opcode mInstruction
-  public let @U32 mLiteralValue
+class Baseline_intermediate_instruction_literalOperation : Baseline_intermediate_actualInstruction {
+  public let mInstruction : Baseline_literal_instruction_opcode
+  public let mLiteralValue : U32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_instruction_MNOP : @baseline_intermediate_actualInstruction {
-  public let @LocatedU32 mOccurrenceFactor
+class Baseline_intermediate_instruction_MNOP : Baseline_intermediate_actualInstruction {
+  public let mOccurrenceFactor : LocatedU32
 }
 
 //---------------------------------------------------------------------------------------------------
 
-class @baseline_intermediate_incDecRegisterInCondition : @baseline_intermediate_actualInstruction {
-  public let @baseline_intermediate_registerExpression mRegisterDescription
-  public let @String mTargetLabel
-  public let @Bool mIncrement
-  public let @Bool m_W_isDestination
-  public let @Bool mBranchIfZero
+class Baseline_intermediate_incDecRegisterInCondition : Baseline_intermediate_actualInstruction {
+  public let mRegisterDescription : Baseline_intermediate_registerExpression
+  public let mTargetLabel : String
+  public let mIncrement : Bool
+  public let m_W_isDestination : Bool
+  public let mBranchIfZero : Bool
 }
 
 //---------------------------------------------------------------------------------------------------

@@ -1,20 +1,24 @@
 indexing grammar pic18_grammar "SLR" {
-syntax pic18_syntax
-syntax pic18_start_symbol
-syntax midrange_syntax
-syntax baseline_syntax
-syntax baseline_program
-syntax pic18_bootloader_syntax
-syntax communs
+  syntax pic18_syntax
+  syntax pic18_start_symbol
+  syntax midrange_syntax
+  syntax baseline_syntax
+  syntax baseline_program
+  syntax pic18_bootloader_syntax
+  syntax communs
+  
+  <start_symbol> ()
+  label importBootloaderSpecification (
+    !outPiccoloDeviceModel : PiccoloDeviceModel,
+    !outDeviceName : String,
+    !outAccessBankSplitOffset : U32,
+    !outRamBank : RamBankTable,
+    !outRegisterTable : RegisterTable,
+    !outBootloaderReservedRAMmap : BootloaderReservedRAMmap,
+    !outBootloaderRoutineDeclarationList : [RoutineDeclaration],
+    !outUserRoutineDeclarationList : [RoutineDeclaration],
+    !outBootloaderReservedROMsize : LocatedU32
+  )
 
-<start_symbol> ()
-label importBootloaderSpecification (!@piccoloDeviceModel outPiccoloDeviceModel,
-                                     !@String outDeviceName,
-                                     !@U32 outAccessBankSplitOffset,
-                                     !@ramBankTable outRamBank,
-                                     !@registerTable outRegisterTable,
-                                     !@bootloaderReservedRAMmap outBootloaderReservedRAMmap,
-                                     ![@routineDeclaration] outBootloaderRoutineDeclarationList,
-                                     ![@routineDeclaration] outUserRoutineDeclarationList,
-                                     !@LocatedU32 outBootloaderReservedROMsize)
 }
+

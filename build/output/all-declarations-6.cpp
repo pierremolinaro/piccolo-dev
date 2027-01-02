@@ -1,7 +1,7 @@
 #include "all-declarations-6.h"
 //--------------------------------------------------------------------------------------------------
 
-GGS_dataElement::GGS_dataElement (void) :
+GGS_DataElement::GGS_DataElement (void) :
 mProperty_mDataName (),
 mProperty_mValueList (),
 mProperty_mIsByteList () {
@@ -9,7 +9,7 @@ mProperty_mIsByteList () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_dataElement::GGS_dataElement (const GGS_dataElement & inSource) :
+GGS_DataElement::GGS_DataElement (const GGS_DataElement & inSource) :
 mProperty_mDataName (inSource.mProperty_mDataName),
 mProperty_mValueList (inSource.mProperty_mValueList),
 mProperty_mIsByteList (inSource.mProperty_mIsByteList) {
@@ -17,7 +17,7 @@ mProperty_mIsByteList (inSource.mProperty_mIsByteList) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_dataElement & GGS_dataElement::operator = (const GGS_dataElement & inSource) {
+GGS_DataElement & GGS_DataElement::operator = (const GGS_DataElement & inSource) {
   mProperty_mDataName = inSource.mProperty_mDataName ;
   mProperty_mValueList = inSource.mProperty_mValueList ;
   mProperty_mIsByteList = inSource.mProperty_mIsByteList ;
@@ -26,12 +26,12 @@ GGS_dataElement & GGS_dataElement::operator = (const GGS_dataElement & inSource)
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_dataElement GGS_dataElement::init_21__21__21_ (const GGS_LocatedString & in_mDataName,
-                                                   const GGS__5B_immediatLocatedExpression_5D_ & in_mValueList,
+GGS_DataElement GGS_DataElement::init_21__21__21_ (const GGS_LocatedString & in_mDataName,
+                                                   const GGS__5B_ImmediatLocatedExpression_5D_ & in_mValueList,
                                                    const GGS_Bool & in_mIsByteList,
                                                    Compiler * inCompiler
                                                    COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_dataElement result ;
+  GGS_DataElement result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_mDataName = in_mDataName ;
   result.mProperty_mValueList = in_mValueList ;
@@ -41,13 +41,13 @@ GGS_dataElement GGS_dataElement::init_21__21__21_ (const GGS_LocatedString & in_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_dataElement::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_DataElement::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_dataElement::GGS_dataElement (const GGS_LocatedString & inOperand0,
-                                  const GGS__5B_immediatLocatedExpression_5D_ & inOperand1,
+GGS_DataElement::GGS_DataElement (const GGS_LocatedString & inOperand0,
+                                  const GGS__5B_ImmediatLocatedExpression_5D_ & inOperand1,
                                   const GGS_Bool & inOperand2) :
 mProperty_mDataName (inOperand0),
 mProperty_mValueList (inOperand1),
@@ -56,13 +56,13 @@ mProperty_mIsByteList (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_dataElement::isValid (void) const {
+bool GGS_DataElement::isValid (void) const {
   return mProperty_mDataName.isValid () && mProperty_mValueList.isValid () && mProperty_mIsByteList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_dataElement::drop (void) {
+void GGS_DataElement::drop (void) {
   mProperty_mDataName.drop () ;
   mProperty_mValueList.drop () ;
   mProperty_mIsByteList.drop () ;
@@ -70,12 +70,12 @@ void GGS_dataElement::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_dataElement::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_DataElement::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
   }else{
-    s = "@dataElement" ;
+    s = "DataElement" ;
   }
   return GGS_String (s) ;
 }
@@ -29164,7 +29164,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_configuration_5F_definition_indexing (L
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_configuration_5F_definition_ (GGS__5B_configDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_configuration_5F_definition_ (GGS__5B_ConfigDefinition_5D_ &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 46) {
   rule_communs_configuration_5F_definition_i0_(parameter_1, inLexique) ;
@@ -29187,7 +29187,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_ram_5F_definition_indexing (Lexique_pic
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_ram_5F_definition_ (GGS__5B_ramDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_ram_5F_definition_ (GGS__5B_RamDefinition_5D_ &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 48) {
   rule_communs_ram_5F_definition_i2_(parameter_1, inLexique) ;
@@ -29210,7 +29210,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_constant_5F_definition_indexing (Lexiqu
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_constant_5F_definition_ (GGS__5B_constantDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_constant_5F_definition_ (GGS__5B_ConstantDefinition_5D_ &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 49) {
   rule_communs_constant_5F_definition_i3_(parameter_1, inLexique) ;
@@ -29233,7 +29233,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_expression_indexing (Lexiq
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_expression_ (GGS_immediatExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_expression_ (GGS_ImmediatExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 50) {
   rule_communs_immediate_5F_expression_i4_(parameter_1, inLexique) ;
@@ -29256,7 +29256,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_register_5F_parsing_indexing (Lexique_p
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_register_5F_parsing_ (GGS_registerExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_register_5F_parsing_ (GGS_RegisterExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 56) {
   rule_communs_register_5F_parsing_i10_(parameter_1, inLexique) ;
@@ -29311,7 +29311,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_bit_5F_number_5F_parsing_indexing (Lexi
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_bit_5F_number_5F_parsing_ (GGS_bitNumberExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_bit_5F_number_5F_parsing_ (GGS_BitNumberExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 57 :
@@ -29343,17 +29343,17 @@ void cGrammar_pic_31__38__5F_grammar::nt_body_indexing (Lexique_piccolo_5F_lexiq
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_body_ (GGS__5B_pic_31__38_InterruptDefinition_5D_ &  parameter_1,
-                                GGS__5B_pic_31__38_RoutineDefinition_5D_ &  parameter_2,
-                                GGS__5B_pic_31__38_MacroDefinition_5D_ &  parameter_3,
+void cGrammar_pic_31__38__5F_grammar::nt_body_ (GGS__5B_Pic_31__38_InterruptDefinition_5D_ &  parameter_1,
+                                GGS__5B_Pic_31__38_RoutineDefinition_5D_ &  parameter_2,
+                                GGS__5B_Pic_31__38_MacroDefinition_5D_ &  parameter_3,
                                 GGS__5B_LocatedString_5D_ &  parameter_4,
                                 GGS__5B_LocatedString_5D_ &  parameter_5,
-                                GGS__5B_ramDefinition_5D_ &  parameter_6,
+                                GGS__5B_RamDefinition_5D_ &  parameter_6,
                                 GGS__5B_LocatedString_5D_ &  parameter_7,
-                                GGS__5B_configDefinition_5D_ &  parameter_8,
-                                GGS__5B_constantDefinition_5D_ &  parameter_9,
-                                GGS__5B_checkpic_5D_ &  parameter_10,
-                                GGS__5B_dataElement_5D_ &  parameter_11,
+                                GGS__5B_ConfigDefinition_5D_ &  parameter_8,
+                                GGS__5B_ConstantDefinition_5D_ &  parameter_9,
+                                GGS__5B_Checkpic_5D_ &  parameter_10,
+                                GGS__5B_DataElement_5D_ &  parameter_11,
                                 GGS_Bool &  parameter_12,
                                 GGS_Bool &  parameter_13,
                                 Lexique_piccolo_5F_lexique * inLexique) {
@@ -29378,7 +29378,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_checkpic_5F_definition_indexing (Lexiqu
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_checkpic_5F_definition_ (GGS__5B_checkpic_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_checkpic_5F_definition_ (GGS__5B_Checkpic_5D_ &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 1) {
   rule_pic_31__38__5F_syntax_checkpic_5F_definition_i1_(parameter_1, inLexique) ;
@@ -29407,7 +29407,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_data_5F_definition_indexing (Lexique_pi
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_data_5F_definition_ (GGS__5B_dataElement_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_data_5F_definition_ (GGS__5B_DataElement_5D_ &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 2 :
@@ -29436,10 +29436,10 @@ void cGrammar_pic_31__38__5F_grammar::nt_instruction_5F_list_indexing (Lexique_p
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_instruction_5F_list_ (GGS__5B_pic_31__38_PiccoloInstruction_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_instruction_5F_list_ (GGS__5B_Pic_31__38_PiccoloInstruction_5D_ &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
-                                GGS_labelMap &  parameter_4,
+                                GGS_LabelMap &  parameter_4,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 4) {
   rule_pic_31__38__5F_syntax_instruction_5F_list_i4_(parameter_1, parameter_2, parameter_3, parameter_4, inLexique) ;
@@ -29462,7 +29462,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_interrupt_5F_definition_indexing (Lexiq
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_interrupt_5F_definition_ (GGS__5B_pic_31__38_InterruptDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_interrupt_5F_definition_ (GGS__5B_Pic_31__38_InterruptDefinition_5D_ &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
                                 Lexique_piccolo_5F_lexique * inLexique) {
@@ -29487,7 +29487,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_routine_5F_definition_indexing (Lexique
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_routine_5F_definition_ (GGS__5B_pic_31__38_RoutineDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_routine_5F_definition_ (GGS__5B_Pic_31__38_RoutineDefinition_5D_ &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
                                 Lexique_piccolo_5F_lexique * inLexique) {
@@ -29521,7 +29521,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_factor_indexing (Lexique_p
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_factor_ (GGS_pic_31__38_ConditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_factor_ (GGS_Pic_31__38_ConditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 7 :
@@ -29553,7 +29553,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_expression_indexing (Lexiq
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_expression_ (GGS_pic_31__38_ConditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_expression_ (GGS_Pic_31__38_ConditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 10) {
   rule_pic_31__38__5F_syntax_condition_5F_expression_i10_(parameter_1, inLexique) ;
@@ -29576,7 +29576,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_term_indexing (Lexique_pic
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_term_ (GGS_pic_31__38_ConditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_condition_5F_term_ (GGS_Pic_31__38_ConditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 11) {
   rule_pic_31__38__5F_syntax_condition_5F_term_i11_(parameter_1, inLexique) ;
@@ -29608,7 +29608,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_block_5F_termination_indexing (Lexique_
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_block_5F_termination_ (GGS_abstractBlockTerminationForBlockInstruction &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_block_5F_termination_ (GGS_AbstractBlockTerminationForBlockInstruction &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 12 :
@@ -29640,10 +29640,10 @@ void cGrammar_pic_31__38__5F_grammar::nt_structured_5F_instruction_indexing (Lex
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_structured_5F_instruction_ (GGS_pic_31__38_PiccoloInstruction &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_structured_5F_instruction_ (GGS_Pic_31__38_PiccoloInstruction &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
-                                GGS_labelMap &  parameter_4,
+                                GGS_LabelMap &  parameter_4,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 15) {
   rule_pic_31__38__5F_syntax_structured_5F_instruction_i15_(parameter_1, parameter_2, parameter_3, parameter_4, inLexique) ;
@@ -29667,10 +29667,10 @@ void cGrammar_pic_31__38__5F_grammar::nt_structured_5F_if_5F_instruction_indexin
 }
 
 void cGrammar_pic_31__38__5F_grammar::nt_structured_5F_if_5F_instruction_ (const GGS_LocatedString  parameter_1,
-                                GGS_pic_31__38_PiccoloInstruction &  parameter_2,
+                                GGS_Pic_31__38_PiccoloInstruction &  parameter_2,
                                 GGS_Bool &  parameter_3,
                                 GGS_Bool &  parameter_4,
-                                GGS_labelMap &  parameter_5,
+                                GGS_LabelMap &  parameter_5,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 16) {
   rule_pic_31__38__5F_syntax_structured_5F_if_5F_instruction_i16_(parameter_1, parameter_2, parameter_3, parameter_4, parameter_5, inLexique) ;
@@ -29693,7 +29693,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_simple_5F_instruction_indexing (Lexique
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_simple_5F_instruction_ (GGS_pic_31__38_PiccoloSimpleInstruction &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_simple_5F_instruction_ (GGS_Pic_31__38_PiccoloSimpleInstruction &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 17) {
   rule_pic_31__38__5F_syntax_simple_5F_instruction_i17_(parameter_1, inLexique) ;
@@ -29748,14 +29748,14 @@ void cGrammar_pic_31__38__5F_grammar::nt_start_5F_symbol_ (Lexique_piccolo_5F_le
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_start_5F_symbol_importBootloaderSpecification (GGS_piccoloDeviceModel &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_start_5F_symbol_importBootloaderSpecification (GGS_PiccoloDeviceModel &  parameter_1,
                                 GGS_String &  parameter_2,
                                 GGS_U_33__32_ &  parameter_3,
-                                GGS_ramBankTable &  parameter_4,
-                                GGS_registerTable &  parameter_5,
-                                GGS_bootloaderReservedRAMmap &  parameter_6,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_7,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_8,
+                                GGS_RamBankTable &  parameter_4,
+                                GGS_RegisterTable &  parameter_5,
+                                GGS_BootloaderReservedRAMmap &  parameter_6,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_7,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_8,
                                 GGS_LocatedU_33__32_ &  parameter_9,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
@@ -29895,14 +29895,14 @@ void cGrammar_pic_31__38__5F_grammar::_performSourceStringParsing_ (Compiler * i
 
 void cGrammar_pic_31__38__5F_grammar::performSourceFileParsing_importBootloaderSpecification (Compiler * inCompiler,
                                 GGS_LocatedString inFilePath,
-                                GGS_piccoloDeviceModel &  parameter_1,
+                                GGS_PiccoloDeviceModel &  parameter_1,
                                 GGS_String &  parameter_2,
                                 GGS_U_33__32_ &  parameter_3,
-                                GGS_ramBankTable &  parameter_4,
-                                GGS_registerTable &  parameter_5,
-                                GGS_bootloaderReservedRAMmap &  parameter_6,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_7,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_8,
+                                GGS_RamBankTable &  parameter_4,
+                                GGS_RegisterTable &  parameter_5,
+                                GGS_BootloaderReservedRAMmap &  parameter_6,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_7,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_8,
                                 GGS_LocatedU_33__32_ &  parameter_9
                                 COMMA_LOCATION_ARGS) {
   if (inFilePath.isValid ()) {
@@ -29947,14 +29947,14 @@ void cGrammar_pic_31__38__5F_grammar::performSourceFileParsing_importBootloaderS
 void cGrammar_pic_31__38__5F_grammar::_performSourceStringParsing_importBootloaderSpecification (Compiler * inCompiler,
                                 GGS_String inSourceString,
                                 GGS_String inNameString,
-                                GGS_piccoloDeviceModel &  parameter_1,
+                                GGS_PiccoloDeviceModel &  parameter_1,
                                 GGS_String &  parameter_2,
                                 GGS_U_33__32_ &  parameter_3,
-                                GGS_ramBankTable &  parameter_4,
-                                GGS_registerTable &  parameter_5,
-                                GGS_bootloaderReservedRAMmap &  parameter_6,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_7,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_8,
+                                GGS_RamBankTable &  parameter_4,
+                                GGS_RegisterTable &  parameter_5,
+                                GGS_BootloaderReservedRAMmap &  parameter_6,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_7,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_8,
                                 GGS_LocatedU_33__32_ &  parameter_9
                                 COMMA_UNUSED_LOCATION_ARGS) {
   if (inSourceString.isValid () && inNameString.isValid ()) {
@@ -29989,7 +29989,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_declaration_5F_in_5F_ram_indexing (Lexi
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_declaration_5F_in_5F_ram_ (GGS_declarationInRam &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_declaration_5F_in_5F_ram_ (GGS_DeclarationInRam &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 47) {
   rule_communs_declaration_5F_in_5F_ram_i1_(parameter_1, inLexique) ;
@@ -30012,10 +30012,10 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_instruction_5F_list_indexin
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_instruction_5F_list_ (GGS__5B_midrange_5F_instruction_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_instruction_5F_list_ (GGS__5B_Midrange_5F_instruction_5D_ &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
-                                GGS_labelMap &  parameter_4,
+                                GGS_LabelMap &  parameter_4,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 20) {
   rule_midrange_5F_syntax_midrange_5F_instruction_5F_list_i1_(parameter_1, parameter_2, parameter_3, parameter_4, inLexique) ;
@@ -30038,7 +30038,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_interrupt_5F_definition_ind
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_interrupt_5F_definition_ (GGS__5B_midrange_5F_interruptDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_interrupt_5F_definition_ (GGS__5B_Midrange_5F_interruptDefinition_5D_ &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
                                 Lexique_piccolo_5F_lexique * inLexique) {
@@ -30063,7 +30063,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_routine_5F_definition_index
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_routine_5F_definition_ (GGS__5B_midrange_5F_routineDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_routine_5F_definition_ (GGS__5B_Midrange_5F_routineDefinition_5D_ &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
                                 Lexique_piccolo_5F_lexique * inLexique) {
@@ -30088,10 +30088,10 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_structured_5F_instruction_i
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_structured_5F_instruction_ (GGS_midrange_5F_instruction &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_structured_5F_instruction_ (GGS_Midrange_5F_instruction &  parameter_1,
                                 GGS_Bool &  parameter_2,
                                 GGS_Bool &  parameter_3,
-                                GGS_labelMap &  parameter_4,
+                                GGS_LabelMap &  parameter_4,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 23) {
   rule_midrange_5F_syntax_midrange_5F_structured_5F_instruction_i4_(parameter_1, parameter_2, parameter_3, parameter_4, inLexique) ;
@@ -30115,10 +30115,10 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_structured_5F_if_5F_instruc
 }
 
 void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_structured_5F_if_5F_instruction_ (const GGS_LocatedString  parameter_1,
-                                GGS_midrange_5F_instruction &  parameter_2,
+                                GGS_Midrange_5F_instruction &  parameter_2,
                                 GGS_Bool &  parameter_3,
                                 GGS_Bool &  parameter_4,
-                                GGS_labelMap &  parameter_5,
+                                GGS_LabelMap &  parameter_5,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 24) {
   rule_midrange_5F_syntax_midrange_5F_structured_5F_if_5F_instruction_i5_(parameter_1, parameter_2, parameter_3, parameter_4, parameter_5, inLexique) ;
@@ -30141,7 +30141,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_simple_5F_instruction_index
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_simple_5F_instruction_ (GGS_midrange_5F_instruction &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_simple_5F_instruction_ (GGS_Midrange_5F_instruction &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 25) {
   rule_midrange_5F_syntax_midrange_5F_simple_5F_instruction_i6_(parameter_1, inLexique) ;
@@ -30173,7 +30173,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_factor_indexin
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_factor_ (GGS_midrange_5F_conditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_factor_ (GGS_Midrange_5F_conditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 26 :
@@ -30205,7 +30205,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_expression_ind
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_expression_ (GGS_midrange_5F_conditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_expression_ (GGS_Midrange_5F_conditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 29) {
   rule_midrange_5F_syntax_midrange_5F_condition_5F_expression_i10_(parameter_1, inLexique) ;
@@ -30228,7 +30228,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_term_indexing 
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_term_ (GGS_midrange_5F_conditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_midrange_5F_condition_5F_term_ (GGS_Midrange_5F_conditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 30) {
   rule_midrange_5F_syntax_midrange_5F_condition_5F_term_i11_(parameter_1, inLexique) ;
@@ -30251,12 +30251,12 @@ void cGrammar_pic_31__38__5F_grammar::nt_section_5F_list_indexing (Lexique_picco
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_section_5F_list_ (GGS__5B_baseline_5F_routineDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_section_5F_list_ (GGS__5B_Baseline_5F_routineDefinition_5D_ &  parameter_1,
                                 GGS__5B_LocatedString_5D_ &  parameter_2,
-                                GGS__5B_ramDefinition_5D_ &  parameter_3,
+                                GGS__5B_RamDefinition_5D_ &  parameter_3,
                                 GGS__5B_LocatedString_5D_ &  parameter_4,
-                                GGS__5B_configDefinition_5D_ &  parameter_5,
-                                GGS__5B_constantDefinition_5D_ &  parameter_6,
+                                GGS__5B_ConfigDefinition_5D_ &  parameter_5,
+                                GGS__5B_ConstantDefinition_5D_ &  parameter_6,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 31) {
   rule_baseline_5F_syntax_section_5F_list_i0_(parameter_1, parameter_2, parameter_3, parameter_4, parameter_5, parameter_6, inLexique) ;
@@ -30279,8 +30279,8 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_instruction_5F_list_indexin
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_instruction_5F_list_ (GGS__5B_baseline_5F_instruction_5D_ &  parameter_1,
-                                GGS_labelMap &  parameter_2,
+void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_instruction_5F_list_ (GGS__5B_Baseline_5F_instruction_5D_ &  parameter_1,
+                                GGS_LabelMap &  parameter_2,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 32) {
   rule_baseline_5F_syntax_baseline_5F_instruction_5F_list_i1_(parameter_1, parameter_2, inLexique) ;
@@ -30303,7 +30303,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_routine_5F_definition_index
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_routine_5F_definition_ (GGS__5B_baseline_5F_routineDefinition_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_routine_5F_definition_ (GGS__5B_Baseline_5F_routineDefinition_5D_ &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 33) {
   rule_baseline_5F_syntax_baseline_5F_routine_5F_definition_i2_(parameter_1, inLexique) ;
@@ -30326,8 +30326,8 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_structured_5F_instruction_i
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_structured_5F_instruction_ (GGS_baseline_5F_instruction &  parameter_1,
-                                GGS_labelMap &  parameter_2,
+void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_structured_5F_instruction_ (GGS_Baseline_5F_instruction &  parameter_1,
+                                GGS_LabelMap &  parameter_2,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 34) {
   rule_baseline_5F_syntax_baseline_5F_structured_5F_instruction_i3_(parameter_1, parameter_2, inLexique) ;
@@ -30351,8 +30351,8 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_structured_5F_if_5F_instruc
 }
 
 void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_structured_5F_if_5F_instruction_ (const GGS_LocatedString  parameter_1,
-                                GGS_baseline_5F_instruction &  parameter_2,
-                                GGS_labelMap &  parameter_3,
+                                GGS_Baseline_5F_instruction &  parameter_2,
+                                GGS_LabelMap &  parameter_3,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 35) {
   rule_baseline_5F_syntax_baseline_5F_structured_5F_if_5F_instruction_i4_(parameter_1, parameter_2, parameter_3, inLexique) ;
@@ -30375,7 +30375,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_simple_5F_instruction_index
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_simple_5F_instruction_ (GGS_baseline_5F_instruction &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_simple_5F_instruction_ (GGS_Baseline_5F_instruction &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 36) {
   rule_baseline_5F_syntax_baseline_5F_simple_5F_instruction_i5_(parameter_1, inLexique) ;
@@ -30407,7 +30407,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_factor_indexin
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_factor_ (GGS_baseline_5F_conditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_factor_ (GGS_Baseline_5F_conditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   switch (inLexique->nextProductionIndex ()) {
   case 37 :
@@ -30439,7 +30439,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_expression_ind
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_expression_ (GGS_baseline_5F_conditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_expression_ (GGS_Baseline_5F_conditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 40) {
   rule_baseline_5F_syntax_baseline_5F_condition_5F_expression_i9_(parameter_1, inLexique) ;
@@ -30462,7 +30462,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_term_indexing 
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_term_ (GGS_baseline_5F_conditionExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_baseline_5F_condition_5F_term_ (GGS_Baseline_5F_conditionExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 41) {
   rule_baseline_5F_syntax_baseline_5F_condition_5F_term_i10_(parameter_1, inLexique) ;
@@ -30485,7 +30485,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_routine_5F_declaration_indexing (Lexiqu
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_routine_5F_declaration_ (GGS__5B_routineDeclaration_5D_ &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_routine_5F_declaration_ (GGS__5B_RoutineDeclaration_5D_ &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 45) {
   rule_pic_31__38__5F_bootloader_5F_syntax_routine_5F_declaration_i2_(parameter_1, inLexique) ;
@@ -30510,16 +30510,16 @@ void cGrammar_pic_31__38__5F_grammar::nt_parse_5F_bootloader_indexing (Lexique_p
 
 void cGrammar_pic_31__38__5F_grammar::nt_parse_5F_bootloader_ (GGS_LocatedString &  parameter_1,
                                 GGS_LocatedString &  parameter_2,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_3,
-                                GGS_bootloaderReservedRAMmap &  parameter_4,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_3,
+                                GGS_BootloaderReservedRAMmap &  parameter_4,
                                 GGS_LocatedU_33__32_ &  parameter_5,
-                                GGS__5B_routineDeclaration_5D_ &  parameter_6,
-                                GGS__5B_ramDefinition_5D_ &  parameter_7,
+                                GGS__5B_RoutineDeclaration_5D_ &  parameter_6,
+                                GGS__5B_RamDefinition_5D_ &  parameter_7,
                                 GGS_String &  parameter_8,
-                                GGS_piccoloDeviceModel &  parameter_9,
+                                GGS_PiccoloDeviceModel &  parameter_9,
                                 GGS_U_33__32_ &  parameter_10,
-                                GGS_ramBankTable &  parameter_11,
-                                GGS_registerTable &  parameter_12,
+                                GGS_RamBankTable &  parameter_11,
+                                GGS_RegisterTable &  parameter_12,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 43) {
   rule_pic_31__38__5F_bootloader_5F_syntax_parse_5F_bootloader_i0_(parameter_1, parameter_2, parameter_3, parameter_4, parameter_5, parameter_6, parameter_7, parameter_8, parameter_9, parameter_10, parameter_11, parameter_12, inLexique) ;
@@ -30542,7 +30542,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_bitwise_5F_term_indexing (
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_bitwise_5F_term_ (GGS_immediatExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_bitwise_5F_term_ (GGS_ImmediatExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 51) {
   rule_communs_immediate_5F_bitwise_5F_term_i5_(parameter_1, inLexique) ;
@@ -30565,7 +30565,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_bitwise_5F_factor_indexing
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_bitwise_5F_factor_ (GGS_immediatExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_bitwise_5F_factor_ (GGS_ImmediatExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 52) {
   rule_communs_immediate_5F_bitwise_5F_factor_i6_(parameter_1, inLexique) ;
@@ -30588,7 +30588,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_term_indexing (Lexique_pic
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_term_ (GGS_immediatExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_term_ (GGS_ImmediatExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 53) {
   rule_communs_immediate_5F_term_i7_(parameter_1, inLexique) ;
@@ -30611,7 +30611,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_factor_indexing (Lexique_p
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_factor_ (GGS_immediatExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_factor_ (GGS_ImmediatExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 54) {
   rule_communs_immediate_5F_factor_i8_(parameter_1, inLexique) ;
@@ -30634,7 +30634,7 @@ void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_primary_indexing (Lexique_
   }
 }
 
-void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_primary_ (GGS_immediatExpression &  parameter_1,
+void cGrammar_pic_31__38__5F_grammar::nt_immediate_5F_primary_ (GGS_ImmediatExpression &  parameter_1,
                                 Lexique_piccolo_5F_lexique * inLexique) {
   if (inLexique->nextProductionIndex () == 55) {
   rule_communs_immediate_5F_primary_i9_(parameter_1, inLexique) ;

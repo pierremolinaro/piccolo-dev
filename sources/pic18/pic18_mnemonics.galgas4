@@ -2,7 +2,7 @@
 
 //----------------------------------------------------*
 
-func @pic18RegisterComparison.mnemonic () -> @String {
+func Pic18RegisterComparison.mnemonic () -> String {
   switch self
     case notEqual : result = "!="
     case equal    : result = "=="
@@ -15,7 +15,7 @@ func @pic18RegisterComparison.mnemonic () -> @String {
 
 //----------------------------------------------------*
 
-func @conditional_branch.condition () -> @String {
+func Conditional_branch.condition () -> String {
   switch self
     case bz   : result = "Z"
     case bnz  : result = "NZ"
@@ -30,8 +30,8 @@ func @conditional_branch.condition () -> @String {
 
 //----------------------------------------------------*
 
-func @pic18InstructionWithNoOperandKind.assemblyCode
-  () -> @String {
+func Pic18InstructionWithNoOperandKind.assemblyCode
+  () -> String {
   switch self
   case clrwdt : result = "CLRWDT"
   case daw : result = "DAW"
@@ -45,7 +45,7 @@ func @pic18InstructionWithNoOperandKind.assemblyCode
 
 //----------------------------------------------------*
 
-func @FA_instruction_base_code.mnemonic () -> @String {
+func FA_instruction_base_code.mnemonic () -> String {
   switch self
     case clrf   : result = "CLRF"
     case cpfseq : result = "CPFSEQ"
@@ -61,7 +61,7 @@ func @FA_instruction_base_code.mnemonic () -> @String {
 
 //----------------------------------------------------*
 
-func @bit_oriented_op.mnemonic  () -> @String {
+func Bit_oriented_op.mnemonic  () -> String {
   switch self
     case bcf : result = "BCF"
     case bsf : result = "BSF"
@@ -71,7 +71,7 @@ func @bit_oriented_op.mnemonic  () -> @String {
 
 //----------------------------------------------------*
 
-func @conditional_branch.mnemonic  () -> @String {
+func Conditional_branch.mnemonic  () -> String {
   switch self
     case bz   : result = "BZ"
     case bnz  : result = "BNZ"
@@ -86,7 +86,7 @@ func @conditional_branch.mnemonic  () -> @String {
 
 //----------------------------------------------------*
 
-func @literal_instruction_opcode.mnemonic () -> @String {
+func Literal_instruction_opcode.mnemonic () -> String {
   switch self
     case addlw : result = "ADDLW"
     case andlw : result = "ANDLW"
@@ -100,7 +100,7 @@ func @literal_instruction_opcode.mnemonic () -> @String {
 
 //----------------------------------------------------*
 
-func @tableAccessOption.mnemonic  () -> @String {
+func TableAccessOption.mnemonic  () -> String {
   switch self
     case simpleAccess  : result = "*"
     case postIncrement : result = "*+"

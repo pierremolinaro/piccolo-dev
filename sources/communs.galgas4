@@ -2,31 +2,31 @@ syntax communs : piccolo_lexique {
 
 //----------------------------------------------------*
 
-rule <configuration_definition> (?![@configDefinition] ioConfigDefinitionList) {
+rule <configuration_definition> (?!ioConfigDefinitionList : [ConfigDefinition]) {
   $configuration$
-  let defLocation = @Location.here
-  var settingList = [@configSetting] ()
+  let defLocation = Location.here
+  var settingList = [ConfigSetting] ()
   ${$
   repeat
   while
-    $identifier$ (?let @LocatedString settingName)
+    $identifier$ (?let settingName : LocatedString)
     $:$
-    let @LocatedString settingValue
+    let settingValue : LocatedString
     select
       $identifier$ (? settingValue)
     or
       $literal_string$ (? settingValue)
     end
-    settingList ++= @(settingName, settingValue)
+    settingList ++= .(settingName, settingValue)
   end
   $}$
-  ioConfigDefinitionList ++= @(defLocation, settingList)
+  ioConfigDefinitionList ++= .(defLocation, settingList)
 }
 
 //----------------------------------------------------*
 
-rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
-  let @registerProtection protection
+rule <declaration_in_ram> (!outDeclaration : DeclarationInRam ) {
+  let protection : RegisterProtection
   select
     protection = .publicRegister
   or
@@ -37,32 +37,32 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
     protection = .privateRegister
   end
   $byte$
-  $identifier$ (?let @LocatedString name )indexing (variableDeclaration)
-  let @immediatExpression sizeExpression
+  $identifier$ (?let name : LocatedString )indexing (variableDeclaration)
+  let sizeExpression : ImmediatExpression
   select
-    sizeExpression = @immediatInteger ( @(1, .here))
+    sizeExpression = ImmediatInteger ( .(1, .here))
   or
     $[$
     <immediate_expression> (?sizeExpression)
     $]$
   end
-  var bitSliceTable = @bitSliceTable ()
-  var @String bitDefinitionString
+  var bitSliceTable = BitSliceTable ()
+  var bitDefinitionString : String
   select
     bitDefinitionString = ""
   or
     $<$
     bitDefinitionString = " <"
-    var @S32 sliceIndex = 8
+    var sliceIndex : S32 = 8
     repeat
      select
-        var @U32 sliceWidth = 0 // Means undefined
+        var sliceWidth : U32 = 0 // Means undefined
         repeat
-          var @U32 sliceBase = 0
+          var sliceBase : U32 = 0
           if sliceIndex >= 0 then
             sliceBase = sliceIndex.u32
           end
-          $identifier$ (?let @LocatedString sliceName)
+          $identifier$ (?let sliceName : LocatedString)
           select
             if (sliceWidth != 0) & (sliceWidth != 1) then
               error sliceName:"a slice of 1 bit is expected for '" + sliceName + "'"
@@ -71,7 +71,7 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
             bitDefinitionString += sliceName.string
           or
             $[$
-            $integer$ (?let @LocatedU32 sliceSize)
+            $integer$ (?let sliceSize : LocatedU32)
             if (sliceWidth != 0) & (sliceWidth != sliceSize.u32) then
               error sliceName:"a slice of " + sliceWidth.string + " bits is expected for '" + sliceName + "'"
             end
@@ -80,7 +80,7 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
             bitDefinitionString += sliceName.string + "[" + sliceSize.u32.string + "]"
             $]$
           end
-          var @U32 base = 0
+          var base : U32 = 0
           if sliceIndex >= sliceWidth.s32 then
             base = sliceIndex.u32 - sliceWidth
           end
@@ -99,7 +99,7 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
         if bitCount.u32 == 0 then
           error bitCount.location: "the bit count should be > 0"
         end
-        for * in 0 ..< bitCount.u32
+        for _ in 0 ..< bitCount.u32
           do bitDefinitionString += "-"
           between bitDefinitionString += ", "
         end
@@ -115,166 +115,166 @@ rule <declaration_in_ram> (!@declarationInRam outDeclaration ) {
     $>$
     bitDefinitionString += ">"
   end
-  outDeclaration = @byteDeclarationInRam (name, sizeExpression, bitSliceTable, bitDefinitionString, protection)
+  outDeclaration = ByteDeclarationInRam (name, sizeExpression, bitSliceTable, bitDefinitionString, protection)
 }
 
 //----------------------------------------------------*
 
 rule <ram_definition>
-  (?![@ramDefinition] ioRamDefinitionList
+  (?!ioRamDefinitionList : [RamDefinition]
 ) {
   $ram$
-  $identifier$ (?let @LocatedString bankName)
+  $identifier$ (?let bankName : LocatedString)
   ${$
-  var declarationInRamList = [@declarationInRam] ()
+  var declarationInRamList = [DeclarationInRam] ()
   repeat
   while
-    <declaration_in_ram> (?let @declarationInRam declaration)
+    <declaration_in_ram> (?let DeclarationInRam declaration)
     declarationInRamList ++= declaration
   end
-  ioRamDefinitionList ++= @(bankName, declarationInRamList)
+  ioRamDefinitionList ++= .(bankName, declarationInRamList)
   $}$
 }
 
 //----------------------------------------------------*
 
 rule <constant_definition>
-  (?![@constantDefinition] ioConstantDefinitionList ) {
+  (?!ioConstantDefinitionList : [ConstantDefinition] ) {
   $const$
-  $identifier$ (?let @LocatedString constantName )indexing (constantDeclaration)
+  $identifier$ (?let constantName : LocatedString )indexing (constantDeclaration)
   $=$
-  <immediate_expression> (?let @immediatExpression expression)
-  ioConstantDefinitionList ++= @(constantName, expression)
+  <immediate_expression> (?let ImmediatExpression expression)
+  ioConstantDefinitionList ++= .(constantName, expression)
 }
 
 //----------------------------------------------------*
 
-rule <immediate_expression> (!@immediatExpression outExpression ) {
+rule <immediate_expression> (!outExpression : ImmediatExpression ) {
   <immediate_bitwise_term> (?outExpression)
   repeat
   while
     $|$
-    <immediate_bitwise_term> (?let @immediatExpression rightExpression)
-    outExpression = @immediatOr ( outExpression,  rightExpression)
+    <immediate_bitwise_term> (?let ImmediatExpression rightExpression)
+    outExpression = ImmediatOr ( outExpression,  rightExpression)
   while
     $^$
-    <immediate_bitwise_term> (?let @immediatExpression rightExpression)
-    outExpression = @immediatXor ( outExpression,  rightExpression)
+    <immediate_bitwise_term> (?let ImmediatExpression rightExpression)
+    outExpression = ImmediatXor ( outExpression,  rightExpression)
   end
 }
 
 //----------------------------------------------------*
 
-rule  <immediate_bitwise_term> (!@immediatExpression outExpression ) {
+rule  <immediate_bitwise_term> (!outExpression : ImmediatExpression ) {
   <immediate_bitwise_factor> (?outExpression)
   repeat
   while
     $&$
     <immediate_bitwise_factor> (?let rightExpression)
-    outExpression = @immediatAnd ( outExpression,  rightExpression)
+    outExpression = ImmediatAnd ( outExpression,  rightExpression)
   end
 }
 
 //----------------------------------------------------*
 
-rule <immediate_bitwise_factor> (!@immediatExpression outExpression ) {
+rule <immediate_bitwise_factor> (!outExpression : ImmediatExpression ) {
   <immediate_term> (?outExpression)
   select
   or
     $==$
     <immediate_term> (?let rightExpression)
-    outExpression = @immediatEqualTest ( outExpression,  rightExpression)
+    outExpression = ImmediatEqualTest ( outExpression,  rightExpression)
   or
     $!=$
     <immediate_term> (?let rightExpression)
-    outExpression = @immediatNotEqualTest ( outExpression,  rightExpression)
+    outExpression = ImmediatNotEqualTest ( outExpression,  rightExpression)
   or
     $>=$
     <immediate_term> (?let rightExpression)
-    outExpression = @immediatGreaterOrEqualTest ( outExpression,  rightExpression)
+    outExpression = ImmediatGreaterOrEqualTest ( outExpression,  rightExpression)
   or
     $<=$
     <immediate_term> (?let rightExpression)
-    outExpression = @immediatLowerOrEqualTest ( outExpression,  rightExpression)
+    outExpression = ImmediatLowerOrEqualTest ( outExpression,  rightExpression)
   or
     $>$
     <immediate_term> (?let rightExpression)
-    outExpression = @immediatGreaterTest ( outExpression,  rightExpression)
+    outExpression = ImmediatGreaterTest ( outExpression,  rightExpression)
   or
     $<$
     <immediate_term> (?let rightExpression)
-    outExpression = @immediatLowerTest ( outExpression,  rightExpression)
+    outExpression = ImmediatLowerTest ( outExpression,  rightExpression)
   end
 }
 
 //----------------------------------------------------*
 
-rule <immediate_term> (!@immediatExpression outExpression ) {
+rule <immediate_term> (!outExpression : ImmediatExpression ) {
   <immediate_factor> (?outExpression)
   repeat
   while
     $+$
     <immediate_factor> (?let rightExpression)
-    outExpression = @immediatAdd ( outExpression,  rightExpression)
+    outExpression = ImmediatAdd ( outExpression,  rightExpression)
   while
     $-$
     <immediate_factor> (?let rightExpression)
-    outExpression = @immediatSub ( outExpression,  rightExpression)
+    outExpression = ImmediatSub ( outExpression,  rightExpression)
   while
     $<<$
     <immediate_factor> (?let rightExpression)
-    outExpression = @immediatLeftShift ( outExpression,  rightExpression)
+    outExpression = ImmediatLeftShift ( outExpression,  rightExpression)
   while
     $>>$
     <immediate_factor> (?let rightExpression)
-    outExpression = @immediatRightShift ( outExpression,  rightExpression)
+    outExpression = ImmediatRightShift ( outExpression,  rightExpression)
   end
 }
 
 //----------------------------------------------------*
 
-rule <immediate_factor> (!@immediatExpression outExpression ) {
+rule <immediate_factor> (!outExpression : ImmediatExpression ) {
   <immediate_primary> (?outExpression)
   repeat
   while
     $*$
     <immediate_primary> (?let rightExpression)
-    outExpression = @immediatMul ( outExpression,  rightExpression)
+    outExpression = ImmediatMul ( outExpression,  rightExpression)
   while
     $%$
     <immediate_primary> (?let rightExpression)
-    outExpression = @immediatMod ( outExpression,  rightExpression)
+    outExpression = ImmediatMod ( outExpression,  rightExpression)
   while
     $/$
     <immediate_primary> (?let rightExpression)
-    outExpression = @immediatDiv ( outExpression,  rightExpression)
+    outExpression = ImmediatDiv ( outExpression,  rightExpression)
   end
 }
 
 
 //----------------------------------------------------*
 
-rule <immediate_primary> (!@immediatExpression outExpression ) {
+rule <immediate_primary> (!outExpression : ImmediatExpression ) {
   select
     $-$
     <immediate_primary> (?let expression)
-    outExpression = @immediatNegate ( expression)
+    outExpression = ImmediatNegate ( expression)
   or
     $~$
     <immediate_primary> (?let expression)
-    outExpression = @immediatComplement ( expression)
+    outExpression = ImmediatComplement ( expression)
   or
-    $integer$ (?let @LocatedU32 constant)
-    outExpression = @immediatInteger ( constant)
+    $integer$ (?let constant : LocatedU32)
+    outExpression = ImmediatInteger ( constant)
   or
-    $literal_char$ (?let @LocatedChar literalCharValue)
-    outExpression = @immediatInteger ( @LocatedU32 ( literalCharValue.char.u32, literalCharValue.location))
+    $literal_char$ (?let literalCharValue : LocatedChar)
+    outExpression = ImmediatInteger ( LocatedU32 ( literalCharValue.char.u32, literalCharValue.location))
   or
-    $identifier$ (?let @LocatedString registerName )indexing (variableUse)
-    let @immediatExpression offset
-    let @Location endOfOffsetExpression
+    $identifier$ (?let registerName : LocatedString )indexing (variableUse)
+    let offset : ImmediatExpression
+    let endOfOffsetExpression : Location
     select
-      offset = @immediatInteger ( @(0, .here))
+      offset = ImmediatInteger ( .(0, .here))
       endOfOffsetExpression = .here
     or
       $[$
@@ -282,41 +282,41 @@ rule <immediate_primary> (!@immediatExpression outExpression ) {
       endOfOffsetExpression = .here
       $]$
     end
-    let registerExpression = @registerExpression (
+    let registerExpression = RegisterExpression (
       registerName,
       offset,
       endOfOffsetExpression
     )
-    outExpression = @immediatRegister ( registerExpression)
+    outExpression = ImmediatRegister ( registerExpression)
   or
     $($
     <immediate_expression> (?outExpression)
     $)$
   or
-    $identifier$ (?let @LocatedString registerName)
+    $identifier$ (?let registerName : LocatedString)
     $($
-    var sliceExpressionList = [@immediatSliceExpression] ()
+    var sliceExpressionList = [ImmediatSliceExpression] ()
     repeat
-      $identifier$ (?let @LocatedString sliceName)
+      $identifier$ (?let sliceName : LocatedString)
       $:$
       <immediate_expression> (?let expression)
-      sliceExpressionList ++= @(sliceName, expression)
+      sliceExpressionList ++= .(sliceName, expression)
     while
       $,$
     end
     $)$
-    outExpression = @immediatSlice (registerName, sliceExpressionList)
+    outExpression = ImmediatSlice (registerName, sliceExpressionList)
   end
 }
 
 //----------------------------------------------------*
 
-rule <register_parsing> (!@registerExpression outRegisterExpression ) {
-  $identifier$ (?let @LocatedString registerName )indexing (variableUse)
-  let @immediatExpression offset
-  let @Location endOfOffsetExpression
+rule <register_parsing> (!outRegisterExpression : RegisterExpression ) {
+  $identifier$ (?let registerName : LocatedString )indexing (variableUse)
+  let offset : ImmediatExpression
+  let endOfOffsetExpression : Location
   select
-    offset = @immediatInteger ( @(0, .here))
+    offset = ImmediatInteger ( .(0, .here))
     endOfOffsetExpression = .here
   or
     $[$
@@ -324,7 +324,7 @@ rule <register_parsing> (!@registerExpression outRegisterExpression ) {
     endOfOffsetExpression = .here
     $]$
   end
-  outRegisterExpression = @registerExpression (
+  outRegisterExpression = RegisterExpression (
     registerName,
     offset,
     endOfOffsetExpression
@@ -333,39 +333,39 @@ rule <register_parsing> (!@registerExpression outRegisterExpression ) {
 
 //----------------------------------------------------*
 
-rule <bit_number_parsing> (!@bitNumberExpression outBitNumber ) {
-  $identifier$ (?let @LocatedString bitNumberLabel)
-  let @LocatedU32 bitIndex
+rule <bit_number_parsing> (!outBitNumber : BitNumberExpression ) {
+  $identifier$ (?let bitNumberLabel : LocatedString)
+  let bitIndex : LocatedU32
   select
-    bitIndex = @LocatedU32 ( 0, @Location.here)
+    bitIndex = LocatedU32 ( 0, Location.here)
   or
     $[$
     $integer$ (? bitIndex)
     $]$
   end
-  outBitNumber = @bitNumberLabelValue (bitNumberLabel, bitIndex)
+  outBitNumber = BitNumberLabelValue (bitNumberLabel, bitIndex)
 }
 
 //----------------------------------------------------*
 
-rule <bit_number_parsing> (!@bitNumberExpression outBitNumber ) {
+rule <bit_number_parsing> (!outBitNumber : BitNumberExpression ) {
   $integer$ (?let bitIndex)
-  outBitNumber = @bitNumberLiteralValue (bitIndex)
+  outBitNumber = BitNumberLiteralValue (bitIndex)
 }
 
 //----------------------------------------------------*
 
-rule <bit_number_parsing> (!@bitNumberExpression outBitNumber ) {
+rule <bit_number_parsing> (!outBitNumber : BitNumberExpression ) {
   $($
   <immediate_expression> (?let bitNumberExpression)
-  let endOfExpression = @Location.here
+  let endOfExpression = Location.here
   $)$
-  outBitNumber = @bitNumberLiteralExpression (bitNumberExpression, endOfExpression)
+  outBitNumber = BitNumberLiteralExpression (bitNumberExpression, endOfExpression)
 }
 
 //----------------------------------------------------*
 
-rule <optional_w_as_dest> (!@Bool out_W_isDestination ) {
+rule <optional_w_as_dest> (!out_W_isDestination : Bool ) {
   select
     out_W_isDestination = false
   or

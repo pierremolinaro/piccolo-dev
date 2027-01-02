@@ -1,38 +1,38 @@
 #include "all-declarations-4.h"
 //--------------------------------------------------------------------------------------------------
-//  Map type @declaredRoutineMap
+//  Map type DeclaredRoutineMap
 //--------------------------------------------------------------------------------------------------
 
 #include "GenericMapRoot.h"
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap::GGS_declaredRoutineMap (void) :
+GGS_DeclaredRoutineMap::GGS_DeclaredRoutineMap (void) :
 mSharedRoot () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap::~ GGS_declaredRoutineMap (void) {
+GGS_DeclaredRoutineMap::~ GGS_DeclaredRoutineMap (void) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap::GGS_declaredRoutineMap (const GGS_declaredRoutineMap & inSource) :
+GGS_DeclaredRoutineMap::GGS_DeclaredRoutineMap (const GGS_DeclaredRoutineMap & inSource) :
 mSharedRoot (inSource.mSharedRoot) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap & GGS_declaredRoutineMap::operator = (const GGS_declaredRoutineMap & inSource) {
+GGS_DeclaredRoutineMap & GGS_DeclaredRoutineMap::operator = (const GGS_DeclaredRoutineMap & inSource) {
   mSharedRoot = inSource.mSharedRoot ;
   return * this ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap GGS_declaredRoutineMap::init (LOCATION_ARGS) {
-  GGS_declaredRoutineMap result ;
+GGS_DeclaredRoutineMap GGS_DeclaredRoutineMap::init (LOCATION_ARGS) {
+  GGS_DeclaredRoutineMap result ;
   result.build (THERE) ;
   return result ;
 }
@@ -40,7 +40,7 @@ GGS_declaredRoutineMap GGS_declaredRoutineMap::init (LOCATION_ARGS) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_String GGS_declaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
+GGS_String GGS_DeclaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) const {
   String s ;
   if (!isValid ()) {
     s = "<not built>" ;
@@ -57,7 +57,7 @@ GGS_String GGS_declaredRoutineMap::getter_description (UNUSED_LOCATION_ARGS) con
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool GGS_declaredRoutineMap::getter_contains (const GGS_String & inKey
+GGS_Bool GGS_DeclaredRoutineMap::getter_contains (const GGS_String & inKey
                                                   COMMA_UNUSED_LOCATION_ARGS) const {
   GGS_Bool result ;
   if (isValid () && inKey.isValid ()) {
@@ -68,7 +68,7 @@ GGS_Bool GGS_declaredRoutineMap::getter_contains (const GGS_String & inKey
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_U_33__32_ GGS_declaredRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
+GGS_U_33__32_ GGS_DeclaredRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_U_33__32_ result ;
   if (isValid ()) {
     result = GGS_U_33__32_ (uint32_t (mSharedRoot->count ())) ;
@@ -78,12 +78,12 @@ GGS_U_33__32_ GGS_declaredRoutineMap::getter_count (UNUSED_LOCATION_ARGS) const 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Location GGS_declaredRoutineMap::getter_locationForKey (const GGS_String & inKey,
+GGS_Location GGS_DeclaredRoutineMap::getter_locationForKey (const GGS_String & inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) const {
   GGS_Location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_DeclaredRoutineMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -98,7 +98,7 @@ GGS_Location GGS_declaredRoutineMap::getter_locationForKey (const GGS_String & i
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_LocatedString_5D_ GGS_declaredRoutineMap::getter_keyList (LOCATION_ARGS) const {
+GGS__5B_LocatedString_5D_ GGS_DeclaredRoutineMap::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_LocatedString_5D_ result ;
   if (isValid ()) {
     result = GGS__5B_LocatedString_5D_::init (THERE) ;
@@ -109,31 +109,31 @@ GGS__5B_LocatedString_5D_ GGS_declaredRoutineMap::getter_keyList (LOCATION_ARGS)
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_declaredRoutineMap::isValid (void) const {
+bool GGS_DeclaredRoutineMap::isValid (void) const {
   return mSharedRoot.isNotNil () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::drop (void)  {
+void GGS_DeclaredRoutineMap::drop (void)  {
   mSharedRoot.setToNil () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_declaredRoutineMap_2D_element>>::make (THERE) ;
+void GGS_DeclaredRoutineMap::build (LOCATION_ARGS) {
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_DeclaredRoutineMap_5F_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::performInsert (const GGS_declaredRoutineMap_2D_element & inElement,
+void GGS_DeclaredRoutineMap::performInsert (const GGS_DeclaredRoutineMap_5F_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_declaredRoutineMap_2D_element>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_DeclaredRoutineMap_5F_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -158,18 +158,18 @@ void GGS_declaredRoutineMap::performInsert (const GGS_declaredRoutineMap_2D_elem
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element>
-GGS_declaredRoutineMap::infoForKey (const String & inKey) const {
+const SharedGenericPtrWithValueSemantics <GGS_DeclaredRoutineMap_5F_element>
+GGS_DeclaredRoutineMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_DeclaredRoutineMap_5F_element> () ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-int32_t GGS_declaredRoutineMap::count (void) const  {
+int32_t GGS_DeclaredRoutineMap::count (void) const  {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->count () ;
   }else{
@@ -179,18 +179,18 @@ int32_t GGS_declaredRoutineMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element>>
-GGS_declaredRoutineMap::sortedInfoArray (void) const {
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_DeclaredRoutineMap_5F_element>>
+GGS_DeclaredRoutineMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_DeclaredRoutineMap_5F_element>> () ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_StringSet GGS_declaredRoutineMap::getter_keySet (Compiler * inCompiler
+GGS_StringSet GGS_DeclaredRoutineMap::getter_keySet (Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) const {
   GGS_StringSet result ;
   if (isValid ()) {
@@ -202,23 +202,23 @@ GGS_StringSet GGS_declaredRoutineMap::getter_keySet (Compiler * inCompiler
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::findNearestKey (const String & inKey,
+void GGS_DeclaredRoutineMap::findNearestKey (const String & inKey,
                                   GenericUniqueArray <String> & outNearestKeyArray) const {
   mSharedRoot->findNearestKey (inKey, outNearestKeyArray) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2D_element_3F_ GGS_declaredRoutineMap::readSubscript__3F_ (const class GGS_String & inKey,
+GGS_DeclaredRoutineMap_5F_element_3F_ GGS_DeclaredRoutineMap::readSubscript__3F_ (const class GGS_String & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_declaredRoutineMap_2D_element_3F_ result ;
+  GGS_DeclaredRoutineMap_5F_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_DeclaredRoutineMap_5F_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_declaredRoutineMap_2D_element_3F_::init_nil () ;
+      result = GGS_DeclaredRoutineMap_5F_element_3F_::init_nil () ;
     }else{
-      GGS_declaredRoutineMap_2D_element element ;
+      GGS_DeclaredRoutineMap_5F_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mRequiredBank = info->mProperty_mRequiredBank ;
       element.mProperty_mReturnedBank = info->mProperty_mReturnedBank ;
@@ -233,15 +233,15 @@ GGS_declaredRoutineMap_2D_element_3F_ GGS_declaredRoutineMap::readSubscript__3F_
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_insertKey (GGS_LocatedString inLKey,
+void GGS_DeclaredRoutineMap::setter_insertKey (GGS_LocatedString inLKey,
                                                GGS_LocatedU_33__32_ inArgument0,
                                                GGS_LocatedU_33__32_ inArgument1,
                                                GGS_Bool inArgument2,
                                                GGS_Bool inArgument3,
-                                               GGS__5B_pic_31__38_PiccoloInstruction_5D_ inArgument4,
+                                               GGS__5B_Pic_31__38_PiccoloInstruction_5D_ inArgument4,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) {
-  const GGS_declaredRoutineMap_2D_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
+  const GGS_DeclaredRoutineMap_5F_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
   const char * kInsertErrorMessage = "the '%K' routine is already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -249,15 +249,15 @@ void GGS_declaredRoutineMap::setter_insertKey (GGS_LocatedString inLKey,
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::method_searchKey (GGS_LocatedString inLKey,
+void GGS_DeclaredRoutineMap::method_searchKey (GGS_LocatedString inLKey,
                                                GGS_LocatedU_33__32_ & outArgument0,
                                                GGS_LocatedU_33__32_ & outArgument1,
                                                GGS_Bool & outArgument2,
                                                GGS_Bool & outArgument3,
-                                               GGS__5B_pic_31__38_PiccoloInstruction_5D_ & outArgument4,
+                                               GGS__5B_Pic_31__38_PiccoloInstruction_5D_ & outArgument4,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_declaredRoutineMap_2D_element> info ;
+  SharedGenericPtrWithValueSemantics <GGS_DeclaredRoutineMap_5F_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -284,14 +284,14 @@ void GGS_declaredRoutineMap::method_searchKey (GGS_LocatedString inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMRequiredBankForKey (GGS_LocatedU_33__32_ inValue,
+void GGS_DeclaredRoutineMap::setter_setMRequiredBankForKey (GGS_LocatedU_33__32_ inValue,
                                                             GGS_String inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_declaredRoutineMap_2D_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_DeclaredRoutineMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -304,14 +304,14 @@ void GGS_declaredRoutineMap::setter_setMRequiredBankForKey (GGS_LocatedU_33__32_
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMReturnedBankForKey (GGS_LocatedU_33__32_ inValue,
+void GGS_DeclaredRoutineMap::setter_setMReturnedBankForKey (GGS_LocatedU_33__32_ inValue,
                                                             GGS_String inKey,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_declaredRoutineMap_2D_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_DeclaredRoutineMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -324,14 +324,14 @@ void GGS_declaredRoutineMap::setter_setMReturnedBankForKey (GGS_LocatedU_33__32_
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMPreservesBankForKey (GGS_Bool inValue,
+void GGS_DeclaredRoutineMap::setter_setMPreservesBankForKey (GGS_Bool inValue,
                                                              GGS_String inKey,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_declaredRoutineMap_2D_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_DeclaredRoutineMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -344,14 +344,14 @@ void GGS_declaredRoutineMap::setter_setMPreservesBankForKey (GGS_Bool inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMIsNoReturnForKey (GGS_Bool inValue,
+void GGS_DeclaredRoutineMap::setter_setMIsNoReturnForKey (GGS_Bool inValue,
                                                           GGS_String inKey,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_declaredRoutineMap_2D_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_DeclaredRoutineMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -364,14 +364,14 @@ void GGS_declaredRoutineMap::setter_setMIsNoReturnForKey (GGS_Bool inValue,
 }
 //--------------------------------------------------------------------------------------------------
 
-void GGS_declaredRoutineMap::setter_setMInstructionListForKey (GGS__5B_pic_31__38_PiccoloInstruction_5D_ inValue,
+void GGS_DeclaredRoutineMap::setter_setMInstructionListForKey (GGS__5B_Pic_31__38_PiccoloInstruction_5D_ inValue,
                                                                GGS_String inKey,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) {
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_declaredRoutineMap_2D_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_DeclaredRoutineMap_5F_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -383,10 +383,10 @@ void GGS_declaredRoutineMap::setter_setMInstructionListForKey (GGS__5B_pic_31__3
   }
 }
 //--------------------------------------------------------------------------------------------------
-//  Down Enumerator for @declaredRoutineMap
+//  Down Enumerator for DeclaredRoutineMap
 //--------------------------------------------------------------------------------------------------
 
-DownEnumerator_declaredRoutineMap::DownEnumerator_declaredRoutineMap (const GGS_declaredRoutineMap & inMap) :
+DownEnumerator_DeclaredRoutineMap::DownEnumerator_DeclaredRoutineMap (const GGS_DeclaredRoutineMap & inMap) :
 mInfoArray (inMap.sortedInfoArray ()),
 mIndex (0) {
   mIndex = mInfoArray.count () - 1 ;
@@ -394,135 +394,135 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2D_element DownEnumerator_declaredRoutineMap::current (LOCATION_ARGS) const {
+GGS_DeclaredRoutineMap_5F_element DownEnumerator_DeclaredRoutineMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedString DownEnumerator_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString DownEnumerator_DeclaredRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedU_33__32_ DownEnumerator_declaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_DeclaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRequiredBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedU_33__32_ DownEnumerator_declaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ DownEnumerator_DeclaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mReturnedBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool DownEnumerator_declaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
+GGS_Bool DownEnumerator_DeclaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPreservesBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool DownEnumerator_declaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
+GGS_Bool DownEnumerator_DeclaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsNoReturn ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_PiccoloInstruction_5D_ DownEnumerator_declaredRoutineMap::current_mInstructionList (LOCATION_ARGS) const {
+GGS__5B_Pic_31__38_PiccoloInstruction_5D_ DownEnumerator_DeclaredRoutineMap::current_mInstructionList (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mInstructionList ;
 }
 
 //--------------------------------------------------------------------------------------------------
-//  Up Enumerator for @declaredRoutineMap
+//  Up Enumerator for DeclaredRoutineMap
 //--------------------------------------------------------------------------------------------------
 
-UpEnumerator_declaredRoutineMap::UpEnumerator_declaredRoutineMap (const GGS_declaredRoutineMap & inMap) :
+UpEnumerator_DeclaredRoutineMap::UpEnumerator_DeclaredRoutineMap (const GGS_DeclaredRoutineMap & inMap) :
 mInfoArray (inMap.sortedInfoArray ()),
 mIndex (0) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_declaredRoutineMap_2D_element UpEnumerator_declaredRoutineMap::current (LOCATION_ARGS) const {
+GGS_DeclaredRoutineMap_5F_element UpEnumerator_DeclaredRoutineMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedString UpEnumerator_declaredRoutineMap::current_lkey (LOCATION_ARGS) const {
+GGS_LocatedString UpEnumerator_DeclaredRoutineMap::current_lkey (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_lkey ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedU_33__32_ UpEnumerator_declaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_DeclaredRoutineMap::current_mRequiredBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mRequiredBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_LocatedU_33__32_ UpEnumerator_declaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
+GGS_LocatedU_33__32_ UpEnumerator_DeclaredRoutineMap::current_mReturnedBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mReturnedBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool UpEnumerator_declaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
+GGS_Bool UpEnumerator_DeclaredRoutineMap::current_mPreservesBank (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mPreservesBank ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_Bool UpEnumerator_declaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
+GGS_Bool UpEnumerator_DeclaredRoutineMap::current_mIsNoReturn (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mIsNoReturn ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_pic_31__38_PiccoloInstruction_5D_ UpEnumerator_declaredRoutineMap::current_mInstructionList (LOCATION_ARGS) const {
+GGS__5B_Pic_31__38_PiccoloInstruction_5D_ UpEnumerator_DeclaredRoutineMap::current_mInstructionList (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE)->mProperty_mInstructionList ;
 }
 
 
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @pic18PiccoloInstruction.performInlining
+//   Extension proc Pic18PiccoloInstruction.performInlining
 //--------------------------------------------------------------------------------------------------
 
-void cPtr_pic_31__38_PiccoloInstruction::method_performInlining (const GGS_StringSet /* constinArgument__5F_inInlinedRoutineSet */,
-                                                                 const GGS_declaredRoutineMap /* constinArgument__5F_inDeclaredRoutineMap */,
+void cPtr_Pic_31__38_PiccoloInstruction::method_performInlining (const GGS_StringSet /* constinArgument__5F_inInlinedRoutineSet */,
+                                                                 const GGS_DeclaredRoutineMap /* constinArgument__5F_inDeclaredRoutineMap */,
                                                                  const GGS_StringSet /* constinArgument__5F_inCurrentlyInlinedRoutineSet */,
-                                                                 GGS__5B_pic_31__38_PiccoloInstruction_5D_ & ioArgument_ioInstructionList,
+                                                                 GGS__5B_Pic_31__38_PiccoloInstruction_5D_ & ioArgument_ioInstructionList,
                                                                  Compiler * /* inCompiler */
                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  const GGS_pic_31__38_PiccoloInstruction temp_0 = this ;
+  const GGS_Pic_31__38_PiccoloInstruction temp_0 = this ;
   ioArgument_ioInstructionList.plusPlusAssignOperation (temp_0  COMMA_SOURCE_FILE ("pic18_routine_inlining.galgas4", 20)) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_performInlining (cPtr_pic_31__38_PiccoloInstruction * inObject,
+void callExtensionMethod_performInlining (cPtr_Pic_31__38_PiccoloInstruction * inObject,
                                           const GGS_StringSet constin__5F_inInlinedRoutineSet,
-                                          const GGS_declaredRoutineMap constin__5F_inDeclaredRoutineMap,
+                                          const GGS_DeclaredRoutineMap constin__5F_inDeclaredRoutineMap,
                                           const GGS_StringSet constin__5F_inCurrentlyInlinedRoutineSet,
-                                          GGS__5B_pic_31__38_PiccoloInstruction_5D_ & io_ioInstructionList,
+                                          GGS__5B_Pic_31__38_PiccoloInstruction_5D_ & io_ioInstructionList,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
   if (nullptr != inObject) {
-    macroValidSharedObject (inObject, cPtr_pic_31__38_PiccoloInstruction) ;
+    macroValidSharedObject (inObject, cPtr_Pic_31__38_PiccoloInstruction) ;
     inObject->method_performInlining (constin__5F_inInlinedRoutineSet, constin__5F_inDeclaredRoutineMap, constin__5F_inCurrentlyInlinedRoutineSet, io_ioInstructionList, inCompiler COMMA_THERE) ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
-//   Filewrapper embeddedDevices
+//   Filewrapper EmbeddedDevices
 //--------------------------------------------------------------------------------------------------
 
 //--- File '/10F200.piccoloDevice'
 
-const char * gWrapperFileContent_288_embeddedDevices = 
+const char * gWrapperFileContent_288_EmbeddedDevices = 
   "controller PIC10F200 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 256 ;\n"
@@ -569,17 +569,17 @@ const char * gWrapperFileContent_288_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_288_embeddedDevices (
+const RegularFileWrapper gWrapperFile_288_EmbeddedDevices (
   "10F200.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1151, // Text length
-  gWrapperFileContent_288_embeddedDevices
+  gWrapperFileContent_288_EmbeddedDevices
 ) ;
 
 //--- File '/10F202.piccoloDevice'
 
-const char * gWrapperFileContent_117_embeddedDevices = 
+const char * gWrapperFileContent_117_EmbeddedDevices = 
   "controller PIC10F202 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -625,17 +625,17 @@ const char * gWrapperFileContent_117_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_117_embeddedDevices (
+const RegularFileWrapper gWrapperFile_117_EmbeddedDevices (
   "10F202.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1120, // Text length
-  gWrapperFileContent_117_embeddedDevices
+  gWrapperFileContent_117_EmbeddedDevices
 ) ;
 
 //--- File '/10F204.piccoloDevice'
 
-const char * gWrapperFileContent_273_embeddedDevices = 
+const char * gWrapperFileContent_273_EmbeddedDevices = 
   "controller PIC10F204 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 256 ;\n"
@@ -684,17 +684,17 @@ const char * gWrapperFileContent_273_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_273_embeddedDevices (
+const RegularFileWrapper gWrapperFile_273_EmbeddedDevices (
   "10F204.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1223, // Text length
-  gWrapperFileContent_273_embeddedDevices
+  gWrapperFileContent_273_EmbeddedDevices
 ) ;
 
 //--- File '/10F206.piccoloDevice'
 
-const char * gWrapperFileContent_127_embeddedDevices = 
+const char * gWrapperFileContent_127_EmbeddedDevices = 
   "controller PIC10F206 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -742,17 +742,17 @@ const char * gWrapperFileContent_127_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_127_embeddedDevices (
+const RegularFileWrapper gWrapperFile_127_EmbeddedDevices (
   "10F206.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1192, // Text length
-  gWrapperFileContent_127_embeddedDevices
+  gWrapperFileContent_127_EmbeddedDevices
 ) ;
 
 //--- File '/10F220.piccoloDevice'
 
-const char * gWrapperFileContent_445_embeddedDevices = 
+const char * gWrapperFileContent_445_EmbeddedDevices = 
   "controller PIC10F220 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 256 ;\n"
@@ -808,17 +808,17 @@ const char * gWrapperFileContent_445_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_445_embeddedDevices (
+const RegularFileWrapper gWrapperFile_445_EmbeddedDevices (
   "10F220.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1461, // Text length
-  gWrapperFileContent_445_embeddedDevices
+  gWrapperFileContent_445_EmbeddedDevices
 ) ;
 
 //--- File '/10F222.piccoloDevice'
 
-const char * gWrapperFileContent_74_embeddedDevices = 
+const char * gWrapperFileContent_74_EmbeddedDevices = 
   "controller PIC10F222 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -873,17 +873,17 @@ const char * gWrapperFileContent_74_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_74_embeddedDevices (
+const RegularFileWrapper gWrapperFile_74_EmbeddedDevices (
   "10F222.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1430, // Text length
-  gWrapperFileContent_74_embeddedDevices
+  gWrapperFileContent_74_EmbeddedDevices
 ) ;
 
 //--- File '/12C508.piccoloDevice'
 
-const char * gWrapperFileContent_79_embeddedDevices = 
+const char * gWrapperFileContent_79_EmbeddedDevices = 
   "controller PIC12C508 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -931,17 +931,17 @@ const char * gWrapperFileContent_79_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_79_embeddedDevices (
+const RegularFileWrapper gWrapperFile_79_EmbeddedDevices (
   "12C508.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1270, // Text length
-  gWrapperFileContent_79_embeddedDevices
+  gWrapperFileContent_79_EmbeddedDevices
 ) ;
 
 //--- File '/12C508A.piccoloDevice'
 
-const char * gWrapperFileContent_381_embeddedDevices = 
+const char * gWrapperFileContent_381_EmbeddedDevices = 
   "controller PIC12C508A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -989,17 +989,17 @@ const char * gWrapperFileContent_381_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_381_embeddedDevices (
+const RegularFileWrapper gWrapperFile_381_EmbeddedDevices (
   "12C508A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1265, // Text length
-  gWrapperFileContent_381_embeddedDevices
+  gWrapperFileContent_381_EmbeddedDevices
 ) ;
 
 //--- File '/12C509.piccoloDevice'
 
-const char * gWrapperFileContent_411_embeddedDevices = 
+const char * gWrapperFileContent_411_EmbeddedDevices = 
   "controller PIC12C509 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -1049,17 +1049,17 @@ const char * gWrapperFileContent_411_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_411_embeddedDevices (
+const RegularFileWrapper gWrapperFile_411_EmbeddedDevices (
   "12C509.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1386, // Text length
-  gWrapperFileContent_411_embeddedDevices
+  gWrapperFileContent_411_EmbeddedDevices
 ) ;
 
 //--- File '/12C509A.piccoloDevice'
 
-const char * gWrapperFileContent_458_embeddedDevices = 
+const char * gWrapperFileContent_458_EmbeddedDevices = 
   "controller PIC12C509A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -1109,17 +1109,17 @@ const char * gWrapperFileContent_458_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_458_embeddedDevices (
+const RegularFileWrapper gWrapperFile_458_EmbeddedDevices (
   "12C509A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1381, // Text length
-  gWrapperFileContent_458_embeddedDevices
+  gWrapperFileContent_458_EmbeddedDevices
 ) ;
 
 //--- File '/12C671.piccoloDevice'
 
-const char * gWrapperFileContent_367_embeddedDevices = 
+const char * gWrapperFileContent_367_EmbeddedDevices = 
   "controller PIC12C671 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -1213,17 +1213,17 @@ const char * gWrapperFileContent_367_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_367_embeddedDevices (
+const RegularFileWrapper gWrapperFile_367_EmbeddedDevices (
   "12C671.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2722, // Text length
-  gWrapperFileContent_367_embeddedDevices
+  gWrapperFileContent_367_EmbeddedDevices
 ) ;
 
 //--- File '/12C672.piccoloDevice'
 
-const char * gWrapperFileContent_449_embeddedDevices = 
+const char * gWrapperFileContent_449_EmbeddedDevices = 
   "controller PIC12C672 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -1317,17 +1317,17 @@ const char * gWrapperFileContent_449_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_449_embeddedDevices (
+const RegularFileWrapper gWrapperFile_449_EmbeddedDevices (
   "12C672.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2738, // Text length
-  gWrapperFileContent_449_embeddedDevices
+  gWrapperFileContent_449_EmbeddedDevices
 ) ;
 
 //--- File '/12CE518.piccoloDevice'
 
-const char * gWrapperFileContent_164_embeddedDevices = 
+const char * gWrapperFileContent_164_EmbeddedDevices = 
   "controller PIC12CE518 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -1375,17 +1375,17 @@ const char * gWrapperFileContent_164_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_164_embeddedDevices (
+const RegularFileWrapper gWrapperFile_164_EmbeddedDevices (
   "12CE518.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1269, // Text length
-  gWrapperFileContent_164_embeddedDevices
+  gWrapperFileContent_164_EmbeddedDevices
 ) ;
 
 //--- File '/12CE519.piccoloDevice'
 
-const char * gWrapperFileContent_328_embeddedDevices = 
+const char * gWrapperFileContent_328_EmbeddedDevices = 
   "controller PIC12CE519 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -1435,17 +1435,17 @@ const char * gWrapperFileContent_328_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_328_embeddedDevices (
+const RegularFileWrapper gWrapperFile_328_EmbeddedDevices (
   "12CE519.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1385, // Text length
-  gWrapperFileContent_328_embeddedDevices
+  gWrapperFileContent_328_EmbeddedDevices
 ) ;
 
 //--- File '/12CE673.piccoloDevice'
 
-const char * gWrapperFileContent_125_embeddedDevices = 
+const char * gWrapperFileContent_125_EmbeddedDevices = 
   "controller PIC12CE673 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -1539,17 +1539,17 @@ const char * gWrapperFileContent_125_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_125_embeddedDevices (
+const RegularFileWrapper gWrapperFile_125_EmbeddedDevices (
   "12CE673.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2727, // Text length
-  gWrapperFileContent_125_embeddedDevices
+  gWrapperFileContent_125_EmbeddedDevices
 ) ;
 
 //--- File '/12CE674.piccoloDevice'
 
-const char * gWrapperFileContent_210_embeddedDevices = 
+const char * gWrapperFileContent_210_EmbeddedDevices = 
   "controller PIC12CE674 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -1643,17 +1643,17 @@ const char * gWrapperFileContent_210_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_210_embeddedDevices (
+const RegularFileWrapper gWrapperFile_210_EmbeddedDevices (
   "12CE674.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2743, // Text length
-  gWrapperFileContent_210_embeddedDevices
+  gWrapperFileContent_210_EmbeddedDevices
 ) ;
 
 //--- File '/12CR509A.piccoloDevice'
 
-const char * gWrapperFileContent_59_embeddedDevices = 
+const char * gWrapperFileContent_59_EmbeddedDevices = 
   "controller PIC12CR509A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -1703,17 +1703,17 @@ const char * gWrapperFileContent_59_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_59_embeddedDevices (
+const RegularFileWrapper gWrapperFile_59_EmbeddedDevices (
   "12CR509A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1382, // Text length
-  gWrapperFileContent_59_embeddedDevices
+  gWrapperFileContent_59_EmbeddedDevices
 ) ;
 
 //--- File '/12F508.piccoloDevice'
 
-const char * gWrapperFileContent_103_embeddedDevices = 
+const char * gWrapperFileContent_103_EmbeddedDevices = 
   "controller PIC12F508 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -1761,17 +1761,17 @@ const char * gWrapperFileContent_103_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_103_embeddedDevices (
+const RegularFileWrapper gWrapperFile_103_EmbeddedDevices (
   "12F508.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1276, // Text length
-  gWrapperFileContent_103_embeddedDevices
+  gWrapperFileContent_103_EmbeddedDevices
 ) ;
 
 //--- File '/12F509.piccoloDevice'
 
-const char * gWrapperFileContent_321_embeddedDevices = 
+const char * gWrapperFileContent_321_EmbeddedDevices = 
   "controller PIC12F509 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -1821,17 +1821,17 @@ const char * gWrapperFileContent_321_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_321_embeddedDevices (
+const RegularFileWrapper gWrapperFile_321_EmbeddedDevices (
   "12F509.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1394, // Text length
-  gWrapperFileContent_321_embeddedDevices
+  gWrapperFileContent_321_EmbeddedDevices
 ) ;
 
 //--- File '/12F510.piccoloDevice'
 
-const char * gWrapperFileContent_415_embeddedDevices = 
+const char * gWrapperFileContent_415_EmbeddedDevices = 
   "controller PIC12F510 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -1893,17 +1893,17 @@ const char * gWrapperFileContent_415_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_415_embeddedDevices (
+const RegularFileWrapper gWrapperFile_415_EmbeddedDevices (
   "12F510.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1796, // Text length
-  gWrapperFileContent_415_embeddedDevices
+  gWrapperFileContent_415_EmbeddedDevices
 ) ;
 
 //--- File '/12F519.piccoloDevice'
 
-const char * gWrapperFileContent_280_embeddedDevices = 
+const char * gWrapperFileContent_280_EmbeddedDevices = 
   "controller PIC12F519 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -1968,17 +1968,17 @@ const char * gWrapperFileContent_280_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_280_embeddedDevices (
+const RegularFileWrapper gWrapperFile_280_EmbeddedDevices (
   "12F519.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1911, // Text length
-  gWrapperFileContent_280_embeddedDevices
+  gWrapperFileContent_280_EmbeddedDevices
 ) ;
 
 //--- File '/12F609.piccoloDevice'
 
-const char * gWrapperFileContent_5_embeddedDevices = 
+const char * gWrapperFileContent_5_EmbeddedDevices = 
   "controller PIC12F609 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -2103,17 +2103,17 @@ const char * gWrapperFileContent_5_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_5_embeddedDevices (
+const RegularFileWrapper gWrapperFile_5_EmbeddedDevices (
   "12F609.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4271, // Text length
-  gWrapperFileContent_5_embeddedDevices
+  gWrapperFileContent_5_EmbeddedDevices
 ) ;
 
 //--- File '/12F615.piccoloDevice'
 
-const char * gWrapperFileContent_283_embeddedDevices = 
+const char * gWrapperFileContent_283_EmbeddedDevices = 
   "controller PIC12F615 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -2275,17 +2275,17 @@ const char * gWrapperFileContent_283_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_283_embeddedDevices (
+const RegularFileWrapper gWrapperFile_283_EmbeddedDevices (
   "12F615.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4969, // Text length
-  gWrapperFileContent_283_embeddedDevices
+  gWrapperFileContent_283_EmbeddedDevices
 ) ;
 
 //--- File '/12F629.piccoloDevice'
 
-const char * gWrapperFileContent_208_embeddedDevices = 
+const char * gWrapperFileContent_208_EmbeddedDevices = 
   "controller PIC12F629 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -2418,17 +2418,17 @@ const char * gWrapperFileContent_208_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_208_embeddedDevices (
+const RegularFileWrapper gWrapperFile_208_EmbeddedDevices (
   "12F629.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4391, // Text length
-  gWrapperFileContent_208_embeddedDevices
+  gWrapperFileContent_208_EmbeddedDevices
 ) ;
 
 //--- File '/12F635.piccoloDevice'
 
-const char * gWrapperFileContent_428_embeddedDevices = 
+const char * gWrapperFileContent_428_EmbeddedDevices = 
   "controller PIC12F635 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -2600,17 +2600,17 @@ const char * gWrapperFileContent_428_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_428_embeddedDevices (
+const RegularFileWrapper gWrapperFile_428_EmbeddedDevices (
   "12F635.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5016, // Text length
-  gWrapperFileContent_428_embeddedDevices
+  gWrapperFileContent_428_EmbeddedDevices
 ) ;
 
 //--- File '/12F675.piccoloDevice'
 
-const char * gWrapperFileContent_358_embeddedDevices = 
+const char * gWrapperFileContent_358_EmbeddedDevices = 
   "controller PIC12F675 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -2754,17 +2754,17 @@ const char * gWrapperFileContent_358_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_358_embeddedDevices (
+const RegularFileWrapper gWrapperFile_358_EmbeddedDevices (
   "12F675.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4586, // Text length
-  gWrapperFileContent_358_embeddedDevices
+  gWrapperFileContent_358_EmbeddedDevices
 ) ;
 
 //--- File '/12F683.piccoloDevice'
 
-const char * gWrapperFileContent_216_embeddedDevices = 
+const char * gWrapperFileContent_216_EmbeddedDevices = 
   "controller PIC12F683 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -2940,17 +2940,17 @@ const char * gWrapperFileContent_216_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_216_embeddedDevices (
+const RegularFileWrapper gWrapperFile_216_EmbeddedDevices (
   "12F683.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5479, // Text length
-  gWrapperFileContent_216_embeddedDevices
+  gWrapperFileContent_216_EmbeddedDevices
 ) ;
 
 //--- File '/12HV609.piccoloDevice'
 
-const char * gWrapperFileContent_231_embeddedDevices = 
+const char * gWrapperFileContent_231_EmbeddedDevices = 
   "controller PIC12HV609 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -3075,17 +3075,17 @@ const char * gWrapperFileContent_231_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_231_embeddedDevices (
+const RegularFileWrapper gWrapperFile_231_EmbeddedDevices (
   "12HV609.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4272, // Text length
-  gWrapperFileContent_231_embeddedDevices
+  gWrapperFileContent_231_EmbeddedDevices
 ) ;
 
 //--- File '/12HV615.piccoloDevice'
 
-const char * gWrapperFileContent_440_embeddedDevices = 
+const char * gWrapperFileContent_440_EmbeddedDevices = 
   "controller PIC12HV615 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -3247,17 +3247,17 @@ const char * gWrapperFileContent_440_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_440_embeddedDevices (
+const RegularFileWrapper gWrapperFile_440_EmbeddedDevices (
   "12HV615.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4970, // Text length
-  gWrapperFileContent_440_embeddedDevices
+  gWrapperFileContent_440_EmbeddedDevices
 ) ;
 
 //--- File '/16C432.piccoloDevice'
 
-const char * gWrapperFileContent_146_embeddedDevices = 
+const char * gWrapperFileContent_146_EmbeddedDevices = 
   "controller PIC16C432 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -3352,17 +3352,17 @@ const char * gWrapperFileContent_146_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_146_embeddedDevices (
+const RegularFileWrapper gWrapperFile_146_EmbeddedDevices (
   "16C432.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2711, // Text length
-  gWrapperFileContent_146_embeddedDevices
+  gWrapperFileContent_146_EmbeddedDevices
 ) ;
 
 //--- File '/16C433.piccoloDevice'
 
-const char * gWrapperFileContent_351_embeddedDevices = 
+const char * gWrapperFileContent_351_EmbeddedDevices = 
   "controller PIC16C433 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -3457,17 +3457,17 @@ const char * gWrapperFileContent_351_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_351_embeddedDevices (
+const RegularFileWrapper gWrapperFile_351_EmbeddedDevices (
   "16C433.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2806, // Text length
-  gWrapperFileContent_351_embeddedDevices
+  gWrapperFileContent_351_EmbeddedDevices
 ) ;
 
 //--- File '/16C505.piccoloDevice'
 
-const char * gWrapperFileContent_112_embeddedDevices = 
+const char * gWrapperFileContent_112_EmbeddedDevices = 
   "controller PIC16C505 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -3525,17 +3525,17 @@ const char * gWrapperFileContent_112_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_112_embeddedDevices (
+const RegularFileWrapper gWrapperFile_112_EmbeddedDevices (
   "16C505.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1803, // Text length
-  gWrapperFileContent_112_embeddedDevices
+  gWrapperFileContent_112_EmbeddedDevices
 ) ;
 
 //--- File '/16C54.piccoloDevice'
 
-const char * gWrapperFileContent_54_embeddedDevices = 
+const char * gWrapperFileContent_54_EmbeddedDevices = 
   "controller PIC16C54 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -3580,17 +3580,17 @@ const char * gWrapperFileContent_54_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_54_embeddedDevices (
+const RegularFileWrapper gWrapperFile_54_EmbeddedDevices (
   "16C54.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1114, // Text length
-  gWrapperFileContent_54_embeddedDevices
+  gWrapperFileContent_54_EmbeddedDevices
 ) ;
 
 //--- File '/16C54A.piccoloDevice'
 
-const char * gWrapperFileContent_319_embeddedDevices = 
+const char * gWrapperFileContent_319_EmbeddedDevices = 
   "controller PIC16C54A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -3635,17 +3635,17 @@ const char * gWrapperFileContent_319_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_319_embeddedDevices (
+const RegularFileWrapper gWrapperFile_319_EmbeddedDevices (
   "16C54A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1115, // Text length
-  gWrapperFileContent_319_embeddedDevices
+  gWrapperFileContent_319_EmbeddedDevices
 ) ;
 
 //--- File '/16C54C.piccoloDevice'
 
-const char * gWrapperFileContent_202_embeddedDevices = 
+const char * gWrapperFileContent_202_EmbeddedDevices = 
   "controller PIC16C54C {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -3690,17 +3690,17 @@ const char * gWrapperFileContent_202_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_202_embeddedDevices (
+const RegularFileWrapper gWrapperFile_202_EmbeddedDevices (
   "16C54C.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1124, // Text length
-  gWrapperFileContent_202_embeddedDevices
+  gWrapperFileContent_202_EmbeddedDevices
 ) ;
 
 //--- File '/16C55.piccoloDevice'
 
-const char * gWrapperFileContent_377_embeddedDevices = 
+const char * gWrapperFileContent_377_EmbeddedDevices = 
   "controller PIC16C55 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -3748,17 +3748,17 @@ const char * gWrapperFileContent_377_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_377_embeddedDevices (
+const RegularFileWrapper gWrapperFile_377_EmbeddedDevices (
   "16C55.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1186, // Text length
-  gWrapperFileContent_377_embeddedDevices
+  gWrapperFileContent_377_EmbeddedDevices
 ) ;
 
 //--- File '/16C554.piccoloDevice'
 
-const char * gWrapperFileContent_384_embeddedDevices = 
+const char * gWrapperFileContent_384_EmbeddedDevices = 
   "controller PIC16C554 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -3831,17 +3831,17 @@ const char * gWrapperFileContent_384_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_384_embeddedDevices (
+const RegularFileWrapper gWrapperFile_384_EmbeddedDevices (
   "16C554.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1997, // Text length
-  gWrapperFileContent_384_embeddedDevices
+  gWrapperFileContent_384_EmbeddedDevices
 ) ;
 
 //--- File '/16C557.piccoloDevice'
 
-const char * gWrapperFileContent_471_embeddedDevices = 
+const char * gWrapperFileContent_471_EmbeddedDevices = 
   "controller PIC16C557 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -3923,17 +3923,17 @@ const char * gWrapperFileContent_471_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_471_embeddedDevices (
+const RegularFileWrapper gWrapperFile_471_EmbeddedDevices (
   "16C557.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2375, // Text length
-  gWrapperFileContent_471_embeddedDevices
+  gWrapperFileContent_471_EmbeddedDevices
 ) ;
 
 //--- File '/16C558.piccoloDevice'
 
-const char * gWrapperFileContent_179_embeddedDevices = 
+const char * gWrapperFileContent_179_EmbeddedDevices = 
   "controller PIC16C558 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -4008,17 +4008,17 @@ const char * gWrapperFileContent_179_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_179_embeddedDevices (
+const RegularFileWrapper gWrapperFile_179_EmbeddedDevices (
   "16C558.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2160, // Text length
-  gWrapperFileContent_179_embeddedDevices
+  gWrapperFileContent_179_EmbeddedDevices
 ) ;
 
 //--- File '/16C55A.piccoloDevice'
 
-const char * gWrapperFileContent_284_embeddedDevices = 
+const char * gWrapperFileContent_284_EmbeddedDevices = 
   "controller PIC16C55A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -4066,17 +4066,17 @@ const char * gWrapperFileContent_284_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_284_embeddedDevices (
+const RegularFileWrapper gWrapperFile_284_EmbeddedDevices (
   "16C55A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1196, // Text length
-  gWrapperFileContent_284_embeddedDevices
+  gWrapperFileContent_284_EmbeddedDevices
 ) ;
 
 //--- File '/16C56.piccoloDevice'
 
-const char * gWrapperFileContent_461_embeddedDevices = 
+const char * gWrapperFileContent_461_EmbeddedDevices = 
   "controller PIC16C56 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -4121,17 +4121,17 @@ const char * gWrapperFileContent_461_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_461_embeddedDevices (
+const RegularFileWrapper gWrapperFile_461_EmbeddedDevices (
   "16C56.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1115, // Text length
-  gWrapperFileContent_461_embeddedDevices
+  gWrapperFileContent_461_EmbeddedDevices
 ) ;
 
 //--- File '/16C56A.piccoloDevice'
 
-const char * gWrapperFileContent_406_embeddedDevices = 
+const char * gWrapperFileContent_406_EmbeddedDevices = 
   "controller PIC16C56A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -4176,17 +4176,17 @@ const char * gWrapperFileContent_406_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_406_embeddedDevices (
+const RegularFileWrapper gWrapperFile_406_EmbeddedDevices (
   "16C56A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1125, // Text length
-  gWrapperFileContent_406_embeddedDevices
+  gWrapperFileContent_406_EmbeddedDevices
 ) ;
 
 //--- File '/16C57.piccoloDevice'
 
-const char * gWrapperFileContent_37_embeddedDevices = 
+const char * gWrapperFileContent_37_EmbeddedDevices = 
   "controller PIC16C57 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -4238,17 +4238,17 @@ const char * gWrapperFileContent_37_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_37_embeddedDevices (
+const RegularFileWrapper gWrapperFile_37_EmbeddedDevices (
   "16C57.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1469, // Text length
-  gWrapperFileContent_37_embeddedDevices
+  gWrapperFileContent_37_EmbeddedDevices
 ) ;
 
 //--- File '/16C57C.piccoloDevice'
 
-const char * gWrapperFileContent_100_embeddedDevices = 
+const char * gWrapperFileContent_100_EmbeddedDevices = 
   "controller PIC16C57C {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -4300,17 +4300,17 @@ const char * gWrapperFileContent_100_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_100_embeddedDevices (
+const RegularFileWrapper gWrapperFile_100_EmbeddedDevices (
   "16C57C.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1479, // Text length
-  gWrapperFileContent_100_embeddedDevices
+  gWrapperFileContent_100_EmbeddedDevices
 ) ;
 
 //--- File '/16C58A.piccoloDevice'
 
-const char * gWrapperFileContent_472_embeddedDevices = 
+const char * gWrapperFileContent_472_EmbeddedDevices = 
   "controller PIC16C58A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -4359,17 +4359,17 @@ const char * gWrapperFileContent_472_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_472_embeddedDevices (
+const RegularFileWrapper gWrapperFile_472_EmbeddedDevices (
   "16C58A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1380, // Text length
-  gWrapperFileContent_472_embeddedDevices
+  gWrapperFileContent_472_EmbeddedDevices
 ) ;
 
 //--- File '/16C58B.piccoloDevice'
 
-const char * gWrapperFileContent_383_embeddedDevices = 
+const char * gWrapperFileContent_383_EmbeddedDevices = 
   "controller PIC16C58B {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -4418,17 +4418,17 @@ const char * gWrapperFileContent_383_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_383_embeddedDevices (
+const RegularFileWrapper gWrapperFile_383_EmbeddedDevices (
   "16C58B.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1389, // Text length
-  gWrapperFileContent_383_embeddedDevices
+  gWrapperFileContent_383_EmbeddedDevices
 ) ;
 
 //--- File '/16C620.piccoloDevice'
 
-const char * gWrapperFileContent_227_embeddedDevices = 
+const char * gWrapperFileContent_227_EmbeddedDevices = 
   "controller PIC16C620 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -4518,17 +4518,17 @@ const char * gWrapperFileContent_227_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_227_embeddedDevices (
+const RegularFileWrapper gWrapperFile_227_EmbeddedDevices (
   "16C620.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2571, // Text length
-  gWrapperFileContent_227_embeddedDevices
+  gWrapperFileContent_227_EmbeddedDevices
 ) ;
 
 //--- File '/16C620A.piccoloDevice'
 
-const char * gWrapperFileContent_234_embeddedDevices = 
+const char * gWrapperFileContent_234_EmbeddedDevices = 
   "controller PIC16C620A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -4618,17 +4618,17 @@ const char * gWrapperFileContent_234_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_234_embeddedDevices (
+const RegularFileWrapper gWrapperFile_234_EmbeddedDevices (
   "16C620A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2587, // Text length
-  gWrapperFileContent_234_embeddedDevices
+  gWrapperFileContent_234_EmbeddedDevices
 ) ;
 
 //--- File '/16C621.piccoloDevice'
 
-const char * gWrapperFileContent_282_embeddedDevices = 
+const char * gWrapperFileContent_282_EmbeddedDevices = 
   "controller PIC16C621 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -4719,17 +4719,17 @@ const char * gWrapperFileContent_282_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_282_embeddedDevices (
+const RegularFileWrapper gWrapperFile_282_EmbeddedDevices (
   "16C621.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2668, // Text length
-  gWrapperFileContent_282_embeddedDevices
+  gWrapperFileContent_282_EmbeddedDevices
 ) ;
 
 //--- File '/16C621A.piccoloDevice'
 
-const char * gWrapperFileContent_118_embeddedDevices = 
+const char * gWrapperFileContent_118_EmbeddedDevices = 
   "controller PIC16C621A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -4820,17 +4820,17 @@ const char * gWrapperFileContent_118_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_118_embeddedDevices (
+const RegularFileWrapper gWrapperFile_118_EmbeddedDevices (
   "16C621A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2682, // Text length
-  gWrapperFileContent_118_embeddedDevices
+  gWrapperFileContent_118_EmbeddedDevices
 ) ;
 
 //--- File '/16C622.piccoloDevice'
 
-const char * gWrapperFileContent_309_embeddedDevices = 
+const char * gWrapperFileContent_309_EmbeddedDevices = 
   "controller PIC16C622 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -4922,17 +4922,17 @@ const char * gWrapperFileContent_309_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_309_embeddedDevices (
+const RegularFileWrapper gWrapperFile_309_EmbeddedDevices (
   "16C622.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2739, // Text length
-  gWrapperFileContent_309_embeddedDevices
+  gWrapperFileContent_309_EmbeddedDevices
 ) ;
 
 //--- File '/16C622A.piccoloDevice'
 
-const char * gWrapperFileContent_16_embeddedDevices = 
+const char * gWrapperFileContent_16_EmbeddedDevices = 
   "controller PIC16C622A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -5025,17 +5025,17 @@ const char * gWrapperFileContent_16_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_16_embeddedDevices (
+const RegularFileWrapper gWrapperFile_16_EmbeddedDevices (
   "16C622A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2786, // Text length
-  gWrapperFileContent_16_embeddedDevices
+  gWrapperFileContent_16_EmbeddedDevices
 ) ;
 
 //--- File '/16C62A.piccoloDevice'
 
-const char * gWrapperFileContent_62_embeddedDevices = 
+const char * gWrapperFileContent_62_EmbeddedDevices = 
   "controller PIC16C62A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -5166,17 +5166,17 @@ const char * gWrapperFileContent_62_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_62_embeddedDevices (
+const RegularFileWrapper gWrapperFile_62_EmbeddedDevices (
   "16C62A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3409, // Text length
-  gWrapperFileContent_62_embeddedDevices
+  gWrapperFileContent_62_EmbeddedDevices
 ) ;
 
 //--- File '/16C62B.piccoloDevice'
 
-const char * gWrapperFileContent_42_embeddedDevices = 
+const char * gWrapperFileContent_42_EmbeddedDevices = 
   "controller PIC16C62B {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -5307,17 +5307,17 @@ const char * gWrapperFileContent_42_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_42_embeddedDevices (
+const RegularFileWrapper gWrapperFile_42_EmbeddedDevices (
   "16C62B.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3413, // Text length
-  gWrapperFileContent_42_embeddedDevices
+  gWrapperFileContent_42_EmbeddedDevices
 ) ;
 
 //--- File '/16C63.piccoloDevice'
 
-const char * gWrapperFileContent_136_embeddedDevices = 
+const char * gWrapperFileContent_136_EmbeddedDevices = 
   "controller PIC16C63 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -5476,17 +5476,17 @@ const char * gWrapperFileContent_136_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_136_embeddedDevices (
+const RegularFileWrapper gWrapperFile_136_EmbeddedDevices (
   "16C63.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3934, // Text length
-  gWrapperFileContent_136_embeddedDevices
+  gWrapperFileContent_136_EmbeddedDevices
 ) ;
 
 //--- File '/16C63A.piccoloDevice'
 
-const char * gWrapperFileContent_29_embeddedDevices = 
+const char * gWrapperFileContent_29_EmbeddedDevices = 
   "controller PIC16C63A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -5645,17 +5645,17 @@ const char * gWrapperFileContent_29_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_29_embeddedDevices (
+const RegularFileWrapper gWrapperFile_29_EmbeddedDevices (
   "16C63A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3939, // Text length
-  gWrapperFileContent_29_embeddedDevices
+  gWrapperFileContent_29_EmbeddedDevices
 ) ;
 
 //--- File '/16C642.piccoloDevice'
 
-const char * gWrapperFileContent_262_embeddedDevices = 
+const char * gWrapperFileContent_262_EmbeddedDevices = 
   "controller PIC16C642 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -5756,17 +5756,17 @@ const char * gWrapperFileContent_262_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_262_embeddedDevices (
+const RegularFileWrapper gWrapperFile_262_EmbeddedDevices (
   "16C642.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3102, // Text length
-  gWrapperFileContent_262_embeddedDevices
+  gWrapperFileContent_262_EmbeddedDevices
 ) ;
 
 //--- File '/16C64A.piccoloDevice'
 
-const char * gWrapperFileContent_1_embeddedDevices = 
+const char * gWrapperFileContent_1_EmbeddedDevices = 
   "controller PIC16C64A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -5907,17 +5907,17 @@ const char * gWrapperFileContent_1_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_1_embeddedDevices (
+const RegularFileWrapper gWrapperFile_1_EmbeddedDevices (
   "16C64A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3671, // Text length
-  gWrapperFileContent_1_embeddedDevices
+  gWrapperFileContent_1_EmbeddedDevices
 ) ;
 
 //--- File '/16C65A.piccoloDevice'
 
-const char * gWrapperFileContent_96_embeddedDevices = 
+const char * gWrapperFileContent_96_EmbeddedDevices = 
   "controller PIC16C65A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -6088,17 +6088,17 @@ const char * gWrapperFileContent_96_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_96_embeddedDevices (
+const RegularFileWrapper gWrapperFile_96_EmbeddedDevices (
   "16C65A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4367, // Text length
-  gWrapperFileContent_96_embeddedDevices
+  gWrapperFileContent_96_EmbeddedDevices
 ) ;
 
 //--- File '/16C65B.piccoloDevice'
 
-const char * gWrapperFileContent_15_embeddedDevices = 
+const char * gWrapperFileContent_15_EmbeddedDevices = 
   "controller PIC16C65B {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -6269,17 +6269,17 @@ const char * gWrapperFileContent_15_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_15_embeddedDevices (
+const RegularFileWrapper gWrapperFile_15_EmbeddedDevices (
   "16C65B.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4371, // Text length
-  gWrapperFileContent_15_embeddedDevices
+  gWrapperFileContent_15_EmbeddedDevices
 ) ;
 
 //--- File '/16C66.piccoloDevice'
 
-const char * gWrapperFileContent_334_embeddedDevices = 
+const char * gWrapperFileContent_334_EmbeddedDevices = 
   "controller PIC16C66 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -6449,17 +6449,17 @@ const char * gWrapperFileContent_334_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_334_embeddedDevices (
+const RegularFileWrapper gWrapperFile_334_EmbeddedDevices (
   "16C66.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4526, // Text length
-  gWrapperFileContent_334_embeddedDevices
+  gWrapperFileContent_334_EmbeddedDevices
 ) ;
 
 //--- File '/16C662.piccoloDevice'
 
-const char * gWrapperFileContent_464_embeddedDevices = 
+const char * gWrapperFileContent_464_EmbeddedDevices = 
   "controller PIC16C662 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -6570,17 +6570,17 @@ const char * gWrapperFileContent_464_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_464_embeddedDevices (
+const RegularFileWrapper gWrapperFile_464_EmbeddedDevices (
   "16C662.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3365, // Text length
-  gWrapperFileContent_464_embeddedDevices
+  gWrapperFileContent_464_EmbeddedDevices
 ) ;
 
 //--- File '/16C67.piccoloDevice'
 
-const char * gWrapperFileContent_159_embeddedDevices = 
+const char * gWrapperFileContent_159_EmbeddedDevices = 
   "controller PIC16C67 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -6760,17 +6760,17 @@ const char * gWrapperFileContent_159_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_159_embeddedDevices (
+const RegularFileWrapper gWrapperFile_159_EmbeddedDevices (
   "16C67.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4788, // Text length
-  gWrapperFileContent_159_embeddedDevices
+  gWrapperFileContent_159_EmbeddedDevices
 ) ;
 
 //--- File '/16C71.piccoloDevice'
 
-const char * gWrapperFileContent_341_embeddedDevices = 
+const char * gWrapperFileContent_341_EmbeddedDevices = 
   "controller PIC16C71 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -6846,17 +6846,17 @@ const char * gWrapperFileContent_341_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_341_embeddedDevices (
+const RegularFileWrapper gWrapperFile_341_EmbeddedDevices (
   "16C71.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2008, // Text length
-  gWrapperFileContent_341_embeddedDevices
+  gWrapperFileContent_341_EmbeddedDevices
 ) ;
 
 //--- File '/16C710.piccoloDevice'
 
-const char * gWrapperFileContent_143_embeddedDevices = 
+const char * gWrapperFileContent_143_EmbeddedDevices = 
   "controller PIC16C710 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -6937,17 +6937,17 @@ const char * gWrapperFileContent_143_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_143_embeddedDevices (
+const RegularFileWrapper gWrapperFile_143_EmbeddedDevices (
   "16C710.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2218, // Text length
-  gWrapperFileContent_143_embeddedDevices
+  gWrapperFileContent_143_EmbeddedDevices
 ) ;
 
 //--- File '/16C711.piccoloDevice'
 
-const char * gWrapperFileContent_356_embeddedDevices = 
+const char * gWrapperFileContent_356_EmbeddedDevices = 
   "controller PIC16C711 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -7028,17 +7028,17 @@ const char * gWrapperFileContent_356_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_356_embeddedDevices (
+const RegularFileWrapper gWrapperFile_356_EmbeddedDevices (
   "16C711.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2219, // Text length
-  gWrapperFileContent_356_embeddedDevices
+  gWrapperFileContent_356_EmbeddedDevices
 ) ;
 
 //--- File '/16C712.piccoloDevice'
 
-const char * gWrapperFileContent_261_embeddedDevices = 
+const char * gWrapperFileContent_261_EmbeddedDevices = 
   "controller PIC16C712 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -7167,17 +7167,17 @@ const char * gWrapperFileContent_261_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_261_embeddedDevices (
+const RegularFileWrapper gWrapperFile_261_EmbeddedDevices (
   "16C712.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3334, // Text length
-  gWrapperFileContent_261_embeddedDevices
+  gWrapperFileContent_261_EmbeddedDevices
 ) ;
 
 //--- File '/16C715.piccoloDevice'
 
-const char * gWrapperFileContent_339_embeddedDevices = 
+const char * gWrapperFileContent_339_EmbeddedDevices = 
   "controller PIC16C715 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -7275,17 +7275,17 @@ const char * gWrapperFileContent_339_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_339_embeddedDevices (
+const RegularFileWrapper gWrapperFile_339_EmbeddedDevices (
   "16C715.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2960, // Text length
-  gWrapperFileContent_339_embeddedDevices
+  gWrapperFileContent_339_EmbeddedDevices
 ) ;
 
 //--- File '/16C716.piccoloDevice'
 
-const char * gWrapperFileContent_246_embeddedDevices = 
+const char * gWrapperFileContent_246_EmbeddedDevices = 
   "controller PIC16C716 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -7414,17 +7414,17 @@ const char * gWrapperFileContent_246_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_246_embeddedDevices (
+const RegularFileWrapper gWrapperFile_246_EmbeddedDevices (
   "16C716.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3341, // Text length
-  gWrapperFileContent_246_embeddedDevices
+  gWrapperFileContent_246_EmbeddedDevices
 ) ;
 
 //--- File '/16C717.piccoloDevice'
 
-const char * gWrapperFileContent_196_embeddedDevices = 
+const char * gWrapperFileContent_196_EmbeddedDevices = 
   "controller PIC16C717 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -7619,17 +7619,17 @@ const char * gWrapperFileContent_196_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_196_embeddedDevices (
+const RegularFileWrapper gWrapperFile_196_EmbeddedDevices (
   "16C717.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5282, // Text length
-  gWrapperFileContent_196_embeddedDevices
+  gWrapperFileContent_196_EmbeddedDevices
 ) ;
 
 //--- File '/16C72.piccoloDevice'
 
-const char * gWrapperFileContent_245_embeddedDevices = 
+const char * gWrapperFileContent_245_EmbeddedDevices = 
   "controller PIC16C72 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -7768,17 +7768,17 @@ const char * gWrapperFileContent_245_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_245_embeddedDevices (
+const RegularFileWrapper gWrapperFile_245_EmbeddedDevices (
   "16C72.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3557, // Text length
-  gWrapperFileContent_245_embeddedDevices
+  gWrapperFileContent_245_EmbeddedDevices
 ) ;
 
 //--- File '/16C72A.piccoloDevice'
 
-const char * gWrapperFileContent_124_embeddedDevices = 
+const char * gWrapperFileContent_124_EmbeddedDevices = 
   "controller PIC16C72A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -7918,17 +7918,17 @@ const char * gWrapperFileContent_124_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_124_embeddedDevices (
+const RegularFileWrapper gWrapperFile_124_EmbeddedDevices (
   "16C72A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3594, // Text length
-  gWrapperFileContent_124_embeddedDevices
+  gWrapperFileContent_124_EmbeddedDevices
 ) ;
 
 //--- File '/16C73A.piccoloDevice'
 
-const char * gWrapperFileContent_218_embeddedDevices = 
+const char * gWrapperFileContent_218_EmbeddedDevices = 
   "controller PIC16C73A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -8097,17 +8097,17 @@ const char * gWrapperFileContent_218_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_218_embeddedDevices (
+const RegularFileWrapper gWrapperFile_218_EmbeddedDevices (
   "16C73A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4254, // Text length
-  gWrapperFileContent_218_embeddedDevices
+  gWrapperFileContent_218_EmbeddedDevices
 ) ;
 
 //--- File '/16C73B.piccoloDevice'
 
-const char * gWrapperFileContent_114_embeddedDevices = 
+const char * gWrapperFileContent_114_EmbeddedDevices = 
   "controller PIC16C73B {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -8276,17 +8276,17 @@ const char * gWrapperFileContent_114_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_114_embeddedDevices (
+const RegularFileWrapper gWrapperFile_114_EmbeddedDevices (
   "16C73B.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4258, // Text length
-  gWrapperFileContent_114_embeddedDevices
+  gWrapperFileContent_114_EmbeddedDevices
 ) ;
 
 //--- File '/16C745.piccoloDevice'
 
-const char * gWrapperFileContent_390_embeddedDevices = 
+const char * gWrapperFileContent_390_EmbeddedDevices = 
   "controller PIC16C745 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -8541,17 +8541,17 @@ const char * gWrapperFileContent_390_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_390_embeddedDevices (
+const RegularFileWrapper gWrapperFile_390_EmbeddedDevices (
   "16C745.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6383, // Text length
-  gWrapperFileContent_390_embeddedDevices
+  gWrapperFileContent_390_EmbeddedDevices
 ) ;
 
 //--- File '/16C74A.piccoloDevice'
 
-const char * gWrapperFileContent_181_embeddedDevices = 
+const char * gWrapperFileContent_181_EmbeddedDevices = 
   "controller PIC16C74A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -8730,17 +8730,17 @@ const char * gWrapperFileContent_181_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_181_embeddedDevices (
+const RegularFileWrapper gWrapperFile_181_EmbeddedDevices (
   "16C74A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4516, // Text length
-  gWrapperFileContent_181_embeddedDevices
+  gWrapperFileContent_181_EmbeddedDevices
 ) ;
 
 //--- File '/16C74B.piccoloDevice'
 
-const char * gWrapperFileContent_150_embeddedDevices = 
+const char * gWrapperFileContent_150_EmbeddedDevices = 
   "controller PIC16C74B {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -8919,17 +8919,17 @@ const char * gWrapperFileContent_150_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_150_embeddedDevices (
+const RegularFileWrapper gWrapperFile_150_EmbeddedDevices (
   "16C74B.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4520, // Text length
-  gWrapperFileContent_150_embeddedDevices
+  gWrapperFileContent_150_EmbeddedDevices
 ) ;
 
 //--- File '/16C76.piccoloDevice'
 
-const char * gWrapperFileContent_266_embeddedDevices = 
+const char * gWrapperFileContent_266_EmbeddedDevices = 
   "controller PIC16C76 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -9107,17 +9107,17 @@ const char * gWrapperFileContent_266_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_266_embeddedDevices (
+const RegularFileWrapper gWrapperFile_266_EmbeddedDevices (
   "16C76.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4675, // Text length
-  gWrapperFileContent_266_embeddedDevices
+  gWrapperFileContent_266_EmbeddedDevices
 ) ;
 
 //--- File '/16C765.piccoloDevice'
 
-const char * gWrapperFileContent_305_embeddedDevices = 
+const char * gWrapperFileContent_305_EmbeddedDevices = 
   "controller PIC16C765 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -9382,17 +9382,17 @@ const char * gWrapperFileContent_305_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_305_embeddedDevices (
+const RegularFileWrapper gWrapperFile_305_EmbeddedDevices (
   "16C765.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6645, // Text length
-  gWrapperFileContent_305_embeddedDevices
+  gWrapperFileContent_305_EmbeddedDevices
 ) ;
 
 //--- File '/16C77.piccoloDevice'
 
-const char * gWrapperFileContent_174_embeddedDevices = 
+const char * gWrapperFileContent_174_EmbeddedDevices = 
   "controller PIC16C77 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -9580,17 +9580,17 @@ const char * gWrapperFileContent_174_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_174_embeddedDevices (
+const RegularFileWrapper gWrapperFile_174_EmbeddedDevices (
   "16C77.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4937, // Text length
-  gWrapperFileContent_174_embeddedDevices
+  gWrapperFileContent_174_EmbeddedDevices
 ) ;
 
 //--- File '/16C770.piccoloDevice'
 
-const char * gWrapperFileContent_226_embeddedDevices = 
+const char * gWrapperFileContent_226_EmbeddedDevices = 
   "controller PIC16C770 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -9785,17 +9785,17 @@ const char * gWrapperFileContent_226_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_226_embeddedDevices (
+const RegularFileWrapper gWrapperFile_226_EmbeddedDevices (
   "16C770.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5282, // Text length
-  gWrapperFileContent_226_embeddedDevices
+  gWrapperFileContent_226_EmbeddedDevices
 ) ;
 
 //--- File '/16C771.piccoloDevice'
 
-const char * gWrapperFileContent_281_embeddedDevices = 
+const char * gWrapperFileContent_281_EmbeddedDevices = 
   "controller PIC16C771 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -9990,17 +9990,17 @@ const char * gWrapperFileContent_281_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_281_embeddedDevices (
+const RegularFileWrapper gWrapperFile_281_EmbeddedDevices (
   "16C771.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5282, // Text length
-  gWrapperFileContent_281_embeddedDevices
+  gWrapperFileContent_281_EmbeddedDevices
 ) ;
 
 //--- File '/16C773.piccoloDevice'
 
-const char * gWrapperFileContent_120_embeddedDevices = 
+const char * gWrapperFileContent_120_EmbeddedDevices = 
   "controller PIC16C773 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -10195,17 +10195,17 @@ const char * gWrapperFileContent_120_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_120_embeddedDevices (
+const RegularFileWrapper gWrapperFile_120_EmbeddedDevices (
   "16C773.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5249, // Text length
-  gWrapperFileContent_120_embeddedDevices
+  gWrapperFileContent_120_EmbeddedDevices
 ) ;
 
 //--- File '/16C774.piccoloDevice'
 
-const char * gWrapperFileContent_203_embeddedDevices = 
+const char * gWrapperFileContent_203_EmbeddedDevices = 
   "controller PIC16C774 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -10410,17 +10410,17 @@ const char * gWrapperFileContent_203_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_203_embeddedDevices (
+const RegularFileWrapper gWrapperFile_203_EmbeddedDevices (
   "16C774.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5518, // Text length
-  gWrapperFileContent_203_embeddedDevices
+  gWrapperFileContent_203_EmbeddedDevices
 ) ;
 
 //--- File '/16C781.piccoloDevice'
 
-const char * gWrapperFileContent_253_embeddedDevices = 
+const char * gWrapperFileContent_253_EmbeddedDevices = 
   "controller PIC16C781 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -10601,17 +10601,17 @@ const char * gWrapperFileContent_253_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_253_embeddedDevices (
+const RegularFileWrapper gWrapperFile_253_EmbeddedDevices (
   "16C781.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5226, // Text length
-  gWrapperFileContent_253_embeddedDevices
+  gWrapperFileContent_253_EmbeddedDevices
 ) ;
 
 //--- File '/16C782.piccoloDevice'
 
-const char * gWrapperFileContent_350_embeddedDevices = 
+const char * gWrapperFileContent_350_EmbeddedDevices = 
   "controller PIC16C782 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -10792,17 +10792,17 @@ const char * gWrapperFileContent_350_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_350_embeddedDevices (
+const RegularFileWrapper gWrapperFile_350_EmbeddedDevices (
   "16C782.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5226, // Text length
-  gWrapperFileContent_350_embeddedDevices
+  gWrapperFileContent_350_EmbeddedDevices
 ) ;
 
 //--- File '/16C923.piccoloDevice'
 
-const char * gWrapperFileContent_142_embeddedDevices = 
+const char * gWrapperFileContent_142_EmbeddedDevices = 
   "controller PIC16C923 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -11017,17 +11017,17 @@ const char * gWrapperFileContent_142_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_142_embeddedDevices (
+const RegularFileWrapper gWrapperFile_142_EmbeddedDevices (
   "16C923.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5897, // Text length
-  gWrapperFileContent_142_embeddedDevices
+  gWrapperFileContent_142_EmbeddedDevices
 ) ;
 
 //--- File '/16C924.piccoloDevice'
 
-const char * gWrapperFileContent_194_embeddedDevices = 
+const char * gWrapperFileContent_194_EmbeddedDevices = 
   "controller PIC16C924 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -11251,17 +11251,17 @@ const char * gWrapperFileContent_194_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_194_embeddedDevices (
+const RegularFileWrapper gWrapperFile_194_EmbeddedDevices (
   "16C924.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6079, // Text length
-  gWrapperFileContent_194_embeddedDevices
+  gWrapperFileContent_194_EmbeddedDevices
 ) ;
 
 //--- File '/16C925.piccoloDevice'
 
-const char * gWrapperFileContent_248_embeddedDevices = 
+const char * gWrapperFileContent_248_EmbeddedDevices = 
   "controller PIC16C925 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -11505,17 +11505,17 @@ const char * gWrapperFileContent_248_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_248_embeddedDevices (
+const RegularFileWrapper gWrapperFile_248_EmbeddedDevices (
   "16C925.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6511, // Text length
-  gWrapperFileContent_248_embeddedDevices
+  gWrapperFileContent_248_EmbeddedDevices
 ) ;
 
 //--- File '/16C926.piccoloDevice'
 
-const char * gWrapperFileContent_336_embeddedDevices = 
+const char * gWrapperFileContent_336_EmbeddedDevices = 
   "controller PIC16C926 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -11759,17 +11759,17 @@ const char * gWrapperFileContent_336_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_336_embeddedDevices (
+const RegularFileWrapper gWrapperFile_336_EmbeddedDevices (
   "16C926.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6503, // Text length
-  gWrapperFileContent_336_embeddedDevices
+  gWrapperFileContent_336_EmbeddedDevices
 ) ;
 
 //--- File '/16CE623.piccoloDevice'
 
-const char * gWrapperFileContent_263_embeddedDevices = 
+const char * gWrapperFileContent_263_EmbeddedDevices = 
   "controller PIC16CE623 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -11863,17 +11863,17 @@ const char * gWrapperFileContent_263_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_263_embeddedDevices (
+const RegularFileWrapper gWrapperFile_263_EmbeddedDevices (
   "16CE623.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2681, // Text length
-  gWrapperFileContent_263_embeddedDevices
+  gWrapperFileContent_263_EmbeddedDevices
 ) ;
 
 //--- File '/16CE624.piccoloDevice'
 
-const char * gWrapperFileContent_340_embeddedDevices = 
+const char * gWrapperFileContent_340_EmbeddedDevices = 
   "controller PIC16CE624 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -11968,17 +11968,17 @@ const char * gWrapperFileContent_340_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_340_embeddedDevices (
+const RegularFileWrapper gWrapperFile_340_EmbeddedDevices (
   "16CE624.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2777, // Text length
-  gWrapperFileContent_340_embeddedDevices
+  gWrapperFileContent_340_EmbeddedDevices
 ) ;
 
 //--- File '/16CE625.piccoloDevice'
 
-const char * gWrapperFileContent_152_embeddedDevices = 
+const char * gWrapperFileContent_152_EmbeddedDevices = 
   "controller PIC16CE625 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -12075,17 +12075,17 @@ const char * gWrapperFileContent_152_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_152_embeddedDevices (
+const RegularFileWrapper gWrapperFile_152_EmbeddedDevices (
   "16CE625.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2880, // Text length
-  gWrapperFileContent_152_embeddedDevices
+  gWrapperFileContent_152_EmbeddedDevices
 ) ;
 
 //--- File '/16CR54.piccoloDevice'
 
-const char * gWrapperFileContent_361_embeddedDevices = 
+const char * gWrapperFileContent_361_EmbeddedDevices = 
   "controller PIC16CR54 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -12130,17 +12130,17 @@ const char * gWrapperFileContent_361_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_361_embeddedDevices (
+const RegularFileWrapper gWrapperFile_361_EmbeddedDevices (
   "16CR54.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1115, // Text length
-  gWrapperFileContent_361_embeddedDevices
+  gWrapperFileContent_361_EmbeddedDevices
 ) ;
 
 //--- File '/16CR54A.piccoloDevice'
 
-const char * gWrapperFileContent_357_embeddedDevices = 
+const char * gWrapperFileContent_357_EmbeddedDevices = 
   "controller PIC16CR54A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -12185,17 +12185,17 @@ const char * gWrapperFileContent_357_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_357_embeddedDevices (
+const RegularFileWrapper gWrapperFile_357_EmbeddedDevices (
   "16CR54A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1125, // Text length
-  gWrapperFileContent_357_embeddedDevices
+  gWrapperFileContent_357_EmbeddedDevices
 ) ;
 
 //--- File '/16CR54C.piccoloDevice'
 
-const char * gWrapperFileContent_168_embeddedDevices = 
+const char * gWrapperFileContent_168_EmbeddedDevices = 
   "controller PIC16CR54C {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -12240,17 +12240,17 @@ const char * gWrapperFileContent_168_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_168_embeddedDevices (
+const RegularFileWrapper gWrapperFile_168_EmbeddedDevices (
   "16CR54C.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1125, // Text length
-  gWrapperFileContent_168_embeddedDevices
+  gWrapperFileContent_168_EmbeddedDevices
 ) ;
 
 //--- File '/16CR56A.piccoloDevice'
 
-const char * gWrapperFileContent_375_embeddedDevices = 
+const char * gWrapperFileContent_375_EmbeddedDevices = 
   "controller PIC16CR56A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -12295,17 +12295,17 @@ const char * gWrapperFileContent_375_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_375_embeddedDevices (
+const RegularFileWrapper gWrapperFile_375_EmbeddedDevices (
   "16CR56A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1126, // Text length
-  gWrapperFileContent_375_embeddedDevices
+  gWrapperFileContent_375_EmbeddedDevices
 ) ;
 
 //--- File '/16CR57A.piccoloDevice'
 
-const char * gWrapperFileContent_451_embeddedDevices = 
+const char * gWrapperFileContent_451_EmbeddedDevices = 
   "controller PIC16CR57A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -12357,17 +12357,17 @@ const char * gWrapperFileContent_451_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_451_embeddedDevices (
+const RegularFileWrapper gWrapperFile_451_EmbeddedDevices (
   "16CR57A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1480, // Text length
-  gWrapperFileContent_451_embeddedDevices
+  gWrapperFileContent_451_EmbeddedDevices
 ) ;
 
 //--- File '/16CR57B.piccoloDevice'
 
-const char * gWrapperFileContent_364_embeddedDevices = 
+const char * gWrapperFileContent_364_EmbeddedDevices = 
   "controller PIC16CR57B {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -12419,17 +12419,17 @@ const char * gWrapperFileContent_364_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_364_embeddedDevices (
+const RegularFileWrapper gWrapperFile_364_EmbeddedDevices (
   "16CR57B.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1480, // Text length
-  gWrapperFileContent_364_embeddedDevices
+  gWrapperFileContent_364_EmbeddedDevices
 ) ;
 
 //--- File '/16CR57C.piccoloDevice'
 
-const char * gWrapperFileContent_66_embeddedDevices = 
+const char * gWrapperFileContent_66_EmbeddedDevices = 
   "controller PIC16CR57C {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -12481,17 +12481,17 @@ const char * gWrapperFileContent_66_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_66_embeddedDevices (
+const RegularFileWrapper gWrapperFile_66_EmbeddedDevices (
   "16CR57C.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1480, // Text length
-  gWrapperFileContent_66_embeddedDevices
+  gWrapperFileContent_66_EmbeddedDevices
 ) ;
 
 //--- File '/16CR58A.piccoloDevice'
 
-const char * gWrapperFileContent_444_embeddedDevices = 
+const char * gWrapperFileContent_444_EmbeddedDevices = 
   "controller PIC16CR58A {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -12540,17 +12540,17 @@ const char * gWrapperFileContent_444_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_444_embeddedDevices (
+const RegularFileWrapper gWrapperFile_444_EmbeddedDevices (
   "16CR58A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1390, // Text length
-  gWrapperFileContent_444_embeddedDevices
+  gWrapperFileContent_444_EmbeddedDevices
 ) ;
 
 //--- File '/16CR58B.piccoloDevice'
 
-const char * gWrapperFileContent_417_embeddedDevices = 
+const char * gWrapperFileContent_417_EmbeddedDevices = 
   "controller PIC16CR58B {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -12599,17 +12599,17 @@ const char * gWrapperFileContent_417_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_417_embeddedDevices (
+const RegularFileWrapper gWrapperFile_417_EmbeddedDevices (
   "16CR58B.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1390, // Text length
-  gWrapperFileContent_417_embeddedDevices
+  gWrapperFileContent_417_EmbeddedDevices
 ) ;
 
 //--- File '/16CR62.piccoloDevice'
 
-const char * gWrapperFileContent_161_embeddedDevices = 
+const char * gWrapperFileContent_161_EmbeddedDevices = 
   "controller PIC16CR62 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -12740,17 +12740,17 @@ const char * gWrapperFileContent_161_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_161_embeddedDevices (
+const RegularFileWrapper gWrapperFile_161_EmbeddedDevices (
   "16CR62.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3409, // Text length
-  gWrapperFileContent_161_embeddedDevices
+  gWrapperFileContent_161_EmbeddedDevices
 ) ;
 
 //--- File '/16CR620A.piccoloDevice'
 
-const char * gWrapperFileContent_55_embeddedDevices = 
+const char * gWrapperFileContent_55_EmbeddedDevices = 
   "controller PIC16CR620A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -12839,17 +12839,17 @@ const char * gWrapperFileContent_55_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_55_embeddedDevices (
+const RegularFileWrapper gWrapperFile_55_EmbeddedDevices (
   "16CR620A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2542, // Text length
-  gWrapperFileContent_55_embeddedDevices
+  gWrapperFileContent_55_EmbeddedDevices
 ) ;
 
 //--- File '/16CR63.piccoloDevice'
 
-const char * gWrapperFileContent_332_embeddedDevices = 
+const char * gWrapperFileContent_332_EmbeddedDevices = 
   "controller PIC16CR63 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -13008,17 +13008,17 @@ const char * gWrapperFileContent_332_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_332_embeddedDevices (
+const RegularFileWrapper gWrapperFile_332_EmbeddedDevices (
   "16CR63.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3935, // Text length
-  gWrapperFileContent_332_embeddedDevices
+  gWrapperFileContent_332_EmbeddedDevices
 ) ;
 
 //--- File '/16CR64.piccoloDevice'
 
-const char * gWrapperFileContent_258_embeddedDevices = 
+const char * gWrapperFileContent_258_EmbeddedDevices = 
   "controller PIC16CR64 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -13159,17 +13159,17 @@ const char * gWrapperFileContent_258_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_258_embeddedDevices (
+const RegularFileWrapper gWrapperFile_258_EmbeddedDevices (
   "16CR64.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3671, // Text length
-  gWrapperFileContent_258_embeddedDevices
+  gWrapperFileContent_258_EmbeddedDevices
 ) ;
 
 //--- File '/16CR65.piccoloDevice'
 
-const char * gWrapperFileContent_175_embeddedDevices = 
+const char * gWrapperFileContent_175_EmbeddedDevices = 
   "controller PIC16CR65 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -13340,17 +13340,17 @@ const char * gWrapperFileContent_175_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_175_embeddedDevices (
+const RegularFileWrapper gWrapperFile_175_EmbeddedDevices (
   "16CR65.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4367, // Text length
-  gWrapperFileContent_175_embeddedDevices
+  gWrapperFileContent_175_EmbeddedDevices
 ) ;
 
 //--- File '/16CR72.piccoloDevice'
 
-const char * gWrapperFileContent_171_embeddedDevices = 
+const char * gWrapperFileContent_171_EmbeddedDevices = 
   "controller PIC16CR72 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -13489,17 +13489,17 @@ const char * gWrapperFileContent_171_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_171_embeddedDevices (
+const RegularFileWrapper gWrapperFile_171_EmbeddedDevices (
   "16CR72.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3558, // Text length
-  gWrapperFileContent_171_embeddedDevices
+  gWrapperFileContent_171_EmbeddedDevices
 ) ;
 
 //--- File '/16CR83.piccoloDevice'
 
-const char * gWrapperFileContent_274_embeddedDevices = 
+const char * gWrapperFileContent_274_EmbeddedDevices = 
   "controller PIC16CR83 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -13581,17 +13581,17 @@ const char * gWrapperFileContent_274_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_274_embeddedDevices (
+const RegularFileWrapper gWrapperFile_274_EmbeddedDevices (
   "16CR83.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2100, // Text length
-  gWrapperFileContent_274_embeddedDevices
+  gWrapperFileContent_274_EmbeddedDevices
 ) ;
 
 //--- File '/16CR84.piccoloDevice'
 
-const char * gWrapperFileContent_318_embeddedDevices = 
+const char * gWrapperFileContent_318_EmbeddedDevices = 
   "controller PIC16CR84 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -13673,17 +13673,17 @@ const char * gWrapperFileContent_318_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_318_embeddedDevices (
+const RegularFileWrapper gWrapperFile_318_EmbeddedDevices (
   "16CR84.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2101, // Text length
-  gWrapperFileContent_318_embeddedDevices
+  gWrapperFileContent_318_EmbeddedDevices
 ) ;
 
 //--- File '/16F505.piccoloDevice'
 
-const char * gWrapperFileContent_72_embeddedDevices = 
+const char * gWrapperFileContent_72_EmbeddedDevices = 
   "controller PIC16F505 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -13742,17 +13742,17 @@ const char * gWrapperFileContent_72_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_72_embeddedDevices (
+const RegularFileWrapper gWrapperFile_72_EmbeddedDevices (
   "16F505.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2061, // Text length
-  gWrapperFileContent_72_embeddedDevices
+  gWrapperFileContent_72_EmbeddedDevices
 ) ;
 
 //--- File '/16F506.piccoloDevice'
 
-const char * gWrapperFileContent_2_embeddedDevices = 
+const char * gWrapperFileContent_2_EmbeddedDevices = 
   "controller PIC16F506 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -13829,17 +13829,17 @@ const char * gWrapperFileContent_2_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_2_embeddedDevices (
+const RegularFileWrapper gWrapperFile_2_EmbeddedDevices (
   "16F506.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2562, // Text length
-  gWrapperFileContent_2_embeddedDevices
+  gWrapperFileContent_2_EmbeddedDevices
 ) ;
 
 //--- File '/16F526.piccoloDevice'
 
-const char * gWrapperFileContent_211_embeddedDevices = 
+const char * gWrapperFileContent_211_EmbeddedDevices = 
   "controller PIC16F526 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 1024 ;\n"
@@ -13928,17 +13928,17 @@ const char * gWrapperFileContent_211_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_211_embeddedDevices (
+const RegularFileWrapper gWrapperFile_211_EmbeddedDevices (
   "16F526.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3042, // Text length
-  gWrapperFileContent_211_embeddedDevices
+  gWrapperFileContent_211_EmbeddedDevices
 ) ;
 
 //--- File '/16F54.piccoloDevice'
 
-const char * gWrapperFileContent_396_embeddedDevices = 
+const char * gWrapperFileContent_396_EmbeddedDevices = 
   "controller PIC16F54 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -13985,17 +13985,17 @@ const char * gWrapperFileContent_396_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_396_embeddedDevices (
+const RegularFileWrapper gWrapperFile_396_EmbeddedDevices (
   "16F54.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1208, // Text length
-  gWrapperFileContent_396_embeddedDevices
+  gWrapperFileContent_396_EmbeddedDevices
 ) ;
 
 //--- File '/16F57.piccoloDevice'
 
-const char * gWrapperFileContent_424_embeddedDevices = 
+const char * gWrapperFileContent_424_EmbeddedDevices = 
   "controller PIC16F57 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -14047,17 +14047,17 @@ const char * gWrapperFileContent_424_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_424_embeddedDevices (
+const RegularFileWrapper gWrapperFile_424_EmbeddedDevices (
   "16F57.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1469, // Text length
-  gWrapperFileContent_424_embeddedDevices
+  gWrapperFileContent_424_EmbeddedDevices
 ) ;
 
 //--- File '/16F59.piccoloDevice'
 
-const char * gWrapperFileContent_267_embeddedDevices = 
+const char * gWrapperFileContent_267_EmbeddedDevices = 
   "controller PIC16F59 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 2048 ;\n"
@@ -14119,17 +14119,17 @@ const char * gWrapperFileContent_267_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_267_embeddedDevices (
+const RegularFileWrapper gWrapperFile_267_EmbeddedDevices (
   "16F59.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2018, // Text length
-  gWrapperFileContent_267_embeddedDevices
+  gWrapperFileContent_267_EmbeddedDevices
 ) ;
 
 //--- File '/16F610.piccoloDevice'
 
-const char * gWrapperFileContent_109_embeddedDevices = 
+const char * gWrapperFileContent_109_EmbeddedDevices = 
   "controller PIC16F610 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -14270,17 +14270,17 @@ const char * gWrapperFileContent_109_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_109_embeddedDevices (
+const RegularFileWrapper gWrapperFile_109_EmbeddedDevices (
   "16F610.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4702, // Text length
-  gWrapperFileContent_109_embeddedDevices
+  gWrapperFileContent_109_EmbeddedDevices
 ) ;
 
 //--- File '/16F616.piccoloDevice'
 
-const char * gWrapperFileContent_277_embeddedDevices = 
+const char * gWrapperFileContent_277_EmbeddedDevices = 
   "controller PIC16F616 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -14457,17 +14457,17 @@ const char * gWrapperFileContent_277_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_277_embeddedDevices (
+const RegularFileWrapper gWrapperFile_277_EmbeddedDevices (
   "16F616.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5370, // Text length
-  gWrapperFileContent_277_embeddedDevices
+  gWrapperFileContent_277_EmbeddedDevices
 ) ;
 
 //--- File '/16F627.piccoloDevice'
 
-const char * gWrapperFileContent_80_embeddedDevices = 
+const char * gWrapperFileContent_80_EmbeddedDevices = 
   "controller PIC16F627 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -14640,17 +14640,17 @@ const char * gWrapperFileContent_80_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_80_embeddedDevices (
+const RegularFileWrapper gWrapperFile_80_EmbeddedDevices (
   "16F627.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5603, // Text length
-  gWrapperFileContent_80_embeddedDevices
+  gWrapperFileContent_80_EmbeddedDevices
 ) ;
 
 //--- File '/16F627A.piccoloDevice'
 
-const char * gWrapperFileContent_235_embeddedDevices = 
+const char * gWrapperFileContent_235_EmbeddedDevices = 
   "controller PIC16F627A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -14819,17 +14819,17 @@ const char * gWrapperFileContent_235_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_235_embeddedDevices (
+const RegularFileWrapper gWrapperFile_235_EmbeddedDevices (
   "16F627A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5328, // Text length
-  gWrapperFileContent_235_embeddedDevices
+  gWrapperFileContent_235_EmbeddedDevices
 ) ;
 
 //--- File '/16F628.piccoloDevice'
 
-const char * gWrapperFileContent_312_embeddedDevices = 
+const char * gWrapperFileContent_312_EmbeddedDevices = 
   "controller PIC16F628 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -15002,17 +15002,17 @@ const char * gWrapperFileContent_312_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_312_embeddedDevices (
+const RegularFileWrapper gWrapperFile_312_EmbeddedDevices (
   "16F628.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5595, // Text length
-  gWrapperFileContent_312_embeddedDevices
+  gWrapperFileContent_312_EmbeddedDevices
 ) ;
 
 //--- File '/16F628A.piccoloDevice'
 
-const char * gWrapperFileContent_177_embeddedDevices = 
+const char * gWrapperFileContent_177_EmbeddedDevices = 
   "controller PIC16F628A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -15181,17 +15181,17 @@ const char * gWrapperFileContent_177_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_177_embeddedDevices (
+const RegularFileWrapper gWrapperFile_177_EmbeddedDevices (
   "16F628A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5328, // Text length
-  gWrapperFileContent_177_embeddedDevices
+  gWrapperFileContent_177_EmbeddedDevices
 ) ;
 
 //--- File '/16F630.piccoloDevice'
 
-const char * gWrapperFileContent_78_embeddedDevices = 
+const char * gWrapperFileContent_78_EmbeddedDevices = 
   "controller PIC16F630 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -15332,17 +15332,17 @@ const char * gWrapperFileContent_78_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_78_embeddedDevices (
+const RegularFileWrapper gWrapperFile_78_EmbeddedDevices (
   "16F630.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4627, // Text length
-  gWrapperFileContent_78_embeddedDevices
+  gWrapperFileContent_78_EmbeddedDevices
 ) ;
 
 //--- File '/16F631.piccoloDevice'
 
-const char * gWrapperFileContent_410_embeddedDevices = 
+const char * gWrapperFileContent_410_EmbeddedDevices = 
   "controller PIC16F631 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -15527,17 +15527,17 @@ const char * gWrapperFileContent_410_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_410_embeddedDevices (
+const RegularFileWrapper gWrapperFile_410_EmbeddedDevices (
   "16F631.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6121, // Text length
-  gWrapperFileContent_410_embeddedDevices
+  gWrapperFileContent_410_EmbeddedDevices
 ) ;
 
 //--- File '/16F636.piccoloDevice'
 
-const char * gWrapperFileContent_430_embeddedDevices = 
+const char * gWrapperFileContent_430_EmbeddedDevices = 
   "controller PIC16F636 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -15721,17 +15721,17 @@ const char * gWrapperFileContent_430_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_430_embeddedDevices (
+const RegularFileWrapper gWrapperFile_430_EmbeddedDevices (
   "16F636.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5372, // Text length
-  gWrapperFileContent_430_embeddedDevices
+  gWrapperFileContent_430_EmbeddedDevices
 ) ;
 
 //--- File '/16F639.piccoloDevice'
 
-const char * gWrapperFileContent_232_embeddedDevices = 
+const char * gWrapperFileContent_232_EmbeddedDevices = 
   "controller PIC16F639 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -15919,17 +15919,17 @@ const char * gWrapperFileContent_232_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_232_embeddedDevices (
+const RegularFileWrapper gWrapperFile_232_EmbeddedDevices (
   "16F639.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5595, // Text length
-  gWrapperFileContent_232_embeddedDevices
+  gWrapperFileContent_232_EmbeddedDevices
 ) ;
 
 //--- File '/16F648A.piccoloDevice'
 
-const char * gWrapperFileContent_87_embeddedDevices = 
+const char * gWrapperFileContent_87_EmbeddedDevices = 
   "controller PIC16F648A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -16097,17 +16097,17 @@ const char * gWrapperFileContent_87_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_87_embeddedDevices (
+const RegularFileWrapper gWrapperFile_87_EmbeddedDevices (
   "16F648A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5294, // Text length
-  gWrapperFileContent_87_embeddedDevices
+  gWrapperFileContent_87_EmbeddedDevices
 ) ;
 
 //--- File '/16F676.piccoloDevice'
 
-const char * gWrapperFileContent_354_embeddedDevices = 
+const char * gWrapperFileContent_354_EmbeddedDevices = 
   "controller PIC16F676 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -16262,17 +16262,17 @@ const char * gWrapperFileContent_354_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_354_embeddedDevices (
+const RegularFileWrapper gWrapperFile_354_EmbeddedDevices (
   "16F676.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4907, // Text length
-  gWrapperFileContent_354_embeddedDevices
+  gWrapperFileContent_354_EmbeddedDevices
 ) ;
 
 //--- File '/16F677.piccoloDevice'
 
-const char * gWrapperFileContent_141_embeddedDevices = 
+const char * gWrapperFileContent_141_EmbeddedDevices = 
   "controller PIC16F677 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -16487,17 +16487,17 @@ const char * gWrapperFileContent_141_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_141_embeddedDevices (
+const RegularFileWrapper gWrapperFile_141_EmbeddedDevices (
   "16F677.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6754, // Text length
-  gWrapperFileContent_141_embeddedDevices
+  gWrapperFileContent_141_EmbeddedDevices
 ) ;
 
 //--- File '/16F684.piccoloDevice'
 
-const char * gWrapperFileContent_230_embeddedDevices = 
+const char * gWrapperFileContent_230_EmbeddedDevices = 
   "controller PIC16F684 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -16688,17 +16688,17 @@ const char * gWrapperFileContent_230_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_230_embeddedDevices (
+const RegularFileWrapper gWrapperFile_230_EmbeddedDevices (
   "16F684.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5860, // Text length
-  gWrapperFileContent_230_embeddedDevices
+  gWrapperFileContent_230_EmbeddedDevices
 ) ;
 
 //--- File '/16F685.piccoloDevice'
 
-const char * gWrapperFileContent_275_embeddedDevices = 
+const char * gWrapperFileContent_275_EmbeddedDevices = 
   "controller PIC16F685 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -16931,17 +16931,17 @@ const char * gWrapperFileContent_275_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_275_embeddedDevices (
+const RegularFileWrapper gWrapperFile_275_EmbeddedDevices (
   "16F685.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7069, // Text length
-  gWrapperFileContent_275_embeddedDevices
+  gWrapperFileContent_275_EmbeddedDevices
 ) ;
 
 //--- File '/16F687.piccoloDevice'
 
-const char * gWrapperFileContent_128_embeddedDevices = 
+const char * gWrapperFileContent_128_EmbeddedDevices = 
   "controller PIC16F687 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -17178,17 +17178,17 @@ const char * gWrapperFileContent_128_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_128_embeddedDevices (
+const RegularFileWrapper gWrapperFile_128_EmbeddedDevices (
   "16F687.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7298, // Text length
-  gWrapperFileContent_128_embeddedDevices
+  gWrapperFileContent_128_EmbeddedDevices
 ) ;
 
 //--- File '/16F688.piccoloDevice'
 
-const char * gWrapperFileContent_388_embeddedDevices = 
+const char * gWrapperFileContent_388_EmbeddedDevices = 
   "controller PIC16F688 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -17388,17 +17388,17 @@ const char * gWrapperFileContent_388_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_388_embeddedDevices (
+const RegularFileWrapper gWrapperFile_388_EmbeddedDevices (
   "16F688.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6280, // Text length
-  gWrapperFileContent_388_embeddedDevices
+  gWrapperFileContent_388_EmbeddedDevices
 ) ;
 
 //--- File '/16F689.piccoloDevice'
 
-const char * gWrapperFileContent_101_embeddedDevices = 
+const char * gWrapperFileContent_101_EmbeddedDevices = 
   "controller PIC16F689 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -17640,17 +17640,17 @@ const char * gWrapperFileContent_101_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_101_embeddedDevices (
+const RegularFileWrapper gWrapperFile_101_EmbeddedDevices (
   "16F689.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7378, // Text length
-  gWrapperFileContent_101_embeddedDevices
+  gWrapperFileContent_101_EmbeddedDevices
 ) ;
 
 //--- File '/16F690.piccoloDevice'
 
-const char * gWrapperFileContent_126_embeddedDevices = 
+const char * gWrapperFileContent_126_EmbeddedDevices = 
   "controller PIC16F690 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -17917,17 +17917,17 @@ const char * gWrapperFileContent_126_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_126_embeddedDevices (
+const RegularFileWrapper gWrapperFile_126_EmbeddedDevices (
   "16F690.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7831, // Text length
-  gWrapperFileContent_126_embeddedDevices
+  gWrapperFileContent_126_EmbeddedDevices
 ) ;
 
 //--- File '/16F716.piccoloDevice'
 
-const char * gWrapperFileContent_450_embeddedDevices = 
+const char * gWrapperFileContent_450_EmbeddedDevices = 
   "controller PIC16F716 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -18058,17 +18058,17 @@ const char * gWrapperFileContent_450_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_450_embeddedDevices (
+const RegularFileWrapper gWrapperFile_450_EmbeddedDevices (
   "16F716.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  3403, // Text length
-  gWrapperFileContent_450_embeddedDevices
+  gWrapperFileContent_450_EmbeddedDevices
 ) ;
 
 //--- File '/16F72.piccoloDevice'
 
-const char * gWrapperFileContent_204_embeddedDevices = 
+const char * gWrapperFileContent_204_EmbeddedDevices = 
   "controller PIC16F72 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -18227,17 +18227,17 @@ const char * gWrapperFileContent_204_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_204_embeddedDevices (
+const RegularFileWrapper gWrapperFile_204_EmbeddedDevices (
   "16F72.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4030, // Text length
-  gWrapperFileContent_204_embeddedDevices
+  gWrapperFileContent_204_EmbeddedDevices
 ) ;
 
 //--- File '/16F722.piccoloDevice'
 
-const char * gWrapperFileContent_343_embeddedDevices = 
+const char * gWrapperFileContent_343_EmbeddedDevices = 
   "controller PIC16F722 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -18497,17 +18497,17 @@ const char * gWrapperFileContent_343_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_343_embeddedDevices (
+const RegularFileWrapper gWrapperFile_343_EmbeddedDevices (
   "16F722.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7784, // Text length
-  gWrapperFileContent_343_embeddedDevices
+  gWrapperFileContent_343_EmbeddedDevices
 ) ;
 
 //--- File '/16F723.piccoloDevice'
 
-const char * gWrapperFileContent_157_embeddedDevices = 
+const char * gWrapperFileContent_157_EmbeddedDevices = 
   "controller PIC16F723 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -18767,17 +18767,17 @@ const char * gWrapperFileContent_157_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_157_embeddedDevices (
+const RegularFileWrapper gWrapperFile_157_EmbeddedDevices (
   "16F723.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7782, // Text length
-  gWrapperFileContent_157_embeddedDevices
+  gWrapperFileContent_157_EmbeddedDevices
 ) ;
 
 //--- File '/16F724.piccoloDevice'
 
-const char * gWrapperFileContent_170_embeddedDevices = 
+const char * gWrapperFileContent_170_EmbeddedDevices = 
   "controller PIC16F724 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -19047,17 +19047,17 @@ const char * gWrapperFileContent_170_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_170_embeddedDevices (
+const RegularFileWrapper gWrapperFile_170_EmbeddedDevices (
   "16F724.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8021, // Text length
-  gWrapperFileContent_170_embeddedDevices
+  gWrapperFileContent_170_EmbeddedDevices
 ) ;
 
 //--- File '/16F726.piccoloDevice'
 
-const char * gWrapperFileContent_353_embeddedDevices = 
+const char * gWrapperFileContent_353_EmbeddedDevices = 
   "controller PIC16F726 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -19315,17 +19315,17 @@ const char * gWrapperFileContent_353_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_353_embeddedDevices (
+const RegularFileWrapper gWrapperFile_353_EmbeddedDevices (
   "16F726.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7653, // Text length
-  gWrapperFileContent_353_embeddedDevices
+  gWrapperFileContent_353_EmbeddedDevices
 ) ;
 
 //--- File '/16F727.piccoloDevice'
 
-const char * gWrapperFileContent_140_embeddedDevices = 
+const char * gWrapperFileContent_140_EmbeddedDevices = 
   "controller PIC16F727 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -19593,17 +19593,17 @@ const char * gWrapperFileContent_140_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_140_embeddedDevices (
+const RegularFileWrapper gWrapperFile_140_EmbeddedDevices (
   "16F727.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7949, // Text length
-  gWrapperFileContent_140_embeddedDevices
+  gWrapperFileContent_140_EmbeddedDevices
 ) ;
 
 //--- File '/16F73.piccoloDevice'
 
-const char * gWrapperFileContent_293_embeddedDevices = 
+const char * gWrapperFileContent_293_EmbeddedDevices = 
   "controller PIC16F73 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -19789,17 +19789,17 @@ const char * gWrapperFileContent_293_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_293_embeddedDevices (
+const RegularFileWrapper gWrapperFile_293_EmbeddedDevices (
   "16F73.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4499, // Text length
-  gWrapperFileContent_293_embeddedDevices
+  gWrapperFileContent_293_EmbeddedDevices
 ) ;
 
 //--- File '/16F737.piccoloDevice'
 
-const char * gWrapperFileContent_192_embeddedDevices = 
+const char * gWrapperFileContent_192_EmbeddedDevices = 
   "controller PIC16F737 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -20053,17 +20053,17 @@ const char * gWrapperFileContent_192_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_192_embeddedDevices (
+const RegularFileWrapper gWrapperFile_192_EmbeddedDevices (
   "16F737.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7209, // Text length
-  gWrapperFileContent_192_embeddedDevices
+  gWrapperFileContent_192_EmbeddedDevices
 ) ;
 
 //--- File '/16F74.piccoloDevice'
 
-const char * gWrapperFileContent_303_embeddedDevices = 
+const char * gWrapperFileContent_303_EmbeddedDevices = 
   "controller PIC16F74 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -20259,17 +20259,17 @@ const char * gWrapperFileContent_303_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_303_embeddedDevices (
+const RegularFileWrapper gWrapperFile_303_EmbeddedDevices (
   "16F74.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4761, // Text length
-  gWrapperFileContent_303_embeddedDevices
+  gWrapperFileContent_303_EmbeddedDevices
 ) ;
 
 //--- File '/16F747.piccoloDevice'
 
-const char * gWrapperFileContent_224_embeddedDevices = 
+const char * gWrapperFileContent_224_EmbeddedDevices = 
   "controller PIC16F747 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -20530,17 +20530,17 @@ const char * gWrapperFileContent_224_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_224_embeddedDevices (
+const RegularFileWrapper gWrapperFile_224_EmbeddedDevices (
   "16F747.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7427, // Text length
-  gWrapperFileContent_224_embeddedDevices
+  gWrapperFileContent_224_EmbeddedDevices
 ) ;
 
 //--- File '/16F76.piccoloDevice'
 
-const char * gWrapperFileContent_222_embeddedDevices = 
+const char * gWrapperFileContent_222_EmbeddedDevices = 
   "controller PIC16F76 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -20728,17 +20728,17 @@ const char * gWrapperFileContent_222_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_222_embeddedDevices (
+const RegularFileWrapper gWrapperFile_222_EmbeddedDevices (
   "16F76.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4585, // Text length
-  gWrapperFileContent_222_embeddedDevices
+  gWrapperFileContent_222_EmbeddedDevices
 ) ;
 
 //--- File '/16F767.piccoloDevice'
 
-const char * gWrapperFileContent_22_embeddedDevices = 
+const char * gWrapperFileContent_22_EmbeddedDevices = 
   "controller PIC16F767 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -20992,17 +20992,17 @@ const char * gWrapperFileContent_22_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_22_embeddedDevices (
+const RegularFileWrapper gWrapperFile_22_EmbeddedDevices (
   "16F767.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7209, // Text length
-  gWrapperFileContent_22_embeddedDevices
+  gWrapperFileContent_22_EmbeddedDevices
 ) ;
 
 //--- File '/16F77.piccoloDevice'
 
-const char * gWrapperFileContent_285_embeddedDevices = 
+const char * gWrapperFileContent_285_EmbeddedDevices = 
   "controller PIC16F77 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -21200,17 +21200,17 @@ const char * gWrapperFileContent_285_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_285_embeddedDevices (
+const RegularFileWrapper gWrapperFile_285_EmbeddedDevices (
   "16F77.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4847, // Text length
-  gWrapperFileContent_285_embeddedDevices
+  gWrapperFileContent_285_EmbeddedDevices
 ) ;
 
 //--- File '/16F777.piccoloDevice'
 
-const char * gWrapperFileContent_81_embeddedDevices = 
+const char * gWrapperFileContent_81_EmbeddedDevices = 
   "controller PIC16F777 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -21471,17 +21471,17 @@ const char * gWrapperFileContent_81_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_81_embeddedDevices (
+const RegularFileWrapper gWrapperFile_81_EmbeddedDevices (
   "16F777.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7427, // Text length
-  gWrapperFileContent_81_embeddedDevices
+  gWrapperFileContent_81_EmbeddedDevices
 ) ;
 
 //--- File '/16F785.piccoloDevice'
 
-const char * gWrapperFileContent_459_embeddedDevices = 
+const char * gWrapperFileContent_459_EmbeddedDevices = 
   "controller PIC16F785 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -21708,17 +21708,17 @@ const char * gWrapperFileContent_459_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_459_embeddedDevices (
+const RegularFileWrapper gWrapperFile_459_EmbeddedDevices (
   "16F785.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6921, // Text length
-  gWrapperFileContent_459_embeddedDevices
+  gWrapperFileContent_459_EmbeddedDevices
 ) ;
 
 //--- File '/16F818.piccoloDevice'
 
-const char * gWrapperFileContent_291_embeddedDevices = 
+const char * gWrapperFileContent_291_EmbeddedDevices = 
   "controller PIC16F818 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -21911,17 +21911,17 @@ const char * gWrapperFileContent_291_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_291_embeddedDevices (
+const RegularFileWrapper gWrapperFile_291_EmbeddedDevices (
   "16F818.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5938, // Text length
-  gWrapperFileContent_291_embeddedDevices
+  gWrapperFileContent_291_EmbeddedDevices
 ) ;
 
 //--- File '/16F819.piccoloDevice'
 
-const char * gWrapperFileContent_213_embeddedDevices = 
+const char * gWrapperFileContent_213_EmbeddedDevices = 
   "controller PIC16F819 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -22116,17 +22116,17 @@ const char * gWrapperFileContent_213_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_213_embeddedDevices (
+const RegularFileWrapper gWrapperFile_213_EmbeddedDevices (
   "16F819.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6133, // Text length
-  gWrapperFileContent_213_embeddedDevices
+  gWrapperFileContent_213_EmbeddedDevices
 ) ;
 
 //--- File '/16F83.piccoloDevice'
 
-const char * gWrapperFileContent_237_embeddedDevices = 
+const char * gWrapperFileContent_237_EmbeddedDevices = 
   "controller PIC16F83 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 512 ;\n"
@@ -22206,17 +22206,17 @@ const char * gWrapperFileContent_237_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_237_embeddedDevices (
+const RegularFileWrapper gWrapperFile_237_EmbeddedDevices (
   "16F83.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2048, // Text length
-  gWrapperFileContent_237_embeddedDevices
+  gWrapperFileContent_237_EmbeddedDevices
 ) ;
 
 //--- File '/16F84.piccoloDevice'
 
-const char * gWrapperFileContent_348_embeddedDevices = 
+const char * gWrapperFileContent_348_EmbeddedDevices = 
   "controller PIC16F84 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -22296,17 +22296,17 @@ const char * gWrapperFileContent_348_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_348_embeddedDevices (
+const RegularFileWrapper gWrapperFile_348_EmbeddedDevices (
   "16F84.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2049, // Text length
-  gWrapperFileContent_348_embeddedDevices
+  gWrapperFileContent_348_EmbeddedDevices
 ) ;
 
 //--- File '/16F84A.piccoloDevice'
 
-const char * gWrapperFileContent_18_embeddedDevices = 
+const char * gWrapperFileContent_18_EmbeddedDevices = 
   "controller PIC16F84A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -22386,17 +22386,17 @@ const char * gWrapperFileContent_18_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_18_embeddedDevices (
+const RegularFileWrapper gWrapperFile_18_EmbeddedDevices (
   "16F84A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  2050, // Text length
-  gWrapperFileContent_18_embeddedDevices
+  gWrapperFileContent_18_EmbeddedDevices
 ) ;
 
 //--- File '/16F87.piccoloDevice'
 
-const char * gWrapperFileContent_256_embeddedDevices = 
+const char * gWrapperFileContent_256_EmbeddedDevices = 
   "controller PIC16F87 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -22612,17 +22612,17 @@ const char * gWrapperFileContent_256_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_256_embeddedDevices (
+const RegularFileWrapper gWrapperFile_256_EmbeddedDevices (
   "16F87.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6697, // Text length
-  gWrapperFileContent_256_embeddedDevices
+  gWrapperFileContent_256_EmbeddedDevices
 ) ;
 
 //--- File '/16F870.piccoloDevice'
 
-const char * gWrapperFileContent_32_embeddedDevices = 
+const char * gWrapperFileContent_32_EmbeddedDevices = 
   "controller PIC16F870 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -22814,17 +22814,17 @@ const char * gWrapperFileContent_32_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_32_embeddedDevices (
+const RegularFileWrapper gWrapperFile_32_EmbeddedDevices (
   "16F870.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5429, // Text length
-  gWrapperFileContent_32_embeddedDevices
+  gWrapperFileContent_32_EmbeddedDevices
 ) ;
 
 //--- File '/16F871.piccoloDevice'
 
-const char * gWrapperFileContent_469_embeddedDevices = 
+const char * gWrapperFileContent_469_EmbeddedDevices = 
   "controller PIC16F871 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -23026,17 +23026,17 @@ const char * gWrapperFileContent_469_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_469_embeddedDevices (
+const RegularFileWrapper gWrapperFile_469_EmbeddedDevices (
   "16F871.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5691, // Text length
-  gWrapperFileContent_469_embeddedDevices
+  gWrapperFileContent_469_EmbeddedDevices
 ) ;
 
 //--- File '/16F872.piccoloDevice'
 
-const char * gWrapperFileContent_374_embeddedDevices = 
+const char * gWrapperFileContent_374_EmbeddedDevices = 
   "controller PIC16F872 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -23226,17 +23226,17 @@ const char * gWrapperFileContent_374_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_374_embeddedDevices (
+const RegularFileWrapper gWrapperFile_374_EmbeddedDevices (
   "16F872.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5392, // Text length
-  gWrapperFileContent_374_embeddedDevices
+  gWrapperFileContent_374_EmbeddedDevices
 ) ;
 
 //--- File '/16F873.piccoloDevice'
 
-const char * gWrapperFileContent_58_embeddedDevices = 
+const char * gWrapperFileContent_58_EmbeddedDevices = 
   "controller PIC16F873 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -23449,17 +23449,17 @@ const char * gWrapperFileContent_58_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_58_embeddedDevices (
+const RegularFileWrapper gWrapperFile_58_EmbeddedDevices (
   "16F873.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5853, // Text length
-  gWrapperFileContent_58_embeddedDevices
+  gWrapperFileContent_58_EmbeddedDevices
 ) ;
 
 //--- File '/16F873A.piccoloDevice'
 
-const char * gWrapperFileContent_344_embeddedDevices = 
+const char * gWrapperFileContent_344_EmbeddedDevices = 
   "controller PIC16F873A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -23677,17 +23677,17 @@ const char * gWrapperFileContent_344_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_344_embeddedDevices (
+const RegularFileWrapper gWrapperFile_344_EmbeddedDevices (
   "16F873A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5619, // Text length
-  gWrapperFileContent_344_embeddedDevices
+  gWrapperFileContent_344_EmbeddedDevices
 ) ;
 
 //--- File '/16F874.piccoloDevice'
 
-const char * gWrapperFileContent_48_embeddedDevices = 
+const char * gWrapperFileContent_48_EmbeddedDevices = 
   "controller PIC16F874 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -23910,17 +23910,17 @@ const char * gWrapperFileContent_48_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_48_embeddedDevices (
+const RegularFileWrapper gWrapperFile_48_EmbeddedDevices (
   "16F874.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6115, // Text length
-  gWrapperFileContent_48_embeddedDevices
+  gWrapperFileContent_48_EmbeddedDevices
 ) ;
 
 //--- File '/16F874A.piccoloDevice'
 
-const char * gWrapperFileContent_302_embeddedDevices = 
+const char * gWrapperFileContent_302_EmbeddedDevices = 
   "controller PIC16F874A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -24148,17 +24148,17 @@ const char * gWrapperFileContent_302_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_302_embeddedDevices (
+const RegularFileWrapper gWrapperFile_302_EmbeddedDevices (
   "16F874A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5881, // Text length
-  gWrapperFileContent_302_embeddedDevices
+  gWrapperFileContent_302_EmbeddedDevices
 ) ;
 
 //--- File '/16F876.piccoloDevice'
 
-const char * gWrapperFileContent_368_embeddedDevices = 
+const char * gWrapperFileContent_368_EmbeddedDevices = 
   "controller PIC16F876 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -24372,17 +24372,17 @@ const char * gWrapperFileContent_368_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_368_embeddedDevices (
+const RegularFileWrapper gWrapperFile_368_EmbeddedDevices (
   "16F876.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5875, // Text length
-  gWrapperFileContent_368_embeddedDevices
+  gWrapperFileContent_368_EmbeddedDevices
 ) ;
 
 //--- File '/16F876A.piccoloDevice'
 
-const char * gWrapperFileContent_394_embeddedDevices = 
+const char * gWrapperFileContent_394_EmbeddedDevices = 
   "controller PIC16F876A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -24600,17 +24600,17 @@ const char * gWrapperFileContent_394_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_394_embeddedDevices (
+const RegularFileWrapper gWrapperFile_394_EmbeddedDevices (
   "16F876A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6040, // Text length
-  gWrapperFileContent_394_embeddedDevices
+  gWrapperFileContent_394_EmbeddedDevices
 ) ;
 
 //--- File '/16F877.piccoloDevice'
 
-const char * gWrapperFileContent_67_embeddedDevices = 
+const char * gWrapperFileContent_67_EmbeddedDevices = 
   "controller PIC16F877 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -24834,17 +24834,17 @@ const char * gWrapperFileContent_67_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_67_embeddedDevices (
+const RegularFileWrapper gWrapperFile_67_EmbeddedDevices (
   "16F877.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6137, // Text length
-  gWrapperFileContent_67_embeddedDevices
+  gWrapperFileContent_67_EmbeddedDevices
 ) ;
 
 //--- File '/16F877A.piccoloDevice'
 
-const char * gWrapperFileContent_436_embeddedDevices = 
+const char * gWrapperFileContent_436_EmbeddedDevices = 
   "controller PIC16F877A {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -25072,17 +25072,17 @@ const char * gWrapperFileContent_436_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_436_embeddedDevices (
+const RegularFileWrapper gWrapperFile_436_EmbeddedDevices (
   "16F877A.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6302, // Text length
-  gWrapperFileContent_436_embeddedDevices
+  gWrapperFileContent_436_EmbeddedDevices
 ) ;
 
 //--- File '/16F88.piccoloDevice'
 
-const char * gWrapperFileContent_33_embeddedDevices = 
+const char * gWrapperFileContent_33_EmbeddedDevices = 
   "controller PIC16F88 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -25312,17 +25312,17 @@ const char * gWrapperFileContent_33_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_33_embeddedDevices (
+const RegularFileWrapper gWrapperFile_33_EmbeddedDevices (
   "16F88.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6974, // Text length
-  gWrapperFileContent_33_embeddedDevices
+  gWrapperFileContent_33_EmbeddedDevices
 ) ;
 
 //--- File '/16F882.piccoloDevice'
 
-const char * gWrapperFileContent_398_embeddedDevices = 
+const char * gWrapperFileContent_398_EmbeddedDevices = 
   "controller PIC16F882 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -25608,17 +25608,17 @@ const char * gWrapperFileContent_398_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_398_embeddedDevices (
+const RegularFileWrapper gWrapperFile_398_EmbeddedDevices (
   "16F882.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8687, // Text length
-  gWrapperFileContent_398_embeddedDevices
+  gWrapperFileContent_398_EmbeddedDevices
 ) ;
 
 //--- File '/16F883.piccoloDevice'
 
-const char * gWrapperFileContent_94_embeddedDevices = 
+const char * gWrapperFileContent_94_EmbeddedDevices = 
   "controller PIC16F883 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -25906,17 +25906,17 @@ const char * gWrapperFileContent_94_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_94_embeddedDevices (
+const RegularFileWrapper gWrapperFile_94_EmbeddedDevices (
   "16F883.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8844, // Text length
-  gWrapperFileContent_94_embeddedDevices
+  gWrapperFileContent_94_EmbeddedDevices
 ) ;
 
 //--- File '/16F884.piccoloDevice'
 
-const char * gWrapperFileContent_3_embeddedDevices = 
+const char * gWrapperFileContent_3_EmbeddedDevices = 
   "controller PIC16F884 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -26208,17 +26208,17 @@ const char * gWrapperFileContent_3_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_3_embeddedDevices (
+const RegularFileWrapper gWrapperFile_3_EmbeddedDevices (
   "16F884.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8996, // Text length
-  gWrapperFileContent_3_embeddedDevices
+  gWrapperFileContent_3_EmbeddedDevices
 ) ;
 
 //--- File '/16F886.piccoloDevice'
 
-const char * gWrapperFileContent_422_embeddedDevices = 
+const char * gWrapperFileContent_422_EmbeddedDevices = 
   "controller PIC16F886 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -26505,17 +26505,17 @@ const char * gWrapperFileContent_422_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_422_embeddedDevices (
+const RegularFileWrapper gWrapperFile_422_EmbeddedDevices (
   "16F886.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8806, // Text length
-  gWrapperFileContent_422_embeddedDevices
+  gWrapperFileContent_422_EmbeddedDevices
 ) ;
 
 //--- File '/16F887.piccoloDevice'
 
-const char * gWrapperFileContent_71_embeddedDevices = 
+const char * gWrapperFileContent_71_EmbeddedDevices = 
   "controller PIC16F887 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -26806,17 +26806,17 @@ const char * gWrapperFileContent_71_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_71_embeddedDevices (
+const RegularFileWrapper gWrapperFile_71_EmbeddedDevices (
   "16F887.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8958, // Text length
-  gWrapperFileContent_71_embeddedDevices
+  gWrapperFileContent_71_EmbeddedDevices
 ) ;
 
 //--- File '/16F913.piccoloDevice'
 
-const char * gWrapperFileContent_193_embeddedDevices = 
+const char * gWrapperFileContent_193_EmbeddedDevices = 
   "controller PIC16F913 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -27097,17 +27097,17 @@ const char * gWrapperFileContent_193_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_193_embeddedDevices (
+const RegularFileWrapper gWrapperFile_193_EmbeddedDevices (
   "16F913.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8250, // Text length
-  gWrapperFileContent_193_embeddedDevices
+  gWrapperFileContent_193_EmbeddedDevices
 ) ;
 
 //--- File '/16F914.piccoloDevice'
 
-const char * gWrapperFileContent_138_embeddedDevices = 
+const char * gWrapperFileContent_138_EmbeddedDevices = 
   "controller PIC16F914 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -27411,17 +27411,17 @@ const char * gWrapperFileContent_138_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_138_embeddedDevices (
+const RegularFileWrapper gWrapperFile_138_EmbeddedDevices (
   "16F914.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8884, // Text length
-  gWrapperFileContent_138_embeddedDevices
+  gWrapperFileContent_138_EmbeddedDevices
 ) ;
 
 //--- File '/16F916.piccoloDevice'
 
-const char * gWrapperFileContent_264_embeddedDevices = 
+const char * gWrapperFileContent_264_EmbeddedDevices = 
   "controller PIC16F916 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -27702,17 +27702,17 @@ const char * gWrapperFileContent_264_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_264_embeddedDevices (
+const RegularFileWrapper gWrapperFile_264_EmbeddedDevices (
   "16F916.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8246, // Text length
-  gWrapperFileContent_264_embeddedDevices
+  gWrapperFileContent_264_EmbeddedDevices
 ) ;
 
 //--- File '/16F917.piccoloDevice'
 
-const char * gWrapperFileContent_172_embeddedDevices = 
+const char * gWrapperFileContent_172_EmbeddedDevices = 
   "controller PIC16F917 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -28016,17 +28016,17 @@ const char * gWrapperFileContent_172_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_172_embeddedDevices (
+const RegularFileWrapper gWrapperFile_172_EmbeddedDevices (
   "16F917.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8880, // Text length
-  gWrapperFileContent_172_embeddedDevices
+  gWrapperFileContent_172_EmbeddedDevices
 ) ;
 
 //--- File '/16F946.piccoloDevice'
 
-const char * gWrapperFileContent_441_embeddedDevices = 
+const char * gWrapperFileContent_441_EmbeddedDevices = 
   "controller PIC16F946 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -28386,17 +28386,17 @@ const char * gWrapperFileContent_441_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_441_embeddedDevices (
+const RegularFileWrapper gWrapperFile_441_EmbeddedDevices (
   "16F946.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  10485, // Text length
-  gWrapperFileContent_441_embeddedDevices
+  gWrapperFileContent_441_EmbeddedDevices
 ) ;
 
 //--- File '/16HV540.piccoloDevice'
 
-const char * gWrapperFileContent_173_embeddedDevices = 
+const char * gWrapperFileContent_173_EmbeddedDevices = 
   "controller PIC16HV540 {\n"
   "  processor \"baseline\" ;\n"
   "  romsize 512 ;\n"
@@ -28441,17 +28441,17 @@ const char * gWrapperFileContent_173_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_173_embeddedDevices (
+const RegularFileWrapper gWrapperFile_173_EmbeddedDevices (
   "16HV540.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  1123, // Text length
-  gWrapperFileContent_173_embeddedDevices
+  gWrapperFileContent_173_EmbeddedDevices
 ) ;
 
 //--- File '/16HV610.piccoloDevice'
 
-const char * gWrapperFileContent_311_embeddedDevices = 
+const char * gWrapperFileContent_311_EmbeddedDevices = 
   "controller PIC16HV610 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 1024 ;\n"
@@ -28592,17 +28592,17 @@ const char * gWrapperFileContent_311_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_311_embeddedDevices (
+const RegularFileWrapper gWrapperFile_311_EmbeddedDevices (
   "16HV610.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  4703, // Text length
-  gWrapperFileContent_311_embeddedDevices
+  gWrapperFileContent_311_EmbeddedDevices
 ) ;
 
 //--- File '/16HV616.piccoloDevice'
 
-const char * gWrapperFileContent_233_embeddedDevices = 
+const char * gWrapperFileContent_233_EmbeddedDevices = 
   "controller PIC16HV616 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -28779,17 +28779,17 @@ const char * gWrapperFileContent_233_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_233_embeddedDevices (
+const RegularFileWrapper gWrapperFile_233_EmbeddedDevices (
   "16HV616.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  5371, // Text length
-  gWrapperFileContent_233_embeddedDevices
+  gWrapperFileContent_233_EmbeddedDevices
 ) ;
 
 //--- File '/16HV785.piccoloDevice'
 
-const char * gWrapperFileContent_43_embeddedDevices = 
+const char * gWrapperFileContent_43_EmbeddedDevices = 
   "controller PIC16HV785 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -29016,17 +29016,17 @@ const char * gWrapperFileContent_43_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_43_embeddedDevices (
+const RegularFileWrapper gWrapperFile_43_EmbeddedDevices (
   "16HV785.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  6922, // Text length
-  gWrapperFileContent_43_embeddedDevices
+  gWrapperFileContent_43_EmbeddedDevices
 ) ;
 
 //--- File '/16LF722.piccoloDevice'
 
-const char * gWrapperFileContent_135_embeddedDevices = 
+const char * gWrapperFileContent_135_EmbeddedDevices = 
   "controller PIC16LF722 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 2048 ;\n"
@@ -29286,17 +29286,17 @@ const char * gWrapperFileContent_135_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_135_embeddedDevices (
+const RegularFileWrapper gWrapperFile_135_EmbeddedDevices (
   "16LF722.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7785, // Text length
-  gWrapperFileContent_135_embeddedDevices
+  gWrapperFileContent_135_EmbeddedDevices
 ) ;
 
 //--- File '/16LF723.piccoloDevice'
 
-const char * gWrapperFileContent_360_embeddedDevices = 
+const char * gWrapperFileContent_360_EmbeddedDevices = 
   "controller PIC16LF723 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -29556,17 +29556,17 @@ const char * gWrapperFileContent_360_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_360_embeddedDevices (
+const RegularFileWrapper gWrapperFile_360_EmbeddedDevices (
   "16LF723.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7783, // Text length
-  gWrapperFileContent_360_embeddedDevices
+  gWrapperFileContent_360_EmbeddedDevices
 ) ;
 
 //--- File '/16LF724.piccoloDevice'
 
-const char * gWrapperFileContent_251_embeddedDevices = 
+const char * gWrapperFileContent_251_EmbeddedDevices = 
   "controller PIC16LF724 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 4096 ;\n"
@@ -29836,17 +29836,17 @@ const char * gWrapperFileContent_251_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_251_embeddedDevices (
+const RegularFileWrapper gWrapperFile_251_EmbeddedDevices (
   "16LF724.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  8022, // Text length
-  gWrapperFileContent_251_embeddedDevices
+  gWrapperFileContent_251_EmbeddedDevices
 ) ;
 
 //--- File '/16LF726.piccoloDevice'
 
-const char * gWrapperFileContent_160_embeddedDevices = 
+const char * gWrapperFileContent_160_EmbeddedDevices = 
   "controller PIC16LF726 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -30104,17 +30104,17 @@ const char * gWrapperFileContent_160_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_160_embeddedDevices (
+const RegularFileWrapper gWrapperFile_160_EmbeddedDevices (
   "16LF726.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7654, // Text length
-  gWrapperFileContent_160_embeddedDevices
+  gWrapperFileContent_160_EmbeddedDevices
 ) ;
 
 //--- File '/16LF727.piccoloDevice'
 
-const char * gWrapperFileContent_331_embeddedDevices = 
+const char * gWrapperFileContent_331_EmbeddedDevices = 
   "controller PIC16LF727 {\n"
   "  processor \"mid-range\" ;\n"
   "  romsize 8192 ;\n"
@@ -30382,17 +30382,17 @@ const char * gWrapperFileContent_331_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_331_embeddedDevices (
+const RegularFileWrapper gWrapperFile_331_EmbeddedDevices (
   "16LF727.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  7950, // Text length
-  gWrapperFileContent_331_embeddedDevices
+  gWrapperFileContent_331_EmbeddedDevices
 ) ;
 
 //--- File '/18C242.piccoloDevice'
 
-const char * gWrapperFileContent_349_embeddedDevices = 
+const char * gWrapperFileContent_349_EmbeddedDevices = 
   "controller PIC18C242 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -30763,17 +30763,17 @@ const char * gWrapperFileContent_349_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_349_embeddedDevices (
+const RegularFileWrapper gWrapperFile_349_EmbeddedDevices (
   "18C242.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  9279, // Text length
-  gWrapperFileContent_349_embeddedDevices
+  gWrapperFileContent_349_EmbeddedDevices
 ) ;
 
 //--- File '/18C252.piccoloDevice'
 
-const char * gWrapperFileContent_238_embeddedDevices = 
+const char * gWrapperFileContent_238_EmbeddedDevices = 
   "controller PIC18C252 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -31144,17 +31144,17 @@ const char * gWrapperFileContent_238_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_238_embeddedDevices (
+const RegularFileWrapper gWrapperFile_238_EmbeddedDevices (
   "18C252.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  9264, // Text length
-  gWrapperFileContent_238_embeddedDevices
+  gWrapperFileContent_238_EmbeddedDevices
 ) ;
 
 //--- File '/18C442.piccoloDevice'
 
-const char * gWrapperFileContent_426_embeddedDevices = 
+const char * gWrapperFileContent_426_EmbeddedDevices = 
   "controller PIC18C442 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -31543,17 +31543,17 @@ const char * gWrapperFileContent_426_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_426_embeddedDevices (
+const RegularFileWrapper gWrapperFile_426_EmbeddedDevices (
   "18C442.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  9771, // Text length
-  gWrapperFileContent_426_embeddedDevices
+  gWrapperFileContent_426_EmbeddedDevices
 ) ;
 
 //--- File '/18C452.piccoloDevice'
 
-const char * gWrapperFileContent_407_embeddedDevices = 
+const char * gWrapperFileContent_407_EmbeddedDevices = 
   "controller PIC18C452 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -31942,17 +31942,17 @@ const char * gWrapperFileContent_407_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_407_embeddedDevices (
+const RegularFileWrapper gWrapperFile_407_EmbeddedDevices (
   "18C452.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  9756, // Text length
-  gWrapperFileContent_407_embeddedDevices
+  gWrapperFileContent_407_EmbeddedDevices
 ) ;
 
 //--- File '/18C601.piccoloDevice'
 
-const char * gWrapperFileContent_115_embeddedDevices = 
+const char * gWrapperFileContent_115_EmbeddedDevices = 
   "controller PIC18C601 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 0 ;\n"
@@ -32350,17 +32350,17 @@ const char * gWrapperFileContent_115_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_115_embeddedDevices (
+const RegularFileWrapper gWrapperFile_115_EmbeddedDevices (
   "18C601.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  9390, // Text length
-  gWrapperFileContent_115_embeddedDevices
+  gWrapperFileContent_115_EmbeddedDevices
 ) ;
 
 //--- File '/18C658.piccoloDevice'
 
-const char * gWrapperFileContent_191_embeddedDevices = 
+const char * gWrapperFileContent_191_EmbeddedDevices = 
   "controller PIC18C658 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -33131,17 +33131,17 @@ const char * gWrapperFileContent_191_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_191_embeddedDevices (
+const RegularFileWrapper gWrapperFile_191_EmbeddedDevices (
   "18C658.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21605, // Text length
-  gWrapperFileContent_191_embeddedDevices
+  gWrapperFileContent_191_EmbeddedDevices
 ) ;
 
 //--- File '/18C801.piccoloDevice'
 
-const char * gWrapperFileContent_97_embeddedDevices = 
+const char * gWrapperFileContent_97_EmbeddedDevices = 
   "controller PIC18C801 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 0 ;\n"
@@ -33555,17 +33555,17 @@ const char * gWrapperFileContent_97_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_97_embeddedDevices (
+const RegularFileWrapper gWrapperFile_97_EmbeddedDevices (
   "18C801.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  9835, // Text length
-  gWrapperFileContent_97_embeddedDevices
+  gWrapperFileContent_97_EmbeddedDevices
 ) ;
 
 //--- File '/18C858.piccoloDevice'
 
-const char * gWrapperFileContent_38_embeddedDevices = 
+const char * gWrapperFileContent_38_EmbeddedDevices = 
   "controller PIC18C858 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -34361,17 +34361,17 @@ const char * gWrapperFileContent_38_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_38_embeddedDevices (
+const RegularFileWrapper gWrapperFile_38_EmbeddedDevices (
   "18C858.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22320, // Text length
-  gWrapperFileContent_38_embeddedDevices
+  gWrapperFileContent_38_EmbeddedDevices
 ) ;
 
 //--- File '/18F1220.piccoloDevice'
 
-const char * gWrapperFileContent_287_embeddedDevices = 
+const char * gWrapperFileContent_287_EmbeddedDevices = 
   "controller PIC18F1220 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 4096 ;\n"
@@ -34806,17 +34806,17 @@ const char * gWrapperFileContent_287_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_287_embeddedDevices (
+const RegularFileWrapper gWrapperFile_287_EmbeddedDevices (
   "18F1220.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12264, // Text length
-  gWrapperFileContent_287_embeddedDevices
+  gWrapperFileContent_287_EmbeddedDevices
 ) ;
 
 //--- File '/18F1230.piccoloDevice'
 
-const char * gWrapperFileContent_301_embeddedDevices = 
+const char * gWrapperFileContent_301_EmbeddedDevices = 
   "controller PIC18F1230 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 4096 ;\n"
@@ -35318,17 +35318,17 @@ const char * gWrapperFileContent_301_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_301_embeddedDevices (
+const RegularFileWrapper gWrapperFile_301_EmbeddedDevices (
   "18F1230.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15227, // Text length
-  gWrapperFileContent_301_embeddedDevices
+  gWrapperFileContent_301_EmbeddedDevices
 ) ;
 
 //--- File '/18F1320.piccoloDevice'
 
-const char * gWrapperFileContent_470_embeddedDevices = 
+const char * gWrapperFileContent_470_EmbeddedDevices = 
   "controller PIC18F1320 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 8192 ;\n"
@@ -35763,17 +35763,17 @@ const char * gWrapperFileContent_470_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_470_embeddedDevices (
+const RegularFileWrapper gWrapperFile_470_EmbeddedDevices (
   "18F1320.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12264, // Text length
-  gWrapperFileContent_470_embeddedDevices
+  gWrapperFileContent_470_EmbeddedDevices
 ) ;
 
 //--- File '/18F1330.piccoloDevice'
 
-const char * gWrapperFileContent_373_embeddedDevices = 
+const char * gWrapperFileContent_373_EmbeddedDevices = 
   "controller PIC18F1330 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 8192 ;\n"
@@ -36276,17 +36276,17 @@ const char * gWrapperFileContent_373_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_373_embeddedDevices (
+const RegularFileWrapper gWrapperFile_373_EmbeddedDevices (
   "18F1330.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15308, // Text length
-  gWrapperFileContent_373_embeddedDevices
+  gWrapperFileContent_373_EmbeddedDevices
 ) ;
 
 //--- File '/18F13K20.piccoloDevice'
 
-const char * gWrapperFileContent_379_embeddedDevices = 
+const char * gWrapperFileContent_379_EmbeddedDevices = 
   "controller PIC18F13K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 4096 ;\n"
@@ -36833,17 +36833,17 @@ const char * gWrapperFileContent_379_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_379_embeddedDevices (
+const RegularFileWrapper gWrapperFile_379_EmbeddedDevices (
   "18F13K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16080, // Text length
-  gWrapperFileContent_379_embeddedDevices
+  gWrapperFileContent_379_EmbeddedDevices
 ) ;
 
 //--- File '/18F13K22.piccoloDevice'
 
-const char * gWrapperFileContent_27_embeddedDevices = 
+const char * gWrapperFileContent_27_EmbeddedDevices = 
   "controller PIC18F13K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -37383,17 +37383,17 @@ const char * gWrapperFileContent_27_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_27_embeddedDevices (
+const RegularFileWrapper gWrapperFile_27_EmbeddedDevices (
   "18F13K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15570, // Text length
-  gWrapperFileContent_27_embeddedDevices
+  gWrapperFileContent_27_EmbeddedDevices
 ) ;
 
 //--- File '/18F13K50.piccoloDevice'
 
-const char * gWrapperFileContent_423_embeddedDevices = 
+const char * gWrapperFileContent_423_EmbeddedDevices = 
   "controller PIC18F13K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -37994,17 +37994,17 @@ const char * gWrapperFileContent_423_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_423_embeddedDevices (
+const RegularFileWrapper gWrapperFile_423_EmbeddedDevices (
   "18F13K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17676, // Text length
-  gWrapperFileContent_423_embeddedDevices
+  gWrapperFileContent_423_EmbeddedDevices
 ) ;
 
 //--- File '/18F14K20.piccoloDevice'
 
-const char * gWrapperFileContent_52_embeddedDevices = 
+const char * gWrapperFileContent_52_EmbeddedDevices = 
   "controller PIC18F14K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -38552,17 +38552,17 @@ const char * gWrapperFileContent_52_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_52_embeddedDevices (
+const RegularFileWrapper gWrapperFile_52_EmbeddedDevices (
   "18F14K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16110, // Text length
-  gWrapperFileContent_52_embeddedDevices
+  gWrapperFileContent_52_EmbeddedDevices
 ) ;
 
 //--- File '/18F14K22.piccoloDevice'
 
-const char * gWrapperFileContent_463_embeddedDevices = 
+const char * gWrapperFileContent_463_EmbeddedDevices = 
   "controller PIC18F14K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -39102,17 +39102,17 @@ const char * gWrapperFileContent_463_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_463_embeddedDevices (
+const RegularFileWrapper gWrapperFile_463_EmbeddedDevices (
   "18F14K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15567, // Text length
-  gWrapperFileContent_463_embeddedDevices
+  gWrapperFileContent_463_EmbeddedDevices
 ) ;
 
 //--- File '/18F14K50.piccoloDevice'
 
-const char * gWrapperFileContent_84_embeddedDevices = 
+const char * gWrapperFileContent_84_EmbeddedDevices = 
   "controller PIC18F14K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -39713,17 +39713,17 @@ const char * gWrapperFileContent_84_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_84_embeddedDevices (
+const RegularFileWrapper gWrapperFile_84_EmbeddedDevices (
   "18F14K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17673, // Text length
-  gWrapperFileContent_84_embeddedDevices
+  gWrapperFileContent_84_EmbeddedDevices
 ) ;
 
 //--- File '/18F2220.piccoloDevice'
 
-const char * gWrapperFileContent_123_embeddedDevices = 
+const char * gWrapperFileContent_123_EmbeddedDevices = 
   "controller PIC18F2220 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 4096 ;\n"
@@ -40200,17 +40200,17 @@ const char * gWrapperFileContent_123_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_123_embeddedDevices (
+const RegularFileWrapper gWrapperFile_123_EmbeddedDevices (
   "18F2220.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13734, // Text length
-  gWrapperFileContent_123_embeddedDevices
+  gWrapperFileContent_123_EmbeddedDevices
 ) ;
 
 //--- File '/18F2221.piccoloDevice'
 
-const char * gWrapperFileContent_304_embeddedDevices = 
+const char * gWrapperFileContent_304_EmbeddedDevices = 
   "controller PIC18F2221 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 4096 ;\n"
@@ -40707,17 +40707,17 @@ const char * gWrapperFileContent_304_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_304_embeddedDevices (
+const RegularFileWrapper gWrapperFile_304_EmbeddedDevices (
   "18F2221.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14728, // Text length
-  gWrapperFileContent_304_embeddedDevices
+  gWrapperFileContent_304_EmbeddedDevices
 ) ;
 
 //--- File '/18F2320.piccoloDevice'
 
-const char * gWrapperFileContent_70_embeddedDevices = 
+const char * gWrapperFileContent_70_EmbeddedDevices = 
   "controller PIC18F2320 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 8192 ;\n"
@@ -41206,17 +41206,17 @@ const char * gWrapperFileContent_70_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_70_embeddedDevices (
+const RegularFileWrapper gWrapperFile_70_EmbeddedDevices (
   "18F2320.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14315, // Text length
-  gWrapperFileContent_70_embeddedDevices
+  gWrapperFileContent_70_EmbeddedDevices
 ) ;
 
 //--- File '/18F2321.piccoloDevice'
 
-const char * gWrapperFileContent_363_embeddedDevices = 
+const char * gWrapperFileContent_363_EmbeddedDevices = 
   "controller PIC18F2321 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 8192 ;\n"
@@ -41714,17 +41714,17 @@ const char * gWrapperFileContent_363_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_363_embeddedDevices (
+const RegularFileWrapper gWrapperFile_363_EmbeddedDevices (
   "18F2321.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14781, // Text length
-  gWrapperFileContent_363_embeddedDevices
+  gWrapperFileContent_363_EmbeddedDevices
 ) ;
 
 //--- File '/18F2331.piccoloDevice'
 
-const char * gWrapperFileContent_465_embeddedDevices = 
+const char * gWrapperFileContent_465_EmbeddedDevices = 
   "controller PIC18F2331 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -42335,17 +42335,17 @@ const char * gWrapperFileContent_465_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_465_embeddedDevices (
+const RegularFileWrapper gWrapperFile_465_EmbeddedDevices (
   "18F2331.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17104, // Text length
-  gWrapperFileContent_465_embeddedDevices
+  gWrapperFileContent_465_EmbeddedDevices
 ) ;
 
 //--- File '/18F23K20.piccoloDevice'
 
-const char * gWrapperFileContent_320_embeddedDevices = 
+const char * gWrapperFileContent_320_EmbeddedDevices = 
   "controller PIC18F23K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -42871,17 +42871,17 @@ const char * gWrapperFileContent_320_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_320_embeddedDevices (
+const RegularFileWrapper gWrapperFile_320_EmbeddedDevices (
   "18F23K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15510, // Text length
-  gWrapperFileContent_320_embeddedDevices
+  gWrapperFileContent_320_EmbeddedDevices
 ) ;
 
 //--- File '/18F23K22.piccoloDevice'
 
-const char * gWrapperFileContent_201_embeddedDevices = 
+const char * gWrapperFileContent_201_EmbeddedDevices = 
   "controller PIC18F23K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -43619,17 +43619,17 @@ const char * gWrapperFileContent_201_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_201_embeddedDevices (
+const RegularFileWrapper gWrapperFile_201_EmbeddedDevices (
   "18F23K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21379, // Text length
-  gWrapperFileContent_201_embeddedDevices
+  gWrapperFileContent_201_EmbeddedDevices
 ) ;
 
 //--- File '/18F2410.piccoloDevice'
 
-const char * gWrapperFileContent_165_embeddedDevices = 
+const char * gWrapperFileContent_165_EmbeddedDevices = 
   "controller PIC18F2410 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -44111,17 +44111,17 @@ const char * gWrapperFileContent_165_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_165_embeddedDevices (
+const RegularFileWrapper gWrapperFile_165_EmbeddedDevices (
   "18F2410.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14297, // Text length
-  gWrapperFileContent_165_embeddedDevices
+  gWrapperFileContent_165_EmbeddedDevices
 ) ;
 
 //--- File '/18F242.piccoloDevice'
 
-const char * gWrapperFileContent_386_embeddedDevices = 
+const char * gWrapperFileContent_386_EmbeddedDevices = 
   "controller PIC18F242 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -44564,17 +44564,17 @@ const char * gWrapperFileContent_386_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_386_embeddedDevices (
+const RegularFileWrapper gWrapperFile_386_EmbeddedDevices (
   "18F242.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12165, // Text length
-  gWrapperFileContent_386_embeddedDevices
+  gWrapperFileContent_386_EmbeddedDevices
 ) ;
 
 //--- File '/18F2420.piccoloDevice'
 
-const char * gWrapperFileContent_26_embeddedDevices = 
+const char * gWrapperFileContent_26_EmbeddedDevices = 
   "controller PIC18F2420 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -45072,17 +45072,17 @@ const char * gWrapperFileContent_26_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_26_embeddedDevices (
+const RegularFileWrapper gWrapperFile_26_EmbeddedDevices (
   "18F2420.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14698, // Text length
-  gWrapperFileContent_26_embeddedDevices
+  gWrapperFileContent_26_EmbeddedDevices
 ) ;
 
 //--- File '/18F2423.piccoloDevice'
 
-const char * gWrapperFileContent_50_embeddedDevices = 
+const char * gWrapperFileContent_50_EmbeddedDevices = 
   "controller PIC18F2423 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -45580,17 +45580,17 @@ const char * gWrapperFileContent_50_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_50_embeddedDevices (
+const RegularFileWrapper gWrapperFile_50_EmbeddedDevices (
   "18F2423.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14698, // Text length
-  gWrapperFileContent_50_embeddedDevices
+  gWrapperFileContent_50_EmbeddedDevices
 ) ;
 
 //--- File '/18F2431.piccoloDevice'
 
-const char * gWrapperFileContent_371_embeddedDevices = 
+const char * gWrapperFileContent_371_EmbeddedDevices = 
   "controller PIC18F2431 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -46213,17 +46213,17 @@ const char * gWrapperFileContent_371_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_371_embeddedDevices (
+const RegularFileWrapper gWrapperFile_371_EmbeddedDevices (
   "18F2431.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17677, // Text length
-  gWrapperFileContent_371_embeddedDevices
+  gWrapperFileContent_371_EmbeddedDevices
 ) ;
 
 //--- File '/18F2439.piccoloDevice'
 
-const char * gWrapperFileContent_178_embeddedDevices = 
+const char * gWrapperFileContent_178_EmbeddedDevices = 
   "controller PIC18F2439 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 12288 ;\n"
@@ -46661,17 +46661,17 @@ const char * gWrapperFileContent_178_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_178_embeddedDevices (
+const RegularFileWrapper gWrapperFile_178_EmbeddedDevices (
   "18F2439.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  11713, // Text length
-  gWrapperFileContent_178_embeddedDevices
+  gWrapperFileContent_178_EmbeddedDevices
 ) ;
 
 //--- File '/18F2450.piccoloDevice'
 
-const char * gWrapperFileContent_4_embeddedDevices = 
+const char * gWrapperFileContent_4_EmbeddedDevices = 
   "controller PIC18F2450 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -47208,17 +47208,17 @@ const char * gWrapperFileContent_4_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_4_embeddedDevices (
+const RegularFileWrapper gWrapperFile_4_EmbeddedDevices (
   "18F2450.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16847, // Text length
-  gWrapperFileContent_4_embeddedDevices
+  gWrapperFileContent_4_EmbeddedDevices
 ) ;
 
 //--- File '/18F2455.piccoloDevice'
 
-const char * gWrapperFileContent_432_embeddedDevices = 
+const char * gWrapperFileContent_432_EmbeddedDevices = 
   "controller PIC18F2455 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 24576 ;\n"
@@ -47829,17 +47829,17 @@ const char * gWrapperFileContent_432_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_432_embeddedDevices (
+const RegularFileWrapper gWrapperFile_432_EmbeddedDevices (
   "18F2455.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19034, // Text length
-  gWrapperFileContent_432_embeddedDevices
+  gWrapperFileContent_432_EmbeddedDevices
 ) ;
 
 //--- File '/18F2458.piccoloDevice'
 
-const char * gWrapperFileContent_308_embeddedDevices = 
+const char * gWrapperFileContent_308_EmbeddedDevices = 
   "controller PIC18F2458 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 24576 ;\n"
@@ -48450,17 +48450,17 @@ const char * gWrapperFileContent_308_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_308_embeddedDevices (
+const RegularFileWrapper gWrapperFile_308_EmbeddedDevices (
   "18F2458.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19034, // Text length
-  gWrapperFileContent_308_embeddedDevices
+  gWrapperFileContent_308_EmbeddedDevices
 ) ;
 
 //--- File '/18F248.piccoloDevice'
 
-const char * gWrapperFileContent_333_embeddedDevices = 
+const char * gWrapperFileContent_333_EmbeddedDevices = 
   "controller PIC18F248 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -49245,17 +49245,17 @@ const char * gWrapperFileContent_333_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_333_embeddedDevices (
+const RegularFileWrapper gWrapperFile_333_EmbeddedDevices (
   "18F248.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22920, // Text length
-  gWrapperFileContent_333_embeddedDevices
+  gWrapperFileContent_333_EmbeddedDevices
 ) ;
 
 //--- File '/18F2480.piccoloDevice'
 
-const char * gWrapperFileContent_189_embeddedDevices = 
+const char * gWrapperFileContent_189_EmbeddedDevices = 
   "controller PIC18F2480 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -50579,17 +50579,17 @@ const char * gWrapperFileContent_189_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_189_embeddedDevices (
+const RegularFileWrapper gWrapperFile_189_EmbeddedDevices (
   "18F2480.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  41040, // Text length
-  gWrapperFileContent_189_embeddedDevices
+  gWrapperFileContent_189_EmbeddedDevices
 ) ;
 
 //--- File '/18F24J10.piccoloDevice'
 
-const char * gWrapperFileContent_198_embeddedDevices = 
+const char * gWrapperFileContent_198_EmbeddedDevices = 
   "controller PIC18F24J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16376 ;\n"
@@ -50989,17 +50989,17 @@ const char * gWrapperFileContent_198_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_198_embeddedDevices (
+const RegularFileWrapper gWrapperFile_198_EmbeddedDevices (
   "18F24J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  10356, // Text length
-  gWrapperFileContent_198_embeddedDevices
+  gWrapperFileContent_198_EmbeddedDevices
 ) ;
 
 //--- File '/18F24J11.piccoloDevice'
 
-const char * gWrapperFileContent_241_embeddedDevices = 
+const char * gWrapperFileContent_241_EmbeddedDevices = 
   "controller PIC18F24J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -51775,17 +51775,17 @@ const char * gWrapperFileContent_241_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_241_embeddedDevices (
+const RegularFileWrapper gWrapperFile_241_EmbeddedDevices (
   "18F24J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21258, // Text length
-  gWrapperFileContent_241_embeddedDevices
+  gWrapperFileContent_241_EmbeddedDevices
 ) ;
 
 //--- File '/18F24J50.piccoloDevice'
 
-const char * gWrapperFileContent_73_embeddedDevices = 
+const char * gWrapperFileContent_73_EmbeddedDevices = 
   "controller PIC18F24J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -52644,17 +52644,17 @@ const char * gWrapperFileContent_73_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_73_embeddedDevices (
+const RegularFileWrapper gWrapperFile_73_EmbeddedDevices (
   "18F24J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24301, // Text length
-  gWrapperFileContent_73_embeddedDevices
+  gWrapperFileContent_73_EmbeddedDevices
 ) ;
 
 //--- File '/18F24K20.piccoloDevice'
 
-const char * gWrapperFileContent_116_embeddedDevices = 
+const char * gWrapperFileContent_116_EmbeddedDevices = 
   "controller PIC18F24K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -53180,17 +53180,17 @@ const char * gWrapperFileContent_116_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_116_embeddedDevices (
+const RegularFileWrapper gWrapperFile_116_EmbeddedDevices (
   "18F24K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15507, // Text length
-  gWrapperFileContent_116_embeddedDevices
+  gWrapperFileContent_116_EmbeddedDevices
 ) ;
 
 //--- File '/18F24K22.piccoloDevice'
 
-const char * gWrapperFileContent_286_embeddedDevices = 
+const char * gWrapperFileContent_286_EmbeddedDevices = 
   "controller PIC18F24K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -53928,17 +53928,17 @@ const char * gWrapperFileContent_286_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_286_embeddedDevices (
+const RegularFileWrapper gWrapperFile_286_EmbeddedDevices (
   "18F24K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21376, // Text length
-  gWrapperFileContent_286_embeddedDevices
+  gWrapperFileContent_286_EmbeddedDevices
 ) ;
 
 //--- File '/18F24K50.piccoloDevice'
 
-const char * gWrapperFileContent_147_embeddedDevices = 
+const char * gWrapperFileContent_147_EmbeddedDevices = 
   "controller PIC18F24K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -54625,17 +54625,17 @@ const char * gWrapperFileContent_147_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_147_embeddedDevices (
+const RegularFileWrapper gWrapperFile_147_EmbeddedDevices (
   "18F24K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20643, // Text length
-  gWrapperFileContent_147_embeddedDevices
+  gWrapperFileContent_147_EmbeddedDevices
 ) ;
 
 //--- File '/18F2510.piccoloDevice'
 
-const char * gWrapperFileContent_88_embeddedDevices = 
+const char * gWrapperFileContent_88_EmbeddedDevices = 
   "controller PIC18F2510 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -55129,17 +55129,17 @@ const char * gWrapperFileContent_88_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_88_embeddedDevices (
+const RegularFileWrapper gWrapperFile_88_EmbeddedDevices (
   "18F2510.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14867, // Text length
-  gWrapperFileContent_88_embeddedDevices
+  gWrapperFileContent_88_EmbeddedDevices
 ) ;
 
 //--- File '/18F2515.piccoloDevice'
 
-const char * gWrapperFileContent_416_embeddedDevices = 
+const char * gWrapperFileContent_416_EmbeddedDevices = 
   "controller PIC18F2515 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 49152 ;\n"
@@ -55630,17 +55630,17 @@ const char * gWrapperFileContent_416_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_416_embeddedDevices (
+const RegularFileWrapper gWrapperFile_416_EmbeddedDevices (
   "18F2515.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14700, // Text length
-  gWrapperFileContent_416_embeddedDevices
+  gWrapperFileContent_416_EmbeddedDevices
 ) ;
 
 //--- File '/18F252.piccoloDevice'
 
-const char * gWrapperFileContent_454_embeddedDevices = 
+const char * gWrapperFileContent_454_EmbeddedDevices = 
   "controller PIC18F252 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -56095,17 +56095,17 @@ const char * gWrapperFileContent_454_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_454_embeddedDevices (
+const RegularFileWrapper gWrapperFile_454_EmbeddedDevices (
   "18F252.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12735, // Text length
-  gWrapperFileContent_454_embeddedDevices
+  gWrapperFileContent_454_EmbeddedDevices
 ) ;
 
 //--- File '/18F2520.piccoloDevice'
 
-const char * gWrapperFileContent_209_embeddedDevices = 
+const char * gWrapperFileContent_209_EmbeddedDevices = 
   "controller PIC18F2520 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -56615,17 +56615,17 @@ const char * gWrapperFileContent_209_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_209_embeddedDevices (
+const RegularFileWrapper gWrapperFile_209_EmbeddedDevices (
   "18F2520.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15268, // Text length
-  gWrapperFileContent_209_embeddedDevices
+  gWrapperFileContent_209_EmbeddedDevices
 ) ;
 
 //--- File '/18F2523.piccoloDevice'
 
-const char * gWrapperFileContent_119_embeddedDevices = 
+const char * gWrapperFileContent_119_EmbeddedDevices = 
   "controller PIC18F2523 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -57135,17 +57135,17 @@ const char * gWrapperFileContent_119_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_119_embeddedDevices (
+const RegularFileWrapper gWrapperFile_119_EmbeddedDevices (
   "18F2523.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15268, // Text length
-  gWrapperFileContent_119_embeddedDevices
+  gWrapperFileContent_119_EmbeddedDevices
 ) ;
 
 //--- File '/18F2525.piccoloDevice'
 
-const char * gWrapperFileContent_268_embeddedDevices = 
+const char * gWrapperFileContent_268_EmbeddedDevices = 
   "controller PIC18F2525 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 49152 ;\n"
@@ -57654,17 +57654,17 @@ const char * gWrapperFileContent_268_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_268_embeddedDevices (
+const RegularFileWrapper gWrapperFile_268_EmbeddedDevices (
   "18F2525.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15137, // Text length
-  gWrapperFileContent_268_embeddedDevices
+  gWrapperFileContent_268_EmbeddedDevices
 ) ;
 
 //--- File '/18F2539.piccoloDevice'
 
-const char * gWrapperFileContent_13_embeddedDevices = 
+const char * gWrapperFileContent_13_EmbeddedDevices = 
   "controller PIC18F2539 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 24576 ;\n"
@@ -58111,17 +58111,17 @@ const char * gWrapperFileContent_13_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_13_embeddedDevices (
+const RegularFileWrapper gWrapperFile_13_EmbeddedDevices (
   "18F2539.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12150, // Text length
-  gWrapperFileContent_13_embeddedDevices
+  gWrapperFileContent_13_EmbeddedDevices
 ) ;
 
 //--- File '/18F2550.piccoloDevice'
 
-const char * gWrapperFileContent_188_embeddedDevices = 
+const char * gWrapperFileContent_188_EmbeddedDevices = 
   "controller PIC18F2550 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -58735,17 +58735,17 @@ const char * gWrapperFileContent_188_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_188_embeddedDevices (
+const RegularFileWrapper gWrapperFile_188_EmbeddedDevices (
   "18F2550.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19167, // Text length
-  gWrapperFileContent_188_embeddedDevices
+  gWrapperFileContent_188_EmbeddedDevices
 ) ;
 
 //--- File '/18F2553.piccoloDevice'
 
-const char * gWrapperFileContent_144_embeddedDevices = 
+const char * gWrapperFileContent_144_EmbeddedDevices = 
   "controller PIC18F2553 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -59359,17 +59359,17 @@ const char * gWrapperFileContent_144_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_144_embeddedDevices (
+const RegularFileWrapper gWrapperFile_144_EmbeddedDevices (
   "18F2553.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19167, // Text length
-  gWrapperFileContent_144_embeddedDevices
+  gWrapperFileContent_144_EmbeddedDevices
 ) ;
 
 //--- File '/18F258.piccoloDevice'
 
-const char * gWrapperFileContent_265_embeddedDevices = 
+const char * gWrapperFileContent_265_EmbeddedDevices = 
   "controller PIC18F258 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -60166,17 +60166,17 @@ const char * gWrapperFileContent_265_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_265_embeddedDevices (
+const RegularFileWrapper gWrapperFile_265_EmbeddedDevices (
   "18F258.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  23490, // Text length
-  gWrapperFileContent_265_embeddedDevices
+  gWrapperFileContent_265_EmbeddedDevices
 ) ;
 
 //--- File '/18F2580.piccoloDevice'
 
-const char * gWrapperFileContent_21_embeddedDevices = 
+const char * gWrapperFileContent_21_EmbeddedDevices = 
   "controller PIC18F2580 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -61512,17 +61512,17 @@ const char * gWrapperFileContent_21_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_21_embeddedDevices (
+const RegularFileWrapper gWrapperFile_21_EmbeddedDevices (
   "18F2580.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  41610, // Text length
-  gWrapperFileContent_21_embeddedDevices
+  gWrapperFileContent_21_EmbeddedDevices
 ) ;
 
 //--- File '/18F2585.piccoloDevice'
 
-const char * gWrapperFileContent_439_embeddedDevices = 
+const char * gWrapperFileContent_439_EmbeddedDevices = 
   "controller PIC18F2585 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -62855,17 +62855,17 @@ const char * gWrapperFileContent_439_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_439_embeddedDevices (
+const RegularFileWrapper gWrapperFile_439_EmbeddedDevices (
   "18F2585.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  41495, // Text length
-  gWrapperFileContent_439_embeddedDevices
+  gWrapperFileContent_439_EmbeddedDevices
 ) ;
 
 //--- File '/18F25J10.piccoloDevice'
 
-const char * gWrapperFileContent_51_embeddedDevices = 
+const char * gWrapperFileContent_51_EmbeddedDevices = 
   "controller PIC18F25J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32760 ;\n"
@@ -63265,17 +63265,17 @@ const char * gWrapperFileContent_51_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_51_embeddedDevices (
+const RegularFileWrapper gWrapperFile_51_EmbeddedDevices (
   "18F25J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  10356, // Text length
-  gWrapperFileContent_51_embeddedDevices
+  gWrapperFileContent_51_EmbeddedDevices
 ) ;
 
 //--- File '/18F25J11.piccoloDevice'
 
-const char * gWrapperFileContent_382_embeddedDevices = 
+const char * gWrapperFileContent_382_EmbeddedDevices = 
   "controller PIC18F25J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -64067,17 +64067,17 @@ const char * gWrapperFileContent_382_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_382_embeddedDevices (
+const RegularFileWrapper gWrapperFile_382_EmbeddedDevices (
   "18F25J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22539, // Text length
-  gWrapperFileContent_382_embeddedDevices
+  gWrapperFileContent_382_EmbeddedDevices
 ) ;
 
 //--- File '/18F25J50.piccoloDevice'
 
-const char * gWrapperFileContent_229_embeddedDevices = 
+const char * gWrapperFileContent_229_EmbeddedDevices = 
   "controller PIC18F25J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -64952,17 +64952,17 @@ const char * gWrapperFileContent_229_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_229_embeddedDevices (
+const RegularFileWrapper gWrapperFile_229_EmbeddedDevices (
   "18F25J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  25581, // Text length
-  gWrapperFileContent_229_embeddedDevices
+  gWrapperFileContent_229_EmbeddedDevices
 ) ;
 
 //--- File '/18F25K20.piccoloDevice'
 
-const char * gWrapperFileContent_19_embeddedDevices = 
+const char * gWrapperFileContent_19_EmbeddedDevices = 
   "controller PIC18F25K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -65506,17 +65506,17 @@ const char * gWrapperFileContent_19_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_19_embeddedDevices (
+const RegularFileWrapper gWrapperFile_19_EmbeddedDevices (
   "18F25K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16440, // Text length
-  gWrapperFileContent_19_embeddedDevices
+  gWrapperFileContent_19_EmbeddedDevices
 ) ;
 
 //--- File '/18F25K22.piccoloDevice'
 
-const char * gWrapperFileContent_402_embeddedDevices = 
+const char * gWrapperFileContent_402_EmbeddedDevices = 
   "controller PIC18F25K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -66272,17 +66272,17 @@ const char * gWrapperFileContent_402_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_402_embeddedDevices (
+const RegularFileWrapper gWrapperFile_402_EmbeddedDevices (
   "18F25K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22309, // Text length
-  gWrapperFileContent_402_embeddedDevices
+  gWrapperFileContent_402_EmbeddedDevices
 ) ;
 
 //--- File '/18F25K50.piccoloDevice'
 
-const char * gWrapperFileContent_40_embeddedDevices = 
+const char * gWrapperFileContent_40_EmbeddedDevices = 
   "controller PIC18F25K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -66987,17 +66987,17 @@ const char * gWrapperFileContent_40_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_40_embeddedDevices (
+const RegularFileWrapper gWrapperFile_40_EmbeddedDevices (
   "18F25K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21569, // Text length
-  gWrapperFileContent_40_embeddedDevices
+  gWrapperFileContent_40_EmbeddedDevices
 ) ;
 
 //--- File '/18F25K80.piccoloDevice'
 
-const char * gWrapperFileContent_206_embeddedDevices = 
+const char * gWrapperFileContent_206_EmbeddedDevices = 
   "controller PIC18F25K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -68503,17 +68503,17 @@ const char * gWrapperFileContent_206_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_206_embeddedDevices (
+const RegularFileWrapper gWrapperFile_206_EmbeddedDevices (
   "18F25K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  36830, // Text length
-  gWrapperFileContent_206_embeddedDevices
+  gWrapperFileContent_206_EmbeddedDevices
 ) ;
 
 //--- File '/18F2610.piccoloDevice'
 
-const char * gWrapperFileContent_279_embeddedDevices = 
+const char * gWrapperFileContent_279_EmbeddedDevices = 
   "controller PIC18F2610 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 65536 ;\n"
@@ -69007,17 +69007,17 @@ const char * gWrapperFileContent_279_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_279_embeddedDevices (
+const RegularFileWrapper gWrapperFile_279_EmbeddedDevices (
   "18F2610.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14833, // Text length
-  gWrapperFileContent_279_embeddedDevices
+  gWrapperFileContent_279_EmbeddedDevices
 ) ;
 
 //--- File '/18F2620.piccoloDevice'
 
-const char * gWrapperFileContent_404_embeddedDevices = 
+const char * gWrapperFileContent_404_EmbeddedDevices = 
   "controller PIC18F2620 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 65536 ;\n"
@@ -69529,17 +69529,17 @@ const char * gWrapperFileContent_404_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_404_embeddedDevices (
+const RegularFileWrapper gWrapperFile_404_EmbeddedDevices (
   "18F2620.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15279, // Text length
-  gWrapperFileContent_404_embeddedDevices
+  gWrapperFileContent_404_EmbeddedDevices
 ) ;
 
 //--- File '/18F2680.piccoloDevice'
 
-const char * gWrapperFileContent_300_embeddedDevices = 
+const char * gWrapperFileContent_300_EmbeddedDevices = 
   "controller PIC18F2680 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -70881,17 +70881,17 @@ const char * gWrapperFileContent_300_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_300_embeddedDevices (
+const RegularFileWrapper gWrapperFile_300_EmbeddedDevices (
   "18F2680.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  41776, // Text length
-  gWrapperFileContent_300_embeddedDevices
+  gWrapperFileContent_300_EmbeddedDevices
 ) ;
 
 //--- File '/18F2682.piccoloDevice'
 
-const char * gWrapperFileContent_228_embeddedDevices = 
+const char * gWrapperFileContent_228_EmbeddedDevices = 
   "controller PIC18F2682 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 81920 ;\n"
@@ -72248,17 +72248,17 @@ const char * gWrapperFileContent_228_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_228_embeddedDevices (
+const RegularFileWrapper gWrapperFile_228_EmbeddedDevices (
   "18F2682.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42574, // Text length
-  gWrapperFileContent_228_embeddedDevices
+  gWrapperFileContent_228_EmbeddedDevices
 ) ;
 
 //--- File '/18F2685.piccoloDevice'
 
-const char * gWrapperFileContent_113_embeddedDevices = 
+const char * gWrapperFileContent_113_EmbeddedDevices = 
   "controller PIC18F2685 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98304 ;\n"
@@ -73618,17 +73618,17 @@ const char * gWrapperFileContent_113_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_113_embeddedDevices (
+const RegularFileWrapper gWrapperFile_113_EmbeddedDevices (
   "18F2685.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42719, // Text length
-  gWrapperFileContent_113_embeddedDevices
+  gWrapperFileContent_113_EmbeddedDevices
 ) ;
 
 //--- File '/18F26J11.piccoloDevice'
 
-const char * gWrapperFileContent_44_embeddedDevices = 
+const char * gWrapperFileContent_44_EmbeddedDevices = 
   "controller PIC18F26J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -74450,17 +74450,17 @@ const char * gWrapperFileContent_44_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_44_embeddedDevices (
+const RegularFileWrapper gWrapperFile_44_EmbeddedDevices (
   "18F26J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24966, // Text length
-  gWrapperFileContent_44_embeddedDevices
+  gWrapperFileContent_44_EmbeddedDevices
 ) ;
 
 //--- File '/18F26J13.piccoloDevice'
 
-const char * gWrapperFileContent_366_embeddedDevices = 
+const char * gWrapperFileContent_366_EmbeddedDevices = 
   "controller PIC18F26J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -75473,17 +75473,17 @@ const char * gWrapperFileContent_366_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_366_embeddedDevices (
+const RegularFileWrapper gWrapperFile_366_EmbeddedDevices (
   "18F26J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  30226, // Text length
-  gWrapperFileContent_366_embeddedDevices
+  gWrapperFileContent_366_EmbeddedDevices
 ) ;
 
 //--- File '/18F26J50.piccoloDevice'
 
-const char * gWrapperFileContent_323_embeddedDevices = 
+const char * gWrapperFileContent_323_EmbeddedDevices = 
   "controller PIC18F26J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -76388,17 +76388,17 @@ const char * gWrapperFileContent_323_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_323_embeddedDevices (
+const RegularFileWrapper gWrapperFile_323_EmbeddedDevices (
   "18F26J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  28009, // Text length
-  gWrapperFileContent_323_embeddedDevices
+  gWrapperFileContent_323_EmbeddedDevices
 ) ;
 
 //--- File '/18F26J53.piccoloDevice'
 
-const char * gWrapperFileContent_292_embeddedDevices = 
+const char * gWrapperFileContent_292_EmbeddedDevices = 
   "controller PIC18F26J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -77484,17 +77484,17 @@ const char * gWrapperFileContent_292_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_292_embeddedDevices (
+const RegularFileWrapper gWrapperFile_292_EmbeddedDevices (
   "18F26J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  32590, // Text length
-  gWrapperFileContent_292_embeddedDevices
+  gWrapperFileContent_292_EmbeddedDevices
 ) ;
 
 //--- File '/18F26K20.piccoloDevice'
 
-const char * gWrapperFileContent_403_embeddedDevices = 
+const char * gWrapperFileContent_403_EmbeddedDevices = 
   "controller PIC18F26K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -78040,17 +78040,17 @@ const char * gWrapperFileContent_403_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_403_embeddedDevices (
+const RegularFileWrapper gWrapperFile_403_EmbeddedDevices (
   "18F26K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16451, // Text length
-  gWrapperFileContent_403_embeddedDevices
+  gWrapperFileContent_403_EmbeddedDevices
 ) ;
 
 //--- File '/18F26K22.piccoloDevice'
 
-const char * gWrapperFileContent_9_embeddedDevices = 
+const char * gWrapperFileContent_9_EmbeddedDevices = 
   "controller PIC18F26K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -78808,17 +78808,17 @@ const char * gWrapperFileContent_9_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_9_embeddedDevices (
+const RegularFileWrapper gWrapperFile_9_EmbeddedDevices (
   "18F26K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22310, // Text length
-  gWrapperFileContent_9_embeddedDevices
+  gWrapperFileContent_9_EmbeddedDevices
 ) ;
 
 //--- File '/18F26K80.piccoloDevice'
 
-const char * gWrapperFileContent_297_embeddedDevices = 
+const char * gWrapperFileContent_297_EmbeddedDevices = 
   "controller PIC18F26K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -80324,17 +80324,17 @@ const char * gWrapperFileContent_297_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_297_embeddedDevices (
+const RegularFileWrapper gWrapperFile_297_EmbeddedDevices (
   "18F26K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  36830, // Text length
-  gWrapperFileContent_297_embeddedDevices
+  gWrapperFileContent_297_EmbeddedDevices
 ) ;
 
 //--- File '/18F27J13.piccoloDevice'
 
-const char * gWrapperFileContent_260_embeddedDevices = 
+const char * gWrapperFileContent_260_EmbeddedDevices = 
   "controller PIC18F27J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -81409,17 +81409,17 @@ const char * gWrapperFileContent_260_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_260_embeddedDevices (
+const RegularFileWrapper gWrapperFile_260_EmbeddedDevices (
   "18F27J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  35218, // Text length
-  gWrapperFileContent_260_embeddedDevices
+  gWrapperFileContent_260_EmbeddedDevices
 ) ;
 
 //--- File '/18F27J53.piccoloDevice'
 
-const char * gWrapperFileContent_392_embeddedDevices = 
+const char * gWrapperFileContent_392_EmbeddedDevices = 
   "controller PIC18F27J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -82567,17 +82567,17 @@ const char * gWrapperFileContent_392_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_392_embeddedDevices (
+const RegularFileWrapper gWrapperFile_392_EmbeddedDevices (
   "18F27J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  37582, // Text length
-  gWrapperFileContent_392_embeddedDevices
+  gWrapperFileContent_392_EmbeddedDevices
 ) ;
 
 //--- File '/18F4220.piccoloDevice'
 
-const char * gWrapperFileContent_443_embeddedDevices = 
+const char * gWrapperFileContent_443_EmbeddedDevices = 
   "controller PIC18F4220 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 4096 ;\n"
@@ -83078,17 +83078,17 @@ const char * gWrapperFileContent_443_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_443_embeddedDevices (
+const RegularFileWrapper gWrapperFile_443_EmbeddedDevices (
   "18F4220.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14361, // Text length
-  gWrapperFileContent_443_embeddedDevices
+  gWrapperFileContent_443_EmbeddedDevices
 ) ;
 
 //--- File '/18F4221.piccoloDevice'
 
-const char * gWrapperFileContent_7_embeddedDevices = 
+const char * gWrapperFileContent_7_EmbeddedDevices = 
   "controller PIC18F4221 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 4096 ;\n"
@@ -83599,17 +83599,17 @@ const char * gWrapperFileContent_7_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_7_embeddedDevices (
+const RegularFileWrapper gWrapperFile_7_EmbeddedDevices (
   "18F4221.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15133, // Text length
-  gWrapperFileContent_7_embeddedDevices
+  gWrapperFileContent_7_EmbeddedDevices
 ) ;
 
 //--- File '/18F4320.piccoloDevice'
 
-const char * gWrapperFileContent_254_embeddedDevices = 
+const char * gWrapperFileContent_254_EmbeddedDevices = 
   "controller PIC18F4320 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 8192 ;\n"
@@ -84122,17 +84122,17 @@ const char * gWrapperFileContent_254_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_254_embeddedDevices (
+const RegularFileWrapper gWrapperFile_254_EmbeddedDevices (
   "18F4320.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14942, // Text length
-  gWrapperFileContent_254_embeddedDevices
+  gWrapperFileContent_254_EmbeddedDevices
 ) ;
 
 //--- File '/18F4321.piccoloDevice'
 
-const char * gWrapperFileContent_187_embeddedDevices = 
+const char * gWrapperFileContent_187_EmbeddedDevices = 
   "controller PIC18F4321 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 8192 ;\n"
@@ -84644,17 +84644,17 @@ const char * gWrapperFileContent_187_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_187_embeddedDevices (
+const RegularFileWrapper gWrapperFile_187_EmbeddedDevices (
   "18F4321.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15186, // Text length
-  gWrapperFileContent_187_embeddedDevices
+  gWrapperFileContent_187_EmbeddedDevices
 ) ;
 
 //--- File '/18F4331.piccoloDevice'
 
-const char * gWrapperFileContent_166_embeddedDevices = 
+const char * gWrapperFileContent_166_EmbeddedDevices = 
   "controller PIC18F4331 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -85294,17 +85294,17 @@ const char * gWrapperFileContent_166_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_166_embeddedDevices (
+const RegularFileWrapper gWrapperFile_166_EmbeddedDevices (
   "18F4331.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18418, // Text length
-  gWrapperFileContent_166_embeddedDevices
+  gWrapperFileContent_166_EmbeddedDevices
 ) ;
 
 //--- File '/18F43K20.piccoloDevice'
 
-const char * gWrapperFileContent_419_embeddedDevices = 
+const char * gWrapperFileContent_419_EmbeddedDevices = 
   "controller PIC18F43K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -85844,17 +85844,17 @@ const char * gWrapperFileContent_419_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_419_embeddedDevices (
+const RegularFileWrapper gWrapperFile_419_EmbeddedDevices (
   "18F43K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15934, // Text length
-  gWrapperFileContent_419_embeddedDevices
+  gWrapperFileContent_419_EmbeddedDevices
 ) ;
 
 //--- File '/18F43K22.piccoloDevice'
 
-const char * gWrapperFileContent_8_embeddedDevices = 
+const char * gWrapperFileContent_8_EmbeddedDevices = 
   "controller PIC18F43K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -86607,17 +86607,17 @@ const char * gWrapperFileContent_8_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_8_embeddedDevices (
+const RegularFileWrapper gWrapperFile_8_EmbeddedDevices (
   "18F43K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21811, // Text length
-  gWrapperFileContent_8_embeddedDevices
+  gWrapperFileContent_8_EmbeddedDevices
 ) ;
 
 //--- File '/18F4410.piccoloDevice'
 
-const char * gWrapperFileContent_466_embeddedDevices = 
+const char * gWrapperFileContent_466_EmbeddedDevices = 
   "controller PIC18F4410 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -87113,17 +87113,17 @@ const char * gWrapperFileContent_466_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_466_embeddedDevices (
+const RegularFileWrapper gWrapperFile_466_EmbeddedDevices (
   "18F4410.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14702, // Text length
-  gWrapperFileContent_466_embeddedDevices
+  gWrapperFileContent_466_EmbeddedDevices
 ) ;
 
 //--- File '/18F442.piccoloDevice'
 
-const char * gWrapperFileContent_276_embeddedDevices = 
+const char * gWrapperFileContent_276_EmbeddedDevices = 
   "controller PIC18F442 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -87584,17 +87584,17 @@ const char * gWrapperFileContent_276_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_276_embeddedDevices (
+const RegularFileWrapper gWrapperFile_276_EmbeddedDevices (
   "18F442.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12657, // Text length
-  gWrapperFileContent_276_embeddedDevices
+  gWrapperFileContent_276_EmbeddedDevices
 ) ;
 
 //--- File '/18F4420.piccoloDevice'
 
-const char * gWrapperFileContent_338_embeddedDevices = 
+const char * gWrapperFileContent_338_EmbeddedDevices = 
   "controller PIC18F4420 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -88106,17 +88106,17 @@ const char * gWrapperFileContent_338_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_338_embeddedDevices (
+const RegularFileWrapper gWrapperFile_338_EmbeddedDevices (
   "18F4420.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15103, // Text length
-  gWrapperFileContent_338_embeddedDevices
+  gWrapperFileContent_338_EmbeddedDevices
 ) ;
 
 //--- File '/18F4423.piccoloDevice'
 
-const char * gWrapperFileContent_249_embeddedDevices = 
+const char * gWrapperFileContent_249_EmbeddedDevices = 
   "controller PIC18F4423 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16384 ;\n"
@@ -88628,17 +88628,17 @@ const char * gWrapperFileContent_249_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_249_embeddedDevices (
+const RegularFileWrapper gWrapperFile_249_EmbeddedDevices (
   "18F4423.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15103, // Text length
-  gWrapperFileContent_249_embeddedDevices
+  gWrapperFileContent_249_EmbeddedDevices
 ) ;
 
 //--- File '/18F4431.piccoloDevice'
 
-const char * gWrapperFileContent_180_embeddedDevices = 
+const char * gWrapperFileContent_180_EmbeddedDevices = 
   "controller PIC18F4431 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -89290,17 +89290,17 @@ const char * gWrapperFileContent_180_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_180_embeddedDevices (
+const RegularFileWrapper gWrapperFile_180_EmbeddedDevices (
   "18F4431.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18999, // Text length
-  gWrapperFileContent_180_embeddedDevices
+  gWrapperFileContent_180_EmbeddedDevices
 ) ;
 
 //--- File '/18F4439.piccoloDevice'
 
-const char * gWrapperFileContent_370_embeddedDevices = 
+const char * gWrapperFileContent_370_EmbeddedDevices = 
   "controller PIC18F4439 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 12288 ;\n"
@@ -89756,17 +89756,17 @@ const char * gWrapperFileContent_370_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_370_embeddedDevices (
+const RegularFileWrapper gWrapperFile_370_EmbeddedDevices (
   "18F4439.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12205, // Text length
-  gWrapperFileContent_370_embeddedDevices
+  gWrapperFileContent_370_EmbeddedDevices
 ) ;
 
 //--- File '/18F4450.piccoloDevice'
 
-const char * gWrapperFileContent_307_embeddedDevices = 
+const char * gWrapperFileContent_307_EmbeddedDevices = 
   "controller PIC18F4450 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -90318,17 +90318,17 @@ const char * gWrapperFileContent_307_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_307_embeddedDevices (
+const RegularFileWrapper gWrapperFile_307_EmbeddedDevices (
   "18F4450.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17329, // Text length
-  gWrapperFileContent_307_embeddedDevices
+  gWrapperFileContent_307_EmbeddedDevices
 ) ;
 
 //--- File '/18F4455.piccoloDevice'
 
-const char * gWrapperFileContent_105_embeddedDevices = 
+const char * gWrapperFileContent_105_EmbeddedDevices = 
   "controller PIC18F4455 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 24576 ;\n"
@@ -90966,17 +90966,17 @@ const char * gWrapperFileContent_105_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_105_embeddedDevices (
+const RegularFileWrapper gWrapperFile_105_EmbeddedDevices (
   "18F4455.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19772, // Text length
-  gWrapperFileContent_105_embeddedDevices
+  gWrapperFileContent_105_EmbeddedDevices
 ) ;
 
 //--- File '/18F4458.piccoloDevice'
 
-const char * gWrapperFileContent_6_embeddedDevices = 
+const char * gWrapperFileContent_6_EmbeddedDevices = 
   "controller PIC18F4458 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 24576 ;\n"
@@ -91614,17 +91614,17 @@ const char * gWrapperFileContent_6_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_6_embeddedDevices (
+const RegularFileWrapper gWrapperFile_6_EmbeddedDevices (
   "18F4458.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19772, // Text length
-  gWrapperFileContent_6_embeddedDevices
+  gWrapperFileContent_6_EmbeddedDevices
 ) ;
 
 //--- File '/18F448.piccoloDevice'
 
-const char * gWrapperFileContent_447_embeddedDevices = 
+const char * gWrapperFileContent_447_EmbeddedDevices = 
   "controller PIC18F448 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -92448,17 +92448,17 @@ const char * gWrapperFileContent_447_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_447_embeddedDevices (
+const RegularFileWrapper gWrapperFile_447_EmbeddedDevices (
   "18F448.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  23880, // Text length
-  gWrapperFileContent_447_embeddedDevices
+  gWrapperFileContent_447_EmbeddedDevices
 ) ;
 
 //--- File '/18F4480.piccoloDevice'
 
-const char * gWrapperFileContent_385_embeddedDevices = 
+const char * gWrapperFileContent_385_EmbeddedDevices = 
   "controller PIC18F4480 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -93813,17 +93813,17 @@ const char * gWrapperFileContent_385_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_385_embeddedDevices (
+const RegularFileWrapper gWrapperFile_385_EmbeddedDevices (
   "18F4480.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  41816, // Text length
-  gWrapperFileContent_385_embeddedDevices
+  gWrapperFileContent_385_EmbeddedDevices
 ) ;
 
 //--- File '/18F44J10.piccoloDevice'
 
-const char * gWrapperFileContent_47_embeddedDevices = 
+const char * gWrapperFileContent_47_EmbeddedDevices = 
   "controller PIC18F44J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16376 ;\n"
@@ -94263,17 +94263,17 @@ const char * gWrapperFileContent_47_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_47_embeddedDevices (
+const RegularFileWrapper gWrapperFile_47_EmbeddedDevices (
   "18F44J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  11307, // Text length
-  gWrapperFileContent_47_embeddedDevices
+  gWrapperFileContent_47_EmbeddedDevices
 ) ;
 
 //--- File '/18F44J11.piccoloDevice'
 
-const char * gWrapperFileContent_448_embeddedDevices = 
+const char * gWrapperFileContent_448_EmbeddedDevices = 
   "controller PIC18F44J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -95134,17 +95134,17 @@ const char * gWrapperFileContent_448_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_448_embeddedDevices (
+const RegularFileWrapper gWrapperFile_448_EmbeddedDevices (
   "18F44J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22982, // Text length
-  gWrapperFileContent_448_embeddedDevices
+  gWrapperFileContent_448_EmbeddedDevices
 ) ;
 
 //--- File '/18F44J50.piccoloDevice'
 
-const char * gWrapperFileContent_108_embeddedDevices = 
+const char * gWrapperFileContent_108_EmbeddedDevices = 
   "controller PIC18F44J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -96088,17 +96088,17 @@ const char * gWrapperFileContent_108_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_108_embeddedDevices (
+const RegularFileWrapper gWrapperFile_108_EmbeddedDevices (
   "18F44J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  26024, // Text length
-  gWrapperFileContent_108_embeddedDevices
+  gWrapperFileContent_108_EmbeddedDevices
 ) ;
 
 //--- File '/18F44K20.piccoloDevice'
 
-const char * gWrapperFileContent_83_embeddedDevices = 
+const char * gWrapperFileContent_83_EmbeddedDevices = 
   "controller PIC18F44K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -96638,17 +96638,17 @@ const char * gWrapperFileContent_83_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_83_embeddedDevices (
+const RegularFileWrapper gWrapperFile_83_EmbeddedDevices (
   "18F44K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15931, // Text length
-  gWrapperFileContent_83_embeddedDevices
+  gWrapperFileContent_83_EmbeddedDevices
 ) ;
 
 //--- File '/18F44K22.piccoloDevice'
 
-const char * gWrapperFileContent_442_embeddedDevices = 
+const char * gWrapperFileContent_442_EmbeddedDevices = 
   "controller PIC18F44K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -97401,17 +97401,17 @@ const char * gWrapperFileContent_442_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_442_embeddedDevices (
+const RegularFileWrapper gWrapperFile_442_EmbeddedDevices (
   "18F44K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21808, // Text length
-  gWrapperFileContent_442_embeddedDevices
+  gWrapperFileContent_442_EmbeddedDevices
 ) ;
 
 //--- File '/18F4510.piccoloDevice'
 
-const char * gWrapperFileContent_295_embeddedDevices = 
+const char * gWrapperFileContent_295_EmbeddedDevices = 
   "controller PIC18F4510 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -97919,17 +97919,17 @@ const char * gWrapperFileContent_295_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_295_embeddedDevices (
+const RegularFileWrapper gWrapperFile_295_EmbeddedDevices (
   "18F4510.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15272, // Text length
-  gWrapperFileContent_295_embeddedDevices
+  gWrapperFileContent_295_EmbeddedDevices
 ) ;
 
 //--- File '/18F4515.piccoloDevice'
 
-const char * gWrapperFileContent_225_embeddedDevices = 
+const char * gWrapperFileContent_225_EmbeddedDevices = 
   "controller PIC18F4515 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 49152 ;\n"
@@ -98434,17 +98434,17 @@ const char * gWrapperFileContent_225_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_225_embeddedDevices (
+const RegularFileWrapper gWrapperFile_225_EmbeddedDevices (
   "18F4515.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15105, // Text length
-  gWrapperFileContent_225_embeddedDevices
+  gWrapperFileContent_225_EmbeddedDevices
 ) ;
 
 //--- File '/18F452.piccoloDevice'
 
-const char * gWrapperFileContent_322_embeddedDevices = 
+const char * gWrapperFileContent_322_EmbeddedDevices = 
   "controller PIC18F452 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -98917,17 +98917,17 @@ const char * gWrapperFileContent_322_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_322_embeddedDevices (
+const RegularFileWrapper gWrapperFile_322_EmbeddedDevices (
   "18F452.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13227, // Text length
-  gWrapperFileContent_322_embeddedDevices
+  gWrapperFileContent_322_EmbeddedDevices
 ) ;
 
 //--- File '/18F4520.piccoloDevice'
 
-const char * gWrapperFileContent_393_embeddedDevices = 
+const char * gWrapperFileContent_393_EmbeddedDevices = 
   "controller PIC18F4520 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -99451,17 +99451,17 @@ const char * gWrapperFileContent_393_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_393_embeddedDevices (
+const RegularFileWrapper gWrapperFile_393_EmbeddedDevices (
   "18F4520.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15673, // Text length
-  gWrapperFileContent_393_embeddedDevices
+  gWrapperFileContent_393_EmbeddedDevices
 ) ;
 
 //--- File '/18F4523.piccoloDevice'
 
-const char * gWrapperFileContent_425_embeddedDevices = 
+const char * gWrapperFileContent_425_EmbeddedDevices = 
   "controller PIC18F4523 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32768 ;\n"
@@ -99985,17 +99985,17 @@ const char * gWrapperFileContent_425_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_425_embeddedDevices (
+const RegularFileWrapper gWrapperFile_425_EmbeddedDevices (
   "18F4523.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15673, // Text length
-  gWrapperFileContent_425_embeddedDevices
+  gWrapperFileContent_425_EmbeddedDevices
 ) ;
 
 //--- File '/18F4525.piccoloDevice'
 
-const char * gWrapperFileContent_85_embeddedDevices = 
+const char * gWrapperFileContent_85_EmbeddedDevices = 
   "controller PIC18F4525 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 49152 ;\n"
@@ -100518,17 +100518,17 @@ const char * gWrapperFileContent_85_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_85_embeddedDevices (
+const RegularFileWrapper gWrapperFile_85_EmbeddedDevices (
   "18F4525.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15542, // Text length
-  gWrapperFileContent_85_embeddedDevices
+  gWrapperFileContent_85_EmbeddedDevices
 ) ;
 
 //--- File '/18F4539.piccoloDevice'
 
-const char * gWrapperFileContent_298_embeddedDevices = 
+const char * gWrapperFileContent_298_EmbeddedDevices = 
   "controller PIC18F4539 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 24576 ;\n"
@@ -100993,17 +100993,17 @@ const char * gWrapperFileContent_298_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_298_embeddedDevices (
+const RegularFileWrapper gWrapperFile_298_EmbeddedDevices (
   "18F4539.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12642, // Text length
-  gWrapperFileContent_298_embeddedDevices
+  gWrapperFileContent_298_EmbeddedDevices
 ) ;
 
 //--- File '/18F4550.piccoloDevice'
 
-const char * gWrapperFileContent_362_embeddedDevices = 
+const char * gWrapperFileContent_362_EmbeddedDevices = 
   "controller PIC18F4550 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -101640,17 +101640,17 @@ const char * gWrapperFileContent_362_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_362_embeddedDevices (
+const RegularFileWrapper gWrapperFile_362_EmbeddedDevices (
   "18F4550.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19794, // Text length
-  gWrapperFileContent_362_embeddedDevices
+  gWrapperFileContent_362_EmbeddedDevices
 ) ;
 
 //--- File '/18F4553.piccoloDevice'
 
-const char * gWrapperFileContent_453_embeddedDevices = 
+const char * gWrapperFileContent_453_EmbeddedDevices = 
   "controller PIC18F4553 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -102287,17 +102287,17 @@ const char * gWrapperFileContent_453_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_453_embeddedDevices (
+const RegularFileWrapper gWrapperFile_453_EmbeddedDevices (
   "18F4553.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19794, // Text length
-  gWrapperFileContent_453_embeddedDevices
+  gWrapperFileContent_453_EmbeddedDevices
 ) ;
 
 //--- File '/18F458.piccoloDevice'
 
-const char * gWrapperFileContent_399_embeddedDevices = 
+const char * gWrapperFileContent_399_EmbeddedDevices = 
   "controller PIC18F458 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -103133,17 +103133,17 @@ const char * gWrapperFileContent_399_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_399_embeddedDevices (
+const RegularFileWrapper gWrapperFile_399_EmbeddedDevices (
   "18F458.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24450, // Text length
-  gWrapperFileContent_399_embeddedDevices
+  gWrapperFileContent_399_EmbeddedDevices
 ) ;
 
 //--- File '/18F4580.piccoloDevice'
 
-const char * gWrapperFileContent_315_embeddedDevices = 
+const char * gWrapperFileContent_315_EmbeddedDevices = 
   "controller PIC18F4580 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -104510,17 +104510,17 @@ const char * gWrapperFileContent_315_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_315_embeddedDevices (
+const RegularFileWrapper gWrapperFile_315_EmbeddedDevices (
   "18F4580.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42386, // Text length
-  gWrapperFileContent_315_embeddedDevices
+  gWrapperFileContent_315_EmbeddedDevices
 ) ;
 
 //--- File '/18F4585.piccoloDevice'
 
-const char * gWrapperFileContent_130_embeddedDevices = 
+const char * gWrapperFileContent_130_EmbeddedDevices = 
   "controller PIC18F4585 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -105887,17 +105887,17 @@ const char * gWrapperFileContent_130_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_130_embeddedDevices (
+const RegularFileWrapper gWrapperFile_130_EmbeddedDevices (
   "18F4585.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42336, // Text length
-  gWrapperFileContent_130_embeddedDevices
+  gWrapperFileContent_130_EmbeddedDevices
 ) ;
 
 //--- File '/18F45J10.piccoloDevice'
 
-const char * gWrapperFileContent_133_embeddedDevices = 
+const char * gWrapperFileContent_133_EmbeddedDevices = 
   "controller PIC18F45J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32760 ;\n"
@@ -106337,17 +106337,17 @@ const char * gWrapperFileContent_133_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_133_embeddedDevices (
+const RegularFileWrapper gWrapperFile_133_EmbeddedDevices (
   "18F45J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  11307, // Text length
-  gWrapperFileContent_133_embeddedDevices
+  gWrapperFileContent_133_EmbeddedDevices
 ) ;
 
 //--- File '/18F45J11.piccoloDevice'
 
-const char * gWrapperFileContent_359_embeddedDevices = 
+const char * gWrapperFileContent_359_EmbeddedDevices = 
   "controller PIC18F45J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -107224,17 +107224,17 @@ const char * gWrapperFileContent_359_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_359_embeddedDevices (
+const RegularFileWrapper gWrapperFile_359_EmbeddedDevices (
   "18F45J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24263, // Text length
-  gWrapperFileContent_359_embeddedDevices
+  gWrapperFileContent_359_EmbeddedDevices
 ) ;
 
 //--- File '/18F45J50.piccoloDevice'
 
-const char * gWrapperFileContent_24_embeddedDevices = 
+const char * gWrapperFileContent_24_EmbeddedDevices = 
   "controller PIC18F45J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -108194,17 +108194,17 @@ const char * gWrapperFileContent_24_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_24_embeddedDevices (
+const RegularFileWrapper gWrapperFile_24_EmbeddedDevices (
   "18F45J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  27305, // Text length
-  gWrapperFileContent_24_embeddedDevices
+  gWrapperFileContent_24_EmbeddedDevices
 ) ;
 
 //--- File '/18F45K20.piccoloDevice'
 
-const char * gWrapperFileContent_219_embeddedDevices = 
+const char * gWrapperFileContent_219_EmbeddedDevices = 
   "controller PIC18F45K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -108762,17 +108762,17 @@ const char * gWrapperFileContent_219_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_219_embeddedDevices (
+const RegularFileWrapper gWrapperFile_219_EmbeddedDevices (
   "18F45K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16864, // Text length
-  gWrapperFileContent_219_embeddedDevices
+  gWrapperFileContent_219_EmbeddedDevices
 ) ;
 
 //--- File '/18F45K22.piccoloDevice'
 
-const char * gWrapperFileContent_306_embeddedDevices = 
+const char * gWrapperFileContent_306_EmbeddedDevices = 
   "controller PIC18F45K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -109543,17 +109543,17 @@ const char * gWrapperFileContent_306_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_306_embeddedDevices (
+const RegularFileWrapper gWrapperFile_306_EmbeddedDevices (
   "18F45K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22741, // Text length
-  gWrapperFileContent_306_embeddedDevices
+  gWrapperFileContent_306_EmbeddedDevices
 ) ;
 
 //--- File '/18F45K50.piccoloDevice'
 
-const char * gWrapperFileContent_197_embeddedDevices = 
+const char * gWrapperFileContent_197_EmbeddedDevices = 
   "controller PIC18F45K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -110278,17 +110278,17 @@ const char * gWrapperFileContent_197_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_197_embeddedDevices (
+const RegularFileWrapper gWrapperFile_197_EmbeddedDevices (
   "18F45K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22210, // Text length
-  gWrapperFileContent_197_embeddedDevices
+  gWrapperFileContent_197_EmbeddedDevices
 ) ;
 
 //--- File '/18F45K80.piccoloDevice'
 
-const char * gWrapperFileContent_0_embeddedDevices = 
+const char * gWrapperFileContent_0_EmbeddedDevices = 
   "controller PIC18F45K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -111811,17 +111811,17 @@ const char * gWrapperFileContent_0_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_0_embeddedDevices (
+const RegularFileWrapper gWrapperFile_0_EmbeddedDevices (
   "18F45K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  37349, // Text length
-  gWrapperFileContent_0_embeddedDevices
+  gWrapperFileContent_0_EmbeddedDevices
 ) ;
 
 //--- File '/18F4610.piccoloDevice'
 
-const char * gWrapperFileContent_75_embeddedDevices = 
+const char * gWrapperFileContent_75_EmbeddedDevices = 
   "controller PIC18F4610 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 65536 ;\n"
@@ -112329,17 +112329,17 @@ const char * gWrapperFileContent_75_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_75_embeddedDevices (
+const RegularFileWrapper gWrapperFile_75_EmbeddedDevices (
   "18F4610.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15238, // Text length
-  gWrapperFileContent_75_embeddedDevices
+  gWrapperFileContent_75_EmbeddedDevices
 ) ;
 
 //--- File '/18F4620.piccoloDevice'
 
-const char * gWrapperFileContent_236_embeddedDevices = 
+const char * gWrapperFileContent_236_EmbeddedDevices = 
   "controller PIC18F4620 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 65536 ;\n"
@@ -112865,17 +112865,17 @@ const char * gWrapperFileContent_236_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_236_embeddedDevices (
+const RegularFileWrapper gWrapperFile_236_EmbeddedDevices (
   "18F4620.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15684, // Text length
-  gWrapperFileContent_236_embeddedDevices
+  gWrapperFileContent_236_EmbeddedDevices
 ) ;
 
 //--- File '/18F4680.piccoloDevice'
 
-const char * gWrapperFileContent_12_embeddedDevices = 
+const char * gWrapperFileContent_12_EmbeddedDevices = 
   "controller PIC18F4680 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -114245,17 +114245,17 @@ const char * gWrapperFileContent_12_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_12_embeddedDevices (
+const RegularFileWrapper gWrapperFile_12_EmbeddedDevices (
   "18F4680.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42474, // Text length
-  gWrapperFileContent_12_embeddedDevices
+  gWrapperFileContent_12_EmbeddedDevices
 ) ;
 
 //--- File '/18F4682.piccoloDevice'
 
-const char * gWrapperFileContent_408_embeddedDevices = 
+const char * gWrapperFileContent_408_EmbeddedDevices = 
   "controller PIC18F4682 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 81920 ;\n"
@@ -115640,17 +115640,17 @@ const char * gWrapperFileContent_408_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_408_embeddedDevices (
+const RegularFileWrapper gWrapperFile_408_EmbeddedDevices (
   "18F4682.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  43272, // Text length
-  gWrapperFileContent_408_embeddedDevices
+  gWrapperFileContent_408_EmbeddedDevices
 ) ;
 
 //--- File '/18F4685.piccoloDevice'
 
-const char * gWrapperFileContent_427_embeddedDevices = 
+const char * gWrapperFileContent_427_EmbeddedDevices = 
   "controller PIC18F4685 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98304 ;\n"
@@ -117038,17 +117038,17 @@ const char * gWrapperFileContent_427_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_427_embeddedDevices (
+const RegularFileWrapper gWrapperFile_427_EmbeddedDevices (
   "18F4685.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  43417, // Text length
-  gWrapperFileContent_427_embeddedDevices
+  gWrapperFileContent_427_EmbeddedDevices
 ) ;
 
 //--- File '/18F46J11.piccoloDevice'
 
-const char * gWrapperFileContent_200_embeddedDevices = 
+const char * gWrapperFileContent_200_EmbeddedDevices = 
   "controller PIC18F46J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -117955,17 +117955,17 @@ const char * gWrapperFileContent_200_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_200_embeddedDevices (
+const RegularFileWrapper gWrapperFile_200_EmbeddedDevices (
   "18F46J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  26690, // Text length
-  gWrapperFileContent_200_embeddedDevices
+  gWrapperFileContent_200_EmbeddedDevices
 ) ;
 
 //--- File '/18F46J13.piccoloDevice'
 
-const char * gWrapperFileContent_325_embeddedDevices = 
+const char * gWrapperFileContent_325_EmbeddedDevices = 
   "controller PIC18F46J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -119063,17 +119063,17 @@ const char * gWrapperFileContent_325_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_325_embeddedDevices (
+const RegularFileWrapper gWrapperFile_325_EmbeddedDevices (
   "18F46J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  31952, // Text length
-  gWrapperFileContent_325_embeddedDevices
+  gWrapperFileContent_325_EmbeddedDevices
 ) ;
 
 //--- File '/18F46J50.piccoloDevice'
 
-const char * gWrapperFileContent_412_embeddedDevices = 
+const char * gWrapperFileContent_412_EmbeddedDevices = 
   "controller PIC18F46J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -120063,17 +120063,17 @@ const char * gWrapperFileContent_412_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_412_embeddedDevices (
+const RegularFileWrapper gWrapperFile_412_EmbeddedDevices (
   "18F46J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  29732, // Text length
-  gWrapperFileContent_412_embeddedDevices
+  gWrapperFileContent_412_EmbeddedDevices
 ) ;
 
 //--- File '/18F46J53.piccoloDevice'
 
-const char * gWrapperFileContent_446_embeddedDevices = 
+const char * gWrapperFileContent_446_EmbeddedDevices = 
   "controller PIC18F46J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -121244,17 +121244,17 @@ const char * gWrapperFileContent_446_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_446_embeddedDevices (
+const RegularFileWrapper gWrapperFile_446_EmbeddedDevices (
   "18F46J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  34320, // Text length
-  gWrapperFileContent_446_embeddedDevices
+  gWrapperFileContent_446_EmbeddedDevices
 ) ;
 
 //--- File '/18F46K20.piccoloDevice'
 
-const char * gWrapperFileContent_317_embeddedDevices = 
+const char * gWrapperFileContent_317_EmbeddedDevices = 
   "controller PIC18F46K20 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -121814,17 +121814,17 @@ const char * gWrapperFileContent_317_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_317_embeddedDevices (
+const RegularFileWrapper gWrapperFile_317_EmbeddedDevices (
   "18F46K20.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16875, // Text length
-  gWrapperFileContent_317_embeddedDevices
+  gWrapperFileContent_317_EmbeddedDevices
 ) ;
 
 //--- File '/18F46K22.piccoloDevice'
 
-const char * gWrapperFileContent_214_embeddedDevices = 
+const char * gWrapperFileContent_214_EmbeddedDevices = 
   "controller PIC18F46K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -122597,17 +122597,17 @@ const char * gWrapperFileContent_214_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_214_embeddedDevices (
+const RegularFileWrapper gWrapperFile_214_EmbeddedDevices (
   "18F46K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22742, // Text length
-  gWrapperFileContent_214_embeddedDevices
+  gWrapperFileContent_214_EmbeddedDevices
 ) ;
 
 //--- File '/18F46K80.piccoloDevice'
 
-const char * gWrapperFileContent_397_embeddedDevices = 
+const char * gWrapperFileContent_397_EmbeddedDevices = 
   "controller PIC18F46K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -124130,17 +124130,17 @@ const char * gWrapperFileContent_397_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_397_embeddedDevices (
+const RegularFileWrapper gWrapperFile_397_EmbeddedDevices (
   "18F46K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  37349, // Text length
-  gWrapperFileContent_397_embeddedDevices
+  gWrapperFileContent_397_EmbeddedDevices
 ) ;
 
 //--- File '/18F47J13.piccoloDevice'
 
-const char * gWrapperFileContent_473_embeddedDevices = 
+const char * gWrapperFileContent_473_EmbeddedDevices = 
   "controller PIC18F47J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -125300,17 +125300,17 @@ const char * gWrapperFileContent_473_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_473_embeddedDevices (
+const RegularFileWrapper gWrapperFile_473_EmbeddedDevices (
   "18F47J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  36944, // Text length
-  gWrapperFileContent_473_embeddedDevices
+  gWrapperFileContent_473_EmbeddedDevices
 ) ;
 
 //--- File '/18F47J53.piccoloDevice'
 
-const char * gWrapperFileContent_299_embeddedDevices = 
+const char * gWrapperFileContent_299_EmbeddedDevices = 
   "controller PIC18F47J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -126543,17 +126543,17 @@ const char * gWrapperFileContent_299_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_299_embeddedDevices (
+const RegularFileWrapper gWrapperFile_299_EmbeddedDevices (
   "18F47J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  39312, // Text length
-  gWrapperFileContent_299_embeddedDevices
+  gWrapperFileContent_299_EmbeddedDevices
 ) ;
 
 //--- File '/18F6310.piccoloDevice'
 
-const char * gWrapperFileContent_155_embeddedDevices = 
+const char * gWrapperFileContent_155_EmbeddedDevices = 
   "controller PIC18F6310 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -127054,17 +127054,17 @@ const char * gWrapperFileContent_155_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_155_embeddedDevices (
+const RegularFileWrapper gWrapperFile_155_EmbeddedDevices (
   "18F6310.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13673, // Text length
-  gWrapperFileContent_155_embeddedDevices
+  gWrapperFileContent_155_EmbeddedDevices
 ) ;
 
 //--- File '/18F6390.piccoloDevice'
 
-const char * gWrapperFileContent_149_embeddedDevices = 
+const char * gWrapperFileContent_149_EmbeddedDevices = 
   "controller PIC18F6390 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -127644,17 +127644,17 @@ const char * gWrapperFileContent_149_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_149_embeddedDevices (
+const RegularFileWrapper gWrapperFile_149_EmbeddedDevices (
   "18F6390.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14991, // Text length
-  gWrapperFileContent_149_embeddedDevices
+  gWrapperFileContent_149_EmbeddedDevices
 ) ;
 
 //--- File '/18F6393.piccoloDevice'
 
-const char * gWrapperFileContent_182_embeddedDevices = 
+const char * gWrapperFileContent_182_EmbeddedDevices = 
   "controller PIC18F6393 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -128234,17 +128234,17 @@ const char * gWrapperFileContent_182_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_182_embeddedDevices (
+const RegularFileWrapper gWrapperFile_182_EmbeddedDevices (
   "18F6393.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14991, // Text length
-  gWrapperFileContent_182_embeddedDevices
+  gWrapperFileContent_182_EmbeddedDevices
 ) ;
 
 //--- File '/18F63J11.piccoloDevice'
 
-const char * gWrapperFileContent_158_embeddedDevices = 
+const char * gWrapperFileContent_158_EmbeddedDevices = 
   "controller PIC18F63J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8184 ;\n"
@@ -128714,17 +128714,17 @@ const char * gWrapperFileContent_158_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_158_embeddedDevices (
+const RegularFileWrapper gWrapperFile_158_EmbeddedDevices (
   "18F63J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12325, // Text length
-  gWrapperFileContent_158_embeddedDevices
+  gWrapperFileContent_158_EmbeddedDevices
 ) ;
 
 //--- File '/18F63J90.piccoloDevice'
 
-const char * gWrapperFileContent_347_embeddedDevices = 
+const char * gWrapperFileContent_347_EmbeddedDevices = 
   "controller PIC18F63J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8184 ;\n"
@@ -129277,17 +129277,17 @@ const char * gWrapperFileContent_347_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_347_embeddedDevices (
+const RegularFileWrapper gWrapperFile_347_EmbeddedDevices (
   "18F63J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13772, // Text length
-  gWrapperFileContent_347_embeddedDevices
+  gWrapperFileContent_347_EmbeddedDevices
 ) ;
 
 //--- File '/18F6410.piccoloDevice'
 
-const char * gWrapperFileContent_186_embeddedDevices = 
+const char * gWrapperFileContent_186_EmbeddedDevices = 
   "controller PIC18F6410 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -129788,17 +129788,17 @@ const char * gWrapperFileContent_186_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_186_embeddedDevices (
+const RegularFileWrapper gWrapperFile_186_EmbeddedDevices (
   "18F6410.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13674, // Text length
-  gWrapperFileContent_186_embeddedDevices
+  gWrapperFileContent_186_EmbeddedDevices
 ) ;
 
 //--- File '/18F6490.piccoloDevice'
 
-const char * gWrapperFileContent_190_embeddedDevices = 
+const char * gWrapperFileContent_190_EmbeddedDevices = 
   "controller PIC18F6490 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -130378,17 +130378,17 @@ const char * gWrapperFileContent_190_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_190_embeddedDevices (
+const RegularFileWrapper gWrapperFile_190_EmbeddedDevices (
   "18F6490.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14992, // Text length
-  gWrapperFileContent_190_embeddedDevices
+  gWrapperFileContent_190_EmbeddedDevices
 ) ;
 
 //--- File '/18F6493.piccoloDevice'
 
-const char * gWrapperFileContent_162_embeddedDevices = 
+const char * gWrapperFileContent_162_EmbeddedDevices = 
   "controller PIC18F6493 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -130968,17 +130968,17 @@ const char * gWrapperFileContent_162_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_162_embeddedDevices (
+const RegularFileWrapper gWrapperFile_162_EmbeddedDevices (
   "18F6493.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14992, // Text length
-  gWrapperFileContent_162_embeddedDevices
+  gWrapperFileContent_162_EmbeddedDevices
 ) ;
 
 //--- File '/18F64J11.piccoloDevice'
 
-const char * gWrapperFileContent_326_embeddedDevices = 
+const char * gWrapperFileContent_326_EmbeddedDevices = 
   "controller PIC18F64J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -131448,17 +131448,17 @@ const char * gWrapperFileContent_326_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_326_embeddedDevices (
+const RegularFileWrapper gWrapperFile_326_EmbeddedDevices (
   "18F64J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12326, // Text length
-  gWrapperFileContent_326_embeddedDevices
+  gWrapperFileContent_326_EmbeddedDevices
 ) ;
 
 //--- File '/18F64J90.piccoloDevice'
 
-const char * gWrapperFileContent_134_embeddedDevices = 
+const char * gWrapperFileContent_134_EmbeddedDevices = 
   "controller PIC18F64J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -132011,17 +132011,17 @@ const char * gWrapperFileContent_134_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_134_embeddedDevices (
+const RegularFileWrapper gWrapperFile_134_EmbeddedDevices (
   "18F64J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13773, // Text length
-  gWrapperFileContent_134_embeddedDevices
+  gWrapperFileContent_134_EmbeddedDevices
 ) ;
 
 //--- File '/18F6520.piccoloDevice'
 
-const char * gWrapperFileContent_131_embeddedDevices = 
+const char * gWrapperFileContent_131_EmbeddedDevices = 
   "controller PIC18F6520 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -132601,17 +132601,17 @@ const char * gWrapperFileContent_131_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_131_embeddedDevices (
+const RegularFileWrapper gWrapperFile_131_EmbeddedDevices (
   "18F6520.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16067, // Text length
-  gWrapperFileContent_131_embeddedDevices
+  gWrapperFileContent_131_EmbeddedDevices
 ) ;
 
 //--- File '/18F6525.piccoloDevice'
 
-const char * gWrapperFileContent_316_embeddedDevices = 
+const char * gWrapperFileContent_316_EmbeddedDevices = 
   "controller PIC18F6525 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -133225,17 +133225,17 @@ const char * gWrapperFileContent_316_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_316_embeddedDevices (
+const RegularFileWrapper gWrapperFile_316_EmbeddedDevices (
   "18F6525.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17115, // Text length
-  gWrapperFileContent_316_embeddedDevices
+  gWrapperFileContent_316_EmbeddedDevices
 ) ;
 
 //--- File '/18F6527.piccoloDevice'
 
-const char * gWrapperFileContent_217_embeddedDevices = 
+const char * gWrapperFileContent_217_EmbeddedDevices = 
   "controller PIC18F6527 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -133876,17 +133876,17 @@ const char * gWrapperFileContent_217_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_217_embeddedDevices (
+const RegularFileWrapper gWrapperFile_217_EmbeddedDevices (
   "18F6527.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18370, // Text length
-  gWrapperFileContent_217_embeddedDevices
+  gWrapperFileContent_217_EmbeddedDevices
 ) ;
 
 //--- File '/18F6585.piccoloDevice'
 
-const char * gWrapperFileContent_391_embeddedDevices = 
+const char * gWrapperFileContent_391_EmbeddedDevices = 
   "controller PIC18F6585 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -135265,17 +135265,17 @@ const char * gWrapperFileContent_391_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_391_embeddedDevices (
+const RegularFileWrapper gWrapperFile_391_EmbeddedDevices (
   "18F6585.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  41900, // Text length
-  gWrapperFileContent_391_embeddedDevices
+  gWrapperFileContent_391_EmbeddedDevices
 ) ;
 
 //--- File '/18F65J10.piccoloDevice'
 
-const char * gWrapperFileContent_28_embeddedDevices = 
+const char * gWrapperFileContent_28_EmbeddedDevices = 
   "controller PIC18F65J10 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -135822,17 +135822,17 @@ const char * gWrapperFileContent_28_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_28_embeddedDevices (
+const RegularFileWrapper gWrapperFile_28_EmbeddedDevices (
   "18F65J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14003, // Text length
-  gWrapperFileContent_28_embeddedDevices
+  gWrapperFileContent_28_EmbeddedDevices
 ) ;
 
 //--- File '/18F65J11.piccoloDevice'
 
-const char * gWrapperFileContent_475_embeddedDevices = 
+const char * gWrapperFileContent_475_EmbeddedDevices = 
   "controller PIC18F65J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -136302,17 +136302,17 @@ const char * gWrapperFileContent_475_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_475_embeddedDevices (
+const RegularFileWrapper gWrapperFile_475_EmbeddedDevices (
   "18F65J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  12310, // Text length
-  gWrapperFileContent_475_embeddedDevices
+  gWrapperFileContent_475_EmbeddedDevices
 ) ;
 
 //--- File '/18F65J15.piccoloDevice'
 
-const char * gWrapperFileContent_455_embeddedDevices = 
+const char * gWrapperFileContent_455_EmbeddedDevices = 
   "controller PIC18F65J15 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49144 ;\n"
@@ -136859,17 +136859,17 @@ const char * gWrapperFileContent_455_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_455_embeddedDevices (
+const RegularFileWrapper gWrapperFile_455_EmbeddedDevices (
   "18F65J15.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14003, // Text length
-  gWrapperFileContent_455_embeddedDevices
+  gWrapperFileContent_455_EmbeddedDevices
 ) ;
 
 //--- File '/18F65J50.piccoloDevice'
 
-const char * gWrapperFileContent_129_embeddedDevices = 
+const char * gWrapperFileContent_129_EmbeddedDevices = 
   "controller PIC18F65J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -137564,17 +137564,17 @@ const char * gWrapperFileContent_129_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_129_embeddedDevices (
+const RegularFileWrapper gWrapperFile_129_EmbeddedDevices (
   "18F65J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18619, // Text length
-  gWrapperFileContent_129_embeddedDevices
+  gWrapperFileContent_129_EmbeddedDevices
 ) ;
 
 //--- File '/18F65J90.piccoloDevice'
 
-const char * gWrapperFileContent_45_embeddedDevices = 
+const char * gWrapperFileContent_45_EmbeddedDevices = 
   "controller PIC18F65J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -138127,17 +138127,17 @@ const char * gWrapperFileContent_45_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_45_embeddedDevices (
+const RegularFileWrapper gWrapperFile_45_EmbeddedDevices (
   "18F65J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13757, // Text length
-  gWrapperFileContent_45_embeddedDevices
+  gWrapperFileContent_45_EmbeddedDevices
 ) ;
 
 //--- File '/18F65K22.piccoloDevice'
 
-const char * gWrapperFileContent_431_embeddedDevices = 
+const char * gWrapperFileContent_431_EmbeddedDevices = 
   "controller PIC18F65K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -139005,17 +139005,17 @@ const char * gWrapperFileContent_431_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_431_embeddedDevices (
+const RegularFileWrapper gWrapperFile_431_EmbeddedDevices (
   "18F65K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24958, // Text length
-  gWrapperFileContent_431_embeddedDevices
+  gWrapperFileContent_431_EmbeddedDevices
 ) ;
 
 //--- File '/18F65K80.piccoloDevice'
 
-const char * gWrapperFileContent_107_embeddedDevices = 
+const char * gWrapperFileContent_107_EmbeddedDevices = 
   "controller PIC18F65K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -140571,17 +140571,17 @@ const char * gWrapperFileContent_107_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_107_embeddedDevices (
+const RegularFileWrapper gWrapperFile_107_EmbeddedDevices (
   "18F65K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  38658, // Text length
-  gWrapperFileContent_107_embeddedDevices
+  gWrapperFileContent_107_EmbeddedDevices
 ) ;
 
 //--- File '/18F65K90.piccoloDevice'
 
-const char * gWrapperFileContent_223_embeddedDevices = 
+const char * gWrapperFileContent_223_EmbeddedDevices = 
   "controller PIC18F65K90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -141532,17 +141532,17 @@ const char * gWrapperFileContent_223_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_223_embeddedDevices (
+const RegularFileWrapper gWrapperFile_223_EmbeddedDevices (
   "18F65K90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  27354, // Text length
-  gWrapperFileContent_223_embeddedDevices
+  gWrapperFileContent_223_EmbeddedDevices
 ) ;
 
 //--- File '/18F6620.piccoloDevice'
 
-const char * gWrapperFileContent_429_embeddedDevices = 
+const char * gWrapperFileContent_429_EmbeddedDevices = 
   "controller PIC18F6620 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -142119,17 +142119,17 @@ const char * gWrapperFileContent_429_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_429_embeddedDevices (
+const RegularFileWrapper gWrapperFile_429_EmbeddedDevices (
   "18F6620.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15899, // Text length
-  gWrapperFileContent_429_embeddedDevices
+  gWrapperFileContent_429_EmbeddedDevices
 ) ;
 
 //--- File '/18F6621.piccoloDevice'
 
-const char * gWrapperFileContent_20_embeddedDevices = 
+const char * gWrapperFileContent_20_EmbeddedDevices = 
   "controller PIC18F6621 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -142746,17 +142746,17 @@ const char * gWrapperFileContent_20_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_20_embeddedDevices (
+const RegularFileWrapper gWrapperFile_20_EmbeddedDevices (
   "18F6621.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17248, // Text length
-  gWrapperFileContent_20_embeddedDevices
+  gWrapperFileContent_20_EmbeddedDevices
 ) ;
 
 //--- File '/18F6622.piccoloDevice'
 
-const char * gWrapperFileContent_102_embeddedDevices = 
+const char * gWrapperFileContent_102_EmbeddedDevices = 
   "controller PIC18F6622 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -143406,17 +143406,17 @@ const char * gWrapperFileContent_102_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_102_embeddedDevices (
+const RegularFileWrapper gWrapperFile_102_EmbeddedDevices (
   "18F6622.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18854, // Text length
-  gWrapperFileContent_102_embeddedDevices
+  gWrapperFileContent_102_EmbeddedDevices
 ) ;
 
 //--- File '/18F6627.piccoloDevice'
 
-const char * gWrapperFileContent_409_embeddedDevices = 
+const char * gWrapperFileContent_409_EmbeddedDevices = 
   "controller PIC18F6627 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98304 ;\n"
@@ -144084,17 +144084,17 @@ const char * gWrapperFileContent_409_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_409_embeddedDevices (
+const RegularFileWrapper gWrapperFile_409_EmbeddedDevices (
   "18F6627.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19846, // Text length
-  gWrapperFileContent_409_embeddedDevices
+  gWrapperFileContent_409_EmbeddedDevices
 ) ;
 
 //--- File '/18F6628.piccoloDevice'
 
-const char * gWrapperFileContent_111_embeddedDevices = 
+const char * gWrapperFileContent_111_EmbeddedDevices = 
   "controller PIC18F6628 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98304 ;\n"
@@ -144762,17 +144762,17 @@ const char * gWrapperFileContent_111_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_111_embeddedDevices (
+const RegularFileWrapper gWrapperFile_111_EmbeddedDevices (
   "18F6628.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19846, // Text length
-  gWrapperFileContent_111_embeddedDevices
+  gWrapperFileContent_111_EmbeddedDevices
 ) ;
 
 //--- File '/18F6680.piccoloDevice'
 
-const char * gWrapperFileContent_289_embeddedDevices = 
+const char * gWrapperFileContent_289_EmbeddedDevices = 
   "controller PIC18F6680 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -146154,17 +146154,17 @@ const char * gWrapperFileContent_289_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_289_embeddedDevices (
+const RegularFileWrapper gWrapperFile_289_EmbeddedDevices (
   "18F6680.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42085, // Text length
-  gWrapperFileContent_289_embeddedDevices
+  gWrapperFileContent_289_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J10.piccoloDevice'
 
-const char * gWrapperFileContent_365_embeddedDevices = 
+const char * gWrapperFileContent_365_EmbeddedDevices = 
   "controller PIC18F66J10 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -146711,17 +146711,17 @@ const char * gWrapperFileContent_365_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_365_embeddedDevices (
+const RegularFileWrapper gWrapperFile_365_EmbeddedDevices (
   "18F66J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14003, // Text length
-  gWrapperFileContent_365_embeddedDevices
+  gWrapperFileContent_365_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J11.piccoloDevice'
 
-const char * gWrapperFileContent_65_embeddedDevices = 
+const char * gWrapperFileContent_65_EmbeddedDevices = 
   "controller PIC18F66J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -147326,17 +147326,17 @@ const char * gWrapperFileContent_65_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_65_embeddedDevices (
+const RegularFileWrapper gWrapperFile_65_EmbeddedDevices (
   "18F66J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15759, // Text length
-  gWrapperFileContent_65_embeddedDevices
+  gWrapperFileContent_65_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J15.piccoloDevice'
 
-const char * gWrapperFileContent_60_embeddedDevices = 
+const char * gWrapperFileContent_60_EmbeddedDevices = 
   "controller PIC18F66J15 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -147883,17 +147883,17 @@ const char * gWrapperFileContent_60_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_60_embeddedDevices (
+const RegularFileWrapper gWrapperFile_60_EmbeddedDevices (
   "18F66J15.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13983, // Text length
-  gWrapperFileContent_60_embeddedDevices
+  gWrapperFileContent_60_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J16.piccoloDevice'
 
-const char * gWrapperFileContent_31_embeddedDevices = 
+const char * gWrapperFileContent_31_EmbeddedDevices = 
   "controller PIC18F66J16 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -148498,17 +148498,17 @@ const char * gWrapperFileContent_31_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_31_embeddedDevices (
+const RegularFileWrapper gWrapperFile_31_EmbeddedDevices (
   "18F66J16.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15766, // Text length
-  gWrapperFileContent_31_embeddedDevices
+  gWrapperFileContent_31_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J50.piccoloDevice'
 
-const char * gWrapperFileContent_294_embeddedDevices = 
+const char * gWrapperFileContent_294_EmbeddedDevices = 
   "controller PIC18F66J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -149203,17 +149203,17 @@ const char * gWrapperFileContent_294_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_294_embeddedDevices (
+const RegularFileWrapper gWrapperFile_294_EmbeddedDevices (
   "18F66J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18619, // Text length
-  gWrapperFileContent_294_embeddedDevices
+  gWrapperFileContent_294_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J55.piccoloDevice'
 
-const char * gWrapperFileContent_220_embeddedDevices = 
+const char * gWrapperFileContent_220_EmbeddedDevices = 
   "controller PIC18F66J55 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -149908,17 +149908,17 @@ const char * gWrapperFileContent_220_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_220_embeddedDevices (
+const RegularFileWrapper gWrapperFile_220_EmbeddedDevices (
   "18F66J55.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18625, // Text length
-  gWrapperFileContent_220_embeddedDevices
+  gWrapperFileContent_220_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J60.piccoloDevice'
 
-const char * gWrapperFileContent_389_embeddedDevices = 
+const char * gWrapperFileContent_389_EmbeddedDevices = 
   "controller PIC18F66J60 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -150671,17 +150671,17 @@ const char * gWrapperFileContent_389_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_389_embeddedDevices (
+const RegularFileWrapper gWrapperFile_389_EmbeddedDevices (
   "18F66J60.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17531, // Text length
-  gWrapperFileContent_389_embeddedDevices
+  gWrapperFileContent_389_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J65.piccoloDevice'
 
-const char * gWrapperFileContent_76_embeddedDevices = 
+const char * gWrapperFileContent_76_EmbeddedDevices = 
   "controller PIC18F66J65 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -151434,17 +151434,17 @@ const char * gWrapperFileContent_76_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_76_embeddedDevices (
+const RegularFileWrapper gWrapperFile_76_EmbeddedDevices (
   "18F66J65.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17537, // Text length
-  gWrapperFileContent_76_embeddedDevices
+  gWrapperFileContent_76_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J90.piccoloDevice'
 
-const char * gWrapperFileContent_380_embeddedDevices = 
+const char * gWrapperFileContent_380_EmbeddedDevices = 
   "controller PIC18F66J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -152044,17 +152044,17 @@ const char * gWrapperFileContent_380_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_380_embeddedDevices (
+const RegularFileWrapper gWrapperFile_380_EmbeddedDevices (
   "18F66J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15153, // Text length
-  gWrapperFileContent_380_embeddedDevices
+  gWrapperFileContent_380_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J93.piccoloDevice'
 
-const char * gWrapperFileContent_474_embeddedDevices = 
+const char * gWrapperFileContent_474_EmbeddedDevices = 
   "controller PIC18F66J93 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -152654,17 +152654,17 @@ const char * gWrapperFileContent_474_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_474_embeddedDevices (
+const RegularFileWrapper gWrapperFile_474_EmbeddedDevices (
   "18F66J93.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15119, // Text length
-  gWrapperFileContent_474_embeddedDevices
+  gWrapperFileContent_474_EmbeddedDevices
 ) ;
 
 //--- File '/18F66J94.piccoloDevice'
 
-const char * gWrapperFileContent_372_embeddedDevices = 
+const char * gWrapperFileContent_372_EmbeddedDevices = 
   "controller PIC18F66J94 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65520 ;\n"
@@ -154689,17 +154689,17 @@ const char * gWrapperFileContent_372_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_372_embeddedDevices (
+const RegularFileWrapper gWrapperFile_372_EmbeddedDevices (
   "18F66J94.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  69217, // Text length
-  gWrapperFileContent_372_embeddedDevices
+  gWrapperFileContent_372_EmbeddedDevices
 ) ;
 
 //--- File '/18F66K22.piccoloDevice'
 
-const char * gWrapperFileContent_86_embeddedDevices = 
+const char * gWrapperFileContent_86_EmbeddedDevices = 
   "controller PIC18F66K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -155613,17 +155613,17 @@ const char * gWrapperFileContent_86_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_86_embeddedDevices (
+const RegularFileWrapper gWrapperFile_86_EmbeddedDevices (
   "18F66K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  25960, // Text length
-  gWrapperFileContent_86_embeddedDevices
+  gWrapperFileContent_86_EmbeddedDevices
 ) ;
 
 //--- File '/18F66K80.piccoloDevice'
 
-const char * gWrapperFileContent_271_embeddedDevices = 
+const char * gWrapperFileContent_271_EmbeddedDevices = 
   "controller PIC18F66K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -157179,17 +157179,17 @@ const char * gWrapperFileContent_271_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_271_embeddedDevices (
+const RegularFileWrapper gWrapperFile_271_EmbeddedDevices (
   "18F66K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  38658, // Text length
-  gWrapperFileContent_271_embeddedDevices
+  gWrapperFileContent_271_EmbeddedDevices
 ) ;
 
 //--- File '/18F66K90.piccoloDevice'
 
-const char * gWrapperFileContent_313_embeddedDevices = 
+const char * gWrapperFileContent_313_EmbeddedDevices = 
   "controller PIC18F66K90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -158186,17 +158186,17 @@ const char * gWrapperFileContent_313_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_313_embeddedDevices (
+const RegularFileWrapper gWrapperFile_313_EmbeddedDevices (
   "18F66K90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  28341, // Text length
-  gWrapperFileContent_313_embeddedDevices
+  gWrapperFileContent_313_EmbeddedDevices
 ) ;
 
 //--- File '/18F6720.piccoloDevice'
 
-const char * gWrapperFileContent_250_embeddedDevices = 
+const char * gWrapperFileContent_250_EmbeddedDevices = 
   "controller PIC18F6720 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -158803,17 +158803,17 @@ const char * gWrapperFileContent_250_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_250_embeddedDevices (
+const RegularFileWrapper gWrapperFile_250_EmbeddedDevices (
   "18F6720.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17434, // Text length
-  gWrapperFileContent_250_embeddedDevices
+  gWrapperFileContent_250_EmbeddedDevices
 ) ;
 
 //--- File '/18F6722.piccoloDevice'
 
-const char * gWrapperFileContent_163_embeddedDevices = 
+const char * gWrapperFileContent_163_EmbeddedDevices = 
   "controller PIC18F6722 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -159493,17 +159493,17 @@ const char * gWrapperFileContent_163_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_163_embeddedDevices (
+const RegularFileWrapper gWrapperFile_163_EmbeddedDevices (
   "18F6722.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20482, // Text length
-  gWrapperFileContent_163_embeddedDevices
+  gWrapperFileContent_163_EmbeddedDevices
 ) ;
 
 //--- File '/18F6723.piccoloDevice'
 
-const char * gWrapperFileContent_335_embeddedDevices = 
+const char * gWrapperFileContent_335_EmbeddedDevices = 
   "controller PIC18F6723 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -160183,17 +160183,17 @@ const char * gWrapperFileContent_335_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_335_embeddedDevices (
+const RegularFileWrapper gWrapperFile_335_EmbeddedDevices (
   "18F6723.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20482, // Text length
-  gWrapperFileContent_335_embeddedDevices
+  gWrapperFileContent_335_EmbeddedDevices
 ) ;
 
 //--- File '/18F67J10.piccoloDevice'
 
-const char * gWrapperFileContent_259_embeddedDevices = 
+const char * gWrapperFileContent_259_EmbeddedDevices = 
   "controller PIC18F67J10 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -160739,17 +160739,17 @@ const char * gWrapperFileContent_259_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_259_embeddedDevices (
+const RegularFileWrapper gWrapperFile_259_EmbeddedDevices (
   "18F67J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13953, // Text length
-  gWrapperFileContent_259_embeddedDevices
+  gWrapperFileContent_259_EmbeddedDevices
 ) ;
 
 //--- File '/18F67J11.piccoloDevice'
 
-const char * gWrapperFileContent_176_embeddedDevices = 
+const char * gWrapperFileContent_176_EmbeddedDevices = 
   "controller PIC18F67J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -161354,17 +161354,17 @@ const char * gWrapperFileContent_176_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_176_embeddedDevices (
+const RegularFileWrapper gWrapperFile_176_EmbeddedDevices (
   "18F67J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15767, // Text length
-  gWrapperFileContent_176_embeddedDevices
+  gWrapperFileContent_176_EmbeddedDevices
 ) ;
 
 //--- File '/18F67J50.piccoloDevice'
 
-const char * gWrapperFileContent_395_embeddedDevices = 
+const char * gWrapperFileContent_395_EmbeddedDevices = 
   "controller PIC18F67J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -162059,17 +162059,17 @@ const char * gWrapperFileContent_395_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_395_embeddedDevices (
+const RegularFileWrapper gWrapperFile_395_EmbeddedDevices (
   "18F67J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18626, // Text length
-  gWrapperFileContent_395_embeddedDevices
+  gWrapperFileContent_395_EmbeddedDevices
 ) ;
 
 //--- File '/18F67J60.piccoloDevice'
 
-const char * gWrapperFileContent_296_embeddedDevices = 
+const char * gWrapperFileContent_296_EmbeddedDevices = 
   "controller PIC18F67J60 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -162822,17 +162822,17 @@ const char * gWrapperFileContent_296_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_296_embeddedDevices (
+const RegularFileWrapper gWrapperFile_296_EmbeddedDevices (
   "18F67J60.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17538, // Text length
-  gWrapperFileContent_296_embeddedDevices
+  gWrapperFileContent_296_EmbeddedDevices
 ) ;
 
 //--- File '/18F67J90.piccoloDevice'
 
-const char * gWrapperFileContent_243_embeddedDevices = 
+const char * gWrapperFileContent_243_EmbeddedDevices = 
   "controller PIC18F67J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -163432,17 +163432,17 @@ const char * gWrapperFileContent_243_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_243_embeddedDevices (
+const RegularFileWrapper gWrapperFile_243_EmbeddedDevices (
   "18F67J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15126, // Text length
-  gWrapperFileContent_243_embeddedDevices
+  gWrapperFileContent_243_EmbeddedDevices
 ) ;
 
 //--- File '/18F67J93.piccoloDevice'
 
-const char * gWrapperFileContent_324_embeddedDevices = 
+const char * gWrapperFileContent_324_EmbeddedDevices = 
   "controller PIC18F67J93 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -164042,17 +164042,17 @@ const char * gWrapperFileContent_324_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_324_embeddedDevices (
+const RegularFileWrapper gWrapperFile_324_EmbeddedDevices (
   "18F67J93.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15126, // Text length
-  gWrapperFileContent_324_embeddedDevices
+  gWrapperFileContent_324_EmbeddedDevices
 ) ;
 
 //--- File '/18F67J94.piccoloDevice'
 
-const char * gWrapperFileContent_252_embeddedDevices = 
+const char * gWrapperFileContent_252_EmbeddedDevices = 
   "controller PIC18F67J94 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131056 ;\n"
@@ -166077,17 +166077,17 @@ const char * gWrapperFileContent_252_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_252_embeddedDevices (
+const RegularFileWrapper gWrapperFile_252_EmbeddedDevices (
   "18F67J94.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  69234, // Text length
-  gWrapperFileContent_252_embeddedDevices
+  gWrapperFileContent_252_EmbeddedDevices
 ) ;
 
 //--- File '/18F67K22.piccoloDevice'
 
-const char * gWrapperFileContent_221_embeddedDevices = 
+const char * gWrapperFileContent_221_EmbeddedDevices = 
   "controller PIC18F67K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -167037,17 +167037,17 @@ const char * gWrapperFileContent_221_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_221_embeddedDevices (
+const RegularFileWrapper gWrapperFile_221_EmbeddedDevices (
   "18F67K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  27915, // Text length
-  gWrapperFileContent_221_embeddedDevices
+  gWrapperFileContent_221_EmbeddedDevices
 ) ;
 
 //--- File '/18F67K90.piccoloDevice'
 
-const char * gWrapperFileContent_435_embeddedDevices = 
+const char * gWrapperFileContent_435_EmbeddedDevices = 
   "controller PIC18F67K90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -168080,17 +168080,17 @@ const char * gWrapperFileContent_435_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_435_embeddedDevices (
+const RegularFileWrapper gWrapperFile_435_EmbeddedDevices (
   "18F67K90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  30347, // Text length
-  gWrapperFileContent_435_embeddedDevices
+  gWrapperFileContent_435_EmbeddedDevices
 ) ;
 
 //--- File '/18F8310.piccoloDevice'
 
-const char * gWrapperFileContent_89_embeddedDevices = 
+const char * gWrapperFileContent_89_EmbeddedDevices = 
   "controller PIC18F8310 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -168616,17 +168616,17 @@ const char * gWrapperFileContent_89_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_89_embeddedDevices (
+const RegularFileWrapper gWrapperFile_89_EmbeddedDevices (
   "18F8310.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14752, // Text length
-  gWrapperFileContent_89_embeddedDevices
+  gWrapperFileContent_89_EmbeddedDevices
 ) ;
 
 //--- File '/18F8390.piccoloDevice'
 
-const char * gWrapperFileContent_82_embeddedDevices = 
+const char * gWrapperFileContent_82_EmbeddedDevices = 
   "controller PIC18F8390 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -169228,17 +169228,17 @@ const char * gWrapperFileContent_82_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_82_embeddedDevices (
+const RegularFileWrapper gWrapperFile_82_EmbeddedDevices (
   "18F8390.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15510, // Text length
-  gWrapperFileContent_82_embeddedDevices
+  gWrapperFileContent_82_EmbeddedDevices
 ) ;
 
 //--- File '/18F8393.piccoloDevice'
 
-const char * gWrapperFileContent_10_embeddedDevices = 
+const char * gWrapperFileContent_10_EmbeddedDevices = 
   "controller PIC18F8393 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -169840,17 +169840,17 @@ const char * gWrapperFileContent_10_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_10_embeddedDevices (
+const RegularFileWrapper gWrapperFile_10_EmbeddedDevices (
   "18F8393.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15510, // Text length
-  gWrapperFileContent_10_embeddedDevices
+  gWrapperFileContent_10_EmbeddedDevices
 ) ;
 
 //--- File '/18F83J11.piccoloDevice'
 
-const char * gWrapperFileContent_476_embeddedDevices = 
+const char * gWrapperFileContent_476_EmbeddedDevices = 
   "controller PIC18F83J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8184 ;\n"
@@ -170349,17 +170349,17 @@ const char * gWrapperFileContent_476_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_476_embeddedDevices (
+const RegularFileWrapper gWrapperFile_476_EmbeddedDevices (
   "18F83J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13686, // Text length
-  gWrapperFileContent_476_embeddedDevices
+  gWrapperFileContent_476_EmbeddedDevices
 ) ;
 
 //--- File '/18F83J90.piccoloDevice'
 
-const char * gWrapperFileContent_46_embeddedDevices = 
+const char * gWrapperFileContent_46_EmbeddedDevices = 
   "controller PIC18F83J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8184 ;\n"
@@ -170937,17 +170937,17 @@ const char * gWrapperFileContent_46_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_46_embeddedDevices (
+const RegularFileWrapper gWrapperFile_46_EmbeddedDevices (
   "18F83J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14327, // Text length
-  gWrapperFileContent_46_embeddedDevices
+  gWrapperFileContent_46_EmbeddedDevices
 ) ;
 
 //--- File '/18F8410.piccoloDevice'
 
-const char * gWrapperFileContent_11_embeddedDevices = 
+const char * gWrapperFileContent_11_EmbeddedDevices = 
   "controller PIC18F8410 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -171473,17 +171473,17 @@ const char * gWrapperFileContent_11_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_11_embeddedDevices (
+const RegularFileWrapper gWrapperFile_11_EmbeddedDevices (
   "18F8410.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14753, // Text length
-  gWrapperFileContent_11_embeddedDevices
+  gWrapperFileContent_11_EmbeddedDevices
 ) ;
 
 //--- File '/18F8490.piccoloDevice'
 
-const char * gWrapperFileContent_17_embeddedDevices = 
+const char * gWrapperFileContent_17_EmbeddedDevices = 
   "controller PIC18F8490 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -172085,17 +172085,17 @@ const char * gWrapperFileContent_17_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_17_embeddedDevices (
+const RegularFileWrapper gWrapperFile_17_EmbeddedDevices (
   "18F8490.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15511, // Text length
-  gWrapperFileContent_17_embeddedDevices
+  gWrapperFileContent_17_EmbeddedDevices
 ) ;
 
 //--- File '/18F8493.piccoloDevice'
 
-const char * gWrapperFileContent_91_embeddedDevices = 
+const char * gWrapperFileContent_91_EmbeddedDevices = 
   "controller PIC18F8493 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -172697,17 +172697,17 @@ const char * gWrapperFileContent_91_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_91_embeddedDevices (
+const RegularFileWrapper gWrapperFile_91_EmbeddedDevices (
   "18F8493.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15511, // Text length
-  gWrapperFileContent_91_embeddedDevices
+  gWrapperFileContent_91_EmbeddedDevices
 ) ;
 
 //--- File '/18F84J11.piccoloDevice'
 
-const char * gWrapperFileContent_39_embeddedDevices = 
+const char * gWrapperFileContent_39_EmbeddedDevices = 
   "controller PIC18F84J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -173206,17 +173206,17 @@ const char * gWrapperFileContent_39_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_39_embeddedDevices (
+const RegularFileWrapper gWrapperFile_39_EmbeddedDevices (
   "18F84J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13687, // Text length
-  gWrapperFileContent_39_embeddedDevices
+  gWrapperFileContent_39_EmbeddedDevices
 ) ;
 
 //--- File '/18F84J90.piccoloDevice'
 
-const char * gWrapperFileContent_456_embeddedDevices = 
+const char * gWrapperFileContent_456_EmbeddedDevices = 
   "controller PIC18F84J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -173794,17 +173794,17 @@ const char * gWrapperFileContent_456_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_456_embeddedDevices (
+const RegularFileWrapper gWrapperFile_456_EmbeddedDevices (
   "18F84J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14328, // Text length
-  gWrapperFileContent_456_embeddedDevices
+  gWrapperFileContent_456_EmbeddedDevices
 ) ;
 
 //--- File '/18F8520.piccoloDevice'
 
-const char * gWrapperFileContent_69_embeddedDevices = 
+const char * gWrapperFileContent_69_EmbeddedDevices = 
   "controller PIC18F8520 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -174407,17 +174407,17 @@ const char * gWrapperFileContent_69_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_69_embeddedDevices (
+const RegularFileWrapper gWrapperFile_69_EmbeddedDevices (
   "18F8520.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16863, // Text length
-  gWrapperFileContent_69_embeddedDevices
+  gWrapperFileContent_69_EmbeddedDevices
 ) ;
 
 //--- File '/18F8525.piccoloDevice'
 
-const char * gWrapperFileContent_376_embeddedDevices = 
+const char * gWrapperFileContent_376_EmbeddedDevices = 
   "controller PIC18F8525 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -175055,17 +175055,17 @@ const char * gWrapperFileContent_376_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_376_embeddedDevices (
+const RegularFileWrapper gWrapperFile_376_EmbeddedDevices (
   "18F8525.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18099, // Text length
-  gWrapperFileContent_376_embeddedDevices
+  gWrapperFileContent_376_EmbeddedDevices
 ) ;
 
 //--- File '/18F8527.piccoloDevice'
 
-const char * gWrapperFileContent_36_embeddedDevices = 
+const char * gWrapperFileContent_36_EmbeddedDevices = 
   "controller PIC18F8527 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -175740,17 +175740,17 @@ const char * gWrapperFileContent_36_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_36_embeddedDevices (
+const RegularFileWrapper gWrapperFile_36_EmbeddedDevices (
   "18F8527.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20136, // Text length
-  gWrapperFileContent_36_embeddedDevices
+  gWrapperFileContent_36_EmbeddedDevices
 ) ;
 
 //--- File '/18F8585.piccoloDevice'
 
-const char * gWrapperFileContent_330_embeddedDevices = 
+const char * gWrapperFileContent_330_EmbeddedDevices = 
   "controller PIC18F8585 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49152 ;\n"
@@ -177153,17 +177153,17 @@ const char * gWrapperFileContent_330_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_330_embeddedDevices (
+const RegularFileWrapper gWrapperFile_330_EmbeddedDevices (
   "18F8585.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42760, // Text length
-  gWrapperFileContent_330_embeddedDevices
+  gWrapperFileContent_330_EmbeddedDevices
 ) ;
 
 //--- File '/18F85J10.piccoloDevice'
 
-const char * gWrapperFileContent_342_embeddedDevices = 
+const char * gWrapperFileContent_342_EmbeddedDevices = 
   "controller PIC18F85J10 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -177740,17 +177740,17 @@ const char * gWrapperFileContent_342_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_342_embeddedDevices (
+const RegularFileWrapper gWrapperFile_342_EmbeddedDevices (
   "18F85J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15540, // Text length
-  gWrapperFileContent_342_embeddedDevices
+  gWrapperFileContent_342_EmbeddedDevices
 ) ;
 
 //--- File '/18F85J11.piccoloDevice'
 
-const char * gWrapperFileContent_156_embeddedDevices = 
+const char * gWrapperFileContent_156_EmbeddedDevices = 
   "controller PIC18F85J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -178249,17 +178249,17 @@ const char * gWrapperFileContent_156_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_156_embeddedDevices (
+const RegularFileWrapper gWrapperFile_156_EmbeddedDevices (
   "18F85J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  13671, // Text length
-  gWrapperFileContent_156_embeddedDevices
+  gWrapperFileContent_156_EmbeddedDevices
 ) ;
 
 //--- File '/18F85J15.piccoloDevice'
 
-const char * gWrapperFileContent_139_embeddedDevices = 
+const char * gWrapperFileContent_139_EmbeddedDevices = 
   "controller PIC18F85J15 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 49144 ;\n"
@@ -178836,17 +178836,17 @@ const char * gWrapperFileContent_139_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_139_embeddedDevices (
+const RegularFileWrapper gWrapperFile_139_EmbeddedDevices (
   "18F85J15.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15540, // Text length
-  gWrapperFileContent_139_embeddedDevices
+  gWrapperFileContent_139_EmbeddedDevices
 ) ;
 
 //--- File '/18F85J50.piccoloDevice'
 
-const char * gWrapperFileContent_437_embeddedDevices = 
+const char * gWrapperFileContent_437_EmbeddedDevices = 
   "controller PIC18F85J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -179572,17 +179572,17 @@ const char * gWrapperFileContent_437_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_437_embeddedDevices (
+const RegularFileWrapper gWrapperFile_437_EmbeddedDevices (
   "18F85J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20382, // Text length
-  gWrapperFileContent_437_embeddedDevices
+  gWrapperFileContent_437_EmbeddedDevices
 ) ;
 
 //--- File '/18F85J90.piccoloDevice'
 
-const char * gWrapperFileContent_345_embeddedDevices = 
+const char * gWrapperFileContent_345_EmbeddedDevices = 
   "controller PIC18F85J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -180160,17 +180160,17 @@ const char * gWrapperFileContent_345_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_345_embeddedDevices (
+const RegularFileWrapper gWrapperFile_345_EmbeddedDevices (
   "18F85J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  14312, // Text length
-  gWrapperFileContent_345_embeddedDevices
+  gWrapperFileContent_345_EmbeddedDevices
 ) ;
 
 //--- File '/18F85K22.piccoloDevice'
 
-const char * gWrapperFileContent_110_embeddedDevices = 
+const char * gWrapperFileContent_110_EmbeddedDevices = 
   "controller PIC18F85K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -181072,17 +181072,17 @@ const char * gWrapperFileContent_110_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_110_embeddedDevices (
+const RegularFileWrapper gWrapperFile_110_EmbeddedDevices (
   "18F85K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  26535, // Text length
-  gWrapperFileContent_110_embeddedDevices
+  gWrapperFileContent_110_EmbeddedDevices
 ) ;
 
 //--- File '/18F85K90.piccoloDevice'
 
-const char * gWrapperFileContent_413_embeddedDevices = 
+const char * gWrapperFileContent_413_EmbeddedDevices = 
   "controller PIC18F85K90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -182061,17 +182061,17 @@ const char * gWrapperFileContent_413_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_413_embeddedDevices (
+const RegularFileWrapper gWrapperFile_413_EmbeddedDevices (
   "18F85K90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  28584, // Text length
-  gWrapperFileContent_413_embeddedDevices
+  gWrapperFileContent_413_EmbeddedDevices
 ) ;
 
 //--- File '/18F8620.piccoloDevice'
 
-const char * gWrapperFileContent_242_embeddedDevices = 
+const char * gWrapperFileContent_242_EmbeddedDevices = 
   "controller PIC18F8620 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -182671,17 +182671,17 @@ const char * gWrapperFileContent_242_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_242_embeddedDevices (
+const RegularFileWrapper gWrapperFile_242_EmbeddedDevices (
   "18F8620.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16695, // Text length
-  gWrapperFileContent_242_embeddedDevices
+  gWrapperFileContent_242_EmbeddedDevices
 ) ;
 
 //--- File '/18F8621.piccoloDevice'
 
-const char * gWrapperFileContent_199_embeddedDevices = 
+const char * gWrapperFileContent_199_EmbeddedDevices = 
   "controller PIC18F8621 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -183322,17 +183322,17 @@ const char * gWrapperFileContent_199_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_199_embeddedDevices (
+const RegularFileWrapper gWrapperFile_199_EmbeddedDevices (
   "18F8621.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18241, // Text length
-  gWrapperFileContent_199_embeddedDevices
+  gWrapperFileContent_199_EmbeddedDevices
 ) ;
 
 //--- File '/18F8622.piccoloDevice'
 
-const char * gWrapperFileContent_167_embeddedDevices = 
+const char * gWrapperFileContent_167_EmbeddedDevices = 
   "controller PIC18F8622 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -184016,17 +184016,17 @@ const char * gWrapperFileContent_167_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_167_embeddedDevices (
+const RegularFileWrapper gWrapperFile_167_EmbeddedDevices (
   "18F8622.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20620, // Text length
-  gWrapperFileContent_167_embeddedDevices
+  gWrapperFileContent_167_EmbeddedDevices
 ) ;
 
 //--- File '/18F8627.piccoloDevice'
 
-const char * gWrapperFileContent_352_embeddedDevices = 
+const char * gWrapperFileContent_352_EmbeddedDevices = 
   "controller PIC18F8627 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98304 ;\n"
@@ -184728,17 +184728,17 @@ const char * gWrapperFileContent_352_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_352_embeddedDevices (
+const RegularFileWrapper gWrapperFile_352_EmbeddedDevices (
   "18F8627.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21612, // Text length
-  gWrapperFileContent_352_embeddedDevices
+  gWrapperFileContent_352_EmbeddedDevices
 ) ;
 
 //--- File '/18F8628.piccoloDevice'
 
-const char * gWrapperFileContent_56_embeddedDevices = 
+const char * gWrapperFileContent_56_EmbeddedDevices = 
   "controller PIC18F8628 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98304 ;\n"
@@ -185440,17 +185440,17 @@ const char * gWrapperFileContent_56_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_56_embeddedDevices (
+const RegularFileWrapper gWrapperFile_56_EmbeddedDevices (
   "18F8628.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21612, // Text length
-  gWrapperFileContent_56_embeddedDevices
+  gWrapperFileContent_56_EmbeddedDevices
 ) ;
 
 //--- File '/18F8680.piccoloDevice'
 
-const char * gWrapperFileContent_467_embeddedDevices = 
+const char * gWrapperFileContent_467_EmbeddedDevices = 
   "controller PIC18F8680 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -186856,17 +186856,17 @@ const char * gWrapperFileContent_467_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_467_embeddedDevices (
+const RegularFileWrapper gWrapperFile_467_EmbeddedDevices (
   "18F8680.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  42925, // Text length
-  gWrapperFileContent_467_embeddedDevices
+  gWrapperFileContent_467_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J10.piccoloDevice'
 
-const char * gWrapperFileContent_183_embeddedDevices = 
+const char * gWrapperFileContent_183_EmbeddedDevices = 
   "controller PIC18F86J10 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -187443,17 +187443,17 @@ const char * gWrapperFileContent_183_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_183_embeddedDevices (
+const RegularFileWrapper gWrapperFile_183_EmbeddedDevices (
   "18F86J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15540, // Text length
-  gWrapperFileContent_183_embeddedDevices
+  gWrapperFileContent_183_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J11.piccoloDevice'
 
-const char * gWrapperFileContent_255_embeddedDevices = 
+const char * gWrapperFileContent_255_EmbeddedDevices = 
   "controller PIC18F86J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -188088,17 +188088,17 @@ const char * gWrapperFileContent_255_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_255_embeddedDevices (
+const RegularFileWrapper gWrapperFile_255_EmbeddedDevices (
   "18F86J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16987, // Text length
-  gWrapperFileContent_255_embeddedDevices
+  gWrapperFileContent_255_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J15.piccoloDevice'
 
-const char * gWrapperFileContent_240_embeddedDevices = 
+const char * gWrapperFileContent_240_EmbeddedDevices = 
   "controller PIC18F86J15 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -188674,17 +188674,17 @@ const char * gWrapperFileContent_240_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_240_embeddedDevices (
+const RegularFileWrapper gWrapperFile_240_EmbeddedDevices (
   "18F86J15.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15489, // Text length
-  gWrapperFileContent_240_embeddedDevices
+  gWrapperFileContent_240_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J16.piccoloDevice'
 
-const char * gWrapperFileContent_327_embeddedDevices = 
+const char * gWrapperFileContent_327_EmbeddedDevices = 
   "controller PIC18F86J16 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -189319,17 +189319,17 @@ const char * gWrapperFileContent_327_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_327_embeddedDevices (
+const RegularFileWrapper gWrapperFile_327_EmbeddedDevices (
   "18F86J16.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16994, // Text length
-  gWrapperFileContent_327_embeddedDevices
+  gWrapperFileContent_327_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J50.piccoloDevice'
 
-const char * gWrapperFileContent_98_embeddedDevices = 
+const char * gWrapperFileContent_98_EmbeddedDevices = 
   "controller PIC18F86J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -190055,17 +190055,17 @@ const char * gWrapperFileContent_98_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_98_embeddedDevices (
+const RegularFileWrapper gWrapperFile_98_EmbeddedDevices (
   "18F86J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20382, // Text length
-  gWrapperFileContent_98_embeddedDevices
+  gWrapperFileContent_98_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J55.piccoloDevice'
 
-const char * gWrapperFileContent_418_embeddedDevices = 
+const char * gWrapperFileContent_418_EmbeddedDevices = 
   "controller PIC18F86J55 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -190791,17 +190791,17 @@ const char * gWrapperFileContent_418_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_418_embeddedDevices (
+const RegularFileWrapper gWrapperFile_418_EmbeddedDevices (
   "18F86J55.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20388, // Text length
-  gWrapperFileContent_418_embeddedDevices
+  gWrapperFileContent_418_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J60.piccoloDevice'
 
-const char * gWrapperFileContent_215_embeddedDevices = 
+const char * gWrapperFileContent_215_EmbeddedDevices = 
   "controller PIC18F86J60 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -191592,17 +191592,17 @@ const char * gWrapperFileContent_215_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_215_embeddedDevices (
+const RegularFileWrapper gWrapperFile_215_EmbeddedDevices (
   "18F86J60.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18522, // Text length
-  gWrapperFileContent_215_embeddedDevices
+  gWrapperFileContent_215_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J65.piccoloDevice'
 
-const char * gWrapperFileContent_272_embeddedDevices = 
+const char * gWrapperFileContent_272_EmbeddedDevices = 
   "controller PIC18F86J65 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -192393,17 +192393,17 @@ const char * gWrapperFileContent_272_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_272_embeddedDevices (
+const RegularFileWrapper gWrapperFile_272_EmbeddedDevices (
   "18F86J65.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18528, // Text length
-  gWrapperFileContent_272_embeddedDevices
+  gWrapperFileContent_272_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J72.piccoloDevice'
 
-const char * gWrapperFileContent_270_embeddedDevices = 
+const char * gWrapperFileContent_270_EmbeddedDevices = 
   "controller PIC18F86J72 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -193003,17 +193003,17 @@ const char * gWrapperFileContent_270_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_270_embeddedDevices (
+const RegularFileWrapper gWrapperFile_270_EmbeddedDevices (
   "18F86J72.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15143, // Text length
-  gWrapperFileContent_270_embeddedDevices
+  gWrapperFileContent_270_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J90.piccoloDevice'
 
-const char * gWrapperFileContent_195_embeddedDevices = 
+const char * gWrapperFileContent_195_EmbeddedDevices = 
   "controller PIC18F86J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -193635,17 +193635,17 @@ const char * gWrapperFileContent_195_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_195_embeddedDevices (
+const RegularFileWrapper gWrapperFile_195_EmbeddedDevices (
   "18F86J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15623, // Text length
-  gWrapperFileContent_195_embeddedDevices
+  gWrapperFileContent_195_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J93.piccoloDevice'
 
-const char * gWrapperFileContent_154_embeddedDevices = 
+const char * gWrapperFileContent_154_EmbeddedDevices = 
   "controller PIC18F86J93 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -194267,17 +194267,17 @@ const char * gWrapperFileContent_154_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_154_embeddedDevices (
+const RegularFileWrapper gWrapperFile_154_EmbeddedDevices (
   "18F86J93.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15623, // Text length
-  gWrapperFileContent_154_embeddedDevices
+  gWrapperFileContent_154_EmbeddedDevices
 ) ;
 
 //--- File '/18F86J94.piccoloDevice'
 
-const char * gWrapperFileContent_169_embeddedDevices = 
+const char * gWrapperFileContent_169_EmbeddedDevices = 
   "controller PIC18F86J94 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65520 ;\n"
@@ -196334,17 +196334,17 @@ const char * gWrapperFileContent_169_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_169_embeddedDevices (
+const RegularFileWrapper gWrapperFile_169_EmbeddedDevices (
   "18F86J94.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  70507, // Text length
-  gWrapperFileContent_169_embeddedDevices
+  gWrapperFileContent_169_EmbeddedDevices
 ) ;
 
 //--- File '/18F86K22.piccoloDevice'
 
-const char * gWrapperFileContent_269_embeddedDevices = 
+const char * gWrapperFileContent_269_EmbeddedDevices = 
   "controller PIC18F86K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -197292,17 +197292,17 @@ const char * gWrapperFileContent_269_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_269_embeddedDevices (
+const RegularFileWrapper gWrapperFile_269_EmbeddedDevices (
   "18F86K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  27509, // Text length
-  gWrapperFileContent_269_embeddedDevices
+  gWrapperFileContent_269_EmbeddedDevices
 ) ;
 
 //--- File '/18F86K90.piccoloDevice'
 
-const char * gWrapperFileContent_25_embeddedDevices = 
+const char * gWrapperFileContent_25_EmbeddedDevices = 
   "controller PIC18F86K90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -198327,17 +198327,17 @@ const char * gWrapperFileContent_25_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_25_embeddedDevices (
+const RegularFileWrapper gWrapperFile_25_EmbeddedDevices (
   "18F86K90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  29558, // Text length
-  gWrapperFileContent_25_embeddedDevices
+  gWrapperFileContent_25_EmbeddedDevices
 ) ;
 
 //--- File '/18F8720.piccoloDevice'
 
-const char * gWrapperFileContent_434_embeddedDevices = 
+const char * gWrapperFileContent_434_EmbeddedDevices = 
   "controller PIC18F8720 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -198967,17 +198967,17 @@ const char * gWrapperFileContent_434_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_434_embeddedDevices (
+const RegularFileWrapper gWrapperFile_434_EmbeddedDevices (
   "18F8720.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18239, // Text length
-  gWrapperFileContent_434_embeddedDevices
+  gWrapperFileContent_434_EmbeddedDevices
 ) ;
 
 //--- File '/18F8722.piccoloDevice'
 
-const char * gWrapperFileContent_93_embeddedDevices = 
+const char * gWrapperFileContent_93_EmbeddedDevices = 
   "controller PIC18F8722 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -199691,17 +199691,17 @@ const char * gWrapperFileContent_93_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_93_embeddedDevices (
+const RegularFileWrapper gWrapperFile_93_EmbeddedDevices (
   "18F8722.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22257, // Text length
-  gWrapperFileContent_93_embeddedDevices
+  gWrapperFileContent_93_EmbeddedDevices
 ) ;
 
 //--- File '/18F8723.piccoloDevice'
 
-const char * gWrapperFileContent_401_embeddedDevices = 
+const char * gWrapperFileContent_401_EmbeddedDevices = 
   "controller PIC18F8723 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -200415,17 +200415,17 @@ const char * gWrapperFileContent_401_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_401_embeddedDevices (
+const RegularFileWrapper gWrapperFile_401_EmbeddedDevices (
   "18F8723.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22257, // Text length
-  gWrapperFileContent_401_embeddedDevices
+  gWrapperFileContent_401_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J10.piccoloDevice'
 
-const char * gWrapperFileContent_63_embeddedDevices = 
+const char * gWrapperFileContent_63_EmbeddedDevices = 
   "controller PIC18F87J10 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -201002,17 +201002,17 @@ const char * gWrapperFileContent_63_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_63_embeddedDevices (
+const RegularFileWrapper gWrapperFile_63_EmbeddedDevices (
   "18F87J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15521, // Text length
-  gWrapperFileContent_63_embeddedDevices
+  gWrapperFileContent_63_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J11.piccoloDevice'
 
-const char * gWrapperFileContent_369_embeddedDevices = 
+const char * gWrapperFileContent_369_EmbeddedDevices = 
   "controller PIC18F87J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -201647,17 +201647,17 @@ const char * gWrapperFileContent_369_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_369_embeddedDevices (
+const RegularFileWrapper gWrapperFile_369_EmbeddedDevices (
   "18F87J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  16995, // Text length
-  gWrapperFileContent_369_embeddedDevices
+  gWrapperFileContent_369_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J50.piccoloDevice'
 
-const char * gWrapperFileContent_212_embeddedDevices = 
+const char * gWrapperFileContent_212_EmbeddedDevices = 
   "controller PIC18F87J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -202383,17 +202383,17 @@ const char * gWrapperFileContent_212_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_212_embeddedDevices (
+const RegularFileWrapper gWrapperFile_212_EmbeddedDevices (
   "18F87J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20389, // Text length
-  gWrapperFileContent_212_embeddedDevices
+  gWrapperFileContent_212_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J60.piccoloDevice'
 
-const char * gWrapperFileContent_90_embeddedDevices = 
+const char * gWrapperFileContent_90_EmbeddedDevices = 
   "controller PIC18F87J60 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -203184,17 +203184,17 @@ const char * gWrapperFileContent_90_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_90_embeddedDevices (
+const RegularFileWrapper gWrapperFile_90_EmbeddedDevices (
   "18F87J60.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  18529, // Text length
-  gWrapperFileContent_90_embeddedDevices
+  gWrapperFileContent_90_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J72.piccoloDevice'
 
-const char * gWrapperFileContent_421_embeddedDevices = 
+const char * gWrapperFileContent_421_EmbeddedDevices = 
   "controller PIC18F87J72 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -203794,17 +203794,17 @@ const char * gWrapperFileContent_421_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_421_embeddedDevices (
+const RegularFileWrapper gWrapperFile_421_EmbeddedDevices (
   "18F87J72.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15150, // Text length
-  gWrapperFileContent_421_embeddedDevices
+  gWrapperFileContent_421_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J90.piccoloDevice'
 
-const char * gWrapperFileContent_57_embeddedDevices = 
+const char * gWrapperFileContent_57_EmbeddedDevices = 
   "controller PIC18F87J90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -204426,17 +204426,17 @@ const char * gWrapperFileContent_57_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_57_embeddedDevices (
+const RegularFileWrapper gWrapperFile_57_EmbeddedDevices (
   "18F87J90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15630, // Text length
-  gWrapperFileContent_57_embeddedDevices
+  gWrapperFileContent_57_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J93.piccoloDevice'
 
-const char * gWrapperFileContent_35_embeddedDevices = 
+const char * gWrapperFileContent_35_EmbeddedDevices = 
   "controller PIC18F87J93 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -205058,17 +205058,17 @@ const char * gWrapperFileContent_35_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_35_embeddedDevices (
+const RegularFileWrapper gWrapperFile_35_EmbeddedDevices (
   "18F87J93.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15630, // Text length
-  gWrapperFileContent_35_embeddedDevices
+  gWrapperFileContent_35_EmbeddedDevices
 ) ;
 
 //--- File '/18F87J94.piccoloDevice'
 
-const char * gWrapperFileContent_68_embeddedDevices = 
+const char * gWrapperFileContent_68_EmbeddedDevices = 
   "controller PIC18F87J94 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131056 ;\n"
@@ -207125,17 +207125,17 @@ const char * gWrapperFileContent_68_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_68_embeddedDevices (
+const RegularFileWrapper gWrapperFile_68_EmbeddedDevices (
   "18F87J94.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  70524, // Text length
-  gWrapperFileContent_68_embeddedDevices
+  gWrapperFileContent_68_EmbeddedDevices
 ) ;
 
 //--- File '/18F87K22.piccoloDevice'
 
-const char * gWrapperFileContent_420_embeddedDevices = 
+const char * gWrapperFileContent_420_EmbeddedDevices = 
   "controller PIC18F87K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -208119,17 +208119,17 @@ const char * gWrapperFileContent_420_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_420_embeddedDevices (
+const RegularFileWrapper gWrapperFile_420_EmbeddedDevices (
   "18F87K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  29482, // Text length
-  gWrapperFileContent_420_embeddedDevices
+  gWrapperFileContent_420_EmbeddedDevices
 ) ;
 
 //--- File '/18F87K90.piccoloDevice'
 
-const char * gWrapperFileContent_106_embeddedDevices = 
+const char * gWrapperFileContent_106_EmbeddedDevices = 
   "controller PIC18F87K90 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131072 ;\n"
@@ -209190,17 +209190,17 @@ const char * gWrapperFileContent_106_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_106_embeddedDevices (
+const RegularFileWrapper gWrapperFile_106_EmbeddedDevices (
   "18F87K90.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  31427, // Text length
-  gWrapperFileContent_106_embeddedDevices
+  gWrapperFileContent_106_EmbeddedDevices
 ) ;
 
 //--- File '/18F96J60.piccoloDevice'
 
-const char * gWrapperFileContent_151_embeddedDevices = 
+const char * gWrapperFileContent_151_EmbeddedDevices = 
   "controller PIC18F96J60 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -210021,17 +210021,17 @@ const char * gWrapperFileContent_151_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_151_embeddedDevices (
+const RegularFileWrapper gWrapperFile_151_EmbeddedDevices (
   "18F96J60.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19933, // Text length
-  gWrapperFileContent_151_embeddedDevices
+  gWrapperFileContent_151_EmbeddedDevices
 ) ;
 
 //--- File '/18F96J65.piccoloDevice'
 
-const char * gWrapperFileContent_329_embeddedDevices = 
+const char * gWrapperFileContent_329_EmbeddedDevices = 
   "controller PIC18F96J65 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 98296 ;\n"
@@ -210852,17 +210852,17 @@ const char * gWrapperFileContent_329_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_329_embeddedDevices (
+const RegularFileWrapper gWrapperFile_329_EmbeddedDevices (
   "18F96J65.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19939, // Text length
-  gWrapperFileContent_329_embeddedDevices
+  gWrapperFileContent_329_EmbeddedDevices
 ) ;
 
 //--- File '/18F96J94.piccoloDevice'
 
-const char * gWrapperFileContent_104_embeddedDevices = 
+const char * gWrapperFileContent_104_EmbeddedDevices = 
   "controller PIC18F96J94 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65520 ;\n"
@@ -212936,17 +212936,17 @@ const char * gWrapperFileContent_104_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_104_embeddedDevices (
+const RegularFileWrapper gWrapperFile_104_EmbeddedDevices (
   "18F96J94.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  70995, // Text length
-  gWrapperFileContent_104_embeddedDevices
+  gWrapperFileContent_104_EmbeddedDevices
 ) ;
 
 //--- File '/18F97J60.piccoloDevice'
 
-const char * gWrapperFileContent_41_embeddedDevices = 
+const char * gWrapperFileContent_41_EmbeddedDevices = 
   "controller PIC18F97J60 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -213767,17 +213767,17 @@ const char * gWrapperFileContent_41_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_41_embeddedDevices (
+const RegularFileWrapper gWrapperFile_41_EmbeddedDevices (
   "18F97J60.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  19940, // Text length
-  gWrapperFileContent_41_embeddedDevices
+  gWrapperFileContent_41_EmbeddedDevices
 ) ;
 
 //--- File '/18F97J94.piccoloDevice'
 
-const char * gWrapperFileContent_23_embeddedDevices = 
+const char * gWrapperFileContent_23_EmbeddedDevices = 
   "controller PIC18F97J94 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131056 ;\n"
@@ -215851,17 +215851,17 @@ const char * gWrapperFileContent_23_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_23_embeddedDevices (
+const RegularFileWrapper gWrapperFile_23_EmbeddedDevices (
   "18F97J94.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  71012, // Text length
-  gWrapperFileContent_23_embeddedDevices
+  gWrapperFileContent_23_EmbeddedDevices
 ) ;
 
 //--- File '/18LF13K22.piccoloDevice'
 
-const char * gWrapperFileContent_77_embeddedDevices = 
+const char * gWrapperFileContent_77_EmbeddedDevices = 
   "controller PIC18LF13K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -216401,17 +216401,17 @@ const char * gWrapperFileContent_77_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_77_embeddedDevices (
+const RegularFileWrapper gWrapperFile_77_EmbeddedDevices (
   "18LF13K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15571, // Text length
-  gWrapperFileContent_77_embeddedDevices
+  gWrapperFileContent_77_EmbeddedDevices
 ) ;
 
 //--- File '/18LF13K50.piccoloDevice'
 
-const char * gWrapperFileContent_468_embeddedDevices = 
+const char * gWrapperFileContent_468_EmbeddedDevices = 
   "controller PIC18LF13K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -217012,17 +217012,17 @@ const char * gWrapperFileContent_468_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_468_embeddedDevices (
+const RegularFileWrapper gWrapperFile_468_EmbeddedDevices (
   "18LF13K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17677, // Text length
-  gWrapperFileContent_468_embeddedDevices
+  gWrapperFileContent_468_EmbeddedDevices
 ) ;
 
 //--- File '/18LF14K22.piccoloDevice'
 
-const char * gWrapperFileContent_414_embeddedDevices = 
+const char * gWrapperFileContent_414_EmbeddedDevices = 
   "controller PIC18LF14K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -217562,17 +217562,17 @@ const char * gWrapperFileContent_414_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_414_embeddedDevices (
+const RegularFileWrapper gWrapperFile_414_EmbeddedDevices (
   "18LF14K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  15568, // Text length
-  gWrapperFileContent_414_embeddedDevices
+  gWrapperFileContent_414_EmbeddedDevices
 ) ;
 
 //--- File '/18LF14K50.piccoloDevice'
 
-const char * gWrapperFileContent_30_embeddedDevices = 
+const char * gWrapperFileContent_30_EmbeddedDevices = 
   "controller PIC18LF14K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -218173,17 +218173,17 @@ const char * gWrapperFileContent_30_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_30_embeddedDevices (
+const RegularFileWrapper gWrapperFile_30_EmbeddedDevices (
   "18LF14K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  17674, // Text length
-  gWrapperFileContent_30_embeddedDevices
+  gWrapperFileContent_30_EmbeddedDevices
 ) ;
 
 //--- File '/18LF23K22.piccoloDevice'
 
-const char * gWrapperFileContent_145_embeddedDevices = 
+const char * gWrapperFileContent_145_EmbeddedDevices = 
   "controller PIC18LF23K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -218921,17 +218921,17 @@ const char * gWrapperFileContent_145_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_145_embeddedDevices (
+const RegularFileWrapper gWrapperFile_145_EmbeddedDevices (
   "18LF23K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21380, // Text length
-  gWrapperFileContent_145_embeddedDevices
+  gWrapperFileContent_145_EmbeddedDevices
 ) ;
 
 //--- File '/18LF24J10.piccoloDevice'
 
-const char * gWrapperFileContent_121_embeddedDevices = 
+const char * gWrapperFileContent_121_EmbeddedDevices = 
   "controller PIC18LF24J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16376 ;\n"
@@ -219331,17 +219331,17 @@ const char * gWrapperFileContent_121_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_121_embeddedDevices (
+const RegularFileWrapper gWrapperFile_121_EmbeddedDevices (
   "18LF24J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  10357, // Text length
-  gWrapperFileContent_121_embeddedDevices
+  gWrapperFileContent_121_EmbeddedDevices
 ) ;
 
 //--- File '/18LF24J11.piccoloDevice'
 
-const char * gWrapperFileContent_310_embeddedDevices = 
+const char * gWrapperFileContent_310_EmbeddedDevices = 
   "controller PIC18LF24J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -220117,17 +220117,17 @@ const char * gWrapperFileContent_310_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_310_embeddedDevices (
+const RegularFileWrapper gWrapperFile_310_EmbeddedDevices (
   "18LF24J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21259, // Text length
-  gWrapperFileContent_310_embeddedDevices
+  gWrapperFileContent_310_EmbeddedDevices
 ) ;
 
 //--- File '/18LF24J50.piccoloDevice'
 
-const char * gWrapperFileContent_34_embeddedDevices = 
+const char * gWrapperFileContent_34_EmbeddedDevices = 
   "controller PIC18LF24J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -220984,17 +220984,17 @@ const char * gWrapperFileContent_34_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_34_embeddedDevices (
+const RegularFileWrapper gWrapperFile_34_EmbeddedDevices (
   "18LF24J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24201, // Text length
-  gWrapperFileContent_34_embeddedDevices
+  gWrapperFileContent_34_EmbeddedDevices
 ) ;
 
 //--- File '/18LF24K22.piccoloDevice'
 
-const char * gWrapperFileContent_355_embeddedDevices = 
+const char * gWrapperFileContent_355_EmbeddedDevices = 
   "controller PIC18LF24K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -221732,17 +221732,17 @@ const char * gWrapperFileContent_355_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_355_embeddedDevices (
+const RegularFileWrapper gWrapperFile_355_EmbeddedDevices (
   "18LF24K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21377, // Text length
-  gWrapperFileContent_355_embeddedDevices
+  gWrapperFileContent_355_EmbeddedDevices
 ) ;
 
 //--- File '/18LF24K50.piccoloDevice'
 
-const char * gWrapperFileContent_205_embeddedDevices = 
+const char * gWrapperFileContent_205_EmbeddedDevices = 
   "controller PIC18LF24K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -222429,17 +222429,17 @@ const char * gWrapperFileContent_205_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_205_embeddedDevices (
+const RegularFileWrapper gWrapperFile_205_EmbeddedDevices (
   "18LF24K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  20737, // Text length
-  gWrapperFileContent_205_embeddedDevices
+  gWrapperFileContent_205_EmbeddedDevices
 ) ;
 
 //--- File '/18LF25J10.piccoloDevice'
 
-const char * gWrapperFileContent_14_embeddedDevices = 
+const char * gWrapperFileContent_14_EmbeddedDevices = 
   "controller PIC18LF25J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32760 ;\n"
@@ -222839,17 +222839,17 @@ const char * gWrapperFileContent_14_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_14_embeddedDevices (
+const RegularFileWrapper gWrapperFile_14_EmbeddedDevices (
   "18LF25J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  10357, // Text length
-  gWrapperFileContent_14_embeddedDevices
+  gWrapperFileContent_14_EmbeddedDevices
 ) ;
 
 //--- File '/18LF25J11.piccoloDevice'
 
-const char * gWrapperFileContent_438_embeddedDevices = 
+const char * gWrapperFileContent_438_EmbeddedDevices = 
   "controller PIC18LF25J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -223641,17 +223641,17 @@ const char * gWrapperFileContent_438_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_438_embeddedDevices (
+const RegularFileWrapper gWrapperFile_438_EmbeddedDevices (
   "18LF25J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22540, // Text length
-  gWrapperFileContent_438_embeddedDevices
+  gWrapperFileContent_438_EmbeddedDevices
 ) ;
 
 //--- File '/18LF25J50.piccoloDevice'
 
-const char * gWrapperFileContent_153_embeddedDevices = 
+const char * gWrapperFileContent_153_EmbeddedDevices = 
   "controller PIC18LF25J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -224526,17 +224526,17 @@ const char * gWrapperFileContent_153_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_153_embeddedDevices (
+const RegularFileWrapper gWrapperFile_153_EmbeddedDevices (
   "18LF25J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  25582, // Text length
-  gWrapperFileContent_153_embeddedDevices
+  gWrapperFileContent_153_EmbeddedDevices
 ) ;
 
 //--- File '/18LF25K22.piccoloDevice'
 
-const char * gWrapperFileContent_452_embeddedDevices = 
+const char * gWrapperFileContent_452_EmbeddedDevices = 
   "controller PIC18LF25K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -225292,17 +225292,17 @@ const char * gWrapperFileContent_452_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_452_embeddedDevices (
+const RegularFileWrapper gWrapperFile_452_EmbeddedDevices (
   "18LF25K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22310, // Text length
-  gWrapperFileContent_452_embeddedDevices
+  gWrapperFileContent_452_EmbeddedDevices
 ) ;
 
 //--- File '/18LF25K50.piccoloDevice'
 
-const char * gWrapperFileContent_99_embeddedDevices = 
+const char * gWrapperFileContent_99_EmbeddedDevices = 
   "controller PIC18LF25K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -226007,17 +226007,17 @@ const char * gWrapperFileContent_99_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_99_embeddedDevices (
+const RegularFileWrapper gWrapperFile_99_EmbeddedDevices (
   "18LF25K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21663, // Text length
-  gWrapperFileContent_99_embeddedDevices
+  gWrapperFileContent_99_EmbeddedDevices
 ) ;
 
 //--- File '/18LF25K80.piccoloDevice'
 
-const char * gWrapperFileContent_148_embeddedDevices = 
+const char * gWrapperFileContent_148_EmbeddedDevices = 
   "controller PIC18LF25K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -227523,17 +227523,17 @@ const char * gWrapperFileContent_148_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_148_embeddedDevices (
+const RegularFileWrapper gWrapperFile_148_EmbeddedDevices (
   "18LF25K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  36831, // Text length
-  gWrapperFileContent_148_embeddedDevices
+  gWrapperFileContent_148_EmbeddedDevices
 ) ;
 
 //--- File '/18LF26J11.piccoloDevice'
 
-const char * gWrapperFileContent_92_embeddedDevices = 
+const char * gWrapperFileContent_92_EmbeddedDevices = 
   "controller PIC18LF26J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -228355,17 +228355,17 @@ const char * gWrapperFileContent_92_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_92_embeddedDevices (
+const RegularFileWrapper gWrapperFile_92_EmbeddedDevices (
   "18LF26J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24967, // Text length
-  gWrapperFileContent_92_embeddedDevices
+  gWrapperFileContent_92_EmbeddedDevices
 ) ;
 
 //--- File '/18LF26J13.piccoloDevice'
 
-const char * gWrapperFileContent_433_embeddedDevices = 
+const char * gWrapperFileContent_433_EmbeddedDevices = 
   "controller PIC18LF26J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -229378,17 +229378,17 @@ const char * gWrapperFileContent_433_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_433_embeddedDevices (
+const RegularFileWrapper gWrapperFile_433_EmbeddedDevices (
   "18LF26J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  30227, // Text length
-  gWrapperFileContent_433_embeddedDevices
+  gWrapperFileContent_433_EmbeddedDevices
 ) ;
 
 //--- File '/18LF26J50.piccoloDevice'
 
-const char * gWrapperFileContent_257_embeddedDevices = 
+const char * gWrapperFileContent_257_EmbeddedDevices = 
   "controller PIC18LF26J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -230293,17 +230293,17 @@ const char * gWrapperFileContent_257_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_257_embeddedDevices (
+const RegularFileWrapper gWrapperFile_257_EmbeddedDevices (
   "18LF26J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  28010, // Text length
-  gWrapperFileContent_257_embeddedDevices
+  gWrapperFileContent_257_EmbeddedDevices
 ) ;
 
 //--- File '/18LF26J53.piccoloDevice'
 
-const char * gWrapperFileContent_346_embeddedDevices = 
+const char * gWrapperFileContent_346_EmbeddedDevices = 
   "controller PIC18LF26J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -231389,17 +231389,17 @@ const char * gWrapperFileContent_346_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_346_embeddedDevices (
+const RegularFileWrapper gWrapperFile_346_EmbeddedDevices (
   "18LF26J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  32591, // Text length
-  gWrapperFileContent_346_embeddedDevices
+  gWrapperFileContent_346_EmbeddedDevices
 ) ;
 
 //--- File '/18LF26K22.piccoloDevice'
 
-const char * gWrapperFileContent_49_embeddedDevices = 
+const char * gWrapperFileContent_49_EmbeddedDevices = 
   "controller PIC18LF26K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -232157,17 +232157,17 @@ const char * gWrapperFileContent_49_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_49_embeddedDevices (
+const RegularFileWrapper gWrapperFile_49_EmbeddedDevices (
   "18LF26K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22311, // Text length
-  gWrapperFileContent_49_embeddedDevices
+  gWrapperFileContent_49_EmbeddedDevices
 ) ;
 
 //--- File '/18LF26K80.piccoloDevice'
 
-const char * gWrapperFileContent_244_embeddedDevices = 
+const char * gWrapperFileContent_244_EmbeddedDevices = 
   "controller PIC18LF26K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -233673,17 +233673,17 @@ const char * gWrapperFileContent_244_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_244_embeddedDevices (
+const RegularFileWrapper gWrapperFile_244_EmbeddedDevices (
   "18LF26K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  36831, // Text length
-  gWrapperFileContent_244_embeddedDevices
+  gWrapperFileContent_244_EmbeddedDevices
 ) ;
 
 //--- File '/18LF27J13.piccoloDevice'
 
-const char * gWrapperFileContent_314_embeddedDevices = 
+const char * gWrapperFileContent_314_EmbeddedDevices = 
   "controller PIC18LF27J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -234758,17 +234758,17 @@ const char * gWrapperFileContent_314_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_314_embeddedDevices (
+const RegularFileWrapper gWrapperFile_314_EmbeddedDevices (
   "18LF27J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  35219, // Text length
-  gWrapperFileContent_314_embeddedDevices
+  gWrapperFileContent_314_EmbeddedDevices
 ) ;
 
 //--- File '/18LF27J53.piccoloDevice'
 
-const char * gWrapperFileContent_457_embeddedDevices = 
+const char * gWrapperFileContent_457_EmbeddedDevices = 
   "controller PIC18LF27J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -235916,17 +235916,17 @@ const char * gWrapperFileContent_457_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_457_embeddedDevices (
+const RegularFileWrapper gWrapperFile_457_EmbeddedDevices (
   "18LF27J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  37583, // Text length
-  gWrapperFileContent_457_embeddedDevices
+  gWrapperFileContent_457_EmbeddedDevices
 ) ;
 
 //--- File '/18LF43K22.piccoloDevice'
 
-const char * gWrapperFileContent_61_embeddedDevices = 
+const char * gWrapperFileContent_61_EmbeddedDevices = 
   "controller PIC18LF43K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 8192 ;\n"
@@ -236679,17 +236679,17 @@ const char * gWrapperFileContent_61_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_61_embeddedDevices (
+const RegularFileWrapper gWrapperFile_61_EmbeddedDevices (
   "18LF43K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21812, // Text length
-  gWrapperFileContent_61_embeddedDevices
+  gWrapperFileContent_61_EmbeddedDevices
 ) ;
 
 //--- File '/18LF44J10.piccoloDevice'
 
-const char * gWrapperFileContent_95_embeddedDevices = 
+const char * gWrapperFileContent_95_EmbeddedDevices = 
   "controller PIC18LF44J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 16376 ;\n"
@@ -237129,17 +237129,17 @@ const char * gWrapperFileContent_95_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_95_embeddedDevices (
+const RegularFileWrapper gWrapperFile_95_EmbeddedDevices (
   "18LF44J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  11308, // Text length
-  gWrapperFileContent_95_embeddedDevices
+  gWrapperFileContent_95_EmbeddedDevices
 ) ;
 
 //--- File '/18LF44J11.piccoloDevice'
 
-const char * gWrapperFileContent_400_embeddedDevices = 
+const char * gWrapperFileContent_400_EmbeddedDevices = 
   "controller PIC18LF44J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -238000,17 +238000,17 @@ const char * gWrapperFileContent_400_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_400_embeddedDevices (
+const RegularFileWrapper gWrapperFile_400_EmbeddedDevices (
   "18LF44J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22983, // Text length
-  gWrapperFileContent_400_embeddedDevices
+  gWrapperFileContent_400_EmbeddedDevices
 ) ;
 
 //--- File '/18LF44J50.piccoloDevice'
 
-const char * gWrapperFileContent_185_embeddedDevices = 
+const char * gWrapperFileContent_185_EmbeddedDevices = 
   "controller PIC18LF44J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16376 ;\n"
@@ -238954,17 +238954,17 @@ const char * gWrapperFileContent_185_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_185_embeddedDevices (
+const RegularFileWrapper gWrapperFile_185_EmbeddedDevices (
   "18LF44J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  26025, // Text length
-  gWrapperFileContent_185_embeddedDevices
+  gWrapperFileContent_185_EmbeddedDevices
 ) ;
 
 //--- File '/18LF44K22.piccoloDevice'
 
-const char * gWrapperFileContent_387_embeddedDevices = 
+const char * gWrapperFileContent_387_EmbeddedDevices = 
   "controller PIC18LF44K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 16384 ;\n"
@@ -239717,17 +239717,17 @@ const char * gWrapperFileContent_387_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_387_embeddedDevices (
+const RegularFileWrapper gWrapperFile_387_EmbeddedDevices (
   "18LF44K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  21809, // Text length
-  gWrapperFileContent_387_embeddedDevices
+  gWrapperFileContent_387_EmbeddedDevices
 ) ;
 
 //--- File '/18LF45J10.piccoloDevice'
 
-const char * gWrapperFileContent_207_embeddedDevices = 
+const char * gWrapperFileContent_207_EmbeddedDevices = 
   "controller PIC18LF45J10 {\n"
   "  processor \"pic18_80\" ;\n"
   "  romsize 32760 ;\n"
@@ -240167,17 +240167,17 @@ const char * gWrapperFileContent_207_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_207_embeddedDevices (
+const RegularFileWrapper gWrapperFile_207_EmbeddedDevices (
   "18LF45J10.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  11308, // Text length
-  gWrapperFileContent_207_embeddedDevices
+  gWrapperFileContent_207_EmbeddedDevices
 ) ;
 
 //--- File '/18LF45J11.piccoloDevice'
 
-const char * gWrapperFileContent_290_embeddedDevices = 
+const char * gWrapperFileContent_290_EmbeddedDevices = 
   "controller PIC18LF45J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -241054,17 +241054,17 @@ const char * gWrapperFileContent_290_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_290_embeddedDevices (
+const RegularFileWrapper gWrapperFile_290_EmbeddedDevices (
   "18LF45J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  24264, // Text length
-  gWrapperFileContent_290_embeddedDevices
+  gWrapperFileContent_290_EmbeddedDevices
 ) ;
 
 //--- File '/18LF45J50.piccoloDevice'
 
-const char * gWrapperFileContent_64_embeddedDevices = 
+const char * gWrapperFileContent_64_EmbeddedDevices = 
   "controller PIC18LF45J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32760 ;\n"
@@ -242024,17 +242024,17 @@ const char * gWrapperFileContent_64_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_64_embeddedDevices (
+const RegularFileWrapper gWrapperFile_64_EmbeddedDevices (
   "18LF45J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  27306, // Text length
-  gWrapperFileContent_64_embeddedDevices
+  gWrapperFileContent_64_EmbeddedDevices
 ) ;
 
 //--- File '/18LF45K22.piccoloDevice'
 
-const char * gWrapperFileContent_239_embeddedDevices = 
+const char * gWrapperFileContent_239_EmbeddedDevices = 
   "controller PIC18LF45K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -242805,17 +242805,17 @@ const char * gWrapperFileContent_239_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_239_embeddedDevices (
+const RegularFileWrapper gWrapperFile_239_EmbeddedDevices (
   "18LF45K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22742, // Text length
-  gWrapperFileContent_239_embeddedDevices
+  gWrapperFileContent_239_EmbeddedDevices
 ) ;
 
 //--- File '/18LF45K50.piccoloDevice'
 
-const char * gWrapperFileContent_132_embeddedDevices = 
+const char * gWrapperFileContent_132_EmbeddedDevices = 
   "controller PIC18LF45K50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -243540,17 +243540,17 @@ const char * gWrapperFileContent_132_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_132_embeddedDevices (
+const RegularFileWrapper gWrapperFile_132_EmbeddedDevices (
   "18LF45K50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22304, // Text length
-  gWrapperFileContent_132_embeddedDevices
+  gWrapperFileContent_132_EmbeddedDevices
 ) ;
 
 //--- File '/18LF45K80.piccoloDevice'
 
-const char * gWrapperFileContent_53_embeddedDevices = 
+const char * gWrapperFileContent_53_EmbeddedDevices = 
   "controller PIC18LF45K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -245073,17 +245073,17 @@ const char * gWrapperFileContent_53_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_53_embeddedDevices (
+const RegularFileWrapper gWrapperFile_53_EmbeddedDevices (
   "18LF45K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  37350, // Text length
-  gWrapperFileContent_53_embeddedDevices
+  gWrapperFileContent_53_EmbeddedDevices
 ) ;
 
 //--- File '/18LF46J11.piccoloDevice'
 
-const char * gWrapperFileContent_122_embeddedDevices = 
+const char * gWrapperFileContent_122_EmbeddedDevices = 
   "controller PIC18LF46J11 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -245990,17 +245990,17 @@ const char * gWrapperFileContent_122_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_122_embeddedDevices (
+const RegularFileWrapper gWrapperFile_122_EmbeddedDevices (
   "18LF46J11.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  26691, // Text length
-  gWrapperFileContent_122_embeddedDevices
+  gWrapperFileContent_122_EmbeddedDevices
 ) ;
 
 //--- File '/18LF46J13.piccoloDevice'
 
-const char * gWrapperFileContent_278_embeddedDevices = 
+const char * gWrapperFileContent_278_EmbeddedDevices = 
   "controller PIC18LF46J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -247098,17 +247098,17 @@ const char * gWrapperFileContent_278_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_278_embeddedDevices (
+const RegularFileWrapper gWrapperFile_278_EmbeddedDevices (
   "18LF46J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  31953, // Text length
-  gWrapperFileContent_278_embeddedDevices
+  gWrapperFileContent_278_EmbeddedDevices
 ) ;
 
 //--- File '/18LF46J50.piccoloDevice'
 
-const char * gWrapperFileContent_462_embeddedDevices = 
+const char * gWrapperFileContent_462_EmbeddedDevices = 
   "controller PIC18LF46J50 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -248098,17 +248098,17 @@ const char * gWrapperFileContent_462_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_462_embeddedDevices (
+const RegularFileWrapper gWrapperFile_462_EmbeddedDevices (
   "18LF46J50.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  29733, // Text length
-  gWrapperFileContent_462_embeddedDevices
+  gWrapperFileContent_462_EmbeddedDevices
 ) ;
 
 //--- File '/18LF46J53.piccoloDevice'
 
-const char * gWrapperFileContent_378_embeddedDevices = 
+const char * gWrapperFileContent_378_EmbeddedDevices = 
   "controller PIC18LF46J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65528 ;\n"
@@ -249279,17 +249279,17 @@ const char * gWrapperFileContent_378_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_378_embeddedDevices (
+const RegularFileWrapper gWrapperFile_378_EmbeddedDevices (
   "18LF46J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  34321, // Text length
-  gWrapperFileContent_378_embeddedDevices
+  gWrapperFileContent_378_EmbeddedDevices
 ) ;
 
 //--- File '/18LF46K22.piccoloDevice'
 
-const char * gWrapperFileContent_137_embeddedDevices = 
+const char * gWrapperFileContent_137_EmbeddedDevices = 
   "controller PIC18LF46K22 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -250062,17 +250062,17 @@ const char * gWrapperFileContent_137_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_137_embeddedDevices (
+const RegularFileWrapper gWrapperFile_137_EmbeddedDevices (
   "18LF46K22.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  22743, // Text length
-  gWrapperFileContent_137_embeddedDevices
+  gWrapperFileContent_137_EmbeddedDevices
 ) ;
 
 //--- File '/18LF46K80.piccoloDevice'
 
-const char * gWrapperFileContent_460_embeddedDevices = 
+const char * gWrapperFileContent_460_EmbeddedDevices = 
   "controller PIC18LF46K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -251595,17 +251595,17 @@ const char * gWrapperFileContent_460_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_460_embeddedDevices (
+const RegularFileWrapper gWrapperFile_460_EmbeddedDevices (
   "18LF46K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  37350, // Text length
-  gWrapperFileContent_460_embeddedDevices
+  gWrapperFileContent_460_EmbeddedDevices
 ) ;
 
 //--- File '/18LF47J13.piccoloDevice'
 
-const char * gWrapperFileContent_405_embeddedDevices = 
+const char * gWrapperFileContent_405_EmbeddedDevices = 
   "controller PIC18LF47J13 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -252765,17 +252765,17 @@ const char * gWrapperFileContent_405_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_405_embeddedDevices (
+const RegularFileWrapper gWrapperFile_405_EmbeddedDevices (
   "18LF47J13.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  36945, // Text length
-  gWrapperFileContent_405_embeddedDevices
+  gWrapperFileContent_405_EmbeddedDevices
 ) ;
 
 //--- File '/18LF47J53.piccoloDevice'
 
-const char * gWrapperFileContent_247_embeddedDevices = 
+const char * gWrapperFileContent_247_EmbeddedDevices = 
   "controller PIC18LF47J53 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 131064 ;\n"
@@ -254008,17 +254008,17 @@ const char * gWrapperFileContent_247_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_247_embeddedDevices (
+const RegularFileWrapper gWrapperFile_247_EmbeddedDevices (
   "18LF47J53.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  39313, // Text length
-  gWrapperFileContent_247_embeddedDevices
+  gWrapperFileContent_247_EmbeddedDevices
 ) ;
 
 //--- File '/18LF65K80.piccoloDevice'
 
-const char * gWrapperFileContent_184_embeddedDevices = 
+const char * gWrapperFileContent_184_EmbeddedDevices = 
   "controller PIC18LF65K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 32768 ;\n"
@@ -255574,17 +255574,17 @@ const char * gWrapperFileContent_184_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_184_embeddedDevices (
+const RegularFileWrapper gWrapperFile_184_EmbeddedDevices (
   "18LF65K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  38659, // Text length
-  gWrapperFileContent_184_embeddedDevices
+  gWrapperFileContent_184_EmbeddedDevices
 ) ;
 
 //--- File '/18LF66K80.piccoloDevice'
 
-const char * gWrapperFileContent_337_embeddedDevices = 
+const char * gWrapperFileContent_337_EmbeddedDevices = 
   "controller PIC18LF66K80 {\n"
   "  processor \"pic18_60\" ;\n"
   "  romsize 65536 ;\n"
@@ -257140,515 +257140,515 @@ const char * gWrapperFileContent_337_embeddedDevices =
   "}\n"
    ;
 
-const RegularFileWrapper gWrapperFile_337_embeddedDevices (
+const RegularFileWrapper gWrapperFile_337_EmbeddedDevices (
   "18LF66K80.piccoloDevice",
   "piccoloDevice",
   true, // Text file
  38659, // Text length
-  gWrapperFileContent_337_embeddedDevices
+  gWrapperFileContent_337_EmbeddedDevices
 ) ;
 
 //--- All files of '' directory
 
-static const RegularFileWrapper * gWrapperAllFiles_embeddedDevices_0 [478] = {
-  & gWrapperFile_288_embeddedDevices,
-  & gWrapperFile_117_embeddedDevices,
-  & gWrapperFile_273_embeddedDevices,
-  & gWrapperFile_127_embeddedDevices,
-  & gWrapperFile_445_embeddedDevices,
-  & gWrapperFile_74_embeddedDevices,
-  & gWrapperFile_79_embeddedDevices,
-  & gWrapperFile_381_embeddedDevices,
-  & gWrapperFile_411_embeddedDevices,
-  & gWrapperFile_458_embeddedDevices,
-  & gWrapperFile_367_embeddedDevices,
-  & gWrapperFile_449_embeddedDevices,
-  & gWrapperFile_164_embeddedDevices,
-  & gWrapperFile_328_embeddedDevices,
-  & gWrapperFile_125_embeddedDevices,
-  & gWrapperFile_210_embeddedDevices,
-  & gWrapperFile_59_embeddedDevices,
-  & gWrapperFile_103_embeddedDevices,
-  & gWrapperFile_321_embeddedDevices,
-  & gWrapperFile_415_embeddedDevices,
-  & gWrapperFile_280_embeddedDevices,
-  & gWrapperFile_5_embeddedDevices,
-  & gWrapperFile_283_embeddedDevices,
-  & gWrapperFile_208_embeddedDevices,
-  & gWrapperFile_428_embeddedDevices,
-  & gWrapperFile_358_embeddedDevices,
-  & gWrapperFile_216_embeddedDevices,
-  & gWrapperFile_231_embeddedDevices,
-  & gWrapperFile_440_embeddedDevices,
-  & gWrapperFile_146_embeddedDevices,
-  & gWrapperFile_351_embeddedDevices,
-  & gWrapperFile_112_embeddedDevices,
-  & gWrapperFile_54_embeddedDevices,
-  & gWrapperFile_319_embeddedDevices,
-  & gWrapperFile_202_embeddedDevices,
-  & gWrapperFile_377_embeddedDevices,
-  & gWrapperFile_384_embeddedDevices,
-  & gWrapperFile_471_embeddedDevices,
-  & gWrapperFile_179_embeddedDevices,
-  & gWrapperFile_284_embeddedDevices,
-  & gWrapperFile_461_embeddedDevices,
-  & gWrapperFile_406_embeddedDevices,
-  & gWrapperFile_37_embeddedDevices,
-  & gWrapperFile_100_embeddedDevices,
-  & gWrapperFile_472_embeddedDevices,
-  & gWrapperFile_383_embeddedDevices,
-  & gWrapperFile_227_embeddedDevices,
-  & gWrapperFile_234_embeddedDevices,
-  & gWrapperFile_282_embeddedDevices,
-  & gWrapperFile_118_embeddedDevices,
-  & gWrapperFile_309_embeddedDevices,
-  & gWrapperFile_16_embeddedDevices,
-  & gWrapperFile_62_embeddedDevices,
-  & gWrapperFile_42_embeddedDevices,
-  & gWrapperFile_136_embeddedDevices,
-  & gWrapperFile_29_embeddedDevices,
-  & gWrapperFile_262_embeddedDevices,
-  & gWrapperFile_1_embeddedDevices,
-  & gWrapperFile_96_embeddedDevices,
-  & gWrapperFile_15_embeddedDevices,
-  & gWrapperFile_334_embeddedDevices,
-  & gWrapperFile_464_embeddedDevices,
-  & gWrapperFile_159_embeddedDevices,
-  & gWrapperFile_341_embeddedDevices,
-  & gWrapperFile_143_embeddedDevices,
-  & gWrapperFile_356_embeddedDevices,
-  & gWrapperFile_261_embeddedDevices,
-  & gWrapperFile_339_embeddedDevices,
-  & gWrapperFile_246_embeddedDevices,
-  & gWrapperFile_196_embeddedDevices,
-  & gWrapperFile_245_embeddedDevices,
-  & gWrapperFile_124_embeddedDevices,
-  & gWrapperFile_218_embeddedDevices,
-  & gWrapperFile_114_embeddedDevices,
-  & gWrapperFile_390_embeddedDevices,
-  & gWrapperFile_181_embeddedDevices,
-  & gWrapperFile_150_embeddedDevices,
-  & gWrapperFile_266_embeddedDevices,
-  & gWrapperFile_305_embeddedDevices,
-  & gWrapperFile_174_embeddedDevices,
-  & gWrapperFile_226_embeddedDevices,
-  & gWrapperFile_281_embeddedDevices,
-  & gWrapperFile_120_embeddedDevices,
-  & gWrapperFile_203_embeddedDevices,
-  & gWrapperFile_253_embeddedDevices,
-  & gWrapperFile_350_embeddedDevices,
-  & gWrapperFile_142_embeddedDevices,
-  & gWrapperFile_194_embeddedDevices,
-  & gWrapperFile_248_embeddedDevices,
-  & gWrapperFile_336_embeddedDevices,
-  & gWrapperFile_263_embeddedDevices,
-  & gWrapperFile_340_embeddedDevices,
-  & gWrapperFile_152_embeddedDevices,
-  & gWrapperFile_361_embeddedDevices,
-  & gWrapperFile_357_embeddedDevices,
-  & gWrapperFile_168_embeddedDevices,
-  & gWrapperFile_375_embeddedDevices,
-  & gWrapperFile_451_embeddedDevices,
-  & gWrapperFile_364_embeddedDevices,
-  & gWrapperFile_66_embeddedDevices,
-  & gWrapperFile_444_embeddedDevices,
-  & gWrapperFile_417_embeddedDevices,
-  & gWrapperFile_161_embeddedDevices,
-  & gWrapperFile_55_embeddedDevices,
-  & gWrapperFile_332_embeddedDevices,
-  & gWrapperFile_258_embeddedDevices,
-  & gWrapperFile_175_embeddedDevices,
-  & gWrapperFile_171_embeddedDevices,
-  & gWrapperFile_274_embeddedDevices,
-  & gWrapperFile_318_embeddedDevices,
-  & gWrapperFile_72_embeddedDevices,
-  & gWrapperFile_2_embeddedDevices,
-  & gWrapperFile_211_embeddedDevices,
-  & gWrapperFile_396_embeddedDevices,
-  & gWrapperFile_424_embeddedDevices,
-  & gWrapperFile_267_embeddedDevices,
-  & gWrapperFile_109_embeddedDevices,
-  & gWrapperFile_277_embeddedDevices,
-  & gWrapperFile_80_embeddedDevices,
-  & gWrapperFile_235_embeddedDevices,
-  & gWrapperFile_312_embeddedDevices,
-  & gWrapperFile_177_embeddedDevices,
-  & gWrapperFile_78_embeddedDevices,
-  & gWrapperFile_410_embeddedDevices,
-  & gWrapperFile_430_embeddedDevices,
-  & gWrapperFile_232_embeddedDevices,
-  & gWrapperFile_87_embeddedDevices,
-  & gWrapperFile_354_embeddedDevices,
-  & gWrapperFile_141_embeddedDevices,
-  & gWrapperFile_230_embeddedDevices,
-  & gWrapperFile_275_embeddedDevices,
-  & gWrapperFile_128_embeddedDevices,
-  & gWrapperFile_388_embeddedDevices,
-  & gWrapperFile_101_embeddedDevices,
-  & gWrapperFile_126_embeddedDevices,
-  & gWrapperFile_450_embeddedDevices,
-  & gWrapperFile_204_embeddedDevices,
-  & gWrapperFile_343_embeddedDevices,
-  & gWrapperFile_157_embeddedDevices,
-  & gWrapperFile_170_embeddedDevices,
-  & gWrapperFile_353_embeddedDevices,
-  & gWrapperFile_140_embeddedDevices,
-  & gWrapperFile_293_embeddedDevices,
-  & gWrapperFile_192_embeddedDevices,
-  & gWrapperFile_303_embeddedDevices,
-  & gWrapperFile_224_embeddedDevices,
-  & gWrapperFile_222_embeddedDevices,
-  & gWrapperFile_22_embeddedDevices,
-  & gWrapperFile_285_embeddedDevices,
-  & gWrapperFile_81_embeddedDevices,
-  & gWrapperFile_459_embeddedDevices,
-  & gWrapperFile_291_embeddedDevices,
-  & gWrapperFile_213_embeddedDevices,
-  & gWrapperFile_237_embeddedDevices,
-  & gWrapperFile_348_embeddedDevices,
-  & gWrapperFile_18_embeddedDevices,
-  & gWrapperFile_256_embeddedDevices,
-  & gWrapperFile_32_embeddedDevices,
-  & gWrapperFile_469_embeddedDevices,
-  & gWrapperFile_374_embeddedDevices,
-  & gWrapperFile_58_embeddedDevices,
-  & gWrapperFile_344_embeddedDevices,
-  & gWrapperFile_48_embeddedDevices,
-  & gWrapperFile_302_embeddedDevices,
-  & gWrapperFile_368_embeddedDevices,
-  & gWrapperFile_394_embeddedDevices,
-  & gWrapperFile_67_embeddedDevices,
-  & gWrapperFile_436_embeddedDevices,
-  & gWrapperFile_33_embeddedDevices,
-  & gWrapperFile_398_embeddedDevices,
-  & gWrapperFile_94_embeddedDevices,
-  & gWrapperFile_3_embeddedDevices,
-  & gWrapperFile_422_embeddedDevices,
-  & gWrapperFile_71_embeddedDevices,
-  & gWrapperFile_193_embeddedDevices,
-  & gWrapperFile_138_embeddedDevices,
-  & gWrapperFile_264_embeddedDevices,
-  & gWrapperFile_172_embeddedDevices,
-  & gWrapperFile_441_embeddedDevices,
-  & gWrapperFile_173_embeddedDevices,
-  & gWrapperFile_311_embeddedDevices,
-  & gWrapperFile_233_embeddedDevices,
-  & gWrapperFile_43_embeddedDevices,
-  & gWrapperFile_135_embeddedDevices,
-  & gWrapperFile_360_embeddedDevices,
-  & gWrapperFile_251_embeddedDevices,
-  & gWrapperFile_160_embeddedDevices,
-  & gWrapperFile_331_embeddedDevices,
-  & gWrapperFile_349_embeddedDevices,
-  & gWrapperFile_238_embeddedDevices,
-  & gWrapperFile_426_embeddedDevices,
-  & gWrapperFile_407_embeddedDevices,
-  & gWrapperFile_115_embeddedDevices,
-  & gWrapperFile_191_embeddedDevices,
-  & gWrapperFile_97_embeddedDevices,
-  & gWrapperFile_38_embeddedDevices,
-  & gWrapperFile_287_embeddedDevices,
-  & gWrapperFile_301_embeddedDevices,
-  & gWrapperFile_470_embeddedDevices,
-  & gWrapperFile_373_embeddedDevices,
-  & gWrapperFile_379_embeddedDevices,
-  & gWrapperFile_27_embeddedDevices,
-  & gWrapperFile_423_embeddedDevices,
-  & gWrapperFile_52_embeddedDevices,
-  & gWrapperFile_463_embeddedDevices,
-  & gWrapperFile_84_embeddedDevices,
-  & gWrapperFile_123_embeddedDevices,
-  & gWrapperFile_304_embeddedDevices,
-  & gWrapperFile_70_embeddedDevices,
-  & gWrapperFile_363_embeddedDevices,
-  & gWrapperFile_465_embeddedDevices,
-  & gWrapperFile_320_embeddedDevices,
-  & gWrapperFile_201_embeddedDevices,
-  & gWrapperFile_165_embeddedDevices,
-  & gWrapperFile_386_embeddedDevices,
-  & gWrapperFile_26_embeddedDevices,
-  & gWrapperFile_50_embeddedDevices,
-  & gWrapperFile_371_embeddedDevices,
-  & gWrapperFile_178_embeddedDevices,
-  & gWrapperFile_4_embeddedDevices,
-  & gWrapperFile_432_embeddedDevices,
-  & gWrapperFile_308_embeddedDevices,
-  & gWrapperFile_333_embeddedDevices,
-  & gWrapperFile_189_embeddedDevices,
-  & gWrapperFile_198_embeddedDevices,
-  & gWrapperFile_241_embeddedDevices,
-  & gWrapperFile_73_embeddedDevices,
-  & gWrapperFile_116_embeddedDevices,
-  & gWrapperFile_286_embeddedDevices,
-  & gWrapperFile_147_embeddedDevices,
-  & gWrapperFile_88_embeddedDevices,
-  & gWrapperFile_416_embeddedDevices,
-  & gWrapperFile_454_embeddedDevices,
-  & gWrapperFile_209_embeddedDevices,
-  & gWrapperFile_119_embeddedDevices,
-  & gWrapperFile_268_embeddedDevices,
-  & gWrapperFile_13_embeddedDevices,
-  & gWrapperFile_188_embeddedDevices,
-  & gWrapperFile_144_embeddedDevices,
-  & gWrapperFile_265_embeddedDevices,
-  & gWrapperFile_21_embeddedDevices,
-  & gWrapperFile_439_embeddedDevices,
-  & gWrapperFile_51_embeddedDevices,
-  & gWrapperFile_382_embeddedDevices,
-  & gWrapperFile_229_embeddedDevices,
-  & gWrapperFile_19_embeddedDevices,
-  & gWrapperFile_402_embeddedDevices,
-  & gWrapperFile_40_embeddedDevices,
-  & gWrapperFile_206_embeddedDevices,
-  & gWrapperFile_279_embeddedDevices,
-  & gWrapperFile_404_embeddedDevices,
-  & gWrapperFile_300_embeddedDevices,
-  & gWrapperFile_228_embeddedDevices,
-  & gWrapperFile_113_embeddedDevices,
-  & gWrapperFile_44_embeddedDevices,
-  & gWrapperFile_366_embeddedDevices,
-  & gWrapperFile_323_embeddedDevices,
-  & gWrapperFile_292_embeddedDevices,
-  & gWrapperFile_403_embeddedDevices,
-  & gWrapperFile_9_embeddedDevices,
-  & gWrapperFile_297_embeddedDevices,
-  & gWrapperFile_260_embeddedDevices,
-  & gWrapperFile_392_embeddedDevices,
-  & gWrapperFile_443_embeddedDevices,
-  & gWrapperFile_7_embeddedDevices,
-  & gWrapperFile_254_embeddedDevices,
-  & gWrapperFile_187_embeddedDevices,
-  & gWrapperFile_166_embeddedDevices,
-  & gWrapperFile_419_embeddedDevices,
-  & gWrapperFile_8_embeddedDevices,
-  & gWrapperFile_466_embeddedDevices,
-  & gWrapperFile_276_embeddedDevices,
-  & gWrapperFile_338_embeddedDevices,
-  & gWrapperFile_249_embeddedDevices,
-  & gWrapperFile_180_embeddedDevices,
-  & gWrapperFile_370_embeddedDevices,
-  & gWrapperFile_307_embeddedDevices,
-  & gWrapperFile_105_embeddedDevices,
-  & gWrapperFile_6_embeddedDevices,
-  & gWrapperFile_447_embeddedDevices,
-  & gWrapperFile_385_embeddedDevices,
-  & gWrapperFile_47_embeddedDevices,
-  & gWrapperFile_448_embeddedDevices,
-  & gWrapperFile_108_embeddedDevices,
-  & gWrapperFile_83_embeddedDevices,
-  & gWrapperFile_442_embeddedDevices,
-  & gWrapperFile_295_embeddedDevices,
-  & gWrapperFile_225_embeddedDevices,
-  & gWrapperFile_322_embeddedDevices,
-  & gWrapperFile_393_embeddedDevices,
-  & gWrapperFile_425_embeddedDevices,
-  & gWrapperFile_85_embeddedDevices,
-  & gWrapperFile_298_embeddedDevices,
-  & gWrapperFile_362_embeddedDevices,
-  & gWrapperFile_453_embeddedDevices,
-  & gWrapperFile_399_embeddedDevices,
-  & gWrapperFile_315_embeddedDevices,
-  & gWrapperFile_130_embeddedDevices,
-  & gWrapperFile_133_embeddedDevices,
-  & gWrapperFile_359_embeddedDevices,
-  & gWrapperFile_24_embeddedDevices,
-  & gWrapperFile_219_embeddedDevices,
-  & gWrapperFile_306_embeddedDevices,
-  & gWrapperFile_197_embeddedDevices,
-  & gWrapperFile_0_embeddedDevices,
-  & gWrapperFile_75_embeddedDevices,
-  & gWrapperFile_236_embeddedDevices,
-  & gWrapperFile_12_embeddedDevices,
-  & gWrapperFile_408_embeddedDevices,
-  & gWrapperFile_427_embeddedDevices,
-  & gWrapperFile_200_embeddedDevices,
-  & gWrapperFile_325_embeddedDevices,
-  & gWrapperFile_412_embeddedDevices,
-  & gWrapperFile_446_embeddedDevices,
-  & gWrapperFile_317_embeddedDevices,
-  & gWrapperFile_214_embeddedDevices,
-  & gWrapperFile_397_embeddedDevices,
-  & gWrapperFile_473_embeddedDevices,
-  & gWrapperFile_299_embeddedDevices,
-  & gWrapperFile_155_embeddedDevices,
-  & gWrapperFile_149_embeddedDevices,
-  & gWrapperFile_182_embeddedDevices,
-  & gWrapperFile_158_embeddedDevices,
-  & gWrapperFile_347_embeddedDevices,
-  & gWrapperFile_186_embeddedDevices,
-  & gWrapperFile_190_embeddedDevices,
-  & gWrapperFile_162_embeddedDevices,
-  & gWrapperFile_326_embeddedDevices,
-  & gWrapperFile_134_embeddedDevices,
-  & gWrapperFile_131_embeddedDevices,
-  & gWrapperFile_316_embeddedDevices,
-  & gWrapperFile_217_embeddedDevices,
-  & gWrapperFile_391_embeddedDevices,
-  & gWrapperFile_28_embeddedDevices,
-  & gWrapperFile_475_embeddedDevices,
-  & gWrapperFile_455_embeddedDevices,
-  & gWrapperFile_129_embeddedDevices,
-  & gWrapperFile_45_embeddedDevices,
-  & gWrapperFile_431_embeddedDevices,
-  & gWrapperFile_107_embeddedDevices,
-  & gWrapperFile_223_embeddedDevices,
-  & gWrapperFile_429_embeddedDevices,
-  & gWrapperFile_20_embeddedDevices,
-  & gWrapperFile_102_embeddedDevices,
-  & gWrapperFile_409_embeddedDevices,
-  & gWrapperFile_111_embeddedDevices,
-  & gWrapperFile_289_embeddedDevices,
-  & gWrapperFile_365_embeddedDevices,
-  & gWrapperFile_65_embeddedDevices,
-  & gWrapperFile_60_embeddedDevices,
-  & gWrapperFile_31_embeddedDevices,
-  & gWrapperFile_294_embeddedDevices,
-  & gWrapperFile_220_embeddedDevices,
-  & gWrapperFile_389_embeddedDevices,
-  & gWrapperFile_76_embeddedDevices,
-  & gWrapperFile_380_embeddedDevices,
-  & gWrapperFile_474_embeddedDevices,
-  & gWrapperFile_372_embeddedDevices,
-  & gWrapperFile_86_embeddedDevices,
-  & gWrapperFile_271_embeddedDevices,
-  & gWrapperFile_313_embeddedDevices,
-  & gWrapperFile_250_embeddedDevices,
-  & gWrapperFile_163_embeddedDevices,
-  & gWrapperFile_335_embeddedDevices,
-  & gWrapperFile_259_embeddedDevices,
-  & gWrapperFile_176_embeddedDevices,
-  & gWrapperFile_395_embeddedDevices,
-  & gWrapperFile_296_embeddedDevices,
-  & gWrapperFile_243_embeddedDevices,
-  & gWrapperFile_324_embeddedDevices,
-  & gWrapperFile_252_embeddedDevices,
-  & gWrapperFile_221_embeddedDevices,
-  & gWrapperFile_435_embeddedDevices,
-  & gWrapperFile_89_embeddedDevices,
-  & gWrapperFile_82_embeddedDevices,
-  & gWrapperFile_10_embeddedDevices,
-  & gWrapperFile_476_embeddedDevices,
-  & gWrapperFile_46_embeddedDevices,
-  & gWrapperFile_11_embeddedDevices,
-  & gWrapperFile_17_embeddedDevices,
-  & gWrapperFile_91_embeddedDevices,
-  & gWrapperFile_39_embeddedDevices,
-  & gWrapperFile_456_embeddedDevices,
-  & gWrapperFile_69_embeddedDevices,
-  & gWrapperFile_376_embeddedDevices,
-  & gWrapperFile_36_embeddedDevices,
-  & gWrapperFile_330_embeddedDevices,
-  & gWrapperFile_342_embeddedDevices,
-  & gWrapperFile_156_embeddedDevices,
-  & gWrapperFile_139_embeddedDevices,
-  & gWrapperFile_437_embeddedDevices,
-  & gWrapperFile_345_embeddedDevices,
-  & gWrapperFile_110_embeddedDevices,
-  & gWrapperFile_413_embeddedDevices,
-  & gWrapperFile_242_embeddedDevices,
-  & gWrapperFile_199_embeddedDevices,
-  & gWrapperFile_167_embeddedDevices,
-  & gWrapperFile_352_embeddedDevices,
-  & gWrapperFile_56_embeddedDevices,
-  & gWrapperFile_467_embeddedDevices,
-  & gWrapperFile_183_embeddedDevices,
-  & gWrapperFile_255_embeddedDevices,
-  & gWrapperFile_240_embeddedDevices,
-  & gWrapperFile_327_embeddedDevices,
-  & gWrapperFile_98_embeddedDevices,
-  & gWrapperFile_418_embeddedDevices,
-  & gWrapperFile_215_embeddedDevices,
-  & gWrapperFile_272_embeddedDevices,
-  & gWrapperFile_270_embeddedDevices,
-  & gWrapperFile_195_embeddedDevices,
-  & gWrapperFile_154_embeddedDevices,
-  & gWrapperFile_169_embeddedDevices,
-  & gWrapperFile_269_embeddedDevices,
-  & gWrapperFile_25_embeddedDevices,
-  & gWrapperFile_434_embeddedDevices,
-  & gWrapperFile_93_embeddedDevices,
-  & gWrapperFile_401_embeddedDevices,
-  & gWrapperFile_63_embeddedDevices,
-  & gWrapperFile_369_embeddedDevices,
-  & gWrapperFile_212_embeddedDevices,
-  & gWrapperFile_90_embeddedDevices,
-  & gWrapperFile_421_embeddedDevices,
-  & gWrapperFile_57_embeddedDevices,
-  & gWrapperFile_35_embeddedDevices,
-  & gWrapperFile_68_embeddedDevices,
-  & gWrapperFile_420_embeddedDevices,
-  & gWrapperFile_106_embeddedDevices,
-  & gWrapperFile_151_embeddedDevices,
-  & gWrapperFile_329_embeddedDevices,
-  & gWrapperFile_104_embeddedDevices,
-  & gWrapperFile_41_embeddedDevices,
-  & gWrapperFile_23_embeddedDevices,
-  & gWrapperFile_77_embeddedDevices,
-  & gWrapperFile_468_embeddedDevices,
-  & gWrapperFile_414_embeddedDevices,
-  & gWrapperFile_30_embeddedDevices,
-  & gWrapperFile_145_embeddedDevices,
-  & gWrapperFile_121_embeddedDevices,
-  & gWrapperFile_310_embeddedDevices,
-  & gWrapperFile_34_embeddedDevices,
-  & gWrapperFile_355_embeddedDevices,
-  & gWrapperFile_205_embeddedDevices,
-  & gWrapperFile_14_embeddedDevices,
-  & gWrapperFile_438_embeddedDevices,
-  & gWrapperFile_153_embeddedDevices,
-  & gWrapperFile_452_embeddedDevices,
-  & gWrapperFile_99_embeddedDevices,
-  & gWrapperFile_148_embeddedDevices,
-  & gWrapperFile_92_embeddedDevices,
-  & gWrapperFile_433_embeddedDevices,
-  & gWrapperFile_257_embeddedDevices,
-  & gWrapperFile_346_embeddedDevices,
-  & gWrapperFile_49_embeddedDevices,
-  & gWrapperFile_244_embeddedDevices,
-  & gWrapperFile_314_embeddedDevices,
-  & gWrapperFile_457_embeddedDevices,
-  & gWrapperFile_61_embeddedDevices,
-  & gWrapperFile_95_embeddedDevices,
-  & gWrapperFile_400_embeddedDevices,
-  & gWrapperFile_185_embeddedDevices,
-  & gWrapperFile_387_embeddedDevices,
-  & gWrapperFile_207_embeddedDevices,
-  & gWrapperFile_290_embeddedDevices,
-  & gWrapperFile_64_embeddedDevices,
-  & gWrapperFile_239_embeddedDevices,
-  & gWrapperFile_132_embeddedDevices,
-  & gWrapperFile_53_embeddedDevices,
-  & gWrapperFile_122_embeddedDevices,
-  & gWrapperFile_278_embeddedDevices,
-  & gWrapperFile_462_embeddedDevices,
-  & gWrapperFile_378_embeddedDevices,
-  & gWrapperFile_137_embeddedDevices,
-  & gWrapperFile_460_embeddedDevices,
-  & gWrapperFile_405_embeddedDevices,
-  & gWrapperFile_247_embeddedDevices,
-  & gWrapperFile_184_embeddedDevices,
-  & gWrapperFile_337_embeddedDevices,
+static const RegularFileWrapper * gWrapperAllFiles_EmbeddedDevices_0 [478] = {
+  & gWrapperFile_288_EmbeddedDevices,
+  & gWrapperFile_117_EmbeddedDevices,
+  & gWrapperFile_273_EmbeddedDevices,
+  & gWrapperFile_127_EmbeddedDevices,
+  & gWrapperFile_445_EmbeddedDevices,
+  & gWrapperFile_74_EmbeddedDevices,
+  & gWrapperFile_79_EmbeddedDevices,
+  & gWrapperFile_381_EmbeddedDevices,
+  & gWrapperFile_411_EmbeddedDevices,
+  & gWrapperFile_458_EmbeddedDevices,
+  & gWrapperFile_367_EmbeddedDevices,
+  & gWrapperFile_449_EmbeddedDevices,
+  & gWrapperFile_164_EmbeddedDevices,
+  & gWrapperFile_328_EmbeddedDevices,
+  & gWrapperFile_125_EmbeddedDevices,
+  & gWrapperFile_210_EmbeddedDevices,
+  & gWrapperFile_59_EmbeddedDevices,
+  & gWrapperFile_103_EmbeddedDevices,
+  & gWrapperFile_321_EmbeddedDevices,
+  & gWrapperFile_415_EmbeddedDevices,
+  & gWrapperFile_280_EmbeddedDevices,
+  & gWrapperFile_5_EmbeddedDevices,
+  & gWrapperFile_283_EmbeddedDevices,
+  & gWrapperFile_208_EmbeddedDevices,
+  & gWrapperFile_428_EmbeddedDevices,
+  & gWrapperFile_358_EmbeddedDevices,
+  & gWrapperFile_216_EmbeddedDevices,
+  & gWrapperFile_231_EmbeddedDevices,
+  & gWrapperFile_440_EmbeddedDevices,
+  & gWrapperFile_146_EmbeddedDevices,
+  & gWrapperFile_351_EmbeddedDevices,
+  & gWrapperFile_112_EmbeddedDevices,
+  & gWrapperFile_54_EmbeddedDevices,
+  & gWrapperFile_319_EmbeddedDevices,
+  & gWrapperFile_202_EmbeddedDevices,
+  & gWrapperFile_377_EmbeddedDevices,
+  & gWrapperFile_384_EmbeddedDevices,
+  & gWrapperFile_471_EmbeddedDevices,
+  & gWrapperFile_179_EmbeddedDevices,
+  & gWrapperFile_284_EmbeddedDevices,
+  & gWrapperFile_461_EmbeddedDevices,
+  & gWrapperFile_406_EmbeddedDevices,
+  & gWrapperFile_37_EmbeddedDevices,
+  & gWrapperFile_100_EmbeddedDevices,
+  & gWrapperFile_472_EmbeddedDevices,
+  & gWrapperFile_383_EmbeddedDevices,
+  & gWrapperFile_227_EmbeddedDevices,
+  & gWrapperFile_234_EmbeddedDevices,
+  & gWrapperFile_282_EmbeddedDevices,
+  & gWrapperFile_118_EmbeddedDevices,
+  & gWrapperFile_309_EmbeddedDevices,
+  & gWrapperFile_16_EmbeddedDevices,
+  & gWrapperFile_62_EmbeddedDevices,
+  & gWrapperFile_42_EmbeddedDevices,
+  & gWrapperFile_136_EmbeddedDevices,
+  & gWrapperFile_29_EmbeddedDevices,
+  & gWrapperFile_262_EmbeddedDevices,
+  & gWrapperFile_1_EmbeddedDevices,
+  & gWrapperFile_96_EmbeddedDevices,
+  & gWrapperFile_15_EmbeddedDevices,
+  & gWrapperFile_334_EmbeddedDevices,
+  & gWrapperFile_464_EmbeddedDevices,
+  & gWrapperFile_159_EmbeddedDevices,
+  & gWrapperFile_341_EmbeddedDevices,
+  & gWrapperFile_143_EmbeddedDevices,
+  & gWrapperFile_356_EmbeddedDevices,
+  & gWrapperFile_261_EmbeddedDevices,
+  & gWrapperFile_339_EmbeddedDevices,
+  & gWrapperFile_246_EmbeddedDevices,
+  & gWrapperFile_196_EmbeddedDevices,
+  & gWrapperFile_245_EmbeddedDevices,
+  & gWrapperFile_124_EmbeddedDevices,
+  & gWrapperFile_218_EmbeddedDevices,
+  & gWrapperFile_114_EmbeddedDevices,
+  & gWrapperFile_390_EmbeddedDevices,
+  & gWrapperFile_181_EmbeddedDevices,
+  & gWrapperFile_150_EmbeddedDevices,
+  & gWrapperFile_266_EmbeddedDevices,
+  & gWrapperFile_305_EmbeddedDevices,
+  & gWrapperFile_174_EmbeddedDevices,
+  & gWrapperFile_226_EmbeddedDevices,
+  & gWrapperFile_281_EmbeddedDevices,
+  & gWrapperFile_120_EmbeddedDevices,
+  & gWrapperFile_203_EmbeddedDevices,
+  & gWrapperFile_253_EmbeddedDevices,
+  & gWrapperFile_350_EmbeddedDevices,
+  & gWrapperFile_142_EmbeddedDevices,
+  & gWrapperFile_194_EmbeddedDevices,
+  & gWrapperFile_248_EmbeddedDevices,
+  & gWrapperFile_336_EmbeddedDevices,
+  & gWrapperFile_263_EmbeddedDevices,
+  & gWrapperFile_340_EmbeddedDevices,
+  & gWrapperFile_152_EmbeddedDevices,
+  & gWrapperFile_361_EmbeddedDevices,
+  & gWrapperFile_357_EmbeddedDevices,
+  & gWrapperFile_168_EmbeddedDevices,
+  & gWrapperFile_375_EmbeddedDevices,
+  & gWrapperFile_451_EmbeddedDevices,
+  & gWrapperFile_364_EmbeddedDevices,
+  & gWrapperFile_66_EmbeddedDevices,
+  & gWrapperFile_444_EmbeddedDevices,
+  & gWrapperFile_417_EmbeddedDevices,
+  & gWrapperFile_161_EmbeddedDevices,
+  & gWrapperFile_55_EmbeddedDevices,
+  & gWrapperFile_332_EmbeddedDevices,
+  & gWrapperFile_258_EmbeddedDevices,
+  & gWrapperFile_175_EmbeddedDevices,
+  & gWrapperFile_171_EmbeddedDevices,
+  & gWrapperFile_274_EmbeddedDevices,
+  & gWrapperFile_318_EmbeddedDevices,
+  & gWrapperFile_72_EmbeddedDevices,
+  & gWrapperFile_2_EmbeddedDevices,
+  & gWrapperFile_211_EmbeddedDevices,
+  & gWrapperFile_396_EmbeddedDevices,
+  & gWrapperFile_424_EmbeddedDevices,
+  & gWrapperFile_267_EmbeddedDevices,
+  & gWrapperFile_109_EmbeddedDevices,
+  & gWrapperFile_277_EmbeddedDevices,
+  & gWrapperFile_80_EmbeddedDevices,
+  & gWrapperFile_235_EmbeddedDevices,
+  & gWrapperFile_312_EmbeddedDevices,
+  & gWrapperFile_177_EmbeddedDevices,
+  & gWrapperFile_78_EmbeddedDevices,
+  & gWrapperFile_410_EmbeddedDevices,
+  & gWrapperFile_430_EmbeddedDevices,
+  & gWrapperFile_232_EmbeddedDevices,
+  & gWrapperFile_87_EmbeddedDevices,
+  & gWrapperFile_354_EmbeddedDevices,
+  & gWrapperFile_141_EmbeddedDevices,
+  & gWrapperFile_230_EmbeddedDevices,
+  & gWrapperFile_275_EmbeddedDevices,
+  & gWrapperFile_128_EmbeddedDevices,
+  & gWrapperFile_388_EmbeddedDevices,
+  & gWrapperFile_101_EmbeddedDevices,
+  & gWrapperFile_126_EmbeddedDevices,
+  & gWrapperFile_450_EmbeddedDevices,
+  & gWrapperFile_204_EmbeddedDevices,
+  & gWrapperFile_343_EmbeddedDevices,
+  & gWrapperFile_157_EmbeddedDevices,
+  & gWrapperFile_170_EmbeddedDevices,
+  & gWrapperFile_353_EmbeddedDevices,
+  & gWrapperFile_140_EmbeddedDevices,
+  & gWrapperFile_293_EmbeddedDevices,
+  & gWrapperFile_192_EmbeddedDevices,
+  & gWrapperFile_303_EmbeddedDevices,
+  & gWrapperFile_224_EmbeddedDevices,
+  & gWrapperFile_222_EmbeddedDevices,
+  & gWrapperFile_22_EmbeddedDevices,
+  & gWrapperFile_285_EmbeddedDevices,
+  & gWrapperFile_81_EmbeddedDevices,
+  & gWrapperFile_459_EmbeddedDevices,
+  & gWrapperFile_291_EmbeddedDevices,
+  & gWrapperFile_213_EmbeddedDevices,
+  & gWrapperFile_237_EmbeddedDevices,
+  & gWrapperFile_348_EmbeddedDevices,
+  & gWrapperFile_18_EmbeddedDevices,
+  & gWrapperFile_256_EmbeddedDevices,
+  & gWrapperFile_32_EmbeddedDevices,
+  & gWrapperFile_469_EmbeddedDevices,
+  & gWrapperFile_374_EmbeddedDevices,
+  & gWrapperFile_58_EmbeddedDevices,
+  & gWrapperFile_344_EmbeddedDevices,
+  & gWrapperFile_48_EmbeddedDevices,
+  & gWrapperFile_302_EmbeddedDevices,
+  & gWrapperFile_368_EmbeddedDevices,
+  & gWrapperFile_394_EmbeddedDevices,
+  & gWrapperFile_67_EmbeddedDevices,
+  & gWrapperFile_436_EmbeddedDevices,
+  & gWrapperFile_33_EmbeddedDevices,
+  & gWrapperFile_398_EmbeddedDevices,
+  & gWrapperFile_94_EmbeddedDevices,
+  & gWrapperFile_3_EmbeddedDevices,
+  & gWrapperFile_422_EmbeddedDevices,
+  & gWrapperFile_71_EmbeddedDevices,
+  & gWrapperFile_193_EmbeddedDevices,
+  & gWrapperFile_138_EmbeddedDevices,
+  & gWrapperFile_264_EmbeddedDevices,
+  & gWrapperFile_172_EmbeddedDevices,
+  & gWrapperFile_441_EmbeddedDevices,
+  & gWrapperFile_173_EmbeddedDevices,
+  & gWrapperFile_311_EmbeddedDevices,
+  & gWrapperFile_233_EmbeddedDevices,
+  & gWrapperFile_43_EmbeddedDevices,
+  & gWrapperFile_135_EmbeddedDevices,
+  & gWrapperFile_360_EmbeddedDevices,
+  & gWrapperFile_251_EmbeddedDevices,
+  & gWrapperFile_160_EmbeddedDevices,
+  & gWrapperFile_331_EmbeddedDevices,
+  & gWrapperFile_349_EmbeddedDevices,
+  & gWrapperFile_238_EmbeddedDevices,
+  & gWrapperFile_426_EmbeddedDevices,
+  & gWrapperFile_407_EmbeddedDevices,
+  & gWrapperFile_115_EmbeddedDevices,
+  & gWrapperFile_191_EmbeddedDevices,
+  & gWrapperFile_97_EmbeddedDevices,
+  & gWrapperFile_38_EmbeddedDevices,
+  & gWrapperFile_287_EmbeddedDevices,
+  & gWrapperFile_301_EmbeddedDevices,
+  & gWrapperFile_470_EmbeddedDevices,
+  & gWrapperFile_373_EmbeddedDevices,
+  & gWrapperFile_379_EmbeddedDevices,
+  & gWrapperFile_27_EmbeddedDevices,
+  & gWrapperFile_423_EmbeddedDevices,
+  & gWrapperFile_52_EmbeddedDevices,
+  & gWrapperFile_463_EmbeddedDevices,
+  & gWrapperFile_84_EmbeddedDevices,
+  & gWrapperFile_123_EmbeddedDevices,
+  & gWrapperFile_304_EmbeddedDevices,
+  & gWrapperFile_70_EmbeddedDevices,
+  & gWrapperFile_363_EmbeddedDevices,
+  & gWrapperFile_465_EmbeddedDevices,
+  & gWrapperFile_320_EmbeddedDevices,
+  & gWrapperFile_201_EmbeddedDevices,
+  & gWrapperFile_165_EmbeddedDevices,
+  & gWrapperFile_386_EmbeddedDevices,
+  & gWrapperFile_26_EmbeddedDevices,
+  & gWrapperFile_50_EmbeddedDevices,
+  & gWrapperFile_371_EmbeddedDevices,
+  & gWrapperFile_178_EmbeddedDevices,
+  & gWrapperFile_4_EmbeddedDevices,
+  & gWrapperFile_432_EmbeddedDevices,
+  & gWrapperFile_308_EmbeddedDevices,
+  & gWrapperFile_333_EmbeddedDevices,
+  & gWrapperFile_189_EmbeddedDevices,
+  & gWrapperFile_198_EmbeddedDevices,
+  & gWrapperFile_241_EmbeddedDevices,
+  & gWrapperFile_73_EmbeddedDevices,
+  & gWrapperFile_116_EmbeddedDevices,
+  & gWrapperFile_286_EmbeddedDevices,
+  & gWrapperFile_147_EmbeddedDevices,
+  & gWrapperFile_88_EmbeddedDevices,
+  & gWrapperFile_416_EmbeddedDevices,
+  & gWrapperFile_454_EmbeddedDevices,
+  & gWrapperFile_209_EmbeddedDevices,
+  & gWrapperFile_119_EmbeddedDevices,
+  & gWrapperFile_268_EmbeddedDevices,
+  & gWrapperFile_13_EmbeddedDevices,
+  & gWrapperFile_188_EmbeddedDevices,
+  & gWrapperFile_144_EmbeddedDevices,
+  & gWrapperFile_265_EmbeddedDevices,
+  & gWrapperFile_21_EmbeddedDevices,
+  & gWrapperFile_439_EmbeddedDevices,
+  & gWrapperFile_51_EmbeddedDevices,
+  & gWrapperFile_382_EmbeddedDevices,
+  & gWrapperFile_229_EmbeddedDevices,
+  & gWrapperFile_19_EmbeddedDevices,
+  & gWrapperFile_402_EmbeddedDevices,
+  & gWrapperFile_40_EmbeddedDevices,
+  & gWrapperFile_206_EmbeddedDevices,
+  & gWrapperFile_279_EmbeddedDevices,
+  & gWrapperFile_404_EmbeddedDevices,
+  & gWrapperFile_300_EmbeddedDevices,
+  & gWrapperFile_228_EmbeddedDevices,
+  & gWrapperFile_113_EmbeddedDevices,
+  & gWrapperFile_44_EmbeddedDevices,
+  & gWrapperFile_366_EmbeddedDevices,
+  & gWrapperFile_323_EmbeddedDevices,
+  & gWrapperFile_292_EmbeddedDevices,
+  & gWrapperFile_403_EmbeddedDevices,
+  & gWrapperFile_9_EmbeddedDevices,
+  & gWrapperFile_297_EmbeddedDevices,
+  & gWrapperFile_260_EmbeddedDevices,
+  & gWrapperFile_392_EmbeddedDevices,
+  & gWrapperFile_443_EmbeddedDevices,
+  & gWrapperFile_7_EmbeddedDevices,
+  & gWrapperFile_254_EmbeddedDevices,
+  & gWrapperFile_187_EmbeddedDevices,
+  & gWrapperFile_166_EmbeddedDevices,
+  & gWrapperFile_419_EmbeddedDevices,
+  & gWrapperFile_8_EmbeddedDevices,
+  & gWrapperFile_466_EmbeddedDevices,
+  & gWrapperFile_276_EmbeddedDevices,
+  & gWrapperFile_338_EmbeddedDevices,
+  & gWrapperFile_249_EmbeddedDevices,
+  & gWrapperFile_180_EmbeddedDevices,
+  & gWrapperFile_370_EmbeddedDevices,
+  & gWrapperFile_307_EmbeddedDevices,
+  & gWrapperFile_105_EmbeddedDevices,
+  & gWrapperFile_6_EmbeddedDevices,
+  & gWrapperFile_447_EmbeddedDevices,
+  & gWrapperFile_385_EmbeddedDevices,
+  & gWrapperFile_47_EmbeddedDevices,
+  & gWrapperFile_448_EmbeddedDevices,
+  & gWrapperFile_108_EmbeddedDevices,
+  & gWrapperFile_83_EmbeddedDevices,
+  & gWrapperFile_442_EmbeddedDevices,
+  & gWrapperFile_295_EmbeddedDevices,
+  & gWrapperFile_225_EmbeddedDevices,
+  & gWrapperFile_322_EmbeddedDevices,
+  & gWrapperFile_393_EmbeddedDevices,
+  & gWrapperFile_425_EmbeddedDevices,
+  & gWrapperFile_85_EmbeddedDevices,
+  & gWrapperFile_298_EmbeddedDevices,
+  & gWrapperFile_362_EmbeddedDevices,
+  & gWrapperFile_453_EmbeddedDevices,
+  & gWrapperFile_399_EmbeddedDevices,
+  & gWrapperFile_315_EmbeddedDevices,
+  & gWrapperFile_130_EmbeddedDevices,
+  & gWrapperFile_133_EmbeddedDevices,
+  & gWrapperFile_359_EmbeddedDevices,
+  & gWrapperFile_24_EmbeddedDevices,
+  & gWrapperFile_219_EmbeddedDevices,
+  & gWrapperFile_306_EmbeddedDevices,
+  & gWrapperFile_197_EmbeddedDevices,
+  & gWrapperFile_0_EmbeddedDevices,
+  & gWrapperFile_75_EmbeddedDevices,
+  & gWrapperFile_236_EmbeddedDevices,
+  & gWrapperFile_12_EmbeddedDevices,
+  & gWrapperFile_408_EmbeddedDevices,
+  & gWrapperFile_427_EmbeddedDevices,
+  & gWrapperFile_200_EmbeddedDevices,
+  & gWrapperFile_325_EmbeddedDevices,
+  & gWrapperFile_412_EmbeddedDevices,
+  & gWrapperFile_446_EmbeddedDevices,
+  & gWrapperFile_317_EmbeddedDevices,
+  & gWrapperFile_214_EmbeddedDevices,
+  & gWrapperFile_397_EmbeddedDevices,
+  & gWrapperFile_473_EmbeddedDevices,
+  & gWrapperFile_299_EmbeddedDevices,
+  & gWrapperFile_155_EmbeddedDevices,
+  & gWrapperFile_149_EmbeddedDevices,
+  & gWrapperFile_182_EmbeddedDevices,
+  & gWrapperFile_158_EmbeddedDevices,
+  & gWrapperFile_347_EmbeddedDevices,
+  & gWrapperFile_186_EmbeddedDevices,
+  & gWrapperFile_190_EmbeddedDevices,
+  & gWrapperFile_162_EmbeddedDevices,
+  & gWrapperFile_326_EmbeddedDevices,
+  & gWrapperFile_134_EmbeddedDevices,
+  & gWrapperFile_131_EmbeddedDevices,
+  & gWrapperFile_316_EmbeddedDevices,
+  & gWrapperFile_217_EmbeddedDevices,
+  & gWrapperFile_391_EmbeddedDevices,
+  & gWrapperFile_28_EmbeddedDevices,
+  & gWrapperFile_475_EmbeddedDevices,
+  & gWrapperFile_455_EmbeddedDevices,
+  & gWrapperFile_129_EmbeddedDevices,
+  & gWrapperFile_45_EmbeddedDevices,
+  & gWrapperFile_431_EmbeddedDevices,
+  & gWrapperFile_107_EmbeddedDevices,
+  & gWrapperFile_223_EmbeddedDevices,
+  & gWrapperFile_429_EmbeddedDevices,
+  & gWrapperFile_20_EmbeddedDevices,
+  & gWrapperFile_102_EmbeddedDevices,
+  & gWrapperFile_409_EmbeddedDevices,
+  & gWrapperFile_111_EmbeddedDevices,
+  & gWrapperFile_289_EmbeddedDevices,
+  & gWrapperFile_365_EmbeddedDevices,
+  & gWrapperFile_65_EmbeddedDevices,
+  & gWrapperFile_60_EmbeddedDevices,
+  & gWrapperFile_31_EmbeddedDevices,
+  & gWrapperFile_294_EmbeddedDevices,
+  & gWrapperFile_220_EmbeddedDevices,
+  & gWrapperFile_389_EmbeddedDevices,
+  & gWrapperFile_76_EmbeddedDevices,
+  & gWrapperFile_380_EmbeddedDevices,
+  & gWrapperFile_474_EmbeddedDevices,
+  & gWrapperFile_372_EmbeddedDevices,
+  & gWrapperFile_86_EmbeddedDevices,
+  & gWrapperFile_271_EmbeddedDevices,
+  & gWrapperFile_313_EmbeddedDevices,
+  & gWrapperFile_250_EmbeddedDevices,
+  & gWrapperFile_163_EmbeddedDevices,
+  & gWrapperFile_335_EmbeddedDevices,
+  & gWrapperFile_259_EmbeddedDevices,
+  & gWrapperFile_176_EmbeddedDevices,
+  & gWrapperFile_395_EmbeddedDevices,
+  & gWrapperFile_296_EmbeddedDevices,
+  & gWrapperFile_243_EmbeddedDevices,
+  & gWrapperFile_324_EmbeddedDevices,
+  & gWrapperFile_252_EmbeddedDevices,
+  & gWrapperFile_221_EmbeddedDevices,
+  & gWrapperFile_435_EmbeddedDevices,
+  & gWrapperFile_89_EmbeddedDevices,
+  & gWrapperFile_82_EmbeddedDevices,
+  & gWrapperFile_10_EmbeddedDevices,
+  & gWrapperFile_476_EmbeddedDevices,
+  & gWrapperFile_46_EmbeddedDevices,
+  & gWrapperFile_11_EmbeddedDevices,
+  & gWrapperFile_17_EmbeddedDevices,
+  & gWrapperFile_91_EmbeddedDevices,
+  & gWrapperFile_39_EmbeddedDevices,
+  & gWrapperFile_456_EmbeddedDevices,
+  & gWrapperFile_69_EmbeddedDevices,
+  & gWrapperFile_376_EmbeddedDevices,
+  & gWrapperFile_36_EmbeddedDevices,
+  & gWrapperFile_330_EmbeddedDevices,
+  & gWrapperFile_342_EmbeddedDevices,
+  & gWrapperFile_156_EmbeddedDevices,
+  & gWrapperFile_139_EmbeddedDevices,
+  & gWrapperFile_437_EmbeddedDevices,
+  & gWrapperFile_345_EmbeddedDevices,
+  & gWrapperFile_110_EmbeddedDevices,
+  & gWrapperFile_413_EmbeddedDevices,
+  & gWrapperFile_242_EmbeddedDevices,
+  & gWrapperFile_199_EmbeddedDevices,
+  & gWrapperFile_167_EmbeddedDevices,
+  & gWrapperFile_352_EmbeddedDevices,
+  & gWrapperFile_56_EmbeddedDevices,
+  & gWrapperFile_467_EmbeddedDevices,
+  & gWrapperFile_183_EmbeddedDevices,
+  & gWrapperFile_255_EmbeddedDevices,
+  & gWrapperFile_240_EmbeddedDevices,
+  & gWrapperFile_327_EmbeddedDevices,
+  & gWrapperFile_98_EmbeddedDevices,
+  & gWrapperFile_418_EmbeddedDevices,
+  & gWrapperFile_215_EmbeddedDevices,
+  & gWrapperFile_272_EmbeddedDevices,
+  & gWrapperFile_270_EmbeddedDevices,
+  & gWrapperFile_195_EmbeddedDevices,
+  & gWrapperFile_154_EmbeddedDevices,
+  & gWrapperFile_169_EmbeddedDevices,
+  & gWrapperFile_269_EmbeddedDevices,
+  & gWrapperFile_25_EmbeddedDevices,
+  & gWrapperFile_434_EmbeddedDevices,
+  & gWrapperFile_93_EmbeddedDevices,
+  & gWrapperFile_401_EmbeddedDevices,
+  & gWrapperFile_63_EmbeddedDevices,
+  & gWrapperFile_369_EmbeddedDevices,
+  & gWrapperFile_212_EmbeddedDevices,
+  & gWrapperFile_90_EmbeddedDevices,
+  & gWrapperFile_421_EmbeddedDevices,
+  & gWrapperFile_57_EmbeddedDevices,
+  & gWrapperFile_35_EmbeddedDevices,
+  & gWrapperFile_68_EmbeddedDevices,
+  & gWrapperFile_420_EmbeddedDevices,
+  & gWrapperFile_106_EmbeddedDevices,
+  & gWrapperFile_151_EmbeddedDevices,
+  & gWrapperFile_329_EmbeddedDevices,
+  & gWrapperFile_104_EmbeddedDevices,
+  & gWrapperFile_41_EmbeddedDevices,
+  & gWrapperFile_23_EmbeddedDevices,
+  & gWrapperFile_77_EmbeddedDevices,
+  & gWrapperFile_468_EmbeddedDevices,
+  & gWrapperFile_414_EmbeddedDevices,
+  & gWrapperFile_30_EmbeddedDevices,
+  & gWrapperFile_145_EmbeddedDevices,
+  & gWrapperFile_121_EmbeddedDevices,
+  & gWrapperFile_310_EmbeddedDevices,
+  & gWrapperFile_34_EmbeddedDevices,
+  & gWrapperFile_355_EmbeddedDevices,
+  & gWrapperFile_205_EmbeddedDevices,
+  & gWrapperFile_14_EmbeddedDevices,
+  & gWrapperFile_438_EmbeddedDevices,
+  & gWrapperFile_153_EmbeddedDevices,
+  & gWrapperFile_452_EmbeddedDevices,
+  & gWrapperFile_99_EmbeddedDevices,
+  & gWrapperFile_148_EmbeddedDevices,
+  & gWrapperFile_92_EmbeddedDevices,
+  & gWrapperFile_433_EmbeddedDevices,
+  & gWrapperFile_257_EmbeddedDevices,
+  & gWrapperFile_346_EmbeddedDevices,
+  & gWrapperFile_49_EmbeddedDevices,
+  & gWrapperFile_244_EmbeddedDevices,
+  & gWrapperFile_314_EmbeddedDevices,
+  & gWrapperFile_457_EmbeddedDevices,
+  & gWrapperFile_61_EmbeddedDevices,
+  & gWrapperFile_95_EmbeddedDevices,
+  & gWrapperFile_400_EmbeddedDevices,
+  & gWrapperFile_185_EmbeddedDevices,
+  & gWrapperFile_387_EmbeddedDevices,
+  & gWrapperFile_207_EmbeddedDevices,
+  & gWrapperFile_290_EmbeddedDevices,
+  & gWrapperFile_64_EmbeddedDevices,
+  & gWrapperFile_239_EmbeddedDevices,
+  & gWrapperFile_132_EmbeddedDevices,
+  & gWrapperFile_53_EmbeddedDevices,
+  & gWrapperFile_122_EmbeddedDevices,
+  & gWrapperFile_278_EmbeddedDevices,
+  & gWrapperFile_462_EmbeddedDevices,
+  & gWrapperFile_378_EmbeddedDevices,
+  & gWrapperFile_137_EmbeddedDevices,
+  & gWrapperFile_460_EmbeddedDevices,
+  & gWrapperFile_405_EmbeddedDevices,
+  & gWrapperFile_247_EmbeddedDevices,
+  & gWrapperFile_184_EmbeddedDevices,
+  & gWrapperFile_337_EmbeddedDevices,
   nullptr
 } ;
 
 //--- All sub-directories of '' directory
 
-static const DirectoryWrapper * gWrapperAllDirectories_embeddedDevices_0 [1] = {
+static const DirectoryWrapper * gWrapperAllDirectories_EmbeddedDevices_0 [1] = {
   nullptr
 } ;
 
 //--- Directory ''
 
-const DirectoryWrapper gWrapperDirectory_0_embeddedDevices (
+const DirectoryWrapper gWrapperDirectory_0_EmbeddedDevices (
   "",
   477,
-  gWrapperAllFiles_embeddedDevices_0,
+  gWrapperAllFiles_EmbeddedDevices_0,
   0,
-  gWrapperAllDirectories_embeddedDevices_0
+  gWrapperAllDirectories_EmbeddedDevices_0
 ) ;
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_AnyFilewrapper GGS_embeddedDevices::class_func_contents (UNUSED_LOCATION_ARGS) {
-  return GGS_AnyFilewrapper (gWrapperDirectory_0_embeddedDevices) ;
+GGS_AnyFilewrapper GGS_EmbeddedDevices::class_func_contents (UNUSED_LOCATION_ARGS) {
+  return GGS_AnyFilewrapper (gWrapperDirectory_0_EmbeddedDevices) ;
 }

@@ -1,42 +1,42 @@
 //---------------------------------------------------------------------------------------------------
 
-map @baselineRoutineMap {
-  public let @Bool mIsNoReturn
-  public let @LocatedU32 mPage
+map BaselineRoutineMap {
+  public let mIsNoReturn : Bool
+  public let mPage : LocatedU32
   #insertSetter insertKey #errorMessage "the '%K' routine is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' routine is not declared"
+  #searchProc searchKey #errorMessage "the '%K' routine is not declared"
 }
 
 //---------------------------------------------------------------------------------------------------
 
-proc @registerExpression.resolveBaselineAccess
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  !@baseline_intermediate_registerExpression outIntermediateRegisterDescription,
-  !@bitSliceTable outBitSliceTable,
-  ?!@StringSet ioUsedRegisters
+proc RegisterExpression.resolveBaselineAccess
+  (let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  !outIntermediateRegisterDescription : Baseline_intermediate_registerExpression,
+  !outBitSliceTable : BitSliceTable,
+  ?!ioUsedRegisters : StringSet
 ) {
-  self.mOffset.eval (inRegisterTable, inConstantMap, ?let @S64 offset, !?ioUsedRegisters)
+  self.mOffset.eval (inRegisterTable, inConstantMap, ?let S64 offset, !?ioUsedRegisters)
   ioUsedRegisters ++= self.mRegisterName.string
 //--- Build assembly string
-  var @String assemblyString = self.mRegisterName.string
+  var assemblyString : String = self.mRegisterName.string
   if offset > 0 then
     assemblyString += " + " + offset.u32.hexString
   end
 //--- Find register
   inRegisterTable.searchKey
     (self.mRegisterName,
-    ?let [@U32] registerAddressList,
-    ?*,
+    ?let [U32] registerAddressList,
+    ?_,
     ?outBitSliceTable,
-    ?*,
+    ?_,
     ?let protection
   )
   inRegisterTable.checkPrivateAccess (self.mRegisterName, !write:true, protection)
 //--- Accept if one address is <= 0x1F
-  var @U32 registerAddress = 0
+  var registerAddress : U32 = 0
   if registerAddressList.count > 0 then
-    var @Bool found = false
+    var found : Bool = false
     for e in registerAddressList while not found do
       registerAddress = e
       found = e <= 0x1F
@@ -46,7 +46,7 @@ proc @registerExpression.resolveBaselineAccess
     end
   end
 //---
-  outIntermediateRegisterDescription = @baseline_intermediate_registerExpression (
+  outIntermediateRegisterDescription = Baseline_intermediate_registerExpression (
     assemblyString,
     registerAddress + offset.u32
   )
@@ -55,18 +55,18 @@ proc @registerExpression.resolveBaselineAccess
 //---------------------------------------------------------------------------------------------------
 
 proc handleBaselineInstructionList
-  (let @U32 inCurrentPage,
-  let [@baseline_instruction] inInstructionList,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  !@Bool outContinuesInSequence,
-  let @routineKind inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+  (let inCurrentPage : U32,
+  let inInstructionList : [Baseline_instruction],
+  let inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioListFileContents : String,
+  !outContinuesInSequence : Bool,
+  let inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
   outContinuesInSequence = true
   for i in inInstructionList do(idx)
     if not outContinuesInSequence then
@@ -91,22 +91,22 @@ proc handleBaselineInstructionList
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_WO_OPERAND.build_baseline_intermediate_instructionList
-  (let @U32 _inCurrentPage,
-  let @baselineRoutineMap _inRoutineMap,
-  let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet _ioUsedRegisters ) {
+override proc Baseline_instruction_WO_OPERAND.build_baseline_intermediate_instructionList
+  (let _inCurrentPage : U32,
+  let _inRoutineMap : BaselineRoutineMap,
+  let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!_ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "the last routine instruction should be MOVLW"
   end
-  ioGeneratedInstructionList ++= @baseline_intermediate_WO_OPERAND ( self.mInstructionLocation, self.mInstruction)
+  ioGeneratedInstructionList ++= Baseline_intermediate_WO_OPERAND ( self.mInstructionLocation, self.mInstruction)
 }
 
 //---------------------------------------------------------------------------------------------------
@@ -121,28 +121,28 @@ override proc @baseline_instruction_WO_OPERAND.build_baseline_intermediate_instr
 //  result ++= "PORTE"
 //}
 
-let @StringSet gAcceptableTRISoperand = ["GPIO", "PORTA", "PORTB", "PORTC", "PORTD", "PORTE"]
+let gAcceptableTRISoperand : StringSet = ["GPIO", "PORTA", "PORTB", "PORTC", "PORTD", "PORTE"]
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_TRIS.build_baseline_intermediate_instructionList
-  (let @U32 _inCurrentPage,
-  let @baselineRoutineMap _inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap _inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet _ioUsedRegisters ) {
+override proc Baseline_instruction_TRIS.build_baseline_intermediate_instructionList
+  (let _inCurrentPage : U32,
+  let _inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!_ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "this instruction is the last routine instruction but should be MOVLW"
   end
 //---
   if not gAcceptableTRISoperand.contains (self.mOperand.string) then
-    var @String s = ""
+    var s : String = ""
     for key in gAcceptableTRISoperand
     do s += key
     between s += ", "
@@ -150,64 +150,64 @@ override proc @baseline_instruction_TRIS.build_baseline_intermediate_instruction
     error self.mInstructionLocation : "invalid TRIS operand; accepted operand are: " + s
   end
 //---
-  inRegisterTable.searchKey (self.mOperand, ?let [@U32] registerAddressList, ?3*, ?let protection)
+  inRegisterTable.searchKey (self.mOperand, ?let [U32] registerAddressList, ?3, ?let protection)
   inRegisterTable.checkPrivateAccess (self.mOperand, !write:true, protection)
-  let @U32 opcode = registerAddressList.first
+  let opcode : U32 = registerAddressList.first
 //---
-  ioGeneratedInstructionList ++= @baseline_intermediate_TRIS (self.mInstructionLocation, self.mOperand, opcode)
+  ioGeneratedInstructionList ++= Baseline_intermediate_TRIS (self.mInstructionLocation, self.mOperand, opcode)
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_MNOP.build_baseline_intermediate_instructionList
-  (let @U32 _inCurrentPage,
-  let @baselineRoutineMap _inRoutineMap,
-  let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet _ioUsedRegisters ) {
+override proc Baseline_instruction_MNOP.build_baseline_intermediate_instructionList
+  (let _inCurrentPage : U32,
+  let _inRoutineMap : BaselineRoutineMap,
+  let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!_ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
-  ioGeneratedInstructionList ++= @baseline_intermediate_instruction_MNOP ( self.mInstructionLocation, self.mOccurrenceFactor)
+  ioGeneratedInstructionList ++= Baseline_intermediate_instruction_MNOP ( self.mInstructionLocation, self.mOccurrenceFactor)
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_literalOperation.build_baseline_intermediate_instructionList
-  (let @U32 _inCurrentPage,
-  let @baselineRoutineMap _inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
-  if inLastInstructionShouldReturn & (self.mLiteralInstruction != @baseline_literal_instruction_opcode. movlw) then
+override proc Baseline_instruction_literalOperation.build_baseline_intermediate_instructionList
+  (let _inCurrentPage : U32,
+  let _inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
+  if inLastInstructionShouldReturn & (self.mLiteralInstruction != Baseline_literal_instruction_opcode. movlw) then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
-  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let @S64 immediatValue, !?ioUsedRegisters)
+  self.mImmediatExpression.eval (inRegisterTable, inConstantMap, ?let S64 immediatValue, !?ioUsedRegisters)
 //---
    if (immediatValue > 255) | (immediatValue < -128) then
      error self.mInstructionLocation:"immediate value is evaluated as " + immediatValue + " (should be betwween -128 and 255)"
    end
 //---
   if inLastInstructionShouldReturn then
-    ioGeneratedInstructionList ++= @baseline_intermediate_instruction_literalOperation (
+    ioGeneratedInstructionList ++= Baseline_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
-      @baseline_literal_instruction_opcode. retlw,
+      Baseline_literal_instruction_opcode. retlw,
       (immediatValue & 0x000000FF).u32
     )
   else
-    ioGeneratedInstructionList ++= @baseline_intermediate_instruction_literalOperation (
+    ioGeneratedInstructionList ++= Baseline_intermediate_instruction_literalOperation (
       self.mInstructionLocation,
       self.mLiteralInstruction,
       (immediatValue & 0x000000FF).u32
@@ -218,29 +218,29 @@ override proc @baseline_instruction_literalOperation.build_baseline_intermediate
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_FD.build_baseline_intermediate_instructionList
-  (let @U32 _inCurrentPage,
-  let @baselineRoutineMap _inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_FD.build_baseline_intermediate_instructionList
+  (let _inCurrentPage : U32,
+  let _inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
   self.mRegisterExpression.resolveBaselineAccess
     (inRegisterTable,
     inConstantMap,
-    ?let @baseline_intermediate_registerExpression intermediateRegisterDescription,
-    ?let @bitSliceTable _bitSliceTable,
+    ?let Baseline_intermediate_registerExpression intermediateRegisterDescription,
+    ?let BitSliceTable _bitSliceTable,
     !?ioUsedRegisters
   )
-  ioGeneratedInstructionList ++= @baseline_intermediate_instruction_FD (
+  ioGeneratedInstructionList ++= Baseline_intermediate_instruction_FD (
     self.mInstructionLocation,
     self.mInstruction_FD_base_code,
     intermediateRegisterDescription,
@@ -250,20 +250,20 @@ override proc @baseline_instruction_FD.build_baseline_intermediate_instructionLi
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_CALL.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet _ioUsedRegisters ) {
+override proc Baseline_instruction_CALL.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!_ioUsedRegisters : StringSet ) {
 //--- Check instruction
-  inRoutineMap.searchKey (self.mTargetLabel, ?let @Bool isNoReturn, ?let @LocatedU32 targetPage)
+  inRoutineMap.searchKey (self.mTargetLabel, ?let Bool isNoReturn, ?let LocatedU32 targetPage)
   if isNoReturn then
     error self.mTargetLabel:"a \"noreturn\" routine should be called with a GOTO or a JUMP instruction"
   end
@@ -272,12 +272,12 @@ override proc @baseline_instruction_CALL.build_baseline_intermediate_instruction
   end
 //---
   if inLastInstructionShouldReturn then
-    ioGeneratedInstructionList ++= @baseline_intermediate_GOTO (
+    ioGeneratedInstructionList ++= Baseline_intermediate_GOTO (
       self.mInstructionLocation,
       self.mTargetLabel
     )
   else
-    ioGeneratedInstructionList ++= @baseline_intermediate_CALL (
+    ioGeneratedInstructionList ++= Baseline_intermediate_CALL (
       self.mInstructionLocation,
       self.mTargetLabel
     )
@@ -286,33 +286,33 @@ override proc @baseline_instruction_CALL.build_baseline_intermediate_instruction
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_JSR.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet _ioUsedRegisters ) {
+override proc Baseline_instruction_JSR.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!_ioUsedRegisters : StringSet ) {
 //--- Check instruction
-  inRoutineMap.searchKey (self.mTargetLabel, ?let @Bool isNoReturn, ?let @LocatedU32 targetPage)
+  inRoutineMap.searchKey (self.mTargetLabel, ?let Bool isNoReturn, ?let LocatedU32 targetPage)
   if isNoReturn then
     error self.mTargetLabel:"a \"noreturn\" routine should be called with a GOTO or a JUMP instruction"
   end
 //---
   if inLastInstructionShouldReturn then
-    ioGeneratedInstructionList ++= @baseline_intermediate_JUMP (
+    ioGeneratedInstructionList ++= Baseline_intermediate_JUMP (
       self.mInstructionLocation,
       self.mTargetLabel,
       inCurrentPage,
       targetPage.u32
      )
   else
-    ioGeneratedInstructionList ++= @baseline_intermediate_JSR (
+    ioGeneratedInstructionList ++= Baseline_intermediate_JSR (
       self.mInstructionLocation,
       self.mTargetLabel,
       inCurrentPage,
@@ -323,29 +323,29 @@ override proc @baseline_instruction_JSR.build_baseline_intermediate_instructionL
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_F.build_baseline_intermediate_instructionList
-  (let @U32 _inCurrentPage,
-  let @baselineRoutineMap _inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_F.build_baseline_intermediate_instructionList
+  (let _inCurrentPage : U32,
+  let _inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
   self.mRegisterExpression.resolveBaselineAccess
     (inRegisterTable,
     inConstantMap,
-    ?let @baseline_intermediate_registerExpression intermediateRegisterDescription,
-    ?*,
+    ?let Baseline_intermediate_registerExpression intermediateRegisterDescription,
+    ?_,
     !?ioUsedRegisters
   )
-  ioGeneratedInstructionList ++= @baseline_intermediate_instruction_F (
+  ioGeneratedInstructionList ++= Baseline_intermediate_instruction_F (
     self.mInstructionLocation,
     self.mFAinstruction,
     intermediateRegisterDescription
@@ -354,26 +354,26 @@ override proc @baseline_instruction_F.build_baseline_intermediate_instructionLis
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_FB.build_baseline_intermediate_instructionList
-  (let @U32 _inCurrentPage,
-  let @baselineRoutineMap _inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_FB.build_baseline_intermediate_instructionList
+  (let _inCurrentPage : U32,
+  let _inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
   self.mRegisterExpression.resolveBaselineAccess
     (inRegisterTable,
     inConstantMap,
-    ?let @baseline_intermediate_registerExpression intermediateRegisterDescription,
-    ?let @bitSliceTable bitSliceTable,
+    ?let Baseline_intermediate_registerExpression intermediateRegisterDescription,
+    ?let BitSliceTable bitSliceTable,
     !?ioUsedRegisters
   )
   self.mBitNumber.getBitNumber
@@ -381,9 +381,9 @@ override proc @baseline_instruction_FB.build_baseline_intermediate_instructionLi
     inConstantMap,
     !?ioUsedRegisters,
     bitSliceTable,
-    ?let @U32 bitNumber
+    ?let U32 bitNumber
   )
-  ioGeneratedInstructionList ++= @baseline_intermediate_instruction_FB (
+  ioGeneratedInstructionList ++= Baseline_intermediate_instruction_FB (
     self.mInstructionLocation,
     self.mBitOrientedOp,
     intermediateRegisterDescription,
@@ -393,22 +393,22 @@ override proc @baseline_instruction_FB.build_baseline_intermediate_instructionLi
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_GOTO.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet _ioUsedRegisters ) {
+override proc Baseline_instruction_GOTO.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!_ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
-  inRoutineMap.searchKey (self.mTargetLabel, ?let @Bool isNoReturn, ?let @LocatedU32 targetPage)
+  inRoutineMap.searchKey (self.mTargetLabel, ?let Bool isNoReturn, ?let LocatedU32 targetPage)
   if not isNoReturn then
     error self.mTargetLabel:"a regular routine should be called with a CALL or a JSR instruction"
   end
@@ -417,7 +417,7 @@ override proc @baseline_instruction_GOTO.build_baseline_intermediate_instruction
   end
   ioContinuesInSequence = false
 //---
-  ioGeneratedInstructionList ++= @baseline_intermediate_GOTO (
+  ioGeneratedInstructionList ++= Baseline_intermediate_GOTO (
     self.mInstructionLocation,
     self.mTargetLabel
   )
@@ -425,28 +425,28 @@ override proc @baseline_instruction_GOTO.build_baseline_intermediate_instruction
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_JUMP.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String _ioListFileContents,
-  ?!@Bool ioContinuesInSequence,
-  let @routineKind _inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet _ioUsedRegisters ) {
+override proc Baseline_instruction_JUMP.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!_ioListFileContents : String,
+  ?!ioContinuesInSequence : Bool,
+  let _inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!_ioUsedRegisters : StringSet ) {
   if inLastInstructionShouldReturn then
     error self.mInstructionLocation : "this instruction is the last routine instruction and should be MOVLW"
   end
-  inRoutineMap.searchKey (self.mTargetLabel, ?let @Bool isNoReturn, ?let @LocatedU32 targetPage)
+  inRoutineMap.searchKey (self.mTargetLabel, ?let Bool isNoReturn, ?let LocatedU32 targetPage)
   if not isNoReturn then
     error self.mTargetLabel:"a regular routine should be called with a CALL or a JSR instruction"
   end
   ioContinuesInSequence = false
 //---
-  ioGeneratedInstructionList ++= @baseline_intermediate_JUMP (
+  ioGeneratedInstructionList ++= Baseline_intermediate_JUMP (
     self.mInstructionLocation,
     self.mTargetLabel,
     inCurrentPage,
@@ -456,23 +456,23 @@ override proc @baseline_instruction_JUMP.build_baseline_intermediate_instruction
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_IF_BitTest.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_IF_BitTest.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
   self.mRegisterExpression.resolveBaselineAccess
     (inRegisterTable,
     inConstantMap,
-    ?let @baseline_intermediate_registerExpression intermediateRegisterDescription,
-    ?let @bitSliceTable bitSliceTable,
+    ?let Baseline_intermediate_registerExpression intermediateRegisterDescription,
+    ?let BitSliceTable bitSliceTable,
     !?ioUsedRegisters
   )
   self.mBitNumber.getBitNumber
@@ -482,14 +482,14 @@ override proc @baseline_instruction_IF_BitTest.build_baseline_intermediate_instr
     bitSliceTable,
     ?let bitNumber
   )
-  ioGeneratedInstructionList ++= @baseline_intermediate_instruction_BitTestSkip (
+  ioGeneratedInstructionList ++= Baseline_intermediate_instruction_BitTestSkip (
     self.mInstructionLocation,
     self.mSkipIfSet,
     intermediateRegisterDescription,
     bitNumber
    )
 //--- Append Instruction
-  var @Bool unusedContinuesInSequence = true
+  var unusedContinuesInSequence : Bool = true
   self.mInstruction.build_baseline_intermediate_instructionList
     (inCurrentPage,
     inRoutineMap,
@@ -507,42 +507,42 @@ override proc @baseline_instruction_IF_BitTest.build_baseline_intermediate_instr
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_IF_IncDec.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool _ioContinuesInSequence,
-  let @routineKind inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_IF_IncDec.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!_ioContinuesInSequence : Bool,
+  let inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
 //---
-  let @baseline_instruction_FD_base_code baseCode
+  let baseCode : Baseline_instruction_FD_base_code
   if self.mIncrement then
-    baseCode = @baseline_instruction_FD_base_code. incfsz
+    baseCode = Baseline_instruction_FD_base_code. incfsz
   else
-    baseCode = @baseline_instruction_FD_base_code. decfsz
+    baseCode = Baseline_instruction_FD_base_code. decfsz
   end
 //---
   self.mRegisterExpression.resolveBaselineAccess
     (inRegisterTable,
     inConstantMap,
-    ?let @baseline_intermediate_registerExpression intermediateRegisterDescription,
-    ?let @bitSliceTable _bitSliceTable,
+    ?let Baseline_intermediate_registerExpression intermediateRegisterDescription,
+    ?let BitSliceTable _bitSliceTable,
     !?ioUsedRegisters
   )
 //---
-  ioGeneratedInstructionList ++= @baseline_intermediate_instruction_FD (
+  ioGeneratedInstructionList ++= Baseline_intermediate_instruction_FD (
     self.mInstructionLocation,
     baseCode,
     intermediateRegisterDescription,
     self.m_W_isDestination
   )
 //---
-  var @Bool unusedContinuesInSequence = true
+  var unusedContinuesInSequence : Bool = true
   self.mInstruction.build_baseline_intermediate_instructionList
     (inCurrentPage,
     inRoutineMap,
@@ -560,18 +560,18 @@ override proc @baseline_instruction_IF_IncDec.build_baseline_intermediate_instru
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_FOREVER.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32  ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioContinuesInSequence,
-  let @routineKind inRoutineKind,
-  let @Bool _inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_FOREVER.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioContinuesInSequence : Bool,
+  let inRoutineKind : RoutineKind,
+  let _inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
   switch inRoutineKind
   case regularRoutine :
     error self.mInstructionLocation:"a regular routine does not accept the \"forever\" instruction"
@@ -580,9 +580,9 @@ override proc @baseline_instruction_FOREVER.build_baseline_intermediate_instruct
     error self.mInstructionLocation:"an interrupt routine does not accept the \"forever\" instruction"
   end
 //--- Check instruction list does not change bank
-  let @String label0 = ".L" + ioLocalLabelIndex.string
+  let label0 : String = ".L" + ioLocalLabelIndex.string
   ioLocalLabelIndex += 1
-  ioGeneratedInstructionList ++= @baseline_intermediate_pseudo_LABEL (@(label0, self.mInstructionLocation))
+  ioGeneratedInstructionList ++= Baseline_intermediate_pseudo_LABEL (.(label0, self.mInstructionLocation))
   handleBaselineInstructionList (
     inCurrentPage,
     self.mInstructionList,
@@ -598,9 +598,9 @@ override proc @baseline_instruction_FOREVER.build_baseline_intermediate_instruct
     !?ioUsedRegisters
   )
 //--- Generate GOTO to the beginning of the loop
-  ioGeneratedInstructionList ++= @baseline_intermediate_GOTO (
+  ioGeneratedInstructionList ++= Baseline_intermediate_GOTO (
     self.mInstructionLocation,
-    @(label0, self.mInstructionLocation)
+    .(label0, self.mInstructionLocation)
   )
 //---
   ioContinuesInSequence = false
@@ -608,22 +608,22 @@ override proc @baseline_instruction_FOREVER.build_baseline_intermediate_instruct
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_STATIC_REPEAT.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32  ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioContinuesInSequence,
-  let @routineKind inRoutineKind,
-  let @Bool _inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters
+override proc Baseline_instruction_STATIC_REPEAT.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioContinuesInSequence : Bool,
+  let inRoutineKind : RoutineKind,
+  let _inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet
 ) {
 //--- Solve immediat expression
-  self.mLowerBoundExpression.eval (inRegisterTable, inConstantMap, ?let @S64 lowerBound, !?ioUsedRegisters)
-  self.mUpperBoundExpression.eval (inRegisterTable, inConstantMap, ?let @S64 upperBound, !?ioUsedRegisters)
+  self.mLowerBoundExpression.eval (inRegisterTable, inConstantMap, ?let S64 lowerBound, !?ioUsedRegisters)
+  self.mUpperBoundExpression.eval (inRegisterTable, inConstantMap, ?let S64 upperBound, !?ioUsedRegisters)
 //---
   if lowerBound > upperBound then
     error self.mInstructionLocation: "lower bound (" + lowerBound + ") greater then upper bound (" + upperBound + ")"
@@ -652,7 +652,7 @@ override proc @baseline_instruction_STATIC_REPEAT.build_baseline_intermediate_in
   end
 //--- Other passes
   var idx = lowerBound + 1
-  loop while (idx <= upperBound) && (@Application.errorCount == 0) do
+  loop while (idx <= upperBound) && (Application.errorCount == 0) do
     var constantMap = inConstantMap
     !?constantMap.insertKey (self.mConstantName, idx)
     handleBaselineInstructionList (
@@ -675,22 +675,22 @@ override proc @baseline_instruction_STATIC_REPEAT.build_baseline_intermediate_in
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_do_while.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioContinuesInSequence,
-  let @routineKind inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_do_while.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioContinuesInSequence : Bool,
+  let inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
 //--- Generate label
-  let @String labelInstructionBegin = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+  let labelInstructionBegin : String = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
 //--- Define label
-  ioGeneratedInstructionList ++= @baseline_intermediate_pseudo_LABEL (@(labelInstructionBegin, self.mInstructionLocation))
+  ioGeneratedInstructionList ++= Baseline_intermediate_pseudo_LABEL (.(labelInstructionBegin, self.mInstructionLocation))
 //--- Repeated instructions
   handleBaselineInstructionList (
     inCurrentPage,
@@ -721,7 +721,7 @@ override proc @baseline_instruction_do_while.build_baseline_intermediate_instruc
         !?ioUsedRegisters
       )
     else
-      let @String nextBranchLabel = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+      let nextBranchLabel : String = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
       w.mCondition.build_intermediate_condition_instructions
         (inCurrentPage,
         inRegisterTable,
@@ -747,32 +747,32 @@ override proc @baseline_instruction_do_while.build_baseline_intermediate_instruc
         inLastInstructionShouldReturn,
         !?ioUsedRegisters
       )
-      ioGeneratedInstructionList ++= @baseline_intermediate_GOTO (
+      ioGeneratedInstructionList ++= Baseline_intermediate_GOTO (
         self.mInstructionLocation,
-        @(labelInstructionBegin, self.mInstructionLocation)
+        .(labelInstructionBegin, self.mInstructionLocation)
       )
-      ioGeneratedInstructionList ++= @baseline_intermediate_pseudo_LABEL (@(nextBranchLabel, self.mInstructionLocation))
+      ioGeneratedInstructionList ++= Baseline_intermediate_pseudo_LABEL (.(nextBranchLabel, self.mInstructionLocation))
     end
   end
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_instruction_structured_if.build_baseline_intermediate_instructionList
-  (let @U32 inCurrentPage,
-  let @baselineRoutineMap inRoutineMap,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 ioLocalLabelIndex,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@String ioListFileContents,
-  ?!@Bool ioContinuesInSequence,
-  let @routineKind inRoutineKind,
-  let @Bool inLastInstructionShouldReturn,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_instruction_structured_if.build_baseline_intermediate_instructionList
+  (let inCurrentPage : U32,
+  let inRoutineMap : BaselineRoutineMap,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioListFileContents : String,
+  ?!ioContinuesInSequence : Bool,
+  let inRoutineKind : RoutineKind,
+  let inLastInstructionShouldReturn : Bool,
+  ?!ioUsedRegisters : StringSet ) {
 //---
-  let @String label_nextCondition = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
-  let @String label_endOfIfinstruction = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+  let label_nextCondition : String = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+  let label_endOfIfinstruction : String = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
 //--- Translate condition
   self.mIfCondition.build_intermediate_condition_instructions
     (inCurrentPage,
@@ -795,19 +795,19 @@ override proc @baseline_instruction_structured_if.build_baseline_intermediate_in
     !?ioLocalLabelIndex,
     !?ioGeneratedInstructionList,
     !?ioListFileContents,
-    ?let @Bool thenContinuesInSequence,
+    ?let Bool thenContinuesInSequence,
     inRoutineKind,
     inLastInstructionShouldReturn,
     !?ioUsedRegisters
   )
 //--- 'else' instructions
   if (self.mElseInstructionList.count > 0) & not inLastInstructionShouldReturn then
-    ioGeneratedInstructionList ++= @baseline_intermediate_GOTO (
+    ioGeneratedInstructionList ++= Baseline_intermediate_GOTO (
       self.mInstructionLocation,
-      @(label_endOfIfinstruction, self.mInstructionLocation)
+      .(label_endOfIfinstruction, self.mInstructionLocation)
     )
   end
-  ioGeneratedInstructionList ++= @baseline_intermediate_pseudo_LABEL (@(label_nextCondition, self.mInstructionLocation))
+  ioGeneratedInstructionList ++= Baseline_intermediate_pseudo_LABEL (.(label_nextCondition, self.mInstructionLocation))
   handleBaselineInstructionList (
     inCurrentPage,
     self.mElseInstructionList,
@@ -817,13 +817,13 @@ override proc @baseline_instruction_structured_if.build_baseline_intermediate_in
     !?ioLocalLabelIndex,
     !?ioGeneratedInstructionList,
     !?ioListFileContents,
-    ?let @Bool elseContinuesInSequence,
+    ?let Bool elseContinuesInSequence,
     inRoutineKind,
     inLastInstructionShouldReturn,
     !?ioUsedRegisters
   )
   if (self.mElseInstructionList.count > 0) & not inLastInstructionShouldReturn then
-    ioGeneratedInstructionList ++= @baseline_intermediate_pseudo_LABEL (@(label_endOfIfinstruction, self.mInstructionLocation))
+    ioGeneratedInstructionList ++= Baseline_intermediate_pseudo_LABEL (.(label_endOfIfinstruction, self.mInstructionLocation))
   end
 //---
   ioContinuesInSequence = thenContinuesInSequence | elseContinuesInSequence
@@ -832,25 +832,25 @@ override proc @baseline_instruction_structured_if.build_baseline_intermediate_in
 //---------------------------------------------------------------------------------------------------
 
 
-override proc @baseline_incDecRegisterInCondition.build_intermediate_condition_instructions
-  (let @U32 _inCurrentPage,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  let @Bool inComplementaryBranch,
-  let @Location inInstructionLocation,
-  let @String inTargetLabel,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_incDecRegisterInCondition.build_intermediate_condition_instructions
+  (let _inCurrentPage : U32,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  let inComplementaryBranch : Bool,
+  let inInstructionLocation : Location,
+  let inTargetLabel : String,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioUsedRegisters : StringSet ) {
   self.mRegisterExpression.resolveBaselineAccess
     (inRegisterTable,
     inConstantMap,
-    ?let @baseline_intermediate_registerExpression intermediateRegisterDescription,
-    ?let @bitSliceTable _bitSliceTable,
+    ?let Baseline_intermediate_registerExpression intermediateRegisterDescription,
+    ?let BitSliceTable _bitSliceTable,
     !?ioUsedRegisters
   )
 //---
-  ioGeneratedInstructionList ++= @baseline_intermediate_incDecRegisterInCondition (
+  ioGeneratedInstructionList ++= Baseline_intermediate_incDecRegisterInCondition (
     inInstructionLocation,
     intermediateRegisterDescription,
     inTargetLabel,
@@ -862,16 +862,16 @@ override proc @baseline_incDecRegisterInCondition.build_intermediate_condition_i
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_negateCondition.build_intermediate_condition_instructions
-  (let @U32 inCurrentPage,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 ioLocalLabelIndex,
-  let @Bool inComplementaryBranch,
-  let @Location inInstructionLocation,
-  let @String inTargetLabel,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_negateCondition.build_intermediate_condition_instructions
+  (let inCurrentPage : U32,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  let inComplementaryBranch : Bool,
+  let inInstructionLocation : Location,
+  let inTargetLabel : String,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioUsedRegisters : StringSet ) {
   self.mCondition.build_intermediate_condition_instructions
     (inCurrentPage,
     inRegisterTable,
@@ -887,16 +887,16 @@ override proc @baseline_negateCondition.build_intermediate_condition_instruction
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_andCondition.build_intermediate_condition_instructions
-  (let @U32 inCurrentPage,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 ioLocalLabelIndex,
-  let @Bool inComplementaryBranch,
-  let @Location inInstructionLocation,
-  let @String inTargetLabel,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@StringSet ioUsedRegisters ) {
+override proc Baseline_andCondition.build_intermediate_condition_instructions
+  (let inCurrentPage : U32,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!ioLocalLabelIndex : U32,
+  let inComplementaryBranch : Bool,
+  let inInstructionLocation : Location,
+  let inTargetLabel : String,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioUsedRegisters : StringSet ) {
   if inComplementaryBranch then
     self.mLeftExpression.build_intermediate_condition_instructions
       (inCurrentPage,
@@ -921,7 +921,7 @@ override proc @baseline_andCondition.build_intermediate_condition_instructions
       !?ioUsedRegisters
     )
   else
-    let @String label0 = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
+    let label0 : String = ".L" + ioLocalLabelIndex.string ; ioLocalLabelIndex += 1
     self.mLeftExpression.build_intermediate_condition_instructions
       (inCurrentPage,
       inRegisterTable,
@@ -944,28 +944,28 @@ override proc @baseline_andCondition.build_intermediate_condition_instructions
       !?ioGeneratedInstructionList,
       !?ioUsedRegisters
     )
-    ioGeneratedInstructionList ++= @baseline_intermediate_pseudo_LABEL (@(label0, inInstructionLocation))
+    ioGeneratedInstructionList ++= Baseline_intermediate_pseudo_LABEL (.(label0, inInstructionLocation))
   end
 }
 
 //---------------------------------------------------------------------------------------------------
 
-override proc @baseline_bitTest_in_structured_if_condition.build_intermediate_condition_instructions
-  (let @U32 _inCurrentPage,
-  let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  ?!@U32 _ioLocalLabelIndex,
-  let @Bool inComplementaryBranch,
-  let @Location inInstructionLocation,
-  let @String inTargetLabel,
-  ?![@baseline_intermediate_instruction] ioGeneratedInstructionList,
-  ?!@StringSet ioUsedRegisters
+override proc Baseline_bitTest_in_structured_if_condition.build_intermediate_condition_instructions
+  (let _inCurrentPage : U32,
+  let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  ?!_ioLocalLabelIndex : U32,
+  let inComplementaryBranch : Bool,
+  let inInstructionLocation : Location,
+  let inTargetLabel : String,
+  ?!ioGeneratedInstructionList : [Baseline_intermediate_instruction],
+  ?!ioUsedRegisters : StringSet
 ) {
   self.mRegisterExpression.resolveBaselineAccess
     (inRegisterTable,
     inConstantMap,
-    ?let @baseline_intermediate_registerExpression intermediateRegisterDescription,
-    ?let @bitSliceTable bitSliceTable,
+    ?let Baseline_intermediate_registerExpression intermediateRegisterDescription,
+    ?let BitSliceTable bitSliceTable,
     !?ioUsedRegisters
   )
   self.mBitNumber.getBitNumber
@@ -975,15 +975,15 @@ override proc @baseline_bitTest_in_structured_if_condition.build_intermediate_co
     bitSliceTable,
     ?let bitNumber
   )
-  ioGeneratedInstructionList ++= @baseline_intermediate_instruction_BitTestSkip (
+  ioGeneratedInstructionList ++= Baseline_intermediate_instruction_BitTestSkip (
     inInstructionLocation,
     inComplementaryBranch,
     intermediateRegisterDescription,
     bitNumber
   )
-  ioGeneratedInstructionList ++= @baseline_intermediate_GOTO (
+  ioGeneratedInstructionList ++= Baseline_intermediate_GOTO (
     inInstructionLocation,
-    @(inTargetLabel, inInstructionLocation)
+    .(inTargetLabel, inInstructionLocation)
   )
 }
 

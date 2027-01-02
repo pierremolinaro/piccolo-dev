@@ -1,20 +1,20 @@
 //----------------------------------------------------------------------------*
 
-struct @cluster {
-  public let [@ipic18Block] mBlockList
+struct Cluster {
+  public let mBlockList : [Ipic18Block]
 }
 
 //----------------------------------------------------------------------------*
 
-map @neededConversionForClusterOrder {
-  public let @U32 mConversions
+map NeededConversionForClusterOrder {
+  public let mConversions : U32
   #insertSetter insertKey #errorMessage "the '%K' key is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' key is not declared"
+  #searchProc searchKey #errorMessage "the '%K' key is not declared"
 }
 
 //----------------------------------------------------------------------------*
 
-func sortKey (?let [@cluster] inClusterList ) -> @String {
+func sortKey (?let inClusterList : [Cluster] ) -> String {
   result = ""
   for b in inClusterList
   do
@@ -27,34 +27,34 @@ func sortKey (?let [@cluster] inClusterList ) -> @String {
 //----------------------------------------------------------------------------*
 
 proc perform_cluster_ordering
-  (let [@cluster] inInitialClusterList,
-  ?![@ipic18Block] ioBlockList,
-  ?!@String ioListFileContents ) {
-  let @Bool optimize = @buildOptionValue.performOptimizations
-    & (@buildOptionValue.performOptimizations | @buildOptionValue.optimizationFlags.containsCharacter ('B'))
-    & not @buildOptionValue.doNotReorderCluster
+  (let inInitialClusterList : [Cluster],
+  ?!ioBlockList : [Ipic18Block],
+  ?!ioListFileContents : String ) {
+  let optimize : Bool = BuildOptionValue.performOptimizations
+    & (BuildOptionValue.performOptimizations | BuildOptionValue.optimizationFlags.containsCharacter ('B'))
+    & not BuildOptionValue.doNotReorderCluster
   if not optimize then
-    ioListFileContents += "Option '--" + @buildOptionInvocationString.doNotReorderCluster + "': this optimization is not performed.n\n"
+    ioListFileContents += "Option '--" + BuildOptionInvocationString.doNotReorderCluster + "': this optimization is not performed.n\n"
   else
-    let @U32 clusterCount = inInitialClusterList.count
+    let clusterCount : U32 = inInitialClusterList.count
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
     ioListFileContents += "*" + "CLUSTER ORDERING OPTIMIZATION".leftAndRightPadding (117, ' ') + "*\n"
     ioListFileContents += "".leftAndRightPadding (119, '*') + "\n\n"
-    let @String s = "Cluster ordering optimization (" + clusterCount + " cluster" + if clusterCount > 1 then "s" else "" end + "):\n"
+    let s : String = "Cluster ordering optimization (" + clusterCount + " cluster" + if clusterCount > 1 then "s" else "" end + "):\n"
     ioListFileContents += s + "\n"
   //---
     print (s)
   //------------------- Optimization loop
-    var [@cluster] clusterList = inInitialClusterList
-    var neededConversionForClusterOrder =@neededConversionForClusterOrder ()
-    var @Bool continue = true
-    var @U32 pass = 0
+    var clusterList : [Cluster] = inInitialClusterList
+    var neededConversionForClusterOrder =NeededConversionForClusterOrder ()
+    var continue : Bool = true
+    var pass : U32 = 0
     loop while continue do
       pass += 1
       ioListFileContents += "Pass " + pass + ":\n"
     //--- Build working block list and symbol table
-      var workingBlockList =[@ipic18Block] ()
-      var symbolTable =@symbolTableForClusterOrdering ()
+      var workingBlockList =[Ipic18Block] ()
+      var symbolTable =SymbolTableForClusterOrdering ()
       for bl in clusterList do(clusterIndex)
         workingBlockList += bl.mBlockList
         for b in bl.mBlockList do
@@ -62,11 +62,11 @@ proc perform_cluster_ordering
         end
       end
     //--- Add symbols from last relocatable blocks
-      let @U32 insertionIdx = workingBlockList.count
+      let insertionIdx : U32 = workingBlockList.count
       for > b in ioBlockList while continue do
-        continue = b.mAddress != @U32. max
+        continue = b.mAddress != U32. max
         if continue then
-          !?symbolTable.insertKey (b.mLabel, @U32. max)
+          !?symbolTable.insertKey (b.mLabel, U32. max)
           !?workingBlockList.insert (b, !at: insertionIdx)
         end
       end
@@ -74,14 +74,14 @@ proc perform_cluster_ordering
       ipic18RelativeBranchOverflow (
         workingBlockList,
         ioBlockList, // For entering absolute labels
-        ?let @branchOverflowMap overflowMap
+        ?let BranchOverflowMap overflowMap
       )
-      var @U32 overflowCount = 0
+      var overflowCount : U32 = 0
       for (key, overflowList) in overflowMap.dictionary do
         for e in overflowList do
           overflowCount += 1
-          symbolTable.searchKey (key.nowhere, ?let @U32 sourceCluster)
-          symbolTable.searchKey (e.nowhere, ?let @U32 targetCluster)
+          symbolTable.searchKey (key.nowhere, ?let U32 sourceCluster)
+          symbolTable.searchKey (e.nowhere, ?let U32 targetCluster)
           ioListFileContents += "  " + key + " (cluster #" + sourceCluster + ") --> " + e + " (cluster #" + targetCluster + ")\n"
         end
       end
@@ -89,7 +89,7 @@ proc perform_cluster_ordering
         sortKey (clusterList).nowhere,
         overflowCount
       )
-      var @String s = "  Pass " + pass + ": "
+      var s : String = "  Pass " + pass + ": "
       if overflowCount == 0 then
         s += "no branch overflow"
       elsif overflowCount == 1 then
@@ -99,19 +99,19 @@ proc perform_cluster_ordering
       end
       print (s)
     //--- Correction
-      var @Bool correctionLoop = true
+      var correctionLoop : Bool = true
       for (key, overflowList) in overflowMap.dictionary while correctionLoop do
         for e in overflowList while correctionLoop do
-          symbolTable.searchKey (e.nowhere, ?let @U32 targetCluster)
-          if targetCluster != @U32. max then
-            symbolTable.searchKey (key.nowhere, ?let @U32 sourceCluster)
+          symbolTable.searchKey (e.nowhere, ?let U32 targetCluster)
+          if targetCluster != U32. max then
+            symbolTable.searchKey (key.nowhere, ?let U32 sourceCluster)
             if (sourceCluster + 1) == targetCluster then
               correctionLoop = false
               continue = true
               !?clusterList.remove (?let lastCluster, !at: targetCluster)
               !?clusterList.remove (?let firstCluster, !at: sourceCluster)
-              !?clusterList.insert (@(firstCluster.mBlockList + lastCluster.mBlockList), !at: sourceCluster)
-              let @String m = "merge #" + targetCluster + " into #" + sourceCluster + "]"
+              !?clusterList.insert (.(firstCluster.mBlockList + lastCluster.mBlockList), !at: sourceCluster)
+              let m : String = "merge #" + targetCluster + " into #" + sourceCluster + "]"
               ioListFileContents += "  --> " + m + "\n"
               print (" -> " + m)
             elsif sourceCluster == (targetCluster + 1) then
@@ -119,31 +119,31 @@ proc perform_cluster_ordering
               continue = true
               !?clusterList.remove (?let lastCluster, !at: sourceCluster)
               !?clusterList.remove (?let firstCluster, !at: targetCluster)
-              !?clusterList.insert (@(firstCluster.mBlockList + lastCluster.mBlockList),!at: targetCluster)
-              let @String m = "merge #" + sourceCluster + " into #" + targetCluster + "]"
+              !?clusterList.insert (.(firstCluster.mBlockList + lastCluster.mBlockList),!at: targetCluster)
+              let m : String = "merge #" + sourceCluster + " into #" + targetCluster + "]"
               ioListFileContents += "  --> " + m + "\n"
               print (" -> " + m)
             elsif sourceCluster < targetCluster then
-              var [@cluster] candidate = clusterList
+              var candidate : [Cluster] = clusterList
               !?candidate.remove (?let b, !at: targetCluster)
               !?candidate.insert (b, !at: (targetCluster + sourceCluster) / 2)
               if not neededConversionForClusterOrder.contains (sortKey (candidate)) then
                 clusterList = candidate
                 correctionLoop = false
                 continue = true
-                let @String m = "roll up [#" + ((targetCluster + sourceCluster) / 2) + ", #" + targetCluster + "]"
+                let m : String = "roll up [#" + ((targetCluster + sourceCluster) / 2) + ", #" + targetCluster + "]"
                 ioListFileContents += "  --> " + m + "\n"
                 print (" -> " + m)
               end
             elsif sourceCluster > targetCluster then
-              var [@cluster] candidate = clusterList
+              var candidate : [Cluster] = clusterList
               !?candidate.remove (?let b, !at: sourceCluster)
               !?candidate.insert (b, !at: (targetCluster + sourceCluster) / 2)
               if not neededConversionForClusterOrder.contains (sortKey (candidate)) then
                 clusterList = candidate
                 correctionLoop = false
                 continue = true
-                let @String m = "roll up [#" + targetCluster+ ", #" + ((targetCluster + sourceCluster) / 2) + "]"
+                let m : String = "roll up [#" + targetCluster+ ", #" + ((targetCluster + sourceCluster) / 2) + "]"
                 ioListFileContents += "  --> " + m + "\n"
                 print (" -> " + m)
               end
@@ -156,11 +156,11 @@ proc perform_cluster_ordering
     print ("\n")
     ioListFileContents += "\n"
   //---------------------------------- Build the new ordered block list
-    var newBlockList =[@ipic18Block] ()
+    var newBlockList =[Ipic18Block] ()
   //--- First insert absolute blocks from 0
     continue = true
     for b in ioBlockList while continue do
-      continue = b.mAddress != @U32.max
+      continue = b.mAddress != U32.max
       if continue then
         newBlockList ++= b
       end
@@ -170,10 +170,10 @@ proc perform_cluster_ordering
       newBlockList += b.mBlockList
     end
   //--- Insert absolute blocks from the end
-    let @U32 insertionIndex = newBlockList.count
+    let insertionIndex : U32 = newBlockList.count
     continue = true
     for > b in ioBlockList while continue do
-      continue = b.mAddress != @U32.max
+      continue = b.mAddress != U32.max
       if continue then
         !?newBlockList.insert (b, !at: insertionIndex)
       end

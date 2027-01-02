@@ -10,15 +10,15 @@
 
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @pic18RegisterComparison.mnemonic (as function)
+//  Extension func Pic18RegisterComparison.mnemonic (as function)
 //--------------------------------------------------------------------------------------------------
 
-class GGS_String extensionGetter_mnemonic (const class GGS_pic_31__38_RegisterComparison & inObject,
+class GGS_String extensionGetter_mnemonic (const class GGS_Pic_31__38_RegisterComparison & inObject,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//  Extension func @FA_instruction_base_code.mnemonic (as function)
+//  Extension func FA_instruction_base_code.mnemonic (as function)
 //--------------------------------------------------------------------------------------------------
 
 class GGS_String extensionGetter_mnemonic (const class GGS_FA_5F_instruction_5F_base_5F_code & inObject,
@@ -26,19 +26,19 @@ class GGS_String extensionGetter_mnemonic (const class GGS_FA_5F_instruction_5F_
                                            COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Abstract extension proc @pic18PiccoloSimpleInstruction.analyzeSimpleInstruction
+//   Abstract extension proc Pic18PiccoloSimpleInstruction.analyzeSimpleInstruction
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_analyzeSimpleInstruction (class cPtr_pic_31__38_PiccoloSimpleInstruction * inObject,
+void callExtensionMethod_analyzeSimpleInstruction (class cPtr_Pic_31__38_PiccoloSimpleInstruction * inObject,
                                                    const class GGS_U_33__32_ constin__5F_inAccessBankSplitOffset,
-                                                   const class GGS_routineMap constin__5F_inRoutineMap,
-                                                   const class GGS_registerTable constin__5F_inRegisterTable,
-                                                   const class GGS_pic_31__38__5F_dataMap constin__5F_inDataMap,
-                                                   const class GGS_constantMap constin__5F_inConstantMap,
+                                                   const class GGS_RoutineMap constin__5F_inRoutineMap,
+                                                   const class GGS_RegisterTable constin__5F_inRegisterTable,
+                                                   const class GGS_Pic_31__38__5F_dataMap constin__5F_inDataMap,
+                                                   const class GGS_ConstantMap constin__5F_inConstantMap,
                                                    class GGS_U_33__32_ & io__5F_ioCurrentBank,
                                                    const class GGS_Bool constin__5F_inShouldPreserveBSR,
                                                    class GGS_StringSet & io_ioUsedRegisters,
-                                                   class GGS_ipic_31__38_SequentialInstruction & out_outInstruction,
+                                                   class GGS_Ipic_31__38_SequentialInstruction & out_outInstruction,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
@@ -52,19 +52,19 @@ class cGrammar_piccoloDevice_5F_grammar : public cParser_piccoloDevice_5F_syntax
   public: virtual void nt_start_5F_symbol_indexing (Lexique_piccoloDevice_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_start_5F_symbol_ (GGS_piccoloDeviceModel & outArgument0,
+  public: virtual void nt_start_5F_symbol_ (GGS_PiccoloDeviceModel & outArgument0,
                                             Lexique_piccoloDevice_5F_lexique * inCompiler) ;
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
                                                  GGS_LocatedString inFileName,
-                                                 GGS_piccoloDeviceModel & outArgument0
+                                                 GGS_PiccoloDeviceModel & outArgument0
                                                  COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_String inSourceString,
                                                     GGS_String inNameString,
-                                                    GGS_piccoloDeviceModel & outArgument0
+                                                    GGS_PiccoloDeviceModel & outArgument0
                                                     COMMA_LOCATION_ARGS) ;
 
 //--- Indexing
@@ -115,13 +115,13 @@ class cGrammar_piccoloDevice_5F_grammar : public cParser_piccoloDevice_5F_syntax
 //--------------------------------------------------------------------------------------------------
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @baseline_intermediate_GOTO.optimizeGOTO
+//   Extension proc Baseline_intermediate_GOTO.optimizeGOTO
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_optimizeGOTO (class cPtr_baseline_5F_intermediate_5F_GOTO * inObject,
-                                       const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
+void callExtensionMethod_optimizeGOTO (class cPtr_Baseline_5F_intermediate_5F_GOTO * inObject,
+                                       const class GGS_BaselineSymbolTableForOptimizations constin_inSymbolTable,
                                        const class GGS_U_33__32_ constin_inLineIndex,
-                                       class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
+                                       class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
                                        class GGS_String & io_ioListFileContents,
                                        class GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
@@ -132,8 +132,8 @@ void callExtensionMethod_optimizeGOTO (class cPtr_baseline_5F_intermediate_5F_GO
 //--------------------------------------------------------------------------------------------------
 
 void routine_findBaselineFirstInstructionFromAddress_3F__3F__21_ (const class GGS_U_33__32_ constinArgument0,
-                                                                  const class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ constinArgument1,
-                                                                  class GGS_baseline_5F_intermediate_5F_instruction & outArgument2,
+                                                                  const class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ constinArgument1,
+                                                                  class GGS_Baseline_5F_intermediate_5F_instruction & outArgument2,
                                                                   Compiler * inCompiler
                                                                   COMMA_LOCATION_ARGS) ;
 
@@ -142,71 +142,71 @@ void routine_findBaselineFirstInstructionFromAddress_3F__3F__21_ (const class GG
 //--------------------------------------------------------------------------------------------------
 
 void routine_findBaselineFirstInstructionOrLabelFromAddress_3F__3F__21__21_ (const class GGS_U_33__32_ constinArgument0,
-                                                                             const class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ constinArgument1,
-                                                                             class GGS_baseline_5F_intermediate_5F_instruction & outArgument2,
+                                                                             const class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ constinArgument1,
+                                                                             class GGS_Baseline_5F_intermediate_5F_instruction & outArgument2,
                                                                              class GGS_StringSet & outArgument3,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @baseline_intermediate_JUMP.optimizeJUMP
+//   Extension proc Baseline_intermediate_JUMP.optimizeJUMP
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_optimizeJUMP (class cPtr_baseline_5F_intermediate_5F_JUMP * inObject,
-                                       const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
+void callExtensionMethod_optimizeJUMP (class cPtr_Baseline_5F_intermediate_5F_JUMP * inObject,
+                                       const class GGS_BaselineSymbolTableForOptimizations constin_inSymbolTable,
                                        const class GGS_U_33__32_ constin_inLineIndex,
-                                       class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
+                                       class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
                                        class GGS_String & io_ioListFileContents,
                                        class GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @baseline_intermediate_CALL.optimizeCALL
+//   Extension proc Baseline_intermediate_CALL.optimizeCALL
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_optimizeCALL (class cPtr_baseline_5F_intermediate_5F_CALL * inObject,
-                                       const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
+void callExtensionMethod_optimizeCALL (class cPtr_Baseline_5F_intermediate_5F_CALL * inObject,
+                                       const class GGS_BaselineSymbolTableForOptimizations constin_inSymbolTable,
                                        const class GGS_U_33__32_ constin_inLineIndex,
-                                       class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
+                                       class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
                                        class GGS_String & io_ioListFileContents,
                                        class GGS_Bool & io_ioOptimizationsDone,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @baseline_intermediate_JSR.optimizeJSR
+//   Extension proc Baseline_intermediate_JSR.optimizeJSR
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_optimizeJSR (class cPtr_baseline_5F_intermediate_5F_JSR * inObject,
-                                      const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
+void callExtensionMethod_optimizeJSR (class cPtr_Baseline_5F_intermediate_5F_JSR * inObject,
+                                      const class GGS_BaselineSymbolTableForOptimizations constin_inSymbolTable,
                                       const class GGS_U_33__32_ constin_inLineIndex,
-                                      class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
+                                      class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
                                       class GGS_String & io_ioListFileContents,
                                       class GGS_Bool & io_ioOptimizationsDone,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @baseline_intermediate_pseudo_BEGIN_ROUTINE.optimizeBEGIN_ROUTINE
+//   Extension proc Baseline_intermediate_pseudo_BEGIN_ROUTINE.optimizeBEGIN_ROUTINE
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_optimizeBEGIN_5F_ROUTINE (class cPtr_baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE * inObject,
+void callExtensionMethod_optimizeBEGIN_5F_ROUTINE (class cPtr_Baseline_5F_intermediate_5F_pseudo_5F_BEGIN_5F_ROUTINE * inObject,
                                                    const class GGS_U_33__32_ constin_inLineIndex,
-                                                   class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
+                                                   class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
                                                    class GGS_String & io_ioListFileContents,
                                                    class GGS_Bool & io_ioOptimizationsDone,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
 
 //--------------------------------------------------------------------------------------------------
-//   Extension proc @baseline_intermediate_incDecRegisterInCondition.optimizeTestDecInc
+//   Extension proc Baseline_intermediate_incDecRegisterInCondition.optimizeTestDecInc
 //--------------------------------------------------------------------------------------------------
 
-void callExtensionMethod_optimizeTestDecInc (class cPtr_baseline_5F_intermediate_5F_incDecRegisterInCondition * inObject,
-                                             const class GGS_baselineSymbolTableForOptimizations constin_inSymbolTable,
+void callExtensionMethod_optimizeTestDecInc (class cPtr_Baseline_5F_intermediate_5F_incDecRegisterInCondition * inObject,
+                                             const class GGS_BaselineSymbolTableForOptimizations constin_inSymbolTable,
                                              const class GGS_U_33__32_ constin_inLineIndex,
-                                             class GGS__5B_baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
+                                             class GGS__5B_Baseline_5F_intermediate_5F_instruction_5D_ & io_ioGeneratedInstructionList,
                                              class GGS_String & io_ioListFileContents,
                                              class GGS_Bool & io_ioOptimizationsDone,
                                              Compiler * inCompiler
@@ -223,7 +223,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_condition_5F_expression_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_condition_5F_expression_ (GGS_baseline_5F_conditionExpression & outArgument0,
+  public: virtual void nt_baseline_5F_condition_5F_expression_ (GGS_Baseline_5F_conditionExpression & outArgument0,
                                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'baseline_condition_factor' non terminal
@@ -231,7 +231,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_condition_5F_factor_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_condition_5F_factor_ (GGS_baseline_5F_conditionExpression & outArgument0,
+  public: virtual void nt_baseline_5F_condition_5F_factor_ (GGS_Baseline_5F_conditionExpression & outArgument0,
                                                             Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'baseline_condition_term' non terminal
@@ -239,7 +239,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_condition_5F_term_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_condition_5F_term_ (GGS_baseline_5F_conditionExpression & outArgument0,
+  public: virtual void nt_baseline_5F_condition_5F_term_ (GGS_Baseline_5F_conditionExpression & outArgument0,
                                                           Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'baseline_instruction_list' non terminal
@@ -247,8 +247,8 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_instruction_5F_list_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_instruction_5F_list_ (GGS__5B_baseline_5F_instruction_5D_ & outArgument0,
-                                                            GGS_labelMap & ioArgument1,
+  public: virtual void nt_baseline_5F_instruction_5F_list_ (GGS__5B_Baseline_5F_instruction_5D_ & outArgument0,
+                                                            GGS_LabelMap & ioArgument1,
                                                             Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'baseline_routine_definition' non terminal
@@ -256,7 +256,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_routine_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_routine_5F_definition_ (GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
+  public: virtual void nt_baseline_5F_routine_5F_definition_ (GGS__5B_Baseline_5F_routineDefinition_5D_ & ioArgument0,
                                                               Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'baseline_simple_instruction' non terminal
@@ -264,7 +264,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_simple_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_simple_5F_instruction_ (GGS_baseline_5F_instruction & outArgument0,
+  public: virtual void nt_baseline_5F_simple_5F_instruction_ (GGS_Baseline_5F_instruction & outArgument0,
                                                               Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'baseline_structured_if_instruction' non terminal
@@ -273,8 +273,8 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
 
 //----------- '' label
   public: virtual void nt_baseline_5F_structured_5F_if_5F_instruction_ (const GGS_LocatedString inArgument0,
-                                                                        GGS_baseline_5F_instruction & outArgument1,
-                                                                        GGS_labelMap & ioArgument2,
+                                                                        GGS_Baseline_5F_instruction & outArgument1,
+                                                                        GGS_LabelMap & ioArgument2,
                                                                         Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'baseline_structured_instruction' non terminal
@@ -282,8 +282,8 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_baseline_5F_structured_5F_instruction_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_baseline_5F_structured_5F_instruction_ (GGS_baseline_5F_instruction & outArgument0,
-                                                                  GGS_labelMap & ioArgument1,
+  public: virtual void nt_baseline_5F_structured_5F_instruction_ (GGS_Baseline_5F_instruction & outArgument0,
+                                                                  GGS_LabelMap & ioArgument1,
                                                                   Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'bit_number_parsing' non terminal
@@ -291,7 +291,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_bit_5F_number_5F_parsing_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_bit_5F_number_5F_parsing_ (GGS_bitNumberExpression & outArgument0,
+  public: virtual void nt_bit_5F_number_5F_parsing_ (GGS_BitNumberExpression & outArgument0,
                                                      Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'configuration_definition' non terminal
@@ -299,7 +299,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_configuration_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_configuration_5F_definition_ (GGS__5B_configDefinition_5D_ & ioArgument0,
+  public: virtual void nt_configuration_5F_definition_ (GGS__5B_ConfigDefinition_5D_ & ioArgument0,
                                                         Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'constant_definition' non terminal
@@ -307,7 +307,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_constant_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_constant_5F_definition_ (GGS__5B_constantDefinition_5D_ & ioArgument0,
+  public: virtual void nt_constant_5F_definition_ (GGS__5B_ConstantDefinition_5D_ & ioArgument0,
                                                    Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'declaration_in_ram' non terminal
@@ -315,7 +315,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_declaration_5F_in_5F_ram_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_declaration_5F_in_5F_ram_ (GGS_declarationInRam & outArgument0,
+  public: virtual void nt_declaration_5F_in_5F_ram_ (GGS_DeclarationInRam & outArgument0,
                                                      Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'immediate_bitwise_factor' non terminal
@@ -323,7 +323,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_immediate_5F_bitwise_5F_factor_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_immediate_5F_bitwise_5F_factor_ (GGS_immediatExpression & outArgument0,
+  public: virtual void nt_immediate_5F_bitwise_5F_factor_ (GGS_ImmediatExpression & outArgument0,
                                                            Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'immediate_bitwise_term' non terminal
@@ -331,7 +331,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_immediate_5F_bitwise_5F_term_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_immediate_5F_bitwise_5F_term_ (GGS_immediatExpression & outArgument0,
+  public: virtual void nt_immediate_5F_bitwise_5F_term_ (GGS_ImmediatExpression & outArgument0,
                                                          Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'immediate_expression' non terminal
@@ -339,7 +339,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_immediate_5F_expression_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_immediate_5F_expression_ (GGS_immediatExpression & outArgument0,
+  public: virtual void nt_immediate_5F_expression_ (GGS_ImmediatExpression & outArgument0,
                                                     Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'immediate_factor' non terminal
@@ -347,7 +347,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_immediate_5F_factor_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_immediate_5F_factor_ (GGS_immediatExpression & outArgument0,
+  public: virtual void nt_immediate_5F_factor_ (GGS_ImmediatExpression & outArgument0,
                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'immediate_primary' non terminal
@@ -355,7 +355,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_immediate_5F_primary_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_immediate_5F_primary_ (GGS_immediatExpression & outArgument0,
+  public: virtual void nt_immediate_5F_primary_ (GGS_ImmediatExpression & outArgument0,
                                                  Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'immediate_term' non terminal
@@ -363,7 +363,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_immediate_5F_term_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_immediate_5F_term_ (GGS_immediatExpression & outArgument0,
+  public: virtual void nt_immediate_5F_term_ (GGS_ImmediatExpression & outArgument0,
                                               Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'optional_w_as_dest' non terminal
@@ -379,7 +379,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_ram_5F_definition_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_ram_5F_definition_ (GGS__5B_ramDefinition_5D_ & ioArgument0,
+  public: virtual void nt_ram_5F_definition_ (GGS__5B_RamDefinition_5D_ & ioArgument0,
                                               Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'register_parsing' non terminal
@@ -387,7 +387,7 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_register_5F_parsing_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_register_5F_parsing_ (GGS_registerExpression & outArgument0,
+  public: virtual void nt_register_5F_parsing_ (GGS_RegisterExpression & outArgument0,
                                                 Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //------------------------------------- 'section_list' non terminal
@@ -395,34 +395,34 @@ class cGrammar_baseline_5F_include_5F_grammar : public cParser_baseline_5F_synta
   public: virtual void nt_section_5F_list_indexing (Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //----------- '' label
-  public: virtual void nt_section_5F_list_ (GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
+  public: virtual void nt_section_5F_list_ (GGS__5B_Baseline_5F_routineDefinition_5D_ & ioArgument0,
                                             GGS__5B_LocatedString_5D_ & ioArgument1,
-                                            GGS__5B_ramDefinition_5D_ & ioArgument2,
+                                            GGS__5B_RamDefinition_5D_ & ioArgument2,
                                             GGS__5B_LocatedString_5D_ & ioArgument3,
-                                            GGS__5B_configDefinition_5D_ & ioArgument4,
-                                            GGS__5B_constantDefinition_5D_ & ioArgument5,
+                                            GGS__5B_ConfigDefinition_5D_ & ioArgument4,
+                                            GGS__5B_ConstantDefinition_5D_ & ioArgument5,
                                             Lexique_piccolo_5F_lexique * inCompiler) ;
 
 //--- Start symbol
   public: static void performSourceFileParsing_ (Compiler * inCompiler,
                                                  GGS_LocatedString inFileName,
-                                                 GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
+                                                 GGS__5B_Baseline_5F_routineDefinition_5D_ & ioArgument0,
                                                  GGS__5B_LocatedString_5D_ & ioArgument1,
-                                                 GGS__5B_ramDefinition_5D_ & ioArgument2,
+                                                 GGS__5B_RamDefinition_5D_ & ioArgument2,
                                                  GGS__5B_LocatedString_5D_ & ioArgument3,
-                                                 GGS__5B_configDefinition_5D_ & ioArgument4,
-                                                 GGS__5B_constantDefinition_5D_ & ioArgument5
+                                                 GGS__5B_ConfigDefinition_5D_ & ioArgument4,
+                                                 GGS__5B_ConstantDefinition_5D_ & ioArgument5
                                                  COMMA_LOCATION_ARGS) ;
 
   public: static void _performSourceStringParsing_ (Compiler * inCompiler,
                                                     GGS_String inSourceString,
                                                     GGS_String inNameString,
-                                                    GGS__5B_baseline_5F_routineDefinition_5D_ & ioArgument0,
+                                                    GGS__5B_Baseline_5F_routineDefinition_5D_ & ioArgument0,
                                                     GGS__5B_LocatedString_5D_ & ioArgument1,
-                                                    GGS__5B_ramDefinition_5D_ & ioArgument2,
+                                                    GGS__5B_RamDefinition_5D_ & ioArgument2,
                                                     GGS__5B_LocatedString_5D_ & ioArgument3,
-                                                    GGS__5B_configDefinition_5D_ & ioArgument4,
-                                                    GGS__5B_constantDefinition_5D_ & ioArgument5
+                                                    GGS__5B_ConfigDefinition_5D_ & ioArgument4,
+                                                    GGS__5B_ConstantDefinition_5D_ & ioArgument5
                                                     COMMA_LOCATION_ARGS) ;
 
 //--- Indexing
@@ -633,7 +633,7 @@ void routine_checkCurrentEmitAddress_3F_ (const class GGS_U_33__32_ constinArgum
 //   Routine print_constant_definition?&
 //--------------------------------------------------------------------------------------------------
 
-void routine_print_5F_constant_5F_definition_3F__26_ (const class GGS_constantMap constinArgument0,
+void routine_print_5F_constant_5F_definition_3F__26_ (const class GGS_ConstantMap constinArgument0,
                                                       class GGS_String & ioArgument1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
@@ -642,7 +642,7 @@ void routine_print_5F_constant_5F_definition_3F__26_ (const class GGS_constantMa
 //   Routine addMidRangeUsedRoutinesFromInstructionList?&
 //--------------------------------------------------------------------------------------------------
 
-void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const class GGS__5B_midrange_5F_instruction_5D_ constinArgument0,
+void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const class GGS__5B_Midrange_5F_instruction_5D_ constinArgument0,
                                                                  class GGS_StringSet & ioArgument1,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
@@ -651,8 +651,8 @@ void routine_addMidRangeUsedRoutinesFromInstructionList_3F__26_ (const class GGS
 //  Function midrange_computeUsedRoutines
 //--------------------------------------------------------------------------------------------------
 
-class GGS_StringSet function_midrange_5F_computeUsedRoutines (const class GGS__5B_midrange_5F_interruptDefinition_5D_ & constinArgument0,
-                                                              const class GGS__5B_midrange_5F_routineDefinition_5D_ & constinArgument1,
+class GGS_StringSet function_midrange_5F_computeUsedRoutines (const class GGS__5B_Midrange_5F_interruptDefinition_5D_ & constinArgument0,
+                                                              const class GGS__5B_Midrange_5F_routineDefinition_5D_ & constinArgument1,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
 

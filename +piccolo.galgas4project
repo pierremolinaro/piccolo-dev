@@ -1,4 +1,4 @@
-#productName : "piccolo"
+#productName : piccolo
 #version : 3.1.10
 
 #build-source-with-extension "piccolo" #grammar pic18_grammar #proc buildProject

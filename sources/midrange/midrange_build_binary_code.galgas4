@@ -1,10 +1,10 @@
 //----------------------------------------------------------------------------*
 
 proc emitMidrangeCodeAtWordAddress
-  (let @U32 inCode,
-  ?!@U32 ioWordAddress,
-  let @midrange_intermediate_instruction inInstruction,
-  ?!@String ioListFileContents ) {
+  (let inCode : U32,
+  ?!ioWordAddress : U32,
+  let inInstruction : Midrange_intermediate_instruction,
+  ?!ioListFileContents : String ) {
   ioListFileContents += "   " + (ioWordAddress * 2).x4String
   ioListFileContents += " " + inCode.x4String + " "
   inInstruction.print (!?ioListFileContents)
@@ -16,10 +16,10 @@ proc emitMidrangeCodeAtWordAddress
 //----------------------------------------------------------------------------*
 
 proc emitMidrangeDirectCodeAtWordAddress
-  (let @U32 inCode,
-  ?!@U32 ioWordAddress,
-  let @String inInstructionDescriptionString,
-  ?!@String ioListFileContents ) {
+  (let inCode : U32,
+  ?!ioWordAddress : U32,
+  let inInstructionDescriptionString : String,
+  ?!ioListFileContents : String ) {
   ioListFileContents += "   " + (ioWordAddress * 2).x4String
   ioListFileContents += " " + inCode.x4String
   ioListFileContents += " " + inInstructionDescriptionString + "\n"
@@ -30,9 +30,9 @@ proc emitMidrangeDirectCodeAtWordAddress
 //----------------------------------------------------------------------------*
 
 proc emitNoMidrangeCodeAtWordAddress
-  (let @U32 inWordAddress,
-  let @midrange_intermediate_instruction inInstruction,
-  ?!@String ioListFileContents ) {
+  (let inWordAddress : U32,
+  let inInstruction : Midrange_intermediate_instruction,
+  ?!ioListFileContents : String ) {
   ioListFileContents += "   " + (inWordAddress * 2).x4String
   ioListFileContents += "      "
   inInstruction.print (!?ioListFileContents)
@@ -41,10 +41,10 @@ proc emitNoMidrangeCodeAtWordAddress
 
 //----------------------------------------------------------------------------*
 
-map @midrange_symbolTable {
-  public let @U32 mRoutineAddress
+map Midrange_symbolTable {
+  public let mRoutineAddress : U32
   #insertSetter insertKey #errorMessage "the '%K' label is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' label is not declared"
+  #searchProc searchKey #errorMessage "the '%K' label is not declared"
 }
 
 //----------------------------------------------------------------------------*
@@ -53,34 +53,34 @@ map @midrange_symbolTable {
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-proc @midrange_intermediate_instruction.enterLabelAtAddress
-  (?!@midrange_symbolTable _ioRoutineSymbolTable,
-  ?!@U32 _ioAddress ) {
+proc Midrange_intermediate_instruction.enterLabelAtAddress
+  (?!_ioRoutineSymbolTable : Midrange_symbolTable,
+  ?!_ioAddress : U32 ) {
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_pseudo_LABEL.enterLabelAtAddress
-  (?!@midrange_symbolTable ioRoutineSymbolTable,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_pseudo_LABEL.enterLabelAtAddress
+  (?!ioRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioAddress : U32 ) {
   !?ioRoutineSymbolTable.insertKey (self.mLabel, ioAddress)
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_ORG.enterLabelAtAddress
-  (?!@midrange_symbolTable _ioRoutineSymbolTable,
-  ?!@U32 ioAddress ) {
+proc Midrange_intermediate_pseudo_ORG.enterLabelAtAddress
+  (?!_ioRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioAddress : U32 ) {
   ioAddress = self.mOrigin
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_actualInstruction.enterLabelAtAddress
-  (?!@midrange_symbolTable _ioRoutineSymbolTable,
-  ?!@U32 ioAddress ) {
+proc Midrange_intermediate_actualInstruction.enterLabelAtAddress
+  (?!_ioRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioAddress : U32 ) {
   ioAddress = ioAddress  + self.instructionLength
 }
 
@@ -90,25 +90,25 @@ proc @midrange_intermediate_actualInstruction.enterLabelAtAddress
 //                                                                            *
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_NULL.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String _ioListFileContents,
-  ?!@U32 _ioAddress ) {
+override proc Midrange_intermediate_NULL.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!_ioListFileContents : String,
+  ?!_ioAddress : U32 ) {
 }
 
 //----------------------------------------------------------------------------*
 
 override
-proc @midrange_intermediate_pseudo_ORG.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+proc Midrange_intermediate_pseudo_ORG.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   ioAddress = self.mOrigin
   setEmitAddress (  self.mOrigin + self.mOrigin )
   emitNoMidrangeCodeAtWordAddress ( ioAddress, self, !?ioListFileContents )
@@ -116,7 +116,7 @@ proc @midrange_intermediate_pseudo_ORG.generateBinaryCodeAtAddress
 
 //----------------------------------------------------*
 
-func @midrange_instruction_FD_base_code.basecode () -> @U32 {
+func Midrange_instruction_FD_base_code.basecode () -> U32 {
   switch self
   case addwf : result = 0x0700
   case andwf : result = 0x0500
@@ -137,15 +137,15 @@ func @midrange_instruction_FD_base_code.basecode () -> @U32 {
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_FD.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_FD.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //--- Emit Code
-  var @U32 code = self.mInstruction_FD_base_code.basecode
+  var code : U32 = self.mInstruction_FD_base_code.basecode
   if not self.m_W_isDestination then
     code = code | 0x80
   end
@@ -155,7 +155,7 @@ override proc @midrange_intermediate_instruction_FD.generateBinaryCodeAtAddress
 
 //----------------------------------------------------*
 
-func @midrange_F_instruction_base_code.baseCode () -> @U32 {
+func Midrange_F_instruction_base_code.baseCode () -> U32 {
   switch self
   case clrf   : result = 0x0180
   case movwf  : result = 0x0080
@@ -164,22 +164,22 @@ func @midrange_F_instruction_base_code.baseCode () -> @U32 {
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_F.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_F.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //--- Emit Code
-  var @U32 code = self.mFinstruction.baseCode
+  var code : U32 = self.mFinstruction.baseCode
   code = code | (self.mRegisterDescription.mRegisterAddress & 127)
   emitMidrangeCodeAtWordAddress ( code, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------*
 
-func @midrange_bit_oriented_op.baseCode () -> @U32 {
+func Midrange_bit_oriented_op.baseCode () -> U32 {
   switch self
   case bcf : result = 0x1000
   case bsf : result = 0x1400
@@ -189,15 +189,15 @@ func @midrange_bit_oriented_op.baseCode () -> @U32 {
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_FB.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_FB.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //--- Emit Code
-  var @U32 code = self.mBitOrientedOp.baseCode
+  var code : U32 = self.mBitOrientedOp.baseCode
   code = code | (self.mRegisterDescription.mRegisterAddress & 127)
   code = code | (self.mBitNumber << 7)
   emitMidrangeCodeAtWordAddress ( code, !?ioAddress, self, !?ioListFileContents )
@@ -205,15 +205,15 @@ override proc @midrange_intermediate_instruction_FB.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_BitTestSkip.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_BitTestSkip.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //--- Emit Code
-  var @U32 code
+  var code : U32
   if self.mSkipIfSet then
     code = 0x1C00 // BTFSS
   else
@@ -227,22 +227,22 @@ override proc @midrange_intermediate_instruction_BitTestSkip.generateBinaryCodeA
 //----------------------------------------------------------------------------*
 
 proc emit_midrange_GOTOinstruction_nocheck
-  (let @String inTargetLabel,
-  let @U32 inTargetAddress,
-  ?!@U32 ioAddress,
-  ?!@String ioListFileContents ) {
-  let @U32 code = 0x2800 | (inTargetAddress & 0x7FF)
+  (let inTargetLabel : String,
+  let inTargetAddress : U32,
+  ?!ioAddress : U32,
+  ?!ioListFileContents : String ) {
+  let code : U32 = 0x2800 | (inTargetAddress & 0x7FF)
   emitMidrangeDirectCodeAtWordAddress ( code, !?ioAddress, "GOTO " + inTargetLabel, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
 proc emit_midrange_GOTOinstruction
-  (let @Location inIntructionLocation,
-  ?!@U32 ioAddress,
-  let @String inTargetLabel,
-  let @U32 inTargetAddress,
-  ?!@String ioListFileContents ) {
+  (let inIntructionLocation : Location,
+  ?!ioAddress : U32,
+  let inTargetLabel : String,
+  let inTargetAddress : U32,
+  ?!ioListFileContents : String ) {
   if ((ioAddress ^ inTargetAddress) & 0xF800) != 0 then
     error inIntructionLocation : "GOTO (from " + ioAddress.hexString + " to " + inTargetAddress.hexString + ") crosses page boundary"
   end
@@ -252,22 +252,22 @@ proc emit_midrange_GOTOinstruction
 //----------------------------------------------------------------------------*
 
 proc emit_midrange_CALLinstruction_nocheck
-  (let @String inTargetLabel,
-  let @U32 inTargetAddress,
-  ?!@U32 ioAddress,
-  ?!@String ioListFileContents ) {
-  let @U32 code = 0x2000 | (inTargetAddress & 0x7FF)
+  (let inTargetLabel : String,
+  let inTargetAddress : U32,
+  ?!ioAddress : U32,
+  ?!ioListFileContents : String ) {
+  let code : U32 = 0x2000 | (inTargetAddress & 0x7FF)
   emitMidrangeDirectCodeAtWordAddress ( code, !?ioAddress, "CALL " + inTargetLabel, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
 proc emit_midrange_CALLinstruction
-  (let @Location inIntructionLocation,
-  ?!@U32 ioAddress,
-  let @String inTargetLabel,
-  let @U32 inTargetAddress,
-  ?!@String ioListFileContents ) {
+  (let inIntructionLocation : Location,
+  ?!ioAddress : U32,
+  let inTargetLabel : String,
+  let inTargetAddress : U32,
+  ?!ioListFileContents : String ) {
   if ((ioAddress ^ inTargetAddress) & 0xF800) != 0 then
     error inIntructionLocation : "CALL (from " + ioAddress.hexString + " to " + inTargetAddress.hexString + ") crosses page boundary"
   end
@@ -276,29 +276,29 @@ proc emit_midrange_CALLinstruction
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_JUMP.generateBinaryCodeAtAddress
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  let @U32 inTotalBankCount,
-  let @midrange_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_JUMP.generateBinaryCodeAtAddress
+  (let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  let inTotalBankCount : U32,
+  let inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //---
-  var usedRegisters =@StringSet ()
+  var usedRegisters =StringSet ()
   inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //--- Get values for PCLATH register
-  let pclath_register = @registerExpression (
-    @LocatedString ("PCLATH", .here),
-    @immediatInteger ( @(0, @Location.here)),
+  let pclath_register = RegisterExpression (
+    LocatedString ("PCLATH", .here),
+    ImmediatInteger ( .(0, Location.here)),
     .here
   )
   pclath_register.resolveMidrangeAccess
     (inTotalBankCount,
-    @U32.max, // Means unknown bank
+    U32.max, // Means unknown bank
     inRegisterTable,
     inConstantMap,
     ?let pclath_ipicregisterdescription,
-    ?*,
+    ?_,
     !?usedRegisters
   )
 //---
@@ -342,13 +342,13 @@ override proc @midrange_intermediate_JUMP.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_GOTO.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_GOTO.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //---
   inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //---
@@ -357,29 +357,29 @@ override proc @midrange_intermediate_GOTO.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_JSR.generateBinaryCodeAtAddress
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  let @U32 inTotalBankCount,
-  let @midrange_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
-  var usedRegisters =@StringSet ()
+override proc Midrange_intermediate_JSR.generateBinaryCodeAtAddress
+  (let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  let inTotalBankCount : U32,
+  let inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
+  var usedRegisters =StringSet ()
 //---
   inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //--- Get values for PCLATH register
-  let pclath_register = @registerExpression (
-    @LocatedString ("PCLATH", @Location.here),
-    @immediatInteger ( @(0, @Location.here)),
+  let pclath_register = RegisterExpression (
+    LocatedString ("PCLATH", Location.here),
+    ImmediatInteger ( .(0, Location.here)),
     .here
   )
   pclath_register.resolveMidrangeAccess
     (inTotalBankCount,
-    @U32.max, // Means unknown bank
+    U32.max, // Means unknown bank
     inRegisterTable,
     inConstantMap,
     ?let pclath_ipicregisterdescription,
-    ?*,
+    ?_,
     !?usedRegisters
   )
 //---
@@ -456,13 +456,13 @@ override proc @midrange_intermediate_JSR.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_CALL.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_CALL.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //---
   inRoutineSymbolTable.searchKey (self.mTargetLabel, ?let targetAddress)
 //---
@@ -471,15 +471,15 @@ override proc @midrange_intermediate_CALL.generateBinaryCodeAtAddress
 
 //----------------------------------------------------*
 
-override proc @midrange_intermediate_incDecRegisterInCondition.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
-  var @U32 code
-  var @String s
+override proc Midrange_intermediate_incDecRegisterInCondition.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
+  var code : U32
+  var s : String
   if self.mIncrement then
     code = 0x0F00 ; s = "INCFSZ"
   else
@@ -496,85 +496,85 @@ override proc @midrange_intermediate_incDecRegisterInCondition.generateBinaryCod
     emit_midrange_GOTOinstruction ( self.mInstructionLocation, !?ioAddress, "$ + 2", ioAddress + 2, !?ioListFileContents )
   end
 //--- Generate GOTO instruction
-  inRoutineSymbolTable.searchKey (@LocatedString ( self.mTargetLabel, @Location.here), ?let targetAddress)
+  inRoutineSymbolTable.searchKey (LocatedString ( self.mTargetLabel, Location.here), ?let targetAddress)
   emit_midrange_GOTOinstruction ( self.mInstructionLocation, !?ioAddress, self.mTargetLabel, targetAddress, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_CLRWDT.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_CLRWDT.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   emitMidrangeCodeAtWordAddress ( 0x0064, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_CLRW.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_CLRW.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   emitMidrangeCodeAtWordAddress ( 0x0100, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_NOP.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_NOP.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   emitMidrangeCodeAtWordAddress ( 0x0000, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_RETURN.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_RETURN.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   emitMidrangeCodeAtWordAddress ( 0x0008, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_RETFIE.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_RETFIE.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   emitMidrangeCodeAtWordAddress ( 0x0009, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_SLEEP.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_SLEEP.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   emitMidrangeCodeAtWordAddress ( 0x0063, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------*
 
-func @midrange_literal_instruction_opcode.baseCode () -> @U32 {
+func Midrange_literal_instruction_opcode.baseCode () -> U32 {
   switch self
   case addlw : result = 0x3E00
   case andlw : result = 0x3900
@@ -588,29 +588,29 @@ func @midrange_literal_instruction_opcode.baseCode () -> @U32 {
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_literalOperation.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_literalOperation.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
 //--- Emit Code
-  var @U32 code = self.mLiteralInstruction.baseCode
+  var code : U32 = self.mLiteralInstruction.baseCode
   code = code | self.mLiteralValue
   emitMidrangeCodeAtWordAddress ( code, !?ioAddress, self, !?ioListFileContents )
 }
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_pseudo_LABEL.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
-  inRoutineSymbolTable.searchKey (self.mLabel, ?let @U32 targetAddress)
+override proc Midrange_intermediate_pseudo_LABEL.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
+  inRoutineSymbolTable.searchKey (self.mLabel, ?let U32 targetAddress)
   if (targetAddress != ioAddress) then
     error self.mLabel: "Internal second pass error: the '" + self.mLabel
     + "' label gets " + ioAddress.hexString + " value in second pass, while it gets "
@@ -621,17 +621,17 @@ override proc @midrange_intermediate_pseudo_LABEL.generateBinaryCodeAtAddress
 
 //----------------------------------------------------------------------------*
 
-override proc @midrange_intermediate_instruction_MNOP.generateBinaryCodeAtAddress
-  (let @registerTable _inRegisterTable,
-  let @constantMap _inConstantMap,
-  let @U32 _inTotalBankCount,
-  let @midrange_symbolTable _inRoutineSymbolTable,
-  ?!@String ioListFileContents,
-  ?!@U32 ioAddress ) {
+override proc Midrange_intermediate_instruction_MNOP.generateBinaryCodeAtAddress
+  (let _inRegisterTable : RegisterTable,
+  let _inConstantMap : ConstantMap,
+  let _inTotalBankCount : U32,
+  let _inRoutineSymbolTable : Midrange_symbolTable,
+  ?!ioListFileContents : String,
+  ?!ioAddress : U32 ) {
   if self.mOccurrenceFactor.u32 == 0 then
     warning self.mOccurrenceFactor: "No generated code"
   end
-  var @U32 idx = 0
+  var idx : U32 = 0
   loop while idx < self.mOccurrenceFactor.u32
   do
     emitMidrangeDirectCodeAtWordAddress ( 0x0000, !?ioAddress, "NOP", !?ioListFileContents )
@@ -646,21 +646,21 @@ override proc @midrange_intermediate_instruction_MNOP.generateBinaryCodeAtAddres
 //----------------------------------------------------------------------------*
 
 proc build_midrange_ipic_binary_code
-  (let @registerTable inRegisterTable,
-  let @constantMap inConstantMap,
-  let @U32 inTotalBankCount,
-  let [@midrange_intermediate_instruction] inGeneratedInstructionList,
-  let @U32 inROMsize,
-  let @actualConfigurationMap inActualConfigurationMap,
-  ?!@String ioListFileContents,
-  !@U32 outUsedROMsize ) {
+  (let inRegisterTable : RegisterTable,
+  let inConstantMap : ConstantMap,
+  let inTotalBankCount : U32,
+  let inGeneratedInstructionList : [Midrange_intermediate_instruction],
+  let inROMsize : U32,
+  let inActualConfigurationMap : ActualConfigurationMap,
+  ?!ioListFileContents : String,
+  !outUsedROMsize : U32 ) {
 //-------------------------------- First pass: build label map
-  var symbolTable =@midrange_symbolTable ()
-  var @U32 currentAddress = 0
+  var symbolTable =Midrange_symbolTable ()
+  var currentAddress : U32 = 0
   for i in  inGeneratedInstructionList do
     i.enterLabelAtAddress (!?symbolTable, !?currentAddress)
   end
-  let @U32 lastAddressForFirstPass = currentAddress
+  let lastAddressForFirstPass : U32 = currentAddress
   outUsedROMsize = currentAddress
 //-------------------------------- Second pass: generate code
   ioListFileContents += "".leftAndRightPadding (119, '*') + "\n"
@@ -682,11 +682,11 @@ proc build_midrange_ipic_binary_code
     checkCurrentEmitAddress ( currentAddress * 2 )
   end
   if lastAddressForFirstPass != currentAddress then
-    error @Location.here: "Internal second pass error: the last address gets " + currentAddress.hexString
+    error Location.here: "Internal second pass error: the last address gets " + currentAddress.hexString
     + " value in second pass, while it gets "
     + lastAddressForFirstPass.hexString + " value in first pass"
   elsif lastAddressForFirstPass > inROMsize then
-    error @Location.here: "Program too large: " + lastAddressForFirstPass.string
+    error Location.here: "Program too large: " + lastAddressForFirstPass.string
     + " bytes (rom size is "
     + inROMsize.string + " bytes)"
   end

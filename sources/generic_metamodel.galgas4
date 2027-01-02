@@ -1,36 +1,36 @@
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-map @bitSliceTable {
-  public let @U32 mSliceIndex
-  public let @U32 mSliceSize
+map BitSliceTable {
+  public let mSliceIndex : U32
+  public let mSliceSize : U32
   #insertSetter insertKey #errorMessage "the '%K' slice is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' slice is not declared"
+  #searchProc searchKey #errorMessage "the '%K' slice is not declared"
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @registerExpression {
-  public let @LocatedString mRegisterName
-  public let @immediatExpression mOffset
-  public let @Location mEndOfOffsetExpression
+class RegisterExpression {
+  public let mRegisterName : LocatedString
+  public let mOffset : ImmediatExpression
+  public let mEndOfOffsetExpression : Location
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-abstract class @declarationInRam {
+abstract class DeclarationInRam {
 
-  abstract proc handleDeclaration (let @constantMap inConstantMap,
-                                   ?!@StringSet ioUsedRegisters,
-                                   ?!@ramBankTable ioRamBank,
-                                   ?!@registerTable ioRegisterTable,
-                                   let @LocatedString inCurrentRamBank,
-                                   ?!@declaredByteMap ioDeclaredByteMap)
+  abstract proc handleDeclaration (let inConstantMap : ConstantMap,
+                                   ?!ioUsedRegisters : StringSet,
+                                   ?!ioRamBank : RamBankTable,
+                                   ?!ioRegisterTable : RegisterTable,
+                                   let inCurrentRamBank : LocatedString,
+                                   ?!ioDeclaredByteMap : DeclaredByteMap)
 
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-enum @registerProtection {
+enum RegisterProtection {
   case publicRegister
   case protectedRegister
   case privateRegister
@@ -38,252 +38,252 @@ enum @registerProtection {
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @byteDeclarationInRam : @declarationInRam {
-  public let @LocatedString mName
-  public let @immediatExpression mSizeExpression
-  public let @bitSliceTable mBitSliceTable
-  public let @String mBitDefinitionString
-  public let @registerProtection mProtection
+class ByteDeclarationInRam : DeclarationInRam {
+  public let mName : LocatedString
+  public let mSizeExpression : ImmediatExpression
+  public let mBitSliceTable : BitSliceTable
+  public let mBitDefinitionString : String
+  public let mProtection : RegisterProtection
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @ramDefinition {
-  public let @LocatedString mBankName
-  public let [@declarationInRam] mDeclaration
+struct RamDefinition {
+  public let mBankName : LocatedString
+  public let mDeclaration : [DeclarationInRam]
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @configSetting {
-  public let @LocatedString mSettingName
-  public let @LocatedString mSettingValue
+struct ConfigSetting {
+  public let mSettingName : LocatedString
+  public let mSettingValue : LocatedString
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @configDefinition {
-  public let @Location mDefinitionLocation
-  public let [@configSetting] mSettingList
+struct ConfigDefinition {
+  public let mDefinitionLocation : Location
+  public let mSettingList : [ConfigSetting]
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-abstract class @immediatExpression {
+abstract class ImmediatExpression {
 
-  abstract proc eval (let @registerTable inRegisterTable,
-                      let @constantMap inConstantMap,
-                      !@S64 outResult,
-                      ?!@StringSet ioUsedRegisters)
+  abstract proc eval (let inRegisterTable : RegisterTable,
+                      let inConstantMap : ConstantMap,
+                      !outResult : S64,
+                      ?!ioUsedRegisters : StringSet)
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @immediatLocatedExpression {
-  public let @immediatExpression mExpression
-  public let @Location mErrorLocation
+struct ImmediatLocatedExpression {
+  public let mExpression : ImmediatExpression
+  public let mErrorLocation : Location
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatInteger : @immediatExpression {
-  public let @LocatedU32 mValue
+class ImmediatInteger : ImmediatExpression {
+  public let mValue : LocatedU32
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatRegister : @immediatExpression {
-  public let @registerExpression mRegister
+class ImmediatRegister : ImmediatExpression {
+  public let mRegister : RegisterExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatAdd : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatAdd : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatSub : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatSub : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatMul : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatMul : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatDiv : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatDiv : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatMod : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatMod : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatOr : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatOr : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatAnd : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatAnd : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatXor : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatXor : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatLeftShift : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatLeftShift : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatRightShift : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatRightShift : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatEqualTest : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatEqualTest : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatNotEqualTest : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatNotEqualTest : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatGreaterTest : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatGreaterTest : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatGreaterOrEqualTest : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatGreaterOrEqualTest : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatLowerTest : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatLowerTest : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatLowerOrEqualTest : @immediatExpression {
-  public let @immediatExpression mLeftExpression
-  public let @immediatExpression mRightExpression
+class ImmediatLowerOrEqualTest : ImmediatExpression {
+  public let mLeftExpression : ImmediatExpression
+  public let mRightExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatNegate : @immediatExpression {
-  public let @immediatExpression mExpression
+class ImmediatNegate : ImmediatExpression {
+  public let mExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatComplement : @immediatExpression {
-  public let @immediatExpression mExpression
+class ImmediatComplement : ImmediatExpression {
+  public let mExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @immediatSliceExpression {
-  public let @LocatedString mSliceName
-  public let @immediatExpression mExpression
+struct ImmediatSliceExpression {
+  public let mSliceName : LocatedString
+  public let mExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @immediatSlice : @immediatExpression {
-  public let @LocatedString mRegisterName
-  public let [@immediatSliceExpression] mSliceExpressionList
+class ImmediatSlice : ImmediatExpression {
+  public let mRegisterName : LocatedString
+  public let mSliceExpressionList : [ImmediatSliceExpression]
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-struct @constantDefinition {
-  public let @LocatedString mConstantName
-  public let @immediatExpression mExpression
+struct ConstantDefinition {
+  public let mConstantName : LocatedString
+  public let mExpression : ImmediatExpression
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-map @actualConfigurationMap {
-  public let @U32 mRegisterAddress
-  public let @U32 mRegisterValue
+map ActualConfigurationMap {
+  public let mRegisterAddress : U32
+  public let mRegisterValue : U32
   #insertSetter insertKey #errorMessage "the '%K' configuration register is already declared in %L"
-  #searchMethod searchKey #errorMessage "the '%K' configuration register is not declared"
+  #searchProc searchKey #errorMessage "the '%K' configuration register is not declared"
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-abstract class @bitNumberExpression {
+abstract class BitNumberExpression {
 
-  abstract proc getBitNumber (let @registerTable inRegisterTable,
-                              let @constantMap inConstantMap,
-                              ?!@StringSet ioUsedRegisters,
-                              let @bitSliceTable inBitSliceTable,
-                              !@U32 outBitNumber)
+  abstract proc getBitNumber (let inRegisterTable : RegisterTable,
+                              let inConstantMap : ConstantMap,
+                              ?!ioUsedRegisters : StringSet,
+                              let inBitSliceTable : BitSliceTable,
+                              !outBitNumber : U32)
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @bitNumberLiteralExpression : @bitNumberExpression {
-  public let @immediatExpression mBitNumberLiteralExpression
-  public let @Location mEndOfExpression
+class BitNumberLiteralExpression : BitNumberExpression {
+  public let mBitNumberLiteralExpression : ImmediatExpression
+  public let mEndOfExpression : Location
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @bitNumberLiteralValue : @bitNumberExpression {
-  public let @LocatedU32 mBitNumberLiteralValue
+class BitNumberLiteralValue : BitNumberExpression {
+  public let mBitNumberLiteralValue : LocatedU32
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-class @bitNumberLabelValue : @bitNumberExpression {
-  public let @LocatedString mBitNumberLabelValue
-  public let @LocatedU32 mBitNumberIndexValue
+class BitNumberLabelValue : BitNumberExpression {
+  public let mBitNumberLabelValue : LocatedString
+  public let mBitNumberIndexValue : LocatedU32
 }
 
 //———————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
 
-map @labelMap {
+map LabelMap {
   #insertSetter insertKey #errorMessage "the '%K' label is already in use"
 }
 
